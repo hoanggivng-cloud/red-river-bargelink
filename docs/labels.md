@@ -1,0 +1,25 @@
+# Labels đề xuất — TV1 tạo trên GitHub
+
+- `area:backend`
+- `area:frontend`
+- `area:optimizer`
+- `area:ocr`
+- `area:data`
+- `area:devops`
+- `area:docs`
+- `type:feature`
+- `type:bug`
+- `type:chore`
+- `type:test`
+- `type:docs`
+- `priority:P0`
+- `priority:P1`
+- `priority:P2`
+- `week:1`
+- `week:2`
+- `week:3`
+- `week:4`
+- `week:5`
+- `week:6`
+- `week:7`
+- `week:8`

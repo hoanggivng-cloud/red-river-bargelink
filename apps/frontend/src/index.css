@@ -1,0 +1,5 @@
+:root { font-family: system-ui, sans-serif; color: #18312d; background: #f1f5f2; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: wait; opacity: .6; }

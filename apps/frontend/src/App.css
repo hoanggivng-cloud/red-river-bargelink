@@ -1,0 +1,11 @@
+main { max-width: 800px; margin: 8vh auto; padding: 24px; }
+.eyebrow { font-size: .75rem; letter-spacing: .16em; font-weight: 700; }
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; }
+section { padding: 24px; margin: 32px 0; background: white; border: 1px solid #d5e2db; border-radius: 12px; }
+h2 { margin-top: 0; }
+dl div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid #e4ece6; }
+dd { margin: 0; font-weight: 700; }
+[data-status='up'] { color: #187341; }
+[data-status='down'] { color: #a33223; }
+button { padding: 10px 18px; border-radius: 6px; border: none; color: white; background: #1b6151; }
+button:focus-visible { outline: 3px solid #bc7428; outline-offset: 3px; }

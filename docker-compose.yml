@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bargelink}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-bargelink}
+    ports: ["${POSTGRES_PORT:-5433}:5432"]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [internal, public]
+  optimizer:
+    build: ./services/optimizer
+    networks: [internal]
+  ocr:
+    build: ./services/ocr
+    networks: [internal]
+  backend:
+    build: ./apps/backend
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-bargelink}:${POSTGRES_PASSWORD:-change_me}@db:5432/${POSTGRES_DB:-bargelink}
+      FRONTEND_ORIGIN: http://localhost:${FRONTEND_PORT:-5173}
+      OPTIMIZER_URL: ${OPTIMIZER_URL:-http://optimizer:8000}
+      OCR_URL: ${OCR_URL:-http://ocr:8000}
+      OPTIMIZER_TIMEOUT_MS: ${OPTIMIZER_TIMEOUT_MS:-3000}
+      OCR_TIMEOUT_MS: ${OCR_TIMEOUT_MS:-3000}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["${BACKEND_PORT:-3000}:3000"]
+    networks: [internal, public]
+  frontend:
+    build:
+      context: ./apps/frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:${BACKEND_PORT:-3000}/api/v1
+    ports: ["${FRONTEND_PORT:-5173}:80"]
+    networks: [public]
+volumes:
+  postgres_data:
+networks:
+  internal:
+    internal: true
+  public:

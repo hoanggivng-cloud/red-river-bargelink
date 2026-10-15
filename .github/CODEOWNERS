@@ -1,0 +1,7 @@
+# TODO: thêm username TV1 khi có; chưa cấu hình owner vì chưa có username thật.
+# TODO: thêm username TV5 cho /apps/backend/ và /docker-compose.yml
+# TODO: thêm username TV6 cho /apps/frontend/
+# TODO: thêm username TV1 cho /services/optimizer/
+# TODO: thêm username TV3 cho /services/ocr/
+# TODO: thêm username TV2 cho /data/
+# TODO: thêm username TV4 cho /docs/requirements/ và /docs/uat/
