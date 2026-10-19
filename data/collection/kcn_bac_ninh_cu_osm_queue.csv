@@ -1,0 +1,9 @@
+﻿node_id,kcn_name,query,osm_type,osm_id,osm_url,representative_gate,latitude,longitude,status,instruction
+KCN001,KCN Quế Võ,"KCN Quế Võ, Bắc Ninh, Vietnam",,,,,,,PENDING_SEPARATE_OSM_LOOKUP,Find boundary and explicit entrance separately; verify truck access manually; never use centroid as logistics gate
+KCN002,KCN Quế Võ II,"KCN Quế Võ II, Bắc Ninh, Vietnam",,,,,,,PENDING_SEPARATE_OSM_LOOKUP,Find boundary and explicit entrance separately; verify truck access manually; never use centroid as logistics gate
+KCN003,KCN Quế Võ III,"KCN Quế Võ III, Bắc Ninh, Vietnam",,,,,,,PENDING_SEPARATE_OSM_LOOKUP,Find boundary and explicit entrance separately; verify truck access manually; never use centroid as logistics gate
+KCN004,KCN Yên Phong,"KCN Yên Phong, Bắc Ninh, Vietnam",,,,,,,PENDING_SEPARATE_OSM_LOOKUP,Find boundary and explicit entrance separately; verify truck access manually; never use centroid as logistics gate
+KCN005,KCN Yên Phong II,"KCN Yên Phong II, Bắc Ninh, Vietnam",,,,,,,PENDING_SEPARATE_OSM_LOOKUP,Find boundary and explicit entrance separately; verify truck access manually; never use centroid as logistics gate
+KCN006,KCN Tiên Sơn,"KCN Tiên Sơn, Bắc Ninh, Vietnam",,,,,,,PENDING_SEPARATE_OSM_LOOKUP,Find boundary and explicit entrance separately; verify truck access manually; never use centroid as logistics gate
+KCN007,KCN Đại Đồng-Hoàn Sơn,"KCN Đại Đồng-Hoàn Sơn, Bắc Ninh, Vietnam",,,,,,,PENDING_SEPARATE_OSM_LOOKUP,Find boundary and explicit entrance separately; verify truck access manually; never use centroid as logistics gate
+KCN008,KCN Nam Sơn - Hạp Lĩnh,"KCN Nam Sơn - Hạp Lĩnh, Bắc Ninh, Vietnam",,,,,,,PENDING_SEPARATE_OSM_LOOKUP,Find boundary and explicit entrance separately; verify truck access manually; never use centroid as logistics gate

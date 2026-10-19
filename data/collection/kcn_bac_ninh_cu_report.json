@@ -1,0 +1,627 @@
+{
+  "records": 8,
+  "detail_records": 8,
+  "complete_fields": {
+    "kcn_name": 8,
+    "address": 2,
+    "planned_area_ha": 3,
+    "investor": 8,
+    "operational_status": 0,
+    "location_description": 8
+  },
+  "verified_values": 29,
+  "errors": [],
+  "pagination": [
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=10904004&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=10731901&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=10907102&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22644402&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=10731002&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22642108&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22643601&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22641916&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22643503&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22643318&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22624603&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=10730501&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22642001&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22642101&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=10733201&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22624009&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22643308&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22624819&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=10895029&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22624004&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22643312&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22642142&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22624504&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=10896937&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22624001&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22624608&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22643604&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=10889202&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    },
+    {
+      "viewAllURL": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p?p_p_id=newsbycategory_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_newsbycategory_WAR_bacninhportlet_cateId=22643303&p_p_auth=oIa2Dpoz",
+      "totalPageNum": 1,
+      "currentPageNum": 1,
+      "loadPageURL": null
+    }
+  ],
+  "missing_by_record": [
+    {
+      "node_id": "KCN001",
+      "name": "KCN Quế Võ",
+      "missing": "address; planned_area_ha; operational_status",
+      "notes": ""
+    },
+    {
+      "node_id": "KCN002",
+      "name": "KCN Quế Võ II",
+      "missing": "planned_area_ha; operational_status",
+      "notes": "AREA_AMBIGUOUS: 270; 569.4 ha; see area_evidence"
+    },
+    {
+      "node_id": "KCN003",
+      "name": "KCN Quế Võ III",
+      "missing": "operational_status",
+      "notes": ""
+    },
+    {
+      "node_id": "KCN004",
+      "name": "KCN Yên Phong",
+      "missing": "address; planned_area_ha; operational_status",
+      "notes": "AREA_AMBIGUOUS: 314; 351 ha; see area_evidence"
+    },
+    {
+      "node_id": "KCN005",
+      "name": "KCN Yên Phong II",
+      "missing": "address; operational_status",
+      "notes": ""
+    },
+    {
+      "node_id": "KCN006",
+      "name": "KCN Tiên Sơn",
+      "missing": "address; planned_area_ha; operational_status",
+      "notes": "AREA_AMBIGUOUS: 30; 449 ha; see area_evidence"
+    },
+    {
+      "node_id": "KCN007",
+      "name": "KCN Đại Đồng-Hoàn Sơn",
+      "missing": "address; planned_area_ha; operational_status",
+      "notes": "AREA_AMBIGUOUS: 272; 96 ha; see area_evidence"
+    },
+    {
+      "node_id": "KCN008",
+      "name": "KCN Nam Sơn - Hạp Lĩnh",
+      "missing": "address; operational_status",
+      "notes": ""
+    }
+  ],
+  "verification_definition": "Collect eight legacy Bac Ninh parks; pip install requests beautifulsoup4.\nRun from any directory. --direct bypasses an unavailable environment proxy.\nVERIFIED means source transcription, not present-day independent confirmation.\n",
+  "evidence": [
+    {
+      "node_id": "KCN001",
+      "field": "investor",
+      "value": "Tổng công ty phát triển đô thị Kinh Bắc-CTCP",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-10903404",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": [
+        "III. CÔNG TY ĐẦU TƯ PHÁT TRIỂN HẠ TẦNG",
+        "Tổng công ty phát triển đô thị Kinh Bắc-CTCP"
+      ]
+    },
+    {
+      "node_id": "KCN001",
+      "field": "location_description",
+      "value": "LÝ TƯỞNG Với vị trí trọng điểm đầu tư phát triển kinh tế-xã hội của Tỉnh Bắc Ninh, KCN Quế Võ không chỉ thuận lợi giao thông đường bộ (Quốc Lộ 1B; Quốc Lộ 18A, tuyến đường sắt xuyên Quốc Gia), đường thuỷ-Cảng Sông Cầu và đường hàng không mà còn chiếm vị trí quan trọng trong việc phát triển kinh tế,văn hoá, giao thông và thương mại với trung tâm là Tỉnh Bắc Ninh và các vùng lân cận là Tỉnh Thái Nguyên, Bắc Giang, Vĩnh Phúc, Quảng Ninh, Hải Hưng, Hải Dương.",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-10903404",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": "LÝ TƯỞNG Với vị trí trọng điểm đầu tư phát triển kinh tế-xã hội của Tỉnh Bắc Ninh, KCN Quế Võ không chỉ thuận lợi giao thông đường bộ (Quốc Lộ 1B; Quốc Lộ 18A, tuyến đường sắt xuyên Quốc Gia), đường thuỷ-Cảng Sông Cầu và đường hàng không mà còn chiếm vị trí quan trọng trong việc phát triển kinh tế,văn hoá, giao thông và thương mại với trung tâm là Tỉnh Bắc Ninh và các vùng lân cận là Tỉnh Thái Nguyên, Bắc Giang, Vĩnh Phúc, Quảng Ninh, Hải Hưng, Hải Dương."
+    },
+    {
+      "node_id": "KCN001",
+      "field": "kcn_name",
+      "value": "KCN Quế Võ",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-10903404",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": "Khu công nghiệp Quế Võ"
+    },
+    {
+      "node_id": "KCN002",
+      "field": "address",
+      "value": "Xã Ngọc Xá, huyện Quế Võ, tỉnh Bắc Ninh.",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-ii-10905301",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": "+ Địa chỉ tại KCN Quế Võ II: Xã Ngọc Xá, huyện Quế Võ, tỉnh Bắc Ninh."
+    },
+    {
+      "node_id": "KCN002",
+      "field": "investor",
+      "value": "Công ty cổ phần Đầu tư phát triển đô thị và Khu công nghiệp (IDICO).",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-ii-10905301",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": [
+        "3. Chủ đầu tư: Công ty cổ phần Đầu tư phát triển đô thị và Khu công nghiệp (IDICO)."
+      ]
+    },
+    {
+      "node_id": "KCN002",
+      "field": "location_description",
+      "value": "Khu công nghiệp có vị trí thuận lợi nằm sát Quốc lộ 18 (sân bay Quốc tế Nội Bài-Quảng Ninh). Hạ tầng kỹ thuật của Khu công nghiệp được đầu tư xây dựng đồng bộ, hiện đại, bao gồm: Hệ thống giao thông, chiếu sáng, Trạm điện, Trạm cấp nước sạch, Trạm xử lý nước thải.... - Cách thủ đô Hà Nội khoảng 55 km. - Cách sân bay Quốc tế Nội Bài khoảng 70km. - Cách Cảng Cái Lân (Quảng Ninh) khoảng 90 km. - Cách cử khẩu Việt Trung (Lạng Sơn) khoảng 145 km. - Cách cảng Hải Phòng khoảng 140km",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-ii-10905301",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": "Khu công nghiệp có vị trí thuận lợi nằm sát Quốc lộ 18 (sân bay Quốc tế Nội Bài-Quảng Ninh). Hạ tầng kỹ thuật của Khu công nghiệp được đầu tư xây dựng đồng bộ, hiện đại, bao gồm: Hệ thống giao thông, chiếu sáng, Trạm điện, Trạm cấp nước sạch, Trạm xử lý nước thải.... - Cách thủ đô Hà Nội khoảng 55 km. - Cách sân bay Quốc tế Nội Bài khoảng 70km. - Cách Cảng Cái Lân (Quảng Ninh) khoảng 90 km. - Cách cử khẩu Việt Trung (Lạng Sơn) khoảng 145 km. - Cách cảng Hải Phòng khoảng 140km"
+    },
+    {
+      "node_id": "KCN002",
+      "field": "kcn_name",
+      "value": "KCN Quế Võ II",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-ii-10905301",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": "Khu công nghiệp Quế Võ II"
+    },
+    {
+      "node_id": "KCN003",
+      "field": "investor",
+      "value": "CÔNG TY TNHH ĐẦU TƯ PHÁT TRIỂN KCN EIP",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-iii-10908314",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": [
+        "5. Chủ đầu tư: CÔNG TY TNHH ĐẦU TƯ PHÁT TRIỂN KCN EIP"
+      ]
+    },
+    {
+      "node_id": "KCN003",
+      "field": "location_description",
+      "value": "Vị trí của Khu công nghiệp Quế Võ III thuộc các xã Việt Hùng, Quế Tân, Phù Lương huyện Quế Võ tỉnh Bắc Ninh, cạnh Quốc lộ 18 đi Quảng Ninh; nằm gần đường sắt Hà Nội Quảng Ninh; gần các cảng Sông Cầu và Phả Lại. - Cách thủ đô Hà Nội khoảng 52 km. - Cách sân bay Quốc tế Nội Bài khoảng 67km. - Cách Cảng Cái Lân (Quảng Ninh) khoảng 97 km. - Cách cử khẩu Việt Trung (Lạng Sơn) khoảng 142 km. - Cách cảng Hải Phòng khoảng 137km",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-iii-10908314",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": "Vị trí của Khu công nghiệp Quế Võ III thuộc các xã Việt Hùng, Quế Tân, Phù Lương huyện Quế Võ tỉnh Bắc Ninh, cạnh Quốc lộ 18 đi Quảng Ninh; nằm gần đường sắt Hà Nội Quảng Ninh; gần các cảng Sông Cầu và Phả Lại. - Cách thủ đô Hà Nội khoảng 52 km. - Cách sân bay Quốc tế Nội Bài khoảng 67km. - Cách Cảng Cái Lân (Quảng Ninh) khoảng 97 km. - Cách cử khẩu Việt Trung (Lạng Sơn) khoảng 142 km. - Cách cảng Hải Phòng khoảng 137km"
+    },
+    {
+      "node_id": "KCN003",
+      "field": "address",
+      "value": "các xã Việt Hùng, Quế Tân, Phù Lương huyện Quế Võ tỉnh Bắc Ninh",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-iii-10908314",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": "Vị trí của Khu công nghiệp Quế Võ III thuộc các xã Việt Hùng, Quế Tân, Phù Lương huyện Quế Võ tỉnh Bắc Ninh, cạnh Quốc lộ 18 đi Quảng Ninh; nằm gần đường sắt Hà Nội Quảng Ninh; gần các cảng Sông Cầu và Phả Lại. - Cách thủ đô Hà Nội khoảng 52 km. - Cách sân bay Quốc tế Nội Bài khoảng 67km. - Cách Cảng Cái Lân (Quảng Ninh) khoảng 97 km. - Cách cử khẩu Việt Trung (Lạng Sơn) khoảng 142 km. - Cách cảng Hải Phòng khoảng 137km"
+    },
+    {
+      "node_id": "KCN003",
+      "field": "planned_area_ha",
+      "value": "300",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-iii-10908314",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": [
+        "Khu công nghiệp Quế Võ 3 thành lập theo Quyết định số 436/QĐ-UBND ngày 13 tháng 4 năm 2009 của UBND tỉnh Bắc Ninh có diện tích 300 ha, vốn đầu tư đăng ký là 1.167 tỷ đồng.",
+        "1. Quy mô:"
+      ]
+    },
+    {
+      "node_id": "KCN003",
+      "field": "kcn_name",
+      "value": "KCN Quế Võ III",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-iii-10908314",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "evidence": "Khu công nghiệp Quế Võ III"
+    },
+    {
+      "node_id": "KCN004",
+      "field": "investor",
+      "value": "Tổng Công ty Viglacera - CTCP",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-yen-phong-10730601",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:08+00:00",
+      "evidence": [
+        "5. Chủ đầu tư cơ sở hạ tầng: Tổng Công ty Viglacera - CTCP"
+      ]
+    },
+    {
+      "node_id": "KCN004",
+      "field": "location_description",
+      "value": "Nằm sát đường Quốc lộ 18 (tuyến đường Sân bay Quốc tế Nội Bài-Thành phố Hạ Long Quảng Ninh). + Cách trung tâm thủ đô Hà Nội khoảng 40 Km. + Sân Bay Nội Bài khoảng 30 Km (theo QL 18). + Cảng Cái Lân (TP Hạ Long) khoảng 130 Km (theo QL 18). + Cửa Khẩu Lạng Sơn (Việt Nam-Trung Quốc) 130Km. + Cảng Hải Phòng khoảng 130Km.",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-yen-phong-10730601",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:08+00:00",
+      "evidence": "Nằm sát đường Quốc lộ 18 (tuyến đường Sân bay Quốc tế Nội Bài-Thành phố Hạ Long Quảng Ninh). + Cách trung tâm thủ đô Hà Nội khoảng 40 Km. + Sân Bay Nội Bài khoảng 30 Km (theo QL 18). + Cảng Cái Lân (TP Hạ Long) khoảng 130 Km (theo QL 18). + Cửa Khẩu Lạng Sơn (Việt Nam-Trung Quốc) 130Km. + Cảng Hải Phòng khoảng 130Km."
+    },
+    {
+      "node_id": "KCN004",
+      "field": "kcn_name",
+      "value": "KCN Yên Phong",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-yen-phong-10730601",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:08+00:00",
+      "evidence": "Khu công nghiệp Yên Phong"
+    },
+    {
+      "node_id": "KCN005",
+      "field": "investor",
+      "value": "Công ty Cổ phần hạ tầng Western Pacific; Công ty TNHH VSIP Bắc Ninh (Phân khu B); Tổng Công ty Viglacera - CTCP (Phân khu C)",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-yen-phong-ii-8519505",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:08+00:00",
+      "evidence": [
+        "3.1. Chủ đầu tư 1: Công ty Cổ phần hạ tầng Western Pacific",
+        "3.2. Chủ đầu tư 2: Công ty TNHH VSIP Bắc Ninh (Phân khu B)",
+        "3.3. Chủ đầu tư 3: Tổng Công ty Viglacera - CTCP (Phân khu C)"
+      ]
+    },
+    {
+      "node_id": "KCN005",
+      "field": "location_description",
+      "value": "nằm sát đường Quốc lộ 18 (tuyến đường sân bay quốc tế Nội Bài-Thành phố Hạ Long) - Cách thủ đô Hà Nội khoảng 38 km. - Cách sân bay Quốc tế Nội Bài khoảng 15 km. - Cách Cảng Cái Lân (Quảng Ninh) khoảng 145 km. - Cách Cảng Hải Phòng khoảng 145 km. - Cách cửa khẩu Việt-Trung (Lạng Sơn) khoảng 145 km.",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-yen-phong-ii-8519505",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:08+00:00",
+      "evidence": "nằm sát đường Quốc lộ 18 (tuyến đường sân bay quốc tế Nội Bài-Thành phố Hạ Long) - Cách thủ đô Hà Nội khoảng 38 km. - Cách sân bay Quốc tế Nội Bài khoảng 15 km. - Cách Cảng Cái Lân (Quảng Ninh) khoảng 145 km. - Cách Cảng Hải Phòng khoảng 145 km. - Cách cửa khẩu Việt-Trung (Lạng Sơn) khoảng 145 km."
+    },
+    {
+      "node_id": "KCN005",
+      "field": "planned_area_ha",
+      "value": "1000",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-yen-phong-ii-8519505",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:08+00:00",
+      "evidence": [
+        "Khu công nghiệp, đô thị Yên Phong 2 được thành lập theo quyết định số 856 /TTg-CN của Thủ tướng Chính Phủ ngày 28/06/2007 có tổng diện tích quy hoạch là 1.200 ha, trong đó KCN là 1.000 ha, diện tích đô thị là 200 ha, với tổng vốn đầu tư đăng ký 1.617 tỷ đồng.",
+        "1. Quy mô:"
+      ]
+    },
+    {
+      "node_id": "KCN005",
+      "field": "kcn_name",
+      "value": "KCN Yên Phong II",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-yen-phong-ii-8519505",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:08+00:00",
+      "evidence": "Khu công nghiệp Yên Phong II"
+    },
+    {
+      "node_id": "KCN006",
+      "field": "investor",
+      "value": "Tổng Công ty Viglacera - CTCP",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-tien-son-10732219",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "evidence": [
+        "4. Chủ đầu tư cơ sở hạ tầng: Tổng Công ty Viglacera - CTCP"
+      ]
+    },
+    {
+      "node_id": "KCN006",
+      "field": "location_description",
+      "value": "KCN Tiên Sơn nằm ở vị trí thuận lợi giữa Quốc lộ 1 và Tỉnh lộ 295B + Cách thủ đô Hà Nội khoảng 22km. + Cách Sân bay Quốc tế Nội Bài khoảng 33km. + Cảng biển nước sâu Cái Lân (TP Hạ Long) khoảng 128 km. + Cảng biển Hải Phòng khoảng 122 km. + Cửa khẩu Lạng Sơn khoảng 136 km.",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-tien-son-10732219",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "evidence": "KCN Tiên Sơn nằm ở vị trí thuận lợi giữa Quốc lộ 1 và Tỉnh lộ 295B + Cách thủ đô Hà Nội khoảng 22km. + Cách Sân bay Quốc tế Nội Bài khoảng 33km. + Cảng biển nước sâu Cái Lân (TP Hạ Long) khoảng 128 km. + Cảng biển Hải Phòng khoảng 122 km. + Cửa khẩu Lạng Sơn khoảng 136 km."
+    },
+    {
+      "node_id": "KCN006",
+      "field": "kcn_name",
+      "value": "KCN Tiên Sơn",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-tien-son-10732219",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "evidence": "Khu công nghiệp Tiên Sơn"
+    },
+    {
+      "node_id": "KCN007",
+      "field": "investor",
+      "value": "Công ty Cổ phần Công nghệ viễn thông Sài Gòn (SaigonTel).",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-ai-ong-hoan-son-10896002",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "evidence": [
+        "3. Chủ đầu tư cơ sở hạ tầng: Công ty Cổ phần Công nghệ viễn thông Sài Gòn (SaigonTel)."
+      ]
+    },
+    {
+      "node_id": "KCN007",
+      "field": "location_description",
+      "value": "Nằm sát nút giao lập thể giữa đường cao tốc Hà Nội-Lạng Sơn và điường tỉnh lộ 295. + Cách Hà Nội khoảng 20km. + Cách sân bay quốc tế Nội Bài khoảng 50km. + Cách cảng Cái Lân(Quảng Ninh) khoảng 135km. + Cách cửa khẩu Việt Trung (Lạng Sơn) khoảng 130km. + Cách cảng Hải Phòng khoảng 120km.",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-ai-ong-hoan-son-10896002",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "evidence": "Nằm sát nút giao lập thể giữa đường cao tốc Hà Nội-Lạng Sơn và điường tỉnh lộ 295. + Cách Hà Nội khoảng 20km. + Cách sân bay quốc tế Nội Bài khoảng 50km. + Cách cảng Cái Lân(Quảng Ninh) khoảng 135km. + Cách cửa khẩu Việt Trung (Lạng Sơn) khoảng 130km. + Cách cảng Hải Phòng khoảng 120km."
+    },
+    {
+      "node_id": "KCN007",
+      "field": "kcn_name",
+      "value": "KCN Đại Đồng-Hoàn Sơn",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-ai-ong-hoan-son-10896002",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "evidence": "Khu công nghiệp Đại Đồng-Hoàn Sơn"
+    },
+    {
+      "node_id": "KCN008",
+      "field": "investor",
+      "value": "Tổng công ty phát triển đô thị Kinh Bắc-CTCP; Tổng Công ty Viglacera",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-nam-son-hap-linh-11298701",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "evidence": [
+        "- Chủ đầu tư 1: Tổng công ty phát triển đô thị Kinh Bắc-CTCP",
+        "- Chủ đầu tư 2: Tổng Công ty Viglacera"
+      ]
+    },
+    {
+      "node_id": "KCN008",
+      "field": "location_description",
+      "value": "Nằm sát Quốc lộ 38, gần đường Quốc lộ 18 (tuyến đường Sân bay Quốc tế Nội Bài-Thành phố Hạ Long Quảng Ninh). + Cách trung tâm thủ đô Hà Nội khoảng 35 Km (theo QL38, QL 1). + Sân Bay Nội Bài khoảng 50 Km (theo QL 18). + Cảng Cái Lân (TP Hạ Long) khoảng 130 Km (theo QL 18). + Cửa Khẩu Lạng Sơn (Việt Nam-Trung Quốc) khoảng 130 Km. + Cảng Hải Phòng khoảng 115Km.",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-nam-son-hap-linh-11298701",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "evidence": "Nằm sát Quốc lộ 38, gần đường Quốc lộ 18 (tuyến đường Sân bay Quốc tế Nội Bài-Thành phố Hạ Long Quảng Ninh). + Cách trung tâm thủ đô Hà Nội khoảng 35 Km (theo QL38, QL 1). + Sân Bay Nội Bài khoảng 50 Km (theo QL 18). + Cảng Cái Lân (TP Hạ Long) khoảng 130 Km (theo QL 18). + Cửa Khẩu Lạng Sơn (Việt Nam-Trung Quốc) khoảng 130 Km. + Cảng Hải Phòng khoảng 115Km."
+    },
+    {
+      "node_id": "KCN008",
+      "field": "planned_area_ha",
+      "value": "800",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-nam-son-hap-linh-11298701",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "evidence": [
+        "Khu công nghiệp Nam Sơn-Hạp Lĩnh được thành lập theo quyết định số: 856/TTg-CN của Thủ tướng Chính Phủ ngày 28/06/2007 có tổng diện tích quy hoạch 1.000 ha; trong đó KCN 800 ha, Khu đô thị 200ha",
+        "1. Quy mô:"
+      ]
+    },
+    {
+      "node_id": "KCN008",
+      "field": "kcn_name",
+      "value": "KCN Nam Sơn - Hạp Lĩnh",
+      "status": "VERIFIED",
+      "source_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-nam-son-hap-linh-11298701",
+      "category_source_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "evidence": "Khu công nghiệp Nam Sơn-Hạp Lĩnh"
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "final_url": "https://bqlckcn.bacninh.gov.vn/c%C3%A1c-khu-c%C3%B4ng-nghi%E1%BB%87p",
+      "accessed_at": "2026-10-19T10:10:06+00:00",
+      "sha256": "95ebd1d6a026e13ca83cfeccf5e1420bd03e3f508a63a66945f2e9f082d90423",
+      "snapshot": "16884c4ca76aa7ef.html"
+    },
+    {
+      "url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-10903404",
+      "final_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-10903404",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "sha256": "8fed0c9b6a8fedd398c9ff4f4856871c8e80656c1a619224d10fece22aba027b",
+      "snapshot": "c23f6a0a80e9d2f0.html"
+    },
+    {
+      "url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-ii-10905301",
+      "final_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-ii-10905301",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "sha256": "37af49536b1cb14de8da345316f278e3916f1ab320fa6c477fece6d1fcee8e31",
+      "snapshot": "ce2af6c2e9c0428a.html"
+    },
+    {
+      "url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-iii-10908314",
+      "final_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-que-vo-iii-10908314",
+      "accessed_at": "2026-10-19T10:10:07+00:00",
+      "sha256": "62ed278ecfa082cc03198fa74ccc0ea3df9355bdda26b45ec7e18c87f514f5f5",
+      "snapshot": "8ee1e79e5cf9a6fa.html"
+    },
+    {
+      "url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-yen-phong-10730601",
+      "final_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-yen-phong-10730601",
+      "accessed_at": "2026-10-19T10:10:08+00:00",
+      "sha256": "19eb21120786a58f7022a3e836dd4419d75b027a6f4f3bbcafed3d2625e1ed18",
+      "snapshot": "988bdc78a1e2014f.html"
+    },
+    {
+      "url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-yen-phong-ii-8519505",
+      "final_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-yen-phong-ii-8519505",
+      "accessed_at": "2026-10-19T10:10:08+00:00",
+      "sha256": "3cf15ff8fb2bef47b164a2ab9a98324788c631175aff2677d755e7c4c7e5f59d",
+      "snapshot": "ef9d464e6e86a49f.html"
+    },
+    {
+      "url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-tien-son-10732219",
+      "final_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-tien-son-10732219",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "sha256": "79c48ac0007679f2ed67f62747368a84935510a2b7572346f1007a3c479c20a9",
+      "snapshot": "b3000bd28f53bebe.html"
+    },
+    {
+      "url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-ai-ong-hoan-son-10896002",
+      "final_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-ai-ong-hoan-son-10896002",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "sha256": "742258f268ca6c188ce70855a795a822b6f91765c2b8b449d49002e9355ca2e3",
+      "snapshot": "a9d5ee649917a313.html"
+    },
+    {
+      "url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-nam-son-hap-linh-11298701",
+      "final_url": "https://bqlckcn.bacninh.gov.vn/news/-/details/195616/khu-cong-nghiep-nam-son-hap-linh-11298701",
+      "accessed_at": "2026-10-19T10:10:09+00:00",
+      "sha256": "f164cfa9833eb2093b42ecf18b4a923b97357b9cbc6c7868c1ac523f05f0fd1c",
+      "snapshot": "726c3e06f20d14d9.html"
+    }
+  ]
+}
