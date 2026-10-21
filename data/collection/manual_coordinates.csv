@@ -1,0 +1,9 @@
+﻿node_id,latitude,longitude,location_description,coordinate_role,verification_status,source_provider,source_url,accessed_at,recorded_at,quote,evidence_file
+KCN001,21.153635,106.114523,,UNKNOWN,PENDING_COORDINATE_VERIFICATION,user_provided,,,2026-10-19T17:17:30Z,"KCN001,21.153635,106.114523",data/collection/manual_coordinates_batch_evidence.md
+KCN002,21.124021,106.223056,,UNKNOWN,PENDING_COORDINATE_VERIFICATION,user_provided,,,2026-10-19T17:17:30Z,"KCN002,21.124021,106.223056",data/collection/manual_coordinates_batch_evidence.md
+KCN003,21.138581,106.178801,,UNKNOWN,PENDING_COORDINATE_VERIFICATION,user_provided,,,2026-10-19T17:17:30Z,"KCN003,21.138581,106.178801",data/collection/manual_coordinates_batch_evidence.md
+KCN004,21.202861,106.000222,"Vòng xuyến đường YP8, KCN Yên Phong giai đoạn 1.",ROAD_ACCESS_REFERENCE,PENDING_COORDINATE_VERIFICATION,user_provided,,,2026-10-19T17:03:31Z,"node_id: KCN004; latitude: 21.202861; longitude: 106.000222; coordinate_role: ROAD_ACCESS_REFERENCE; Trạng thái: PENDING, chưa xác minh đây là cổng xe container.",data/collection/manual_coordinates_evidence.md
+KCN005,21.212661,105.958254,,UNKNOWN,PENDING_COORDINATE_VERIFICATION,user_provided,,,2026-10-19T17:17:30Z,"KCN005,21.212661,105.958254",data/collection/manual_coordinates_batch_evidence.md
+KCN006,21.124155,105.997971,,UNKNOWN,PENDING_COORDINATE_VERIFICATION,user_provided,,,2026-10-19T17:17:30Z,"KCN006,21.124155,105.997971",data/collection/manual_coordinates_batch_evidence.md
+KCN007,21.101399,105.988489,,UNKNOWN,PENDING_COORDINATE_VERIFICATION,user_provided,,,2026-10-19T17:17:30Z,"KCN007,21.101399,105.988489",data/collection/manual_coordinates_batch_evidence.md
+KCN008,21.130999,106.098371,,UNKNOWN,PENDING_COORDINATE_VERIFICATION,user_provided,,,2026-10-19T17:17:30Z,"KCN008,21.130999,106.098371",data/collection/manual_coordinates_batch_evidence.md
