@@ -1,0 +1,34 @@
+{
+  "source_url": "https://download.BBBike.org",
+  "accessed_at": "2026-10-23T16:41:49Z",
+  "accessed_at_basis": "local PBF file mtime (manual download); exact BBBike extract URL not recorded",
+  "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+  "graph_file": "data/road_routing/evidence/road.graphml",
+  "input_sha256": "f3c519ab2e7530445f82e73c1b4a0c999e92e8f7114555286d4d028c74150986",
+  "pbf": {
+    "path": "E:\\BargeLink_OSM\\corridor.osm.pbf",
+    "size_bytes": 42296602,
+    "sha256": "a404a72828e014de439e3d7b2e9155ab4b89d68246fa1e1bc00abc94bee1a565",
+    "generator": "https://download.BBBike.org",
+    "osm_data_timestamp": "2026-10-23T00:00:00Z",
+    "bbox_wsen": [
+      105.8,
+      20.6,
+      107.1,
+      21.4
+    ]
+  },
+  "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+  "osm_filter": "[\"highway\"][\"area\"!~\"yes\"][\"access\"!~\"private\"][\"highway\"!~\"abandoned|bridleway|bus_guideway|construction|corridor|cycleway|elevator|escalator|footway|no|path|pedestrian|planned|platform|proposed|raceway|razed|rest_area|services|steps|track\"][\"motor_vehicle\"!~\"no\"][\"motorcar\"!~\"no\"][\"service\"!~\"emergency_access|parking|parking_aisle|private\"]",
+  "osmium": "4.3.2",
+  "osmnx": "2.1.1",
+  "networkx": "3.7",
+  "network_type": "drive_service",
+  "retain_all": true,
+  "filtered_ways": 381864,
+  "filtered_nodes": 2434084,
+  "clipped_ways_dropped": 0,
+  "ferry_edges_removed": 0,
+  "graph_nodes": 612279,
+  "graph_edges": 1424005
+}

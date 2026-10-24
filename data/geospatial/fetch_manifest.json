@@ -1,0 +1,166 @@
+{
+  "requests": [
+    {
+      "url": "https://overpass.private.coffee/robots.txt",
+      "accessed_at": "2026-10-19T16:14:06Z",
+      "http_status": 404,
+      "kind": "robots",
+      "evidence_file": "data/geospatial/evidence/21e64e4b036f3463.txt",
+      "sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee"
+    },
+    {
+      "url": "https://overpass-api.de/robots.txt",
+      "accessed_at": "2026-10-19T16:15:02Z",
+      "http_status": 200,
+      "kind": "robots",
+      "evidence_file": "data/geospatial/evidence/b231c145c9fd7435.txt",
+      "sha256": "658b1cd273d9d0be8535388700a93b02d7e22047ec0371d8448ae847b47a994f"
+    },
+    {
+      "url": "https://overpass.kumi.systems/robots.txt",
+      "accessed_at": "2026-10-19T16:15:05Z",
+      "http_status": 404,
+      "kind": "robots",
+      "evidence_file": "data/geospatial/evidence/c5cceaf0450e4393.txt",
+      "sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee"
+    },
+    {
+      "url": "https://saigonnewport.com.vn/robots.txt",
+      "accessed_at": "2026-10-19T16:16:01Z",
+      "http_status": 200,
+      "kind": "robots",
+      "evidence_file": "data/geospatial/evidence/fd92259b6e67b8ed.txt",
+      "sha256": "2567e826623d2adbf94279f94b953ab5834dc5fb7f458d3df7d10ab5e3718c67"
+    },
+    {
+      "url": "https://saigonnewport.com.vn/cang-cong-ty/tan-cang-que-vo-icd",
+      "accessed_at": "2026-10-19T16:16:03Z",
+      "http_status": 200,
+      "kind": "source",
+      "evidence_file": "data/geospatial/evidence/a8f80aed4b4a95a4.html",
+      "sha256": "3d75126df43d46667947e3c54b0e470337c5ca3cb29f27e737ce904768a082fa"
+    },
+    {
+      "url": "https://saigonnewport.com.vn/tin-tuc/hoat-dong-kinh-doanh/chuyen-sa-lan-dau-tien-cap-icd-tan-cang-que-vo.html",
+      "accessed_at": "2026-10-19T16:16:04Z",
+      "http_status": 200,
+      "kind": "source",
+      "evidence_file": "data/geospatial/evidence/a5cda1c34b90f275.html",
+      "sha256": "9d8ec9bb3fd1fe5327d70fa5a9cad94d49ffadc826dae802774a15bdd46f1cc1"
+    },
+    {
+      "url": "https://haiphongport.com.vn/robots.txt",
+      "accessed_at": "2026-10-19T16:16:05Z",
+      "http_status": 200,
+      "kind": "robots",
+      "evidence_file": "data/geospatial/evidence/4f9371487300a871.txt",
+      "sha256": "60271ea8c4296e135e6a5a74b9c0ebdc74e36881afabfcf2eba00cce5e157c6c"
+    },
+    {
+      "url": "https://haiphongport.com.vn/vi/tin-tuc-su-kien/chinh-thuc-cong-bo-mo-ben-cang-so-4-cang-cua-ngo-quoc-te-hai-phong-tai-lach-huyen.html",
+      "accessed_at": "2026-10-19T16:16:05Z",
+      "http_status": 200,
+      "kind": "source",
+      "evidence_file": "data/geospatial/evidence/bf8e02bb4ec33e79.html",
+      "sha256": "92cb30a93a77c532116f1d3abc1dfa51abb1a6add35180e55b554647de15c33a"
+    },
+    {
+      "url": "https://hict.net.vn/robots.txt",
+      "accessed_at": "2026-10-19T16:16:06Z",
+      "http_status": 200,
+      "kind": "robots",
+      "evidence_file": "data/geospatial/evidence/31b7f1246ef875fc.txt",
+      "sha256": "6284baa43d92b7c142877fbbe655a014f1213b17dfc368510b1224c2ab7e25b0"
+    },
+    {
+      "url": "https://hict.net.vn/en/news/Pages/hict-the-first-deep-water-terminal-in-the-north-of-vietnam.aspx",
+      "accessed_at": "2026-10-19T16:16:07Z",
+      "http_status": 200,
+      "kind": "source",
+      "evidence_file": "data/geospatial/evidence/26118a07d95272fe.html",
+      "sha256": "002eb1ca314c7236b05900efc792fc84586d0f66c634b935540a51eb2f50e6e5"
+    },
+    {
+      "url": "https://overpass.private.coffee/robots.txt",
+      "accessed_at": "2026-10-19T16:16:37Z",
+      "http_status": 404,
+      "kind": "robots",
+      "evidence_file": "data/geospatial/evidence/21e64e4b036f3463.txt",
+      "sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee"
+    },
+    {
+      "url": "https://overpass-api.de/robots.txt",
+      "accessed_at": "2026-10-19T16:17:14Z",
+      "http_status": 200,
+      "kind": "robots",
+      "evidence_file": "data/geospatial/evidence/b231c145c9fd7435.txt",
+      "sha256": "658b1cd273d9d0be8535388700a93b02d7e22047ec0371d8448ae847b47a994f"
+    },
+    {
+      "url": "https://overpass.kumi.systems/robots.txt",
+      "accessed_at": "2026-10-19T16:17:16Z",
+      "http_status": 404,
+      "kind": "robots",
+      "evidence_file": "data/geospatial/evidence/c5cceaf0450e4393.txt",
+      "sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee"
+    },
+    {
+      "url": "https://hict.net.vn/robots.txt",
+      "accessed_at": "2026-10-19T16:17:52Z",
+      "http_status": 200,
+      "kind": "robots",
+      "evidence_file": "data/geospatial/evidence/31b7f1246ef875fc.txt",
+      "sha256": "6284baa43d92b7c142877fbbe655a014f1213b17dfc368510b1224c2ab7e25b0"
+    },
+    {
+      "url": "https://hict.net.vn/en/service/Pages/barging-transport.aspx",
+      "accessed_at": "2026-10-19T16:17:53Z",
+      "http_status": 200,
+      "kind": "source",
+      "evidence_file": "data/geospatial/evidence/4828ce696db5b161.html",
+      "sha256": "4434dde71854b4b615bb680bebf3b589770021affe046a3ad7e836e82cf4934b"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://overpass.private.coffee/robots.txt",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://overpass.private.coffee/api/interpreter",
+      "error": "HTTPSConnectionPool(host='overpass.private.coffee', port=443): Read timed out. (read timeout=55)"
+    },
+    {
+      "url": "https://overpass-api.de/api/interpreter",
+      "error": "Robots disallow"
+    },
+    {
+      "url": "https://overpass.kumi.systems/robots.txt",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://overpass.kumi.systems/api/interpreter",
+      "error": "HTTPSConnectionPool(host='overpass.kumi.systems', port=443): Read timed out. (read timeout=55)"
+    },
+    {
+      "url": "https://overpass.private.coffee/robots.txt",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://overpass.private.coffee/api/interpreter",
+      "error": "HTTPSConnectionPool(host='overpass.private.coffee', port=443): Read timed out. (read timeout=35)"
+    },
+    {
+      "url": "https://overpass-api.de/api/interpreter",
+      "error": "Robots disallow"
+    },
+    {
+      "url": "https://overpass.kumi.systems/robots.txt",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://overpass.kumi.systems/api/interpreter",
+      "error": "HTTPSConnectionPool(host='overpass.kumi.systems', port=443): Read timed out. (read timeout=35)"
+    }
+  ]
+}

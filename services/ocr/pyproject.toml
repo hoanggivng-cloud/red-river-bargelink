@@ -7,7 +7,7 @@ version = "0.1.0"
 requires-python = ">=3.11,<3.12"
 dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pdfplumber>=0.11,<1"]
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1"]
+dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1", "mypy>=1.15,<2"]
 ocr = ["paddleocr>=3,<4", "paddlepaddle>=3,<4", "vietocr>=0.3,<1", "opencv-python-headless>=4.10,<5"]
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -18,3 +18,7 @@ line-length = 88
 select = ["E", "F", "I", "UP", "B"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+[tool.mypy]
+python_version = "3.11"
+files = ["src"]
+check_untyped_defs = true

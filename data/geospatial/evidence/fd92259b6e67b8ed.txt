@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /cms/
+Noindex: /cms/
+
+Sitemap: https://www.snp.com.vn/sitemap.xml

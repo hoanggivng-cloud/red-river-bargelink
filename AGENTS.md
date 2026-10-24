@@ -1,0 +1,80 @@
+# AGENTS.md – Red River BargeLink
+
+> Bối cảnh dự án cho mọi AI agent (Claude Code, Cursor, Copilot, Codex…). Đọc file này trước khi làm bất kỳ việc gì.
+> Giữ file < 200 dòng. Cập nhật mục "Quyết định đã chốt" mỗi khi nhóm chốt điều gì mới.
+
+## 1. Dự án
+- **Tên:** Red River BargeLink – hệ thống tối ưu phân bổ container xuất khẩu giữa xe tải và sà lan, tuyến Bắc Ninh – Hải Phòng.
+- **Loại:** đồ án Smart Logistics, 6 thành viên, 8 tuần. Repo private.
+- **Người dùng chính:** điều phối viên forwarder lập kế hoạch tuần.
+- **Luồng:** nhập lô hàng tuần → tính chi phí cửa-đến-cửa, xác suất lỡ tàu, CO₂e → MILP phân bổ lô cho xe tải hoặc chuyến sà lan → validator kiểm tra R1–R7 → hiển thị bản đồ / bảng / Gantt / so sánh → xuất kế hoạch. OCR phiếu EIR cung cấp thời gian vận chuyển thực tế.
+- **Phạm vi:** container khô 20/40 ft, chiều xuất khẩu KCN → cảng; KCN Bắc Ninh, ICD Quế Võ, cảng Hải Phòng & Lạch Huyện; kế hoạch theo tuần; mùa khô / mùa lũ.
+- **Ngoài phạm vi:** GPS/IoT/real-time, đường sắt, hàng lạnh/rời, kết nối ePort, tự huấn luyện mô hình OCR.
+
+## 2. Chức năng
+P0 (bắt buộc): F1 danh mục · F2 nhập lô (form/Excel) · F3 OCR EIR có bước người xác nhận · F4 hòa vốn nhanh · F5 lập kế hoạch tuần (rẻ nhất/cân bằng/xanh nhất + β) · F6 kết quả (bản đồ, phân bổ, Gantt, xác suất lỡ tàu) · F7 so sánh với "toàn bộ xe tải" và "luật kinh nghiệm".
+P1 (chỉ làm khi P0 đạt): F8 khóa lô · F9 chia chi phí · F10 thống kê EIR · F11 dashboard CO₂e · F12 what-if · F13 xuất Excel/PDF. F14 có thể có. F15 ngoài phạm vi.
+
+## 3. Kiến trúc (chốt 15/10/2026)
+| Thành phần | Công nghệ | Thư mục | Owner |
+|---|---|---|---|
+| Backend chính | NestJS + TypeScript strict, REST `/api/v1`, Swagger, class-validator, Jest | `apps/backend` | TV5 |
+| Database | PostgreSQL 16 + PostGIS, Prisma | `apps/backend/prisma` | TV5 |
+| Frontend | React + TS + Vite, Leaflet | `apps/frontend` | TV6 |
+| Optimizer | Python 3.11, OR-Tools/PuLP, NumPy, pandas | `services/optimizer` | TV1 |
+| OCR | Python 3.11, OpenCV, PaddleOCR, VietOCR, pdfplumber | `services/ocr` | TV3 |
+| Dữ liệu | CSV có nguồn | `data/` | TV2 |
+| Tài liệu, SRS, UAT | Markdown | `docs/` | TV4 |
+
+Quy tắc kiến trúc:
+- Frontend **chỉ** gọi NestJS. Không gọi trực tiếp Python.
+- NestJS gọi Python qua HTTP nội bộ. FastAPI trong Python chỉ là adapter nội bộ, không phải backend.
+- Python service **không** truy cập DB; NestJS lấy dữ liệu, gửi sang, nhận kết quả và tự lưu.
+- Không thêm microservice, message broker, Kubernetes.
+
+## 4. Mô hình tối ưu (tóm tắt – chi tiết ở `docs/model/milp-spec.md`)
+Biến: `y_l` (lô l đi xe), `x_lj` (lô l đi chuyến j), `z_j` (mở chuyến j).
+Mục tiêu: min Σ n_l·c^R_l·y_l + Σ F_j·z_j + ΣΣ n_l·(c^B_lj + π_l·p_lj)·x_lj.
+R1 mỗi lô đúng 1 phương án · R2 sức chở theo mùa · R3 chỉ ghép lô–chuyến phù hợp · R4 loại p_lj > β · R5 số chuyến thuê nguyên tối đa · R6 lô bị khóa · R7 E ≤ ε.
+Monte Carlo 1.000 mẫu trước tối ưu, 10.000 mẫu sau. CO₂e theo GLEC v3.0 / ISO 14083.
+Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm ràng buộc; ≤120 lô trong ≤60 s; OCR ≤5 s/phiếu; số container đúng ≥95% trên ≥100 phiếu.
+
+## 5. Quy tắc dữ liệu (BẮT BUỘC)
+- **Không bao giờ bịa số liệu.** Mỗi con số phải có 1 dòng trong `data/source_registry.csv` với `source_url`, `accessed_at`, `quote` (câu nguyên văn chứa số) và `evidence_file`.
+- `status`: `real` (official) · `estimated` (company_web/article/derived) · `synthetic` (giả lập, phải ghi lý do).
+- Blog doanh nghiệp là nguồn thứ cấp → `confidence_level` tối đa `medium`.
+- Số liệu năm cũ phải ghi năm khi trình bày (ví dụ thời gian chờ cảng 12–20 h là số liệu 2023).
+- Đơn vị chuẩn: VND, h, km, TEU, kgCO2e. 20ft = 1 TEU, 40ft = 2 TEU. Phân biệt /container, /TEU, /trip.
+- Thời gian lưu UTC, hiển thị Asia/Ho_Chi_Minh.
+- Tôn trọng `robots.txt`. Các trang `*.bacninh.gov.vn` chặn bot → chỉ thu thủ công, không viết crawler.
+- Không commit dữ liệu cá nhân, biển số xe, tên khách hàng thật (Nghị định 13/2023/NĐ-CP).
+- EIR mô phỏng phải gắn nhãn `synthetic`.
+
+## 6. Quy trình làm việc
+- GitHub Flow: không push trực tiếp `main`. Branch: `feature|fix|test/<module>-<task>`, `docs/<task>`, `chore/<task>`.
+- Conventional Commits, scope: `backend|frontend|optimizer|ocr|data|docs|infra|ci`.
+- PR: ≥1 reviewer khác tác giả, CI xanh, squash merge.
+- Branch protection không cưỡng chế được (private repo, GitHub Free) → quy tắc là cam kết nhóm.
+- Không báo PASS cho bước chưa chạy thật. Bước chưa làm được ghi TODO.
+- Không làm thay phần của owner khác (ví dụ: không tự tạo Prisma domain models – TV5; không dựng 8 màn hình – TV6) trừ khi được giao.
+
+## 7. Lệnh thường dùng
+<!-- TODO: cập nhật sau khi scaffold chạy được -->
+- Backend: `cd apps/backend && npm run lint && npm run typecheck && npm test`
+- Frontend: `cd apps/frontend && npm run lint && npm run typecheck && npm run build`
+- Python: `cd services/<svc> && ruff check . && pytest`
+- Kiểm tra dữ liệu: lệnh `/check-data` (Claude Code) hoặc prompt trong `.claude/commands/check-data.md`
+
+## 8. Quyết định đã chốt (nhật ký)
+| Ngày | Quyết định |
+|---|---|
+| 15/10/2026 | Backend chính đổi từ FastAPI sang NestJS + TypeScript; Python chỉ làm optimizer và OCR |
+| 19/10/2026 | Không phỏng vấn, không xin báo giá doanh nghiệp. Dữ liệu chỉ từ nguồn công khai, bài báo và giả lập (phương án dự phòng mục 5.3 bản đề xuất) |
+| 19/10/2026 | Phí cao tốc: Nghị định 130/2024 chỉ áp dụng cao tốc do Nhà nước đầu tư; trạm BOT tra biểu phí riêng |
+| 19/10/2026 | Một người đảm nhận cả TV1 và TV2 |
+| (chờ chốt) | Phạm vi KCN: Bắc Ninh cũ (trước sáp nhập Bắc Giang), đề xuất 7 cụm: Quế Võ, Yên Phong, VSIP Bắc Ninh, Tiên Sơn, Đại Đồng–Hoàn Sơn, Thuận Thành, Gia Bình |
+
+## 9. Câu hỏi còn mở
+- Chọn solver chính: OR-Tools hay PuLP + CBC.
+- Văn bản gốc phí hạ tầng cảng Hải Phòng đang hiệu lực.
+- Cảng đích đại diện cho khu Đình Vũ.

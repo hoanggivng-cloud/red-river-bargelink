@@ -1,0 +1,2 @@
+node_id,latitude,longitude,location_description,coordinate_role,verification_status,source_provider,source_url,accessed_at,recorded_at,quote,evidence_file
+KCN004,21.202861,106.000222,"Vòng xuyến đường YP8, KCN Yên Phong giai đoạn 1.",ROAD_ACCESS_REFERENCE,PENDING,user_provided,,,2026-10-19T17:03:31Z,"node_id: KCN004; latitude: 21.202861; longitude: 106.000222; coordinate_role: ROAD_ACCESS_REFERENCE; Trạng thái: PENDING, chưa xác minh đây là cổng xe container.",data/collection/manual_coordinates_evidence.md

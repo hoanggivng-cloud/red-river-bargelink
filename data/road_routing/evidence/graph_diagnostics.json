@@ -1,0 +1,108 @@
+{
+  "strongly_connected_components": 2684,
+  "largest_scc_nodes": 604921,
+  "weakly_connected_components": 2304,
+  "largest_wcc_nodes": 605409,
+  "endpoints": {
+    "KCN001": {
+      "osm_node": 12952100235,
+      "snap_distance_m": 20.9103781916318,
+      "status": "SNAPPED",
+      "scc_rank": 0,
+      "scc_size": 604921,
+      "wcc_rank": 0,
+      "out_degree": 3,
+      "in_degree": 3
+    },
+    "KCN002": {
+      "osm_node": 5735201546,
+      "snap_distance_m": 85.54599125045502,
+      "status": "SNAPPED",
+      "scc_rank": 0,
+      "scc_size": 604921,
+      "wcc_rank": 0,
+      "out_degree": 1,
+      "in_degree": 1
+    },
+    "KCN003": {
+      "osm_node": 8334105042,
+      "snap_distance_m": 64.16258117364073,
+      "status": "SNAPPED",
+      "scc_rank": 0,
+      "scc_size": 604921,
+      "wcc_rank": 0,
+      "out_degree": 2,
+      "in_degree": 2
+    },
+    "KCN004": {
+      "osm_node": 5741871685,
+      "snap_distance_m": 10.564440314770309,
+      "status": "SNAPPED",
+      "scc_rank": 0,
+      "scc_size": 604921,
+      "wcc_rank": 0,
+      "out_degree": 3,
+      "in_degree": 3
+    },
+    "KCN005": {
+      "osm_node": 12921646585,
+      "snap_distance_m": 7.845312789435116,
+      "status": "SNAPPED",
+      "scc_rank": 0,
+      "scc_size": 604921,
+      "wcc_rank": 0,
+      "out_degree": 3,
+      "in_degree": 3
+    },
+    "KCN006": {
+      "osm_node": 13897989621,
+      "snap_distance_m": 13.563263193938216,
+      "status": "SNAPPED",
+      "scc_rank": 0,
+      "scc_size": 604921,
+      "wcc_rank": 0,
+      "out_degree": 3,
+      "in_degree": 3
+    },
+    "KCN007": {
+      "osm_node": 9719665694,
+      "snap_distance_m": 17.808833312606495,
+      "status": "SNAPPED",
+      "scc_rank": 0,
+      "scc_size": 604921,
+      "wcc_rank": 0,
+      "out_degree": 3,
+      "in_degree": 3
+    },
+    "KCN008": {
+      "osm_node": 13153213257,
+      "snap_distance_m": 98.20586592039645,
+      "status": "SNAPPED",
+      "scc_rank": 0,
+      "scc_size": 604921,
+      "wcc_rank": 0,
+      "out_degree": 4,
+      "in_degree": 4
+    },
+    "ICD001_GATE": {
+      "osm_node": 8341709989,
+      "snap_distance_m": 14.904265449951838,
+      "status": "SNAPPED",
+      "scc_rank": 0,
+      "scc_size": 604921,
+      "wcc_rank": 0,
+      "out_degree": 3,
+      "in_degree": 3
+    },
+    "PORT001_GATE": {
+      "osm_node": 8630371680,
+      "snap_distance_m": 85.22849788338044,
+      "status": "SNAPPED",
+      "scc_rank": 0,
+      "scc_size": 604921,
+      "wcc_rank": 0,
+      "out_degree": 2,
+      "in_degree": 1
+    }
+  }
+}

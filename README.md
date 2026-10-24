@@ -144,29 +144,6 @@ TODO kiểm chứng trên macOS/Linux: thay `Copy-Item` bằng `cp`, `Push-Locat
 
 Branch riêng → PR → ít nhất một reviewer khác tác giả → CI xanh → squash merge. Không push trực tiếp main sau bootstrap. Xem [CONTRIBUTING](CONTRIBUTING.md).
 
-## Lộ trình
-
-| Tuần | Gate | Trạng thái |
-|---|---|---|
-| W1 | Data feasibility | Đang dựng nền tảng; feasibility chờ TV2 xác nhận |
-| W2 | Foundation | TODO |
-| W3 | Core validity | TODO |
-| W4 | End-to-end MVP | TODO |
-| W5 | Core freeze, engine v1.0 tag | TODO |
-| W6 | Experiments: 30 tuần kịch bản | TODO |
-| W7 | Quality | TODO |
-| W8 | Handover | TODO |
-
-## Nhóm
-
-| TV | Vai trò | Sở hữu |
-|---|---|---|
-| TV1 | Trưởng nhóm, Repo Owner, Technical Lead | Kiến trúc, repo, CI, `services/optimizer` |
-| TV2 | Data & Logistics Research | `data/` |
-| TV3 | OCR / Document AI | `services/ocr` |
-| TV4 | BA / Project Coordinator / QA-UAT | `docs/requirements`, `docs/uat`, backlog |
-| TV5 | NestJS Backend / Prisma-PostGIS / DevOps | `apps/backend`, `docker-compose.yml` |
-| TV6 | Frontend / UI-UX | `apps/frontend` |
 
 ## Dữ liệu và giới hạn
 

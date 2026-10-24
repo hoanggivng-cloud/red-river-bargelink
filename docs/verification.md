@@ -1,5 +1,7 @@
 # Kiểm tra Foundation — 16/10/2026
 
+Đây là báo cáo bootstrap ban đầu. Kiểm tra tiếp nối có test integration/browser E2E lưu trong repo và typecheck Python: [báo cáo môi trường thật](foundation-live-verification.md).
+
 Máy dựng: Windows PowerShell, Node 24.15.0, npm 11.12.1, Python 3.11.17 (cài cục bộ trong workspace bằng uv), Docker Engine 29.1.2. Các venv/cache/công cụ tạm không đưa vào git. Chưa chạy CI trên GitHub vì chưa push.
 
 | Hạng mục | Lệnh | Kết quả | Ghi chú |

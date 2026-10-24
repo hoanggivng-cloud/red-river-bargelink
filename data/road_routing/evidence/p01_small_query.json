@@ -1,0 +1,5 @@
+{
+  "endpoint": "https://overpass.private.coffee/api/interpreter",
+  "query": "[out:json][timeout:10];way[highway](21.115,106.258,21.117,106.261);out count;",
+  "error": "HTTPSConnectionPool(host='overpass.private.coffee', port=443): Read timed out. (read timeout=15)"
+}

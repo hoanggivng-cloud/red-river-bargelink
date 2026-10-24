@@ -27,6 +27,7 @@ Copy-Item .env.example .env
 npm ci
 npm run lint
 npm run typecheck
+npm test
 npm run build
 # TODO: dev server
 npm run dev -- --host 0.0.0.0
@@ -40,6 +41,7 @@ py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
 .venv\Scripts\ruff.exe check .
 .venv\Scripts\ruff.exe format --check .
+.venv\Scripts\python.exe -m mypy
 .venv\Scripts\python.exe -m pytest
 # TODO: dev HTTP, optimizer 8001, OCR dùng 8002
 .venv\Scripts\python.exe -m uvicorn bargelink_optimizer.app:app --port 8001
@@ -50,11 +52,16 @@ python3.11 -m venv .venv
 .venv/bin/python -m pip install -e ".[dev]"
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
+.venv/bin/python -m mypy
 .venv/bin/python -m pytest
 # TODO: dev HTTP
 .venv/bin/python -m uvicorn bargelink_optimizer.app:app --port 8001
 ```
 OCR thay module bằng `bargelink_ocr.app:app`, port 8002. OCR nặng là extra opt-in `python -m pip install -e ".[dev,ocr]"`, chưa kiểm pipeline/model. Docker mặc định không cài extra; TODO bật bằng `docker compose build --build-arg INSTALL_OCR=true ocr`. Chạy Compose từ repo root theo README; init SQL chỉ chạy với volume DB mới. Không xóa volume để áp dụng migration.
+
+## Integration và browser E2E
+
+Khi stack Compose và migration sẵn sàng, từ `tests/` chạy `npm ci`, `npm run lint`, `npm run wait`, `npm test`. Backend local cần build để integration test nạp Prisma Client. Các test chỉ đọc DB, không reset/seed hoặc dừng container. Xem [hướng dẫn](tests/README.md) và [báo cáo thực tế](docs/foundation-live-verification.md). GitHub CI có job `foundation-live`; trạng thái hosted chưa được xác minh tới khi push/PR.
 
 ## GitHub Flow
 `main` ổn định, không push trực tiếp sau bootstrap. Branch: `feature/<module>-<task>`, `fix/<module>-<task>`, `docs/<task>`, `test/<module>-<task>`, `chore/<task>`; ví dụ `feature/optimizer-milp`.

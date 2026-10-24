@@ -71,6 +71,7 @@ red-river-bargelink/ (E:\DATTSM)
 │   │   ├── .gitkeep
 │   │   └── README.md
 │   ├── architecture.md
+│   ├── foundation-live-verification.md
 │   ├── labels.md
 │   ├── repository-tree.md
 │   └── verification.md
@@ -93,7 +94,16 @@ red-river-bargelink/ (E:\DATTSM)
 │       ├── src/
 │       └── tests/
 ├── tests/
-│   └── README.md
+│   ├── e2e/
+│   │   └── health.spec.cjs
+│   ├── integration/
+│   │   └── foundation.test.cjs
+│   ├── README.md
+│   ├── eslint.config.cjs
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── playwright.config.cjs
+│   └── wait-for-stack.cjs
 ├── .editorconfig
 ├── .env.example
 ├── .gitattributes
