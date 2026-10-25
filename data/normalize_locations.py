@@ -79,7 +79,8 @@ def area(value):
 
 
 def number_in_quote(value, quote, vietnamese_grouping=True):
-    for token in re.findall(r'\d+(?:[.,]\d+)*', quote):
+    pattern = r'\d+(?:[.,]\d+)*' if vietnamese_grouping else r'-?\d+(?:\.\d+)?'
+    for token in re.findall(pattern, quote):
         if vietnamese_grouping and re.fullmatch(r'\d{1,3}(?:\.\d{3})+', token):
             token = token.replace('.', '')
         try:
@@ -136,6 +137,70 @@ def inventory():
     files = [p for p in COLLECTION.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
     files.append(DATA / 'raw/kcn_bac_ninh_cu.csv')
     return {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
+
+
+def merge_manual(locations, manual, sources, catalog, gaps):
+    """User-authorized staging coordinates; no automatic gate promotion."""
+    by_id = {r['node_id']: r for r in locations}
+    seen = set()
+    for row in manual:
+        node = row['node_id']
+        if node in seen or node not in by_id:
+            raise ValueError('Duplicate/unknown manual node_id: ' + node)
+        seen.add(node)
+        validate_coordinates(row['latitude'], row['longitude'])
+        if not row['latitude'] or row['coordinate_role'] not in ('ROAD_ACCESS_REFERENCE', 'UNKNOWN') or row['verification_status'] not in ('PENDING', 'PENDING_COORDINATE_VERIFICATION'):
+            raise ValueError('Manual intake requires pending reference/unknown coordinates')
+        if row['source_url'] and not url_valid(row['source_url']):
+            raise ValueError('Invalid manual source URL')
+        host = urlparse(row['source_url']).hostname or ''
+        provider = row['source_provider']
+        if provider == 'user_provided' and row['source_url']:
+            raise ValueError('Specify map provider when supplying a URL')
+        if provider == 'openstreetmap' and not (host == 'openstreetmap.org' or host.endswith('.openstreetmap.org')):
+            raise ValueError('OSM provider/URL mismatch')
+        if provider == 'google_maps' and not (host in ('maps.app.goo.gl', 'maps.google.com', 'www.google.com', 'google.com') or host.endswith('.google.com')):
+            raise ValueError('Google Maps provider/URL mismatch')
+        if provider not in ('user_provided', 'openstreetmap', 'google_maps', 'other'):
+            raise ValueError('Unknown manual source provider')
+        utc(row['recorded_at'])
+        if row['accessed_at']:
+            utc(row['accessed_at'])
+        evidence = text(safe_evidence(row['evidence_file']).read_text(encoding='utf-8'))
+        if not row['quote'] or text(row['quote']) not in evidence:
+            raise ValueError('Manual quote absent in saved evidence')
+        target = by_id[node]
+        if target['latitude'] or target['longitude'] or target['representative_gate']:
+            raise ValueError('Manual intake cannot overwrite existing coordinate/gate')
+        states = json.loads(target['field_verification'])
+        refs = json.loads(target['source_ids'])
+        for field in ('latitude', 'longitude'):
+            if not number_in_quote(row[field], row['quote'], vietnamese_grouping=False):
+                raise ValueError('Manual coordinate not present in quote')
+            sid = f'MANUAL_{node}_{field}'
+            param = f'MANUAL.{node}.{field}'
+            target[field] = row[field]
+            states[field] = row['verification_status']
+            refs[field] = [sid]
+            catalog.append(dict(param_id=param, name=field, node_id=node, unit='degree', data_type='decimal', priority='P0', owner='TV2'))
+            sources.append(dict(source_id=sid, param_id=param, node_id=node, field=field, value=row[field],
+                min='', mode='', max='', unit='degree', source_url=row['source_url'], accessed_at=row['accessed_at'],
+                published_at='', effective_at='', quote=row['quote'], evidence_file=row['evidence_file'],
+                source_type='derived', status='estimated', confidence_level='low', owner='TV2',
+                note=f"{row['verification_status']}; user-provided manual coordinate; provider={provider}; recorded_at={row['recorded_at']}; source URL/access time may be missing; not a verified gate"))
+        target['coordinate_role'] = row['coordinate_role']
+        target['logistics_ready'] = 'false'
+        target['field_verification'] = json.dumps(states, ensure_ascii=False, sort_keys=True)
+        target['source_ids'] = json.dumps(refs, ensure_ascii=False, sort_keys=True)
+        target['note'] += f" Manual {row['verification_status']} {row['coordinate_role']}: " + text(row['location_description']) + '; nguồn bản đồ chưa xác minh.'
+        for field in ('latitude', 'longitude'):
+            for gap in gaps:
+                if gap['node_id'] == node and gap['field'] == field:
+                    gap['reason'] = 'Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng'
+        for field in ('coordinate_source_url', 'coordinate_accessed_at'):
+            if not row['source_url' if field == 'coordinate_source_url' else 'accessed_at']:
+                gaps.append(dict(gap_id=f'MANUAL_GAP_{node}_{field}', node_id=node, field=field,
+                    reason='Người dùng chưa cung cấp', action='Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng', status='OPEN'))
 
 
 def build():
@@ -262,6 +327,9 @@ def build():
         source_url=icd['source_url'], accessed_at=icd['accessed_at'], published_at='', effective_at='',
         quote=icd_quote, evidence_file=icd['evidence_file'], source_type='official', status='real',
         confidence_level='medium', owner='TV2', note='Chỉ là số liệu được bài nguồn nhắc tới; chưa xác minh ICD hiện hữu hoặc đồng nhất với ICD Quế Võ. Không đưa vào locations.'))
+    manual_path = COLLECTION / 'manual_coordinates.csv'
+    manual = read_csv(manual_path) if manual_path.exists() else []
+    merge_manual(locations, manual, sources, catalog, gaps)
     reviews_path = DATA / 'validation/osm_reviews.csv'
     reviews = read_csv(reviews_path) if reviews_path.exists() else []
     if len({r['node_id'] for r in reviews}) != len(reviews):
@@ -288,7 +356,8 @@ def build():
         complete_fields={f: sum(bool(r['name' if f == 'kcn_name' else f]) for r in locations) for f in FIELDS},
         gaps=len(gaps), legacy_rows=len(legacy), legacy_unique_excerpts=len({r['raw_excerpt'] for r in legacy}),
         duplicate_raw_ids=len(raw)-len({r['node_id'] for r in raw}), original_crawl_errors=report['errors'],
-        valid_osm_reviews=len(reviews), observations=observations)
+        valid_osm_reviews=len(reviews), manual_coordinates=len(manual),
+        manual_source_gaps=sum(not r['source_url'] or not r['accessed_at'] for r in manual), observations=observations)
     return locations, sources, catalog, gaps, candidates, osm_queue, summary
 
 
@@ -302,7 +371,7 @@ def quality_markdown(summary, locations):
         '| Trường | Có nguồn đối chiếu | Thiếu/chờ |', '|---|---:|---:|']
     for field, count in summary['complete_fields'].items():
         lines.append(f'| {field} | {count} | {8-count} |')
-    lines += ['', 'Tọa độ và representative_gate thiếu ở cả 8 bản ghi; ngày hiệu lực thiếu ở cả 8. Ô thiếu để rỗng, không thay bằng 0. Không thêm cước phí, lịch chuyến, năng lực hay khoảng cách tuyến.', '',
+    lines += ['', f"Tọa độ thủ công PENDING: {summary['manual_coordinates']}; thiếu cặp tọa độ: {8-summary['manual_coordinates']}; cổng logistics chưa xác minh: 8. Ngày hiệu lực thiếu ở cả 8. Không thêm cước phí, lịch chuyến, năng lực hay khoảng cách tuyến.", '',
         'Giai đoạn địa lý tiếp theo: xem [geospatial_data_quality_report.md](geospatial_data_quality_report.md); nodes_pending.csv tách khỏi nodes.csv chính thức. Báo cáo này giữ phạm vi chuẩn hóa ban đầu.', '',
         '## Dữ liệu nghi ngờ và hành động', '',
         '| ID | Tên | Vấn đề diện tích / rà soát |', '|---|---|---|']
@@ -320,7 +389,7 @@ def quality_markdown(summary, locations):
         '- Quy định AGENTS.md hiện cấm crawler trên *.bacninh.gov.vn; snapshot cũ chưa có bằng chứng robots.txt. Không chạy lại crawler; nguồn bổ sung phải thu thủ công.', '',
         '## ICD, terminal và OSM', '',
         '4 ứng viên trong icd_terminal_validation_queue.csv: ICD Quế Võ, terminal đại diện Đình Vũ chưa chọn, terminal Lạch Huyện chưa chọn, và ICD được nhắc trong bài KCN Quế Võ chưa định danh. Đây là đầu việc xác minh, không phải 4 địa điểm đã xác nhận. Không hợp nhất hai ứng viên ICD.', '',
-        'osm_lookup_queue.csv gồm 8 KCN chờ tra cổng và 4 ứng viên chờ định danh. validation/osm_review_template.csv là mẫu đầu vào; sao chép thành osm_reviews.csv, điền bằng chứng và duyệt thủ công. Pipeline kiểm tra cặp tọa độ, phạm vi, URL/id OSM, quote chứa tọa độ và reviewer; centroid không được chấp nhận. Chưa tra OSM, chưa tích hợp tọa độ vào locations.csv.', '',
+        'osm_lookup_queue.csv gồm 8 KCN chờ tra cổng và 4 ứng viên chờ định danh. Tọa độ thủ công mang trạng thái PENDING_COORDINATE_VERIFICATION trong field_verification. KCN004 là ROAD_ACCESS_REFERENCE; 7 điểm còn lại UNKNOWN, không phải điểm OSM hay cổng đã duyệt. validation/osm_review_template.csv vẫn là luồng duyệt cổng riêng; không dùng điểm tham chiếu để thay thế review.', '',
         '## /check-data (thực hiện chỉ đọc sau sinh dữ liệu)', '',
         '| Nhóm | Kết quả | Chi tiết |', '|---|---|---|',
         '| A – cấu trúc Role 2 | PASS | 8 ID duy nhất, UTF-8, đúng schema locations; registry/catalog có khóa duy nhất |',
@@ -328,13 +397,14 @@ def quality_markdown(summary, locations):
         '| B – metadata/đơn vị | PASS | official→real; ha, text; UTC; source param_id có catalog; không min/mode/max giả |',
         '| B – tọa độ | WARN | Chưa có 8 cặp tọa độ; không đánh PASS vị trí chưa xác minh |',
         '| B – routes FK | TODO | Không có nodes.csv/routes.csv; chưa kiểm tra quan hệ tuyến |',
-        '| C – truy vết Role 2 | PASS | Quote khớp snapshot; hash đủ 9 request; diện tích khớp quote; mọi nguồn có URL, UTC, evidence_file |',
+        '| C – truy vết nguồn crawler | PASS | Quote khớp snapshot; hash đủ 9 request; diện tích khớp quote; các nguồn crawler có URL, UTC, evidence_file |',
+        '| C – tọa độ thủ công | ' + ('FAIL' if summary['manual_source_gaps'] else 'PASS') + ' | ' + str(summary['manual_source_gaps']) + ' điểm chưa có URL/thời gian truy cập; chỉ lưu PENDING theo yêu cầu, không coi là nguồn xác minh |',
         '| C – hiệu lực | WARN | published_at/effective_at chưa xác định; số liệu có mốc lịch sử trong quote, không đại diện hiện trạng |',
         '| D – P0 có trong catalog hiện tại | PASS | Mỗi tham số đã điền có nguồn official; catalog không bao phủ P0 toàn dự án |',
         '| D – độ phủ logistics | WARN | Thiếu địa chỉ, diện tích, trạng thái, cổng; ghi đủ data_gaps.csv |', '',
         'Các kiểm tra số âm, tỷ lệ, synthetic seed: N/A ở bộ dữ liệu này, không có các tham số đó. Không khai báo published_at trước 2025 vì chưa xác định ngày công bố; các mốc lịch sử trong nội dung cần rà soát thủ công.', '',
         '**Gate W1 toàn dự án: CHƯA ĐẠT** do thiếu nodes/routes và dữ liệu logistics. Bộ danh mục KCN có thể review riêng; không dùng để chạy tuyến tối ưu hay hiển thị cổng đã xác minh.', '',
-        f"Registry: {summary['sources']} trích dẫn cho {summary['parameters']} tham số (29 trường KCN và 1 số liệu ICD được nhắc tới, chưa định danh); gaps: {summary['gaps']} đầu việc. manifest locations_normalization_manifest.json lưu hash mọi tệp collection (trừ cache Python) và raw đầu vào để kiểm chứng không bị sửa.", '',
+        f"Registry chuẩn hóa: {summary['sources']} trích dẫn cho {summary['parameters']} tham số, gồm 29 trường KCN, 1 số liệu ICD chưa định danh và tọa độ thủ công PENDING; gaps: {summary['gaps']} đầu việc. Namespace GEO được giữ riêng. manifest locations_normalization_manifest.json lưu hash mọi tệp collection (trừ cache Python) và raw đầu vào để kiểm chứng không bị sửa.", '',
         'Chạy lại: `python data/normalize_locations.py`. Chỉ kiểm tra, không ghi: `python data/normalize_locations.py --check`. Kiểm thử: `python -m unittest discover -s data/tests -p "test_*.py"`.']
     return '\n'.join(lines) + '\n'
 
@@ -348,9 +418,9 @@ def main():
         (DATA / 'param_catalog.csv', catalog), (DATA / 'data_gaps.csv', gaps),
         (PROCESSED / 'icd_terminal_validation_queue.csv', candidates), (PROCESSED / 'osm_lookup_queue.csv', queue)]
     # Other data stages own their GEO_* namespace; rerunning normalization preserves it.
-    extensions = {DATA / 'source_registry.csv': ('source_id', 'GEO_'),
-                  DATA / 'param_catalog.csv': ('param_id', 'GEO.'),
-                  DATA / 'data_gaps.csv': ('gap_id', 'GEO_')}
+    extensions = {DATA / 'source_registry.csv': ('source_id', ('GEO_', 'ROAD_')),
+                  DATA / 'param_catalog.csv': ('param_id', ('GEO.', 'ROAD.')),
+                  DATA / 'data_gaps.csv': ('gap_id', ('GEO_', 'ROAD_'))}
     for i, (path, rows) in enumerate(outputs):
         if path in extensions and path.exists():
             field, prefix = extensions[path]
