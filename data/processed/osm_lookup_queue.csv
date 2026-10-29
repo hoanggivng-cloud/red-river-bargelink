@@ -1,0 +1,13 @@
+﻿node_id,name,search_query,status,required_role,action,osm_url
+KCN001,KCN Quế Võ,"KCN Quế Võ, Bắc Ninh, Vietnam",PENDING_SEPARATE_OSM_LOOKUP,logistics_gate,"Lưu boundary riêng; xác minh entrance/cổng xe tải, không dùng centroid",
+KCN002,KCN Quế Võ II,"KCN Quế Võ II, Bắc Ninh, Vietnam",PENDING_SEPARATE_OSM_LOOKUP,logistics_gate,"Lưu boundary riêng; xác minh entrance/cổng xe tải, không dùng centroid",
+KCN003,KCN Quế Võ III,"KCN Quế Võ III, Bắc Ninh, Vietnam",PENDING_SEPARATE_OSM_LOOKUP,logistics_gate,"Lưu boundary riêng; xác minh entrance/cổng xe tải, không dùng centroid",
+KCN004,KCN Yên Phong,"KCN Yên Phong, Bắc Ninh, Vietnam",PENDING_SEPARATE_OSM_LOOKUP,logistics_gate,"Lưu boundary riêng; xác minh entrance/cổng xe tải, không dùng centroid",
+KCN005,KCN Yên Phong II,"KCN Yên Phong II, Bắc Ninh, Vietnam",PENDING_SEPARATE_OSM_LOOKUP,logistics_gate,"Lưu boundary riêng; xác minh entrance/cổng xe tải, không dùng centroid",
+KCN006,KCN Tiên Sơn,"KCN Tiên Sơn, Bắc Ninh, Vietnam",PENDING_SEPARATE_OSM_LOOKUP,logistics_gate,"Lưu boundary riêng; xác minh entrance/cổng xe tải, không dùng centroid",
+KCN007,KCN Đại Đồng - Hoàn Sơn,"KCN Đại Đồng - Hoàn Sơn, Bắc Ninh, Vietnam",PENDING_SEPARATE_OSM_LOOKUP,logistics_gate,"Lưu boundary riêng; xác minh entrance/cổng xe tải, không dùng centroid",
+KCN008,KCN Nam Sơn - Hạp Lĩnh,"KCN Nam Sơn - Hạp Lĩnh, Bắc Ninh, Vietnam",PENDING_SEPARATE_OSM_LOOKUP,logistics_gate,"Lưu boundary riêng; xác minh entrance/cổng xe tải, không dùng centroid",
+CAND_ICD_QUE_VO,ICD Quế Võ,,RESOLVE_IDENTITY_FIRST,logistics_gate,"Xác minh tên pháp lý, đơn vị vận hành và vị trí; chưa đồng nhất với ICD trong bài KCN",
+CAND_TERMINAL_DINH_VU,Terminal đại diện khu Đình Vũ – chưa chọn,,RESOLVE_IDENTITY_FIRST,logistics_gate,"Chọn terminal cụ thể, xác minh tiếp nhận sà lan/container và cổng",
+CAND_TERMINAL_LACH_HUYEN,Terminal Lạch Huyện – chưa chọn,,RESOLVE_IDENTITY_FIRST,logistics_gate,Xác định terminal/đơn vị vận hành; không dùng tâm khu cảng,
+CAND_ICD_KCN_QUE_VO,ICD được nhắc trong bài KCN Quế Võ – chưa định danh,,RESOLVE_IDENTITY_FIRST,logistics_gate,"Kiểm tra hiện hữu, tên pháp lý; chưa có bằng chứng cùng ICD Quế Võ",

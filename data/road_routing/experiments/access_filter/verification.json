@@ -1,0 +1,11 @@
+{
+  "serialized_graph_equals_original_minus_excluded": true,
+  "graph_record_digest": "00d8207605f5d7f4713670cf6f071965db30d82378a2114b1b4569d737fcba00",
+  "graph_counts": {
+    "nodes": 612279,
+    "edges": 1418867
+  },
+  "original_inputs_still_unchanged": true,
+  "all_fixed_snaps_are_nearest": true,
+  "all_baselines_match": true
+}

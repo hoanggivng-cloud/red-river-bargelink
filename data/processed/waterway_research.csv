@@ -1,0 +1,2 @@
+﻿research_id,origin_id,dest_id,waterway_distance_km,waterway_duration,barge_schedule,operational_status,note
+WATERWAY_ICD001_BERTH_PORT001_BERTH,ICD001_BERTH,PORT001_BERTH,,,,PENDING_VERIFICATION,"No exact current-route evidence established; no river geometry, straight-line fallback, cost or schedule generated"
