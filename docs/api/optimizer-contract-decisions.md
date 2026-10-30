@@ -3,7 +3,7 @@
 - **Nguồn câu hỏi:** TV1 → TV5, ngày 25/10/2026
 - **Người phản hồi:** TV5 (Backend)
 - **Tài liệu chính thức:** `docs/api/optimizer-contract.md` (hiện DRAFT v0.1)
-- **Issue theo dõi:** #<số issue cha>
+- **Issue theo dõi:** #3
 - **Trạng thái tài liệu:** TV5 đề xuất, chờ TV1 xác nhận. Chưa mục nào là "đã chốt".
 
 ## Quy ước trạng thái
@@ -107,7 +107,7 @@ Quyết định kỹ thuật cuối cùng thuộc TV1. TV4 xác nhận nghiệp 
 - [ ] TV2: danh mục COMMON và ranh giới mùa
 - [ ] TV1: D5, D12
 - [ ] TV4: D6, cột π, nhãn dữ liệu mô phỏng
-- [ ] TV1 + TV5 cập nhật `docs/api/optimizer-contract.md` lên v0.2 (PR gắn `Closes #<số issue cha>`)
+- [ ] TV1 + TV5 cập nhật `docs/api/optimizer-contract.md` lên v0.2 (PR gắn `Closes #3`)
 - [ ] TV1 thêm route `POST /v1/breakeven` và test HTTP
 - [ ] TV5 thêm DTO và `POST /api/v1/hoa-von` (dùng mock optimizer trước)
 
