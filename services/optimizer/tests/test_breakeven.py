@@ -16,6 +16,7 @@ from bargelink_optimizer.breakeven import (
     Status,
     barge_trips_required,
     calculate_breakeven,
+    half_up,
     min_breakeven_containers,
     parse_input,
 )
@@ -44,6 +45,16 @@ def run(raw: dict[str, Any]) -> dict[str, Any]:
     return calculate_breakeven(parse_input(raw), allow_synthetic=True).to_dict()
 
 
+RATIO_FIELDS = {"breakeven_containers_continuous", "max_miss_probability_for_breakeven"}
+
+
+def value(got: dict[str, Any], key: str) -> Any:
+    """Fixture ratios are the exact "a/b" string; the response wraps them."""
+    if key in RATIO_FIELDS and got[key] is not None:
+        return got[key]["ratio"]
+    return got[key]
+
+
 def test_fixture_is_labelled_test_data() -> None:
     assert FIXTURE["fixture_status"] == "synthetic"
     assert "SYNTHETIC TEST DATA" in FIXTURE["TEST_DATA"]
@@ -58,8 +69,8 @@ def test_fixture_is_labelled_test_data() -> None:
 )
 def test_manual_calculation(case: dict[str, Any]) -> None:
     got = run(build(case))
-    for key, value in case["expected"].items():
-        assert got[key] == value, f"{case['case_id']}.{key}"
+    for key, expected in case["expected"].items():
+        assert value(got, key) == expected, f"{case['case_id']}.{key}"
     assert got["data_status"] == "synthetic"
 
 
@@ -176,14 +187,124 @@ def test_mixed_lot_has_no_single_type_breakeven() -> None:
     assert any("mixed" in note for note in res.notes)
 
 
-def test_exact_arithmetic_with_decimal_strings() -> None:
-    case = {
-        "item_patch": {
-            "M_DRAYAGE": {"amount_vnd": "0.1"},
-            "M_ICD_HANDLING": {"amount_vnd": "0.2"},
-        }
+def _line_sum(got: dict[str, Any], scope: str) -> int:
+    return sum(r["line_total_vnd"] for r in got["breakdown"] if r["scope"] == scope)
+
+
+@pytest.mark.parametrize("n20,n40", [(0, n) for n in range(1, 41)] + [(7, 9), (10, 10)])
+def test_totals_are_sums_of_rounded_breakdown_lines(n20: int, n40: int) -> None:
+    case = next(c for c in CASES if c["case_id"] == "C7")
+    raw = build(case)
+    raw["containers"] = {"20FT": n20, "40FT": n40}
+    if n20 == 0:
+        raw = build({"input_patch": {"containers": {"40FT": n40}}})
+    got = run(raw)
+    common = _line_sum(got, "COMMON")
+    assert got["common_cost_vnd"] == common
+    assert got["road_cost_vnd"] == _line_sum(got, "ROAD") + common
+    assert got["multimodal_cost_vnd"] == _line_sum(got, "MULTIMODAL") + common
+    assert got["delta_vnd"] == got["road_cost_vnd"] - got["multimodal_cost_vnd"]
+    ids = [r["item_id"] for r in got["breakdown"]]
+    assert ids == [i["item_id"] for i in raw["cost_items"]] + ["risk_expected_penalty"]
+
+
+@pytest.mark.parametrize("n,unit,line", [(1, 1, 1), (3, 1, 2), (4, 1, 2)])
+def test_risk_line_rounds_half_up_per_line(n: int, unit: int, line: int) -> None:
+    risk = dict(FIXTURE["base"]["risk"], miss_probability="0.000001")
+    risk["penalty_vnd_per_container"] = 500000  # 0.5 VND per container
+    got = run(build({"input_patch": {"containers": {"40FT": n}, "risk": risk}}))
+    row = got["breakdown"][-1]
+    assert row["item_id"] == "risk_expected_penalty"
+    assert (row["quantity"], row["unit_amount_vnd"], row["line_total_vnd"]) == (
+        n,
+        unit,
+        line,
+    )
+    assert got["multimodal_cost_vnd"] == _line_sum(got, "MULTIMODAL") + _line_sum(
+        got, "COMMON"
+    )
+
+
+def test_not_summed_items_have_zero_lines() -> None:
+    got = run(build({}))
+    rows = {r["item_id"]: r for r in got["breakdown"]}
+    for item_id in ("R_EXPRESSWAY", "R_PORT_INFRA", "M_DISCHARGE", "M_PORT_INFRA"):
+        assert rows[item_id]["unit_amount_vnd"] is None
+        assert rows[item_id]["line_total_vnd"] == 0
+
+
+def test_capacity_infeasible_breakdown_has_no_multimodal_lines() -> None:
+    case = next(c for c in CASES if c["case_id"] == "X3")
+    got = run(build(case))
+    assert {r["scope"] for r in got["breakdown"]} == {"ROAD", "COMMON"}
+    assert got["road_cost_vnd"] == _line_sum(got, "ROAD") + _line_sum(got, "COMMON")
+
+
+def test_ratio_decimal_is_six_digit_half_up() -> None:
+    got = run(build({"input_patch": {"containers": {"40FT": 10}}}))
+    assert got["breakeven_containers_continuous"] == {
+        "ratio": "50/3",
+        "ratio_decimal": "16.666667",
     }
-    res = calculate_breakeven(parse_input(build(case)), allow_synthetic=True)
-    # 20 containers * (0.1 + 0.2) must be exactly 6, not 6.000000000000001.
-    variable = res.multimodal_cost_vnd - 20 * (1000000 + 500000) - 30000000 - 40000000  # type: ignore[operator]
-    assert variable == Fraction(6)
+    assert got["max_miss_probability_for_breakeven"] == {
+        "ratio": "-7/100",
+        "ratio_decimal": "-0.07",
+    }
+
+
+@pytest.mark.parametrize(
+    "x,expected",
+    [("1/2", 1), ("-1/2", -1), ("3/2", 2), ("-3/2", -2), ("49/100", 0), ("0", 0)],
+)
+def test_half_up_is_away_from_zero(x: str, expected: int) -> None:
+    assert half_up(Fraction(x)) == expected
+
+
+def test_synthetic_needs_request_flag_as_well_as_server_permission() -> None:
+    raw = build({"input_patch": {"allow_synthetic": False}})
+    with pytest.raises(BreakevenInputError) as err:
+        calculate_breakeven(parse_input(raw), allow_synthetic=True)
+    assert err.value.code == "SYNTHETIC_NOT_ALLOWED"
+    assert err.value.details == {"allow_synthetic": False, "data_status": "synthetic"}
+
+
+def test_real_data_needs_no_synthetic_permission() -> None:
+    raw = build({})
+    raw["allow_synthetic"] = False
+    raw["capacity_status"] = "real"
+    raw["risk"] = dict(raw["risk"], status="real")
+    for item in raw["cost_items"]:
+        item["status"] = "real"
+    got = calculate_breakeven(parse_input(raw)).to_dict()
+    assert got["data_status"] == "real"
+    assert got["request_id"] == raw["request_id"]
+
+
+def test_error_details_point_at_the_field() -> None:
+    raw = build({"item_patch": {"M_DRAYAGE": {"amount_vnd": 1500000.5}}})
+    with pytest.raises(BreakevenInputError) as err:
+        run(raw)
+    assert err.value.details == {
+        "field": "cost_items[3].amount_vnd",
+        "reason": "amount_vnd must be a JSON integer",
+    }
+
+
+def test_version_is_checked_before_unknown_fields() -> None:
+    raw = build({"input_patch": {"contract_version": "f4.2", "new_field": 1}})
+    with pytest.raises(BreakevenInputError) as err:
+        run(raw)
+    assert err.value.code == "UNSUPPORTED_VERSION"
+    assert err.value.details == {
+        "received_version": "f4.2",
+        "supported_versions": ["f4.1"],
+    }
+
+
+def test_cost_item_limit() -> None:
+    raw = build({})
+    raw["cost_items"] = raw["cost_items"] * 21  # 210 items
+    with pytest.raises(BreakevenInputError) as err:
+        run(raw)
+    assert err.value.code == "INVALID_INPUT"
+    assert err.value.details["field"] == "cost_items"
