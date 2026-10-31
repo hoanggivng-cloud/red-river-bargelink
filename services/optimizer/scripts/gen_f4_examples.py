@@ -39,6 +39,7 @@ EXAMPLES: list[tuple[str, str, dict[str, Any], int]] = [
     ("fractional-amount", "X8", {}, 422),
     ("unsupported-version", "C2", {"contract_version": "f9.9"}, 422),
     ("synthetic-blocked", "C2", {"allow_synthetic": False}, 422),
+    ("port-infra-discount", "P1", {}, 200),
 ]
 
 

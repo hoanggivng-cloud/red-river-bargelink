@@ -92,11 +92,13 @@ Danh mục `cost_code` cố định theo `scope`:
 | MULTIMODAL | `truck_kcn_icd`, `lift_icd`, `barge_freight`, `barge_discharge_port`, `port_infra_fee` | — |
 | COMMON | — | `terminal_handling` |
 
-Cặp (`scope`, `cost_code`) ngoài bảng → 422 `INVALID_INPUT`. Một `cost_code` có thể có nhiều item (ví dụ `barge_freight` gồm cước `PER_TEU` và phí chuyến `PER_TRIP`; cước xe riêng `"20"` và `"40"`).
+Cặp (`scope`, `cost_code`) ngoài bảng → 422 `INVALID_INPUT`. Một `cost_code` có thể có nhiều item (ví dụ cước xe riêng `"20"` và `"40"`). Phí chuyến sà lan dedicated khai với `cost_code = barge_freight`, `basis = PER_TRIP`; cước sà lan theo TEU là `barge_freight`, `basis = PER_TEU`.
 
 Khoản bắt buộc kiểm theo (`scope`, `cost_code`) và phải phủ mọi loại container có trong lô: với mỗi loại có số lượng > 0, phải có item cùng `scope`, `cost_code` với `applies_to` là loại đó hoặc `"ALL"`, ở bất kỳ `applicability` nào. Thiếu → `status = INSUFFICIENT_DATA`, `missing_inputs` có `cost_items[<scope>.<cost_code>.<20|40>]`. Khoản `APPLIES` có `amount_vnd = null` → INSUFFICIENT_DATA, `missing_inputs` có `cost_items[<item_id>].amount_vnd`.
 
 Tính trùng: hai item cùng `scope`, `cost_code` có `applies_to` giao nhau (`"ALL"` giao mọi loại) → 422 `DUPLICATE_COST_ITEM` nếu một trong hai không phải `APPLIES`, hoặc cả hai `APPLIES` cùng `basis`.
+
+Dữ liệu thật: port_infra_fee không được NOT_APPLICABLE ở cả ROAD và MULTIMODAL; MULTIMODAL áp dụng mức giảm 50% theo NQ 21/2022 HĐND Hải Phòng.
 
 Kiểm tra nguồn và hiệu lực: NestJS kiểm `valid_from` và `source_id` khi chọn phí từ DB và chỉ đưa vào request phí đã qua kiểm tra; khoản bắt buộc không có phí hợp lệ được gửi `amount_vnd = null`. Python chỉ kiểm cấu trúc, không truy vấn nguồn. `valid_from` không thuộc body.
 
@@ -160,7 +162,7 @@ Error body: `contract_version` (`"f4.1"`), `request_id` (chuỗi nhận được
 | 502 | NestJS | `OPTIMIZER_UNAVAILABLE` | — | Lỗi kết nối sau 1 lần retry |
 | 504 | NestJS | `OPTIMIZER_TIMEOUT` | — | Quá 10 giây; không retry |
 
-Thứ tự kiểm tại Python: kích thước body và JSON object → version → trường lạ, kiểu, giới hạn, unit, danh mục, applicability, trùng → synthetic guard → khoản bắt buộc và giá trị null → tính toán.
+Thứ tự kiểm tại Python: kích thước body và JSON object → version → trường lạ, kiểu, giới hạn, unit, danh mục, applicability, trùng → synthetic guard → khoản bắt buộc và giá trị null → tính toán. Version được kiểm trước trường lạ, nên body của version khác luôn nhận `UNSUPPORTED_VERSION`.
 
 ### 8. Synthetic
 
@@ -193,6 +195,7 @@ File tại `docs/api/examples/f4/<case>.request.json` và `<case>.response.json`
 | fractional-amount | X8 | 422 | `INVALID_INPUT`, `amount_vnd = 1500000.5` |
 | unsupported-version | C2, `contract_version = "f9.9"` | 422 | `UNSUPPORTED_VERSION` |
 | synthetic-blocked | C2, `allow_synthetic = false` | 422 | `SYNTHETIC_NOT_ALLOWED` |
+| port-infra-discount | P1 | 200 | OK, MULTIMODAL; `R_PORT_INFRA` = 250 000 VND/container, `M_PORT_INFRA` = 125 000 (giảm 50%), số synthetic |
 
 Success examples giả định cả hai env synthetic đã bật.
 

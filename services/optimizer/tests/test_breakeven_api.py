@@ -28,7 +28,7 @@ def post(body: bytes) -> Any:
 
 
 def test_every_example_has_a_response() -> None:
-    assert len(CASES) == 9
+    assert len(CASES) == 10
     for case in CASES:
         assert (EXAMPLES / f"{case}.response.json").is_file(), case
 

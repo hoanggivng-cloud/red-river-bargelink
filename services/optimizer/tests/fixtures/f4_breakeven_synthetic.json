@@ -1027,6 +1027,32 @@
         "allow_synthetic": "true"
       },
       "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "P1",
+      "title": "Port infrastructure fee: ROAD 250000/container, MULTIMODAL 50% (125000) - synthetic amounts",
+      "item_patch": {
+        "R_PORT_INFRA": {
+          "applicability": "APPLIES",
+          "amount_vnd": 250000
+        },
+        "M_PORT_INFRA": {
+          "applicability": "APPLIES",
+          "amount_vnd": 125000
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "MULTIMODAL",
+        "road_cost_vnd": 165000000,
+        "multimodal_cost_vnd": 156500000,
+        "common_cost_vnd": 40000000,
+        "delta_vnd": 8500000,
+        "unit_margin_vnd_per_container": 1925000,
+        "breakeven_containers_continuous": "1200/77",
+        "breakeven_min_containers": 16,
+        "max_miss_probability_for_breakeven": "37/400"
+      }
     }
   ]
 }
