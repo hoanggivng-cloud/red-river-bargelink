@@ -1,0 +1,23 @@
+{
+  "container_number": "NBZU3359561",
+  "data_label": "synthetic",
+  "defect": "none",
+  "event_time_local": "19/11/2026 14:14",
+  "event_time_utc": "2026-11-19T07:14:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "ICD001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 270,
+  "pair_group": "PG-20261114-0053",
+  "placeholder_travel_hours": 25.9,
+  "receipt_no": "SYN-000106",
+  "sample_id": "SYN-20261114-0106",
+  "size_type_code": "22G1",
+  "source_kind": "pdf_scan",
+  "teu": 1,
+  "transaction_type": "GATE_OUT",
+  "vehicle_mode": "truck",
+  "vehicle_name": "SYN-4316"
+}

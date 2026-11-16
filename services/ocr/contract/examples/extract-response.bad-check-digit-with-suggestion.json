@@ -1,0 +1,60 @@
+{
+  "contract_version": "0.2-proposed",
+  "file_id": "file-0002",
+  "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "source_kind": "image",
+  "page_count": 1,
+  "engine": {
+    "name": "paddleocr",
+    "version": "3.0"
+  },
+  "timings_ms": {
+    "total": 2310.0,
+    "preprocess": 180.0,
+    "ocr": 2050.0
+  },
+  "synthetic_marker_detected": true,
+  "records": [
+    {
+      "page": 1,
+      "status": "pending",
+      "extracted_fields": {
+        "container_number": "CSQU3O54383",
+        "size_type_code": "42G1",
+        "teu": 2,
+        "issuer_code": "PORT001",
+        "transaction_type": "GATE_IN",
+        "event_time_utc": "2026-10-12T09:10:00Z",
+        "event_time_raw": "12/10/2026 16:10",
+        "vehicle_mode": "truck"
+      },
+      "confidence_by_field": {
+        "container_number": 0.62,
+        "size_type_code": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "validation_errors": [
+        {
+          "field": "container_number",
+          "code": "ISO6346_SYNTAX",
+          "message": "Số container sai cú pháp ISO 6346 (3 chữ + U/J/Z + 7 số).",
+          "blocking": true
+        }
+      ],
+      "suggestions": [
+        {
+          "field": "container_number",
+          "value": "CSQU3054383",
+          "reason": "Thay O bằng 0 cho đúng một số hợp lệ ISO 6346; cần người dùng xác nhận."
+        }
+      ],
+      "needs_review_fields": [
+        "container_number"
+      ],
+      "can_confirm": false
+    }
+  ]
+}

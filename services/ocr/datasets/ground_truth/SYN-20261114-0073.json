@@ -1,0 +1,23 @@
+{
+  "container_number": "SBJU5465807",
+  "data_label": "synthetic",
+  "defect": "none",
+  "event_time_local": "26/09/2026 17:29",
+  "event_time_utc": "2026-09-26T10:29:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "PORT001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0036",
+  "placeholder_travel_hours": 9.1,
+  "receipt_no": "SYN-000073",
+  "sample_id": "SYN-20261114-0073",
+  "size_type_code": "22G1",
+  "source_kind": "pdf_text",
+  "teu": 1,
+  "transaction_type": "GATE_IN",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-3708"
+}

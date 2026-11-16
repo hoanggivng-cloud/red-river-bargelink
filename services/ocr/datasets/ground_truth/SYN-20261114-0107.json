@@ -1,0 +1,23 @@
+{
+  "container_number": "NBZU3359561",
+  "data_label": "synthetic",
+  "defect": "none",
+  "event_time_local": "20/11/2026 16:08",
+  "event_time_utc": "2026-11-20T09:08:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "PORT001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 90,
+  "pair_group": "PG-20261114-0053",
+  "placeholder_travel_hours": 25.9,
+  "receipt_no": "SYN-000107",
+  "sample_id": "SYN-20261114-0107",
+  "size_type_code": "42G1",
+  "source_kind": "image",
+  "teu": 2,
+  "transaction_type": "GATE_IN",
+  "vehicle_mode": "truck",
+  "vehicle_name": "SYN-3910"
+}

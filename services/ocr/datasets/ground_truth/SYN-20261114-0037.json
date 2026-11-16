@@ -1,0 +1,23 @@
+{
+  "container_number": "MJYU1034171",
+  "data_label": "synthetic",
+  "defect": "none",
+  "event_time_local": "29/10/2026 08:27",
+  "event_time_utc": "2026-10-29T01:27:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "PORT001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 270,
+  "pair_group": "PG-20261114-0018",
+  "placeholder_travel_hours": 24.6,
+  "receipt_no": "SYN-000037",
+  "sample_id": "SYN-20261114-0037",
+  "size_type_code": "22G1",
+  "source_kind": "image",
+  "teu": 1,
+  "transaction_type": "GATE_IN",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-0219"
+}
