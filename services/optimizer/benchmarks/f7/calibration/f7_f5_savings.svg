@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-label="F5 expected-cost saving versus each baseline - calibration" font-family="sans-serif">
+<title>F5 expected-cost saving versus each baseline - calibration</title>
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="70" y="24" font-size="15" font-weight="600" fill="#1f2328">F5 expected-cost saving versus each baseline - calibration</text>
+<text x="70" y="42" font-size="11" fill="#59636e">SYNTHETIC benchmark - not real economics</text>
+<line x1="70" x2="740" y1="348.0" y2="348.0" stroke="#d0d7de" stroke-width="1"/><text x="64" y="352.0" font-size="11" text-anchor="end" fill="#59636e">0</text>
+<line x1="70" x2="740" y1="300.7" y2="300.7" stroke="#d0d7de" stroke-width="1"/><text x="64" y="304.7" font-size="11" text-anchor="end" fill="#59636e">10</text>
+<line x1="70" x2="740" y1="253.3" y2="253.3" stroke="#d0d7de" stroke-width="1"/><text x="64" y="257.3" font-size="11" text-anchor="end" fill="#59636e">20</text>
+<line x1="70" x2="740" y1="206.0" y2="206.0" stroke="#d0d7de" stroke-width="1"/><text x="64" y="210.0" font-size="11" text-anchor="end" fill="#59636e">30</text>
+<line x1="70" x2="740" y1="158.7" y2="158.7" stroke="#d0d7de" stroke-width="1"/><text x="64" y="162.7" font-size="11" text-anchor="end" fill="#59636e">40</text>
+<line x1="70" x2="740" y1="111.3" y2="111.3" stroke="#d0d7de" stroke-width="1"/><text x="64" y="115.3" font-size="11" text-anchor="end" fill="#59636e">50</text>
+<line x1="70" x2="740" y1="64.0" y2="64.0" stroke="#d0d7de" stroke-width="1"/><text x="64" y="68.0" font-size="11" text-anchor="end" fill="#59636e">60</text>
+<text transform="translate(16 206.0) rotate(-90)" font-size="11" text-anchor="middle" fill="#59636e">saving of F5 (%), mean with min-max</text>
+<rect x="111.8" y="205.9" width="26.0" height="142.1" rx="3" fill="#D55E00" stroke="#ffffff" stroke-width="1"><title>ALL_ROAD 10 lots: 30.02</title></rect>
+<path d="M124.8 232.2V163.7M121.8 232.2h6M121.8 163.7h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<rect x="139.8" y="348.0" width="26.0" height="1.0" rx="3" fill="#009E73" stroke="#ffffff" stroke-width="1"><title>ALL_MULTIMODAL 10 lots: 0</title></rect>
+<path d="M152.8 348.0V348.0M149.8 348.0h6M149.8 348.0h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<rect x="167.8" y="287.4" width="26.0" height="60.6" rx="3" fill="#E69F00" stroke="#ffffff" stroke-width="1"><title>GREEDY 10 lots: 12.8</title></rect>
+<path d="M180.8 321.5V218.9M177.8 321.5h6M177.8 218.9h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<text x="153.8" y="366" font-size="12" text-anchor="middle" fill="#1f2328">10 lots</text>
+<rect x="279.2" y="149.6" width="26.0" height="198.4" rx="3" fill="#D55E00" stroke="#ffffff" stroke-width="1"><title>ALL_ROAD 30 lots: 41.91</title></rect>
+<path d="M292.2 171.9V132.1M289.2 171.9h6M289.2 132.1h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<rect x="307.2" y="334.8" width="26.0" height="13.2" rx="3" fill="#009E73" stroke="#ffffff" stroke-width="1"><title>ALL_MULTIMODAL 30 lots: 2.794</title></rect>
+<path d="M320.2 334.8V334.8M317.2 334.8h6M317.2 334.8h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<rect x="335.2" y="299.1" width="26.0" height="48.9" rx="3" fill="#E69F00" stroke="#ffffff" stroke-width="1"><title>GREEDY 30 lots: 10.32</title></rect>
+<path d="M348.2 338.1V260.4M345.2 338.1h6M345.2 260.4h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<text x="321.2" y="366" font-size="12" text-anchor="middle" fill="#1f2328">30 lots</text>
+<rect x="446.8" y="134.0" width="26.0" height="214.0" rx="3" fill="#D55E00" stroke="#ffffff" stroke-width="1"><title>ALL_ROAD 60 lots: 45.21</title></rect>
+<path d="M459.8 151.7V120.3M456.8 151.7h6M456.8 120.3h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<rect x="474.8" y="325.9" width="26.0" height="22.1" rx="3" fill="#009E73" stroke="#ffffff" stroke-width="1"><title>ALL_MULTIMODAL 60 lots: 4.666</title></rect>
+<path d="M487.8 325.9V325.9M484.8 325.9h6M484.8 325.9h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<rect x="502.8" y="280.8" width="26.0" height="67.2" rx="3" fill="#E69F00" stroke="#ffffff" stroke-width="1"><title>GREEDY 60 lots: 14.2</title></rect>
+<path d="M515.8 309.6V261.2M512.8 309.6h6M512.8 261.2h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<text x="488.8" y="366" font-size="12" text-anchor="middle" fill="#1f2328">60 lots</text>
+<rect x="614.2" y="111.2" width="26.0" height="236.8" rx="3" fill="#D55E00" stroke="#ffffff" stroke-width="1"><title>ALL_ROAD 120 lots: 50.03</title></rect>
+<path d="M627.2 117.2V106.3M624.2 117.2h6M624.2 106.3h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<rect x="642.2" y="307.3" width="26.0" height="40.7" rx="3" fill="#009E73" stroke="#ffffff" stroke-width="1"><title>ALL_MULTIMODAL 120 lots: 8.592</title></rect>
+<path d="M655.2 314.1V296.7M652.2 314.1h6M652.2 296.7h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<rect x="670.2" y="297.6" width="26.0" height="50.4" rx="3" fill="#E69F00" stroke="#ffffff" stroke-width="1"><title>GREEDY 120 lots: 10.65</title></rect>
+<path d="M683.2 313.7V288.1M680.2 313.7h6M680.2 288.1h6" stroke="#1f2328" stroke-width="1" fill="none"/>
+<text x="656.2" y="366" font-size="12" text-anchor="middle" fill="#1f2328">120 lots</text>
+<rect x="70" y="388" width="12" height="12" rx="2" fill="#D55E00"/><text x="87" y="398" font-size="11" fill="#1f2328">ALL_ROAD</text>
+<rect x="171" y="388" width="12" height="12" rx="2" fill="#009E73"/><text x="188" y="398" font-size="11" fill="#1f2328">ALL_MULTIMODAL</text>
+<rect x="320" y="388" width="12" height="12" rx="2" fill="#E69F00"/><text x="337" y="398" font-size="11" fill="#1f2328">GREEDY</text>
+<text x="70" y="420" font-size="10" fill="#59636e">Paired instances per size (F5 vs ROAD / MULTIMODAL / GREEDY): 10: 5/1/5; 30: 5/1/5; 60: 5/1/5; 120: 5/4/5</text>
+</svg>
