@@ -2,6 +2,7 @@
 
 from datetime import datetime, timedelta
 from enum import StrEnum
+from math import fsum, ulp
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -135,17 +136,32 @@ class ToyResult(ToyModel):
     plan: ToyPlan | None = None
     expected_cost_vnd: float | None = None
     solver_version: str
+    objective_scaled: float | None = None
+    objective_rounding_bound_scaled: float = 0.0
 
 
-def solve_toy(inp: ToyInput, *, time_limit_ms: int = 10000) -> ToyResult:
+def solve_toy(
+    inp: ToyInput, *, time_limit_ms: int = 10000, solver_seed: int | None = None
+) -> ToyResult:
     """Minimize expected cost; sandbox policy requires explicit K and epsilon."""
     from ortools.linear_solver import pywraplp  # type: ignore[import-untyped]
 
-    if isinstance(time_limit_ms, bool) or time_limit_ms <= 0:
+    if type(time_limit_ms) is not int or not 0 < time_limit_ms <= 2**63 - 1:
         raise ValueError("positive time limit required")
+    if solver_seed is not None and (
+        type(solver_seed) is not int or not 0 <= solver_seed <= 2147483647
+    ):
+        raise ValueError("solver seed must be an integer in [0, 2147483647]")
     solver = pywraplp.Solver.CreateSolver("SCIP")
     if solver is None:
         raise RuntimeError("SCIP unavailable")
+    if solver_seed is not None:
+        if not solver.SetNumThreads(
+            1
+        ) or not solver.SetSolverSpecificParametersAsString(
+            f"randomization/randomseedshift = {solver_seed}\nmisc/scaleobj = FALSE"
+        ):
+            raise RuntimeError("SCIP reproducibility configuration failed")
     solver.SetTimeLimit(time_limit_ms)
     y = [solver.BoolVar(f"y_{i}") for i in range(len(inp.shipments))]
     x = [solver.BoolVar(f"x_{i}") for i in range(len(inp.pairs))]
@@ -204,22 +220,20 @@ def solve_toy(inp: ToyInput, *, time_limit_ms: int = 10000) -> ToyResult:
         <= inp.emission_cap_kgco2e
     )
     # Scale by 10000: exact integer coefficients for basis-point probabilities.
-    solver.Minimize(
-        sum(
-            s.count * s.truck_vnd_per_container * 10000 * y[i]
-            for i, s in enumerate(inp.shipments)
-        )
-        + sum(j.fixed_vnd * 10000 * z[i] for i, j in enumerate(inp.trips))
-        + sum(
+    coefficients = (
+        [s.count * s.truck_vnd_per_container * 10000 for s in inp.shipments]
+        + [j.fixed_vnd * 10000 for j in inp.trips]
+        + [
             ss[p.shipment].count
             * (
                 p.multimodal_vnd_per_container * 10000
                 + ss[p.shipment].penalty_vnd_per_container * p.p_bps
             )
-            * x[k]
-            for k, p in enumerate(inp.pairs)
-        )
+            for p in inp.pairs
+        ]
     )
+    variables = [*y, *z, *x]
+    solver.Minimize(sum(c * v for c, v in zip(coefficients, variables, strict=True)))
     code = solver.Solve()
     status = {
         pywraplp.Solver.OPTIMAL: SolveStatus.OPTIMAL,
@@ -229,6 +243,12 @@ def solve_toy(inp: ToyInput, *, time_limit_ms: int = 10000) -> ToyResult:
     }.get(code, SolveStatus.ERROR)
     if status not in {"OPTIMAL", "FEASIBLE"}:
         return ToyResult(status=status, solver_version=solver.SolverVersion())
+    if any(
+        abs(v.solution_value() - round(v.solution_value())) > 1e-6 for v in (*y, *x, *z)
+    ):
+        return ToyResult(
+            status=SolveStatus.ERROR, solver_version=solver.SolverVersion()
+        )
     plan = ToyPlan(
         road=tuple(round(v.solution_value()) for v in y),
         barge=tuple(round(v.solution_value()) for v in x),
@@ -245,4 +265,12 @@ def solve_toy(inp: ToyInput, *, time_limit_ms: int = 10000) -> ToyResult:
         plan=plan,
         expected_cost_vnd=solver.Objective().Value() / 10000,
         solver_version=solver.SolverVersion(),
+        objective_scaled=solver.Objective().Value(),
+        # Bound raw-incumbent versus rounded-binary objective differences from
+        # actual variable residuals, not an arbitrary relative cost tolerance.
+        objective_rounding_bound_scaled=fsum(
+            abs(c) * abs(v.solution_value() - round(v.solution_value()))
+            for c, v in zip(coefficients, variables, strict=True)
+        )
+        + (len(variables) + 1) * ulp(max(1.0, abs(solver.Objective().Value()))),
     )
