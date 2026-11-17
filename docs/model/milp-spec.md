@@ -1,6 +1,6 @@
 # MILP specification — DRAFT v0.1
 
-Owner TV1; TV5 thống nhất dữ liệu, TV4 nghiệm thu. Chưa triển khai solver.
+Owner TV1; TV5 thống nhất dữ liệu, TV4 nghiệm thu. Đã có solver toy và [F5 offline synthetic](f5-offline-spec.md); công thức dưới đây vẫn DRAFT cho hợp đồng production, không coi offline là đã duyệt API.
 
 ## Ký hiệu
 L: tập lô; J: tập chuyến; y_l ∈ {0,1}: lô l đi xe; x_lj ∈ {0,1}: lô l đi chuyến j; z_j ∈ {0,1}: mở chuyến j.
