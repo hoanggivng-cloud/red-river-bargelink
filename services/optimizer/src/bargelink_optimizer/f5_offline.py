@@ -79,6 +79,7 @@ def solve_offline(inp: F5Input, *, time_limit_ms: int = 60000) -> dict[str, Any]
     output["solver"]["objective_rounding_bound_scaled"] = (
         result.objective_rounding_bound_scaled
     )
+    output["solver"]["best_bound_scaled"] = result.best_bound_scaled
     if not validation["valid"]:
         output["solve_status"] = "ERROR"
         return output

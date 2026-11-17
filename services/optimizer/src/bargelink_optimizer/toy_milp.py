@@ -138,6 +138,8 @@ class ToyResult(ToyModel):
     solver_version: str
     objective_scaled: float | None = None
     objective_rounding_bound_scaled: float = 0.0
+    # Additive, read-only solver diagnostic (F7 optimality gap); no model change.
+    best_bound_scaled: float | None = None
 
 
 def solve_toy(
@@ -266,6 +268,7 @@ def solve_toy(
         expected_cost_vnd=solver.Objective().Value() / 10000,
         solver_version=solver.SolverVersion(),
         objective_scaled=solver.Objective().Value(),
+        best_bound_scaled=solver.Objective().BestBound(),
         # Bound raw-incumbent versus rounded-binary objective differences from
         # actual variable residuals, not an arbitrary relative cost tolerance.
         objective_rounding_bound_scaled=fsum(
