@@ -8,6 +8,7 @@ import { LoggingInterceptor } from './common/logging.interceptor';
 import { LocationsModule } from './locations/locations.module';
 import { RoutesModule } from './routes/routes.module';
 import { TariffsModule } from './tariffs/tariffs.module';
+import { ShipmentsModule } from './shipments/shipments.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { TariffsModule } from './tariffs/tariffs.module';
     LocationsModule,
     RoutesModule,
     TariffsModule,
+    ShipmentsModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: HttpExceptionFilter },
