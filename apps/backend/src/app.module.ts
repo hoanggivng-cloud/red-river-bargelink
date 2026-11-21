@@ -5,6 +5,7 @@ import { validateEnvironment } from './config/environment';
 import { HealthModule } from './health/health.module';
 import { HttpExceptionFilter } from './common/http-exception.filter';
 import { LoggingInterceptor } from './common/logging.interceptor';
+import { PlansModule } from './plans/plans.module';
 import { LocationsModule } from './locations/locations.module';
 import { RoutesModule } from './routes/routes.module';
 import { TariffsModule } from './tariffs/tariffs.module';
@@ -15,6 +16,7 @@ import { ImportsModule } from './imports/imports.module';
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnvironment }),
     HealthModule,
+    PlansModule,
     LocationsModule,
     RoutesModule,
     TariffsModule,
