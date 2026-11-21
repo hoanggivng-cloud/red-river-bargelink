@@ -77,3 +77,26 @@ Các chức năng và kết quả phụ thuộc vào dữ liệu, mô hình và 
 Danh sách tác nhân bổ sung và phạm vi quyền hạn cần được đối chiếu với tài liệu đề xuất dự án và repository hiện hành trước khi đặc tả chi tiết.
 
 Trạng thái: NOT_PROVIDED – cần xác minh nguồn.
+
+## 5. Giả định và phụ thuộc (Assumptions & Dependencies)
+
+### 5.1. Giả định
+
+| Mã | Nội dung giả định | Trạng thái |
+|---|---|---|
+| ASM-01 | Dữ liệu lô hàng đầu vào được cung cấp bởi người dùng hoặc file Excel theo mẫu. | SOURCE_BASED |
+| ASM-02 | Hệ thống sử dụng dữ liệu mạng lưới logistics và danh mục điểm phục vụ lập kế hoạch. | SOURCE_BASED |
+| ASM-03 | Người điều phối kiểm tra, chỉnh sửa và xác nhận thông tin OCR từ phiếu EIR trước khi sử dụng. | SOURCE_BASED |
+| ASM-04 | Kết quả lập kế hoạch là thông tin hỗ trợ ra quyết định; người điều phối xem xét và quyết định phương án cuối cùng. | SOURCE_BASED |
+
+### 5.2. Phụ thuộc
+
+| Mã | Nội dung phụ thuộc | Trạng thái |
+|---|---|---|
+| DEP-01 | Danh mục KCN, ICD, cảng và thông tin điểm đi/điểm đến. | SOURCE_BASED |
+| DEP-02 | Dữ liệu mạng lưới đường bộ và các điều kiện hạn chế giao thông. | SOURCE_BASED |
+| DEP-03 | Dữ liệu tuyến đường thủy, lịch và sức chứa sà lan. | NOT_PROVIDED |
+| DEP-04 | Dữ liệu chi phí vận tải và các tham số tính toán điểm hòa vốn. | NOT_PROVIDED |
+| DEP-05 | Dữ liệu EIR đầu vào phục vụ OCR và xác nhận thông tin. | SOURCE_BASED |
+
+**Lưu ý:** Các nội dung SOURCE_BASED vẫn cần đối chiếu nguồn cụ thể khi hoàn thiện SRS. NOT_PROVIDED là dữ liệu chưa có đủ căn cứ trong tài liệu đã kiểm tra.
