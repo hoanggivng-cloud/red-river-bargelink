@@ -9,4 +9,292 @@ datasource db {
   provider = "postgresql"
 }
 
-// Domain models deliberately deferred to TV5 (W2).
+enum DataLabel {
+  real
+  estimated
+  synthetic
+
+  @@map("data_label")
+}
+
+enum NodeType {
+  industrial_cluster
+  icd
+  seaport
+  inland_port
+  other
+
+  @@map("node_type")
+}
+
+enum TransportMode {
+  road
+  waterway
+
+  @@map("transport_mode")
+}
+
+enum FeeKind {
+  linehaul
+  fixed_trip
+  variable
+  first_mile
+  last_mile
+  handling
+  other
+
+  @@map("fee_kind")
+}
+
+enum FeeBasis {
+  per_container
+  per_teu
+  per_trip
+
+  @@map("fee_basis")
+}
+
+enum Season {
+  dry
+  wet
+  all_year
+
+  @@map("season")
+}
+
+enum PlanStatus {
+  queued
+  running
+  succeeded
+  feasible
+  infeasible
+  timed_out
+  failed
+
+  @@map("plan_status")
+}
+
+enum ObjectiveMode {
+  cheapest
+  balanced
+  green
+
+  @@map("objective_mode")
+}
+
+enum AssignmentMode {
+  truck
+  barge
+
+  @@map("assignment_mode")
+}
+
+enum EirStatus {
+  pending
+  confirmed
+  rejected
+
+  @@map("eir_status")
+}
+
+model DiemNut {
+  id                String      @id @default(uuid()) @db.Uuid
+  code              String      @unique(map: "diem_nut_ma_key") @map("ma") @db.VarChar(64)
+  name              String      @map("ten") @db.VarChar(200)
+  nodeType          NodeType    @map("loai")
+  province          String?     @map("tinh_thanh") @db.VarChar(100)
+  address           String?     @map("dia_chi") @db.VarChar(500)
+  geom              Unsupported("geometry(Point, 4326)") @map("geom")
+  isActive          Boolean     @default(true) @map("dang_hoat_dong")
+  dataLabel         DataLabel   @map("nhan_du_lieu")
+  sourceName        String      @map("ten_nguon") @db.VarChar(200)
+  sourceUrl         String?     @map("url_nguon") @db.VarChar(1000)
+  sourceRetrievedAt DateTime?   @map("lay_nguon_luc") @db.Timestamptz(6)
+  createdAt         DateTime    @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt         DateTime    @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  routesFrom        Tuyen[]     @relation("tuyen_diem_di")
+  routesTo          Tuyen[]     @relation("tuyen_diem_den")
+  shipmentsFrom     LoHang[]    @relation("lo_hang_diem_di")
+  shipmentsTo       LoHang[]    @relation("lo_hang_diem_den")
+
+  @@map("diem_nut")
+}
+
+model Tuyen {
+  id                String          @id @default(uuid()) @db.Uuid
+  code              String          @unique(map: "tuyen_ma_key") @map("ma") @db.VarChar(64)
+  originNodeId      String          @map("diem_di_id") @db.Uuid
+  destinationNodeId String          @map("diem_den_id") @db.Uuid
+  mode              TransportMode   @map("loai_phuong_thuc")
+  distanceKm        Decimal?        @map("khoang_cach_km") @db.Decimal(10, 2)
+  durationHours     Decimal?        @map("thoi_gian_gio") @db.Decimal(8, 2)
+  dataLabel         DataLabel       @map("nhan_du_lieu")
+  sourceName        String          @map("ten_nguon") @db.VarChar(200)
+  sourceUrl         String?         @map("url_nguon") @db.VarChar(1000)
+  sourceRetrievedAt DateTime?       @map("lay_nguon_luc") @db.Timestamptz(6)
+  createdAt         DateTime        @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt         DateTime        @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  originNode        DiemNut        @relation("tuyen_diem_di", fields: [originNodeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  destinationNode   DiemNut        @relation("tuyen_diem_den", fields: [destinationNodeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  tariffs           BieuPhi[]
+  bargeTrips        ChuyenSaLan[]
+
+  @@index([originNodeId, destinationNodeId, mode], map: "tuyen_diem_di_den_mode_idx")
+  @@map("tuyen")
+}
+
+model BieuPhi {
+  id                String        @id @default(uuid()) @db.Uuid
+  code              String        @map("ma") @db.VarChar(64)
+  name              String        @map("ten") @db.VarChar(200)
+  mode              TransportMode @map("loai_phuong_thuc")
+  feeKind           FeeKind       @map("loai_phi")
+  basis             FeeBasis      @map("don_vi_tinh")
+  amountVnd         Decimal       @map("so_tien_vnd") @db.Decimal(18, 0)
+  routeId           String?       @map("tuyen_id") @db.Uuid
+  validFrom         DateTime      @map("hieu_luc_tu") @db.Timestamptz(6)
+  validTo           DateTime?     @map("hieu_luc_den") @db.Timestamptz(6)
+  dataLabel         DataLabel     @map("nhan_du_lieu")
+  sourceName        String        @map("ten_nguon") @db.VarChar(200)
+  sourceUrl         String?       @map("url_nguon") @db.VarChar(1000)
+  sourceRetrievedAt DateTime?     @map("lay_nguon_luc") @db.Timestamptz(6)
+  createdAt         DateTime      @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt         DateTime      @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  route             Tuyen?        @relation(fields: [routeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([code, validFrom], map: "bieu_phi_ma_hieu_luc_tu_key")
+  @@index([routeId, mode, feeKind, validFrom, validTo], map: "bieu_phi_lookup_idx")
+  @@map("bieu_phi")
+}
+
+model ChuyenSaLan {
+  id                String       @id @default(uuid()) @db.Uuid
+  code              String       @unique(map: "chuyen_sa_lan_ma_key") @map("ma") @db.VarChar(64)
+  routeId           String       @map("tuyen_id") @db.Uuid
+  departsAt         DateTime     @map("roi_cang_luc") @db.Timestamptz(6)
+  arrivesAt         DateTime     @map("du_kien_den_luc") @db.Timestamptz(6)
+  capacityTeu       Int          @map("suc_chua_teu")
+  season            Season       @map("mua")
+  fullCharter       Boolean      @default(false) @map("thue_nguyen_chuyen")
+  dataLabel         DataLabel    @map("nhan_du_lieu")
+  sourceName        String       @map("ten_nguon") @db.VarChar(200)
+  sourceUrl         String?      @map("url_nguon") @db.VarChar(1000)
+  sourceRetrievedAt DateTime?    @map("lay_nguon_luc") @db.Timestamptz(6)
+  createdAt         DateTime     @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt         DateTime     @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  route             Tuyen        @relation(fields: [routeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignments      PhanBo[]
+
+  @@index([routeId, departsAt], map: "chuyen_sa_lan_tuyen_roi_cang_idx")
+  @@map("chuyen_sa_lan")
+}
+
+model LoHang {
+  id                String       @id @default(uuid()) @db.Uuid
+  referenceCode     String?      @map("ma_tham_chieu") @db.VarChar(100)
+  originNodeId      String       @map("diem_di_id") @db.Uuid
+  destinationNodeId String       @map("diem_den_id") @db.Uuid
+  containers20ft    Int          @map("container_20ft")
+  containers40ft    Int          @map("container_40ft")
+  readyAt           DateTime     @map("san_sang_luc") @db.Timestamptz(6)
+  cutoffAt          DateTime     @map("cutoff_luc") @db.Timestamptz(6)
+  dataLabel         DataLabel    @map("nhan_du_lieu")
+  sourceName        String       @map("ten_nguon") @db.VarChar(200)
+  sourceUrl         String?      @map("url_nguon") @db.VarChar(1000)
+  sourceRetrievedAt DateTime?    @map("lay_nguon_luc") @db.Timestamptz(6)
+  createdAt         DateTime     @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt         DateTime     @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  originNode        DiemNut      @relation("lo_hang_diem_di", fields: [originNodeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  destinationNode   DiemNut      @relation("lo_hang_diem_den", fields: [destinationNodeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignments       PhanBo[]
+  eirDocuments      PhieuEir[]
+
+  @@index([originNodeId, destinationNodeId, readyAt, cutoffAt], map: "lo_hang_route_window_idx")
+  @@index([cutoffAt], map: "lo_hang_cutoff_idx")
+  @@map("lo_hang")
+}
+
+model KeHoach {
+  id                 String         @id @default(uuid()) @db.Uuid
+  basedOnPlanId      String?        @map("ke_hoach_goc_id") @db.Uuid
+  status             PlanStatus     @map("trang_thai")
+  objectiveMode      ObjectiveMode  @map("muc_tieu")
+  riskBeta           Decimal        @map("risk_beta") @db.Decimal(5, 4)
+  emissionLimitKg    Decimal?       @map("gioi_han_phat_thai_kg") @db.Decimal(18, 3)
+  windowStart        DateTime       @map("cua_so_tu") @db.Timestamptz(6)
+  windowEnd          DateTime       @map("cua_so_den") @db.Timestamptz(6)
+  randomSeed         BigInt?        @map("seed")
+  solverVersion      String?        @map("phien_ban_solver") @db.VarChar(100)
+  inputSnapshot      Json           @map("snapshot_dau_vao") @db.JsonB
+  outputSnapshot     Json?          @map("snapshot_dau_ra") @db.JsonB
+  totalCostVnd       Decimal?       @map("tong_chi_phi_vnd") @db.Decimal(18, 0)
+  totalCo2eKg        Decimal?       @map("tong_co2e_kg") @db.Decimal(18, 3)
+  createdAt          DateTime       @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt          DateTime       @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  basedOnPlan        KeHoach?       @relation("ke_hoach_chay_lai", fields: [basedOnPlanId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  reruns             KeHoach[]      @relation("ke_hoach_chay_lai")
+  assignments        PhanBo[]
+
+  @@index([status, createdAt], map: "ke_hoach_status_created_idx")
+  @@index([basedOnPlanId], map: "ke_hoach_goc_idx")
+  @@map("ke_hoach")
+}
+
+model PhanBo {
+  id               String          @id @default(uuid()) @db.Uuid
+  planId           String          @map("ke_hoach_id") @db.Uuid
+  shipmentId       String          @map("lo_hang_id") @db.Uuid
+  mode             AssignmentMode  @map("phuong_thuc")
+  bargeTripId      String?         @map("chuyen_sa_lan_id") @db.Uuid
+  costVnd          Decimal?        @map("chi_phi_vnd") @db.Decimal(18, 0)
+  co2eKg           Decimal?        @map("co2e_kg") @db.Decimal(18, 3)
+  missProbability  Decimal?        @map("xac_suat_lo_tau") @db.Decimal(5, 4)
+  createdAt        DateTime        @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  plan             KeHoach         @relation(fields: [planId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  shipment         LoHang          @relation(fields: [shipmentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  bargeTrip        ChuyenSaLan?    @relation(fields: [bargeTripId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([planId, shipmentId], map: "phan_bo_ke_hoach_lo_hang_key")
+  @@index([shipmentId], map: "phan_bo_lo_hang_idx")
+  @@index([bargeTripId], map: "phan_bo_chuyen_sa_lan_idx")
+  @@map("phan_bo")
+}
+
+model PhieuEir {
+  id                String        @id @default(uuid()) @db.Uuid
+  shipmentId        String?       @map("lo_hang_id") @db.Uuid
+  storageKey        String        @unique(map: "phieu_eir_storage_key_key") @map("storage_key") @db.VarChar(500)
+  originalFilename  String?       @map("ten_file_goc") @db.VarChar(255)
+  mimeType          String        @map("mime_type") @db.VarChar(100)
+  fileSizeBytes     BigInt        @map("kich_thuoc_bytes")
+  sha256            String        @map("sha256") @db.Char(64)
+  status            EirStatus     @default(pending) @map("trang_thai")
+  dataLabel         DataLabel     @map("nhan_du_lieu")
+  uploadedAt        DateTime      @default(now()) @map("tai_len_luc") @db.Timestamptz(6)
+  confirmedAt       DateTime?     @map("xac_nhan_luc") @db.Timestamptz(6)
+  shipment          LoHang?       @relation(fields: [shipmentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  records           BanGhiEir[]
+
+  @@index([shipmentId, status], map: "phieu_eir_lo_hang_status_idx")
+  @@map("phieu_eir")
+}
+
+model BanGhiEir {
+  id                 String      @id @default(uuid()) @db.Uuid
+  eirId              String      @map("phieu_eir_id") @db.Uuid
+  attemptNumber      Int         @map("lan_thu")
+  ocrProvider        String?     @map("ocr_provider") @db.VarChar(100)
+  ocrVersion         String?     @map("ocr_version") @db.VarChar(100)
+  extractedFields    Json        @map("du_lieu_trich_xuat") @db.JsonB
+  confidenceByField  Json?       @map("confidence_theo_truong") @db.JsonB
+  validationErrors   Json?       @map("loi_xac_thuc") @db.JsonB
+  confirmedFields    Json?       @map("du_lieu_da_xac_nhan") @db.JsonB
+  confirmedBy        String?     @map("nguoi_xac_nhan_id") @db.VarChar(100)
+  createdAt          DateTime    @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  confirmedAt        DateTime?  @map("xac_nhan_luc") @db.Timestamptz(6)
+  eir                PhieuEir    @relation(fields: [eirId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([eirId, attemptNumber], map: "ban_ghi_eir_phieu_lan_thu_key")
+  @@index([eirId, createdAt], map: "ban_ghi_eir_phieu_tao_luc_idx")
+  @@map("ban_ghi_eir")
+}
