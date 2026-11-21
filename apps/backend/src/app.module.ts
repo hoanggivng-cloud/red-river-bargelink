@@ -7,6 +7,7 @@ import { HttpExceptionFilter } from './common/http-exception.filter';
 import { LoggingInterceptor } from './common/logging.interceptor';
 import { LocationsModule } from './locations/locations.module';
 import { RoutesModule } from './routes/routes.module';
+import { TariffsModule } from './tariffs/tariffs.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { RoutesModule } from './routes/routes.module';
     HealthModule,
     LocationsModule,
     RoutesModule,
+    TariffsModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: HttpExceptionFilter },
