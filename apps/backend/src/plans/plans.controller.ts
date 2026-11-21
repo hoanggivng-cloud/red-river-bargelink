@@ -8,7 +8,12 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { ListPlansQueryDto } from './dto/list-plans-query.dto';
-import { PlanDetailDto, PlanListResponseDto } from './dto/plan-response.dto';
+import {
+  PlanAssignmentListResponseDto,
+  PlanDetailDto,
+  PlanListResponseDto,
+} from './dto/plan-response.dto';
+import { ListAllocationsQueryDto } from './dto/list-allocations-query.dto';
 import { PlansService } from './plans.service';
 
 @ApiTags('plans')
@@ -24,6 +29,19 @@ export class PlansController {
   })
   findAll(@Query() query: ListPlansQueryDto) {
     return this.plans.findAll(query);
+  }
+
+  @Get(':id/allocations')
+  @ApiOperation({ summary: 'List allocations stored for a plan' })
+  @ApiParam({ name: 'id', format: 'uuid' })
+  @ApiOkResponse({ type: PlanAssignmentListResponseDto })
+  @ApiBadRequestResponse({ description: 'Invalid plan UUID or pagination.' })
+  @ApiNotFoundResponse({ description: 'Plan not found.' })
+  findAllocations(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Query() query: ListAllocationsQueryDto,
+  ) {
+    return this.plans.findAllocations(id, query);
   }
 
   @Get(':id')

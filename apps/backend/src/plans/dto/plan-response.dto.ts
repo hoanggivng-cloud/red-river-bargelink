@@ -105,3 +105,19 @@ export class PlanListResponseDto {
   })
   meta!: { page: number; limit: number; total: number; totalPages: number };
 }
+
+export class PlanAssignmentListResponseDto {
+  @ApiProperty({ type: [PlanAssignmentDto] })
+  data!: PlanAssignmentDto[];
+
+  @ApiProperty({
+    type: 'object',
+    properties: {
+      page: { type: 'integer' },
+      limit: { type: 'integer' },
+      total: { type: 'integer' },
+      totalPages: { type: 'integer' },
+    },
+  })
+  meta!: { page: number; limit: number; total: number; totalPages: number };
+}

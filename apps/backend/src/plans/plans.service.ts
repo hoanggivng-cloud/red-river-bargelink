@@ -1,6 +1,11 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { ListAllocationsQueryDto } from './dto/list-allocations-query.dto';
 import { ListPlansQueryDto } from './dto/list-plans-query.dto';
 
 const PLAN_SUMMARY_SELECT = {
@@ -22,6 +27,28 @@ const PLAN_SUMMARY_SELECT = {
 
 const decimalString = (value: Prisma.Decimal | null): string | null =>
   value?.toString() ?? null;
+
+function serializeAssignment(assignment: {
+  id: string;
+  shipmentId: string;
+  mode: string;
+  bargeTripId: string | null;
+  costVnd: Prisma.Decimal | null;
+  co2eKg: Prisma.Decimal | null;
+  missProbability: Prisma.Decimal | null;
+  createdAt: Date;
+}) {
+  return {
+    id: assignment.id,
+    shipmentId: assignment.shipmentId,
+    mode: assignment.mode,
+    bargeTripId: assignment.bargeTripId,
+    costVnd: decimalString(assignment.costVnd),
+    co2eKg: decimalString(assignment.co2eKg),
+    missProbability: decimalString(assignment.missProbability),
+    createdAt: assignment.createdAt.toISOString(),
+  };
+}
 
 function serializePlanSummary<
   T extends {
@@ -66,7 +93,7 @@ export class PlansService {
   async findAll(query: ListPlansQueryDto) {
     const skip = (query.page - 1) * query.limit;
     if (!Number.isSafeInteger(skip))
-      throw new NotFoundException('Pagination offset is out of range.');
+      throw new BadRequestException('Pagination offset is too large.');
 
     const where: Prisma.KeHoachWhereInput = query.status
       ? { status: query.status }
@@ -108,16 +135,40 @@ export class PlansService {
       ...serializePlanSummary(plan),
       inputSnapshot: plan.inputSnapshot,
       outputSnapshot: plan.outputSnapshot,
-      assignments: plan.assignments.map((assignment) => ({
-        id: assignment.id,
-        shipmentId: assignment.shipmentId,
-        mode: assignment.mode,
-        bargeTripId: assignment.bargeTripId,
-        costVnd: decimalString(assignment.costVnd),
-        co2eKg: decimalString(assignment.co2eKg),
-        missProbability: decimalString(assignment.missProbability),
-        createdAt: assignment.createdAt.toISOString(),
-      })),
+      assignments: plan.assignments.map(serializeAssignment),
+    };
+  }
+
+  async findAllocations(id: string, query: ListAllocationsQueryDto) {
+    const skip = (query.page - 1) * query.limit;
+    if (!Number.isSafeInteger(skip))
+      throw new BadRequestException('Pagination offset is too large.');
+
+    const plan = await this.prisma.keHoach.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!plan) throw new NotFoundException('Plan not found.');
+
+    const where: Prisma.PhanBoWhereInput = { planId: id };
+    const [allocations, total] = await Promise.all([
+      this.prisma.phanBo.findMany({
+        where,
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+        skip,
+        take: query.limit,
+      }),
+      this.prisma.phanBo.count({ where }),
+    ]);
+
+    return {
+      data: allocations.map(serializeAssignment),
+      meta: {
+        page: query.page,
+        limit: query.limit,
+        total,
+        totalPages: Math.ceil(total / query.limit),
+      },
     };
   }
 }
