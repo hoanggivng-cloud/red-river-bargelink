@@ -12,10 +12,9 @@ flowchart LR
 
 React chỉ hiển thị health ở W1; TV6 sở hữu UI. NestJS quản lý REST `/api/v1`, validation, cấu hình, logging, lỗi chuẩn và tích hợp; TV5 sở hữu. Python optimizer (TV1) sẽ giải MILP/mô phỏng/phát thải/validator; Python OCR (TV3) sẽ trích xuất EIR. PostgreSQL/PostGIS lưu dữ liệu dùng chung, chỉ backend truy cập. Docker network `internal` không publish Python; DB có port host 5433 cho phát triển. Health ping song song, có timeout; dependency chưa chạy trả down, không chặn bootstrap.
 
-## TODO W2 TV5
+## Domain Schema v1 — TV5 triển khai, chờ review
 
-Module dự kiến: `locations`, `tariffs`, `shipments`, `barge-trips`, `planning`, `eir`, `reports`. Chưa tạo module domain rỗng.
-Thiết kế 9 bảng: `diem_nut`, `tuyen`, `bieu_phi`, `chuyen_sa_lan`, `lo_hang`, `ke_hoach`, `phan_bo`, `phieu_eir`, `ban_ghi_eir`.
+Thiết kế, ERD, ràng buộc và giới hạn của schema 9 bảng được ghi tại [Database Design — Domain Schema v1](database/database-design.md). Đây là triển khai TV5 đề xuất trên branch tính năng, chưa thay thế việc TV1/TV4 chốt các phần contract còn DRAFT. Chưa tạo module domain rỗng.
 Cột tọa độ dự kiến `Unsupported("geometry(Point, 4326)")`; dùng raw query có tham số (`$queryRaw` tagged template), không nối chuỗi dữ liệu đầu vào.
 
 Prisma 7.10.0: datasource URL và seed trong `prisma.config.ts`; driver `@prisma/adapter-pg`; generator `prisma-client` output bỏ qua git. Giữ output CommonJS tương thích scaffold Nest/Jest, chưa chuyển toàn repo sang ESM. Đã thử generate với schema không model thành công; không cần bảng kỹ thuật. Migration đầu chỉ bật PostGIS; chưa có domain model hoặc dữ liệu seed. CLI config có URL local mặc định không phải secret.
