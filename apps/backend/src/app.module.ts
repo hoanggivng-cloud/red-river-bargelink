@@ -9,6 +9,7 @@ import { LocationsModule } from './locations/locations.module';
 import { RoutesModule } from './routes/routes.module';
 import { TariffsModule } from './tariffs/tariffs.module';
 import { ShipmentsModule } from './shipments/shipments.module';
+import { ImportsModule } from './imports/imports.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { ShipmentsModule } from './shipments/shipments.module';
     RoutesModule,
     TariffsModule,
     ShipmentsModule,
+    ImportsModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: HttpExceptionFilter },
