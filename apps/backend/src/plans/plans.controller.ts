@@ -1,10 +1,4 @@
-import {
-  Controller,
-  Get,
-  Param,
-  ParseUUIDPipe,
-  Query,
-} from '@nestjs/common';
+import { Controller, Get, Param, ParseUUIDPipe, Query } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiNotFoundResponse,
@@ -25,13 +19,17 @@ export class PlansController {
   @Get()
   @ApiOperation({ summary: 'List stored transport plans' })
   @ApiOkResponse({ type: PlanListResponseDto })
-  @ApiBadRequestResponse({ description: 'Invalid pagination or status filter.' })
+  @ApiBadRequestResponse({
+    description: 'Invalid pagination or status filter.',
+  })
   findAll(@Query() query: ListPlansQueryDto) {
     return this.plans.findAll(query);
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Get a stored plan, its snapshots, and allocations' })
+  @ApiOperation({
+    summary: 'Get a stored plan, its snapshots, and allocations',
+  })
   @ApiParam({ name: 'id', format: 'uuid' })
   @ApiOkResponse({ type: PlanDetailDto })
   @ApiBadRequestResponse({ description: 'Invalid plan UUID.' })

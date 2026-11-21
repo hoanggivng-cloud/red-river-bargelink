@@ -1,5 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { AssignmentMode, ObjectiveMode, PlanStatus } from '../../generated/prisma/enums';
+import {
+  AssignmentMode,
+  ObjectiveMode,
+  PlanStatus,
+} from '../../generated/prisma/enums';
 
 export class PlanSummaryDto {
   @ApiProperty({ format: 'uuid' })
@@ -75,7 +79,11 @@ export class PlanDetailDto extends PlanSummaryDto {
   @ApiProperty({ type: 'object', additionalProperties: true })
   inputSnapshot!: object;
 
-  @ApiPropertyOptional({ type: 'object', additionalProperties: true, nullable: true })
+  @ApiPropertyOptional({
+    type: 'object',
+    additionalProperties: true,
+    nullable: true,
+  })
   outputSnapshot!: object | null;
 
   @ApiProperty({ type: [PlanAssignmentDto] })
