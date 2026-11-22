@@ -1,0 +1,483 @@
+{
+  "generated_at_utc": "2026-11-15T16:00:17Z",
+  "validation_reference_time_utc": "2026-11-15T00:00:00Z",
+  "manifest": "manifest.csv",
+  "manifest_sha256": "12bd2b1e397e71f57f85b0f3e2cfef5541467e7cc9a597f304715228271e1f0e",
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "ocr_engine": "paddleocr 3.7.0 (medium)"
+  },
+  "overall": {
+    "samples": 120,
+    "evaluated": 120,
+    "not_evaluated": 0,
+    "container_exact_match": 0.95,
+    "container_cer": 0.00909090909090909,
+    "field_accuracy": {
+      "container_number": 0.95,
+      "size_type_code": 0.975,
+      "teu": 0.975,
+      "issuer_code": 0.9583333333333334,
+      "transaction_type": 0.9916666666666667,
+      "event_time_utc": 0.9416666666666667,
+      "vehicle_mode": 0.9916666666666667
+    },
+    "time_exact_match": 0.9416666666666667,
+    "manual_fix_rate": 0.275,
+    "invalid_container_predicted": 16,
+    "invalid_container_blocked_rate": 1.0,
+    "can_confirm_but_wrong": 0,
+    "can_confirm_agrees_with_expected": 0.8666666666666667,
+    "milliseconds": {
+      "p50": 41638.15750000049,
+      "p95": 122465.4931999994,
+      "max": 671006.4097999998
+    }
+  },
+  "overall_ocr_only": {
+    "samples": 72,
+    "evaluated": 72,
+    "not_evaluated": 0,
+    "container_exact_match": 0.9166666666666666,
+    "container_cer": 0.015151515151515152,
+    "field_accuracy": {
+      "container_number": 0.9166666666666666,
+      "size_type_code": 0.9583333333333334,
+      "teu": 0.9583333333333334,
+      "issuer_code": 0.9305555555555556,
+      "transaction_type": 0.9861111111111112,
+      "event_time_utc": 0.9027777777777778,
+      "vehicle_mode": 0.9861111111111112
+    },
+    "time_exact_match": 0.9027777777777778,
+    "manual_fix_rate": 0.3472222222222222,
+    "invalid_container_predicted": 13,
+    "invalid_container_blocked_rate": 1.0,
+    "can_confirm_but_wrong": 0,
+    "can_confirm_agrees_with_expected": 0.7777777777777778,
+    "milliseconds": {
+      "p50": 60759.5295000001,
+      "p95": 158798.91329999964,
+      "max": 671006.4097999998
+    }
+  },
+  "failures": [
+    {
+      "sample_id": "SYN-20261114-0005",
+      "source_kind": "pdf_scan",
+      "defect": "bad_check_digit",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "22G1"
+    },
+    {
+      "sample_id": "SYN-20261114-0005",
+      "source_kind": "pdf_scan",
+      "defect": "bad_check_digit",
+      "field": "teu",
+      "predicted": null,
+      "truth": 1
+    },
+    {
+      "sample_id": "SYN-20261114-0005",
+      "source_kind": "pdf_scan",
+      "defect": "bad_check_digit",
+      "field": "issuer_code",
+      "predicted": "PORI001",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0024",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-10-18T01:59:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0037",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "NOT PHAT / SSUER. PCRTOG1 - CA",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0037",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "transaction_type",
+      "predicted": null,
+      "truth": "GATE_IN"
+    },
+    {
+      "sample_id": "SYN-20261114-0037",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "vehicle_mode",
+      "predicted": "unknown",
+      "truth": "barge"
+    },
+    {
+      "sample_id": "SYN-20261114-0045",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "QKNU6209261",
+      "truth": "QKNU0209261"
+    },
+    {
+      "sample_id": "SYN-20261114-0048",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "NOL PHAT / ISSUER CD0C1 CD QUE",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0048",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-10-03T07:41:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0058",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-11-02T01:31:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0074",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-09-22T06:57:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0076",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "CD001",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0076",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-11-22T01:20:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0084",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "XILU8133992",
+      "truth": "XIIU8133992"
+    },
+    {
+      "sample_id": "SYN-20261114-0085",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "40HC"
+    },
+    {
+      "sample_id": "SYN-20261114-0085",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "teu",
+      "predicted": null,
+      "truth": 2
+    },
+    {
+      "sample_id": "SYN-20261114-0094",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-11-27T02:44:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0096",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "EELU0234491",
+      "truth": "EEIU0234491"
+    },
+    {
+      "sample_id": "SYN-20261114-0097",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "RNOEFU023449",
+      "truth": "EEIU0234491"
+    },
+    {
+      "sample_id": "SYN-20261114-0097",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-11-19T19:31:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0098",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "MOSJ26373",
+      "truth": "MOSU1263173"
+    },
+    {
+      "sample_id": "SYN-20261114-0107",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "42G1"
+    },
+    {
+      "sample_id": "SYN-20261114-0107",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "teu",
+      "predicted": null,
+      "truth": 2
+    },
+    {
+      "sample_id": "SYN-20261114-0108",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "ACSU9031112",
+      "truth": "AGSU9031112"
+    },
+    {
+      "sample_id": "SYN-20261114-0118",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "/ ISSUER: ICD00 - ICD QJE VO (",
+      "truth": "ICD001"
+    }
+  ],
+  "by_source_kind": {
+    "image": {
+      "samples": 36,
+      "evaluated": 36,
+      "not_evaluated": 0,
+      "container_exact_match": 0.9166666666666666,
+      "container_cer": 0.022727272727272728,
+      "field_accuracy": {
+        "container_number": 0.9166666666666666,
+        "size_type_code": 0.9722222222222222,
+        "teu": 0.9722222222222222,
+        "issuer_code": 0.9166666666666666,
+        "transaction_type": 0.9722222222222222,
+        "event_time_utc": 0.9166666666666666,
+        "vehicle_mode": 0.9722222222222222
+      },
+      "time_exact_match": 0.9166666666666666,
+      "manual_fix_rate": 0.3055555555555556,
+      "invalid_container_predicted": 6,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.7777777777777778,
+      "milliseconds": {
+        "p50": 48481.14190000069,
+        "p95": 69441.65950000024,
+        "max": 72949.34650000004
+      }
+    },
+    "pdf_scan": {
+      "samples": 36,
+      "evaluated": 36,
+      "not_evaluated": 0,
+      "container_exact_match": 0.9166666666666666,
+      "container_cer": 0.007575757575757576,
+      "field_accuracy": {
+        "container_number": 0.9166666666666666,
+        "size_type_code": 0.9444444444444444,
+        "teu": 0.9444444444444444,
+        "issuer_code": 0.9444444444444444,
+        "transaction_type": 1.0,
+        "event_time_utc": 0.8888888888888888,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 0.8888888888888888,
+      "manual_fix_rate": 0.3888888888888889,
+      "invalid_container_predicted": 7,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.7777777777777778,
+      "milliseconds": {
+        "p50": 95998.94239999958,
+        "p95": 175193.9265000001,
+        "max": 671006.4097999998
+      }
+    },
+    "pdf_text": {
+      "samples": 48,
+      "evaluated": 48,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "teu": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 0.16666666666666666,
+      "invalid_container_predicted": 3,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "milliseconds": {
+        "p50": 48.2904000000417,
+        "p95": 115.48270000002958,
+        "max": 143.1507000002057
+      }
+    }
+  },
+  "by_data_label": {
+    "synthetic": {
+      "samples": 120,
+      "evaluated": 120,
+      "not_evaluated": 0,
+      "container_exact_match": 0.95,
+      "container_cer": 0.00909090909090909,
+      "field_accuracy": {
+        "container_number": 0.95,
+        "size_type_code": 0.975,
+        "teu": 0.975,
+        "issuer_code": 0.9583333333333334,
+        "transaction_type": 0.9916666666666667,
+        "event_time_utc": 0.9416666666666667,
+        "vehicle_mode": 0.9916666666666667
+      },
+      "time_exact_match": 0.9416666666666667,
+      "manual_fix_rate": 0.275,
+      "invalid_container_predicted": 16,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.8666666666666667,
+      "milliseconds": {
+        "p50": 41638.15750000049,
+        "p95": 122465.4931999994,
+        "max": 671006.4097999998
+      }
+    }
+  },
+  "by_defect": {
+    "bad_check_digit": {
+      "samples": 10,
+      "evaluated": 10,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 0.9,
+        "teu": 0.9,
+        "issuer_code": 0.9,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 1.0,
+      "invalid_container_predicted": 10,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "milliseconds": {
+        "p50": 39497.24049999986,
+        "p95": 113566.8424999999,
+        "max": 113566.8424999999
+      }
+    },
+    "missing_time": {
+      "samples": 7,
+      "evaluated": 7,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "teu": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 1.0,
+      "invalid_container_predicted": 0,
+      "invalid_container_blocked_rate": null,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "milliseconds": {
+        "p50": 51.67079999955604,
+        "p95": 94428.84200000027,
+        "max": 94428.84200000027
+      }
+    },
+    "none": {
+      "samples": 103,
+      "evaluated": 103,
+      "not_evaluated": 0,
+      "container_exact_match": 0.941747572815534,
+      "container_cer": 0.01059135039717564,
+      "field_accuracy": {
+        "container_number": 0.941747572815534,
+        "size_type_code": 0.9805825242718447,
+        "teu": 0.9805825242718447,
+        "issuer_code": 0.9611650485436893,
+        "transaction_type": 0.9902912621359223,
+        "event_time_utc": 0.9320388349514563,
+        "vehicle_mode": 0.9902912621359223
+      },
+      "time_exact_match": 0.9320388349514563,
+      "manual_fix_rate": 0.1553398058252427,
+      "invalid_container_predicted": 6,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.8446601941747572,
+      "milliseconds": {
+        "p50": 45465.67950000008,
+        "p95": 128201.52589999998,
+        "max": 671006.4097999998
+      }
+    }
+  },
+  "targets": {
+    "container_exact_ge_95pct": "MET",
+    "time_le_5s_p95": "NOT MET",
+    "invalid_container_always_blocked": "MET"
+  },
+  "not_evaluated_samples": [],
+  "limitations": [
+    "All samples are SYNTHETIC with a layout designed by the team; accuracy here must NOT be read as accuracy on real EIR documents.",
+    "Synthetic labels use ASCII only, so Vietnamese diacritics are not tested.",
+    "Timing is for this machine only (see environment)."
+  ]
+}

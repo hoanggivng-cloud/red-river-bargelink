@@ -1,0 +1,7 @@
+{
+  "note": "sha256 of sample files is reproducible only with these versions",
+  "python": "3.13.3",
+  "fpdf2": "2.9.0",
+  "pillow": "13.0.0",
+  "pdfplumber": "0.11.10"
+}

@@ -1,0 +1,23 @@
+{
+  "container_number": "GPPU2571874",
+  "data_label": "synthetic",
+  "defect": "none",
+  "event_time_local": "27/10/2026 14:23",
+  "event_time_utc": "2026-10-27T07:23:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "ICD001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0005",
+  "placeholder_travel_hours": 13.6,
+  "receipt_no": "SYN-000010",
+  "sample_id": "SYN-20261114-0010",
+  "size_type_code": "42G1",
+  "source_kind": "pdf_text",
+  "teu": 2,
+  "transaction_type": "GATE_OUT",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-7628"
+}

@@ -1,0 +1,23 @@
+{
+  "container_number": "LCVU8758955",
+  "data_label": "synthetic",
+  "defect": "missing_time",
+  "event_time_local": null,
+  "event_time_utc": null,
+  "expected_can_confirm": false,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "ICD001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0028",
+  "placeholder_travel_hours": 18.1,
+  "receipt_no": "SYN-000056",
+  "sample_id": "SYN-20261114-0056",
+  "size_type_code": "40HC",
+  "source_kind": "pdf_scan",
+  "teu": 2,
+  "transaction_type": "GATE_OUT",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-2837"
+}

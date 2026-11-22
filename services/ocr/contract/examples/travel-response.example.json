@@ -1,0 +1,39 @@
+{
+  "contract_version": "0.2-proposed",
+  "counts": {
+    "received": 3,
+    "confirmed": 2,
+    "not_confirmed": 1,
+    "paired": 1,
+    "excluded": 1
+  },
+  "pairs": [
+    {
+      "container_number": "CSQU3054383",
+      "origin_record_id": "r1",
+      "dest_record_id": "r2",
+      "origin_issuer": "ICD001",
+      "dest_issuer": "PORT001",
+      "depart_utc": "2026-10-12T01:35:00Z",
+      "arrive_utc": "2026-10-12T19:35:00Z",
+      "travel_hours": 18.0,
+      "season": "dry",
+      "data_label": "synthetic"
+    }
+  ],
+  "excluded": [
+    {
+      "record_id": "r3",
+      "reason": "NOT_CONFIRMED"
+    }
+  ],
+  "summary": [
+    {
+      "dest_issuer": "PORT001",
+      "season": "dry",
+      "data_label": "synthetic",
+      "n": 1,
+      "insufficient_data": true
+    }
+  ]
+}

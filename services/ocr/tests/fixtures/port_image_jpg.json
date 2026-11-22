@@ -1,0 +1,23 @@
+{
+  "container_number": "VGDU9939844",
+  "data_label": "synthetic",
+  "defect": "none",
+  "event_time_local": "12/10/2026 08:35",
+  "event_time_utc": "2026-10-12T01:35:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "PORT001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": null,
+  "placeholder_travel_hours": null,
+  "receipt_no": "SYN-000006",
+  "sample_id": "SYN-20261114-0006",
+  "size_type_code": "22G1",
+  "source_kind": "image",
+  "teu": 1,
+  "transaction_type": "GATE_IN",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-7870"
+}

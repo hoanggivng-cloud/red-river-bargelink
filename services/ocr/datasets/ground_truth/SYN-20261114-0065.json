@@ -1,0 +1,23 @@
+{
+  "container_number": "DOXU4297668",
+  "data_label": "synthetic",
+  "defect": "none",
+  "event_time_local": "15/09/2026 11:06",
+  "event_time_utc": "2026-09-15T04:06:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "PORT001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0032",
+  "placeholder_travel_hours": 20.4,
+  "receipt_no": "SYN-000065",
+  "sample_id": "SYN-20261114-0065",
+  "size_type_code": "40GP",
+  "source_kind": "pdf_scan",
+  "teu": 2,
+  "transaction_type": "GATE_IN",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-8619"
+}
