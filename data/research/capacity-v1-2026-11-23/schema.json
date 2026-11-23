@@ -1,0 +1,44 @@
+{
+  "blank_means": "MISSING not zero",
+  "capacity_levels": [
+    "NOMINAL_REFERENCE",
+    "OPERATIONAL_LIMIT",
+    "BOOKABLE_AFTER_COMMITMENTS_AND_HOLDS"
+  ],
+  "grouping_key": [
+    "case_id",
+    "scenario",
+    "voyage_id"
+  ],
+  "logistics_ready": false,
+  "registry_columns": [
+    "source_id",
+    "param_id",
+    "node_id",
+    "field",
+    "value",
+    "min",
+    "mode",
+    "max",
+    "unit",
+    "source_url",
+    "accessed_at",
+    "published_at",
+    "effective_at",
+    "quote",
+    "evidence_file",
+    "source_type",
+    "status",
+    "confidence_level",
+    "owner",
+    "note"
+  ],
+  "scope": "Real operational/available capacity, bookings, per-box gross limits, 20ft/40ft layout/bays, stability/lashing, draft/bridge/tide, season and certification remain missing or unverified. TEU/aggregate mass pass is not a loading plan or operational approval.",
+  "units": {
+    "gross_mass": "kg including container tare",
+    "published_deadweight": "t, never directly bookable cargo",
+    "slots": "TEU",
+    "timestamps": "UTC"
+  },
+  "version": "CAPACITY_V1"
+}

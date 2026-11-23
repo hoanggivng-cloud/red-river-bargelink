@@ -1,0 +1,303 @@
+{
+  "route_id": "ROAD_KCN002_ICD001_GATE",
+  "distance_km": "5.267459709",
+  "graph": {
+    "source_url": "https://download.BBBike.org",
+    "accessed_at": "2026-10-23T16:41:49Z",
+    "accessed_at_basis": "local PBF file mtime (manual download); exact BBBike extract URL not recorded",
+    "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+    "graph_file": "data/road_routing/evidence/road.graphml",
+    "input_sha256": "f3c519ab2e7530445f82e73c1b4a0c999e92e8f7114555286d4d028c74150986",
+    "pbf": {
+      "path": "E:\\BargeLink_OSM\\corridor.osm.pbf",
+      "size_bytes": 42296602,
+      "sha256": "a404a72828e014de439e3d7b2e9155ab4b89d68246fa1e1bc00abc94bee1a565",
+      "generator": "https://download.BBBike.org",
+      "osm_data_timestamp": "2026-10-23T00:00:00Z",
+      "bbox_wsen": [
+        105.8,
+        20.6,
+        107.1,
+        21.4
+      ]
+    },
+    "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+    "osm_filter": "[\"highway\"][\"area\"!~\"yes\"][\"access\"!~\"private\"][\"highway\"!~\"abandoned|bridleway|bus_guideway|construction|corridor|cycleway|elevator|escalator|footway|no|path|pedestrian|planned|platform|proposed|raceway|razed|rest_area|services|steps|track\"][\"motor_vehicle\"!~\"no\"][\"motorcar\"!~\"no\"][\"service\"!~\"emergency_access|parking|parking_aisle|private\"]",
+    "osmium": "4.3.2",
+    "osmnx": "2.1.1",
+    "networkx": "3.7",
+    "network_type": "drive_service",
+    "retain_all": true,
+    "filtered_ways": 381864,
+    "filtered_nodes": 2434084,
+    "clipped_ways_dropped": 0,
+    "ferry_edges_removed": 0,
+    "graph_nodes": 612279,
+    "graph_edges": 1424005
+  },
+  "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+  "calculated_at": "2026-10-23T16:59:07Z",
+  "path": [
+    5735201546,
+    5735201548,
+    5735201549,
+    9748565450,
+    8344903166,
+    5735201554,
+    5735201401,
+    5735201404,
+    5735201523,
+    5735201559,
+    9748565463,
+    8674155769,
+    8344563017,
+    4194526642,
+    5735201388,
+    8344015573,
+    8680685579,
+    4888998858,
+    6011248716,
+    4177442218,
+    12887831595,
+    4194526641,
+    8150166426,
+    4888998854,
+    4889023915,
+    8710144496,
+    653999009,
+    653999010,
+    9010797625,
+    9010797627,
+    13465336882,
+    8341709989
+  ],
+  "edges": [
+    {
+      "u": 5735201546,
+      "v": 5735201548,
+      "key": 0,
+      "osmid": 604412615,
+      "length_m": 116.69420998864555
+    },
+    {
+      "u": 5735201548,
+      "v": 5735201549,
+      "key": 0,
+      "osmid": 604412616,
+      "length_m": 137.40845907694438
+    },
+    {
+      "u": 5735201549,
+      "v": 9748565450,
+      "key": 0,
+      "osmid": 604412620,
+      "length_m": 88.1273241241593
+    },
+    {
+      "u": 9748565450,
+      "v": 8344903166,
+      "key": 0,
+      "osmid": 604412620,
+      "length_m": 153.5996904983535
+    },
+    {
+      "u": 8344903166,
+      "v": 5735201554,
+      "key": 0,
+      "osmid": 897928112,
+      "length_m": 11.435465255733508
+    },
+    {
+      "u": 5735201554,
+      "v": 5735201401,
+      "key": 0,
+      "osmid": 604412619,
+      "length_m": 36.9968892699561
+    },
+    {
+      "u": 5735201401,
+      "v": 5735201404,
+      "key": 0,
+      "osmid": 604412619,
+      "length_m": 127.98003908806636
+    },
+    {
+      "u": 5735201404,
+      "v": 5735201523,
+      "key": 0,
+      "osmid": 604412619,
+      "length_m": 290.8457534434204
+    },
+    {
+      "u": 5735201523,
+      "v": 5735201559,
+      "key": 0,
+      "osmid": 604412618,
+      "length_m": 77.429434863395
+    },
+    {
+      "u": 5735201559,
+      "v": 9748565463,
+      "key": 0,
+      "osmid": 204488206,
+      "length_m": 105.67350357062588
+    },
+    {
+      "u": 9748565463,
+      "v": 8674155769,
+      "key": 0,
+      "osmid": 204488206,
+      "length_m": 17.813293304942096
+    },
+    {
+      "u": 8674155769,
+      "v": 8344563017,
+      "key": 0,
+      "osmid": 204488206,
+      "length_m": 385.57315527291865
+    },
+    {
+      "u": 8344563017,
+      "v": 4194526642,
+      "key": 0,
+      "osmid": 204488206,
+      "length_m": 171.65308010076555
+    },
+    {
+      "u": 4194526642,
+      "v": 5735201388,
+      "key": 0,
+      "osmid": 204488206,
+      "length_m": 645.582806172512
+    },
+    {
+      "u": 5735201388,
+      "v": 8344015573,
+      "key": 0,
+      "osmid": 204488206,
+      "length_m": 295.71573990034494
+    },
+    {
+      "u": 8344015573,
+      "v": 8680685579,
+      "key": 0,
+      "osmid": 204488206,
+      "length_m": 203.52030138794962
+    },
+    {
+      "u": 8680685579,
+      "v": 4888998858,
+      "key": 0,
+      "osmid": 204488206,
+      "length_m": 380.2993327937455
+    },
+    {
+      "u": 4888998858,
+      "v": 6011248716,
+      "key": 0,
+      "osmid": 1474334240,
+      "length_m": 45.27186117620795
+    },
+    {
+      "u": 6011248716,
+      "v": 4177442218,
+      "key": 0,
+      "osmid": 1327048618,
+      "length_m": 418.4854811097615
+    },
+    {
+      "u": 4177442218,
+      "v": 12887831595,
+      "key": 0,
+      "osmid": 1327048616,
+      "length_m": 50.05196981847096
+    },
+    {
+      "u": 12887831595,
+      "v": 4194526641,
+      "key": 0,
+      "osmid": 1327048616,
+      "length_m": 99.27862710905812
+    },
+    {
+      "u": 4194526641,
+      "v": 8150166426,
+      "key": 0,
+      "osmid": 1327048616,
+      "length_m": 194.0026112824766
+    },
+    {
+      "u": 8150166426,
+      "v": 4888998854,
+      "key": 0,
+      "osmid": 1327048616,
+      "length_m": 6.791585104993169
+    },
+    {
+      "u": 4888998854,
+      "v": 4889023915,
+      "key": 0,
+      "osmid": 1327048616,
+      "length_m": 266.1479770468824
+    },
+    {
+      "u": 4889023915,
+      "v": 8710144496,
+      "key": 0,
+      "osmid": 1327048616,
+      "length_m": 216.74634278869271
+    },
+    {
+      "u": 8710144496,
+      "v": 653999009,
+      "key": 0,
+      "osmid": 1327048616,
+      "length_m": 18.0268838701992
+    },
+    {
+      "u": 653999009,
+      "v": 653999010,
+      "key": 0,
+      "osmid": 1327048616,
+      "length_m": 81.78274159517228
+    },
+    {
+      "u": 653999010,
+      "v": 9010797625,
+      "key": 0,
+      "osmid": 1327048616,
+      "length_m": 98.50481877343655
+    },
+    {
+      "u": 9010797625,
+      "v": 9010797627,
+      "key": 0,
+      "osmid": 973597468,
+      "length_m": 129.03255268024904
+    },
+    {
+      "u": 9010797627,
+      "v": 13465336882,
+      "key": 1,
+      "osmid": 1468139325,
+      "length_m": 340.1947318903947
+    },
+    {
+      "u": 13465336882,
+      "v": 8341709989,
+      "key": 0,
+      "osmid": 897513964,
+      "length_m": 56.793046486792406
+    }
+  ],
+  "origin_snap": {
+    "osm_node": 5735201546,
+    "snap_distance_m": 85.54599125045502,
+    "status": "SNAPPED"
+  },
+  "dest_snap": {
+    "osm_node": 8341709989,
+    "snap_distance_m": 14.904265449951838,
+    "status": "SNAPPED"
+  }
+}

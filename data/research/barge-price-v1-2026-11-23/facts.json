@@ -1,0 +1,28 @@
+{
+  "schema_version":"barge-price.1",
+  "as_of_local":"2026-11-23",
+  "selected_document":"MSC_EXPORT_AUG",
+  "documents":[
+    {"doc_id":"MSC_EXPORT_MAY","file":"msc-export-may-web.json","role":"OFFICIAL_CARRIER_TARIFF","version_hint":"filename 05/2026, not an independently verified publication date","published_at":"","effective_at":"2026-05-01","effective_until":"2026-06-30","page":4,"locator":"PDF p4 §4 route/laden drop-off; §5 validity and equipment fee table, rows20DV/40DV-HC","validity_quote":"Tariff valid from 1st May 2026 to 30th June 2026 - Rates are inclusive of TAX","route_quote":"From ICDs to POL HAI PHONG (Terminal: NDV / HICT / HTIT / HHIT)","origin_quote":"ICD Que Vo","cargo_quote":"Acceptable ICDs for laden drop-off:","dry_quote":"Dry Container"},
+    {"doc_id":"MSC_EXPORT_AUG","file":"msc-export-aug-web.json","role":"OFFICIAL_CARRIER_TARIFF","version_hint":"filename 08/2026, currently linked on MSC Vietnam page; publication date not stated","published_at":"","effective_at":"2026-05-01","effective_until":"2026-12-31","page":4,"locator":"PDF p4 §4 route/laden drop-off; §5 validity and equipment fee table, rows20DV/40DV-HC","validity_quote":"Tariff valid from 1st May 2026 to 31st December 2026 - Rates are inclusive of TAX","route_quote":"From ICDs to POL HAI PHONG (Terminal: NDV / HICT / HTIT / HHIT)","origin_quote":"ICD Que Vo","cargo_quote":"Acceptable ICDs for laden drop-off:","dry_quote":"Dry Container"},
+    {"doc_id":"MSC_LOCAL","file":"msc-local-web-success.json","role":"OFFICIAL_CARRIER_LOCAL_CHARGES","version_hint":"Current linked export-local-charge PDF; not an all-in barge tariff","published_at":"","effective_at":"","effective_until":"","page":1,"locator":"PDF p1 THC description; PDF p2 tax/UFN notes","context_quotes":["Terminal Handling Charges","All charges inclusive of TAX.","UFN: Until further notice"]},
+    {"doc_id":"CMA_NETWORK","file":"cma-network-web.json","role":"OFFICIAL_CARRIER_NETWORK_NOT_PRICE","version_hint":"2026 network brochure; no exact HICT tariff or current departure schedule","published_at":"","effective_at":"","effective_until":"","page":1,"locator":"Network diagram and service summary","context_quotes":["ICD Que Vo","Hai Phong"]},
+    {"doc_id":"MSC_INDEX","file":"msc-vietnam-web.json","role":"OFFICIAL_CARRIER_LINK_INDEX","version_hint":"MSC Vietnam public page","published_at":"","effective_at":"","effective_until":"","page":0,"locator":"ICDs and barge fees / Export Local Charges","context_quotes":["Export barge fees","Export Local Charge"]},
+    {"doc_id":"MSC_LINK","file":"msc-link-web.json","role":"INDEX_LINK_RESOLUTION","version_hint":"Actual Export barge fees link click, MSC Vietnam index31","published_at":"","effective_at":"","effective_until":"","page":4,"locator":"click from official index resolved to export-barge-fee---08","context_quotes":["export-barge-fee---08","ICD Que Vo"]},
+    {"doc_id":"MSC_ROBOTS","file":"msc-robots-web.json","role":"ROBOTS_POLICY_WEB_EXTRACT","version_hint":"Web read succeeded; local HTTP read failed403","published_at":"","effective_at":"","effective_until":"","page":0,"locator":"robots.txt","context_quotes":["User-agent: *","Allow: /"]}
+  ],
+  "equipment":[
+    {"container_ft":20,"container_type":"DV","quote":"20’ DV USD 70","value_usd":70},
+    {"container_ft":40,"container_type":"DV/HC","quote":"40’ DV/HC USD 100","value_usd":100}
+  ],
+  "cost_boundaries":[
+    {"component":"MSC_EXPORT_BARGE_FEE","source":"MSC_EXPORT_AUG","evidence":"PDF p4 §4–5","status":"PUBLISHED_PER_CONTAINER_CARRIER_FEE","bundle_inclusion":"BARGE_FEE_INCLUSIVE_OF_TAX","note":"70/100USD for laden dry drop-off at ICD Que Vo to Hai Phong terminals including HICT; not a vessel charter quote"},
+    {"component":"ICD_TRUCK_YARD_HANDLING","source":"HANDLING_PRICE_V1_READ_ONLY","evidence":"Existing Quế Võ handling document; not re-extracted or changed","status":"UNVERIFIED","bundle_inclusion":"UNVERIFIED","note":"Separate physical terminal event; no statement in MSC barge PDF resolving inclusion or payer"},
+    {"component":"ICD_BARGE_LOADING","source":"MSC_EXPORT_AUG","evidence":"PDF p4 has no itemized handling inclusions","status":"UNVERIFIED","bundle_inclusion":"UNVERIFIED","note":"Do not automatically add ICD lift-on to a carrier bundle without event/payer mapping"},
+    {"component":"HICT_BARGE_UNLOADING","source":"MSC_EXPORT_AUG","evidence":"PDF p4 has no itemized handling inclusions","status":"UNVERIFIED","bundle_inclusion":"UNVERIFIED","note":"Do not automatically add terminal barge-yard tariff to the carrier fee"},
+    {"component":"MSC_THC","source":"MSC_LOCAL","evidence":"Export local charges p1 Terminal Handling Charges","status":"SEPARATELY_PUBLISHED_NOT_PROOF_OF_ADDITIVE_BILLING","bundle_inclusion":"UNVERIFIED","note":"Carrier THC is not identical to every terminal lift; no cumulative total exported"},
+    {"component":"PUBLIC_INFRASTRUCTURE_FEE","source":"HANDLING_PRICE_V1_READ_ONLY","evidence":"Existing infrastructure gaps remain","status":"UNVERIFIED","bundle_inclusion":"UNVERIFIED","note":"Public fee is distinct from terminal handling and barge freight; no automatic exemption or double payment"},
+    {"component":"EMPTY_REPOSITIONING","source":"MSC_EXPORT_AUG","evidence":"Laden-drop-off scope only","status":"UNVERIFIED","bundle_inclusion":"UNVERIFIED","note":"Empty return/depot/one-way or round-trip coverage not itemized"},
+    {"component":"VESSEL_CHARTER_FIXED_COST","source":"NONE","evidence":"No public fixed-trip charter quote obtained","status":"MISSING","bundle_inclusion":"UNVERIFIED","note":"Do not create F_j from per-container tariff or add an overlapping full charter cost"}
+  ]
+}

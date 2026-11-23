@@ -1,0 +1,14 @@
+gap_id,work_id,node_id,status,price_vnd,resolution
+ICD_EXPORT_LOADING,HANDLING_PRICE,ICD001,UNVERIFIED,,"Confirm published Sà lan - Bãi/Xe covers yard/truck→barge export direction, payer and number of lifts"
+ICD_EXPORT_RECEIVING,HANDLING_PRICE,ICD001,UNVERIFIED,,Confirm Bãi - Xe includes truck→yard export receiving rather than assume reverse direction
+ICD_VAT_RATE,HANDLING_PRICE,ICD001,MISSING,,Exact VAT rate at invoice date; published rates exclude VAT
+CURRENT_CONTRACT_ALL_IN,HANDLING_PRICE,BOTH,MISSING,,Public contract/service description or public all-in tariff itemizing terminal events and payer; do not request confidential quotes
+HICT_SCOPE_PAYER_THC,HANDLING_PRICE,PORT001,UNVERIFIED,,Domestic VND tariff scope for actual barge service and sea-vessel loading payer; avoid duplicating carrier THC
+HICT_VAT_COLUMN,HANDLING_PRICE,PORT001,UNVERIFIED,,Which published 8% or 10% column applies to service and invoice date; do not silently select
+FUEL_DAILY_APPLICATION,HANDLING_PRICE,PORT001,UNVERIFIED,,"HICT daily09:00 application and surcharge VAT; reference tier obtained, not actual invoice confirmation"
+HICT_FREE_STORAGE,HANDLING_PRICE,PORT001,MISSING,,"Free days, tier clock, cutoff/ETD and actual dwell; do not assume zero or ICD free days"
+ICD_STORAGE_PERIOD,HANDLING_PRICE,ICD001,UNVERIFIED,,"Storage table header says VND/container, billing period not explicit; no daily total inferred"
+INFRA_PRIMARY_CONSOLIDATED,HANDLING_PRICE,PORT001,MISSING,,Full operative NQ148/2016 and amendments including NQ24/2017; VBPL DNS/access failed; article amount remains historical reference
+INFRA_REDUCTION_ELIGIBILITY,HANDLING_PRICE,PORT001,UNVERIFIED,,Original NQ21/2022 and documentary eligibility/procedure for inland-waterway reduction; no automatic discounted amount exported
+ACTUAL_EXTRA_SERVICES,HANDLING_PRICE,BOTH,MISSING,,"Actual weighing, storage, inspection, transfers, stuffing or seal requirements; only charge if event exists"
+VESSEL_CHARGES_ALLOCATION,HANDLING_PRICE,PORT001,UNVERIFIED,,"Berthing/tug/lines are vessel-level, need GT/time and public charter inclusions; do not divide into container handling without basis"

@@ -1,0 +1,18 @@
+{
+  "doc_id": "MSC_ROBOTS",
+  "source_url": "https://www.msc.com/robots.txt",
+  "requested_at_utc": "2026-11-22T18:34:19Z",
+  "accessed_at": "2026-11-22T18:34:21Z",
+  "acquisition_method": "web_tool_extract",
+  "is_original_pdf": false,
+  "original_pdf_sha256": null,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": " (https://www.msc.com/robots.txt)\n【turn3view0】 [wordlim: 200] Crawled: today; Content type: text/plain; Source: open({\"ref_id\":\"https://www.msc.com/robots.txt\",\"lineno\":null}); Total lines: 7\nL0: User-agent: *\nL1: Allow: /\nL2: Disallow: */search-a-schedule?*params*\nL3: Disallow: */track-a-shipment?*params*\nL4: Disallow: */search?*query*\nL5: \nL6: Sitemap: https://www.msc.com/sitemap.xml\n"
+      }
+    ],
+    "isError": false
+  }
+}

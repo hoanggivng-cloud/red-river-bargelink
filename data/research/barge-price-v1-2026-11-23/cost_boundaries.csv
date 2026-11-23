@@ -1,0 +1,9 @@
+component,source,evidence,status,bundle_inclusion,note,auto_include
+MSC_EXPORT_BARGE_FEE,MSC_EXPORT_AUG,PDF p4 §4–5,PUBLISHED_PER_CONTAINER_CARRIER_FEE,BARGE_FEE_INCLUSIVE_OF_TAX,70/100USD for laden dry drop-off at ICD Que Vo to Hai Phong terminals including HICT; not a vessel charter quote,false
+ICD_TRUCK_YARD_HANDLING,HANDLING_PRICE_V1_READ_ONLY,Existing Quế Võ handling document; not re-extracted or changed,UNVERIFIED,UNVERIFIED,Separate physical terminal event; no statement in MSC barge PDF resolving inclusion or payer,false
+ICD_BARGE_LOADING,MSC_EXPORT_AUG,PDF p4 has no itemized handling inclusions,UNVERIFIED,UNVERIFIED,Do not automatically add ICD lift-on to a carrier bundle without event/payer mapping,false
+HICT_BARGE_UNLOADING,MSC_EXPORT_AUG,PDF p4 has no itemized handling inclusions,UNVERIFIED,UNVERIFIED,Do not automatically add terminal barge-yard tariff to the carrier fee,false
+MSC_THC,MSC_LOCAL,Export local charges p1 Terminal Handling Charges,SEPARATELY_PUBLISHED_NOT_PROOF_OF_ADDITIVE_BILLING,UNVERIFIED,Carrier THC is not identical to every terminal lift; no cumulative total exported,false
+PUBLIC_INFRASTRUCTURE_FEE,HANDLING_PRICE_V1_READ_ONLY,Existing infrastructure gaps remain,UNVERIFIED,UNVERIFIED,Public fee is distinct from terminal handling and barge freight; no automatic exemption or double payment,false
+EMPTY_REPOSITIONING,MSC_EXPORT_AUG,Laden-drop-off scope only,UNVERIFIED,UNVERIFIED,Empty return/depot/one-way or round-trip coverage not itemized,false
+VESSEL_CHARTER_FIXED_COST,NONE,No public fixed-trip charter quote obtained,MISSING,UNVERIFIED,Do not create F_j from per-container tariff or add an overlapping full charter cost,false

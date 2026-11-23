@@ -1,0 +1,10 @@
+gap_id,work_id,status,value,required_information
+APPLICABLE_CURRENT_BOOKING,BARGE_PRICE,UNVERIFIED,,Confirm MSC service/booking accepts laden drop-off ICD Que Vo and transfer to HICT at the intended shipment date; not universal market freight
+HANDLING_THC_BOUNDARY,BARGE_PRICE,UNVERIFIED,,Itemized payer and bundle coverage for ICD lifts/HICT barge-yard lift/MSC THC; do not automatically add or exclude any component
+FX_FOR_VND_MODEL,BARGE_PRICE,MISSING,,"Sourced USD/VND rate, date, buy/sell/accounting basis and valuation policy before using a VND optimizer"
+TAX_RATE_BREAKDOWN,BARGE_PRICE,UNVERIFIED,,Inclusive TAX statement does not provide a VAT percentage or net-of-tax amount
+FIXED_TRIP_CHARTER_PRICE,BARGE_PRICE,MISSING,,"Public vessel-charter model/fixed-trip quote; per-container MSC fees are not F_j, and overlapping cost cannot be charged twice"
+EMPTY_DEPOT_LEG,BARGE_PRICE,UNVERIFIED,,"Empty repositioning, depot/one-way/round-trip coverage not itemized"
+CURRENT_SCHEDULE_CAPACITY,BARGE_PRICE,MISSING,,"Published actual departures, cutoff, available capacity and season/vessel conditions; tariff proves neither schedule nor berth availability"
+PHYSICAL_ROUTE_AND_NODES,BARGE_PRICE,UNVERIFIED,,Existing berth coordinates remain PENDING; need navigable route/vessel/season and current port access evidence
+ORIGINAL_PDF_BYTES_VISUAL_REVIEW,BARGE_PRICE,MISSING,,"Direct downloads HTTP403; retain verified web text extracts and links, but do not claim original PDF hash or completed image/layout QA"

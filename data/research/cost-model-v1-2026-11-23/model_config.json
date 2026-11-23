@@ -1,0 +1,21 @@
+{
+  "schema_version":"cost-model.1",
+  "as_of_local":"2026-11-23",
+  "model_scope":"Conditional gross cash-cost comparison per loaded dry container; no actual road quote or operational feasibility claim",
+  "illustrative_truck_gap_vnd":2000000,
+  "unmodelled_delta_vnd":0,
+  "shared_costs_cancel_assumption":true,
+  "direct_hict_receipt_and_fuel_separately_charged_assumption":true,
+  "source_fuel_tier_fact_id":"HF2",
+  "scenarios":[
+    {"scenario":"LOW","fx_vnd_per_usd":24000,"exclusive_service_vat_percent":8,"hict_vat_column":8,"icd_receipt_bundled":true,"icd_load_bundled":true,"hict_unload_bundled":true,"description":"Optimistic incremental multimodal burden: three handling events assumed inside MSC fee; this is not a published inclusion"},
+    {"scenario":"BASE","fx_vnd_per_usd":26000,"exclusive_service_vat_percent":8,"hict_vat_column":8,"icd_receipt_bundled":false,"icd_load_bundled":true,"hict_unload_bundled":true,"description":"Middle hypothesis: ICD truck receipt separate; ICD barge loading and HICT unloading assumed inside MSC fee"},
+    {"scenario":"HIGH","fx_vnd_per_usd":28000,"exclusive_service_vat_percent":10,"hict_vat_column":10,"icd_receipt_bundled":false,"icd_load_bundled":false,"hict_unload_bundled":false,"description":"Higher incremental multimodal burden: all three handling events separately charged; still no automatic additional THC"}
+  ],
+  "sensitivity":{
+    "truck_gap_vnd":[0,500000,1000000,1500000,2000000,3000000,4000000],
+    "fx_vnd_per_usd":[24000,26000,28000],
+    "unmodelled_delta_vnd":[-500000,0,500000]
+  },
+  "assumption_evidence":"Author-defined deterministic stress scenarios explicitly requested by user; no RNG. FX values and truck gaps are not exchange quotes or trucking quotes. VAT choice on exclusive charges is a scenario assumption, not legal verification. Bundle flags are hypotheses, not confirmed MSC scope. U=0 is only equal/unmodelled-difference assumption, not zero actual shared fees."
+}

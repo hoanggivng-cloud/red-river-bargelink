@@ -1,0 +1,38 @@
+{
+  "actual_time_status": [
+    "MISSING",
+    "UNDETERMINED"
+  ],
+  "cutoff_semantics": "ICD acceptance must finish by icd_close AND icd_cutoff; barge loading must finish by departure. HICT receiving window gates process start, CY-ready deadline gates completion plus buffer. All equality boundaries inclusive; no holidays/working-hours assumptions outside fixture windows. SI/VGM/customs/booking/capacity NOT confirmed.",
+  "logistics_ready": false,
+  "null_policy": "CSV empty means MISSING, never zero",
+  "scenario_status": "synthetic",
+  "source_registry_columns": [
+    "source_id",
+    "param_id",
+    "node_id",
+    "field",
+    "value",
+    "min",
+    "mode",
+    "max",
+    "unit",
+    "source_url",
+    "accessed_at",
+    "published_at",
+    "effective_at",
+    "quote",
+    "evidence_file",
+    "source_type",
+    "status",
+    "confidence_level",
+    "owner",
+    "note"
+  ],
+  "units": {
+    "display": "UTC+07:00",
+    "durations": "h",
+    "stored_timestamps": "UTC"
+  },
+  "version": "SCHEDULE_TIME_V1"
+}

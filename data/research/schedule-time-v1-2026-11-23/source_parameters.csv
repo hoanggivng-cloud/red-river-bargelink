@@ -1,0 +1,5 @@
+param_id,value,unit,source_id,verification_status,auto_include,approved_for_model,boundary,logistics_ready
+CMA_ADVERTISED_FREQUENCY,2,sailings/week,ST1_CMA_ADVERTISED_FREQUENCY,REFERENCE_ONLY_NOT_ACTUAL_TRIP,false,false,"Advertised, both directions wording; no weekdays, exact terminal or dated voyage.",false
+CMA_ADVERTISED_TRANSIT,2,day,ST1_CMA_ADVERTISED_TRANSIT,REFERENCE_ONLY_NOT_ACTUAL_TRIP,false,false,"Advertised bundled/unknown boundary, not running-only. 48h is unit conversion only, never additive to decomposed model.",false
+NAMDUONG_APPROX_RUNNING,10,h,ST1_NAMDUONG_APPROX_RUNNING,REFERENCE_ONLY_NOT_ACTUAL_TRIP,false,false,Approximate generic corridor running excludes loading/unloading; not measured exact Que Vo-HICT time.,false
+HICT_MAX_EARLY_RECEIVING,7,calendar_day,ST1_HICT_MAX_EARLY_RECEIVING,REFERENCE_ONLY_NOT_ACTUAL_TRIP,false,false,Earliest receiving relative to ocean-vessel ETA; calendar/time granularity and booking applicability need query; not cutoff/free storage.,false

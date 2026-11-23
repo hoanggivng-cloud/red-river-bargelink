@@ -1,0 +1,160 @@
+﻿gap_id,node_id,field,reason,action,status
+GAP001,KCN001,address,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP002,KCN001,planned_area_ha,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP003,KCN001,operational_status,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP004,KCN001,latitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP005,KCN001,longitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP006,KCN001,representative_gate,Chưa có bằng chứng cổng logistics,"Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP007,KCN001,effective_at,Nguồn lịch sử không xác định ngày hiệu lực hiện tại,Kiểm tra văn bản quy hoạch và chủ đầu tư còn hiệu lực,OPEN
+GAP008,KCN001,published_at,Chưa trích xuất/đối chiếu ngày công bố bài,Đọc snapshot hoặc nguồn công khai thủ công; không dùng năm thành lập làm ngày công bố,OPEN
+GAP009,KCN002,planned_area_ha,AREA_AMBIGUOUS: 270; 569.4 ha; see area_evidence,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP010,KCN002,operational_status,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP011,KCN002,latitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP012,KCN002,longitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP013,KCN002,representative_gate,Chưa có bằng chứng cổng logistics,"Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP014,KCN002,effective_at,Nguồn lịch sử không xác định ngày hiệu lực hiện tại,Kiểm tra văn bản quy hoạch và chủ đầu tư còn hiệu lực,OPEN
+GAP015,KCN002,published_at,Chưa trích xuất/đối chiếu ngày công bố bài,Đọc snapshot hoặc nguồn công khai thủ công; không dùng năm thành lập làm ngày công bố,OPEN
+GAP016,KCN003,operational_status,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP017,KCN003,latitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP018,KCN003,longitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP019,KCN003,representative_gate,Chưa có bằng chứng cổng logistics,"Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP020,KCN003,effective_at,Nguồn lịch sử không xác định ngày hiệu lực hiện tại,Kiểm tra văn bản quy hoạch và chủ đầu tư còn hiệu lực,OPEN
+GAP021,KCN003,published_at,Chưa trích xuất/đối chiếu ngày công bố bài,Đọc snapshot hoặc nguồn công khai thủ công; không dùng năm thành lập làm ngày công bố,OPEN
+GAP022,KCN004,address,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP023,KCN004,planned_area_ha,AREA_AMBIGUOUS: 314; 351 ha; see area_evidence,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP024,KCN004,operational_status,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP025,KCN004,latitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP026,KCN004,longitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP027,KCN004,representative_gate,Chưa có bằng chứng cổng logistics,"Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP028,KCN004,effective_at,Nguồn lịch sử không xác định ngày hiệu lực hiện tại,Kiểm tra văn bản quy hoạch và chủ đầu tư còn hiệu lực,OPEN
+GAP029,KCN004,published_at,Chưa trích xuất/đối chiếu ngày công bố bài,Đọc snapshot hoặc nguồn công khai thủ công; không dùng năm thành lập làm ngày công bố,OPEN
+GAP030,KCN005,address,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP031,KCN005,operational_status,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP032,KCN005,latitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP033,KCN005,longitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP034,KCN005,representative_gate,Chưa có bằng chứng cổng logistics,"Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP035,KCN005,effective_at,Nguồn lịch sử không xác định ngày hiệu lực hiện tại,Kiểm tra văn bản quy hoạch và chủ đầu tư còn hiệu lực,OPEN
+GAP036,KCN005,published_at,Chưa trích xuất/đối chiếu ngày công bố bài,Đọc snapshot hoặc nguồn công khai thủ công; không dùng năm thành lập làm ngày công bố,OPEN
+GAP037,KCN006,address,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP038,KCN006,planned_area_ha,AREA_AMBIGUOUS: 30; 449 ha; see area_evidence,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP039,KCN006,operational_status,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP040,KCN006,latitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP041,KCN006,longitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP042,KCN006,representative_gate,Chưa có bằng chứng cổng logistics,"Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP043,KCN006,effective_at,Nguồn lịch sử không xác định ngày hiệu lực hiện tại,Kiểm tra văn bản quy hoạch và chủ đầu tư còn hiệu lực,OPEN
+GAP044,KCN006,published_at,Chưa trích xuất/đối chiếu ngày công bố bài,Đọc snapshot hoặc nguồn công khai thủ công; không dùng năm thành lập làm ngày công bố,OPEN
+GAP045,KCN007,address,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP046,KCN007,planned_area_ha,AREA_AMBIGUOUS: 272; 96 ha; see area_evidence,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP047,KCN007,operational_status,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP048,KCN007,latitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP049,KCN007,longitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP050,KCN007,representative_gate,Chưa có bằng chứng cổng logistics,"Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP051,KCN007,effective_at,Nguồn lịch sử không xác định ngày hiệu lực hiện tại,Kiểm tra văn bản quy hoạch và chủ đầu tư còn hiệu lực,OPEN
+GAP052,KCN007,published_at,Chưa trích xuất/đối chiếu ngày công bố bài,Đọc snapshot hoặc nguồn công khai thủ công; không dùng năm thành lập làm ngày công bố,OPEN
+GAP053,KCN008,address,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP054,KCN008,operational_status,Không có giá trị được nguồn xác định rõ,Đối chiếu văn bản/nguồn công khai cụ thể; không tự điền,OPEN
+GAP055,KCN008,latitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP056,KCN008,longitude,"Đã có tọa độ thủ công PENDING, chưa xác minh nguồn và cổng","Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP057,KCN008,representative_gate,Chưa có bằng chứng cổng logistics,"Tra OSM riêng, lưu đối tượng và bằng chứng; xác minh cổng xe tải thủ công",OPEN
+GAP058,KCN008,effective_at,Nguồn lịch sử không xác định ngày hiệu lực hiện tại,Kiểm tra văn bản quy hoạch và chủ đầu tư còn hiệu lực,OPEN
+GAP059,KCN008,published_at,Chưa trích xuất/đối chiếu ngày công bố bài,Đọc snapshot hoặc nguồn công khai thủ công; không dùng năm thành lập làm ngày công bố,OPEN
+MANUAL_GAP_KCN001_coordinate_source_url,KCN001,coordinate_source_url,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN001_coordinate_accessed_at,KCN001,coordinate_accessed_at,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN002_coordinate_source_url,KCN002,coordinate_source_url,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN002_coordinate_accessed_at,KCN002,coordinate_accessed_at,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN003_coordinate_source_url,KCN003,coordinate_source_url,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN003_coordinate_accessed_at,KCN003,coordinate_accessed_at,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN004_coordinate_source_url,KCN004,coordinate_source_url,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN004_coordinate_accessed_at,KCN004,coordinate_accessed_at,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN005_coordinate_source_url,KCN005,coordinate_source_url,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN005_coordinate_accessed_at,KCN005,coordinate_accessed_at,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN006_coordinate_source_url,KCN006,coordinate_source_url,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN006_coordinate_accessed_at,KCN006,coordinate_accessed_at,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN007_coordinate_source_url,KCN007,coordinate_source_url,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN007_coordinate_accessed_at,KCN007,coordinate_accessed_at,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN008_coordinate_source_url,KCN008,coordinate_source_url,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+MANUAL_GAP_KCN008_coordinate_accessed_at,KCN008,coordinate_accessed_at,Người dùng chưa cung cấp,Bổ sung nguồn bản đồ gốc và thời gian truy cập thực; không suy đoán nền tảng,OPEN
+GEO_GAP_KCN001_latitude,KCN001,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN001_longitude,KCN001,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN001_coordinate_type,KCN001,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN001_gate_or_berth_access,KCN001,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN002_latitude,KCN002,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN002_longitude,KCN002,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN002_coordinate_type,KCN002,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN002_gate_or_berth_access,KCN002,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN003_latitude,KCN003,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN003_longitude,KCN003,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN003_coordinate_type,KCN003,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN003_gate_or_berth_access,KCN003,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN004_latitude,KCN004,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN004_longitude,KCN004,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN004_coordinate_type,KCN004,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN004_gate_or_berth_access,KCN004,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN005_latitude,KCN005,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN005_longitude,KCN005,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN005_coordinate_type,KCN005,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN005_gate_or_berth_access,KCN005,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN006_latitude,KCN006,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN006_longitude,KCN006,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN006_coordinate_type,KCN006,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN006_gate_or_berth_access,KCN006,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN007_latitude,KCN007,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN007_longitude,KCN007,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN007_coordinate_type,KCN007,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN007_gate_or_berth_access,KCN007,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN008_latitude,KCN008,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN008_longitude,KCN008,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN008_coordinate_type,KCN008,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_KCN008_gate_or_berth_access,KCN008,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_latitude,ICD001,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_longitude,ICD001,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_coordinate_type,ICD001,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_gate_or_berth_access,ICD001,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_BERTH001_latitude,BERTH001,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_BERTH001_longitude,BERTH001,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_BERTH001_coordinate_type,BERTH001,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_BERTH001_gate_or_berth_access,BERTH001,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER001_latitude,TER001,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER001_longitude,TER001,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER001_coordinate_type,TER001,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER001_gate_or_berth_access,TER001,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER002_latitude,TER002,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER002_longitude,TER002,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER002_coordinate_type,TER002,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER002_gate_or_berth_access,TER002,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER003_latitude,TER003,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER003_longitude,TER003,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER003_coordinate_type,TER003,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER003_gate_or_berth_access,TER003,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER004_latitude,TER004,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER004_longitude,TER004,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER004_coordinate_type,TER004,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER004_gate_or_berth_access,TER004,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER005_latitude,TER005,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER005_longitude,TER005,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER005_coordinate_type,TER005,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_TER005_gate_or_berth_access,TER005,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_GATE_latitude,ICD001_GATE,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_GATE_longitude,ICD001_GATE,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_GATE_coordinate_type,ICD001_GATE,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_GATE_gate_or_berth_access,ICD001_GATE,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_BERTH_latitude,ICD001_BERTH,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_BERTH_longitude,ICD001_BERTH,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_BERTH_coordinate_type,ICD001_BERTH,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_BERTH_gate_or_berth_access,ICD001_BERTH,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_PORT001_GATE_latitude,PORT001_GATE,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_PORT001_GATE_longitude,PORT001_GATE,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_PORT001_GATE_coordinate_type,PORT001_GATE,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_PORT001_GATE_gate_or_berth_access,PORT001_GATE,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_PORT001_BERTH_latitude,PORT001_BERTH,latitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_PORT001_BERTH_longitude,PORT001_BERTH,longitude,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_PORT001_BERTH_coordinate_type,PORT001_BERTH,coordinate_type,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_PORT001_BERTH_gate_or_berth_access,PORT001_BERTH,gate_or_berth_access,Chưa có tọa độ/cổng/bến được xác minh,"Tra OSM khi API khả dụng; đối chiếu nguồn đơn vị khai thác, lưu bằng chứng duyệt",OPEN
+GEO_GAP_ICD001_GATE_source_url,ICD001_GATE,source_url,Tọa độ người dùng chọn chưa có nguồn bản đồ/thời gian truy cập,Bổ sung nguồn thực và duyệt cổng/bến riêng,OPEN
+GEO_GAP_ICD001_GATE_accessed_at,ICD001_GATE,accessed_at,Tọa độ người dùng chọn chưa có nguồn bản đồ/thời gian truy cập,Bổ sung nguồn thực và duyệt cổng/bến riêng,OPEN
+GEO_GAP_ICD001_BERTH_source_url,ICD001_BERTH,source_url,Tọa độ người dùng chọn chưa có nguồn bản đồ/thời gian truy cập,Bổ sung nguồn thực và duyệt cổng/bến riêng,OPEN
+GEO_GAP_ICD001_BERTH_accessed_at,ICD001_BERTH,accessed_at,Tọa độ người dùng chọn chưa có nguồn bản đồ/thời gian truy cập,Bổ sung nguồn thực và duyệt cổng/bến riêng,OPEN
+GEO_GAP_PORT001_GATE_source_url,PORT001_GATE,source_url,Tọa độ người dùng chọn chưa có nguồn bản đồ/thời gian truy cập,Bổ sung nguồn thực và duyệt cổng/bến riêng,OPEN
+GEO_GAP_PORT001_GATE_accessed_at,PORT001_GATE,accessed_at,Tọa độ người dùng chọn chưa có nguồn bản đồ/thời gian truy cập,Bổ sung nguồn thực và duyệt cổng/bến riêng,OPEN
+GEO_GAP_PORT001_BERTH_source_url,PORT001_BERTH,source_url,Tọa độ người dùng chọn chưa có nguồn bản đồ/thời gian truy cập,Bổ sung nguồn thực và duyệt cổng/bến riêng,OPEN
+GEO_GAP_PORT001_BERTH_accessed_at,PORT001_BERTH,accessed_at,Tọa độ người dùng chọn chưa có nguồn bản đồ/thời gian truy cập,Bổ sung nguồn thực và duyệt cổng/bến riêng,OPEN

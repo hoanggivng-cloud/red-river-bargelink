@@ -1,0 +1,37 @@
+scenario,parameter,value,unit,status,source_id,rationale,logistics_ready
+LOW,factory_load,0.5,h,synthetic,ST1_ASSUMPTION.LOW.factory_load,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+LOW,road_run,3,h,synthetic,ST1_ASSUMPTION.LOW.road_run,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+LOW,feeder_run,1,h,synthetic,ST1_ASSUMPTION.LOW.feeder_run,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+LOW,road_queue,0.5,h,synthetic,ST1_ASSUMPTION.LOW.road_queue,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+LOW,road_drop,0.5,h,synthetic,ST1_ASSUMPTION.LOW.road_drop,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+LOW,icd_queue,0.5,h,synthetic,ST1_ASSUMPTION.LOW.icd_queue,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+LOW,icd_receipt,0.5,h,synthetic,ST1_ASSUMPTION.LOW.icd_receipt,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+LOW,barge_load,1,h,synthetic,ST1_ASSUMPTION.LOW.barge_load,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+LOW,barge_run,10,h,synthetic,ST1_ASSUMPTION.LOW.barge_run,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation. LOW 10h loosely references operator corridor claim; BASE/HIGH stress increases are synthetic. CMA 2-day transit is not added.,false
+LOW,berth_queue,1,h,synthetic,ST1_ASSUMPTION.LOW.berth_queue,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+LOW,barge_unload,1,h,synthetic,ST1_ASSUMPTION.LOW.barge_unload,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+LOW,buffer,0,h,synthetic,ST1_ASSUMPTION.LOW.buffer,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+BASE,factory_load,1,h,synthetic,ST1_ASSUMPTION.BASE.factory_load,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+BASE,road_run,4,h,synthetic,ST1_ASSUMPTION.BASE.road_run,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+BASE,feeder_run,1.5,h,synthetic,ST1_ASSUMPTION.BASE.feeder_run,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+BASE,road_queue,1,h,synthetic,ST1_ASSUMPTION.BASE.road_queue,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+BASE,road_drop,1,h,synthetic,ST1_ASSUMPTION.BASE.road_drop,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+BASE,icd_queue,1,h,synthetic,ST1_ASSUMPTION.BASE.icd_queue,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+BASE,icd_receipt,1,h,synthetic,ST1_ASSUMPTION.BASE.icd_receipt,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+BASE,barge_load,2,h,synthetic,ST1_ASSUMPTION.BASE.barge_load,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+BASE,barge_run,14,h,synthetic,ST1_ASSUMPTION.BASE.barge_run,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation. LOW 10h loosely references operator corridor claim; BASE/HIGH stress increases are synthetic. CMA 2-day transit is not added.,false
+BASE,berth_queue,3,h,synthetic,ST1_ASSUMPTION.BASE.berth_queue,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+BASE,barge_unload,2,h,synthetic,ST1_ASSUMPTION.BASE.barge_unload,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+BASE,buffer,1,h,synthetic,ST1_ASSUMPTION.BASE.buffer,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+HIGH,factory_load,2,h,synthetic,ST1_ASSUMPTION.HIGH.factory_load,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+HIGH,road_run,6,h,synthetic,ST1_ASSUMPTION.HIGH.road_run,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+HIGH,feeder_run,3,h,synthetic,ST1_ASSUMPTION.HIGH.feeder_run,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+HIGH,road_queue,3,h,synthetic,ST1_ASSUMPTION.HIGH.road_queue,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+HIGH,road_drop,2,h,synthetic,ST1_ASSUMPTION.HIGH.road_drop,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+HIGH,icd_queue,3,h,synthetic,ST1_ASSUMPTION.HIGH.icd_queue,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+HIGH,icd_receipt,2,h,synthetic,ST1_ASSUMPTION.HIGH.icd_receipt,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+HIGH,barge_load,3,h,synthetic,ST1_ASSUMPTION.HIGH.barge_load,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+HIGH,barge_run,20,h,synthetic,ST1_ASSUMPTION.HIGH.barge_run,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation. LOW 10h loosely references operator corridor claim; BASE/HIGH stress increases are synthetic. CMA 2-day transit is not added.,false
+HIGH,berth_queue,8,h,synthetic,ST1_ASSUMPTION.HIGH.berth_queue,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+HIGH,barge_unload,4,h,synthetic,ST1_ASSUMPTION.HIGH.barge_unload,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false
+HIGH,buffer,2,h,synthetic,ST1_ASSUMPTION.HIGH.buffer,Author-defined stress duration; no empirical calibration. Same for all KCN/20ft/40ft; no distance/speed derivation.,false

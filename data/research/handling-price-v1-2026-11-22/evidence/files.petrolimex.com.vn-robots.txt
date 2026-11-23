@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /File.ashx/
+Disallow: /Download.ashx/
+Disallow: /Thumbnails.ashx/
+Disallow: /Captcha.ashx/
+Disallow: /captchas/
+Disallow: /qrcodes/
+Disallow: /vietqrs/

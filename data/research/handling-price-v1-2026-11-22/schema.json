@@ -1,0 +1,12 @@
+{
+  "context": "facts.json context quotes/locators record tax, scope, validity and inclusions; metadata are not fabricated accessed_at",
+  "fees": "Loaded dry 20/40; one row per tariff/VAT variant; all auto_include=false",
+  "logistics_ready": false,
+  "price_status": "PUBLISHED means a source tariff cell, not a shipment cost",
+  "production_integration": false,
+  "quotes": "Table row excerpts normalized for whitespace; manually read scans, not independently OCR-verified",
+  "registry": "Same columns as main registry, independent HANDLING_V1 namespace; original PDF evidence + facts.json transcription/locator",
+  "status": "PARTIAL_UNVERIFIED",
+  "units": "Do not convert VND/container to /TEU; QV storage billing interval unverified",
+  "version": "handling-price.1"
+}
