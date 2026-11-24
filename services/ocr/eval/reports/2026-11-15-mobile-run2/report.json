@@ -1,0 +1,883 @@
+{
+  "generated_at_utc": "2026-11-15T14:22:25Z",
+  "validation_reference_time_utc": "2026-11-15T00:00:00Z",
+  "manifest": "manifest.csv",
+  "manifest_sha256": "12bd2b1e397e71f57f85b0f3e2cfef5541467e7cc9a597f304715228271e1f0e",
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "ocr_engine": "paddleocr 3.7.0 (mobile)"
+  },
+  "overall": {
+    "samples": 120,
+    "evaluated": 120,
+    "not_evaluated": 0,
+    "container_exact_match": 0.9166666666666666,
+    "container_cer": 0.01818181818181818,
+    "field_accuracy": {
+      "container_number": 0.9166666666666666,
+      "size_type_code": 0.9083333333333333,
+      "teu": 0.9083333333333333,
+      "issuer_code": 0.775,
+      "transaction_type": 0.9833333333333333,
+      "event_time_utc": 0.8916666666666667,
+      "vehicle_mode": 0.9833333333333333
+    },
+    "time_exact_match": 0.8916666666666667,
+    "manual_fix_rate": 0.39166666666666666,
+    "invalid_container_predicted": 20,
+    "invalid_container_blocked_rate": 1.0,
+    "can_confirm_but_wrong": 0,
+    "can_confirm_agrees_with_expected": 0.75,
+    "milliseconds": {
+      "p50": 10934.580800000049,
+      "p95": 21108.734000000026,
+      "max": 108787.0828
+    }
+  },
+  "overall_ocr_only": {
+    "samples": 72,
+    "evaluated": 72,
+    "not_evaluated": 0,
+    "container_exact_match": 0.8611111111111112,
+    "container_cer": 0.030303030303030304,
+    "field_accuracy": {
+      "container_number": 0.8611111111111112,
+      "size_type_code": 0.8472222222222222,
+      "teu": 0.8472222222222222,
+      "issuer_code": 0.625,
+      "transaction_type": 0.9722222222222222,
+      "event_time_utc": 0.8194444444444444,
+      "vehicle_mode": 0.9722222222222222
+    },
+    "time_exact_match": 0.8194444444444444,
+    "manual_fix_rate": 0.5416666666666666,
+    "invalid_container_predicted": 17,
+    "invalid_container_blocked_rate": 1.0,
+    "can_confirm_but_wrong": 0,
+    "can_confirm_agrees_with_expected": 0.5833333333333334,
+    "milliseconds": {
+      "p50": 15557.905699999992,
+      "p95": 21947.28559999999,
+      "max": 108787.0828
+    }
+  },
+  "failures": [
+    {
+      "sample_id": "SYN-20261114-0005",
+      "source_kind": "pdf_scan",
+      "defect": "bad_check_digit",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "22G1"
+    },
+    {
+      "sample_id": "SYN-20261114-0005",
+      "source_kind": "pdf_scan",
+      "defect": "bad_check_digit",
+      "field": "teu",
+      "predicted": null,
+      "truth": 1
+    },
+    {
+      "sample_id": "SYN-20261114-0008",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "NOI PHAT / ISSUER ICD0O1 - ICD",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0008",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-10-13T08:22:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0019",
+      "source_kind": "image",
+      "defect": "bad_check_digit",
+      "field": "issuer_code",
+      "predicted": "NOI PHAT / ISSUER. PORTO01 - C",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0024",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-10-18T01:59:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0025",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "NOI PHAT / ISSUER. PORTOO1 - C",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0027",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "size_type_code",
+      "predicted": "40CP",
+      "truth": "40GP"
+    },
+    {
+      "sample_id": "SYN-20261114-0027",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "teu",
+      "predicted": null,
+      "truth": 2
+    },
+    {
+      "sample_id": "SYN-20261114-0027",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "NOI PHAT / ISSUER. PORTO01 - C",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0036",
+      "source_kind": "pdf_scan",
+      "defect": "bad_check_digit",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-10-28T00:51:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0037",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "NOMJYU1G3417",
+      "truth": "MJYU1034171"
+    },
+    {
+      "sample_id": "SYN-20261114-0037",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "22G1"
+    },
+    {
+      "sample_id": "SYN-20261114-0037",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "teu",
+      "predicted": null,
+      "truth": 1
+    },
+    {
+      "sample_id": "SYN-20261114-0037",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "NOI PHAI/SSLER PCRTOO1- CANG H",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0037",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "transaction_type",
+      "predicted": null,
+      "truth": "GATE_IN"
+    },
+    {
+      "sample_id": "SYN-20261114-0037",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-10-29T01:27:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0037",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "vehicle_mode",
+      "predicted": "unknown",
+      "truth": "barge"
+    },
+    {
+      "sample_id": "SYN-20261114-0039",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "20GP"
+    },
+    {
+      "sample_id": "SYN-20261114-0039",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "teu",
+      "predicted": null,
+      "truth": 1
+    },
+    {
+      "sample_id": "SYN-20261114-0039",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "PHONG (MAU)",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0039",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-11-10T04:15:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0045",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "QKNUG209251",
+      "truth": "QKNU0209261"
+    },
+    {
+      "sample_id": "SYN-20261114-0046",
+      "source_kind": "pdf_scan",
+      "defect": "bad_check_digit",
+      "field": "transaction_type",
+      "predicted": null,
+      "truth": "GATE_OUT"
+    },
+    {
+      "sample_id": "SYN-20261114-0048",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "NOI PHAT / SSUER CDOC1 CD QUE ",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0048",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-10-03T07:41:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0049",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "ROUJ6337603",
+      "truth": "ROUU6337603"
+    },
+    {
+      "sample_id": "SYN-20261114-0049",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "PORTOO1 - CANG HAI PHONG (MAU)",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0054",
+      "source_kind": "pdf_scan",
+      "defect": "missing_time",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "40HC"
+    },
+    {
+      "sample_id": "SYN-20261114-0054",
+      "source_kind": "pdf_scan",
+      "defect": "missing_time",
+      "field": "teu",
+      "predicted": null,
+      "truth": 2
+    },
+    {
+      "sample_id": "SYN-20261114-0054",
+      "source_kind": "pdf_scan",
+      "defect": "missing_time",
+      "field": "issuer_code",
+      "predicted": "ICDOO1 ICD QUE VO (MAU)",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0055",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "DPQU346329",
+      "truth": "DPQU1346329"
+    },
+    {
+      "sample_id": "SYN-20261114-0055",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "/ ISSUER: PORTOO - CANG HAI PH",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0056",
+      "source_kind": "pdf_scan",
+      "defect": "missing_time",
+      "field": "issuer_code",
+      "predicted": "ICDO01 - ICD QUE VO (MAU)",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0058",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "20GP"
+    },
+    {
+      "sample_id": "SYN-20261114-0058",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "teu",
+      "predicted": null,
+      "truth": 1
+    },
+    {
+      "sample_id": "SYN-20261114-0058",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "NOI PHAT/ ISSUER ICDOO - ICD Q",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0058",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-11-02T01:31:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0065",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "PORTOO1 - CANG HAI PHONG (MAU)",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0067",
+      "source_kind": "image",
+      "defect": "bad_check_digit",
+      "field": "issuer_code",
+      "predicted": "PORTO01 - CANG HAI PHONG (MAU)",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0074",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "NOI PHAT / ISSUER ICDO01 - ICD",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0074",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-09-22T06:57:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0075",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "40HC"
+    },
+    {
+      "sample_id": "SYN-20261114-0075",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "teu",
+      "predicted": null,
+      "truth": 2
+    },
+    {
+      "sample_id": "SYN-20261114-0075",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "PORTO01 - CANG HAI PHONG (MAU)",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0076",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-11-22T01:20:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0078",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "ICD0O1 - ICD QUE VO (MAU)",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0084",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "OXIIU8133992",
+      "truth": "XIIU8133992"
+    },
+    {
+      "sample_id": "SYN-20261114-0084",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "40HC"
+    },
+    {
+      "sample_id": "SYN-20261114-0084",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "teu",
+      "predicted": null,
+      "truth": 2
+    },
+    {
+      "sample_id": "SYN-20261114-0085",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "XILU8133992",
+      "truth": "XIIU8133992"
+    },
+    {
+      "sample_id": "SYN-20261114-0085",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "40HC"
+    },
+    {
+      "sample_id": "SYN-20261114-0085",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "teu",
+      "predicted": null,
+      "truth": 2
+    },
+    {
+      "sample_id": "SYN-20261114-0085",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "PORTOO1 - CANG HAI PHONG (MAU)",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0089",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "NOI PHAT / |SSUER PORTOOT - CA",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0094",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-11-27T02:44:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0095",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "PORTOO1 - CANG HAI PHONG (MAU)",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0096",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "EELU0234491",
+      "truth": "EEIU0234491"
+    },
+    {
+      "sample_id": "SYN-20261114-0097",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "RNOEFU023449",
+      "truth": "EEIU0234491"
+    },
+    {
+      "sample_id": "SYN-20261114-0097",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "40GP"
+    },
+    {
+      "sample_id": "SYN-20261114-0097",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "teu",
+      "predicted": null,
+      "truth": 2
+    },
+    {
+      "sample_id": "SYN-20261114-0097",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": null,
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0097",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-11-19T19:31:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0098",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "RNOMOSJ26373",
+      "truth": "MOSU1263173"
+    },
+    {
+      "sample_id": "SYN-20261114-0098",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "ICDO01 - ICD QUE VO (MAU)",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0104",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "! ISSUER: ICDOO1 - ICD QUE VO ",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0106",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "ICDOO1 - ICD QUE VO (MAU)",
+      "truth": "ICD001"
+    },
+    {
+      "sample_id": "SYN-20261114-0107",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "size_type_code",
+      "predicted": null,
+      "truth": "42G1"
+    },
+    {
+      "sample_id": "SYN-20261114-0107",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "teu",
+      "predicted": null,
+      "truth": 2
+    },
+    {
+      "sample_id": "SYN-20261114-0107",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "PORTO01 - CANG HAI PHONG (MAU)",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0107",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "vehicle_mode",
+      "predicted": "unknown",
+      "truth": "truck"
+    },
+    {
+      "sample_id": "SYN-20261114-0114",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "container_number",
+      "predicted": "OHZFUO924818",
+      "truth": "HZFU0924818"
+    },
+    {
+      "sample_id": "SYN-20261114-0114",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-09-15T01:26:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0115",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "NOI PHAT / ISSUER. PORTO01 - C",
+      "truth": "PORT001"
+    },
+    {
+      "sample_id": "SYN-20261114-0115",
+      "source_kind": "pdf_scan",
+      "defect": "none",
+      "field": "event_time_utc",
+      "predicted": null,
+      "truth": "2026-09-16T05:38:00Z"
+    },
+    {
+      "sample_id": "SYN-20261114-0118",
+      "source_kind": "image",
+      "defect": "none",
+      "field": "issuer_code",
+      "predicted": "/ ISSUER ICD0O- ICD QJE VO (MA",
+      "truth": "ICD001"
+    }
+  ],
+  "by_source_kind": {
+    "image": {
+      "samples": 36,
+      "evaluated": 36,
+      "not_evaluated": 0,
+      "container_exact_match": 0.8888888888888888,
+      "container_cer": 0.04040404040404041,
+      "field_accuracy": {
+        "container_number": 0.8888888888888888,
+        "size_type_code": 0.8333333333333334,
+        "teu": 0.8333333333333334,
+        "issuer_code": 0.5833333333333334,
+        "transaction_type": 0.9722222222222222,
+        "event_time_utc": 0.8333333333333334,
+        "vehicle_mode": 0.9444444444444444
+      },
+      "time_exact_match": 0.8333333333333334,
+      "manual_fix_rate": 0.4444444444444444,
+      "invalid_container_predicted": 7,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.6388888888888888,
+      "milliseconds": {
+        "p50": 14302.939899999956,
+        "p95": 19279.720899999917,
+        "max": 21947.28559999999
+      }
+    },
+    "pdf_scan": {
+      "samples": 36,
+      "evaluated": 36,
+      "not_evaluated": 0,
+      "container_exact_match": 0.8333333333333334,
+      "container_cer": 0.020202020202020204,
+      "field_accuracy": {
+        "container_number": 0.8333333333333334,
+        "size_type_code": 0.8611111111111112,
+        "teu": 0.8611111111111112,
+        "issuer_code": 0.6666666666666666,
+        "transaction_type": 0.9722222222222222,
+        "event_time_utc": 0.8055555555555556,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 0.8055555555555556,
+      "manual_fix_rate": 0.6388888888888888,
+      "invalid_container_predicted": 10,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.5277777777777778,
+      "milliseconds": {
+        "p50": 17977.619399999865,
+        "p95": 25228.911400000015,
+        "max": 108787.0828
+      }
+    },
+    "pdf_text": {
+      "samples": 48,
+      "evaluated": 48,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "teu": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 0.16666666666666666,
+      "invalid_container_predicted": 3,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "milliseconds": {
+        "p50": 70.87650000016765,
+        "p95": 95.25500000006559,
+        "max": 200.98989999996775
+      }
+    }
+  },
+  "by_data_label": {
+    "synthetic": {
+      "samples": 120,
+      "evaluated": 120,
+      "not_evaluated": 0,
+      "container_exact_match": 0.9166666666666666,
+      "container_cer": 0.01818181818181818,
+      "field_accuracy": {
+        "container_number": 0.9166666666666666,
+        "size_type_code": 0.9083333333333333,
+        "teu": 0.9083333333333333,
+        "issuer_code": 0.775,
+        "transaction_type": 0.9833333333333333,
+        "event_time_utc": 0.8916666666666667,
+        "vehicle_mode": 0.9833333333333333
+      },
+      "time_exact_match": 0.8916666666666667,
+      "manual_fix_rate": 0.39166666666666666,
+      "invalid_container_predicted": 20,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.75,
+      "milliseconds": {
+        "p50": 10934.580800000049,
+        "p95": 21108.734000000026,
+        "max": 108787.0828
+      }
+    }
+  },
+  "by_defect": {
+    "bad_check_digit": {
+      "samples": 10,
+      "evaluated": 10,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 0.9,
+        "teu": 0.9,
+        "issuer_code": 0.8,
+        "transaction_type": 0.9,
+        "event_time_utc": 0.9,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 0.9,
+      "manual_fix_rate": 1.0,
+      "invalid_container_predicted": 10,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "milliseconds": {
+        "p50": 8968.271000000015,
+        "p95": 18292.63519999995,
+        "max": 18292.63519999995
+      }
+    },
+    "missing_time": {
+      "samples": 7,
+      "evaluated": 7,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 0.8571428571428571,
+        "teu": 0.8571428571428571,
+        "issuer_code": 0.7142857142857143,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 1.0,
+      "invalid_container_predicted": 0,
+      "invalid_container_blocked_rate": null,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "milliseconds": {
+        "p50": 73.84689999980765,
+        "p95": 108787.0828,
+        "max": 108787.0828
+      }
+    },
+    "none": {
+      "samples": 103,
+      "evaluated": 103,
+      "not_evaluated": 0,
+      "container_exact_match": 0.9029126213592233,
+      "container_cer": 0.02118270079435128,
+      "field_accuracy": {
+        "container_number": 0.9029126213592233,
+        "size_type_code": 0.912621359223301,
+        "teu": 0.912621359223301,
+        "issuer_code": 0.7766990291262136,
+        "transaction_type": 0.9902912621359223,
+        "event_time_utc": 0.883495145631068,
+        "vehicle_mode": 0.9805825242718447
+      },
+      "time_exact_match": 0.883495145631068,
+      "manual_fix_rate": 0.2912621359223301,
+      "invalid_container_predicted": 10,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.7087378640776699,
+      "milliseconds": {
+        "p50": 11499.976500000002,
+        "p95": 20219.755700000176,
+        "max": 25228.911400000015
+      }
+    }
+  },
+  "targets": {
+    "container_exact_ge_95pct": "NOT MET",
+    "time_le_5s_p95": "NOT MET",
+    "invalid_container_always_blocked": "MET"
+  },
+  "not_evaluated_samples": [],
+  "limitations": [
+    "All samples are SYNTHETIC with a layout designed by the team; accuracy here must NOT be read as accuracy on real EIR documents.",
+    "Synthetic labels use ASCII only, so Vietnamese diacritics are not tested.",
+    "Timing is for this machine only (see environment)."
+  ]
+}

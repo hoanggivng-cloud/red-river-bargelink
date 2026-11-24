@@ -1,0 +1,23 @@
+{
+  "container_number": "GMHU1323520",
+  "data_label": "synthetic",
+  "defect": "none",
+  "event_time_local": "02/10/2026 20:29",
+  "event_time_utc": "2026-10-02T13:29:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "PORT001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0045",
+  "placeholder_travel_hours": 11.8,
+  "receipt_no": "SYN-000091",
+  "sample_id": "SYN-20261114-0091",
+  "size_type_code": "40HC",
+  "source_kind": "pdf_text",
+  "teu": 2,
+  "transaction_type": "GATE_IN",
+  "vehicle_mode": "truck",
+  "vehicle_name": "SYN-1918"
+}

@@ -175,7 +175,7 @@ Kết quả chỉ có giá trị trong bộ giả định công bố. CO₂e d�
 
 ## Tài liệu
 
-- [Kiến trúc](docs/architecture.md), [ADR 0001](docs/adr/0001-nestjs-backend.md)
+- [Kiến trúc](docs/architecture.md), [Database Design v1](docs/database/database-design.md), [ADR 0001](docs/adr/0001-nestjs-backend.md)
 - [Optimizer contract](docs/api/optimizer-contract.md), [OCR contract](docs/api/ocr-contract.md)
 - [MILP draft](docs/model/milp-spec.md), [tiêu chí nghiệm thu](docs/uat/README.md)
 - [Labels](docs/labels.md), [kiểm tra thực tế](docs/verification.md)

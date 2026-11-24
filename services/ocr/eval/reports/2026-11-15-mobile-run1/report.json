@@ -1,0 +1,246 @@
+{
+  "generated_at_utc": "2026-11-15T10:02:37Z",
+  "validation_reference_time_utc": "2026-11-15T00:00:00Z",
+  "manifest": "manifest.csv",
+  "manifest_sha256": "12bd2b1e397e71f57f85b0f3e2cfef5541467e7cc9a597f304715228271e1f0e",
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "ocr_engine": "paddleocr 3.7.0 (mobile)"
+  },
+  "overall": {
+    "samples": 120,
+    "evaluated": 120,
+    "not_evaluated": 0,
+    "container_exact_match": 0.9166666666666666,
+    "container_cer": 0.01818181818181818,
+    "field_accuracy": {
+      "container_number": 0.9166666666666666,
+      "size_type_code": 0.9083333333333333,
+      "teu": 0.9083333333333333,
+      "issuer_code": 0.775,
+      "transaction_type": 0.9833333333333333,
+      "event_time_utc": 0.8916666666666667,
+      "vehicle_mode": 0.9833333333333333
+    },
+    "time_exact_match": 0.8916666666666667,
+    "manual_fix_rate": 0.39166666666666666,
+    "invalid_container_predicted": 20,
+    "invalid_container_blocked_rate": 1.0,
+    "can_confirm_but_wrong": 0,
+    "can_confirm_agrees_with_expected": 0.75,
+    "milliseconds": {
+      "p50": 8254.796899999974,
+      "p95": 13900.356999999985,
+      "max": 31740.05299999993
+    }
+  },
+  "by_source_kind": {
+    "image": {
+      "samples": 36,
+      "evaluated": 36,
+      "not_evaluated": 0,
+      "container_exact_match": 0.8888888888888888,
+      "container_cer": 0.04040404040404041,
+      "field_accuracy": {
+        "container_number": 0.8888888888888888,
+        "size_type_code": 0.8333333333333334,
+        "teu": 0.8333333333333334,
+        "issuer_code": 0.5833333333333334,
+        "transaction_type": 0.9722222222222222,
+        "event_time_utc": 0.8333333333333334,
+        "vehicle_mode": 0.9444444444444444
+      },
+      "time_exact_match": 0.8333333333333334,
+      "manual_fix_rate": 0.4444444444444444,
+      "invalid_container_predicted": 7,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.6388888888888888,
+      "milliseconds": {
+        "p50": 9460.309400000027,
+        "p95": 14100.537799999984,
+        "max": 15155.60389999996
+      }
+    },
+    "pdf_scan": {
+      "samples": 36,
+      "evaluated": 36,
+      "not_evaluated": 0,
+      "container_exact_match": 0.8333333333333334,
+      "container_cer": 0.020202020202020204,
+      "field_accuracy": {
+        "container_number": 0.8333333333333334,
+        "size_type_code": 0.8611111111111112,
+        "teu": 0.8611111111111112,
+        "issuer_code": 0.6666666666666666,
+        "transaction_type": 0.9722222222222222,
+        "event_time_utc": 0.8055555555555556,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 0.8055555555555556,
+      "manual_fix_rate": 0.6388888888888888,
+      "invalid_container_predicted": 10,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.5277777777777778,
+      "milliseconds": {
+        "p50": 11191.063199999917,
+        "p95": 18841.75230000005,
+        "max": 31740.05299999993
+      }
+    },
+    "pdf_text": {
+      "samples": 48,
+      "evaluated": 48,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "teu": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 0.16666666666666666,
+      "invalid_container_predicted": 3,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "milliseconds": {
+        "p50": 43.1976999999506,
+        "p95": 64.38419999994949,
+        "max": 129.6773999999914
+      }
+    }
+  },
+  "by_data_label": {
+    "synthetic": {
+      "samples": 120,
+      "evaluated": 120,
+      "not_evaluated": 0,
+      "container_exact_match": 0.9166666666666666,
+      "container_cer": 0.01818181818181818,
+      "field_accuracy": {
+        "container_number": 0.9166666666666666,
+        "size_type_code": 0.9083333333333333,
+        "teu": 0.9083333333333333,
+        "issuer_code": 0.775,
+        "transaction_type": 0.9833333333333333,
+        "event_time_utc": 0.8916666666666667,
+        "vehicle_mode": 0.9833333333333333
+      },
+      "time_exact_match": 0.8916666666666667,
+      "manual_fix_rate": 0.39166666666666666,
+      "invalid_container_predicted": 20,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.75,
+      "milliseconds": {
+        "p50": 8254.796899999974,
+        "p95": 13900.356999999985,
+        "max": 31740.05299999993
+      }
+    }
+  },
+  "by_defect": {
+    "bad_check_digit": {
+      "samples": 10,
+      "evaluated": 10,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 0.9,
+        "teu": 0.9,
+        "issuer_code": 0.8,
+        "transaction_type": 0.9,
+        "event_time_utc": 0.9,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 0.9,
+      "manual_fix_rate": 1.0,
+      "invalid_container_predicted": 10,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "milliseconds": {
+        "p50": 8157.587400000011,
+        "p95": 12640.67399999999,
+        "max": 12640.67399999999
+      }
+    },
+    "missing_time": {
+      "samples": 7,
+      "evaluated": 7,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 0.8571428571428571,
+        "teu": 0.8571428571428571,
+        "issuer_code": 0.7142857142857143,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 1.0,
+      "invalid_container_predicted": 0,
+      "invalid_container_blocked_rate": null,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "milliseconds": {
+        "p50": 51.025200000026416,
+        "p95": 10994.92209999994,
+        "max": 10994.92209999994
+      }
+    },
+    "none": {
+      "samples": 103,
+      "evaluated": 103,
+      "not_evaluated": 0,
+      "container_exact_match": 0.9029126213592233,
+      "container_cer": 0.02118270079435128,
+      "field_accuracy": {
+        "container_number": 0.9029126213592233,
+        "size_type_code": 0.912621359223301,
+        "teu": 0.912621359223301,
+        "issuer_code": 0.7766990291262136,
+        "transaction_type": 0.9902912621359223,
+        "event_time_utc": 0.883495145631068,
+        "vehicle_mode": 0.9805825242718447
+      },
+      "time_exact_match": 0.883495145631068,
+      "manual_fix_rate": 0.2912621359223301,
+      "invalid_container_predicted": 10,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 0.7087378640776699,
+      "milliseconds": {
+        "p50": 8825.403900000083,
+        "p95": 14100.537799999984,
+        "max": 31740.05299999993
+      }
+    }
+  },
+  "targets": {
+    "container_exact_ge_95pct": "NOT MET",
+    "time_le_5s_p95": "NOT MET",
+    "invalid_container_always_blocked": "MET"
+  },
+  "not_evaluated_samples": [],
+  "limitations": [
+    "All samples are SYNTHETIC with a layout designed by the team; accuracy here must NOT be read as accuracy on real EIR documents.",
+    "Synthetic labels use ASCII only, so Vietnamese diacritics are not tested.",
+    "Timing is for this machine only (see environment)."
+  ]
+}
