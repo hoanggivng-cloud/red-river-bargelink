@@ -1,0 +1,23 @@
+{
+  "documents": 9,
+  "event_rows": 12,
+  "fee_rows": 48,
+  "fuel_tiers": 8,
+  "gaps": 13,
+  "logistics_ready": false,
+  "quote_verification": {
+    "html_cells_matched_to_acquired_body": 3,
+    "independent_scan_transcription_review": "NOT_RUN",
+    "manually_read_pdf_or_image_cells": 71,
+    "scope": "Hashes and numeric tokens checked; scan quotation fidelity is a manual reading, not an automatic raw-PDF text-match PASS"
+  },
+  "readiness": "PARTIAL_UNVERIFIED",
+  "registry_rows": 74,
+  "result": "PASS",
+  "routing_v1": {
+    "protected_inputs": 142,
+    "routing_manifest_sha256": "bee5cf19da12079e4a3de5162bd2d08b2a5925898baa609e8505814d8e718eb8",
+    "routing_outputs": 44
+  },
+  "scope": "offline integrity/provenance/units/event guards; not commercial or legal verification"
+}

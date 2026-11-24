@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vantaihaiphong.com.vn/sitemap_index.xml

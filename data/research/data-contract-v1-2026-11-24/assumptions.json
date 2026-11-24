@@ -1,0 +1,16 @@
+{
+  "mode": "CONTRACT_DESIGN_ONLY",
+  "target_contract": "f5-offline.1",
+  "source_data_export": "BLOCKED_SYNTHETIC_ONLY_TARGET",
+  "research_dataset_created": false,
+  "numeric_assumptions_supplied": false,
+  "scenario_axes": ["cost", "time", "capacity", "route"],
+  "axis_labels_are_not_automatically_compatible": true,
+  "missing_road_prices": "32 MISSING preserved; explicit TV1 scenario price fixture required",
+  "fractional_hours": "BLOCKED unless explicit conservative rounding assumption and boundary validation",
+  "missing_risk_and_emissions": "BLOCKED; do not supply zero",
+  "unknown_routes": "Explicit per-route research-only policy; known OSM_RESTRICTED blocked",
+  "outside_f5_checks": ["ROAD delivery deadline", "ICD acceptance cutoff", "weight and stowage", "gate connectors and permissions"],
+  "shipment_owner": "TV1/TV5",
+  "logistics_ready": false
+}

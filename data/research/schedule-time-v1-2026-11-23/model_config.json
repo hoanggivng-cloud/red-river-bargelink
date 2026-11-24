@@ -1,0 +1,27 @@
+{
+  "status": "synthetic",
+  "logistics_ready": false,
+  "description": "Author-defined deterministic stress fixtures; no measured route times or real vessel bookings. Same uncalibrated durations for every KCN and container size. No km/speed inference.",
+  "scenarios": {
+    "LOW": {"factory_load": 0.5, "road_run": 3, "feeder_run": 1, "road_queue": 0.5, "road_drop": 0.5, "icd_queue": 0.5, "icd_receipt": 0.5, "barge_load": 1, "barge_run": 10, "berth_queue": 1, "barge_unload": 1, "buffer": 0},
+    "BASE": {"factory_load": 1, "road_run": 4, "feeder_run": 1.5, "road_queue": 1, "road_drop": 1, "icd_queue": 1, "icd_receipt": 1, "barge_load": 2, "barge_run": 14, "berth_queue": 3, "barge_unload": 2, "buffer": 1},
+    "HIGH": {"factory_load": 2, "road_run": 6, "feeder_run": 3, "road_queue": 3, "road_drop": 2, "icd_queue": 3, "icd_receipt": 2, "barge_load": 3, "barge_run": 20, "berth_queue": 8, "barge_unload": 4, "buffer": 2}
+  },
+  "fixtures": {
+    "EARLY_STANDARD": {"ready": "2026-11-23T00:00:00Z", "deadline": "2026-11-25T05:00:00Z"},
+    "LATE_STANDARD": {"ready": "2026-11-23T16:00:00Z", "deadline": "2026-11-25T05:00:00Z"},
+    "EARLY_TIGHT": {"ready": "2026-11-23T00:00:00Z", "deadline": "2026-11-23T11:00:00Z"}
+  },
+  "synthetic_windows": {
+    "departure": "2026-11-24T03:00:00Z",
+    "icd_open": "2026-11-23T01:00:00Z",
+    "icd_close": "2026-11-24T01:00:00Z",
+    "icd_cutoff": "2026-11-24T01:00:00Z",
+    "road_open": "2026-11-23T00:00:00Z",
+    "road_close": "2026-11-25T03:00:00Z",
+    "barge_open": "2026-11-24T00:00:00Z",
+    "barge_close": "2026-11-25T10:00:00Z"
+  },
+  "reference_policy": "Do not expand advertised twice-weekly service into departure timestamps. Do not add CMA advertised 48h bundled transit to separate running/handling. HICT 7-day rule is earliest receiving relative to mother-vessel ETA, not closing/free storage. Fixture windows are independently synthetic, not derived from that policy.",
+  "cutoff_semantics": "ICD acceptance must finish by icd_close AND icd_cutoff; barge loading must finish by departure. HICT receiving window gates process start, CY-ready deadline gates completion plus buffer. All equality boundaries inclusive; no holidays/working-hours assumptions outside fixture windows. SI/VGM/customs/booking/capacity NOT confirmed."
+}

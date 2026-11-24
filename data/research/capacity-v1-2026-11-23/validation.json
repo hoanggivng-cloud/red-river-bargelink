@@ -1,0 +1,27 @@
+{
+  "actual_capacity": "MISSING",
+  "allocation_time_links": 60,
+  "capacity_checks": 54,
+  "capacity_scenarios": 6,
+  "capacity_status_counts": {
+    "AGGREGATE_LIMITS_PASS": 43,
+    "FAIL": 8,
+    "INCOMPLETE": 3
+  },
+  "combined_status_counts": {
+    "CAPACITY_FAIL": 8,
+    "EMPTY_TRIP": 24,
+    "INCOMPLETE": 2,
+    "SYNTHETIC_AGGREGATE_AND_TIME_CHECKS_PASS": 10,
+    "TIME_FAIL": 10
+  },
+  "f5_ready": false,
+  "fixture_cases": 9,
+  "logistics_ready": false,
+  "protected_files": 364,
+  "scope": "Internal schema/provenance/arithmetic/protected-input validation only; test-suite results in verification.md; not logistics verification",
+  "source_facts": 8,
+  "synthetic_voyages": 2,
+  "validation_status": "PASS",
+  "vessel_references": 4
+}

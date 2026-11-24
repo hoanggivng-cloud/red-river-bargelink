@@ -1,0 +1,13 @@
+scenario,event_id,candidate_facts,applicability,rule,auto_include,amount_vnd,amount_status
+ROAD,HICT_RECEIVE_TRUCK,H_TRUCK,CONDITIONAL,One truck→yard operation; base plus conditional fuel supplement,false,,UNVERIFIED
+ROAD,HICT_TRUCK_FUEL,HF2,CONDITIONAL,Derived reference tier; only if separately charged for same truck event,false,,UNVERIFIED
+BARGE,ICD_RECEIVE_TRUCK,QV_YARD,UNVERIFIED,"Direction not expressly confirmed; candidate amount, not accepted cost",false,,UNVERIFIED
+BARGE,ICD_LOAD_BARGE,QV_BARGE,UNVERIFIED,Loading direction and truck-direct vs yard flow unconfirmed; never add both flows,false,,UNVERIFIED
+BARGE,HICT_UNLOAD_BARGE,H_BARGE,CONDITIONAL,"One barge→yard operation, subject to payer/contract scope",false,,UNVERIFIED
+BOTH,HICT_LOAD_SEA_VESSEL,H_BARGE,UNVERIFIED,"Separate physical event, but payer and carrier THC inclusion missing; not automatic duplicate handling",false,,UNVERIFIED
+BOTH,PUBLIC_INFRASTRUCTURE,HP_BASE,UNVERIFIED,"One public fee assessment, separate from terminal; reduction not automatically applied",false,,UNVERIFIED
+BOTH,EXTRA_WEIGHING,H_WEIGH_CUSTOMER;H_WEIGH_PORT;H_WEIGH_REHANDLE,CONDITIONAL,Alternative methods for one weighing; do not add all three,false,,UNVERIFIED
+BOTH,STORAGE,QV_STORAGE;H_STORAGE_1;H_STORAGE_2;H_STORAGE_3,UNVERIFIED,Actual dwell and free days needed; progressive tiers are not a flat sum,false,,UNVERIFIED
+BOTH,EXTRA_INTERNAL_TRANSFER,H_TRANSFER,CONDITIONAL,Includes lift/transport/drop; no additional lift for the same event,false,,UNVERIFIED
+BOTH,SHIP_SUPPLIER_ACCESS,,EXCLUDED,"HICT §14 concerns suppliers servicing ships, not ordinary export container handling",false,,UNVERIFIED
+BOTH,STUFFING_INSPECTION_REEFER_DG,,EXCLUDED_UNLESS_REQUESTED,Outside sealed ordinary dry FCL default; actual event/cargo needed,false,,UNVERIFIED

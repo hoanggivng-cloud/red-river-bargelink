@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nam Dương Shipping — Vận tải thuỷ nội địa Hải Phòng</title>
+<meta name="description" content="Nam Dương Shipping: hơn 20 năm vận tải thuỷ nội địa — sà lan container, hàng rời tuyến Lạch Huyện, ICD Quế Võ, Cái Lân; 10.000 TEU/tháng. Báo giá trong ngày.">
+<!-- GSC: dán thẻ google-site-verification vào ngay dưới dòng này -->
+<link rel="canonical" href="https://namduongjsc.com.vn/">
+<meta name="theme-color" content="#0B2E45">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://namduongjsc.com.vn/">
+<meta property="og:site_name" content="Nam Dương Shipping">
+<meta property="og:title" content="Nam Dương Shipping — Kết nối dòng chảy hàng hoá miền Bắc">
+<meta property="og:description" content="Hơn 20 năm vận tải thuỷ nội địa. Sà lan container và hàng rời, logistics trọn gói, vận tải đường bộ; mở rộng vào Cái Mép — Thị Vải.">
+<meta property="og:image" content="https://namduongjsc.com.vn/og.jpg">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-32-v4.png" sizes="32x32">
+<link rel="icon" href="/icon-192-v4.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon-v4.png">
+<link rel="preload" as="image" href="/img/hero_v2.webp" fetchpriority="high">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+:root{
+  /* 5 màu, mỗi màu một việc. Hậu tố -lt = bản đậm dùng trên NỀN SÁNG (đạt WCAG AA 4.5:1). */
+  --navy:#063259;      /* 1. cấu trúc: nền tối + chữ chính — lấy từ logo */
+  --do:#D2181D;        /* thương hiệu: nhấn trên nền sáng — lấy từ logo (5.40:1 trên trắng) */
+  --amber:#F2565A; --amber-lt:#D2181D;   /* cùng một hệ đỏ: sáng trên nền tối, đậm trên nền sáng */
+  --sky:#1E8FB4;   --sky-lt:#197898;     /* 4. liên kết & siêu dữ liệu */
+  --tim:#C4B5FD;       /* 5. eyebrow hero — CHỈ trên nền tối, trên nền trắng chỉ đạt 1.85:1 */
+  --ground:#FFFFFF; --paper:#F2F6F9; --card:#FFFFFF; --line:#DCE6ED;
+  --text:#17303F; --muted:#5A7282; --onink:#E8F1F6; --onink-dim:#A6C0CF;
+  --sans:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --wrap:1220px; --nav-h:98px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --navy:#06202F; --sky:#3FA8CB; --amber:#F2565A;
+    --sky-lt:#3FA8CB; --amber-lt:#F2565A; --do:#F2565A;
+    --ground:#071A26; --paper:#0B2436; --card:#0F2C3E; --line:#1C4055;
+    --text:#DCE9F0; --muted:#95AFBF; --onink:#E8F1F6; --onink-dim:#A6C0CF;
+  }
+}
+:root[data-theme="dark"]{
+  --navy:#06202F; --sky:#3FA8CB; --amber:#F2565A;
+  --sky-lt:#3FA8CB; --amber-lt:#F2565A; --do:#F2565A;
+  --ground:#071A26; --paper:#0B2436; --card:#0F2C3E; --line:#1C4055;
+  --text:#DCE9F0; --muted:#95AFBF; --onink:#E8F1F6; --onink-dim:#A6C0CF;
+}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--ground);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+/* Grid item mặc định không co nhỏ hơn nội dung (ảnh, bảng) → gây tràn ngang.
+   min-width:0 cho phép cột co lại đúng khung. */
+.mapbox img,.southmap img,.story img,.xeanh img,.svc img,.fut img{width:100%;height:auto}
+.mapbox img{display:block}
+
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.18;text-wrap:balance;font-weight:700}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:32px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:14px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--sky-lt)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Thanh tiến trình đọc — thay đổi bằng transform để cuộn trang vẫn mượt. */
+#read-progress{position:fixed;top:0;left:0;z-index:130;width:100%;height:3px;pointer-events:none;
+  transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--do) 0%,var(--do) 52%,var(--sky) 100%);
+  box-shadow:0 1px 7px rgba(210,24,29,.28);will-change:transform}
+@media(max-width:700px){#read-progress{height:2px}}
+
+/* ============ NAV ============ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
+  display:flex;align-items:stretch;transition:background .3s ease,box-shadow .3s ease;
+  background:transparent}
+#nav.solid{background:var(--navy);box-shadow:0 2px 20px rgba(3,20,32,.28)}
+.navin{max-width:var(--wrap);margin-inline:auto;padding-left:32px;display:flex;align-items:center;gap:20px;width:100%}
+.logo{display:flex;align-items:center;gap:16px;text-decoration:none;flex:none}
+.logoimg{height:70px;width:auto;flex:none}
+.menu{display:flex;gap:15px;margin-left:auto;align-items:center}
+.menu a.phu{display:none}
+.menu a{color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap;
+  text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;opacity:.92}
+.menu a:hover{border-color:var(--amber);opacity:1}
+.lang{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--onink-dim);letter-spacing:.08em}
+.lang b{color:#fff}
+.navcta{background:var(--sky-lt);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;width:108px;text-decoration:none;font-size:11px;letter-spacing:.14em;font-weight:600;flex:none;
+  transition:background .2s ease}
+.navcta:hover{background:var(--amber);color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:6px 10px}
+@media(max-width:1240px){
+  :root{--nav-h:70px}
+  .logoimg{height:42px}
+    .logo{gap:12px}
+  .menu{display:none} .burger{display:block}
+  #nav.open{height:auto;flex-direction:column;background:var(--navy)}
+  #nav.open .navin{flex-wrap:wrap;padding-block:12px}
+  #nav.open .menu{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:10px 0 6px}
+  #nav.open .menu a{width:100%;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  #nav.open .menu a.phu{display:block}
+  .navcta{width:62px;flex-direction:row;gap:0}
+  .navcta span{display:none}
+  #nav.open .navcta{width:100%;height:52px;gap:8px}
+  #nav.open .navcta span{display:inline}
+  .navin{padding-left:20px;gap:12px}
+}
+
+/* ============ NÚT NỔI TRÊN ĐIỆN THOẠI ============ */
+.gopnut{display:none}
+@media(max-width:820px){
+  .gopnut{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;
+    box-shadow:0 -4px 22px rgba(6,26,40,.26)}
+  .gopnut a{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;
+    padding:15px 8px;text-decoration:none;font-size:14.5px;font-weight:700;letter-spacing:.04em}
+  .gopnut svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+  .nut-goi{background:var(--do);color:#fff}
+  .nut-bao{background:var(--sky-lt);color:#fff}
+  body{padding-bottom:54px}
+}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--navy);overflow:hidden}
+.htruot{position:absolute;inset:0}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.hbg.dang{opacity:1}
+@media(prefers-reduced-motion:reduce){.hbg{transition:none}}
+.hero::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,rgba(6,28,44,.94) 0%,rgba(8,42,66,.80) 42%,rgba(10,52,80,.42) 100%)}
+.heroin{position:relative;z-index:2;width:100%;padding-block:calc(var(--nav-h) + 40px) 150px}
+.hero .eyebrow{color:var(--tim);line-height:1.5;font-size:21px}
+@media(max-width:620px){.hero .eyebrow{letter-spacing:.12em;font-size:18px}.hero p.lede{font-size:15px}}
+.hero h1{color:#fff;font-size:clamp(30px,4.5vw,52px);font-weight:800;letter-spacing:-.015em;margin:18px 0 0;max-width:19ch}
+.thuonghieu{margin-top:14px;font-size:clamp(17px,1.9vw,23px);color:#8FC4DC;font-weight:300;letter-spacing:.01em}
+.tagline{margin-top:22px;font-size:clamp(21px,3.1vw,38px);font-weight:800;letter-spacing:-.01em;color:#fff}
+.tagline .a{color:var(--amber)} .tagline .b{color:var(--sky)}
+.hero p.lede{color:var(--onink-dim);margin-top:20px;max-width:52ch;font-size:clamp(15px,1.5vw,17.5px);font-weight:300}
+.herobtns{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero-scroll{position:absolute;z-index:3;right:clamp(24px,5vw,72px);bottom:76px;display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.74);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.hero-scroll i{display:block;width:22px;height:34px;border:1px solid rgba(255,255,255,.55);border-radius:14px;position:relative}
+.hero-scroll i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:3px;background:var(--amber);transform:translateX(-50%);animation:scroll-nudge 1.7s ease-in-out infinite}
+@keyframes scroll-nudge{50%{transform:translate(-50%,10px);opacity:.25}}
+@media(max-width:700px){.hero-scroll{display:none}}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;font-size:14px;font-weight:600;
+  letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:.2s ease}
+.btn-p{background:var(--do);color:#fff}
+.btn-p:hover{background:#EC3A40;transform:translateY(-2px)}
+.btn-o{border:1px solid rgba(255,255,255,.45);color:#fff}
+.btn-o:hover{background:#fff;color:var(--navy)}
+/* ticker */
+.ticker{position:absolute;bottom:0;left:0;right:0;z-index:3;background:rgba(6,26,40,.82);
+  backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.12)}
+.tickerin{max-width:var(--wrap);margin-inline:auto;padding:0 20px;display:flex;align-items:center;gap:16px;height:56px;overflow:hidden}
+.tlabel{background:var(--do);color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:5px 12px;flex:none}
+.titems{display:flex;gap:26px;overflow:hidden;white-space:nowrap;color:var(--onink-dim);font-size:13.5px}
+.titems b{color:#fff;font-weight:600}
+@media(max-width:900px){.titems{font-size:12.5px;gap:0}.titems span:nth-child(n+2){display:none}}
+
+/* ============ CHỈ SỐ ============ */
+.stats{background:var(--paper);border-bottom:1px solid var(--line)}
+.statsin{max-width:var(--wrap);margin-inline:auto;padding:44px 32px;display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.stats-updated{max-width:var(--wrap);margin:-22px auto 0;padding:0 32px 24px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.04em}
+
+/* huy hiệu thành viên CF Group */
+.cfmember{background:#EAF2F6;border-bottom:1px solid var(--line)}
+.cfmember-in{max-width:var(--wrap);margin-inline:auto;padding:24px 32px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+.cfmember-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);font-weight:800}
+.cfmember a{display:flex;align-items:center;gap:18px;padding:12px 20px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);text-decoration:none;transition:.2s}
+.cfmember a:hover{border-color:var(--sky);box-shadow:0 8px 24px rgba(11,46,69,.11);transform:translateY(-1px)}
+.cfmember-logo{display:flex;align-items:center;background:#0B2E45;border-radius:7px;padding:9px 14px}
+.cfmember-logo img{display:block;width:auto;height:32px}
+.cfmember-copy{font-size:12.5px;color:var(--muted);line-height:1.4}
+.cfmember-copy b{display:block;color:var(--ink);font-size:15px;margin-bottom:1px}
+@media(max-width:620px){.cfmember-in{gap:12px;padding:20px 22px;flex-direction:column}.cfmember a{width:100%;justify-content:center}.cfmember-copy{max-width:22ch}}
+.stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px}
+.stat svg{width:42px;height:42px;stroke:var(--sky);fill:none;stroke-width:1.4}
+.stat b{font-size:clamp(22px,2.6vw,30px);font-weight:800;color:var(--navy);letter-spacing:-.01em;line-height:1}
+:root[data-theme="dark"] .stat b,:root:not([data-theme="light"]) .stat b{color:var(--text)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .stat b{color:var(--navy)}}
+.stat span{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+@media(max-width:900px){.statsin{grid-template-columns:repeat(3,1fr);row-gap:32px}}
+@media(max-width:520px){.statsin{grid-template-columns:repeat(2,1fr)}}
+
+/* ============ CHUYỂN ĐỘNG & DÒNG CHẢY ============ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .62s ease,transform .62s cubic-bezier(.22,.65,.32,1);transition-delay:var(--reveal-delay,0ms)}
+.reveal.revealed{opacity:1;transform:none}
+.flow-section{position:relative;isolation:isolate;overflow:hidden}
+.flow-section::before{content:"";position:absolute;z-index:0;inset:-30% -20%;opacity:.2;pointer-events:none;
+  background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 38px,rgba(143,196,220,.3) 40px 41px,transparent 43px 76px);
+  transform:rotate(-10deg);animation:tide-drift 22s linear infinite}
+.flow-section>.wrap{position:relative;z-index:1}
+@keyframes tide-drift{to{transform:rotate(-10deg) translate3d(84px,-32px,0)}}
+
+/* ============ HIỆU ỨNG VẬN HÀNH ============ */
+.svc,.why,.logogrid figure{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.svc:hover,.why:hover{border-color:rgba(210,24,29,.46);box-shadow:0 14px 30px rgba(6,50,89,.1);transform:translateY(-5px)}
+.svc .bd h3{position:relative;display:inline-block}
+.svc .bd h3::after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:2px;background:var(--do);transition:width .28s ease}
+.svc:hover .bd h3::after{width:100%}
+.svc .num{transition:transform .28s ease,background .28s ease}
+.svc:hover .num{transform:translateX(7px);background:var(--do);color:#fff}
+.why:hover{border-top-color:var(--amber-lt)}
+.logogrid figure:hover{box-shadow:0 10px 22px rgba(6,50,89,.1)}
+
+/* nhãn vận hành nổi trên ảnh tàu và đội xe */
+.operative-media{position:relative}
+.fleetlabel{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:8px 10px;
+  background:rgba(6,50,89,.9);border:1px solid rgba(255,255,255,.24);color:#fff;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.fleetlabel i{display:block;width:7px;height:7px;background:var(--amber);border-radius:50%;box-shadow:0 0 0 4px rgba(210,24,29,.15)}
+.fleetlabel b{color:var(--amber);font-weight:500}
+
+/* tuyến vận hành trực quan trên bản đồ */
+.mapbox{position:relative;overflow:hidden}
+.routeflow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.routeflow path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.routeflow .route-shadow{stroke:rgba(255,255,255,.8);stroke-width:9;opacity:.64}
+.routeflow .route-line{stroke:var(--amber);stroke-width:4;stroke-dasharray:8 12;animation:route-run 2.8s linear infinite}
+.routeflow .route-branch{stroke:var(--sky);stroke-width:4;stroke-dasharray:7 14;animation:route-run 3.2s linear infinite reverse}
+.routeflow .route-dot{fill:var(--amber);stroke:#fff;stroke-width:3;filter:drop-shadow(0 2px 4px rgba(6,50,89,.25));animation:route-pulse 2.2s ease-in-out infinite}
+@keyframes route-run{to{stroke-dashoffset:-80}}
+@keyframes route-pulse{50%{transform:scale(1.22);transform-origin:center}}
+@media(max-width:700px){.fleetlabel{right:10px;bottom:10px;font-size:10px;padding:7px 8px}.routeflow .route-shadow{stroke-width:7}.routeflow .route-line,.routeflow .route-branch{stroke-width:3}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.flow-section::before,.routeflow .route-line,.routeflow .route-branch,.routeflow .route-dot{animation:none}}
+
+/* ============ SECTION ============ */
+section{padding:clamp(64px,7.5vw,104px) 0}
+.alt{background:var(--paper)}
+.ink{background:var(--navy);color:var(--onink)}
+.ink h2,.ink h3{color:#fff}
+.shead{margin-bottom:44px;max-width:64ch;display:flex;flex-direction:column;gap:12px}
+.shead h2{font-size:clamp(26px,3.6vw,42px);font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.shead h2::after{content:none}
+.ink .shead h2{color:#fff}
+:root[data-theme="dark"] .shead h2{color:var(--text)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shead h2{color:var(--text)}}
+.ink .shead h2{color:#fff!important}
+.shead p{color:var(--muted);font-size:16.5px;font-weight:300}
+.ink .shead p{color:var(--onink-dim)}
+.bar{width:56px;height:4px;background:var(--do);border-radius:2px}
+
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:34px}}
+.about p+p{margin-top:16px}
+.about .prose{max-width:60ch;color:var(--muted);font-weight:300;font-size:16.5px}
+.about .prose strong,.prose strong{color:var(--text);font-weight:600}
+.prose p+p{margin-top:16px}
+.factbox{background:var(--navy);color:var(--onink);padding:32px 30px}
+.factbox h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+.frow{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px}
+.frow:first-of-type{border-top:0}
+.frow dt{color:var(--onink-dim)}
+.frow dd{margin:0;font-weight:500;color:#fff}
+
+.whygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:980px){.whygrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.whygrid{grid-template-columns:1fr}}
+.why{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--do);padding:24px 22px 20px}
+.why b{display:block;font-size:clamp(21px,2.4vw,27px);font-weight:800;color:var(--navy);letter-spacing:-.01em}
+:root[data-theme="dark"] .why b{color:var(--text)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .why b{color:var(--text)}}
+.why span{display:block;font-size:14px;color:var(--muted);font-weight:300;margin-top:9px;line-height:1.55}
+.why i{display:block;font-size:11.5px;color:var(--sky-lt);font-style:normal;margin-top:12px;letter-spacing:.03em}
+
+.southgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:38px;align-items:start}
+@media(max-width:1000px){.southgrid{grid-template-columns:1fr;gap:28px}}
+.southmap{margin:0;background:#fff;border:1px solid rgba(255,255,255,.18)}
+.southmap figcaption{font-size:12px;color:var(--onink-dim);padding:10px 14px;background:rgba(255,255,255,.05)}
+.southcol{display:flex;flex-direction:column;gap:16px}
+.southstat{border-left:3px solid var(--amber);padding:4px 0 4px 18px}
+.southstat b{display:block;font-size:clamp(20px,2.3vw,26px);font-weight:800;color:#fff;letter-spacing:-.01em}
+.southstat span{display:block;font-size:13.5px;color:var(--onink-dim);font-weight:300;margin-top:6px;line-height:1.55}
+.southlist{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.sl{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.14)}
+.sl .n{font-family:var(--mono);font-size:13px;color:var(--amber)}
+.sl b{color:#fff;font-size:15px}
+.sl p{color:var(--onink-dim);font-size:13.5px;font-weight:300;margin-top:3px}
+.southpics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+@media(max-width:820px){.southpics{grid-template-columns:1fr}}
+.southpics figure{margin:0}
+.southpics img{width:100%;height:180px;object-fit:cover}
+.southpics figcaption{font-size:11.5px;color:var(--onink-dim);font-style:italic;margin-top:8px}
+
+.moc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+@media(max-width:820px){.moc{grid-template-columns:1fr 1fr}}
+.moc .m{position:relative;padding-top:11px;border-top:2px solid color-mix(in srgb,var(--sky-lt) 48%,var(--line))}
+.moc .m::before{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:var(--do);box-shadow:0 0 0 3px var(--ground)}
+.moc .m b{display:block;font-family:var(--mono);font-size:13.5px;color:var(--sky-lt);letter-spacing:.04em}
+.moc .m span{display:block;font-size:13px;color:var(--muted);font-weight:300;margin-top:5px;line-height:1.5}
+
+.bgform{margin-top:26px}
+.bgform label{display:block;font-size:12.5px;color:var(--onink-dim);margin:14px 0 6px;letter-spacing:.02em}
+.bgform input,.bgform textarea{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);
+  color:#fff;font-family:var(--sans);font-size:15px;border-radius:3px}
+.bgform input::placeholder,.bgform textarea::placeholder{color:#7C9AAC}
+.bgform input:focus,.bgform textarea:focus{outline:2px solid var(--amber);outline-offset:1px;background:rgba(255,255,255,.1)}
+.bgform textarea{resize:vertical;line-height:1.55}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:620px){.fg2{grid-template-columns:1fr}}
+#f-web{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fact{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.fnote{font-size:12.5px;color:var(--onink-dim);margin-top:14px;font-weight:300}
+.fnote.err{color:#FFB4A8} .fnote.ok{color:#8FE3B4}
+.subh{font-size:19px;color:var(--navy);margin:38px 0 16px}
+:root[data-theme="dark"] .subh{color:var(--text)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .subh{color:var(--text)}}
+.fleet2{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:stretch;margin-bottom:24px}
+@media(max-width:900px){.fleet2{grid-template-columns:1fr}}
+.xeanh{margin:0;overflow:hidden;border:1px solid var(--line)}
+.xeanh img{width:100%;height:100%;min-height:230px;object-fit:cover}
+.xebox{background:var(--card);border:1px solid var(--line);padding:26px}
+.xenum b{font-size:clamp(38px,5vw,52px);font-weight:800;color:var(--amber-lt);line-height:1;letter-spacing:-.02em}
+.xenum span{display:block;font-size:14px;color:var(--muted);margin-top:8px;font-weight:300}
+.xespec{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0 18px}
+@media(max-width:520px){.xespec{grid-template-columns:1fr}}
+.xs{background:var(--card);padding:14px 16px}
+.xs b{display:block;font-family:var(--mono);font-size:15px}
+.xs span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.xenote{font-size:14px;color:var(--muted);font-weight:300;line-height:1.6}
+.cnote{display:block;font-size:12.5px;color:var(--onink-dim);font-weight:300;margin-top:4px}
+
+.lang{position:relative}
+.lang button{display:flex;align-items:center;gap:6px;background:none;border:1px solid rgba(255,255,255,.28);
+  color:#fff;font-family:var(--sans);font-size:12px;letter-spacing:.06em;padding:6px 10px;cursor:pointer;border-radius:2px}
+.lang button:hover{border-color:var(--amber)}
+.lang i{font-style:normal;font-size:9px;opacity:.8}
+.langmenu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);
+  min-width:172px;box-shadow:0 12px 30px rgba(6,26,40,.28);display:none;z-index:120;border-radius:2px;overflow:hidden}
+.langmenu.open{display:block}
+.langmenu button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:#fff;color:#17303F;
+  padding:10px 14px;font-size:13.5px;letter-spacing:0}
+.langmenu button:hover{background:#F2F6F9;color:#0B2E45}
+.langmenu button[aria-current="true"]{background:#0B2E45;color:#fff}
+/* ẩn thanh trên cùng của Google Dịch, giữ nguyên bố cục trang */
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}
+body{top:0!important}
+#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+#gt-hidden{position:absolute!important;left:-9999px!important;top:0;width:1px;height:1px;overflow:hidden}
+font font{background:none!important;box-shadow:none!important}
+@media(max-width:1180px){#nav.open .lang{width:100%;margin-top:6px}#nav.open .lang button{width:100%;justify-content:center}}
+
+.svc .im{position:relative}
+.svc .mh{position:absolute;right:0;bottom:0;background:rgba(6,26,40,.72);color:#DCE9F0;
+  font-size:10px;letter-spacing:.06em;padding:3px 9px;font-style:italic}
+.xeanh{position:relative}
+.cap-mh{position:absolute;right:0;bottom:0;background:rgba(6,26,40,.72);color:#DCE9F0;
+  font-size:10px;letter-spacing:.06em;padding:3px 9px;font-style:italic;margin:0}
+
+.stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+@media(max-width:820px){.stgrid{grid-template-columns:1fr}}
+.stgrid figure{margin:0}
+.stgrid img{width:100%;height:210px;object-fit:cover}
+.stgrid figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;font-weight:300}
+
+.logogrid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+@media(max-width:1000px){.logogrid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){.logogrid{grid-template-columns:repeat(3,1fr)}}
+.logogrid figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:3px;
+  height:92px;display:flex;align-items:center;justify-content:center;padding:12px;
+  transition:border-color .2s ease, transform .2s ease}
+.logogrid figure:hover{border-color:var(--sky);transform:translateY(-2px)}
+.logogrid img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
+.logonote{margin-top:20px;font-size:13px;color:var(--muted);font-weight:300;line-height:1.7}
+.logonote b{color:var(--text);font-weight:600}
+
+/* dịch vụ */
+.svcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(min-width:901px){.svcgrid>.svc:nth-child(4),.svcgrid>.svc:nth-child(5){grid-column:span 1}}
+@media(max-width:900px){.svcgrid{grid-template-columns:1fr}}
+.svc{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.svc .im{position:relative;height:190px;overflow:hidden}
+.svc .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.svc:hover .im img{transform:scale(1.05)}
+.svc .num{position:absolute;left:0;bottom:0;background:var(--navy);color:var(--amber);font-family:var(--mono);
+  font-size:12px;padding:6px 12px;letter-spacing:.1em}
+.svc .bd{padding:24px 24px 28px}
+.svc h3{font-size:19px;color:var(--navy);margin-bottom:12px}
+:root[data-theme="dark"] .svc h3{color:var(--text)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .svc h3{color:var(--text)}}
+.svc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.svc li{font-size:14.2px;color:var(--muted);padding-left:18px;position:relative;font-weight:300;line-height:1.5}
+.svc li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--do)}
+
+/* hạ tầng & thiết bị */
+.fleet{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+@media(max-width:900px){.fleet{grid-template-columns:1fr}}
+.vessel{display:grid;grid-template-columns:170px 1fr;background:var(--card);border:1px solid var(--line)}
+@media(max-width:520px){.vessel{grid-template-columns:1fr}.vessel img{height:190px}}
+.vessel img{width:100%;height:100%;object-fit:cover;min-height:200px}
+.vessel .v{padding:26px}
+.vessel h3{font-size:22px;color:var(--navy)}
+:root[data-theme="dark"] .vessel h3{color:var(--text)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vessel h3{color:var(--text)}}
+.vessel .reg{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:6px}
+.vessel .teu{margin-top:16px;font-size:32px;font-weight:800;color:var(--amber-lt);line-height:1}
+.vessel .teu small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:6px;letter-spacing:.02em}
+.specs{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.spec{background:var(--card);padding:18px 16px}
+.spec b{display:block;font-family:var(--mono);font-size:17px;font-weight:500}
+.spec span{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.35}
+@media(max-width:900px){.specs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.specs{grid-template-columns:repeat(2,1fr)}}
+.equip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+@media(max-width:900px){.equip{grid-template-columns:1fr}}
+.eq{border-left:3px solid var(--sky);padding:6px 0 6px 18px}
+.eq b{display:block;font-size:16px;color:var(--text)}
+.eq span{font-size:14px;color:var(--muted);font-weight:300}
+
+/* năng lực */
+.cap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+@media(max-width:900px){.cap{grid-template-columns:1fr;gap:36px}}
+.bignum{font-size:clamp(64px,10vw,116px);font-weight:800;color:var(--amber);line-height:.92;letter-spacing:-.03em}
+.capsub{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#fff;margin-top:12px;font-weight:600}
+.cargo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.cargo{grid-template-columns:1fr}}
+.cg{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);overflow:hidden}
+.cg img{width:100%;height:118px;object-fit:cover}
+.cg .t{padding:14px 16px 18px}
+.cg b{color:#fff;font-size:15px;display:block}
+.cg p{color:var(--onink-dim);font-size:13px;font-weight:300;margin-top:4px}
+
+/* mạng lưới */
+.net{display:grid;grid-template-columns:1.45fr 1fr;gap:40px;align-items:start}
+@media(max-width:1000px){.net{grid-template-columns:1fr}}
+.mapbox{border:1px solid var(--line);background:var(--card)}
+.benanh{margin:0 0 18px}
+.benanh img{width:100%;height:auto;border:1px solid var(--line)}
+.benanh figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;font-weight:300}
+.node{display:flex;gap:15px;padding:16px 0;border-top:1px solid var(--line)}
+.node:first-child{border-top:0;padding-top:0}
+.dot{width:12px;height:12px;border:2px solid var(--sky);margin-top:6px;flex:none;border-radius:50%}
+.dot.a{background:var(--amber);border-color:var(--amber)}
+.node b{font-size:15.5px}
+.node p{font-size:13.5px;color:var(--muted);font-weight:300;margin-top:3px}
+.tablewrap{overflow-x:auto;margin-top:38px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:660px;background:var(--card)}
+th{background:var(--navy);color:#fff;text-align:left;padding:14px 18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+td{padding:14px 18px;font-size:14.2px;border-top:1px solid var(--line);font-weight:300}
+td:first-child{font-weight:500}
+td:last-child{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--paper) 55%,var(--card))}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:900px){.story{grid-template-columns:1fr;gap:32px}}
+blockquote{margin:26px 0 0;padding-left:22px;border-left:3px solid var(--amber);font-size:18px;font-weight:300;font-style:italic;line-height:1.55}
+.caseproof{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:34px;background:var(--line);border:1px solid var(--line)}
+.caseproof article{background:var(--card);padding:22px 22px 24px;min-width:0}
+.caseproof .k{display:block;font:500 10.5px/1.3 var(--mono);letter-spacing:.11em;color:var(--do);text-transform:uppercase;margin-bottom:10px}
+.caseproof b{display:block;font-size:clamp(18px,2vw,23px);line-height:1.25;color:var(--navy)}
+:root[data-theme="dark"] .caseproof b{color:var(--text)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .caseproof b{color:var(--text)}}
+.caseproof p{font-size:13px;color:var(--muted);font-weight:300;line-height:1.55;margin-top:8px}
+.caseproof .route-quote{display:inline-flex;margin-top:14px;color:var(--do);font-size:12px;font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}
+@media(max-width:760px){.caseproof{grid-template-columns:1fr}}
+
+/* khách hàng */
+
+/* định hướng */
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+@media(max-width:900px){.dirs{grid-template-columns:1fr}}
+.dir{border-top:3px solid var(--amber);padding-top:20px}
+.dir h3{font-size:18.5px;margin-bottom:9px;color:var(--navy)}
+:root[data-theme="dark"] .dir h3{color:var(--text)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dir h3{color:var(--text)}}
+.dir p{font-size:14.5px;color:var(--muted);font-weight:300}
+
+/* liên hệ */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:900px){.contact{grid-template-columns:1fr;gap:32px}}
+.crow{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)}
+.crow:first-of-type{border-top:0}
+.crow dt{font-size:12.5px;color:var(--onink-dim);letter-spacing:.06em}
+.crow dd{margin:0;font-size:15.5px;color:#fff;font-weight:500}
+.crow a{text-decoration:none;border-bottom:1px solid var(--amber)}
+
+/* footer */
+footer{background:#061C2B;color:var(--onink-dim);padding:56px 0 26px}
+.fgrid{max-width:var(--wrap);margin-inline:auto;padding-inline:32px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr;gap:28px}}
+footer h4{color:#fff;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+footer a{color:var(--onink-dim);text-decoration:none;font-size:14px;font-weight:300}
+footer a:hover{color:var(--amber)}
+.flinks{display:flex;flex-direction:column;gap:10px}
+.fbrand p{font-size:14px;font-weight:300;margin-top:14px;max-width:34ch}
+.fbot{max-width:var(--wrap);margin:36px auto 0;padding:20px 32px 0;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px}
+
+#bai-viet-moi{padding:clamp(64px,7.5vw,96px) 0;background:var(--paper)}
+.news-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:30px}
+.news-head h2{font-size:clamp(30px,4vw,46px);color:var(--navy);margin-top:10px;letter-spacing:-.02em}
+.news-all{color:var(--do);text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding-bottom:7px;border-bottom:1px solid currentColor}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.news-card{background:var(--card);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.news-card:hover{transform:translateY(-5px);border-color:rgba(210,24,29,.42);box-shadow:0 18px 36px rgba(6,50,89,.1)}
+.news-card img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .45s ease}
+.news-card:hover img{transform:scale(1.035)}
+.news-body{padding:22px 22px 24px}
+.news-body small,.news-brief small{color:var(--do);font:600 10.5px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.news-body h3{font-size:20px;line-height:1.28;color:var(--navy);margin:10px 0 9px}
+.news-body p{color:var(--muted);font-size:13px;line-height:1.6;margin:0;font-weight:300}
+.news-brief-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:32px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
+.news-brief-head b{font-size:14px;color:var(--navy)}
+.news-brief-head span{font-size:12px;color:var(--muted)}
+.news-brief{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.news-brief a{background:var(--card);border:1px solid var(--line);padding:19px;text-decoration:none;transition:.22s ease}
+.news-brief a:hover{border-color:var(--do);transform:translateY(-3px)}
+.news-brief b{display:block;color:var(--navy);font-size:16px;line-height:1.35;margin:8px 0 6px}
+.news-brief span{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+:root[data-theme="dark"] .news-head h2,:root[data-theme="dark"] .news-body h3,:root[data-theme="dark"] .news-brief b,:root[data-theme="dark"] .news-brief-head b{color:var(--text)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .news-head h2,:root:not([data-theme="light"]) .news-body h3,:root:not([data-theme="light"]) .news-brief b,:root:not([data-theme="light"]) .news-brief-head b{color:var(--text)}}
+@media(max-width:960px){.news-brief{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.news-head{align-items:start;flex-direction:column}.news-grid,.news-brief{grid-template-columns:1fr}.news-card{display:grid;grid-template-columns:120px 1fr}.news-card img{height:100%;aspect-ratio:auto}.news-body{padding:17px}.news-body h3{font-size:17px}.news-body p{display:none}.news-brief-head span{display:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness"],"@id":"https://namduongjsc.com.vn/#org","name":"Công ty Cổ phần Thương mại và Tiếp vận Nam Dương","alternateName":"Nam Duong Trading & Logistics JSC","url":"https://namduongjsc.com.vn/","logo":"https://namduongjsc.com.vn/favicon.svg","image":"https://namduongjsc.com.vn/og.jpg","description":"Vận tải thuỷ nội địa bằng sà lan container, dịch vụ logistics và vận tải đường bộ tại Hải Phòng.","foundingDate":"2004","taxID":"0201788662","telephone":"+842258831618","email":"mkt@namduongjsc.com.vn","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Phòng 618, toà nhà Thành Đạt 1, số 3 Lê Thánh Tông, phường Ngô Quyền","addressLocality":"Hải Phòng","addressCountry":"VN"},"geo":{"@type":"GeoCoordinates","latitude":20.86,"longitude":106.6822},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"17:30"}],"areaServed":["Hải Phòng","Quảng Ninh","Bắc Ninh","Hà Nội","Bà Rịa - Vũng Tàu","TP. Hồ Chí Minh","Đồng Nai","Bình Dương"]},{"@type":"WebSite","@id":"https://namduongjsc.com.vn/#site","url":"https://namduongjsc.com.vn/","name":"Nam Dương Shipping","inLanguage":"vi-VN","publisher":{"@id":"https://namduongjsc.com.vn/#org"}},{"@type":"Service","name":"Vận tải thuỷ nội địa bằng sà lan container","provider":{"@id":"https://namduongjsc.com.vn/#org"},"areaServed":"Miền Bắc Việt Nam","description":"Sà lan container tuyến sông, tàu sông và sà lan chở hàng rời, hàng siêu trường siêu trọng, chuyển tải rút hàng khỏi bến nước sâu."},{"@type":"Service","name":"Dịch vụ logistics","provider":{"@id":"https://namduongjsc.com.vn/#org"},"description":"Khai báo và thông quan hải quan, xin giấy phép chuyên ngành, tư vấn xuất khẩu, vận chuyển quốc tế door-to-door."},{"@type":"Service","name":"Vận tải đường bộ","provider":{"@id":"https://namduongjsc.com.vn/#org"},"description":"Đội xe tải trọng 11 – 30 tấn, giám sát hành trình GPS, cam kết an toàn hàng hoá."},{"@type":"Service","name":"Vận tải biển ven bờ","provider":{"@id":"https://namduongjsc.com.vn/#org"},"areaServed":"Ven biển Việt Nam","description":"Hai tàu 14.000 DWT thuê định hạn chạy tuyến ven biển miền Trung — miền Nam, chuyên hàng rời khối lượng lớn theo hợp đồng dài hạn."},{"@type":"Service","name":"Đại lý hàng hải và dịch vụ tàu lai","provider":{"@id":"https://namduongjsc.com.vn/#org"},"areaServed":["Hải Phòng","Hà Tĩnh","Bà Rịa - Vũng Tàu"],"description":"Đại lý tàu biển, thu xếp thủ tục và dịch vụ tại cảng, tàu lai hỗ trợ tàu ra vào cầu bến. Đang phục vụ tại Hải Phòng, mở rộng sang Sơn Dương — Vũng Áng và Cái Mép — Thị Vải."}]}</script>
+
+<div id="read-progress" aria-hidden="true"></div>
+<link rel="alternate" hreflang="vi" href="https://namduongjsc.com.vn/">
+<link rel="alternate" hreflang="x-default" href="https://namduongjsc.com.vn/">
+<link rel="alternate" hreflang="en" href="https://namduongjsc.com.vn/en">
+<link rel="alternate" hreflang="zh-CN" href="https://namduongjsc.com.vn/zh">
+<link rel="alternate" hreflang="zh-TW" href="https://namduongjsc.com.vn/zh-tw">
+<link rel="alternate" hreflang="ja" href="https://namduongjsc.com.vn/ja">
+<link rel="alternate" hreflang="ko" href="https://namduongjsc.com.vn/ko">
+<link rel="alternate" hreflang="th" href="https://namduongjsc.com.vn/th">
+<link rel="alternate" hreflang="ru" href="https://namduongjsc.com.vn/ru">
+<link rel="alternate" hreflang="id" href="https://namduongjsc.com.vn/id">
+<style id="nd-fix-1010">/* 10/10/2026: nút Liên hệ trên điện thoại — thay khối vuông 62px chứa ký tự ✉ 11px bằng nút viên thuốc có biểu tượng + chữ */
+.navcta svg{flex:none}
+section[id],header[id]{scroll-margin-top:84px} /* mục không bị thanh menu dính che tiêu đề khi bấm liên kết # */
+@media(max-width:900px){
+ .navcta{width:auto!important;height:38px!important;padding:0 14px;margin:0 16px 0 4px;align-self:center;border-radius:999px;background:var(--amber);color:#0B2E45!important;flex-direction:row!important;gap:6px!important;font-size:12.5px;font-weight:800;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+ .navcta span{display:inline!important}
+ .navcta:hover{background:#fff}
+ #nav.open .navcta{width:auto!important;height:38px!important}
+ .burger{margin-left:auto;padding:6px 8px}
+ .hero .eyebrow{font-size:13px!important;letter-spacing:.14em!important;line-height:1.6}
+}
+@media(max-width:360px){.navcta span{display:none!important}.navcta{padding:0 11px}}
+</style></head>
+<body>
+<nav id="nav">
+  <div class="navin">
+    <a class="logo" href="#top" aria-label="Nam Dương Shipping — trang chủ">
+      <img class="logoimg" src="/nd-shipping-trang-v4-600.webp" alt="Nam Dương Shipping — vận tải thuỷ nội địa" width="600" height="162">
+    </a>
+    <button class="burger" id="burger" aria-label="Mở menu">☰</button>
+    <div class="menu" id="menu">
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#dich-vu">Dịch vụ</a>
+      <a class="phu" href="#ha-tang">Phương tiện</a>
+      <a class="phu" href="#sieu-truong">Siêu trường</a>
+      <a href="#mang-luoi">Mạng lưới</a>
+      <a class="phu" href="#phia-nam">Phía Nam</a>
+      <a href="#khach-hang">Khách hàng</a>
+      <a href="/cong-cu/">Công cụ</a> <a href="/hoi-chuyen-gia/">Hỏi chuyên gia</a> <a href="/bai-viet/">Tin tức</a>
+      <div class="lang" id="lang">
+        <button type="button" id="langbtn" aria-haspopup="true" aria-expanded="false" title="Chọn ngôn ngữ">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 2.6c2.7 3.2 2.7 15.6 0 18.8-2.7-3.2-2.7-15.6 0-18.8z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <b>VI</b><i aria-hidden="true">▾</i>
+        </button>
+        <div class="langmenu" id="langmenu" role="menu"></div>
+      </div>
+    </div>
+  </div>
+  <a class="navcta" href="#lien-he"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>LIÊN HỆ</span></a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="htruot" aria-hidden="true">
+    <img class="hbg dang" src="/img/hero_v2.webp" alt="" fetchpriority="high" width="1600" height="900" decoding="async">
+    <img class="hbg" data-src="/img/salan2.webp" alt="" width="1280" height="577" decoding="async" loading="lazy">
+    <img class="hbg" data-src="/img/sea.webp" alt="" width="1400" height="788" decoding="async" loading="lazy">
+    <img class="hbg" data-src="/img/bencang.webp" alt="" width="1200" height="648" decoding="async" loading="lazy">
+  </div>
+  <div class="heroin">
+    <div class="wrap">
+      <div class="eyebrow" data-k="hero_eyebrow">Nam Dương Shipping · hơn 20 năm vận tải thuỷ nội địa</div>
+      <h1 data-k="hero_title">Vận tải container và hàng rời bằng đường thuỷ, Bắc — Nam</h1>
+      <div class="thuonghieu">Kết nối dòng chảy hàng hoá Việt Nam</div>
+      <div class="tagline"><span class="a" data-k="tag_a">ĐÚNG LỊCH.</span> <span class="b" data-k="tag_b">TRỌN CHẶNG.</span></div>
+      <p class="lede" data-k="hero_lede">Thành lập năm 2004, Nam Dương Shipping là đơn vị vận tải thuỷ nội địa chuyên nghiệp, vận chuyển container và hàng rời trên hành lang ven biển từ Bắc vào Nam. Đội sà lan mang tên Nam Dương khai thác tuyến con thoi từ cảng nước sâu Lạch Huyện về cụm cảng Hải Phòng, ICD Quế Võ và Cái Lân, nối dài bằng đường bộ và dịch vụ logistics trọn gói.</p>
+      <div class="herobtns">
+        <a class="btn btn-p" href="#lien-he">Yêu cầu báo giá</a>
+        <a class="btn btn-o" href="#dich-vu">Tìm hiểu dịch vụ</a>
+      </div>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#vi-sao" aria-label="Cuộn tới phần năng lực vận tải"><i aria-hidden="true"></i><span>Khám phá</span></a>
+  <div class="ticker">
+    <div class="tickerin">
+      <span class="tlabel">TUYẾN</span>
+      <div class="titems">
+        <span><b>Lạch Huyện → Nam Đình Vũ</b> · rút hàng bến nước sâu</span>
+        <span><b>Hải Phòng ⇄ ICD Quế Võ</b> · ~100 km, khoảng 10 giờ</span>
+        <span><b>Cái Lân ⇄ Đoạn Xá</b> · Quảng Ninh — Hải Phòng</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="statsin">
+    <div class="stat">
+      <svg viewBox="0 0 24 24"><path d="M12 3v9m0 0 4 3M12 12l-4 3"/><circle cx="12" cy="12" r="9.2"/></svg>
+      <b data-k="stat1_num">20+</b><span data-k="stat1_lab">năm kinh nghiệm</span>
+    </div>
+    <div class="stat">
+      <svg viewBox="0 0 24 24"><path d="M3 17h18l-2.2 3.2H5.2z"/><path d="M5 17V9h14v8"/><path d="M9 9V5h6v4"/></svg>
+      <b data-k="stat2_num">10.000</b><span data-k="stat2_lab">TEU / tháng</span>
+    </div>
+    <div class="stat">
+      <svg viewBox="0 0 24 24"><path d="M2.5 16.5h19l-2.5 4H5z"/><path d="M5.5 16.5 7 10h10l1.5 6.5"/><path d="M12 10V4"/></svg>
+      <b data-k="stat3_num">02</b><span data-k="stat3_lab">sà lan tự hành sở hữu</span>
+    </div>
+    <div class="stat">
+      <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11"/><path d="M8 8V5h8v3M3 13h18"/></svg>
+      <b data-k="stat4_num">72</b><span data-k="stat4_lab">TEU sức chở mỗi sà lan</span>
+    </div>
+    <div class="stat">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18-2.6-3-2.6-15 0-18z"/></svg>
+      <b data-k="stat5_num">02</b><span data-k="stat5_lab">tàu biển 14.000 DWT định hạn</span>
+    </div>
+  </div>
+  <p class="stats-updated">Số liệu năng lực được cập nhật tháng 08/2026.</p>
+</div>
+
+<div class="cfmember" aria-label="Thành viên CF Group">
+  <div class="cfmember-in">
+    <span class="cfmember-label">Thành viên của</span>
+    <a href="https://cfg.vn" target="_blank" rel="noopener">
+      <span class="cfmember-logo"><img src="/cf-group.svg" alt="CF Group" width="133" height="38" loading="lazy"></span>
+      <span class="cfmember-copy"><b>CF Group</b>Cảng · Công nghệ · Năng lượng · Hạ tầng</span>
+    </a>
+  </div>
+</div>
+
+<section class="alt" id="vi-sao">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">Vì sao chọn đường thuỷ</div>
+      <h2>Một sà lan chở bằng 36 đến 72 lượt xe container trên quốc lộ</h2>
+      <div class="bar"></div>
+      <p>Đường thuỷ nội địa là trục vận tải khối lượng lớn đang được Nhà nước ưu tiên phát triển. Hải Phòng nằm trên hành lang lớn nhất miền Bắc.</p>
+    </div>
+    <div class="whygrid">
+      <div class="why"><b data-k="why1_num">715 triệu tấn</b><span data-k="why1_txt">mục tiêu vận tải hàng hoá bằng đường thuỷ nội địa cả nước đến năm 2030</span><i data-k="why1_src">Quy hoạch QĐ 1829/QĐ-TTg</i></div>
+      <div class="why"><b data-k="why2_num">93 – 100 triệu tấn</b><span data-k="why2_txt">khối lượng hành lang Quảng Ninh — Hải Phòng — Hà Nội, lớn nhất miền Bắc</span><i data-k="why2_src">Quy hoạch QĐ 1829/QĐ-TTg</i></div>
+      <div class="why"><b data-k="why3_num">115 triệu tấn</b><span data-k="why3_txt">hàng hoá qua khu vực cảng biển Hải Phòng năm 2025, vượt kế hoạch. Nguồn hàng nằm ngay tại chỗ</span><i data-k="why3_src">Cục Hàng hải &amp; Đường thuỷ Việt Nam</i></div>
+      <div class="why"><b data-k="why4_num">72 TEU / chuyến</b><span data-k="why4_txt">mỗi sà lan chở bằng 36 đến 72 lượt xe đầu kéo, tuỳ tỷ lệ container 20′ và 40′</span><i data-k="why4_src">Năng lực thực tế đội tàu</i></div>
+    </div>
+    <p style="margin-top:18px;font-size:12px;color:var(--muted)">Nguồn: <a href="https://vanban.chinhphu.vn/?docid=204404&amp;pageid=27160" target="_blank" rel="noopener">Quyết định 1829/QĐ-TTg</a> và số liệu công bố của cơ quan quản lý chuyên ngành. Số liệu năng lực Nam Dương cập nhật 08/2026.</p>
+  </div>
+</section>
+
+<section id="gioi-thieu">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">Giới thiệu</div>
+      <h2>Doanh nghiệp vận tải thuỷ nội địa chuyên nghiệp tại Hải Phòng</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="about">
+      <div class="prose">
+        <p>Nam Dương Shipping được thành lập trên nền tảng kế thừa <strong>Công ty Cổ phần Hàng hải Nam Dương</strong>, một trong những đơn vị đi trước trong nghề vận tải sà lan nội địa ở Hải Phòng.</p>
+        <p>Sau hơn 20 năm gắn bó với sông nước miền Bắc, trọng tâm hôm nay của chúng tôi là kết nối vận tải đa phương thức và mở rộng dịch vụ logistics trọn gói.</p>
+        <p>Năm 2021, Nam Dương là đơn vị đầu tiên khảo sát và khai thông hành lang đường thuỷ Hải Phòng — ICD Quế Võ, tuyến nay đã trở thành trục chính đưa hàng khu công nghiệp Bắc Ninh ra cảng biển.</p>
+        <p>Bộ máy tinh gọn cho phép chúng tôi phản ứng nhanh khi cầu bến ùn tắc hoặc lịch tàu thay đổi. Trong nghề vận tải thuỷ, khách hàng cảm nhận điều đó ngay.</p>
+        <div class="moc">
+          <div class="m"><b>2011</b><span>Hợp đồng xếp dỡ container với Cảng Quảng Ninh</span></div>
+          <div class="m"><b>2016</b><span>Hợp đồng vận chuyển với Cảng Đoạn Xá</span></div>
+          <div class="m"><b>2024</b><span>Mở tuyến chuyên tuyến cho hãng tàu quốc tế</span></div>
+          <div class="m"><b>9/2024</b><span>Vượt bão Yagi: thuyền viên an toàn, đội tàu trở lại khai thác ngay sau bão</span></div>
+        </div>
+        <div class="herobtns" style="margin-top:26px">
+          <a class="btn btn-p" href="#ha-tang">Xem năng lực</a>
+          <a class="btn btn-o" href="/ho-so-nang-luc.pdf" target="_blank" rel="noopener" style="border-color:var(--line);color:var(--text)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Hồ sơ năng lực · 08/2026</a>
+        </div>
+      </div>
+      <aside class="factbox">
+        <h3>Thông tin pháp nhân</h3>
+        <dl>
+          <div class="frow"><dt>Tên tiếng Việt</dt><dd>Công ty Cổ phần Thương mại và Tiếp vận Nam Dương</dd></div>
+          <div class="frow"><dt>Mã số thuế</dt><dd class="mono">0201788662</dd></div>
+          <div class="frow"><dt>Ngày đăng ký</dt><dd class="mono">27 / 05 / 2017</dd></div>
+          <div class="frow"><dt>Trụ sở</dt><dd>Phòng 618, toà nhà Thành Đạt 1, số 3 Lê Thánh Tông, phường Ngô Quyền, Hải Phòng</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="dich-vu" class="alt">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">Dịch vụ</div>
+      <h2>6 mảng dịch vụ, một đầu mối chịu trách nhiệm</h2>
+      <div class="bar"></div>
+      <p>Sà lan sông, tàu biển ven bờ, đường bộ, kho bãi, thủ tục logistics và dịch vụ tại cảng. Hàng của quý khách đi trọn chặng mà chỉ phải làm việc với một đầu mối.</p>
+    </div>
+    <div class="svcgrid">
+      <article class="svc">
+        <div class="im"><img src="/img/svc1.webp" alt="Sà lan cập bến ICD, cẩu bờ xếp container" width="1100" height="568" decoding="async" loading="lazy"><span class="num">01 · CỐT LÕI</span></div>
+        <div class="bd">
+          <h3>Vận tải thuỷ nội địa</h3>
+          <ul>
+            <li>Sà lan container tuyến sông</li>
+            <li>Tàu sông và sà lan chở hàng rời</li>
+            <li>Hàng siêu trường — siêu trọng</li>
+            <li>Chuyển tải, rút hàng khỏi bến nước sâu</li>
+          </ul>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="im"><img src="/img/sea.webp" alt="Tàu hàng 14.000 DWT trên tuyến ven biển" width="1400" height="788" decoding="async" loading="lazy"><span class="num">02 · CỐT LÕI</span></div>
+        <div class="bd">
+          <h3>Vận tải biển ven bờ</h3>
+          <ul>
+            <li>02 tàu 14.000 DWT thuê định hạn, chạy liên tục</li>
+            <li>Tuyến ven biển miền Trung — miền Nam</li>
+            <li>Hàng rời khối lượng lớn theo hợp đồng dài hạn</li>
+            <li>Kết nối thẳng với chặng sà lan và chặng đường bộ</li>
+          </ul>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="im"><img src="/img/tug2.webp" alt="Tàu lai hỗ trợ tàu hàng cập cầu bến" width="1200" height="675" decoding="async" loading="lazy"><span class="num">03 · CỐT LÕI</span></div>
+        <div class="bd">
+          <h3>Đại lý hàng hải &amp; tàu lai</h3>
+          <ul>
+            <li>Đại lý tàu biển, thu xếp thủ tục và dịch vụ tại cảng</li>
+            <li>Tàu lai hỗ trợ tàu ra vào cầu bến</li>
+            <li>Đang phục vụ tại khu vực cảng Hải Phòng</li>
+            <li>Khai thác vị trí phao neo, chuyển tải tại cảng</li>
+            <li>Địa bàn mở rộng: Sơn Dương — Vũng Áng, Cái Mép — Thị Vải</li>
+          </ul>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="im"><img src="/img/svc2_v2.webp" alt="Điều phối dịch vụ đại lý tàu và logistics tại cảng" width="1200" height="675" decoding="async" loading="lazy"><span class="num">04 · TRỌN GÓI</span></div>
+        <div class="bd">
+          <h3>Dịch vụ logistics</h3>
+          <ul>
+            <li>Khai báo và thông quan hải quan</li>
+            <li>Xin giấy phép chuyên ngành</li>
+            <li>Tư vấn xuất khẩu Nhật · EU · Mỹ · Canada</li>
+            <li>Vận chuyển quốc tế door-to-door</li>
+          </ul>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="im"><img src="/img/yard2.webp" alt="Kho hàng rời tại cảng" width="1200" height="675" decoding="async" loading="lazy"><span class="num">05 · MỞ RỘNG</span></div>
+        <div class="bd">
+          <h3>Kho bãi &amp; hậu cần tại cảng</h3>
+          <ul>
+            <li>Kho hàng rời và bãi container gắn bến thuỷ nội địa</li>
+            <li>Lưu giữ, đóng bao, phân phối cho nhà máy trong vùng</li>
+            <li>Đang phát triển tại khu vực Cái Mép — Thị Vải</li>
+            <li>Giao nhận tại kho theo lịch sà lan và lịch tàu</li>
+          </ul>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="im"><img src="/img/truck.webp" alt="Xe đầu kéo container của Nam Dương" width="1400" height="788" decoding="async" loading="lazy"><span class="num">06 · NỐI CHẶNG</span></div>
+        <div class="bd">
+          <h3>Vận tải đường bộ</h3>
+          <ul>
+            <li>Đội xe tải trọng 11 – 30 tấn</li>
+            <li>Lái xe được đào tạo chuyên nghiệp</li>
+            <li>Giám sát hành trình GPS</li>
+            <li>Cam kết an toàn hàng hoá</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ha-tang">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">Phương tiện &amp; thiết bị</div>
+      <h2>Sà lan sông · tàu biển ven bờ · xe container</h2>
+      <div class="bar"></div>
+      <p>02 sà lan tự hành mang thương hiệu Nam Dương, 02 tàu biển thuê định hạn cho tuyến ven biển, và đội xe container nối chặng đường bộ. Mùa cao điểm có thêm phương tiện hợp tác khai thác.</p>
+    </div>
+    <div class="fleet">
+      <article class="vessel">
+        <img src="/img/nd54.webp" alt="Sà lan Nam Dương 54" width="420" height="582" decoding="async" loading="lazy">
+        <div class="v"><h3>Nam Dương 54</h3><div class="reg">HP 3238 · đóng năm 2009</div>
+          <div class="teu">72 TEU<small>sức chở (slot)</small></div></div>
+      </article>
+      <article class="vessel">
+        <img src="/img/nd98.webp" alt="Sà lan Nam Dương 98" width="420" height="315" decoding="async" loading="lazy">
+        <div class="v"><h3>Nam Dương 98</h3><div class="reg">HP 2456 · đóng năm 2004</div>
+          <div class="teu">72 TEU<small>sức chở (slot)</small></div></div>
+      </article>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);letter-spacing:.03em;margin:0 0 12px">Thông số kỹ thuật sà lan Nam Dương 54</p>
+    <div class="specs">
+      <div class="spec"><b>72,27 m</b><span>Chiều dài lớn nhất</span></div>
+      <div class="spec"><b>10,50 m</b><span>Chiều rộng</span></div>
+      <div class="spec"><b>1.689,6 t</b><span>Trọng tải toàn phần</span></div>
+      <div class="spec"><b>Thép</b><span>Vật liệu vỏ</span></div>
+      <div class="spec"><b>02</b><span>Máy chính</span></div>
+      <div class="spec"><b>SI</b><span>Cấp phương tiện</span></div>
+    </div>
+    <h3 class="subh" style="margin-top:34px">Đội tàu biển ven bờ</h3>
+    <div class="fleet2">
+      <div class="xebox">
+        <div class="xenum"><b data-k="tau_so">02</b><span>tàu hàng rời thuê định hạn, chạy liên tục</span></div>
+        <div class="xespec">
+          <div class="xs"><b>14.000 DWT</b><span>Trọng tải mỗi tàu</span></div>
+          <div class="xs"><b>Trung — Nam</b><span>Tuyến ven biển khai thác</span></div>
+          <div class="xs"><b>Hàng rời</b><span>Thép, xi măng, than, nguyên liệu, nông sản</span></div>
+          <div class="xs"><b>Định hạn</b><span>Hình thức thuê, bảo đảm chuyến đều</span></div>
+        </div>
+        <p class="xenote">Đội tàu biển nối dài mạng lưới sà lan ra tuyến ven biển: hàng khối lượng lớn đi biển giữa hai vùng, về tới cảng thì chuyển sang sà lan hoặc xe của chính Nam Dương để vào sâu nội địa.</p>
+      </div>
+      <figure class="xeanh operative-media"><img src="/img/sea.webp" alt="Tàu hàng 14.000 DWT trên tuyến ven biển" width="1400" height="788" decoding="async" loading="lazy"><span class="fleetlabel"><i></i><b>14.000 DWT</b> · Hàng rời</span></figure>
+    </div>
+
+    <h3 class="subh">Đội xe container đường bộ</h3>
+    <div class="fleet2">
+      <figure class="xeanh operative-media"><img src="/img/truck.webp" alt="Xe đầu kéo container của Nam Dương" width="1400" height="788" decoding="async" loading="lazy"><span class="fleetlabel"><i></i><b>20′ · 40′</b> · GPS 24/7</span></figure>
+      <div class="xebox">
+        <div class="xenum"><b data-k="xe_so">11</b><span>đầu kéo &amp; rơ moóc chuyên chở container</span></div>
+        <div class="xespec">
+          <div class="xs"><b>11 – 30 tấn</b><span>Dải tải trọng khai thác</span></div>
+          <div class="xs"><b>20′ · 40′</b><span>Rơ moóc chở container tiêu chuẩn</span></div>
+          <div class="xs"><b>GPS</b><span>Giám sát hành trình toàn đội</span></div>
+          <div class="xs"><b>24/7</b><span>Điều độ theo lịch sà lan và lịch tàu</span></div>
+        </div>
+        <p class="xenote">Đội xe làm chặng đầu và chặng cuối cho hàng đi đường thuỷ: gom hàng từ nhà máy ra bến, rút hàng từ bến về kho. Xe cũng nhận vận chuyển đường bộ trọn tuyến khi khách hàng cần.</p>
+      </div>
+    </div>
+    <div class="equip">
+      <div class="eq"><b>Phương tiện hợp tác khai thác</b><span>Sà lan 36 – 96 TEU huy động theo mùa vụ cao điểm</span></div>
+      <div class="eq"><b>Dịch vụ tại cảng</b><span>Đại lý tàu biển và tàu lai hỗ trợ tàu ra vào cầu bến, đang phục vụ tại Hải Phòng</span></div>
+      <div class="eq"><b>Đội ngũ vận hành</b><span>Thuyền trưởng, máy trưởng, thuỷ thủ và lái xe gắn bó lâu dài</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ink flow-section">
+  <div class="wrap">
+    <div class="cap">
+      <div>
+        <div class="eyebrow" style="color:var(--amber)">Năng lực vận chuyển</div>
+        <div class="bignum">10.000</div>
+        <div class="capsub">TEU mỗi tháng</div>
+        <p style="color:var(--onink-dim);margin-top:20px;max-width:36ch;font-weight:300">Sản lượng bình quân khi vận hành đội 6 sà lan (sở hữu và hợp tác khai thác), sức chở mỗi phương tiện từ 36 đến 96 TEU.</p>
+      </div>
+      <div class="cargo">
+        <div class="cg"><img src="/img/cargo1.webp" alt="Sà lan chở container trên tuyến sông" width="900" height="413" decoding="async" loading="lazy"><div class="t"><b>Container</b><p>Hàng khô, hàng lạnh, cont rỗng và có hàng — 20′, 40′, 45′</p></div></div>
+        <div class="cg"><img src="/img/cargo2.webp" alt="Gỗ tròn, hàng rời trên sà lan" width="800" height="450" decoding="async" loading="lazy"><div class="t"><b>Hàng rời</b><p>Thép, sắt, than, xi măng, bột đá, cát, gạch, cột bê tông</p></div></div>
+        <div class="cg"><img src="/img/port.webp" alt="Cảng biển" width="520" height="390" decoding="async" loading="lazy"><div class="t"><b>Nông sản &amp; bao kiện</b><p>Nông sản, hoa quả và hàng bao kiện</p></div></div>
+        <div class="cg"><img src="/img/cargo3.webp" alt="Thiết bị siêu trường tại cầu cảng" width="900" height="675" decoding="async" loading="lazy"><div class="t"><b>Siêu trường — siêu trọng</b><p>Thiết bị công nghiệp, kết cấu thép cỡ lớn</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="alt" id="sieu-truong">
+  <div class="wrap">
+    <div class="story">
+      <div>
+        <div class="shead" style="margin-bottom:24px">
+          <div class="eyebrow">Năng lực đặc thù</div>
+          <h2>Hàng siêu trường — siêu trọng đi bằng đường thuỷ</h2>
+          <div class="bar"></div>
+        </div>
+        <div class="prose" style="max-width:60ch;color:var(--muted);font-weight:300;font-size:16.5px">
+          <p>Thân tháp điện gió, nồi hơi, kết cấu thép cỡ lớn là loại hàng đường bộ khó nhận: quá khổ, quá tải, vướng cầu và đường dây.</p>
+          <p>Nam Dương nhận trọn chặng cho nhóm hàng này bằng phương tiện thuỷ: khảo sát tuyến và tĩnh không cầu, tính thuỷ triều để qua luồng cạn, gia cố chằng buộc trên sà lan, phối hợp cẩu bờ và cẩu nổi tại hai đầu bến.</p>
+          <p><strong>Đã thực hiện</strong> nhiều lô thiết bị điện gió và thiết bị nhà máy qua cụm cảng Hải Phòng — Quảng Ninh.</p>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <img src="/img/sieutruong.webp" alt="Vận chuyển thiết bị siêu trường siêu trọng bằng đường thủy" width="1200" height="900" decoding="async" loading="lazy">
+      </figure>
+    </div>
+    <div class="stgrid">
+      <figure><img src="/img/cargo3.webp" alt="Thiết bị siêu trường tại cầu cảng" width="900" height="675" decoding="async" loading="lazy"><figcaption>Xếp dỡ tại cầu cảng</figcaption></figure>
+      <figure><img src="/img/salan2.webp" alt="Đoàn sà lan container trên tuyến sông" width="1280" height="577" decoding="async" loading="lazy"><figcaption>Hành trình trên tuyến sông</figcaption></figure>
+      <figure><img src="/img/svc1.webp" alt="Cẩu bờ xếp container xuống sà lan" width="1100" height="568" decoding="async" loading="lazy"><figcaption>Tác nghiệp tại cảng</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="mang-luoi">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">Mạng lưới</div>
+      <h2>Từ bến nước sâu Lạch Huyện đến cảng sông thượng lưu</h2>
+      <div class="bar"></div>
+      <p>Tuyến con thoi rút hàng khỏi bến nước sâu, giảm tải đường bộ và hạ giá thành cho chủ hàng.</p>
+    </div>
+    <div class="net">
+      <figure class="benanh"><img src="/img/bencang.webp" alt="Bến sà lan và bãi container tại ICD" width="1200" height="648" decoding="async" loading="lazy"><figcaption>Bến sà lan và bãi container trên hành lang Quế Võ</figcaption></figure>
+      <div class="mapbox"><img src="/img/map.webp" alt="Bản đồ mạng lưới vận tải đường thủy nội địa miền Bắc của Nam Dương" width="1500" height="931" decoding="async" loading="lazy">
+        <svg class="routeflow" viewBox="0 0 1500 931" preserveAspectRatio="none" aria-hidden="true">
+          <path class="route-shadow" d="M1143 609 L943 547 L505 306"></path>
+          <path class="route-line" d="M1143 609 L943 547 L505 306"></path>
+          <path class="route-branch" d="M943 547 L1198 320"></path>
+          <circle class="route-dot" cx="1143" cy="609" r="8"></circle>
+          <circle class="route-dot" cx="943" cy="547" r="8"></circle>
+          <circle class="route-dot" cx="505" cy="306" r="8"></circle>
+          <circle class="route-dot" cx="1198" cy="320" r="8"></circle>
+        </svg>
+      </div>
+      <div>
+        <div class="node"><span class="dot a"></span><div><b>Lạch Huyện</b><p>HICT · HHIT, cảng nước sâu cửa ngõ miền Bắc</p></div></div>
+        <div class="node"><span class="dot"></span><div><b>Cụm cảng Hải Phòng</b><p>Nam Đình Vũ · 128 · 189 · Tân Vũ · VIP · Đoạn Xá</p></div></div>
+        <div class="node"><span class="dot"></span><div><b>ICD Quế Võ — Bắc Ninh</b><p>Hành lang khai thông năm 2021 · khoảng 100 km · ~10 giờ chạy</p></div></div>
+        <div class="node"><span class="dot"></span><div><b>Cái Lân — CICT</b><p>Tuyến Cái Lân ⇄ Đoạn Xá, Quảng Ninh</p></div></div>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table id="bang-tuyen">
+        <thead><tr><th>Điểm xếp</th><th>Điểm dỡ</th><th>Vai trò trong mạng lưới</th><th>Tần suất</th></tr></thead>
+        <tbody>
+          <tr><td>HICT — Lạch Huyện</td><td>Nam Đình Vũ</td><td>Rút hàng từ bến nước sâu về cảng sông</td><td>Cao</td></tr>
+          <tr><td>HHIT — Lạch Huyện</td><td>Nam Đình Vũ</td><td>Kết nối bến container quốc tế</td><td>Cao</td></tr>
+          <tr><td>HICT — Lạch Huyện</td><td>Cảng 128</td><td>Chuyển tải container nội địa</td><td>Cao</td></tr>
+          <tr><td>ICD Quế Võ</td><td>Cảng 189 · Cảng 128</td><td>Hành lang thuỷ Bắc Ninh — Hải Phòng</td><td>Thường xuyên</td></tr>
+          <tr><td>ICD Quế Võ</td><td>Tân Vũ · Đình Vũ · VIP</td><td>Gom hàng khu công nghiệp Bắc Ninh</td><td>Thường xuyên</td></tr>
+          <tr><td>CICT Cái Lân</td><td>Cảng Đoạn Xá</td><td>Kết nối Quảng Ninh — Hải Phòng</td><td>Thường xuyên</td></tr>
+          <tr><td>Hà Nội</td><td>ICD Quế Võ</td><td>Kéo dài hành lang lên thượng lưu</td><td>Theo nhu cầu</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="story">
+      <div>
+        <div class="shead" style="margin-bottom:24px">
+          <div class="eyebrow">Hành lang Quế Võ</div>
+          <h2>Doanh nghiệp tiên phong mở tuyến Hải Phòng — ICD Quế Võ</h2>
+          <div class="bar"></div>
+        </div>
+        <div class="prose" style="max-width:60ch;color:var(--muted);font-weight:300;font-size:16.5px">
+          <p>Năm 2021, Nam Dương là đơn vị đầu tiên khảo sát và khai thông tuyến đường thuỷ Hải Phòng — ICD Quế Võ (Bắc Ninh). Quãng đường khoảng 100 km, thời gian chạy chừng 10 giờ, thay cho chặng đường bộ vốn chịu áp lực xe container.</p>
+          <p>Hành lang này nay đã trở thành tuyến chính của khu vực, phục vụ dòng hàng khu công nghiệp Bắc Ninh ra cảng biển Hải Phòng.</p>
+          <blockquote>Luồng lạch, cầu bến và mùa vụ là thứ chỉ nắm được sau nhiều năm chạy tuyến.</blockquote>
+        </div>
+      </div>
+      <img src="/img/quevo.webp" alt="Khai trương tuyến sà lan tới ICD Quế Võ" width="1000" height="750" decoding="async" loading="lazy">
+    </div>
+    <div class="caseproof" aria-label="Ca vận hành Hải Phòng — ICD Quế Võ">
+      <article><span class="k">01 · Bài toán</span><b>Đưa hàng khu công nghiệp ra cảng biển</b><p>Luồng container Bắc Ninh cần một chặng gom ổn định, giảm phụ thuộc vào hành lang đường bộ đông xe.</p></article>
+      <article><span class="k">02 · Phương án</span><b>Khoảng 100 km · gần 10 giờ</b><p>Tuyến sà lan con thoi nối ICD Quế Võ với cụm cảng Hải Phòng, vận hành theo luồng lạch và lịch cầu bến.</p></article>
+      <article><span class="k">03 · Năng lực chuyến</span><b>Đến 72 TEU / sà lan</b><p>Một đầu mối điều phối phương tiện thuỷ, cầu bến và chặng xe đầu–cuối.</p><a class="route-quote" href="#lien-he" data-route="Hải Phòng → ICD Quế Võ">Yêu cầu phương án tuyến này →</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="phia-nam" class="ink flow-section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow" style="color:var(--amber)">Khu vực phía Nam</div>
+      <h2>Đưa mô hình tuyến con thoi vào Cái Mép — Thị Vải</h2>
+      <div class="bar"></div>
+      <p>Cụm cảng nước sâu lớn nhất cả nước và vùng công nghiệp Đông Nam Bộ cần gom, rút hàng bằng sà lan. Đó là việc Nam Dương đã làm 20 năm ở miền Bắc.</p>
+    </div>
+    <div class="southgrid">
+      <figure class="southmap">
+        <img src="/img/mapnam.webp" alt="Bản đồ tuyến sà lan dự kiến khu vực phía Nam: Cái Mép — TP. Hồ Chí Minh — Đồng Nai — Bình Dương" width="1500" height="931" decoding="async" loading="lazy">
+        <figcaption>Mạng lưới dự kiến khu vực phía Nam</figcaption>
+      </figure>
+      <div class="southcol">
+        <div class="southstat"><b>Cửa ngõ số 1</b><span>Cái Mép — Thị Vải là cụm cảng nước sâu duy nhất phía Nam đón tàu mẹ đi thẳng châu Âu và Bắc Mỹ, hậu phương là vùng công nghiệp lớn nhất cả nước</span></div>
+        <div class="southstat"><b>31,5 – 35,5 triệu tấn</b><span>khối lượng hành lang đường thuỷ Bà Rịa-Vũng Tàu — TP.HCM — Tây Ninh theo quy hoạch</span></div>
+        <div class="southlist">
+          <div class="sl"><span class="n">01</span><div><b>Tuyến Cái Mép ⇄ TP. Hồ Chí Minh</b><p>Rút hàng khỏi bến nước sâu, kết nối các ICD và cảng sông nội đô</p></div></div>
+          <div class="sl"><span class="n">02</span><div><b>Đồng Nai · Bình Dương</b><p>Gom hàng khu công nghiệp bằng đường thuỷ, giảm áp lực quốc lộ và cầu đường</p></div></div>
+          <div class="sl"><span class="n">03</span><div><b>Bộ máy khai thác tại chỗ</b><p>Văn phòng điều độ và hiện trường đặt tại khu vực Phú Mỹ, phục vụ khách hàng theo giờ địa phương</p></div></div>
+          <div class="sl"><span class="n">04</span><div><b>Tuyến quốc tế Phnom Penh — Cái Mép</b><p>Luồng hàng transit Campuchia đi qua sông Mekong và Chợ Gạo, dư địa còn lớn</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="southpics">
+      <figure><img src="/img/south.webp" alt="Cụm cảng nước sâu phía Nam" width="1100" height="619" decoding="async" loading="lazy"><figcaption>Cụm cảng nước sâu Cái Mép — Thị Vải</figcaption></figure>
+      <figure><img src="/img/mekong.webp" alt="Sà lan trên sông Mekong" width="1100" height="619" decoding="async" loading="lazy"><figcaption>Tuyến sông Mekong đi Campuchia</figcaption></figure>
+      <figure><img src="/img/yard.webp" alt="Khu kho bãi ven cảng" width="1100" height="619" decoding="async" loading="lazy"><figcaption>Kho bãi &amp; dịch vụ hậu cần ven cảng</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="khach-hang">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">Khách hàng &amp; đối tác</div>
+      <h2>Đồng hành nhiều năm với các nhà khai thác cảng và hãng tàu</h2>
+      <div class="bar"></div>
+      <p>Khách hàng ở lại với Nam Dương vì lịch chạy giữ đúng, và vì khi cầu bến ùn tắc thì có người xử lý.</p>
+    </div>
+    <div class="logogrid">
+      <figure><img src="/img/lg_snp.webp" alt="Tân Cảng Sài Gòn" width="149" height="155" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_chp.webp" alt="Cảng Hải Phòng" width="260" height="194" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_gmd.webp" alt="Gemadept" width="420" height="250" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_vcs.webp" alt="Viconship" width="202" height="133" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_cict.webp" alt="CICT Cái Lân" width="420" height="232" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_dxp.webp" alt="Cảng Đoạn Xá" width="256" height="256" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_maersk.webp" alt="Maersk" width="420" height="420" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_msc.webp" alt="MSC" width="420" height="233" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_cosco.webp" alt="COSCO Shipping" width="420" height="270" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_one.webp" alt="Ocean Network Express" width="420" height="214" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_evg.webp" alt="Evergreen" width="420" height="76" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_oocl.webp" alt="OOCL" width="420" height="130" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_hmm.webp" alt="HMM" width="420" height="315" decoding="async" loading="lazy"></figure>
+      <figure><img src="/img/lg_zim.webp" alt="ZIM" width="183" height="126" decoding="async" loading="lazy"></figure>
+    </div>
+    <p class="logonote"><b>Nhà khai thác cảng:</b> Tân Cảng Sài Gòn · Cảng Hải Phòng · Gemadept · Viconship · CICT Cái Lân · Cảng Đoạn Xá · Green Port · Cảng Xanh VIP · Cảng Quảng Ninh &nbsp;|&nbsp; <b>Hãng tàu &amp; đơn vị vận tải:</b> Maersk · MSC · COSCO · ONE · Evergreen · OOCL · HMM · ZIM · SITC · Transvina · Vận tải thuỷ Tân Cảng</p>
+
+    <div class="dirs" style="margin-top:56px">
+      <div class="dir"><h3>Tăng đội phương tiện</h3><p>Phát triển các đội sà lan cỡ lớn cho cả hai miền, nâng sản lượng và tần suất phục vụ khách hàng hiện hữu.</p></div>
+      <div class="dir"><h3>Mở rộng thị trường Cái Mép — Thị Vải</h3><p>Thiết lập tuyến và bộ máy khai thác phía Nam, kết nối Cái Mép với TP. Hồ Chí Minh, Đồng Nai và Bình Dương.</p></div>
+      <div class="dir"><h3>Dịch vụ trọn gói</h3><p>Nối dài chuỗi thuỷ · bộ · thủ tục, tiến tới đại lý và dịch vụ hàng hải để phục vụ khách hàng trên một đầu mối.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="bai-viet-moi">
+  <div class="wrap">
+    <div class="news-head">
+      <div><div class="eyebrow">Tin tức Nam Dương</div><h2>Góc nhìn từ bàn điều độ.</h2></div>
+      <a class="news-all" href="/bai-viet/">Xem tất cả bài viết ↗</a>
+    </div>
+    <div class="news-grid">
+      <a class="news-card" href="/bai-viet/lich-con-nuoc-tinh-khong-cau-van-tai-sa-lan"><img src="/img/nd54.webp" alt="Sà lan Nam Dương hành trình trên tuyến sông miền Bắc" loading="lazy" width="420" height="582" decoding="async"><div class="news-body"><small>Điều độ · Luồng nước</small><h3>Lịch con nước và tĩnh không cầu ảnh hưởng thế nào tới chuyến sà lan?</h3><p>Ba biến số người điều độ phải chốt trước khi xác nhận lịch chạy trên tuyến sông miền Bắc.</p></div></a>
+      <a class="news-card" href="/bai-viet/chung-tu-gui-hang-bang-sa-lan-noi-dia"><img src="/img/cargo1.webp" alt="Container chuẩn bị xếp lên phương tiện thủy nội địa" loading="lazy" width="900" height="413" decoding="async"><div class="news-body"><small>Hồ sơ vận chuyển</small><h3>Thủ tục và chứng từ khi gửi hàng bằng sà lan nội địa</h3><p>Danh sách thông tin cần chuẩn bị để điều độ phương tiện, cầu bến và giao nhận không bị gián đoạn.</p></div></a>
+      <a class="news-card" href="/bai-viet/van-tai-thuy-noi-dia-mien-bac-quy-hoach-2030"><img src="/img/map.webp" alt="Mạng lưới vận tải thủy kết nối cảng biển và ICD miền Bắc" loading="lazy" width="1500" height="931" decoding="async"><div class="news-body"><small>Quy hoạch · Hạ tầng</small><h3>Vận tải thủy nội địa miền Bắc: hạ tầng và quy hoạch tới 2030</h3><p>Những hành lang hàng hóa và đầu mối cảng ảnh hưởng trực tiếp tới phương án vận chuyển của chủ hàng.</p></div></a>
+    </div>
+    <div class="news-brief-head"><b>Đọc trước khi chốt phương án</b><span>Câu hỏi thực tế từ chủ hàng, cảng và đội vận hành</span></div>
+    <div class="news-brief">
+      <a href="/bai-viet/rut-hang-lach-huyen-bang-sa-lan"><small>Cảng nước sâu</small><b>Rút hàng khỏi Lạch Huyện bằng sà lan</b><span>Tuyến, quy trình và thời gian cần tính trước.</span></a>
+      <a href="/bai-viet/van-chuyen-container-bac-ninh-hai-phong"><small>Hành lang Quế Võ</small><b>Container Bắc Ninh – Hải Phòng</b><span>Khi nào dùng sà lan, khi nào dùng xe đầu kéo.</span></a>
+      <a href="/bai-viet/sa-lan-hay-xe-dau-keo"><small>So sánh phương thức</small><b>Sà lan hay xe đầu kéo?</b><span>Chọn theo khối lượng, lịch giao và điểm xếp dỡ.</span></a>
+      <a href="/bai-viet/van-chuyen-hang-sieu-truong-sieu-trong-duong-thuy"><small>Hàng dự án</small><b>Hàng siêu trường đi bằng đường thuỷ</b><span>Khảo sát tuyến, thuỷ triều, chằng buộc và cẩu hai đầu.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="lien-he" class="ink">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <div class="eyebrow" style="color:var(--amber)">Liên hệ</div>
+        <h2 style="color:#fff;font-size:clamp(26px,3.6vw,42px);margin-top:12px">Nhận báo giá cho tuyến của quý khách</h2>
+        <div class="bar" style="margin-top:16px"></div>
+        <p style="color:var(--onink-dim);margin-top:18px;max-width:40ch;font-weight:300">Cho biết loại hàng, điểm xếp và điểm dỡ. Chúng tôi gửi lại báo giá và lịch chạy trong ngày làm việc.</p>
+
+      <form class="bgform" id="bgform" novalidate>
+        <div class="fg2">
+          <div><label for="f-ten">Người liên hệ *</label><input id="f-ten" name="ten" required autocomplete="name"></div>
+          <div><label for="f-congty">Công ty</label><input id="f-congty" name="congty" autocomplete="organization"></div>
+        </div>
+        <div class="fg2">
+          <div><label for="f-dt">Điện thoại *</label><input id="f-dt" name="dienthoai" inputmode="tel" autocomplete="tel"></div>
+          <div><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="fg2">
+          <div><label for="f-tuyen">Tuyến vận chuyển</label><input id="f-tuyen" name="tuyen" placeholder="Ví dụ: Lạch Huyện → ICD Quế Võ"></div>
+          <div><label for="f-tg">Thời gian dự kiến</label><input id="f-tg" name="thoigian" placeholder="Ví dụ: từ tháng 10/2026"></div>
+        </div>
+        <label for="f-hang">Loại hàng &amp; khối lượng</label>
+        <textarea id="f-hang" name="hang" rows="3" placeholder="Ví dụ: 120 TEU/tháng hàng khô, container 40′"></textarea>
+        <input type="text" name="website" id="f-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fact">
+          <button class="btn btn-p" type="submit" id="f-gui">Gửi yêu cầu báo giá</button>
+          <a class="btn btn-o" href="tel:02258831618">Hoặc gọi 0225.8831.618</a>
+        </div>
+        <p class="fnote" id="f-msg" role="status" aria-live="polite">Chúng tôi phản hồi trong ngày làm việc. Thông tin của quý khách chỉ dùng để báo giá.</p>
+      </form>
+      </div>
+      <dl>
+        <div class="crow" data-k="address"><dt>Trụ sở chính</dt><dd>Phòng 618, toà nhà Thành Đạt 1, số 3 Lê Thánh Tông, phường Ngô Quyền, thành phố Hải Phòng</dd></div>
+        <div class="crow"><dt>VP Hà Tĩnh</dt><dd data-k="vp_hatinh">Khu kinh tế Vũng Áng, thị xã Kỳ Anh, tỉnh Hà Tĩnh<span class="cnote">Phục vụ cụm cảng Vũng Áng — Sơn Dương</span></dd></div>
+        <div class="crow"><dt>VP phía Nam</dt><dd data-k="vp_phumy">Cảng Mỹ Xuân A, khu công nghiệp Mỹ Xuân A, phường Mỹ Xuân, Phú Mỹ, Bà Rịa – Vũng Tàu<span class="cnote">Căn cứ khai thác khu vực Cái Mép — Thị Vải</span></dd></div>
+        <div class="crow"><dt>VP Hà Nội</dt><dd data-k="vp_hanoi">119–121 Đại Từ, phường Đại Kim, quận Hoàng Mai, Hà Nội</dd></div>
+        <div class="crow"><dt>VP TP. Hồ Chí Minh</dt><dd data-k="vp_hcm">Lầu 6, toà nhà SATRA – Đồng Khởi, 58 Đồng Khởi, phường Sài Gòn, Thành phố Hồ Chí Minh</dd></div>
+        <div class="crow"><dt>Hotline</dt><dd data-k="hotline"><a class="mono" href="tel:02258831618">0225.8831.618</a></dd></div>
+        <div class="crow"><dt>Email</dt><dd data-k="email"><a href="mailto:mkt@namduongjsc.com.vn">mkt@namduongjsc.com.vn</a></dd></div>
+        <div class="crow" data-k="hours"><dt>Giờ làm việc</dt><dd>Thứ Hai – Thứ Bảy · 08:00 – 17:30</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fgrid">
+    <div class="fbrand">
+      <h4>Nam Dương Shipping</h4>
+      <p>Công ty Cổ phần Thương mại và Tiếp vận Nam Dương.</p>
+    </div>
+    <div>
+      <h4>Liên kết</h4>
+      <div class="flinks">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#dich-vu">Dịch vụ</a>
+        <a href="#ha-tang">Phương tiện &amp; thiết bị</a>
+        <a href="#mang-luoi">Mạng lưới</a>
+        <a href="#phia-nam">Phía Nam</a>
+      </div>
+    </div>
+    <div>
+      <h4>Liên hệ</h4>
+      <div class="flinks">
+        <a class="mono" href="tel:02258831618">0225.8831.618</a>
+        <a href="mailto:mkt@namduongjsc.com.vn">mkt@namduongjsc.com.vn</a>
+        <a href="#lien-he">Hải Phòng — Thành Đạt 1, số 3 Lê Thánh Tông</a>
+        <a href="#lien-he">Hà Tĩnh — Khu kinh tế Vũng Áng, Kỳ Anh</a>
+        <a href="#lien-he">Phú Mỹ — Cảng Mỹ Xuân A, Bà Rịa – Vũng Tàu</a>
+        <a href="#lien-he">Hà Nội — 119–121 Đại Từ, Hoàng Mai</a>
+        <a href="#lien-he">TP. Hồ Chí Minh — 58 Đồng Khởi, phường Sài Gòn</a>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <div>© 2026 Công ty Cổ phần Thương mại và Tiếp vận Nam Dương</div>
+  </div>
+</footer>
+
+<div class="gopnut">
+  <a class="nut-goi" href="tel:02258831618" aria-label="Gọi Nam Dương">
+    <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    Gọi ngay
+  </a>
+  <a class="nut-bao" href="#lien-he" aria-label="Yêu cầu báo giá">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z"/></svg>
+    Yêu cầu báo giá
+  </a>
+</div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'), burger=document.getElementById('burger');
+  function onScroll(){ nav.classList.toggle('solid', window.scrollY > 60); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    nav.classList.add('solid');
+    burger.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  document.querySelectorAll('.menu a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open'); burger.textContent='☰';
+    });
+  });
+})();
+</script>
+
+<script>
+/* Nạp nội dung do quản trị viên cập nhật (nếu có). Trang vẫn hiển thị đầy đủ khi chưa có bản sửa. */
+(function(){
+  if (!('fetch' in window)) return;
+  fetch('/api/content', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
+  .then(function(res){
+    if (!res || !res.data) return;
+    var d = res.data;
+    document.querySelectorAll('[data-k]').forEach(function(el){
+      var v = d[el.getAttribute('data-k')];
+      if (typeof v === 'string' && v.trim() && v !== el.textContent) el.textContent = v;
+    });
+    if (Array.isArray(d._routes) && d._routes.length){
+      var tb = document.querySelector('#bang-tuyen tbody');
+      if (tb){
+        tb.innerHTML = '';
+        d._routes.forEach(function(r){
+          var tr = document.createElement('tr');
+          [r.tu, r.den, r.vai, r.tan].forEach(function(c){
+            var td = document.createElement('td'); td.textContent = c || ''; tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+      }
+    }
+    if (d.hotline){
+      document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
+        a.href = 'tel:' + String(d.hotline).replace(/[^0-9+]/g,'');
+      });
+    }
+    if (d.email){
+      document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+        a.href = 'mailto:' + d.email + (a.href.indexOf('?')>0 ? a.href.slice(a.href.indexOf('?')) : '');
+      });
+    }
+  }).catch(function(){});
+})();
+</script>
+<script>
+/* Gửi yêu cầu báo giá */
+(function(){
+  var f=document.getElementById('bgform'); if(!f) return;
+  var msg=document.getElementById('f-msg'), nut=document.getElementById('f-gui');
+  var mac='Chúng tôi phản hồi trong ngày làm việc. Thông tin của quý khách chỉ dùng để báo giá.';
+  function bao(t,l){ msg.textContent=t; msg.className='fnote '+(l||''); }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d={}; ['ten','congty','dienthoai','email','tuyen','thoigian','hang','website'].forEach(function(k){
+      var el=f.querySelector('[name="'+k+'"]'); d[k]=el?el.value.trim():'';
+    });
+    d.trang=location.pathname;
+    if(!d.ten){ bao('Vui lòng cho biết tên người liên hệ.','err'); f.querySelector('[name=ten]').focus(); return; }
+    if(!d.dienthoai && !d.email){ bao('Vui lòng để lại số điện thoại hoặc email để chúng tôi liên hệ lại.','err'); f.querySelector('[name=dienthoai]').focus(); return; }
+    nut.disabled=true; bao('Đang gửi…');
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){ return r.json().then(function(j){ return {s:r.status,j:j}; }); })
+      .then(function(res){
+        nut.disabled=false;
+        if(res.j && res.j.ok){
+          f.reset();
+          bao('Đã nhận yêu cầu. Chúng tôi sẽ liên hệ lại trong ngày làm việc. Cần gấp, xin gọi 0225.8831.618.','ok');
+        } else {
+          bao((res.j && res.j.loi) || 'Chưa gửi được. Vui lòng gọi 0225.8831.618 hoặc email mkt@namduongjsc.com.vn.','err');
+        }
+      })
+      .catch(function(){ nut.disabled=false; bao('Không kết nối được. Vui lòng gọi 0225.8831.618 hoặc email mkt@namduongjsc.com.vn.','err'); });
+  });
+})();
+</script>
+<script>
+/* Đa ngôn ngữ: menu do /assets script ngôn ngữ dùng chung lo (05/10/2026) — bỏ proxy dịch của Google vì proxy chặn mọi POST. */
+</script>
+<script>
+/* Trình chiếu hero */
+(function(){
+  var anh=[].slice.call(document.querySelectorAll('.hbg'));
+  if(anh.length<2) return;
+  var giam=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('load',function(){
+    anh.forEach(function(a){ if(a.dataset.src){ a.src=a.dataset.src; delete a.dataset.src; } });
+    if(giam) return;
+    var i=0;
+    setInterval(function(){ anh[i].classList.remove('dang'); i=(i+1)%anh.length; anh[i].classList.add('dang'); },6000);
+  });
+})();
+/* Bộ đếm chỉ số — đọc số đang hiển thị (an toàn với nội dung từ trang quản trị) */
+(function(){
+  var vung=document.querySelector('.stats');
+  if(!vung||!('IntersectionObserver' in window)) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var chay=false;
+  new IntersectionObserver(function(es,o){
+    if(!es[0].isIntersecting||chay) return;
+    chay=true; o.disconnect();
+    vung.querySelectorAll('.stat b').forEach(function(el){
+      var m=el.textContent.trim().match(/^([\d.,]+)(.*)$/);
+      if(!m) return;
+      var so=m[1].replace(/[^\d]/g,''), dich=parseInt(so,10), duoi=m[2], co0=m[1].charAt(0)==='0'&&m[1].length>1, t0=null;
+      if(!dich) return;
+      function fmt(n){
+        var ch=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+        if(co0 && String(n).length<so.length) ch='0'+ch;
+        return ch;
+      }
+      function buoc(t){
+        if(!t0) t0=t;
+        var p=Math.min((t-t0)/1300,1);
+        el.textContent=fmt(Math.round(dich*(1-Math.pow(1-p,3))))+duoi;
+        if(p<1) requestAnimationFrame(buoc);
+      }
+      requestAnimationFrame(buoc);
+    });
+  },{threshold:.4}).observe(vung);
+})();
+</script>
+<script>
+/* Nhịp xuất hiện khi cuộn — chỉ kích hoạt sau khi JavaScript sẵn sàng. */
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ds='.shead,.why,.svc,.fleet,.fleet2,.specs,.equip,.story,.caseproof,.stgrid,.net,.tablewrap,.southgrid,.southpics,.logogrid,.dirs,.news-grid,.news-brief,.contact,.cfmember-in';
+  var els=[].slice.call(document.querySelectorAll(ds));
+  els.forEach(function(el,i){el.classList.add('reveal');el.style.setProperty('--reveal-delay',(i%4)*65+'ms');});
+  var ob=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('revealed');ob.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -32px'});
+  els.forEach(function(el){ob.observe(el);});
+})();
+</script>
+<script>
+/* CTA theo tuyến: chuyển thẳng dữ liệu case study vào biểu mẫu báo giá. */
+(function(){
+  document.querySelectorAll('.route-quote[data-route]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var input=document.querySelector('#bgform [name="tuyen"]');
+      if(input) input.value=a.getAttribute('data-route')||'';
+    });
+  });
+})();
+</script>
+<script>
+/* Thanh tiến trình đọc trang. */
+(function(){
+  var bar=document.getElementById('read-progress');
+  if(!bar) return;
+  var frame=0;
+  function capNhat(){
+    frame=0;
+    var goc=document.documentElement;
+    var dai=Math.max(1,goc.scrollHeight-innerHeight);
+    var tiLe=Math.max(0,Math.min(1,scrollY/dai));
+    bar.style.transform='scaleX('+tiLe+')';
+  }
+  function datLich(){if(!frame) frame=requestAnimationFrame(capNhat);}
+  addEventListener('scroll',datLich,{passive:true});
+  addEventListener('resize',datLich);
+  capNhat();
+})();
+</script>
+<script src="/assets/ngon-ngu.js?v=3" defer></script>
+</body>
+</html>

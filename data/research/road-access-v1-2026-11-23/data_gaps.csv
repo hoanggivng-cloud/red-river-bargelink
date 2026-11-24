@@ -1,0 +1,11 @@
+gap_id,field,status,required_evidence,impact,logistics_ready
+RA_G01,vehicle_combination_gross,MISSING,Actual tractor trailer container and cargo total gross and axle load,Maxweight20 and weight conditional15 unresolved,false
+RA_G02,vehicle_combination_dimensions,MISSING,Total loaded height width length and rated gross by actual20ft40ft equipment,Numeric restrictions cannot be adjudicated,false
+RA_G03,edge_traversal_time,MISSING,Timestamp at each constrained edge with correct timezone,Departure time alone insufficient for time restrictions,false
+RA_G04,access_permissions,MISSING,Documented private permit destination delivery rights per restricted segment,Do not blanket ban or allow without context,false
+RA_G05,gate_connectors,MISSING,Continuous drivable legal access from selected research point to snapped roadnode,Nearest node is not a legal gate route,false
+RA_G06,current_signage,UNVERIFIED,Current signs or official traffic notices for exact roads direction vehicle class and time,OSM snapshot not legal operational verification,false
+RA_G07,turn_restriction_coverage,UNVERIFIED,Viaway geometry mixedosmid and conditional relations plus vehicle exceptions,Simple node-turn filter is incomplete,false
+RA_G08,graph_tag_coverage,MISSING,Missing vehicle maxlength nodeaccess barrier and directional restriction data from a separately versioned source,Missing GraphML key does not prove no restriction,false
+RA_G09,research_v1_remote,MISSING,User managed publication of reviewed research commit and graph exclusion without this task pushing,RemoteTV2 remains old755a40e,false
+RA_G10,historical_eol_provenance,UNVERIFIED,Reviewed byte preservation or explicit newversion provenance repair for olddatasets,32 proven EOL drifts and6 unexplained historical hash mismatches,false

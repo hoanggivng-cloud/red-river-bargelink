@@ -1,0 +1,175 @@
+relation_id,category,restriction,from_way_ids,via_way_ids,via_node_ids,to_way_ids
+9774292,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;bus"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",570582401,702866139,,1291707548
+9815935,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;moped;motorcycle"", ""restriction:conditional"": ""no_u_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",705815858,223809018,,1301686342
+9823973,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle"", ""restriction:conditional"": ""no_u_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",706503526,177322589,,706502081
+9824463,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1468504519,705808093,,1468504518
+9854261,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;moped;motorcycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",708576345,178091742,,708576344
+9854740,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",708596413,708596411,,708596412
+9854741,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",708596409,708596413,,708596411
+9854784,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;moped;motorcycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",708581285,178091742,,708581287
+9857646,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",708903076,708903073,,708960888
+9859076,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle;motorcycle"", ""restriction:conditional"": ""no_left_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",838425492,,,593642479
+9861573,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",711362081,709017802,,962493747
+9865641,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;moped"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",709255817,600496936,,809125943
+9870423,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",711052546,709665785,,136557832
+9870659,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",709685350,918225680,,709685349
+9871072,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",709734615,706513236,,709734613
+9886717,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""moped;motorcycle;bicycle;mofa"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",711061682,711047892,,711047890
+9886764,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",711053410,711053408,,711053409
+9887790,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",11005894,,102987949,
+9887803,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle;moped;motorcycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",711134700,,,
+9890814,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""no_right_turn"", ""type"": ""restriction""}",,,995292777,85739368
+9891833,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",711495155,710216465,,711495153
+9891840,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",711495153,710216464,,711497990
+9927048,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",705808093,1468504518;705801766,,705801769
+11147027,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1266448183,178099297,,882269316
+11149314,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;moped"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",780188831,220414069,,808984103
+12009603,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1266983913,709017802,,709017800
+12529972,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1227174378,1226369764,,1227174379
+12568884,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1447195328,708658348,,709673460
+12603882,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",932687067,,2485123177,
+12614966,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction:conditional"": ""no_left_turn @ (05:00-22:00)"", ""type"": ""restriction""}",1240365573,776664750,,817484210
+14766317,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""only_straight_on"", ""type"": ""restriction""}",320125568,,3237435439,
+14768995,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""only_straight_on"", ""type"": ""restriction""}",,,10157437892,
+14768996,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""only_straight_on"", ""type"": ""restriction""}",,,10157437892,
+15658706,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1158120934,464925870,,1158120938
+15658707,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1158120936,464925870,,1158120939
+15661658,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1130829741,1139127116;1139127115,,710360127
+15661659,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",710360129,1139127117;1139127114;710360126,,1158361669
+15738519,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1565684313,710344382,,710235085
+15738756,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle"", ""restriction:conditional"": ""no_u_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",602291437,1216675685,,817461258
+15766015,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1327434532,723125933,,947778229
+15772437,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle;mofa;moped"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1498002135,598788322,,1290128836
+15844679,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",709017781,711720171;1125152577,,1493422349
+15844680,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",709351501,711720172;1125152576,,601545895
+15916077,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",708573722,1177158045,,708573721
+16057046,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1187545712,885892445,,967878665
+16064597,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",711720172,1125152576,,711720171
+16078404,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",706498755,701344334,,947778227
+16083841,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",711720171,1125152577,,711720172
+16100425,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1177187692,706476834,,706476833
+16102974,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1564344678,693495180,,1564344675
+16216392,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",706476835,706476834;706476832,,704479486
+16216393,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",706486127,706476832,,704479486
+16231318,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1201147792,618211334,,506335716
+16242078,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1208496300,770260028,,711526158
+16261445,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle;motorcycle"", ""restriction"": ""no_right_turn"", ""type"": ""restriction""}",,,308728684,
+16261490,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1203852472,,,37972516
+16261491,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_right_turn"", ""type"": ""restriction""}",408584522,,,37972516
+16279392,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction:conditional"": ""no_u_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",711492060,711492064,,808672175
+16279393,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction:conditional"": ""no_u_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",1204846892,711492064,,1204846893
+16279405,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction:conditional"": ""no_left_turn @ (06:30-08:30,16:30-18:30)"", ""type"": ""restriction""}",675260216,711492064,,808672175
+16279415,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1266014434,570571994,,1266014435
+16279518,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",178099621,711101762,,774613402
+16280371,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction:conditional"": ""no_u_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",708558063,966693588,,708558062
+16316845,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",685980638,817483037,,599191528
+16316846,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",685980638,817483037,,1311958234
+16405060,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction:conditional"": ""no_left_turn @ (06:00-09:00,16:00-19:00)"", ""type"": ""restriction""}",708576345,178091742,,601448197
+16438212,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",605128435,1213248859,,687373726
+16438213,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",605128435,1213248859,,35972313
+16478669,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;mofa;moped;bicycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1226368794,220689749,,704572121
+16521448,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1565708063,710344382,,710235085
+16611490,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1219002074,1219104873,,1219104875
+16659452,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",241076599,1221500858,,174626772
+16733522,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction:conditional"": ""no_left_turn @ (Fr 19:00-23:59; Sa-Su 06:00-23:59)"", ""type"": ""restriction""}",408801295,972186121,,972186122
+16748507,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_right_turn"", ""type"": ""restriction""}",,,445971594,164568680
+16748508,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",,,445971594,164568680
+16813705,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",701418686,704701681,,1230540065
+16826894,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",706461436,705810326,,1199890905
+16918813,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",707305432,706476832;706476834,,706476833
+17008688,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle;mofa;moped"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",178099621,711101762,,954341840
+17045242,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",,,445971594,
+17069705,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction:conditional"": ""no_left_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",1242184420,1177224827,,200537633
+17096522,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",,,1877758657,223807104
+17386183,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",705801766,705801770,,1266071994
+17386193,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",705801766,705801770,,705801765
+17448377,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;mofa;moped;motorcycle"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",704626468,764859227,,36084921
+17497499,MULTIPLE_FROM_OR_TO_REQUIRES_SET_SEMANTICS,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_right_turn"", ""type"": ""restriction""}",,,2294341609,702520306;1566975061
+17497500,MULTIPLE_FROM_OR_TO_REQUIRES_SET_SEMANTICS,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",,,2294341609,702520306;1566975061
+17529643,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcar;motorcycle;mofa;moped;bicycle"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1564344690,693495180,,1564344678
+17529647,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",711495153,710216464,,37933540
+17707953,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1291700966,702866139,,702866138
+17707962,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1291700966,702866139,,703452750
+17708044,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;bus"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",570582401,702866139,,570582400
+17793695,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",708944663,708891236,,1298270940
+17819621,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",945322273,1298906824,,1298906827
+17819622,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1300236736,1298906825,,1300236737
+17824959,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1509279164,1107657693,,1300392334
+17824960,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_straight_on"", ""type"": ""restriction""}",1509279164,1107657693,,1565739839
+17896280,MULTIPLE_FROM_OR_TO_REQUIRES_SET_SEMANTICS,"{""except"": ""bicycle;motorcycle"", ""restriction"": ""no_right_turn"", ""type"": ""restriction""}",925424841,,317129236;1756928984,1304962755;1304962757
+17985419,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle"", ""restriction:conditional"": ""no_left_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",1303403704,211933295,,600544650
+17986122,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcar"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1311988314,1311988316,,1311988317
+18004986,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""only_straight_on"", ""type"": ""restriction""}",747952376,955842618,,704711200
+18034528,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1335897899,711101762,,871891999
+18034529,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",954341840,600037932,,710298224
+18085143,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1317787022,334312396;704701680,,704701681
+18085144,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1317845120,334312396;704701680,,1234545068
+18103278,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1335897899,711101762,,954341842
+18119561,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1230540065,704701681;704701680;334312396,,1317845120
+18133269,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1184119038,711492064,,1204846893
+18164590,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",85739368,711372337,,599670426
+18299399,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1334956949,1135436653,,769074216
+18299400,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1334956949,1135436653,,1334956950
+18306918,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",178099621,711101762,,600037935
+18306933,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",954341840,600037932,,178099621
+18454640,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1139127116,1139127115,,1139127117
+18454641,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1139127117,1139127114,,1139127116
+18480410,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction:conditional"": ""no_u_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",202516833,1126716245,,817452577
+18480412,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction:conditional"": ""no_u_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",37696595,1126716245,,817454548
+18565074,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;moped;mofa"", ""restriction"": ""no_straight_on"", ""type"": ""restriction""}",1565684323,710216464,,37933540
+18775389,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1322474345,601867550,,600544654
+18849435,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction:conditional"": ""no_left_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",600544650,211933295,,1311942194
+18929240,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle;mofa;moped"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1374079589,1145073084,,1374079590
+18974581,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",25211489,1368031452,,951487946
+19160891,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",705812474,1298906825,,705794061
+19185009,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;moped;motorcycle"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",703496255,1388698931,,705812470
+19215790,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle;motorcycle;motorcar;bus"", ""restriction:conditional"": ""no_right_turn @ (06:00-09:00; 16:00-19:30)"", ""type"": ""restriction""}",,,5485678278,1473881115
+19270492,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_straight_on"", ""type"": ""restriction""}",1396737510,1396737512,,1368026128
+19353979,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",761990820,1414813599,,914299063
+19377035,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle;mofa;moped"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1416447605,934213787,,1416447606
+19391957,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1417971786,1414813599,,1417550449
+19401781,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1188024865,1075501116,,1188024864
+19717817,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_straight_on"", ""type"": ""restriction""}",457922450,1442409290,,177779734
+19717818,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",457922450,1442409290;177779734,,1442409291
+19748500,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",395874301,1414813599,,1417971786
+19748501,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",395874301,1414813599,,914299063
+19962790,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;motorcar;bus"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",909568609,846338200,,1232411851
+19962800,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;motorcar;bus"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1009060042,1447308312,,1232411845
+19962811,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;motorcar;bus"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1243235536,1009060043,,1458674696
+19962815,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;motorcar;bus"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1458674696,1243235535,,1243235536
+19974071,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",343942390,1459476179,,628145049
+20071921,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1466373283,1466373282,,1466373285
+20071923,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1565687678,1466373282,,706798106
+20111858,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""only_left_turn"", ""type"": ""restriction""}",1468504517,1468504519,,503891234
+20121838,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction:conditional"": ""no_u_turn @ (06:00-08:00,16:30-18:30)"", ""type"": ""restriction""}",1469022773,1128940510,,1469022774
+20121839,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle"", ""restriction:conditional"": ""no_left_turn @ (06:00-08:00,16:30-18:30)"", ""type"": ""restriction""}",1469022773,1128940510,,1186599468
+20149442,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1472390234,1238204004,,1472390235
+20157898,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction:conditional"": ""no_u_turn @ (06:30-08:30,16:30-18:30)"", ""restriction:motorcar"": ""no_u_turn"", ""type"": ""restriction""}",211939202,1473165998,,1473165999
+20195733,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",953158804,600510442,,821757223
+20390209,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",705808095,1468504518,,1468504517
+20390210,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1468504518,1468504517,,1468504519
+20574732,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""no_right_turn"", ""type"": ""restriction""}",,,10090410821,986523399
+20613618,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle,motorbike"", ""restriction"": ""no_right_turn"", ""type"": ""restriction""}",,,5703650766,
+20613619,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle,motorbike"", ""restriction"": ""no_straight_on"", ""type"": ""restriction""}",,,5703650766,
+20613620,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""bicycle,motorbike"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",,,5703650766,
+21023340,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",,,,
+21042852,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""no_right_turn"", ""type"": ""restriction""}",,,1686840988,1533466890
+21042854,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",,,1686840988,1533466890
+21051143,MISSING_OR_NONSTANDARD_MEMBERS,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",,,,1353987802
+21172883,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",37802638,1473626699,,1475296816
+21224614,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;moped;mofa;bicycle"", ""restriction:conditional"": ""no_left_turn @ (06:00-09:00,16:00-19:30)"", ""type"": ""restriction""}",1549391292,711372337,,85739368
+21237950,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1550261966,1307458897,,1550261973
+21237951,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_u_turn"", ""type"": ""restriction""}",1550261974,1550261975,,1550261976
+21237953,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1111155322,1550261969,,1550261971
+21318770,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",711101759,708903073,,708960888
+21318771,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",708903075,708960888,,1240199914
+21318772,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1203979590,708903076,,708903073
+21318773,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1554551759,1240199914,,708903076
+21318774,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction"": ""no_left_turn"", ""type"": ""restriction""}",1191703477,708891236,,708944664
+21425246,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""bicycle;motorcycle;mofa;moped"", ""restriction"": ""no_left_turn"", ""type"": ""restriction""}",483687344,1504294422,,1561256400
+21440679,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction:conditional"": ""no_left_turn @ (06:30-08:30,16:30-18:30)"", ""restriction:motorcar"": ""no_left_turn"", ""type"": ""restriction""}",211939202,1473165998,,1197076076
+21440680,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction:coach"": ""no_u_turn"", ""restriction:hgv"": ""no_u_turn"", ""type"": ""restriction""}",1387036274,1387036275,,1493422348
+21453461,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""except"": ""motorcycle;bicycle;mofa;moped"", ""restriction"": ""no_u_turn"", ""restriction:conditional"": ""no_u_turn @ (06:00-09:00, 16:00-19:00)"", ""type"": ""restriction""}",705792272,1145073084,,1258466935
+21651118,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction:motorcar"": ""no_right_turn"", ""restriction:motorcar:conditional"": ""no_right_turn @ (06:00-08:00,16:00-18:00)"", ""type"": ""restriction""}",1568139628;1568139630,1568139627,,
+21651119,VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE,"{""restriction:motorcar"": ""no_left_turn"", ""restriction:motorcar:conditional"": ""no_left_turn @ (06:30-08:30,16:30-18:30)"", ""type"": ""restriction""}",1568139631;1568139633,1568139632;1568139627,,
+21716103,MISSING_OR_NONSTANDARD_MEMBERS,"{""except"": ""motorcycle;bicycle;mofa;moped"", ""restriction"": ""no_u_turn"", ""type"": ""restriction""}",37906058,,,707450932

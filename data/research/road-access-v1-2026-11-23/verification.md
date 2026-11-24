@@ -1,0 +1,11 @@
+# ROAD ACCESS v1 — kiểm tra 24/11/2026
+
+- Nhánh feat/tv2-logistics-data, HEAD6a98e5e101cdfad31eff0bcea2d3ad1d470dbfc7. Đối chiếu GitHub bằng ls-remote trong phiên tiếp tục: TV2 remote755a40ec7e21431a60ec57163033c6abbf2b64b0, main db6d5615ca11ec2ff8cfdecbec280b68d942d61d. Mốc nghiên cứu local chưa push; không thực hiện commit/push. Stashd8dcb7c0a1b5d724b8a8fb6d11642a08fae91218 giữ nguyên.
+- Graph gốc SHA25663115a4f…2787c16 khớp; PBF a404a728…e1a565 khớp. HaiGraphML không tracked và không upload. Đã kiểm520protected inputs theo snapshot thực đầu tác vụ; không thay file/hash nguồn lịch sử.
+- Source provenance cũ chưa đạt:38mismatch,32chứng minh EOL-only,6UNEXPLAINED (5HTML và1protected_inputs). Chi tiết historical_hash_drift.json. Không coi đây là PASS cho các bộ PRICE/COST/SCHEDULE/CAPACITY cũ.
+- Build thật:45artifacts;32path evidence cũ khớp từngcạnh vàdistance trêngraph;10snap khớp;1047turnrelations từPBF.174quan hệ chưa hỗ trợ đầy đủ. Có16OD ứng viên,5OD tăngdistance,0UNROUTABLE. Mọioperational status NEEDS_VERIFICATION, logistics_ready/f5_ready=false.
+- ROAD ACCESS unit/integration artifact checks:17/17PASS0,005s; tests.log. Kiểm hierarchy/accesspurpose, numeric/conditional/equality, missingcontext, directedmultiedge, no/onlyturn, modeexcept, mergedwayUNKNOWN, UNROUTABLE và nhãn chưaphêduyệt. Không bao gồm fullgraph rebuild trong unit test; kiểm tái lập fullgraph riêng.
+- Hồi quy toàn data/tests: chạy126tests27,602s, FAILED(failures=2,errors=8). regression-tests.log giữ output gốc. Các lỗi liên quan acquired-source bytes/protected-input mismatch cũ; một số setUpClass bị chặn nên không suy tất cảtests cũ đã được chạy. Không sửa hash hoặc bỏ test để làm xanh.
+- Collection7/7PASS0,007s. PBFextract --check PASS1047relations. Ruffcheck/format3file mới vàgitdiff--check PASS. WindowsPython3.13.5; chưa3.11/Linux/CI/F5.
+- Fullgraph `road_access.py --check` đã hoàn tất exit0: tính lại trên graph gốc, snap/path/turn/filter và so byte **45/45 artifacts khớp**,520protectedhash khớp. Trạng thái INTERNAL_CHECKS_PASS_SOURCE_PROVENANCE_UNRESOLVED giữ nguyên vì provenance nguồn cũ và quyền xe thực tế chưa được giải quyết.
+- Cuối phiên PROJECT_MEMORY.md không còn tồn tại trên đĩa. Không tự tạo lại hoặc khôi phục file người dùng đã loại bỏ; thông tin bàn giao của nhiệm vụ nằm trong report.md và verification.md của phiên bản mới.

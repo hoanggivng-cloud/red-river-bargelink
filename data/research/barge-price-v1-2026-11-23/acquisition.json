@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://www.msc.com/en/local-information/asia-pacific/vietnam",
+    "attempted_at_utc": "2026-11-22T18:32:22Z",
+    "robots_url": "https://www.msc.com/robots.txt",
+    "error": "HTTP Error 403: Forbidden",
+    "failed_at_utc": "2026-11-22T18:32:23Z"
+  },
+  {
+    "url": "https://www.msc.com/-/media/files/msc-cargo/local-information/asia-pacific/vietnam/export-barge-fee---05%2C-d-%2C2026.pdf",
+    "attempted_at_utc": "2026-11-22T18:32:23Z",
+    "robots_url": "https://www.msc.com/robots.txt",
+    "error": "HTTP Error 403: Forbidden",
+    "failed_at_utc": "2026-11-22T18:32:23Z"
+  },
+  {
+    "url": "https://www.cma-cgm.com/assets/public/documents/INTERMODAL%20VIETNAM%202026.pdf",
+    "attempted_at_utc": "2026-11-22T18:35:06Z",
+    "robots_url": "https://www.cma-cgm.com/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "error": "HTTP Error 403: Forbidden",
+    "failed_at_utc": "2026-11-22T18:35:07Z"
+  }
+]

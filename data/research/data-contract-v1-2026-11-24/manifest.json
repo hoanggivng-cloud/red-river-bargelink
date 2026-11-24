@@ -1,0 +1,41 @@
+{
+  "branch": "feat/tv2-logistics-data",
+  "checks": [
+    "services/optimizer/.venv/Scripts/python.exe data/data_contract.py --check",
+    "services/optimizer/.venv/Scripts/python.exe data/research/data-contract-v1-2026-11-24/build_mapping.py --check"
+  ],
+  "f5_source_lock": "f5_source_lock.json",
+  "logistics_ready": false,
+  "milp_executed": false,
+  "package_sha256": {
+    ".gitattributes": "4e7078242a57152bea40cc4e6929f9ca812ccdad775ea76d256a3ad02f15619c",
+    "assumptions.json": "a8f8941ec6a5590dfebdd056d656c69d58b08f90823089d6b72823dd2be4e1d7",
+    "build_mapping.py": "af9722ff9b47b278e4545df36b66f0a5698c2d85cb8d286f5f39650360f7d4be",
+    "f5-input.schema.json": "97fc13f1db2941c5e4d7d223d3cbfdd5de96d7d629a4d49a3a0532fe5a663b62",
+    "f5_source_lock.json": "100cc667fcb483d20a809bcf0ec00985ff3946c768ec5389dd0e87f7c5900736",
+    "mapping.csv": "d87ae269e1d7cb8558f7db0748ea4e4a903c2b7f025150daa61ee1f1d6b4adf5",
+    "original_integrity.json": "adbea92df8741fdf0cf20d234dd6f26a86ff1417691c5ce3149ac640a51a4a56",
+    "report.md": "82dcf2a5353249dfe2107c307262486d85d6d5258761141ce10d85e2e4a8f6a0",
+    "source_field_mapping.csv": "588b2023a250a0bde1b180654edb9c7584e1be5b13b22c23eb307c3ebf9fdcf9",
+    "source_inventory.json": "da46665d4b76c26e5f341a765360f7d5d198a9463200f4d46edff9dd22e65567",
+    "source_lock.json": "28ba703d7631be78b2b8f29937211b36617201639af71682d7e6cc4f03b8628a",
+    "tests.log": "b2902c1f5b8324ba0920ab9dce3d51aec4862725ae356eb423e88b5c08ac09fe",
+    "tests/test_data_contract.py": "357fa7e7cd8a49ca518a70c4d37457a03461be3d2557b013c54cf9a795c1e76a",
+    "validation.json": "7637a6b19494b3567c83c51051ab767d13b7d376373080a02a278d47d85bc019",
+    "validation_rules.md": "ef4aabc7d08320cd9260cfd54a4bb2c48ca732758df57c93c701c749f4b3eb54",
+    "verification.md": "5c6be6d9ab08584567895a4731459e0d6f7230d22ad6af9058a0e52e75b59ddc"
+  },
+  "pydantic": "2.14.1",
+  "python": "3.11.17",
+  "research_dataset_created": false,
+  "source_data_lock": "source_lock.json",
+  "source_inputs_sha256": {
+    "data/data_contract.py": "5cc6ebc39a97363b9df2eee80c9fc6e789724d739d4f9a77ef59a53ae4da2098",
+    "data/research/provenance-recovery-v1-2026-11-24/manifest.json": "ee5f34a93162cd81e13f6ec78a1513c4c6bd86b84a480714cca5e87fa2baf9dd",
+    "data/research/provenance-recovery-v1-2026-11-24/recovered_originals.zip": "cf2a6c8fb3e18183c89abddc033c12233e28deed9a4eb37e9633f28fd13ff54a",
+    "data/research/tv2-pre-contract-audit-v1-2026-11-24/manifest.json": "9cd57b30df681a35bd8b64a7a4e3bd173467265e48796a2aaf75f148e6c78ec1"
+  },
+  "target_contract": "f5-offline.1",
+  "target_is_existing_F5_schema": true,
+  "version": "TV2_DATA_CONTRACT_V1"
+}

@@ -1,0 +1,16 @@
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: *
+Disallow: /Admin/
+Disallow: /WebService
+Disallow: /WebService/
+Disallow: /*.aspx
+Disallow: /print-article.html
+Disallow: /print-product.html
+Disallow: /Android/
+Disallow: /ios/
+Disallow: /xsn/
+Disallow: /rna/
+Disallow: /qsj/
+Disallow: /androids/

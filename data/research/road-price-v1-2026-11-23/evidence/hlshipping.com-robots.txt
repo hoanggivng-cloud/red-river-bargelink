@@ -1,0 +1,10 @@
+Sitemap: https://hlshipping.com/wp-sitemap.xml
+
+# START YOAST BLOCK
+# ---------------------------
+User-agent: *
+Disallow:
+
+Sitemap: https://hlshipping.com/sitemap_index.xml
+# ---------------------------
+# END YOAST BLOCK

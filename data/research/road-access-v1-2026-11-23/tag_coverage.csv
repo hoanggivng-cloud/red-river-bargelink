@@ -1,0 +1,9 @@
+﻿tag,in_graph_edge_schema,conditional_in_graph_edge_schema,note
+access,true,false,Absent key is not proof of no restriction in OSM/source reality
+vehicle,false,false,Absent key is not proof of no restriction in OSM/source reality
+motor_vehicle,true,false,Absent key is not proof of no restriction in OSM/source reality
+hgv,true,true,Absent key is not proof of no restriction in OSM/source reality
+maxweight,true,false,Absent key is not proof of no restriction in OSM/source reality
+maxheight,true,false,Absent key is not proof of no restriction in OSM/source reality
+maxwidth,true,false,Absent key is not proof of no restriction in OSM/source reality
+maxlength,false,false,Absent key is not proof of no restriction in OSM/source reality

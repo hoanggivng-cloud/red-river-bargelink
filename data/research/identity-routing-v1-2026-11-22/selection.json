@@ -1,0 +1,19 @@
+{
+  "version": "identity-routing-v1-2026-11-22",
+  "approval_file": "data/research/identity-routing-v1-2026-11-22/approval.md",
+  "decision_date": "2026-11-22",
+  "nodes": [
+    {"node_id":"KCN001","identity_file":"data/validation/identity/kcn001-2026-11-22.md","registry":"data/validation/identity/kcn001-2026-11-22-source_registry.csv","name":"KCN Quế Võ I"},
+    {"node_id":"KCN002","identity_file":"data/validation/identity/kcn002-2026-11-22.md","registry":"data/validation/identity/kcn002-2026-11-22-source_registry.csv"},
+    {"node_id":"KCN003","identity_file":"data/validation/identity/kcn003-2026-11-22.md","registry":"data/validation/identity/kcn003-2026-11-22-source_registry.csv"},
+    {"node_id":"KCN004","identity_file":"data/validation/identity/kcn004-2026-11-22.md","registry":"data/source_registry.csv"},
+    {"node_id":"KCN005","identity_file":"data/validation/identity/kcn005-2026-11-22.md","registry":"data/validation/identity/kcn005-2026-11-22-source_registry.csv","name":"KCN Yên Phong II – phân khu C (Viglacera)","spatial_scope":"YEN_PHONG_II_C_ONLY"},
+    {"node_id":"KCN006","identity_file":"data/validation/identity/kcn006-2026-11-22.md","registry":"data/validation/identity/kcn006-2026-11-22-source_registry.csv"},
+    {"node_id":"KCN007","identity_file":"data/validation/identity/kcn007-2026-11-22.md","registry":"data/source_registry.csv"},
+    {"node_id":"KCN008","identity_file":"data/validation/identity/kcn008-2026-11-22.md","registry":"data/source_registry.csv"},
+    {"node_id":"ICD001_GATE","identity_file":"data/validation/identity/icd001-gate-2026-11-22.md","registry":"data/validation/identity/icd001-gate-2026-11-22-source_registry.csv"},
+    {"node_id":"ICD001_BERTH","identity_file":"data/validation/identity/icd001-berth-2026-11-22.md","registry":"data/validation/identity/icd001-berth-2026-11-22-source_registry.csv"},
+    {"node_id":"PORT001_GATE","identity_file":"data/validation/identity/port001-gate-2026-11-22.md","registry":"data/validation/identity/port001-gate-2026-11-22-source_registry.csv"},
+    {"node_id":"PORT001_BERTH","identity_file":"data/validation/identity/port001-berth-2026-11-22.md","registry":"data/validation/identity/port001-berth-2026-11-22-source_registry.csv"}
+  ]
+}

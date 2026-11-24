@@ -1,0 +1,79 @@
+[
+  {
+    "url": "https://namduongjsc.com.vn/",
+    "attempted_at_utc": "2026-11-23T07:09:17Z",
+    "robots_url": "https://namduongjsc.com.vn/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T07:09:18Z",
+    "http_status": 200,
+    "final_url": "https://namduongjsc.com.vn/",
+    "content_type": "text/html; charset=utf-8",
+    "size_bytes": 95230,
+    "evidence_file": "data/research/schedule-time-v1-2026-11-23/evidence/namduong-home.html",
+    "sha256": "d011712d3e0e291662b07d5a605d4e80ba7caae39f750e8003fb4aa084284af9"
+  },
+  {
+    "url": "https://namduongjsc.com.vn/bai-viet/van-chuyen-container-bac-ninh-hai-phong",
+    "attempted_at_utc": "2026-11-23T07:09:18Z",
+    "robots_url": "https://namduongjsc.com.vn/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T07:09:19Z",
+    "http_status": 200,
+    "final_url": "https://namduongjsc.com.vn/bai-viet/van-chuyen-container-bac-ninh-hai-phong",
+    "content_type": "text/html; charset=utf-8",
+    "size_bytes": 12110,
+    "evidence_file": "data/research/schedule-time-v1-2026-11-23/evidence/namduong-transit.html",
+    "sha256": "225b04695c9b4d81a0f8cd25091e78d9254167680b77d224fc0560cb209a765c"
+  },
+  {
+    "url": "https://saigonnewport.com.vn/tin-tuc/pdf/tin-tuc-chuyen-nganh/tan-cang-sai-gon-tai-dien-dan-logistics-vung-lan-vii-goc-nhin-ket-noi-hau-phuong-logistics-de-phat-huy-vai-tro-cang-cua-ngo-lach-huyen.html",
+    "attempted_at_utc": "2026-11-23T07:09:19Z",
+    "robots_url": "https://saigonnewport.com.vn/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T07:09:20Z",
+    "http_status": 200,
+    "final_url": "https://saigonnewport.com.vn/tin-tuc/pdf/tin-tuc-chuyen-nganh/tan-cang-sai-gon-tai-dien-dan-logistics-vung-lan-vii-goc-nhin-ket-noi-hau-phuong-logistics-de-phat-huy-vai-tro-cang-cua-ngo-lach-huyen.html",
+    "content_type": "text/html; charset=UTF-8",
+    "size_bytes": 100753,
+    "evidence_file": "data/research/schedule-time-v1-2026-11-23/evidence/snp-2026.html",
+    "sha256": "939dc42fc56cbda96c0c8b1dffa98d1395183756824031a6f8a7faacb19d5ff3"
+  },
+  {
+    "url": "https://eport.hict.net.vn/Home?page=1",
+    "attempted_at_utc": "2026-11-23T07:09:20Z",
+    "robots_url": "https://eport.hict.net.vn/robots.txt",
+    "error": "HTTP Error 404: Not Found",
+    "failed_at_utc": "2026-11-23T07:09:20Z"
+  },
+  {
+    "url": "https://hhit.com.vn/vnt_upload/document/01_2026/HD_Khai_bao_Booking_1.pdf",
+    "attempted_at_utc": "2026-11-23T07:09:20Z",
+    "robots_url": "https://hhit.com.vn/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T07:09:22Z",
+    "http_status": 200,
+    "final_url": "https://hhit.com.vn/vnt_upload/document/01_2026/HD_Khai_bao_Booking_1.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 20371570,
+    "evidence_file": "data/research/schedule-time-v1-2026-11-23/evidence/hhit-booking.pdf",
+    "sha256": "d33d0cbb98edd721a286b6fcabc538a6a3a3ac18c2d0997052090aa46ec43a83"
+  },
+  {
+    "url": "https://saigonnewport.com.vn/tin-tuc/hoat-dong-kinh-doanh/snp-podcast-ban-tin-tan-cang-sai-gon-thang-6-2022.html",
+    "attempted_at_utc": "2026-11-23T07:09:22Z",
+    "robots_url": "https://saigonnewport.com.vn/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T07:09:24Z",
+    "http_status": 200,
+    "final_url": "https://saigonnewport.com.vn/tin-tuc/hoat-dong-kinh-doanh/snp-podcast-ban-tin-tan-cang-sai-gon-thang-6-2022.html",
+    "content_type": "text/html; charset=UTF-8",
+    "size_bytes": 139784,
+    "evidence_file": "data/research/schedule-time-v1-2026-11-23/evidence/snp-receiving-2022.html",
+    "sha256": "6a68cb70e8fbd0f38c1e055e975308f4f44453cf5f2d9f7b17d527cb77a8d61c"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "actual_price_totals_available": false,
+  "as_of_local": "2026-11-23",
+  "cost_boundary": "Gross cash cost, not net-of-recoverable-VAT; unknown common costs symbolic; tax inside MSC not split",
+  "delta_sign": "multimodal minus direct road; negative means multimodal cheaper only under displayed assumptions",
+  "f5_ready": false,
+  "logistics_ready": false,
+  "no_truck_price_from_km": true,
+  "scenario_results": 48,
+  "schema_version": "cost-model.1",
+  "source_approval_unchanged": true,
+  "source_road_missing_count": 32,
+  "source_versions": {
+    "barge": "barge-price-v1-2026-11-23",
+    "handling": "handling-price-v1-2026-11-22",
+    "road": "road-price-v1-2026-11-23",
+    "routing": "identity-routing-v1-2026-11-22"
+  },
+  "status": "SYNTHETIC_SCENARIOS_AND_SYMBOLIC_ROAD_GAP"
+}

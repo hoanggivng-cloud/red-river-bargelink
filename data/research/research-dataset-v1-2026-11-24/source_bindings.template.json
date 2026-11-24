@@ -1,0 +1,38 @@
+{
+  "instructions": "Templates only; select actual row IDs and create TV1 trip payload before binding. No synthetic values or shipments supplied.",
+  "source_bindings": [
+    {
+      "dataset": "CAPACITY",
+      "key": {
+        "scenario": null,
+        "voyage_id": null
+      },
+      "field": "available_teu",
+      "target": "/model/trips/0/capacity_teu",
+      "conversion": "integer_exact",
+      "joint_scenario_id": null
+    },
+    {
+      "dataset": "SCHEDULE",
+      "key": {
+        "case_id": null,
+        "scenario": null
+      },
+      "field": "selected_departure_utc",
+      "target": "/model/trips/0/departure_at",
+      "conversion": "utc_exact",
+      "joint_scenario_id": null
+    },
+    {
+      "dataset": "SCHEDULE",
+      "key": {
+        "case_id": null,
+        "scenario": null
+      },
+      "field": "barge_arrival_utc",
+      "target": "/model/trips/0/arrival_at",
+      "conversion": "utc_exact",
+      "joint_scenario_id": null
+    }
+  ]
+}

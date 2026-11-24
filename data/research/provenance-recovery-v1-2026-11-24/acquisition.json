@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://hict.net.vn/ho-tro-khach-hang/pages/bang-gia-dich-vu.aspx",
+    "attempted_at_utc": "2026-11-23T17:38:39Z",
+    "robots_url": "https://hict.net.vn/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T17:38:40Z",
+    "http_status": 200,
+    "final_url": "https://hict.net.vn/ho-tro-khach-hang/pages/bang-gia-dich-vu.aspx",
+    "content_type": "text/html; charset=utf-8",
+    "size_bytes": 44364,
+    "evidence_file": "data/research/provenance-recovery-v1-2026-11-24/evidence/hict-price-index.html",
+    "sha256": "4e8cd3141cf88682305da06d9070105ade4944f345a26cbede9bf8d113c220ea"
+  },
+  {
+    "url": "https://mlc-ttl.com/bang-gia-trucking-container-khu-vuc-hai-phong-moi-nhat/",
+    "attempted_at_utc": "2026-11-23T17:38:52Z",
+    "robots_url": "https://mlc-ttl.com/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T17:38:54Z",
+    "http_status": 200,
+    "final_url": "https://mlc-ttl.com/bang-gia-trucking-container-khu-vuc-hai-phong-moi-nhat/",
+    "content_type": "text/html; charset=UTF-8",
+    "size_bytes": 247068,
+    "evidence_file": "data/research/provenance-recovery-v1-2026-11-24/evidence/ttl-regional.html",
+    "sha256": "7d8650ed19d27bebea3fa4f2d8f7599eeb0492a49e0a74fb640c422766e7b1ce"
+  },
+  {
+    "url": "https://mlc-ttl.com/van-tai-hang-hoa-cang-hai-phong-bac-ninh-chuyen-tuyen/",
+    "attempted_at_utc": "2026-11-23T17:38:58Z",
+    "robots_url": "https://mlc-ttl.com/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T17:39:00Z",
+    "http_status": 200,
+    "final_url": "https://mlc-ttl.com/van-tai-hang-hoa-cang-hai-phong-bac-ninh-chuyen-tuyen/",
+    "content_type": "text/html; charset=UTF-8",
+    "size_bytes": 221458,
+    "evidence_file": "data/research/provenance-recovery-v1-2026-11-24/evidence/ttl-bacninh.html",
+    "sha256": "269317a38eff29ef5e066319a496816a50a0ba874d84f794644469895e60a35d"
+  },
+  {
+    "url": "https://antvina.com/cuoc-dich-vu-van-tai-container-hai-phong/",
+    "attempted_at_utc": "2026-11-23T17:39:03Z",
+    "robots_url": "https://antvina.com/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T17:39:04Z",
+    "http_status": 200,
+    "final_url": "https://antvina.com/cuoc-dich-vu-van-tai-container-hai-phong/",
+    "content_type": "text/html; charset=UTF-8",
+    "size_bytes": 171266,
+    "evidence_file": "data/research/provenance-recovery-v1-2026-11-24/evidence/antvina.html",
+    "sha256": "5ee04e52571e2f576025e6340944f3986e21196f6c26bfc9af5cbfae3cb3ba7d"
+  },
+  {
+    "url": "https://hlshipping.com/vi-sao-container-qua-cang-hai-phong-phu-thuoc-98-duong-bo/",
+    "attempted_at_utc": "2026-11-23T17:39:09Z",
+    "robots_url": "https://hlshipping.com/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T17:39:10Z",
+    "http_status": 200,
+    "final_url": "https://hlshipping.com/vi-sao-container-qua-cang-hai-phong-phu-thuoc-98-duong-bo/",
+    "content_type": "text/html; charset=UTF-8",
+    "size_bytes": 179605,
+    "evidence_file": "data/research/provenance-recovery-v1-2026-11-24/evidence/hlshipping.html",
+    "sha256": "5d1b7c17667d2b473da4aac541cd83172fb9244d418ec93487db79116f2da9d8"
+  }
+]

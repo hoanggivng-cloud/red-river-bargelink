@@ -1,0 +1,9 @@
+test_agents_is_exact_git_object (test_recovery.RecoveryTests.test_agents_is_exact_git_object) ... ok
+test_every_recovered_payload_matches_historical_hash (test_recovery.RecoveryTests.test_every_recovered_payload_matches_historical_hash) ... ok
+test_fresh_evidence_has_independent_hash_and_access_time (test_recovery.RecoveryTests.test_fresh_evidence_has_independent_hash_and_access_time) ... ok
+test_restoration_does_not_change_normalized_original_content (test_recovery.RecoveryTests.test_restoration_does_not_change_normalized_original_content) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.085s
+
+OK

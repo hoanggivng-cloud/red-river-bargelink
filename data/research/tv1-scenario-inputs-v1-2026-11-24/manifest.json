@@ -1,0 +1,27 @@
+{
+  "version": "tv1-scenario-inputs-v1-2026-11-24",
+  "seed": 20261124,
+  "mode": "PROPOSED_RESEARCH_ONLY",
+  "source_lock": "source_lock.json",
+  "sha256": {
+    "data/data_contract.py": "5cc6ebc39a97363b9df2eee80c9fc6e789724d739d4f9a77ef59a53ae4da2098",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/.gitattributes": "2b10040356385400fa1d3626a2a593d392e89eee61739ac29209bcf22153b48a",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/assumptions.csv": "ca8497fac0b6db8253592c652a8220c3b1e74ce4a0bd51a926a6633d7d8a31e7",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/cost_provenance.csv": "89547ab65096beae20b39eb3e4f739f76fc40238beed96619350b5e4b67308bd",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/reference_prices_context.json": "53cf0f61b06ae3139b709996a3e9c4f65c1e13b15c8db7abae40ab45ab2dad26",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/report.md": "6e93404e386b4d4cdd03b62a0287777fec214f5eae6d163ceee2e98c68dc6bb2",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/route_allowlist.proposed.csv": "505fdc729fdfd422b4c2b8f54706306e8adee5a0a25615fb877eab139ef9af24",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/shipments.csv": "8810713ea199adfa21fff99e741e53a375cbb968f5874a7015b7345f5630a2ce",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/source_lock.json": "e385d44cb3cda1ca8e2b85a81aadc1663c4ca202199a322f5ca30cd108ad2197",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/tests/test_tv1_inputs.py": "3f31fd574116c831e2566dd7a04d9f1bf1b06e9aaf16660d568d33204294bc5c",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/tests.log": "2a540da3cb098c6ac309f3d328987149a6f4ecff0430f94253e7a65dd5c4ef6a",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/tv1_inputs.proposed.json": "de69b2c2df5c9fb3e9f6fcd986d55927927255ee28c13ed7be5e9b5568a0871a",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/tv1_parameters.proposed.csv": "fb0827cbd699c6c07d15788e6a85018e658e32687148482660eec87686d13a54",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/validation.json": "36490ee7bf58fd3f705667009920c70f9f5fff0194f992880f1b9bddd5749d9d",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/verification.json": "23271c2e7a3454cab3218cce9f6bf363c1d4672a750cc0534fbaa334fe7c6d76",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/verification.md": "628126319d11131e59954a83a0f67f1a6bc581020cb9863144366a606cf43afa",
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/verify.py": "568350dff10f9ec3bdcbabb36e71441549cef4f3769f9a957b36275ea30eb92b",
+    "data/research_dataset.py": "641e6a0d0c8643e765f1344159d8b14765e4dab39a61118a50a081d75c6d361e",
+    "data/tv1_scenario_inputs.py": "f40852c3e3a3cb0afcbfa6ba03fe04c8365e09ac5589a75b1da082b906581b61"
+  }
+}

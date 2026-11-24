@@ -1,0 +1,17 @@
+test_all_eight_existing_fixtures_validate_not_operational (test_research_dataset.DatasetTests.test_all_eight_existing_fixtures_validate_not_operational) ... ok
+test_ambiguous_source_and_scenario_mismatch_block (test_research_dataset.DatasetTests.test_ambiguous_source_and_scenario_mismatch_block) ... ok
+test_default_template_blocks_without_creating_orders (test_research_dataset.DatasetTests.test_default_template_blocks_without_creating_orders) ... ok
+test_invalid_numbers_rejected (test_research_dataset.DatasetTests.test_invalid_numbers_rejected) ... ok
+test_missing_road_time_never_zero (test_research_dataset.DatasetTests.test_missing_road_time_never_zero) ... ok
+test_missing_weight_and_budget_block (test_research_dataset.DatasetTests.test_missing_weight_and_budget_block) ... ok
+test_no_pooling_between_trips (test_research_dataset.DatasetTests.test_no_pooling_between_trips) ... ok
+test_reproducible_blocked_artifacts (test_research_dataset.DatasetTests.test_reproducible_blocked_artifacts) ... ok
+test_road_deadline_boundary_and_late (test_research_dataset.DatasetTests.test_road_deadline_boundary_and_late) ... ok
+test_source_binding_exact_integer_and_lineage (test_research_dataset.DatasetTests.test_source_binding_exact_integer_and_lineage) ... ok
+test_sources_use_frozen_package_and_keep_32_missing (test_research_dataset.DatasetTests.test_sources_use_frozen_package_and_keep_32_missing) ... ok
+test_weight_aggregates_multiple_eligible_lots_per_trip (test_research_dataset.DatasetTests.test_weight_aggregates_multiple_eligible_lots_per_trip) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.072s
+
+OK

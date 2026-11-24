@@ -1,0 +1,22 @@
+{
+  "schema_version": "research-routing.1",
+  "description": "Separate research approval from operational verification; never a production node schema.",
+  "research_approval_status": ["RESEARCH_APPROVED"],
+  "verification_status": ["PENDING"],
+  "logistics_ready": ["false"],
+  "coordinate_role": ["REFERENCE_ACCESS_POINT", "PROPOSED_TRUCK_GATE", "PROPOSED_BARGE_BERTH"],
+  "scenarios": ["raw_shortest", "exclude_explicit_no_private"],
+  "truck_access_status": ["UNVERIFIED", "KNOWN_PROHIBITION"],
+  "calculation_status": ["SUCCESS", "SNAP_TOO_FAR", "NO_DIRECTED_PATH"],
+  "units": {"coordinates":"EPSG:4326 degree", "distance_km":"km", "snap_distance_m":"m"},
+  "policy": {
+    "snap_crs": "EPSG:32648",
+    "max_snap_m": 500,
+    "changed_threshold_km": 0.000001,
+    "distance_decimals": 9,
+    "access_policy": "Exclude an edge if any scalar/list access, vehicle, motor_vehicle or hgv equals no/private. Conservative sensitivity; no permission precedence inferred.",
+    "connectors": "Excluded; nearest graph node is not proof of legal gate access.",
+    "dimensions": "Inventory all stored tags; no vehicle weight/height or departure time supplied, so no numeric pass/fail inferred.",
+    "missing_tags": "Absent in GraphML does not prove absent in OSM; no turn restriction relations in this graph."
+  }
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "E:\DATTSM\data\capacity.py", line 812, in <module>
+    main()
+    ~~~~^^
+  File "E:\DATTSM\data\capacity.py", line 793, in main
+    files, validation = generate()
+                        ~~~~~~~~^^
+  File "E:\DATTSM\data\capacity.py", line 267, in generate
+    require(sha(ROOT / filename) == expected, "Protected file changed: " + filename)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\DATTSM\data\schedule_time.py", line 52, in require
+    raise ValueError(message)
+ValueError: Protected file changed: data/research/barge-price-v1-2026-11-23/acquisition.json

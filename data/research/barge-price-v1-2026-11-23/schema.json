@@ -1,0 +1,18 @@
+{
+  "as_of_local": "2026-11-23",
+  "currency": "USD source fee preserved; VND conversion MISSING",
+  "evidence": "Official PDF text via web tool, original PDF bytes not saved; extracted-evidence SHA only; visual review incomplete",
+  "f5_ready": false,
+  "historical_rows": 2,
+  "logistics_ready": false,
+  "registry": "Versioned registry/catalog, same columns as TV2; main registry and prior datasets unchanged",
+  "scenario_approved": false,
+  "scenario_candidates": 2,
+  "schema_version": "barge-price.1",
+  "scope": "MSC export, laden dry20DV/40DV-HC, ICD Que Vo→Hai Phong terminals including HICT",
+  "selected_document": "MSC_EXPORT_AUG",
+  "status": "DOCUMENT_TEXT_CONFIRMED_SCENARIO_CONDITIONAL",
+  "tax": "Inclusive TAX as stated; VAT percentage/structure unspecified",
+  "unit": "USD/container, not USD/TEU or USD/vessel-trip",
+  "within_published_validity_rows": 2
+}

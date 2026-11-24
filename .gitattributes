@@ -14,3 +14,9 @@
 *.ico binary
 *.pdf binary
 *.xlsx binary
+
+# Evidence digests refer to acquired bytes, including mixed CRLF/LF newlines.
+data/geospatial/evidence/** -text whitespace=cr-at-eol
+data/collection/kcn_bac_ninh_cu_evidence/** -text whitespace=cr-at-eol
+data/collection/manual_coordinates.csv -text whitespace=cr-at-eol
+data/raw/kcn_bac_ninh_cu.csv -text whitespace=cr-at-eol
