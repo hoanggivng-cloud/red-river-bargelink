@@ -1,0 +1,12 @@
+group,decision,reason,required_action
+F5_SCHEMA,APPROVABLE,53 paths covered and actual F5Input accepted,Approve synthetic-only scope
+SHIPMENTS_BASE_TIME,APPROVABLE,16 homogeneous lots fixed seed complete32pairs and exact version bindings,Record25containers38TEU rather than24TEU
+COST_ARITHMETIC,APPROVABLE,TV2 BASE increments reconcile gross totals no duplicated lift events,Retain conditional source status
+COST_COMMERCIAL_SCOPE,NEEDS_REVISION,Equal common fees and MSC bundle coverage are assumptions not verified inclusions,Sign explicit study boundary and synthetic truck gross assumptions before export
+RISK_BPS_POLICY,APPROVABLE,2percent200bps8percent800bps14percent1400bps beta1000bps excludes3time-eligible lots,Approve heuristic stress-test use without probability calibration claim
+EMISSIONS_POLICY,APPROVABLE,Epsilon3024 cuts allroad3780 and20ftonly3360 handwitness3000passes,Approve author coefficients and boundary no GLEC claim
+CAPACITY_EXPERIMENT_COVERAGE,NEEDS_REVISION,Actual38TEU and eligible21TEU cannot saturate a48TEUtrip,Correct24TEU statement and separate baseline control from capacity stress tests
+K_LOCKS,APPROVABLE,No chartered trips makesK0vacuous locks empty makesR6vacuous,Do not claim current dataset tests charter or lock behavior
+ROAD_ACCESS_POLICY,APPROVABLE,32explicit candidateprofiles no OSM_RESTRICTED operationalunknown retained,Explicitly approve simulation allowlist only
+EXTERNAL_PRECHECKS,APPROVABLE,ROAD16ICD16gross2pass current frozen inputs,Recompute on any new shipments deadlines or timings
+EXPORT_SIGNOFF,BLOCKED,Research approval remainsfalse no decision recorded,Owner decision on assumptions and study scope required before new approved config

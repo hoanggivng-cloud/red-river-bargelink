@@ -1,0 +1,11 @@
+test_approval_and_source_protection (test_signoff.SignoffTests.test_approval_and_source_protection) ... ok
+test_capacity_exact_boundary_and_overload_single_trip (test_signoff.SignoffTests.test_capacity_exact_boundary_and_overload_single_trip) ... ok
+test_counts_and_no_solver_feasible_witness (test_signoff.SignoffTests.test_counts_and_no_solver_feasible_witness) ... ok
+test_deadline_and_icd_exact_boundary_plus_one_second (test_signoff.SignoffTests.test_deadline_and_icd_exact_boundary_plus_one_second) ... ok
+test_emissions_exact_boundary_and_one_kg_failure (test_signoff.SignoffTests.test_emissions_exact_boundary_and_one_kg_failure) ... ok
+test_risk_conversion_and_independent_r4_effect (test_signoff.SignoffTests.test_risk_conversion_and_independent_r4_effect) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.063s
+
+OK

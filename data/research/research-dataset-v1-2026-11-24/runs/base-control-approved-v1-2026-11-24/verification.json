@@ -1,0 +1,32 @@
+{
+  "status": "PASS_RESEARCH_ONLY",
+  "test_suites": [
+    {
+      "suite": "data/research/data-contract-v1-2026-11-24/tests",
+      "exit_code": 0
+    },
+    {
+      "suite": "data/research/research-dataset-v1-2026-11-24/tests",
+      "exit_code": 0
+    },
+    {
+      "suite": "data/research/tv1-scenario-inputs-v1-2026-11-24/tests",
+      "exit_code": 0
+    },
+    {
+      "suite": "data/research/tv1-scenario-signoff-v1-2026-11-24/tests",
+      "exit_code": 0
+    },
+    {
+      "suite": "data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/tests",
+      "exit_code": 0
+    }
+  ],
+  "tv2_cli_check_exit_code": 0,
+  "reproduction": "PASS_BYTE_IDENTICAL",
+  "protected_files": 520,
+  "prior_packages": "HASHES_UNCHANGED",
+  "milp_executed": false,
+  "logistics_ready": false,
+  "runtime": "3.11.17 (main, Oct 14 2026, 01:04:22) [MSC v.1944 64 bit (AMD64)]"
+}

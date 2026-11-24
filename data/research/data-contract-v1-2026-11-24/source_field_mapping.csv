@@ -1,0 +1,226 @@
+dataset,source_file,source_field,target,unit,rule,automatic_export
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,node_id,model.industrial_parks[] / model.icd / model.terminal,source unit,Filter role and explicit gate/berth-to-facility ID mapping; preserve II-C scope,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,name,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,type,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,latitude,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,longitude,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,coordinate_crs,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,coordinate_role,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,research_approval_status,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,verification_status,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,logistics_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,spatial_scope,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,decision_date,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,source_url,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,accessed_at,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,identity_file,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,coordinate_registry,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+IDENTITY,data/research/identity-routing-v1-2026-11-22/nodes.csv,approval_file,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,scenario,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,route_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,origin_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,dest_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,distance_km,SIDECAR_ONLY,km,SIDECAR context only; never derive quote or observed time from distance,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,baseline_distance_km,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,delta_km,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,delta_percent,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,changed_from_baseline,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,calculation_status,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,research_approval_status,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,verification_status,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,logistics_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,truck_access_status,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,restricted_edge_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,no_private_edge_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,conditional_edge_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,maxweight_edge_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,maxheight_edge_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,restriction_summary,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,duration_h,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,evidence_file,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROUTING,data/research/identity-routing-v1-2026-11-22/routes.csv,error,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,route_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,profile_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,origin_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,dest_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,original_distance_km,SIDECAR_ONLY,km,SIDECAR context only; never derive quote or observed time from distance,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,alternative_distance_km,SIDECAR_ONLY,km,SIDECAR context only; never derive quote or observed time from distance,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,delta_km,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,delta_percent,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,path_changed,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,routing_status,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,candidate_admissibility,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,policy,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,tagged_edge_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,blocked_edge_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,unknown_edge_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,blocked_node_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,unknown_node_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,blocked_turn_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,unknown_turn_count,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,osm_path_classification,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,tag_summary,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,evidence_file,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,operational_status,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+ROAD_ACCESS,data/research/road-access-v1-2026-11-23/alternative_routes.csv,logistics_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,fee_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,node_id,model.industrial_parks[] / model.icd / model.terminal,source unit,Filter role and explicit gate/berth-to-facility ID mapping; preserve II-C scope,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,event,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,direction,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,container_ft,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,cargo,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,price_vnd,road_costs[] / multimodal_costs[].components[].amount_vnd (conditional transformation),VND/container,"Only with OD, direction, VAT, inclusion and event boundary resolved;32 ROAD prices MISSING remain blocked",false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,unit,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,vat_basis,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,vat_percent,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,price_status,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,applicability,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,fee_group,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,effective_at,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,conditions,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,includes,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,excludes,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,payer,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,all_in_inclusion,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,auto_include,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,logistics_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,fact_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,cell,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,source_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+HANDLING_PRICE,data/research/handling-price-v1-2026-11-22/fees.csv,locator,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,price_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,route_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,origin_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,origin_name,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,dest_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,dest_name,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,container_ft,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,cargo,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,direction,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,price_vnd,road_costs[] / multimodal_costs[].components[].amount_vnd (conditional transformation),VND/container,"Only with OD, direction, VAT, inclusion and event boundary resolved;32 ROAD prices MISSING remain blocked",false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,price_min_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,price_max_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,unit,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,price_status,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,vat,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,vat_percent,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,surcharges,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,tolls,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,includes,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,excludes,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,effective_at,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,effective_until,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,source_url,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,accessed_at,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,source_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,candidate_ref_ids,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,rejection_reasons,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,missing_information,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,coverage_reason,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,auto_include,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,logistics_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+ROAD_PRICE,data/research/road-price-v1-2026-11-23/prices.csv,f5_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,scenario_param_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,tariff_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,container_ft,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,container_type,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,candidate_value_usd,multimodal_costs[].components[].amount_vnd (conditional),USD/container -> VND/container,Explicit FX/rounding and MSC applicability/bundle assumptions; not fixed charter cost; never auto approve,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,unit,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,candidate_value_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,as_of,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,effective_at,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,effective_until,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,scenario_use,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,approved_for_model,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,auto_include,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,f5_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,fx_usd_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,charter_fixed_cost_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,source_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+BARGE_PRICE,data/research/barge-price-v1-2026-11-23/scenario_candidates.csv,conditions,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,result_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,origin_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,origin_name,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,container_ft,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,scenario,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,direct_truck_price_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,feeder_truck_price_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,direct_total_vnd,model shipment/pair VND coefficient (only complete scenario),VND/container,Blank symbolic totals BLOCKED; no missing-price-as-zero; reconcile event components,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,multimodal_total_vnd,model shipment/pair VND coefficient (only complete scenario),VND/container,Blank symbolic totals BLOCKED; no missing-price-as-zero; reconcile event components,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,actual_delta_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,direct_nonroad_gross_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,multimodal_nonroad_gross_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,msc_barge_usd,multimodal_costs[].components[].amount_vnd (conditional),USD/container -> VND/container,Explicit FX/rounding and MSC applicability/bundle assumptions; not fixed charter cost; never auto approve,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,synthetic_fx_vnd_per_usd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,direct_separately_modelled_vat_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,multimodal_separately_modelled_vat_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,msc_tax_breakdown_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,truck_gap_break_even_vnd_at_u0,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,illustrative_truck_gap_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,illustrative_unmodelled_delta_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,illustrative_delta_vnd,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,barge_fee_break_even_usd_at_illustrative_gap,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,illustrative_outcome,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,actual_outcome,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,direct_formula,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,multimodal_formula,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,delta_formula,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,cheaper_condition,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,icd_route_restrictions,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,port_route_restrictions,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,truck_access_status,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,scenario_only,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,contains_synthetic_assumptions,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,logistics_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+COST_MODEL,data/research/cost-model-v1-2026-11-23/scenario_results.csv,f5_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,case_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,origin_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,origin_name,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,container_ft,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,scenario,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,fixture,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,mode,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,ready_utc,TV1 fixture linkage to model.shipments[].ready_at/cutoff_at,UTC,TV2 fixture is not a real order; shipment ownerTV1 must select/declare fixture,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,deadline_utc,TV1 fixture linkage to model.shipments[].ready_at/cutoff_at,UTC,TV2 fixture is not a real order; shipment ownerTV1 must select/declare fixture,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,selected_departure_utc,model.trips[].departure_at,UTC,Explicit fixture/trip binding; not a published sailing,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,icd_accept_complete_utc,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,barge_arrival_utc,model.trips[].arrival_at,UTC,Arrival before HICT handling; buffer accounted separately once,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,cy_ready_utc,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,cy_ready_local_utc_plus_7,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,planned_ready_utc,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,physical_elapsed_h,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,planned_elapsed_h,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,deadline_slack_h,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,latest_ready_for_selected_departure_utc,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,latest_ready_for_end_to_end_deadline_utc,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,result,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,failure_reasons,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,actual_time_result,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,truck_access_status,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,documentation_status,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,capacity_status,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,status,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,logistics_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,f5_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,road_route_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+SCHEDULE_TIME,data/research/schedule-time-v1-2026-11-23/scenario_times.csv,route_evidence_file,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,scenario,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,voyage_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,physical_vessel_id,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,departure_utc,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,assumed_nominal_teu,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,assumed_operational_teu,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,previous_booked_teu,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,operator_hold_teu,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,assumed_operational_container_gross_kg,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,previous_booked_container_gross_kg,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,operator_hold_container_gross_kg,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,available_teu,model.trips[].capacity_teu,TEU/trip,Synthetic per-trip availability only; even TEU required; no nominal or fleet pooling,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,available_container_gross_kg,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,available_20ft_positions,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,available_40ft_positions,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,max_20ft_gross_kg,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,max_40ft_gross_kg,SIDECAR_ONLY,source unit,Preserve raw value/status/provenance; no implicit F5 coefficient,false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,status,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,logistics_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false
+CAPACITY,data/research/capacity-v1-2026-11-23/capacity_scenarios.csv,f5_ready,SIDECAR_ONLY,source unit,"Preserve source flag exactly; use policy guard outside F5, never map into synthetic status to relabel source",false

@@ -1,0 +1,276 @@
+{
+  "access_connectors": "NOT_VERIFIED_OR_INCLUDED",
+  "blocked_edge_count": 0,
+  "blocked_node_count": 0,
+  "blocked_turn_count": 0,
+  "dest_snap": {
+    "access_verified": "false",
+    "connector_included": "false",
+    "node_id": "ICD001_GATE",
+    "osm_node": "8823030205",
+    "snap_crs": "EPSG:32648",
+    "snap_distance_m": "28.939823301",
+    "status": "SNAPPED"
+  },
+  "distance_km": "3.832351169",
+  "edge_assessments": [
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    },
+    {
+      "state": "NO_RESTRICTION_FOUND"
+    }
+  ],
+  "edges": [
+    {
+      "key": "0",
+      "length_m": 77.429434863395,
+      "osmid": "604412618",
+      "tags": {},
+      "u": "5735201523",
+      "v": "5735201559"
+    },
+    {
+      "key": "0",
+      "length_m": 105.67350357062588,
+      "osmid": "204488206",
+      "tags": {},
+      "u": "5735201559",
+      "v": "9748565463"
+    },
+    {
+      "key": "0",
+      "length_m": 17.813293304942096,
+      "osmid": "204488206",
+      "tags": {},
+      "u": "9748565463",
+      "v": "8674155769"
+    },
+    {
+      "key": "0",
+      "length_m": 385.57315527291865,
+      "osmid": "204488206",
+      "tags": {},
+      "u": "8674155769",
+      "v": "8344563017"
+    },
+    {
+      "key": "0",
+      "length_m": 171.65308010076555,
+      "osmid": "204488206",
+      "tags": {},
+      "u": "8344563017",
+      "v": "4194526642"
+    },
+    {
+      "key": "0",
+      "length_m": 645.582806172512,
+      "osmid": "204488206",
+      "tags": {},
+      "u": "4194526642",
+      "v": "5735201388"
+    },
+    {
+      "key": "0",
+      "length_m": 295.71573990034494,
+      "osmid": "204488206",
+      "tags": {},
+      "u": "5735201388",
+      "v": "8344015573"
+    },
+    {
+      "key": "0",
+      "length_m": 203.52030138794962,
+      "osmid": "204488206",
+      "tags": {},
+      "u": "8344015573",
+      "v": "8680685579"
+    },
+    {
+      "key": "0",
+      "length_m": 380.2993327937455,
+      "osmid": "204488206",
+      "tags": {},
+      "u": "8680685579",
+      "v": "4888998858"
+    },
+    {
+      "key": "0",
+      "length_m": 45.27186117620795,
+      "osmid": "1474334240",
+      "tags": {},
+      "u": "4888998858",
+      "v": "6011248716"
+    },
+    {
+      "key": "0",
+      "length_m": 418.4854811097615,
+      "osmid": "1327048618",
+      "tags": {},
+      "u": "6011248716",
+      "v": "4177442218"
+    },
+    {
+      "key": "0",
+      "length_m": 50.05196981847096,
+      "osmid": "1327048616",
+      "tags": {},
+      "u": "4177442218",
+      "v": "12887831595"
+    },
+    {
+      "key": "0",
+      "length_m": 99.27862710905812,
+      "osmid": "1327048616",
+      "tags": {},
+      "u": "12887831595",
+      "v": "4194526641"
+    },
+    {
+      "key": "0",
+      "length_m": 194.0026112824766,
+      "osmid": "1327048616",
+      "tags": {},
+      "u": "4194526641",
+      "v": "8150166426"
+    },
+    {
+      "key": "0",
+      "length_m": 6.791585104993169,
+      "osmid": "1327048616",
+      "tags": {},
+      "u": "8150166426",
+      "v": "4888998854"
+    },
+    {
+      "key": "0",
+      "length_m": 266.1479770468824,
+      "osmid": "1327048616",
+      "tags": {},
+      "u": "4888998854",
+      "v": "4889023915"
+    },
+    {
+      "key": "0",
+      "length_m": 58.34602414924478,
+      "osmid": "953233178",
+      "tags": {},
+      "u": "4889023915",
+      "v": "8823030206"
+    },
+    {
+      "key": "0",
+      "length_m": 410.7143847807958,
+      "osmid": "953233177",
+      "tags": {},
+      "u": "8823030206",
+      "v": "8823030205"
+    }
+  ],
+  "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+  "origin_snap": {
+    "access_verified": "false",
+    "connector_included": "false",
+    "node_id": "KCN002",
+    "osm_node": "5735201523",
+    "snap_crs": "EPSG:32648",
+    "snap_distance_m": "14.837465721",
+    "status": "SNAPPED"
+  },
+  "osm_path_classification": "OSM_NO_RESTRICTION_FOUND",
+  "path_nodes": [
+    "5735201523",
+    "5735201559",
+    "9748565463",
+    "8674155769",
+    "8344563017",
+    "4194526642",
+    "5735201388",
+    "8344015573",
+    "8680685579",
+    "4888998858",
+    "6011248716",
+    "4177442218",
+    "12887831595",
+    "4194526641",
+    "8150166426",
+    "4888998854",
+    "4889023915",
+    "8823030206",
+    "8823030205"
+  ],
+  "policy": "REMOVE_CERTAIN_OSM_PROHIBITIONS_AND_KNOWN_PBF_NODE_TURNS_ONLY",
+  "profile": {
+    "axle_load_t": null,
+    "container_ft": 20,
+    "edge_traversal_time_utc": null,
+    "gross_t": null,
+    "height_m": null,
+    "length_m": null,
+    "logistics_ready": false,
+    "permission": null,
+    "profile_id": "CONTAINER_20FT_UNKNOWN",
+    "rated_gross_t": null,
+    "status": "MISSING_VEHICLE_SPECIFICATION",
+    "vehicle_class": "hgv_articulated",
+    "width_m": null
+  },
+  "route_id": "ROAD_KCN002_ICD001_GATE",
+  "routing_status": "CANDIDATE_FOUND",
+  "tag_summary": "{}",
+  "tagged_edge_count": 0,
+  "turn_assessments": [],
+  "turn_restrictions": "EXACT_ORIGINAL_PBF_SIMPLE_VIA_NODE_ENFORCED_OTHER_RELATIONS_UNRESOLVED",
+  "unknown_edge_count": 0,
+  "unknown_node_count": 0,
+  "unknown_policy": "Unresolved edges stay UNKNOWN; topological candidate is not an allowed/admissible route. No boolean permission inferred.",
+  "unknown_turn_count": 0
+}

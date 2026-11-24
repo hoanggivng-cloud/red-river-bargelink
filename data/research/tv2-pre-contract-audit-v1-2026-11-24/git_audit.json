@@ -1,0 +1,12 @@
+{
+  "branch": "feat/tv2-logistics-data",
+  "head": "6a98e5e101cdfad31eff0bcea2d3ad1d470dbfc7",
+  "remote_tv2_observed_ls_remote": "755a40ec7e21431a60ec57163033c6abbf2b64b0",
+  "remote_main_observed_ls_remote": "db6d5615ca11ec2ff8cfdecbec280b68d942d61d",
+  "behind_ahead_tv2": "0\t1",
+  "commits_not_on_tv2_remote": "6a98e5e feat(data): add TV2 logistics research datasets and scenario models",
+  "tracked_graphml": "",
+  "stash": "d8dcb7c0a1b5d724b8a8fb6d11642a08fae91218",
+  "main_push_reflog": "db6d561 refs/remotes/origin/main@{2026-11-23 15:23:56 +0700}: update by push",
+  "no_push_merge_force_or_commit_performed": true
+}

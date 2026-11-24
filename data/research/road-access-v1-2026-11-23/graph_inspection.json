@@ -1,0 +1,47 @@
+{
+  "nodes": 612279,
+  "edges": 1424005,
+  "domains": {
+    "node": [
+      "highway",
+      "junction",
+      "railway",
+      "ref",
+      "x",
+      "y"
+    ],
+    "edge": [
+      "access",
+      "bridge",
+      "est_width",
+      "geometry",
+      "hgv",
+      "hgv:conditional",
+      "highway",
+      "junction",
+      "lanes",
+      "length",
+      "maxheight",
+      "maxspeed",
+      "maxweight",
+      "maxwidth",
+      "motor_vehicle",
+      "name",
+      "oneway",
+      "osmid",
+      "ref",
+      "reversed",
+      "route",
+      "service",
+      "tunnel",
+      "width"
+    ],
+    "graph": [
+      "created_date",
+      "created_with",
+      "crs",
+      "simplified"
+    ]
+  },
+  "node_tag_samples": []
+}

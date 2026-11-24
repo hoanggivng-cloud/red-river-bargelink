@@ -1,0 +1,47 @@
+{
+  "decision_id": "USER_TV1_TV2_BASE_RESEARCH_SIGNOFF_20261124",
+  "scenario_id": "TV1_BASE_CONTROL_APPROVED_20261124",
+  "status": "APPROVED_RESEARCH_ONLY",
+  "recorded_at_utc": "2026-11-24T06:45:31Z",
+  "authority": "Explicit current user instruction as TV1 and TV2 owner, conditional on all validations passing",
+  "recording_note": "UTC is actual clock reading during this session, not web accessed_at or a supplied historical approval time",
+  "approved_scope": "BASE_CONTROL_SYNTHETIC_COST_RISK_EMISSIONS_COMPARISON_NOT_OPERATIONAL",
+  "cost_boundary": {
+    "gross_truck_includes": [
+      "truck linehaul",
+      "truck VAT assumed within gross",
+      "fuel/tolls/ordinary surcharges",
+      "empty/depot within assumed boundary"
+    ],
+    "truck_excludes": [
+      "separately listed ICD/HICT terminal events"
+    ],
+    "msc_assumptions": {
+      "usd20": 70,
+      "usd40": 100,
+      "fx_vnd_per_usd": 26000,
+      "tax_inclusive_no_second_vat": true,
+      "bundled": [
+        "ICD barge loading",
+        "HICT barge unloading"
+      ],
+      "outside_bundle": [
+        "ICD truck receipt"
+      ]
+    },
+    "vat": "8percent hypothetical VAT on exclusive services; HICT gross8percent column; no legal/tax applicability claim",
+    "common_costs": "THC/sea loading, infrastructure, seal/documents/ocean excluded symmetrically under equal-cost hypothesis; unknown amounts stay MISSING, never real zero",
+    "unmodelled_differential": "U0 only research hypothesis for storage/weighing/inspection/other unequal fees; actual applicability and amount unknown",
+    "penalty_extension": "TV1 expected-risk penalty is separate from TV2 transport cash-cost boundary; no duplicate embedded penalty",
+    "no_charter": "fixed0/K0 because per-container slot purchase; no separate vessel charter charged",
+    "source_approval_unchanged": true
+  },
+  "route_policy": "Explicit candidate/profile allowlist only in synthetic; OSM_RESTRICTED forbidden; operational unknown retained",
+  "experimental_limits": [
+    "38TEU total; eligible21TEU per trip, capacity48 not congestion experiment",
+    "K0 with no chartered candidates and empty locks do not exercise R5/R6",
+    "Risk/CO2/time/gross all synthetic, not calibrated operational observations"
+  ],
+  "logistics_ready": false,
+  "milp_executed": false
+}

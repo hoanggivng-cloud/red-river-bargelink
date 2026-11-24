@@ -1,0 +1,49 @@
+{
+  "selected_tests": 121,
+  "tests_run": 109,
+  "failures": [
+    {
+      "id": "test_handling_price.HandlingPriceTests.test_duplicate_facts_rejected",
+      "traceback": "ValueError: Acquired source bytes changed\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"E:\\DATTSM\\data\\tests\\test_handling_price.py\", line 45, in test_duplicate_facts_rejected\n    with self.assertRaisesRegex(ValueError, \"Duplicate fact\"):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"Duplicate fact\" does not match \"Acquired source bytes changed\"\n"
+    },
+    {
+      "id": "test_handling_price.HandlingPriceTests.test_wrong_value_rejected_even_if_token_exists",
+      "traceback": "ValueError: Acquired source bytes changed\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"E:\\DATTSM\\data\\tests\\test_handling_price.py\", line 33, in test_wrong_value_rejected_even_if_token_exists\n    with self.assertRaisesRegex(ValueError, \"transcription\"):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"transcription\" does not match \"Acquired source bytes changed\"\n"
+    }
+  ],
+  "errors": [
+    {
+      "id": "test_barge_price.BargePriceTests.test_artifacts_and_old_dataset_integrity",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\DATTSM\\data\\tests\\test_barge_price.py\", line 123, in test_artifacts_and_old_dataset_integrity\n    for name, body in b.artifacts().items():\n                      ~~~~~~~~~~~^^\n  File \"E:\\DATTSM\\data\\barge_price.py\", line 375, in artifacts\n    protected_count = verify_protected()\n  File \"E:\\DATTSM\\data\\barge_price.py\", line 79, in verify_protected\n    require(digest(ROOT / name) == expected, \"Protected input changed: \" + name)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\DATTSM\\data\\barge_price.py\", line 22, in require\n    raise ValueError(message)\nValueError: Protected input changed: data/research/handling-price-v1-2026-11-22/acquisition.json\n"
+    },
+    {
+      "id": "test_capacity.CapacityTests.test_reproduce_outputs_and_old_inputs",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\DATTSM\\data\\tests\\test_capacity.py\", line 206, in test_reproduce_outputs_and_old_inputs\n    files, validation = cap.generate()\n                        ~~~~~~~~~~~~^^\n  File \"E:\\DATTSM\\data\\capacity.py\", line 267, in generate\n    require(sha(ROOT / filename) == expected, \"Protected file changed: \" + filename)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\DATTSM\\data\\schedule_time.py\", line 52, in require\n    raise ValueError(message)\nValueError: Protected file changed: data/research/barge-price-v1-2026-11-23/acquisition.json\n"
+    },
+    {
+      "id": "test_cost_model.CostModelTests.test_reproducible_artifacts_and_protected_source_integrity",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\DATTSM\\data\\tests\\test_cost_model.py\", line 150, in test_reproducible_artifacts_and_protected_source_integrity\n    for name, body in c.artifacts().items():\n                      ~~~~~~~~~~~^^\n  File \"E:\\DATTSM\\data\\cost_model.py\", line 667, in artifacts\n    protected = verify_protected()\n  File \"E:\\DATTSM\\data\\cost_model.py\", line 65, in verify_protected\n    require(digest(ROOT / name) == expected, \"Protected source changed: \" + name)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\DATTSM\\data\\cost_model.py\", line 30, in require\n    raise ValueError(message)\nValueError: Protected source changed: data/research/barge-price-v1-2026-11-23/acquisition.json\n"
+    },
+    {
+      "id": "test_handling_price.HandlingPriceTests.test_artifacts_reproduce_without_changing_existing_files",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\DATTSM\\data\\tests\\test_handling_price.py\", line 134, in test_artifacts_reproduce_without_changing_existing_files\n    expected = h.artifacts()\n  File \"E:\\DATTSM\\data\\handling_price.py\", line 566, in artifacts\n    acquired = validate_facts(data, acquisition)\n  File \"E:\\DATTSM\\data\\handling_price.py\", line 85, in validate_facts\n    require(\n    ~~~~~~~^\n        digest(ROOT / record[\"evidence_file\"]) == record[\"sha256\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"Acquired source bytes changed\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"E:\\DATTSM\\data\\handling_price.py\", line 58, in require\n    raise ValueError(message)\nValueError: Acquired source bytes changed\n"
+    },
+    {
+      "id": "test_handling_price.HandlingPriceTests.test_local_sources_and_real_utc_are_required",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\DATTSM\\data\\tests\\test_handling_price.py\", line 22, in test_local_sources_and_real_utc_are_required\n    h.validate_facts(self.data, self.acquisition)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\DATTSM\\data\\handling_price.py\", line 85, in validate_facts\n    require(\n    ~~~~~~~^\n        digest(ROOT / record[\"evidence_file\"]) == record[\"sha256\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"Acquired source bytes changed\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"E:\\DATTSM\\data\\handling_price.py\", line 58, in require\n    raise ValueError(message)\nValueError: Acquired source bytes changed\n"
+    },
+    {
+      "id": "test_handling_price.HandlingPriceTests.test_registries_have_same_columns_and_unique_links",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\DATTSM\\data\\tests\\test_handling_price.py\", line 113, in test_registries_have_same_columns_and_unique_links\n    result = h.artifacts()\n  File \"E:\\DATTSM\\data\\handling_price.py\", line 566, in artifacts\n    acquired = validate_facts(data, acquisition)\n  File \"E:\\DATTSM\\data\\handling_price.py\", line 85, in validate_facts\n    require(\n    ~~~~~~~^\n        digest(ROOT / record[\"evidence_file\"]) == record[\"sha256\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"Acquired source bytes changed\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"E:\\DATTSM\\data\\handling_price.py\", line 58, in require\n    raise ValueError(message)\nValueError: Acquired source bytes changed\n"
+    },
+    {
+      "id": "setUpClass (test_road_price.RoadPriceTests)",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\DATTSM\\data\\tests\\test_road_price.py\", line 18, in setUpClass\n    cls.parsed, cls.sources = r.read_sources(cls.observations)\n                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"E:\\DATTSM\\data\\road_price.py\", line 152, in read_sources\n    require(\n    ~~~~~~~^\n        digest(ROOT / record[\"evidence_file\"]) == record[\"sha256\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"Acquired source hash mismatch\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"E:\\DATTSM\\data\\road_price.py\", line 25, in require\n    raise ValueError(message)\nValueError: Acquired source hash mismatch\n"
+    },
+    {
+      "id": "test_schedule_time.ScheduleTimeTests.test_full_reproduction_and_coverage",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\DATTSM\\data\\tests\\test_schedule_time.py\", line 230, in test_full_reproduction_and_coverage\n    files, validation = st.generate()\n                        ~~~~~~~~~~~^^\n  File \"E:\\DATTSM\\data\\schedule_time.py\", line 354, in generate\n    require(\n    ~~~~~~~^\n        sha(ROOT / filename) == expected, \"Protected input modified: \" + filename\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"E:\\DATTSM\\data\\schedule_time.py\", line 52, in require\n    raise ValueError(message)\nValueError: Protected input modified: data/research/barge-price-v1-2026-11-23/acquisition.json\n"
+    }
+  ],
+  "success": false
+}

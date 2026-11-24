@@ -1,0 +1,22 @@
+{
+  "protected_files": 520,
+  "protected_bytes": "PASS",
+  "regeneration": "PASS",
+  "snapshot_and_f5_source_locks": "PASS",
+  "suites": [
+    {
+      "suite": "tv1-scenario-inputs-v1-2026-11-24",
+      "exit_code": 0
+    },
+    {
+      "suite": "data-contract-v1-2026-11-24",
+      "exit_code": 0
+    },
+    {
+      "suite": "research-dataset-v1-2026-11-24",
+      "exit_code": 0
+    }
+  ],
+  "milp_run": false,
+  "logistics_ready": false
+}

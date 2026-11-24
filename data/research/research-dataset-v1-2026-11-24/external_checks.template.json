@@ -1,0 +1,23 @@
+{
+  "road_times": {
+    "<TV1_SHIPMENT_ID>": {
+      "planned_elapsed_h": null,
+      "reason": null,
+      "source_ref": null
+    }
+  },
+  "shipment_gross": {
+    "<TV1_SHIPMENT_ID>": {
+      "kg_per_lot": null,
+      "reason": null,
+      "source_ref": null
+    }
+  },
+  "trip_weight_budgets": {
+    "<TV1_TRIP_ID>": {
+      "available_container_gross_kg": null,
+      "reason": null,
+      "source_ref": null
+    }
+  }
+}
