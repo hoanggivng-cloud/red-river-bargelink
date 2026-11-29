@@ -281,3 +281,12 @@ Trên `feature/optimizer-f4`, lần rà soát trước ghi nhận F4 Python + HT
 - Kết quả thật: 82 tests F5 PASS; toàn bộ Optimizer **264 passed, 1 xfailed** (xfail P0.4 có sẵn), lint/format/mypy và generator --check đạt. Một mẫu 120 lô synthetic đạt OPTIMAL/validator và solver <60 s; không suy ra production-ready.
 - F4/HTTP app/MC/emissions không sửa. Giữ các giới hạn sandbox và quyết định còn mở; không tự chốt schema API F5 hoặc policy nghiệp vụ mới.
 - Chi tiết và lệnh chạy ở PROJECT_MEMORY.md, docs/model/f5-offline-spec.md và docs/reviews/f5-offline-verification-2026-11-17.md trong worktree F5. Các thay đổi chưa commit/push; giữ worktree này để review/tiếp tục.
+
+## TV1 F5 RESULT AUDIT — 24/11/2026 (ghi 29/11/2026)
+
+- Nhánh `main` HEAD `d3171ad`; thay đổi chỉ ở `services/optimizer/runs/f5-result-audit-v1-2026-11-24/` (đã `git add`, chưa commit). BASE `f5-base-control-approved-v1-2026-11-24` và dữ liệu TV2 giữ nguyên byte (`protected_inputs.json`, `audit.py --check` PASS).
+- Kết luận: `F5_BASE_RUN_VALIDATED_SYNTHETIC` chỉ cho nghiệm số học (OPTIMAL 152.556.800 VND, R1–R7 hợp lệ, 25 cont = 12×20ft + 13×40ft; sà lan 7×20 + 4×40 = 15 TEU, đường bộ 5×20 + 9×40 = 23 TEU, CO₂e 3.000). Dữ liệu synthetic, `logistics_ready=false`.
+- `report.md` BASE có lỗi: bỏ R7 thực tế là 7 cont 20ft sà lan, 3.360 kgCO₂e, 151.915.200 VND (không phải "8 cont, 3.060"); R7 làm tăng 641.600 VND; ALL_MULTIMODAL 1.890 (không phải 1.620); cửa sổ deadline 11–77 h, xe 8 h (không phải 17–77/2,5–3,5 h). Dùng báo cáo audit thay thế, không sửa BASE.
+- GREEDY hợp lệ và bằng MILP về chi phí (đồng điểm vì F_j = 0, R2 dư); BASE chưa chứng minh giá trị MILP. Cần stress test F_j>0, R2 chặt, quét ε/β, R5/R6, nhiều seed/120 lô.
+- Tái lập: rerun cùng OPTIMAL/plan; file nghiệm chỉ khác `elapsed_s`. Venv audit ở scratchpad dùng OR-Tools 9.15.6755 (BASE ghi SCIP 10.0.0). Chưa chạy bộ test optimizer đầy đủ; `ruff check audit.py` còn 6 lỗi style (E402/E501) chưa sửa.
+- Bước tiếp theo: commit riêng audit, rồi thiết kế fixture stress test (không sửa BASE); chưa commit/push.
