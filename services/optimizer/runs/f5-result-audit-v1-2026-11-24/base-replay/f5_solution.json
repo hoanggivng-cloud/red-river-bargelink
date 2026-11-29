@@ -668,7 +668,7 @@
   "solver": {
     "name": "OR-Tools/SCIP",
     "version": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
-    "elapsed_s": 0.03846519999933662,
+    "elapsed_s": 0.11830840000038734,
     "time_limit_ms": 60000,
     "objective_rounding_bound_scaled": 0.012451171875,
     "best_bound_scaled": 1525568000000.0
