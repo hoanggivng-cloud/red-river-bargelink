@@ -1,0 +1,1233 @@
+{
+  "contract_version": "f5-offline.1",
+  "scenario_id": "AUDIT_BASE_R7_REDUNDANT_20261124",
+  "data_status": "synthetic",
+  "seed": 20261124,
+  "solve_status": "OPTIMAL",
+  "plan": {
+    "assignments": [
+      {
+        "shipment_id": "SYN_KCN001_20",
+        "option": "MULTIMODAL",
+        "trip_id": "SYN_J2"
+      },
+      {
+        "shipment_id": "SYN_KCN001_40",
+        "option": "ROAD",
+        "trip_id": null
+      },
+      {
+        "shipment_id": "SYN_KCN002_20",
+        "option": "MULTIMODAL",
+        "trip_id": "SYN_J2"
+      },
+      {
+        "shipment_id": "SYN_KCN002_40",
+        "option": "ROAD",
+        "trip_id": null
+      },
+      {
+        "shipment_id": "SYN_KCN003_20",
+        "option": "ROAD",
+        "trip_id": null
+      },
+      {
+        "shipment_id": "SYN_KCN003_40",
+        "option": "ROAD",
+        "trip_id": null
+      },
+      {
+        "shipment_id": "SYN_KCN004_20",
+        "option": "ROAD",
+        "trip_id": null
+      },
+      {
+        "shipment_id": "SYN_KCN004_40",
+        "option": "ROAD",
+        "trip_id": null
+      },
+      {
+        "shipment_id": "SYN_KCN005_20",
+        "option": "MULTIMODAL",
+        "trip_id": "SYN_J2"
+      },
+      {
+        "shipment_id": "SYN_KCN005_40",
+        "option": "ROAD",
+        "trip_id": null
+      },
+      {
+        "shipment_id": "SYN_KCN006_20",
+        "option": "MULTIMODAL",
+        "trip_id": "SYN_J2"
+      },
+      {
+        "shipment_id": "SYN_KCN006_40",
+        "option": "ROAD",
+        "trip_id": null
+      },
+      {
+        "shipment_id": "SYN_KCN007_20",
+        "option": "MULTIMODAL",
+        "trip_id": "SYN_J2"
+      },
+      {
+        "shipment_id": "SYN_KCN007_40",
+        "option": "ROAD",
+        "trip_id": null
+      },
+      {
+        "shipment_id": "SYN_KCN008_20",
+        "option": "ROAD",
+        "trip_id": null
+      },
+      {
+        "shipment_id": "SYN_KCN008_40",
+        "option": "ROAD",
+        "trip_id": null
+      }
+    ],
+    "opened_trips": [
+      "SYN_J1",
+      "SYN_J2"
+    ],
+    "expected_cost_vnd": "151915200"
+  },
+  "cost_breakdown": [
+    {
+      "shipment_id": "SYN_KCN001_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "ASSUMED_FEEDER_TRUCK_GROSS",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 2000000,
+      "total_vnd": "2000000"
+    },
+    {
+      "shipment_id": "SYN_KCN001_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "ICD_TRUCK_RECEIPT",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 820800,
+      "total_vnd": "820800"
+    },
+    {
+      "shipment_id": "SYN_KCN001_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "MSC_BARGE",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1820000,
+      "total_vnd": "1820000"
+    },
+    {
+      "shipment_id": "SYN_KCN001_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "EXPECTED_RISK_PENALTY",
+      "quantity": 1,
+      "basis": "VND/container",
+      "probability_bps": 200,
+      "total_vnd": "30000"
+    },
+    {
+      "shipment_id": "SYN_KCN001_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 5000000,
+      "total_vnd": "5000000"
+    },
+    {
+      "shipment_id": "SYN_KCN001_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_TRUCK_RECEIPT",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1728000,
+      "total_vnd": "1728000"
+    },
+    {
+      "shipment_id": "SYN_KCN001_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_YARD_TRUCK_FUEL",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 151200,
+      "total_vnd": "151200"
+    },
+    {
+      "shipment_id": "SYN_KCN002_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "ASSUMED_FEEDER_TRUCK_GROSS",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 2000000,
+      "total_vnd": "4000000"
+    },
+    {
+      "shipment_id": "SYN_KCN002_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "ICD_TRUCK_RECEIPT",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 820800,
+      "total_vnd": "1641600"
+    },
+    {
+      "shipment_id": "SYN_KCN002_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "MSC_BARGE",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1820000,
+      "total_vnd": "3640000"
+    },
+    {
+      "shipment_id": "SYN_KCN002_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "EXPECTED_RISK_PENALTY",
+      "quantity": 2,
+      "basis": "VND/container",
+      "probability_bps": 800,
+      "total_vnd": "240000"
+    },
+    {
+      "shipment_id": "SYN_KCN002_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 5000000,
+      "total_vnd": "10000000"
+    },
+    {
+      "shipment_id": "SYN_KCN002_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_TRUCK_RECEIPT",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1728000,
+      "total_vnd": "3456000"
+    },
+    {
+      "shipment_id": "SYN_KCN002_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_YARD_TRUCK_FUEL",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 151200,
+      "total_vnd": "302400"
+    },
+    {
+      "shipment_id": "SYN_KCN003_20",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 4500000,
+      "total_vnd": "4500000"
+    },
+    {
+      "shipment_id": "SYN_KCN003_20",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_TRUCK_RECEIPT",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1242000,
+      "total_vnd": "1242000"
+    },
+    {
+      "shipment_id": "SYN_KCN003_20",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_YARD_TRUCK_FUEL",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 108000,
+      "total_vnd": "108000"
+    },
+    {
+      "shipment_id": "SYN_KCN003_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 5000000,
+      "total_vnd": "10000000"
+    },
+    {
+      "shipment_id": "SYN_KCN003_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_TRUCK_RECEIPT",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1728000,
+      "total_vnd": "3456000"
+    },
+    {
+      "shipment_id": "SYN_KCN003_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_YARD_TRUCK_FUEL",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 151200,
+      "total_vnd": "302400"
+    },
+    {
+      "shipment_id": "SYN_KCN004_20",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 4500000,
+      "total_vnd": "9000000"
+    },
+    {
+      "shipment_id": "SYN_KCN004_20",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_TRUCK_RECEIPT",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1242000,
+      "total_vnd": "2484000"
+    },
+    {
+      "shipment_id": "SYN_KCN004_20",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_YARD_TRUCK_FUEL",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 108000,
+      "total_vnd": "216000"
+    },
+    {
+      "shipment_id": "SYN_KCN004_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 5000000,
+      "total_vnd": "5000000"
+    },
+    {
+      "shipment_id": "SYN_KCN004_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_TRUCK_RECEIPT",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1728000,
+      "total_vnd": "1728000"
+    },
+    {
+      "shipment_id": "SYN_KCN004_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_YARD_TRUCK_FUEL",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 151200,
+      "total_vnd": "151200"
+    },
+    {
+      "shipment_id": "SYN_KCN005_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "ASSUMED_FEEDER_TRUCK_GROSS",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 2000000,
+      "total_vnd": "2000000"
+    },
+    {
+      "shipment_id": "SYN_KCN005_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "ICD_TRUCK_RECEIPT",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 820800,
+      "total_vnd": "820800"
+    },
+    {
+      "shipment_id": "SYN_KCN005_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "MSC_BARGE",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1820000,
+      "total_vnd": "1820000"
+    },
+    {
+      "shipment_id": "SYN_KCN005_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "EXPECTED_RISK_PENALTY",
+      "quantity": 1,
+      "basis": "VND/container",
+      "probability_bps": 800,
+      "total_vnd": "120000"
+    },
+    {
+      "shipment_id": "SYN_KCN005_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 5000000,
+      "total_vnd": "10000000"
+    },
+    {
+      "shipment_id": "SYN_KCN005_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_TRUCK_RECEIPT",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1728000,
+      "total_vnd": "3456000"
+    },
+    {
+      "shipment_id": "SYN_KCN005_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_YARD_TRUCK_FUEL",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 151200,
+      "total_vnd": "302400"
+    },
+    {
+      "shipment_id": "SYN_KCN006_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "ASSUMED_FEEDER_TRUCK_GROSS",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 2000000,
+      "total_vnd": "2000000"
+    },
+    {
+      "shipment_id": "SYN_KCN006_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "ICD_TRUCK_RECEIPT",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 820800,
+      "total_vnd": "820800"
+    },
+    {
+      "shipment_id": "SYN_KCN006_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "MSC_BARGE",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1820000,
+      "total_vnd": "1820000"
+    },
+    {
+      "shipment_id": "SYN_KCN006_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "EXPECTED_RISK_PENALTY",
+      "quantity": 1,
+      "basis": "VND/container",
+      "probability_bps": 800,
+      "total_vnd": "120000"
+    },
+    {
+      "shipment_id": "SYN_KCN006_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 5000000,
+      "total_vnd": "10000000"
+    },
+    {
+      "shipment_id": "SYN_KCN006_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_TRUCK_RECEIPT",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1728000,
+      "total_vnd": "3456000"
+    },
+    {
+      "shipment_id": "SYN_KCN006_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_YARD_TRUCK_FUEL",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 151200,
+      "total_vnd": "302400"
+    },
+    {
+      "shipment_id": "SYN_KCN007_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "ASSUMED_FEEDER_TRUCK_GROSS",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 2000000,
+      "total_vnd": "4000000"
+    },
+    {
+      "shipment_id": "SYN_KCN007_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "ICD_TRUCK_RECEIPT",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 820800,
+      "total_vnd": "1641600"
+    },
+    {
+      "shipment_id": "SYN_KCN007_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "MSC_BARGE",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1820000,
+      "total_vnd": "3640000"
+    },
+    {
+      "shipment_id": "SYN_KCN007_20",
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "EXPECTED_RISK_PENALTY",
+      "quantity": 2,
+      "basis": "VND/container",
+      "probability_bps": 800,
+      "total_vnd": "240000"
+    },
+    {
+      "shipment_id": "SYN_KCN007_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 5000000,
+      "total_vnd": "5000000"
+    },
+    {
+      "shipment_id": "SYN_KCN007_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_TRUCK_RECEIPT",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1728000,
+      "total_vnd": "1728000"
+    },
+    {
+      "shipment_id": "SYN_KCN007_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_YARD_TRUCK_FUEL",
+      "quantity": 1,
+      "basis": "VND/container",
+      "unit_amount_vnd": 151200,
+      "total_vnd": "151200"
+    },
+    {
+      "shipment_id": "SYN_KCN008_20",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 4500000,
+      "total_vnd": "9000000"
+    },
+    {
+      "shipment_id": "SYN_KCN008_20",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_TRUCK_RECEIPT",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1242000,
+      "total_vnd": "2484000"
+    },
+    {
+      "shipment_id": "SYN_KCN008_20",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_YARD_TRUCK_FUEL",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 108000,
+      "total_vnd": "216000"
+    },
+    {
+      "shipment_id": "SYN_KCN008_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 5000000,
+      "total_vnd": "10000000"
+    },
+    {
+      "shipment_id": "SYN_KCN008_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_TRUCK_RECEIPT",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 1728000,
+      "total_vnd": "3456000"
+    },
+    {
+      "shipment_id": "SYN_KCN008_40",
+      "trip_id": null,
+      "option": "ROAD",
+      "component": "HICT_YARD_TRUCK_FUEL",
+      "quantity": 2,
+      "basis": "VND/container",
+      "unit_amount_vnd": 151200,
+      "total_vnd": "302400"
+    },
+    {
+      "shipment_id": null,
+      "trip_id": "SYN_J1",
+      "option": "MULTIMODAL",
+      "component": "NO_CHARTER_FIXED",
+      "quantity": 1,
+      "basis": "VND/trip",
+      "unit_amount_vnd": 0,
+      "total_vnd": "0"
+    },
+    {
+      "shipment_id": null,
+      "trip_id": "SYN_J2",
+      "option": "MULTIMODAL",
+      "component": "NO_CHARTER_FIXED",
+      "quantity": 1,
+      "basis": "VND/trip",
+      "unit_amount_vnd": 0,
+      "total_vnd": "0"
+    }
+  ],
+  "solver": {
+    "name": "OR-Tools/SCIP",
+    "version": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+    "elapsed_s": 0.006496000001789071,
+    "time_limit_ms": 60000,
+    "objective_rounding_bound_scaled": 0.012451171875,
+    "best_bound_scaled": 1519152000000.0
+  },
+  "validator": {
+    "checked": true,
+    "valid": true,
+    "violations": [],
+    "expected_cost_vnd": "151915200",
+    "cost_breakdown": [
+      {
+        "shipment_id": "SYN_KCN001_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "ASSUMED_FEEDER_TRUCK_GROSS",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 2000000,
+        "total_vnd": "2000000"
+      },
+      {
+        "shipment_id": "SYN_KCN001_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "ICD_TRUCK_RECEIPT",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 820800,
+        "total_vnd": "820800"
+      },
+      {
+        "shipment_id": "SYN_KCN001_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "MSC_BARGE",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1820000,
+        "total_vnd": "1820000"
+      },
+      {
+        "shipment_id": "SYN_KCN001_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "EXPECTED_RISK_PENALTY",
+        "quantity": 1,
+        "basis": "VND/container",
+        "probability_bps": 200,
+        "total_vnd": "30000"
+      },
+      {
+        "shipment_id": "SYN_KCN001_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 5000000,
+        "total_vnd": "5000000"
+      },
+      {
+        "shipment_id": "SYN_KCN001_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_TRUCK_RECEIPT",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1728000,
+        "total_vnd": "1728000"
+      },
+      {
+        "shipment_id": "SYN_KCN001_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_YARD_TRUCK_FUEL",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 151200,
+        "total_vnd": "151200"
+      },
+      {
+        "shipment_id": "SYN_KCN002_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "ASSUMED_FEEDER_TRUCK_GROSS",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 2000000,
+        "total_vnd": "4000000"
+      },
+      {
+        "shipment_id": "SYN_KCN002_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "ICD_TRUCK_RECEIPT",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 820800,
+        "total_vnd": "1641600"
+      },
+      {
+        "shipment_id": "SYN_KCN002_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "MSC_BARGE",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1820000,
+        "total_vnd": "3640000"
+      },
+      {
+        "shipment_id": "SYN_KCN002_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "EXPECTED_RISK_PENALTY",
+        "quantity": 2,
+        "basis": "VND/container",
+        "probability_bps": 800,
+        "total_vnd": "240000"
+      },
+      {
+        "shipment_id": "SYN_KCN002_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 5000000,
+        "total_vnd": "10000000"
+      },
+      {
+        "shipment_id": "SYN_KCN002_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_TRUCK_RECEIPT",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1728000,
+        "total_vnd": "3456000"
+      },
+      {
+        "shipment_id": "SYN_KCN002_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_YARD_TRUCK_FUEL",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 151200,
+        "total_vnd": "302400"
+      },
+      {
+        "shipment_id": "SYN_KCN003_20",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 4500000,
+        "total_vnd": "4500000"
+      },
+      {
+        "shipment_id": "SYN_KCN003_20",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_TRUCK_RECEIPT",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1242000,
+        "total_vnd": "1242000"
+      },
+      {
+        "shipment_id": "SYN_KCN003_20",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_YARD_TRUCK_FUEL",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 108000,
+        "total_vnd": "108000"
+      },
+      {
+        "shipment_id": "SYN_KCN003_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 5000000,
+        "total_vnd": "10000000"
+      },
+      {
+        "shipment_id": "SYN_KCN003_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_TRUCK_RECEIPT",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1728000,
+        "total_vnd": "3456000"
+      },
+      {
+        "shipment_id": "SYN_KCN003_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_YARD_TRUCK_FUEL",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 151200,
+        "total_vnd": "302400"
+      },
+      {
+        "shipment_id": "SYN_KCN004_20",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 4500000,
+        "total_vnd": "9000000"
+      },
+      {
+        "shipment_id": "SYN_KCN004_20",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_TRUCK_RECEIPT",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1242000,
+        "total_vnd": "2484000"
+      },
+      {
+        "shipment_id": "SYN_KCN004_20",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_YARD_TRUCK_FUEL",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 108000,
+        "total_vnd": "216000"
+      },
+      {
+        "shipment_id": "SYN_KCN004_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 5000000,
+        "total_vnd": "5000000"
+      },
+      {
+        "shipment_id": "SYN_KCN004_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_TRUCK_RECEIPT",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1728000,
+        "total_vnd": "1728000"
+      },
+      {
+        "shipment_id": "SYN_KCN004_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_YARD_TRUCK_FUEL",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 151200,
+        "total_vnd": "151200"
+      },
+      {
+        "shipment_id": "SYN_KCN005_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "ASSUMED_FEEDER_TRUCK_GROSS",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 2000000,
+        "total_vnd": "2000000"
+      },
+      {
+        "shipment_id": "SYN_KCN005_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "ICD_TRUCK_RECEIPT",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 820800,
+        "total_vnd": "820800"
+      },
+      {
+        "shipment_id": "SYN_KCN005_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "MSC_BARGE",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1820000,
+        "total_vnd": "1820000"
+      },
+      {
+        "shipment_id": "SYN_KCN005_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "EXPECTED_RISK_PENALTY",
+        "quantity": 1,
+        "basis": "VND/container",
+        "probability_bps": 800,
+        "total_vnd": "120000"
+      },
+      {
+        "shipment_id": "SYN_KCN005_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 5000000,
+        "total_vnd": "10000000"
+      },
+      {
+        "shipment_id": "SYN_KCN005_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_TRUCK_RECEIPT",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1728000,
+        "total_vnd": "3456000"
+      },
+      {
+        "shipment_id": "SYN_KCN005_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_YARD_TRUCK_FUEL",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 151200,
+        "total_vnd": "302400"
+      },
+      {
+        "shipment_id": "SYN_KCN006_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "ASSUMED_FEEDER_TRUCK_GROSS",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 2000000,
+        "total_vnd": "2000000"
+      },
+      {
+        "shipment_id": "SYN_KCN006_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "ICD_TRUCK_RECEIPT",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 820800,
+        "total_vnd": "820800"
+      },
+      {
+        "shipment_id": "SYN_KCN006_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "MSC_BARGE",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1820000,
+        "total_vnd": "1820000"
+      },
+      {
+        "shipment_id": "SYN_KCN006_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "EXPECTED_RISK_PENALTY",
+        "quantity": 1,
+        "basis": "VND/container",
+        "probability_bps": 800,
+        "total_vnd": "120000"
+      },
+      {
+        "shipment_id": "SYN_KCN006_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 5000000,
+        "total_vnd": "10000000"
+      },
+      {
+        "shipment_id": "SYN_KCN006_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_TRUCK_RECEIPT",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1728000,
+        "total_vnd": "3456000"
+      },
+      {
+        "shipment_id": "SYN_KCN006_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_YARD_TRUCK_FUEL",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 151200,
+        "total_vnd": "302400"
+      },
+      {
+        "shipment_id": "SYN_KCN007_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "ASSUMED_FEEDER_TRUCK_GROSS",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 2000000,
+        "total_vnd": "4000000"
+      },
+      {
+        "shipment_id": "SYN_KCN007_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "ICD_TRUCK_RECEIPT",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 820800,
+        "total_vnd": "1641600"
+      },
+      {
+        "shipment_id": "SYN_KCN007_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "MSC_BARGE",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1820000,
+        "total_vnd": "3640000"
+      },
+      {
+        "shipment_id": "SYN_KCN007_20",
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "EXPECTED_RISK_PENALTY",
+        "quantity": 2,
+        "basis": "VND/container",
+        "probability_bps": 800,
+        "total_vnd": "240000"
+      },
+      {
+        "shipment_id": "SYN_KCN007_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 5000000,
+        "total_vnd": "5000000"
+      },
+      {
+        "shipment_id": "SYN_KCN007_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_TRUCK_RECEIPT",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1728000,
+        "total_vnd": "1728000"
+      },
+      {
+        "shipment_id": "SYN_KCN007_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_YARD_TRUCK_FUEL",
+        "quantity": 1,
+        "basis": "VND/container",
+        "unit_amount_vnd": 151200,
+        "total_vnd": "151200"
+      },
+      {
+        "shipment_id": "SYN_KCN008_20",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 4500000,
+        "total_vnd": "9000000"
+      },
+      {
+        "shipment_id": "SYN_KCN008_20",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_TRUCK_RECEIPT",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1242000,
+        "total_vnd": "2484000"
+      },
+      {
+        "shipment_id": "SYN_KCN008_20",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_YARD_TRUCK_FUEL",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 108000,
+        "total_vnd": "216000"
+      },
+      {
+        "shipment_id": "SYN_KCN008_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "ASSUMED_DIRECT_TRUCK_GROSS",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 5000000,
+        "total_vnd": "10000000"
+      },
+      {
+        "shipment_id": "SYN_KCN008_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_TRUCK_RECEIPT",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 1728000,
+        "total_vnd": "3456000"
+      },
+      {
+        "shipment_id": "SYN_KCN008_40",
+        "trip_id": null,
+        "option": "ROAD",
+        "component": "HICT_YARD_TRUCK_FUEL",
+        "quantity": 2,
+        "basis": "VND/container",
+        "unit_amount_vnd": 151200,
+        "total_vnd": "302400"
+      },
+      {
+        "shipment_id": null,
+        "trip_id": "SYN_J1",
+        "option": "MULTIMODAL",
+        "component": "NO_CHARTER_FIXED",
+        "quantity": 1,
+        "basis": "VND/trip",
+        "unit_amount_vnd": 0,
+        "total_vnd": "0"
+      },
+      {
+        "shipment_id": null,
+        "trip_id": "SYN_J2",
+        "option": "MULTIMODAL",
+        "component": "NO_CHARTER_FIXED",
+        "quantity": 1,
+        "basis": "VND/trip",
+        "unit_amount_vnd": 0,
+        "total_vnd": "0"
+      }
+    ],
+    "trip_loads": [
+      {
+        "trip_id": "SYN_J1",
+        "load_teu": 0,
+        "capacity_teu": 48,
+        "opened": true
+      },
+      {
+        "trip_id": "SYN_J2",
+        "load_teu": 7,
+        "capacity_teu": 48,
+        "opened": true
+      }
+    ]
+  },
+  "notes": [
+    "Offline synthetic exercise; not a released F5 API contract.",
+    "ROAD operational feasibility is an input assumption, as in the toy.",
+    "R7 uses supplied synthetic coefficients; no emissions model is run."
+  ]
+}

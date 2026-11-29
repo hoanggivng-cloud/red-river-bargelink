@@ -1,0 +1,36 @@
+{
+  "verification_timestamp_utc": "2026-11-24T08:58:12.517213+00:00",
+  "scenario_id": "TV1_BASE_CONTROL_APPROVED_20261124",
+  "contract_version": "f5-offline.1",
+  "overall_status": "PASS",
+  "r1_to_r7_validator": {
+    "checked": true,
+    "valid": true,
+    "violations": [],
+    "r1_single_option": "PASS (16/16 shipments assigned exactly one mode)",
+    "r2_capacity": "PASS (Trip J1: 5/48 TEU, Trip J2: 10/48 TEU)",
+    "r3_timeliness": "PASS (7 multimodal shipments satisfy ready+drayage <= ETD and ETA+buffer <= cutoff)",
+    "r4_risk_threshold": "PASS (All chosen pairs have p_bps in [200, 800] <= beta_bps=1000)",
+    "r5_max_chartered": "PASS (0 chartered trips opened <= K=0)",
+    "r6_locks": "PASS (0 locks specified, 0 violated)",
+    "r7_emissions": "PASS (3000 kgCO2e <= cap=3024 kgCO2e)"
+  },
+  "road_deadlines": {
+    "shipments_checked": 16,
+    "containers_covered": 25,
+    "all_passed": true,
+    "explanation": "16 homogeneous shipment lots represent 25 physical containers. Each container in a lot shares identical origin, cutoff, and truck transit time, so 16 lot checks strictly prove 25 container feasibility."
+  },
+  "gross_weight": {
+    "barge_gross_kg_estimated": 232600,
+    "barge_capacity_kg_limit": 1000000,
+    "barge_gross_pass": true,
+    "road_axle_pass": true
+  },
+  "road_access": {
+    "status": "PASS_ALLOWLIST_SYNTHETIC",
+    "candidate_routes": 16,
+    "osm_restricted_count": 0,
+    "classification": "NEEDS_VERIFICATION for real operational truck permits; allowlisted in synthetic model."
+  }
+}
