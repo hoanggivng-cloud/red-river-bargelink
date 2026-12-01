@@ -99,7 +99,7 @@ Theo repo: nền tảng đã có health, quy đổi TEU và kiểm tra check dig
 
 | Mã | Quy tắc | Nguồn |
 |---|---|---|
-| BR-01 | Mọi bản ghi dữ liệu có nhãn dataLabel (real | estimated | synthetic) và sourceName; dữ liệu synthetic không được trình bày như dữ liệu doanh nghiệp. | XLS, DB, OCRTP |
+| BR-01 | Mọi bản ghi dữ liệu có nhãn dataLabel (real, estimated hoặc synthetic) và sourceName; dữ liệu synthetic không được trình bày như dữ liệu doanh nghiệp. | XLS, DB, OCRTP |
 | BR-02 | Quy đổi TEU: 20ft = 1, 40ft = 2; TEU được tính ra, không nhập tay. | EIR, DEC D5, PLAN |
 | BR-03 | Tiền tệ là VND nguyên, không dùng số thực; thời gian trao đổi theo ISO 8601; phiếu EIR không ghi múi giờ được hiểu là Asia/Ho_Chi_Minh. | DB, XLS, OCR |
 | BR-04 | OCR chỉ đề xuất (pending); chỉ sau khi người dùng xác nhận mới thành confirmed; số container sai ISO 6346 chặn xác nhận. | OCR |
