@@ -1,0 +1,52 @@
+[
+  {
+    "historical_file": "data/research/handling-price-v1-2026-11-22/evidence/hict-price-index.html",
+    "historical_sha256": "03bfce7460ac939f9979cb1318ee6ae0ba0db80f06e175ffa546cb6145980d05",
+    "restored_hash_verified": true,
+    "fresh_source_url": "https://hict.net.vn/ho-tro-khach-hang/pages/bang-gia-dich-vu.aspx",
+    "fresh_accessed_at_utc": "2026-11-23T17:38:40Z",
+    "fresh_sha256": "4e8cd3141cf88682305da06d9070105ade4944f345a26cbede9bf8d113c220ea",
+    "fresh_role": "NEW_CORROBORATION_NOT_HISTORICAL_REPLACEMENT",
+    "historical_evidence_superseded": false
+  },
+  {
+    "historical_file": "data/research/road-price-v1-2026-11-23/evidence/antvina.html",
+    "historical_sha256": "8fc0501bb68587863f35dacf850adec5c22cf27f26e4dd3de57b6b4126610e1b",
+    "restored_hash_verified": true,
+    "fresh_source_url": "https://antvina.com/cuoc-dich-vu-van-tai-container-hai-phong/",
+    "fresh_accessed_at_utc": "2026-11-23T17:39:04Z",
+    "fresh_sha256": "5ee04e52571e2f576025e6340944f3986e21196f6c26bfc9af5cbfae3cb3ba7d",
+    "fresh_role": "NEW_CORROBORATION_NOT_HISTORICAL_REPLACEMENT",
+    "historical_evidence_superseded": false
+  },
+  {
+    "historical_file": "data/research/road-price-v1-2026-11-23/evidence/hlshipping.html",
+    "historical_sha256": "00ffe5ca303db6c8d64e086cb3345817ba2179ed1997db776bcfe863eb5c88c1",
+    "restored_hash_verified": true,
+    "fresh_source_url": "https://hlshipping.com/vi-sao-container-qua-cang-hai-phong-phu-thuoc-98-duong-bo/",
+    "fresh_accessed_at_utc": "2026-11-23T17:39:10Z",
+    "fresh_sha256": "5d1b7c17667d2b473da4aac541cd83172fb9244d418ec93487db79116f2da9d8",
+    "fresh_role": "NEW_CORROBORATION_NOT_HISTORICAL_REPLACEMENT",
+    "historical_evidence_superseded": false
+  },
+  {
+    "historical_file": "data/research/road-price-v1-2026-11-23/evidence/ttl-bacninh.html",
+    "historical_sha256": "485394b3c07d1ddf415f0368f929fa756fe4f8309db81e94cda8fba5630065bb",
+    "restored_hash_verified": true,
+    "fresh_source_url": "https://mlc-ttl.com/van-tai-hang-hoa-cang-hai-phong-bac-ninh-chuyen-tuyen/",
+    "fresh_accessed_at_utc": "2026-11-23T17:39:00Z",
+    "fresh_sha256": "269317a38eff29ef5e066319a496816a50a0ba874d84f794644469895e60a35d",
+    "fresh_role": "NEW_CORROBORATION_NOT_HISTORICAL_REPLACEMENT",
+    "historical_evidence_superseded": false
+  },
+  {
+    "historical_file": "data/research/road-price-v1-2026-11-23/evidence/ttl-regional.html",
+    "historical_sha256": "e669f9fa1d878c2b2f87142211a5c6a506b69da200569afd1ecc10c32b33ff98",
+    "restored_hash_verified": true,
+    "fresh_source_url": "https://mlc-ttl.com/bang-gia-trucking-container-khu-vuc-hai-phong-moi-nhat/",
+    "fresh_accessed_at_utc": "2026-11-23T17:38:54Z",
+    "fresh_sha256": "7d8650ed19d27bebea3fa4f2d8f7599eeb0492a49e0a74fb640c422766e7b1ce",
+    "fresh_role": "NEW_CORROBORATION_NOT_HISTORICAL_REPLACEMENT",
+    "historical_evidence_superseded": false
+  }
+]

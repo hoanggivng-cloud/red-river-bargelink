@@ -1,0 +1,7 @@
+scenario,voyage_id,physical_vessel_id,departure_utc,assumed_nominal_teu,assumed_operational_teu,previous_booked_teu,operator_hold_teu,assumed_operational_container_gross_kg,previous_booked_container_gross_kg,operator_hold_container_gross_kg,available_teu,available_container_gross_kg,available_20ft_positions,available_40ft_positions,max_20ft_gross_kg,max_40ft_gross_kg,status,logistics_ready,f5_ready
+LOW,SYN_J1,SYN_BOAT_A,2026-11-24T03:00:00Z,96,72,36,12,1200000,600000,200000,24,400000,,,,,synthetic,false,false
+LOW,SYN_J2,SYN_BOAT_B,2026-11-24T03:00:00Z,96,72,36,12,1200000,600000,200000,24,400000,,,,,synthetic,false,false
+BASE,SYN_J1,SYN_BOAT_A,2026-11-24T03:00:00Z,96,84,24,12,1600000,400000,200000,48,1000000,,,,,synthetic,false,false
+BASE,SYN_J2,SYN_BOAT_B,2026-11-24T03:00:00Z,96,84,24,12,1600000,400000,200000,48,1000000,,,,,synthetic,false,false
+HIGH,SYN_J1,SYN_BOAT_A,2026-11-24T03:00:00Z,96,96,12,12,2000000,200000,200000,72,1600000,,,,,synthetic,false,false
+HIGH,SYN_J2,SYN_BOAT_B,2026-11-24T03:00:00Z,96,96,12,12,2000000,200000,200000,72,1600000,,,,,synthetic,false,false

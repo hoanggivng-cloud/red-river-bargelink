@@ -1,0 +1,72 @@
+[
+  {
+    "group": "mirror",
+    "check": "regression",
+    "exit_code": 0,
+    "tail": [
+      "----------------------------------------------------------------------",
+      "Ran 138 tests in 34.084s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "collection",
+    "exit_code": 0,
+    "tail": [
+      "----------------------------------------------------------------------",
+      "Ran 7 tests in 0.007s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "handling_price",
+    "exit_code": 0,
+    "tail": [
+      "PASS: 10 versioned artifacts; provenance and routing-v1 integrity checked; PARTIAL_UNVERIFIED, logistics_ready=false"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "road_price",
+    "exit_code": 0,
+    "tail": [
+      "PASS: 9 reproducible ROAD_PRICE artifacts; 0 accepted / 32 MISSING; F5 NOT READY"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "barge_price",
+    "exit_code": 0,
+    "tail": [
+      "PASS WITH LIMITATIONS: 10 artifacts; 2 historical / 2 within published validity; USD scenario conditional, F5 NOT READY"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "cost_model",
+    "exit_code": 0,
+    "tail": [
+      "PASS: 12 COST_MODEL artifacts; 48 conditional scenarios; original 32 road prices MISSING; logistics_ready=false"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "schedule_time",
+    "exit_code": 0,
+    "tail": [
+      "{\"check\": true, \"artifacts\": 13, \"validation_status\": \"PASS\", \"scope\": \"Schema, source-quote alignment, provenance, time arithmetic and protected-input hashes; not operational validation or test-suite status\", \"source_documents\": 8, \"actual_road_time_missing\": 16, \"actual_schedule_missing\": 1, \"scenario_cases\": 288, \"scenario_counts\": {\"SYNTHETIC_TIME_PASS\": 192, \"SYNTHETIC_TIME_FAIL\": 96}, \"protected_files\": 323, \"source_parameters\": 4, \"synthetic_duration_assumptions\": 36, \"actual_time_result\": \"UNDETERMINED\", \"logistics_ready\": false, \"f5_ready\": false}"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "capacity",
+    "exit_code": 0,
+    "tail": [
+      "{\"check\": true, \"artifacts\": 19, \"validation_status\": \"PASS\", \"scope\": \"Internal schema/provenance/arithmetic/protected-input validation only; test-suite results in verification.md; not logistics verification\", \"protected_files\": 364, \"source_facts\": 8, \"vessel_references\": 4, \"synthetic_voyages\": 2, \"capacity_scenarios\": 6, \"fixture_cases\": 9, \"capacity_checks\": 54, \"allocation_time_links\": 60, \"capacity_status_counts\": {\"AGGREGATE_LIMITS_PASS\": 43, \"FAIL\": 8, \"INCOMPLETE\": 3}, \"combined_status_counts\": {\"SYNTHETIC_AGGREGATE_AND_TIME_CHECKS_PASS\": 10, \"EMPTY_TRIP\": 24, \"TIME_FAIL\": 10, \"CAPACITY_FAIL\": 8, \"INCOMPLETE\": 2}, \"actual_capacity\": \"MISSING\", \"logistics_ready\": false, \"f5_ready\": false}"
+    ]
+  }
+]

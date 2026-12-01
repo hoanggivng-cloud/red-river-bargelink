@@ -1,0 +1,22 @@
+test_bad_conditional_syntax_not_guessed (test_road_access.RoadAccessTests.test_bad_conditional_syntax_not_guessed) ... ok
+test_conditional_unknown_not_removed_or_permitted (test_road_access.RoadAccessTests.test_conditional_unknown_not_removed_or_permitted) ... ok
+test_directed_router_agrees_with_networkx_without_turns (test_road_access.RoadAccessTests.test_directed_router_agrees_with_networkx_without_turns) ... ok
+test_hgv_precedence_not_blanket_general_ban (test_road_access.RoadAccessTests.test_hgv_precedence_not_blanket_general_ban) ... ok
+test_merged_access_lists_not_blindly_banned (test_road_access.RoadAccessTests.test_merged_access_lists_not_blindly_banned) ... ok
+test_no_turn_causes_correct_alternative (test_road_access.RoadAccessTests.test_no_turn_causes_correct_alternative) ... ok
+test_numeric_dimensions_and_units (test_road_access.RoadAccessTests.test_numeric_dimensions_and_units) ... ok
+test_only_turn_and_mode_exception (test_road_access.RoadAccessTests.test_only_turn_and_mode_exception) ... ok
+test_parallel_key_and_unroutable (test_road_access.RoadAccessTests.test_parallel_key_and_unroutable) ... ok
+test_private_and_purpose_need_evidence (test_road_access.RoadAccessTests.test_private_and_purpose_need_evidence) ... ok
+test_saved_profiles_and_outputs_not_operational_approval (test_road_access.RoadAccessTests.test_saved_profiles_and_outputs_not_operational_approval) ... ok
+test_turn_conditional_and_merged_way_stay_unknown (test_road_access.RoadAccessTests.test_turn_conditional_and_merged_way_stay_unknown) ... ok
+test_unknown_barrier_or_other_context_not_silent_allow (test_road_access.RoadAccessTests.test_unknown_barrier_or_other_context_not_silent_allow) ... ok
+test_unknown_edge_can_only_produce_unadjudicated_candidate (test_road_access.RoadAccessTests.test_unknown_edge_can_only_produce_unadjudicated_candidate) ... ok
+test_unparsed_directional_and_missing_limits_unknown (test_road_access.RoadAccessTests.test_unparsed_directional_and_missing_limits_unknown) ... ok
+test_unresolved_conditional_can_override_base_ban (test_road_access.RoadAccessTests.test_unresolved_conditional_can_override_base_ban) ... ok
+test_weight_limit_uses_actual_combination_and_equality (test_road_access.RoadAccessTests.test_weight_limit_uses_actual_combination_and_equality) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.007s
+
+OK

@@ -1,0 +1,48 @@
+{
+  "mode": "RESEARCH_SCENARIO",
+  "scenario_id": null,
+  "tv1_provision": {
+    "provided_by": null,
+    "source_ref": null,
+    "research_approved": null
+  },
+  "f5_input": null,
+  "source_bindings": [],
+  "sidecar": {
+    "mode": "RESEARCH_SCENARIO",
+    "scenario_id": null,
+    "scenario_bindings": {
+      "cost": {
+        "joint_scenario_id": null,
+        "source_version": "cost-model-v1-2026-11-23",
+        "source_scenario_id": null
+      },
+      "time": {
+        "joint_scenario_id": null,
+        "source_version": "schedule-time-v1-2026-11-23",
+        "source_scenario_id": null
+      },
+      "capacity": {
+        "joint_scenario_id": null,
+        "source_version": "capacity-v1-2026-11-23",
+        "source_scenario_id": null
+      },
+      "route": {
+        "joint_scenario_id": null,
+        "source_version": "road-access-v1-2026-11-23",
+        "source_scenario_id": null
+      }
+    },
+    "assumptions": {},
+    "routes": [],
+    "allow_unverified_route_ids": [],
+    "route_policy_reason": null,
+    "trips": {},
+    "cost_events": []
+  },
+  "external_checks": {
+    "road_times": {},
+    "shipment_gross": {},
+    "trip_weight_budgets": {}
+  }
+}

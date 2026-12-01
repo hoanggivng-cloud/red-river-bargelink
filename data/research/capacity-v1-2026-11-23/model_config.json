@@ -1,0 +1,19 @@
+{
+  "status":"synthetic",
+  "logistics_ready":false,
+  "nominal_reference_fact":"TC012_NOMINAL_TEU",
+  "deadweight_reference_fact":"TC012_DWT",
+  "meaning":"LOW/BASE/HIGH indicate increasing hypothetical available capacity, not calibrated season or probability. Never assign published vessels to a current trip.",
+  "scenarios":{
+    "LOW":{"assumed_nominal_teu":96,"assumed_operational_teu":72,"previous_booked_teu":36,"operator_hold_teu":12,"assumed_operational_container_gross_kg":1200000,"previous_booked_container_gross_kg":600000,"operator_hold_container_gross_kg":200000},
+    "BASE":{"assumed_nominal_teu":96,"assumed_operational_teu":84,"previous_booked_teu":24,"operator_hold_teu":12,"assumed_operational_container_gross_kg":1600000,"previous_booked_container_gross_kg":400000,"operator_hold_container_gross_kg":200000},
+    "HIGH":{"assumed_nominal_teu":96,"assumed_operational_teu":96,"previous_booked_teu":12,"operator_hold_teu":12,"assumed_operational_container_gross_kg":2000000,"previous_booked_container_gross_kg":200000,"operator_hold_container_gross_kg":200000}
+  },
+  "voyages":[
+    {"voyage_id":"SYN_J1","physical_vessel_id":"SYN_BOAT_A","departure_from":"SCHEDULE_TIME_V1.synthetic_windows.departure","status":"synthetic"},
+    {"voyage_id":"SYN_J2","physical_vessel_id":"SYN_BOAT_B","departure_from":"SCHEDULE_TIME_V1.synthetic_windows.departure","status":"synthetic"}
+  ],
+  "voyage_note":"Two distinct hypothetical boats at the same explicit fixture timestamp, not two actual departures and not inferred from frequency. Repeated cases/scenarios are counterfactual experiments, never cumulative real bookings. No assignment to TAN_CANG_012.",
+  "weight_basis":"Container gross = cargo plus container tare, kg per container. All shipment masses and available weight budgets are synthetic. DWT is a loose published reference only, not the available cargo weight formula.",
+  "unknowns":"Real operational/available capacity, bookings, per-box gross limits, 20ft/40ft layout/bays, stability/lashing, draft/bridge/tide, season and certification remain missing or unverified. TEU/aggregate mass pass is not a loading plan or operational approval."
+}

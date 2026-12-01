@@ -1,0 +1,11 @@
+gap_id,field,status,required_evidence,impact,logistics_ready
+CP_G01,current_exact_od_vessel,UNVERIFIED,Dated carrier or terminal voyage assignment naming vessel and Que Vo to HICT export direction,Historical96TEU not current trip capacity,false
+CP_G02,current_vessel_certification,MISSING,Public current registration loadline and vessel technical certificate,Published deadweight not certified loading allowance,false
+CP_G03,operational_teu,MISSING,Voyage specific draft bridge clearance water level season and approved stowage envelope,Nominal slots cannot be treated as operational TEU,false
+CP_G04,operational_container_gross,MISSING,Approved cargo gross budget after fuel water stores and other loads,Deadweight cannot be treated as all available container weight,false
+CP_G05,booking_inventory,MISSING,Per voyage previous commitments and operator holds with as of timestamp,No actual available TEU or mass,false
+CP_G06,20ft_40ft_layout,MISSING,Approved bay plan and compatible positions stack stability lashing and individual size limits,TEU arithmetic is necessary but insufficient,false
+CP_G07,container_certified_limits,MISSING,Per box permitted gross and verified measured gross including tare,Aggregate mass pass not per box compliance,false
+CP_G08,real_shipment_weights,MISSING,Anonymized verified gross per container and shipment quantities,Synthetic shipment weights cannot validate real booking,false
+CP_G09,schedule_and_acceptance,MISSING,Dated ETD ETA receiving windows CY SI VGM customs cutoffs and booking confirmation,Enough space does not imply timely export,false
+CP_G10,terminal_waterway_envelope,UNVERIFIED,Current reception and route clearance conditions for named vessel,Historical terminal128TEU not current navigation approval,false

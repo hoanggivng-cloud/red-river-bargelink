@@ -1,0 +1,8 @@
+{
+  "created_at_utc": "2026-11-23T07:39:04Z",
+  "as_of_local": "2026-11-23",
+  "event": "Local capacity model construction; not external access",
+  "branch": "feat/tv2-logistics-data",
+  "head": "755a40ec7e21431a60ec57163033c6abbf2b64b0",
+  "stash": "d8dcb7c0a1b5d724b8a8fb6d11642a08fae91218"
+}

@@ -1,0 +1,16 @@
+{
+  "f5_ready": false,
+  "gaps": 9,
+  "historical_rows": 2,
+  "logistics_ready": false,
+  "protected_files": 272,
+  "raw_pdf_hash_verified": false,
+  "registry_rows": 4,
+  "result": "PASS_WITH_LIMITATIONS",
+  "scenario_candidates": 2,
+  "scope": "Source text/date/equipment/quote/price links and hash preservation; not original-PDF byte/layout verification or actual booking approval",
+  "source_extracts": 7,
+  "tariff_rows": 4,
+  "visual_review_completed": false,
+  "within_published_validity_rows": 2
+}

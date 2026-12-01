@@ -1,0 +1,42 @@
+{
+  "generated_at_utc": "2026-11-14T19:05:58Z",
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "ocr_engine": "paddleocr 3.7.0 (medium)",
+    "ocr_profile_env": "medium"
+  },
+  "engine_init_ms": 9729.12770000039,
+  "per_kind": {
+    "pdf_text": {
+      "status": "measured",
+      "first_call_ms": 80.99269999911485,
+      "samples_timed": 3,
+      "p50_ms": 84.48669999961567,
+      "p95_ms": 108.25929999919026,
+      "max_ms": 108.25929999919026,
+      "target_p95_le_5000ms": "MET"
+    },
+    "pdf_scan": {
+      "status": "measured",
+      "first_call_ms": 76817.6921000013,
+      "samples_timed": 3,
+      "p50_ms": 55543.01529999975,
+      "p95_ms": 56750.9646999988,
+      "max_ms": 56750.9646999988,
+      "target_p95_le_5000ms": "NOT MET"
+    },
+    "image": {
+      "status": "measured",
+      "first_call_ms": 31686.908700001368,
+      "samples_timed": 3,
+      "p50_ms": 33940.730899999835,
+      "p95_ms": 889111.1453000013,
+      "max_ms": 889111.1453000013,
+      "target_p95_le_5000ms": "NOT MET"
+    }
+  },
+  "note": "Synthetic samples on one machine; not a statement about real documents."
+}

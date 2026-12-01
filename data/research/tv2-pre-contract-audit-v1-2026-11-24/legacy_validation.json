@@ -1,0 +1,32 @@
+[
+  {
+    "module": "handling_price",
+    "exit_code": 1,
+    "last_error": "ValueError: Acquired source bytes changed"
+  },
+  {
+    "module": "road_price",
+    "exit_code": 1,
+    "last_error": "ValueError: Protected input changed: data/research/handling-price-v1-2026-11-22/acquisition.json"
+  },
+  {
+    "module": "barge_price",
+    "exit_code": 1,
+    "last_error": "ValueError: Protected input changed: data/research/handling-price-v1-2026-11-22/acquisition.json"
+  },
+  {
+    "module": "cost_model",
+    "exit_code": 1,
+    "last_error": "ValueError: Protected source changed: data/research/barge-price-v1-2026-11-23/acquisition.json"
+  },
+  {
+    "module": "schedule_time",
+    "exit_code": 1,
+    "last_error": "ValueError: Protected input modified: data/research/barge-price-v1-2026-11-23/acquisition.json"
+  },
+  {
+    "module": "capacity",
+    "exit_code": 1,
+    "last_error": "ValueError: Protected file changed: data/research/barge-price-v1-2026-11-23/acquisition.json"
+  }
+]

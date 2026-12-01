@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "E:\DATTSM\data\handling_price.py", line 759, in <module>
+    main()
+    ~~~~^^
+  File "E:\DATTSM\data\handling_price.py", line 743, in main
+    result = artifacts()
+  File "E:\DATTSM\data\handling_price.py", line 566, in artifacts
+    acquired = validate_facts(data, acquisition)
+  File "E:\DATTSM\data\handling_price.py", line 85, in validate_facts
+    require(
+    ~~~~~~~^
+        digest(ROOT / record["evidence_file"]) == record["sha256"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "Acquired source bytes changed",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\DATTSM\data\handling_price.py", line 58, in require
+    raise ValueError(message)
+ValueError: Acquired source bytes changed

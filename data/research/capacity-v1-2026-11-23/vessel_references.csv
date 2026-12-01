@@ -1,0 +1,5 @@
+vessel_reference_id,nominal_teu,published_deadweight_t,operational_teu,bookable_teu,bookable_container_gross_kg,max_20ft_boxes,max_40ft_boxes,max_20ft_gross_kg,max_40ft_gross_kg,current_exact_od_voyage,temporal_status,source_ids,logistics_ready
+TAN_CANG_011,96,2500,,,,,,,,UNVERIFIED,HISTORICAL_REFERENCE,CP1_TC011_NOMINAL_TEU;CP1_TC011_DWT,false
+TAN_CANG_012,96,2500,,,,,,,,UNVERIFIED,HISTORICAL_REFERENCE,CP1_TC012_NOMINAL_TEU;CP1_TC012_DWT,false
+NAM_DUONG_54,72,1689.6,,,,,,,,UNVERIFIED,OPERATOR_DECLARATION_UPDATED_2026_08,CP1_ND54_NOMINAL_TEU;CP1_ND54_DWT,false
+NAM_DUONG_98,72,,,,,,,,,UNVERIFIED,OPERATOR_DECLARATION_UPDATED_2026_08,CP1_ND98_NOMINAL_TEU,false

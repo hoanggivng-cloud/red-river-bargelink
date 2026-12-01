@@ -1,0 +1,40 @@
+{
+  "branch": "feat/tv2-logistics-data",
+  "check_command": "services/optimizer/.venv/Scripts/python.exe data/research_dataset.py --check",
+  "head": "6a98e5e101cdfad31eff0bcea2d3ad1d470dbfc7",
+  "logistics_ready": false,
+  "milp_executed": false,
+  "orders_or_prices_created": false,
+  "output_sha256": {
+    ".gitattributes": "2b10040356385400fa1d3626a2a593d392e89eee61739ac29209bcf22153b48a",
+    "external_checks.template.json": "9b1b0757c907bcf16cba3b531d79fa411985344989abdd8b1c88465ca66bfa6b",
+    "f5-input.schema.json": "97fc13f1db2941c5e4d7d223d3cbfdd5de96d7d629a4d49a3a0532fe5a663b62",
+    "f5_input.blank.json": "a25393325a55a7d78d0f0a26c143a41eead831fc2e3056f8921cc1e8b2c651fe",
+    "fixture_compatibility.json": "d25ec329b1edaedfd1099cdca91696e95d331c433138a8ab7cf7bcf454d3c676",
+    "original_integrity.json": "1b9994e49d11db7fe2173162dc602d3e29dfef58318c604fa99c766599d619db",
+    "preparation.json": "ca1d760fad7e612e1645de29587a638c7346f4ece4d81c1aa02de7fdb1c321bb",
+    "report.md": "6576f0a23c48bec70d2d18d2faf9b11f48f8f6fb04d07a422266c581e91a75bb",
+    "route_policy_to_fill.json": "58890ff59e1d95323deb05401063411724f5069f0579a471ce32fbca30af6aeb",
+    "run_manifest.json": "a9f9ad339f6f5a9c12b55cf7314b20d6af983e679c993ea7ee8e81eda2116c8e",
+    "solver_capability.json": "0ce5ef19c488f8be49e3412f92b0a4d2e827e2de02b5863e6f929506b73d6af0",
+    "source_bindings.template.json": "c9c0075a3b2b8399439aab73db5c74aa7d7dcad6a7388e22358c545e585d8748",
+    "source_catalog.json": "b37e848f820072520269b9ae814a997cda05c679366ba923aa191562ad88c594",
+    "source_lock.json": "28ba703d7631be78b2b8f29937211b36617201639af71682d7e6cc4f03b8628a",
+    "tests.log": "0dd3a27223f838c00ab54d8358ee66e032ae7afd558779ed1ac05d2ba8ea58b5",
+    "tests/test_research_dataset.py": "90096ade3812c7bc290a722097f2fed9b4752128dfa4c716f57c9904846d2e7f",
+    "tv1_input.template.json": "c03cf3a86f424615756e30e8029f8d00b434d0a8a9b9c87503c9697821b7e14a",
+    "tv1_parameters_to_fill.csv": "2b6a4af4f5764200c5ea5fa6f1f2c2309ed676d74fb4b663781899dbcfca76c5",
+    "verification.md": "453c246b91a678e43f0a835a6a2d84b65287f6b17223599ce3ee90cafcb288a5"
+  },
+  "python": "3.11.17",
+  "source_data_and_research_scenario_separate": true,
+  "source_inputs_sha256": {
+    "data/data_contract.py": "5cc6ebc39a97363b9df2eee80c9fc6e789724d739d4f9a77ef59a53ae4da2098",
+    "data/research/data-contract-v1-2026-11-24/manifest.json": "78ddf0d247184bc978939821b630aaffb87759bdabeb105cc27a6493ddc5cb4a",
+    "data/research/provenance-recovery-v1-2026-11-24/manifest.json": "ee5f34a93162cd81e13f6ec78a1513c4c6bd86b84a480714cca5e87fa2baf9dd",
+    "data/research_dataset.py": "641e6a0d0c8643e765f1344159d8b14765e4dab39a61118a50a081d75c6d361e"
+  },
+  "status": "BLOCKED_PENDING_TV1_INPUT",
+  "target": "f5-offline.1",
+  "version": "TV2_RESEARCH_DATASET_V1"
+}

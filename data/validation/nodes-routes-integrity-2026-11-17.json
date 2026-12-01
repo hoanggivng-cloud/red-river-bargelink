@@ -1,0 +1,1914 @@
+{
+  "date": "2026-11-17",
+  "scope": "offline read-only audit, no route recalculation",
+  "head": "d7aa32676d3a03752a08f78e4e580774ffe589b1",
+  "branch": "feat/tv2-logistics-data",
+  "nodes": [
+    {
+      "node_id": "KCN001",
+      "name": "KCN Quế Võ",
+      "type": "KCN",
+      "latitude": "21.153635",
+      "longitude": "106.114523",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_coordinates_batch_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "NOT_APPLICABLE",
+      "route_status": "NOT_ASSESSED",
+      "note": "Coordinates manually selected by user; representative KCN point, gate accuracy pending verification; role=UNKNOWN; logistics_ready=false",
+      "source_ids": [
+        "MANUAL_KCN001_latitude",
+        "MANUAL_KCN001_longitude"
+      ],
+      "missing_source_fields": [
+        "MANUAL_KCN001_latitude.source_url",
+        "MANUAL_KCN001_latitude.accessed_at",
+        "MANUAL_KCN001_longitude.source_url",
+        "MANUAL_KCN001_longitude.accessed_at"
+      ],
+      "road_snap": {
+        "node_id": "KCN001",
+        "osm_node": "12952100235",
+        "snap_distance_m": "20.9103781916318",
+        "status": "SNAPPED"
+      },
+      "road_snap_audit": {
+        "method": "EPSG:32648 Euclidean, same as original algorithm",
+        "nearest_osm_node": "12952100235",
+        "nearest_matches": true,
+        "fixed_snap_distance_m": 20.9103781916318,
+        "difference_from_recorded_m": 0.0
+      }
+    },
+    {
+      "node_id": "KCN002",
+      "name": "KCN Quế Võ II",
+      "type": "KCN",
+      "latitude": "21.124021",
+      "longitude": "106.223056",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_coordinates_batch_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "NOT_APPLICABLE",
+      "route_status": "NOT_ASSESSED",
+      "note": "Coordinates manually selected by user; representative KCN point, gate accuracy pending verification; role=UNKNOWN; logistics_ready=false",
+      "source_ids": [
+        "MANUAL_KCN002_latitude",
+        "MANUAL_KCN002_longitude"
+      ],
+      "missing_source_fields": [
+        "MANUAL_KCN002_latitude.source_url",
+        "MANUAL_KCN002_latitude.accessed_at",
+        "MANUAL_KCN002_longitude.source_url",
+        "MANUAL_KCN002_longitude.accessed_at"
+      ],
+      "road_snap": {
+        "node_id": "KCN002",
+        "osm_node": "5735201546",
+        "snap_distance_m": "85.54599125045502",
+        "status": "SNAPPED"
+      },
+      "road_snap_audit": {
+        "method": "EPSG:32648 Euclidean, same as original algorithm",
+        "nearest_osm_node": "5735201546",
+        "nearest_matches": true,
+        "fixed_snap_distance_m": 85.54599125045502,
+        "difference_from_recorded_m": 0.0
+      }
+    },
+    {
+      "node_id": "KCN003",
+      "name": "KCN Quế Võ III",
+      "type": "KCN",
+      "latitude": "21.138581",
+      "longitude": "106.178801",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_coordinates_batch_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "NOT_APPLICABLE",
+      "route_status": "NOT_ASSESSED",
+      "note": "Coordinates manually selected by user; representative KCN point, gate accuracy pending verification; role=UNKNOWN; logistics_ready=false",
+      "source_ids": [
+        "MANUAL_KCN003_latitude",
+        "MANUAL_KCN003_longitude"
+      ],
+      "missing_source_fields": [
+        "MANUAL_KCN003_latitude.source_url",
+        "MANUAL_KCN003_latitude.accessed_at",
+        "MANUAL_KCN003_longitude.source_url",
+        "MANUAL_KCN003_longitude.accessed_at"
+      ],
+      "road_snap": {
+        "node_id": "KCN003",
+        "osm_node": "8334105042",
+        "snap_distance_m": "64.16258117364073",
+        "status": "SNAPPED"
+      },
+      "road_snap_audit": {
+        "method": "EPSG:32648 Euclidean, same as original algorithm",
+        "nearest_osm_node": "8334105042",
+        "nearest_matches": true,
+        "fixed_snap_distance_m": 64.16258117364073,
+        "difference_from_recorded_m": 0.0
+      }
+    },
+    {
+      "node_id": "KCN004",
+      "name": "KCN Yên Phong",
+      "type": "KCN",
+      "latitude": "21.202861",
+      "longitude": "106.000222",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_coordinates_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "NOT_APPLICABLE",
+      "route_status": "NOT_ASSESSED",
+      "note": "Coordinates manually selected by user; representative KCN point, gate accuracy pending verification; role=ROAD_ACCESS_REFERENCE; logistics_ready=false",
+      "source_ids": [
+        "MANUAL_KCN004_latitude",
+        "MANUAL_KCN004_longitude"
+      ],
+      "missing_source_fields": [
+        "MANUAL_KCN004_latitude.source_url",
+        "MANUAL_KCN004_latitude.accessed_at",
+        "MANUAL_KCN004_longitude.source_url",
+        "MANUAL_KCN004_longitude.accessed_at"
+      ],
+      "road_snap": {
+        "node_id": "KCN004",
+        "osm_node": "5741871685",
+        "snap_distance_m": "10.564440314770309",
+        "status": "SNAPPED"
+      },
+      "road_snap_audit": {
+        "method": "EPSG:32648 Euclidean, same as original algorithm",
+        "nearest_osm_node": "5741871685",
+        "nearest_matches": true,
+        "fixed_snap_distance_m": 10.564440314770309,
+        "difference_from_recorded_m": 0.0
+      }
+    },
+    {
+      "node_id": "KCN005",
+      "name": "KCN Yên Phong II",
+      "type": "KCN",
+      "latitude": "21.212661",
+      "longitude": "105.958254",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_coordinates_batch_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "NOT_APPLICABLE",
+      "route_status": "NOT_ASSESSED",
+      "note": "Coordinates manually selected by user; representative KCN point, gate accuracy pending verification; role=UNKNOWN; logistics_ready=false",
+      "source_ids": [
+        "MANUAL_KCN005_latitude",
+        "MANUAL_KCN005_longitude"
+      ],
+      "missing_source_fields": [
+        "MANUAL_KCN005_latitude.source_url",
+        "MANUAL_KCN005_latitude.accessed_at",
+        "MANUAL_KCN005_longitude.source_url",
+        "MANUAL_KCN005_longitude.accessed_at"
+      ],
+      "road_snap": {
+        "node_id": "KCN005",
+        "osm_node": "12921646585",
+        "snap_distance_m": "7.845312789435116",
+        "status": "SNAPPED"
+      },
+      "road_snap_audit": {
+        "method": "EPSG:32648 Euclidean, same as original algorithm",
+        "nearest_osm_node": "12921646585",
+        "nearest_matches": true,
+        "fixed_snap_distance_m": 7.845312789435116,
+        "difference_from_recorded_m": 0.0
+      }
+    },
+    {
+      "node_id": "KCN006",
+      "name": "KCN Tiên Sơn",
+      "type": "KCN",
+      "latitude": "21.124155",
+      "longitude": "105.997971",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_coordinates_batch_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "NOT_APPLICABLE",
+      "route_status": "NOT_ASSESSED",
+      "note": "Coordinates manually selected by user; representative KCN point, gate accuracy pending verification; role=UNKNOWN; logistics_ready=false",
+      "source_ids": [
+        "MANUAL_KCN006_latitude",
+        "MANUAL_KCN006_longitude"
+      ],
+      "missing_source_fields": [
+        "MANUAL_KCN006_latitude.source_url",
+        "MANUAL_KCN006_latitude.accessed_at",
+        "MANUAL_KCN006_longitude.source_url",
+        "MANUAL_KCN006_longitude.accessed_at"
+      ],
+      "road_snap": {
+        "node_id": "KCN006",
+        "osm_node": "13897989621",
+        "snap_distance_m": "13.563263193938216",
+        "status": "SNAPPED"
+      },
+      "road_snap_audit": {
+        "method": "EPSG:32648 Euclidean, same as original algorithm",
+        "nearest_osm_node": "13897989621",
+        "nearest_matches": true,
+        "fixed_snap_distance_m": 13.563263193938216,
+        "difference_from_recorded_m": 0.0
+      }
+    },
+    {
+      "node_id": "KCN007",
+      "name": "KCN Đại Đồng - Hoàn Sơn",
+      "type": "KCN",
+      "latitude": "21.101399",
+      "longitude": "105.988489",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_coordinates_batch_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "NOT_APPLICABLE",
+      "route_status": "NOT_ASSESSED",
+      "note": "Coordinates manually selected by user; representative KCN point, gate accuracy pending verification; role=UNKNOWN; logistics_ready=false",
+      "source_ids": [
+        "MANUAL_KCN007_latitude",
+        "MANUAL_KCN007_longitude"
+      ],
+      "missing_source_fields": [
+        "MANUAL_KCN007_latitude.source_url",
+        "MANUAL_KCN007_latitude.accessed_at",
+        "MANUAL_KCN007_longitude.source_url",
+        "MANUAL_KCN007_longitude.accessed_at"
+      ],
+      "road_snap": {
+        "node_id": "KCN007",
+        "osm_node": "9719665694",
+        "snap_distance_m": "17.808833312606495",
+        "status": "SNAPPED"
+      },
+      "road_snap_audit": {
+        "method": "EPSG:32648 Euclidean, same as original algorithm",
+        "nearest_osm_node": "9719665694",
+        "nearest_matches": true,
+        "fixed_snap_distance_m": 17.808833312606495,
+        "difference_from_recorded_m": 0.0
+      }
+    },
+    {
+      "node_id": "KCN008",
+      "name": "KCN Nam Sơn - Hạp Lĩnh",
+      "type": "KCN",
+      "latitude": "21.130999",
+      "longitude": "106.098371",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_coordinates_batch_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "NOT_APPLICABLE",
+      "route_status": "NOT_ASSESSED",
+      "note": "Coordinates manually selected by user; representative KCN point, gate accuracy pending verification; role=UNKNOWN; logistics_ready=false",
+      "source_ids": [
+        "MANUAL_KCN008_latitude",
+        "MANUAL_KCN008_longitude"
+      ],
+      "missing_source_fields": [
+        "MANUAL_KCN008_latitude.source_url",
+        "MANUAL_KCN008_latitude.accessed_at",
+        "MANUAL_KCN008_longitude.source_url",
+        "MANUAL_KCN008_longitude.accessed_at"
+      ],
+      "road_snap": {
+        "node_id": "KCN008",
+        "osm_node": "13153213257",
+        "snap_distance_m": "98.20586592039645",
+        "status": "SNAPPED"
+      },
+      "road_snap_audit": {
+        "method": "EPSG:32648 Euclidean, same as original algorithm",
+        "nearest_osm_node": "13153213257",
+        "nearest_matches": true,
+        "fixed_snap_distance_m": 98.20586592039645,
+        "difference_from_recorded_m": 0.0
+      }
+    },
+    {
+      "node_id": "ICD001_GATE",
+      "name": "ICD Tan Cang Que Vo - Truck Gate",
+      "type": "ICD",
+      "latitude": "21.116857",
+      "longitude": "106.260613",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_logistics_nodes_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "PENDING",
+      "route_status": "PENDING",
+      "note": "facility_id=ICD001; node_type=ICD_GATE; EPSG:4326; logistics_ready=false; user-selected point, not verified gate/berth; see logistics_node_details.csv",
+      "source_ids": [
+        "GEO_MANUAL_ICD001_GATE_latitude",
+        "GEO_MANUAL_ICD001_GATE_longitude"
+      ],
+      "missing_source_fields": [
+        "GEO_MANUAL_ICD001_GATE_latitude.source_url",
+        "GEO_MANUAL_ICD001_GATE_latitude.accessed_at",
+        "GEO_MANUAL_ICD001_GATE_longitude.source_url",
+        "GEO_MANUAL_ICD001_GATE_longitude.accessed_at"
+      ],
+      "road_snap": {
+        "node_id": "ICD001_GATE",
+        "osm_node": "8341709989",
+        "snap_distance_m": "14.904265449951838",
+        "status": "SNAPPED"
+      },
+      "road_snap_audit": {
+        "method": "EPSG:32648 Euclidean, same as original algorithm",
+        "nearest_osm_node": "8341709989",
+        "nearest_matches": true,
+        "fixed_snap_distance_m": 14.904265449951838,
+        "difference_from_recorded_m": 0.0
+      }
+    },
+    {
+      "node_id": "ICD001_BERTH",
+      "name": "ICD Tan Cang Que Vo - Barge Berth",
+      "type": "BERTH",
+      "latitude": "21.116497",
+      "longitude": "106.258879",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_logistics_nodes_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "PENDING",
+      "route_status": "PENDING",
+      "note": "facility_id=ICD001; node_type=BARGE_TERMINAL; EPSG:4326; logistics_ready=false; user-selected point, not verified gate/berth; see logistics_node_details.csv",
+      "source_ids": [
+        "GEO_MANUAL_ICD001_BERTH_latitude",
+        "GEO_MANUAL_ICD001_BERTH_longitude"
+      ],
+      "missing_source_fields": [
+        "GEO_MANUAL_ICD001_BERTH_latitude.source_url",
+        "GEO_MANUAL_ICD001_BERTH_latitude.accessed_at",
+        "GEO_MANUAL_ICD001_BERTH_longitude.source_url",
+        "GEO_MANUAL_ICD001_BERTH_longitude.accessed_at"
+      ],
+      "road_snap": null
+    },
+    {
+      "node_id": "PORT001_GATE",
+      "name": "TC-HICT – Container Truck Gate",
+      "type": "TERMINAL",
+      "latitude": "20.797024",
+      "longitude": "106.903801",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_logistics_nodes_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "PENDING",
+      "route_status": "PENDING",
+      "note": "facility_id=PORT001; node_type=PORT_GATE; EPSG:4326; logistics_ready=false; user-selected point, not verified gate/berth; see logistics_node_details.csv",
+      "source_ids": [
+        "GEO_MANUAL_PORT001_GATE_latitude",
+        "GEO_MANUAL_PORT001_GATE_longitude"
+      ],
+      "missing_source_fields": [
+        "GEO_MANUAL_PORT001_GATE_latitude.source_url",
+        "GEO_MANUAL_PORT001_GATE_latitude.accessed_at",
+        "GEO_MANUAL_PORT001_GATE_longitude.source_url",
+        "GEO_MANUAL_PORT001_GATE_longitude.accessed_at"
+      ],
+      "road_snap": {
+        "node_id": "PORT001_GATE",
+        "osm_node": "8630371680",
+        "snap_distance_m": "85.22849788338044",
+        "status": "SNAPPED"
+      },
+      "road_snap_audit": {
+        "method": "EPSG:32648 Euclidean, same as original algorithm",
+        "nearest_osm_node": "8630371680",
+        "nearest_matches": true,
+        "fixed_snap_distance_m": 85.22849788338044,
+        "difference_from_recorded_m": 0.0
+      }
+    },
+    {
+      "node_id": "PORT001_BERTH",
+      "name": "TC-HICT – Barge Berth",
+      "type": "BERTH",
+      "latitude": "20.797835",
+      "longitude": "106.908274",
+      "coordinate_type": "UNKNOWN",
+      "source_url": "",
+      "accessed_at": "",
+      "verification_status": "PENDING",
+      "osm_url": "",
+      "evidence_file": "data/collection/manual_logistics_nodes_evidence.md",
+      "identity_status": "USER_PROVIDED",
+      "barge_status": "PENDING",
+      "route_status": "PENDING",
+      "note": "facility_id=PORT001; node_type=PORT_BERTH; EPSG:4326; logistics_ready=false; user-selected point, not verified gate/berth; see logistics_node_details.csv",
+      "source_ids": [
+        "GEO_MANUAL_PORT001_BERTH_latitude",
+        "GEO_MANUAL_PORT001_BERTH_longitude"
+      ],
+      "missing_source_fields": [
+        "GEO_MANUAL_PORT001_BERTH_latitude.source_url",
+        "GEO_MANUAL_PORT001_BERTH_latitude.accessed_at",
+        "GEO_MANUAL_PORT001_BERTH_longitude.source_url",
+        "GEO_MANUAL_PORT001_BERTH_longitude.accessed_at"
+      ],
+      "road_snap": null
+    }
+  ],
+  "routes": [
+    {
+      "route_id": "ROAD_KCN001_ICD001_GATE",
+      "origin_id": "KCN001",
+      "dest_id": "ICD001_GATE",
+      "mode": "ROAD",
+      "distance_km": "16.818366758",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN001_ICD001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 16.818366757917072,
+      "proof_sha256": "00aa0fe323e231daf49fb39556a032dcaa8bb12c9147bc72f0f6e07868353ae9",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 105,
+      "tags": {
+        "service": [
+          "alley"
+        ]
+      },
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN001_PORT001_GATE",
+      "origin_id": "KCN001",
+      "dest_id": "PORT001_GATE",
+      "mode": "ROAD",
+      "distance_km": "109.960330316",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN001_PORT001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 109.96033031569462,
+      "proof_sha256": "0142edd6607e4d6e6fbe2c1d75c834a34cbae864940e68909584fb2a50a9416a",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 563,
+      "tags": {
+        "service": [
+          "alley"
+        ],
+        "maxspeed": [
+          "40",
+          "50",
+          "60",
+          "80",
+          "90"
+        ],
+        "maxweight": [
+          "20"
+        ]
+      },
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN002_ICD001_GATE",
+      "origin_id": "KCN002",
+      "dest_id": "ICD001_GATE",
+      "mode": "ROAD",
+      "distance_km": "5.267459709",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN002_ICD001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 5.267459708845266,
+      "proof_sha256": "a7504ef8f3e856944b2d496db1121e66ec2e41b15258d10e91da6abe425030a9",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 31,
+      "tags": {},
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN002_PORT001_GATE",
+      "origin_id": "KCN002",
+      "dest_id": "PORT001_GATE",
+      "mode": "ROAD",
+      "distance_km": "98.409423267",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN002_PORT001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 98.40942326662281,
+      "proof_sha256": "0b9af83ae0525477fa52f9306126a9b5f5ba93febfd72466c7ae1c4f0cac62d2",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 489,
+      "tags": {
+        "service": [
+          "alley"
+        ],
+        "maxspeed": [
+          "40",
+          "50",
+          "60",
+          "80",
+          "90"
+        ],
+        "maxweight": [
+          "20"
+        ]
+      },
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN003_ICD001_GATE",
+      "origin_id": "KCN003",
+      "dest_id": "ICD001_GATE",
+      "mode": "ROAD",
+      "distance_km": "10.053844640",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN003_ICD001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 10.05384463975316,
+      "proof_sha256": "8ad76d73a74b4e8320c6cc20ac737d2a4f80acb15db8189a5c71669b24b50a0e",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 56,
+      "tags": {},
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN003_PORT001_GATE",
+      "origin_id": "KCN003",
+      "dest_id": "PORT001_GATE",
+      "mode": "ROAD",
+      "distance_km": "103.195808198",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN003_PORT001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 103.1958081975307,
+      "proof_sha256": "693781c2ee813259f867ca5e5a8a634ac2b794ef18386872868a9e365729328f",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 514,
+      "tags": {
+        "service": [
+          "alley"
+        ],
+        "maxspeed": [
+          "40",
+          "50",
+          "60",
+          "80",
+          "90"
+        ],
+        "maxweight": [
+          "20"
+        ]
+      },
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN004_ICD001_GATE",
+      "origin_id": "KCN004",
+      "dest_id": "ICD001_GATE",
+      "mode": "ROAD",
+      "distance_km": "30.881634199",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN004_ICD001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 30.881634199267577,
+      "proof_sha256": "c829d5012c007887d8acd15d96d97c5194e06506dccdec126a23ea4e41175e30",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 293,
+      "tags": {
+        "access": [
+          "no",
+          "permissive"
+        ],
+        "maxspeed": [
+          "50",
+          "60"
+        ]
+      },
+      "hard_deny_edges": [
+        {
+          "u": 3250435649,
+          "v": 13681999372,
+          "key": 0,
+          "osmid": 318673561,
+          "length_m": 24.443995482172323,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 13681999372,
+          "v": 8816982124,
+          "key": 0,
+          "osmid": 318673561,
+          "length_m": 7.7103109497814835,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 8816982124,
+          "v": 3250435655,
+          "key": 0,
+          "osmid": 318673561,
+          "length_m": 34.36503954114309,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250435655,
+          "v": 3250435644,
+          "key": 0,
+          "osmid": 318673561,
+          "length_m": 152.08042744869778,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250435644,
+          "v": 3250435645,
+          "key": 0,
+          "osmid": 318673563,
+          "length_m": 17.90366556647969,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250435645,
+          "v": 3250436066,
+          "key": 0,
+          "osmid": 318673563,
+          "length_m": 21.91472942259343,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250436066,
+          "v": 3250436078,
+          "key": 0,
+          "osmid": 1333491829,
+          "length_m": 21.874184281954005,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250436078,
+          "v": 13681999391,
+          "key": 0,
+          "osmid": 318673566,
+          "length_m": 152.5106379720241,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 13681999391,
+          "v": 3250441327,
+          "key": 0,
+          "osmid": 318673566,
+          "length_m": 19.3455389868068,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250441327,
+          "v": 13959317680,
+          "key": 0,
+          "osmid": 318673994,
+          "length_m": 16.992011841525287,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 13959317680,
+          "v": 14172390599,
+          "key": 0,
+          "osmid": 1531572494,
+          "length_m": 32.44778836550162,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 14172390599,
+          "v": 3250441325,
+          "key": 0,
+          "osmid": 1558031741,
+          "length_m": 33.23524644476602,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250441325,
+          "v": 3250441322,
+          "key": 0,
+          "osmid": [
+            318674000,
+            318674004,
+            1567280997
+          ],
+          "length_m": 136.10327886746467,
+          "deny_tags": {
+            "access": "no"
+          }
+        }
+      ],
+      "hard_deny_length_m": 670.9268551709104,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN004_PORT001_GATE",
+      "origin_id": "KCN004",
+      "dest_id": "PORT001_GATE",
+      "mode": "ROAD",
+      "distance_km": "123.849436907",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN004_PORT001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 123.84943690697996,
+      "proof_sha256": "cbbfc89eda4084a539419626b9a6f8c4e97d54cbb5af2cdd9c82546b3894fef5",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 630,
+      "tags": {
+        "maxspeed": [
+          "40",
+          "50",
+          "60",
+          "80",
+          "90"
+        ],
+        "maxheight": [
+          "4.75"
+        ],
+        "motor_vehicle": [
+          "yes"
+        ],
+        "hgv:conditional": [
+          "no @ (weight>=15)"
+        ],
+        "maxweight": [
+          "20"
+        ]
+      },
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN005_ICD001_GATE",
+      "origin_id": "KCN005",
+      "dest_id": "ICD001_GATE",
+      "mode": "ROAD",
+      "distance_km": "35.814626699",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN005_ICD001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 35.81462669921707,
+      "proof_sha256": "dd28322ae637761390ec1a5c95d283976bfc3a9fea569086cacd112f10d7502e",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 351,
+      "tags": {
+        "access": [
+          "no",
+          "permissive"
+        ],
+        "maxspeed": [
+          "50",
+          "60"
+        ]
+      },
+      "hard_deny_edges": [
+        {
+          "u": 3250435649,
+          "v": 13681999372,
+          "key": 0,
+          "osmid": 318673561,
+          "length_m": 24.443995482172323,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 13681999372,
+          "v": 8816982124,
+          "key": 0,
+          "osmid": 318673561,
+          "length_m": 7.7103109497814835,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 8816982124,
+          "v": 3250435655,
+          "key": 0,
+          "osmid": 318673561,
+          "length_m": 34.36503954114309,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250435655,
+          "v": 3250435644,
+          "key": 0,
+          "osmid": 318673561,
+          "length_m": 152.08042744869778,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250435644,
+          "v": 3250435645,
+          "key": 0,
+          "osmid": 318673563,
+          "length_m": 17.90366556647969,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250435645,
+          "v": 3250436066,
+          "key": 0,
+          "osmid": 318673563,
+          "length_m": 21.91472942259343,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250436066,
+          "v": 3250436078,
+          "key": 0,
+          "osmid": 1333491829,
+          "length_m": 21.874184281954005,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250436078,
+          "v": 13681999391,
+          "key": 0,
+          "osmid": 318673566,
+          "length_m": 152.5106379720241,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 13681999391,
+          "v": 3250441327,
+          "key": 0,
+          "osmid": 318673566,
+          "length_m": 19.3455389868068,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250441327,
+          "v": 13959317680,
+          "key": 0,
+          "osmid": 318673994,
+          "length_m": 16.992011841525287,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 13959317680,
+          "v": 14172390599,
+          "key": 0,
+          "osmid": 1531572494,
+          "length_m": 32.44778836550162,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 14172390599,
+          "v": 3250441325,
+          "key": 0,
+          "osmid": 1558031741,
+          "length_m": 33.23524644476602,
+          "deny_tags": {
+            "access": "no"
+          }
+        },
+        {
+          "u": 3250441325,
+          "v": 3250441322,
+          "key": 0,
+          "osmid": [
+            318674000,
+            318674004,
+            1567280997
+          ],
+          "length_m": 136.10327886746467,
+          "deny_tags": {
+            "access": "no"
+          }
+        }
+      ],
+      "hard_deny_length_m": 670.9268551709104,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN005_PORT001_GATE",
+      "origin_id": "KCN005",
+      "dest_id": "PORT001_GATE",
+      "mode": "ROAD",
+      "distance_km": "128.562914917",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN005_PORT001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 128.56291491709553,
+      "proof_sha256": "bd3db82ba715b6a126e64e0453f5ce044d36355d5c0bdbd61138c4bb4bc18c18",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 658,
+      "tags": {
+        "maxspeed": [
+          "40",
+          "50",
+          "60",
+          "80",
+          "90"
+        ],
+        "maxheight": [
+          "4.75"
+        ],
+        "motor_vehicle": [
+          "yes"
+        ],
+        "hgv:conditional": [
+          "no @ (weight>=15)"
+        ],
+        "maxweight": [
+          "20"
+        ]
+      },
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN006_ICD001_GATE",
+      "origin_id": "KCN006",
+      "dest_id": "ICD001_GATE",
+      "mode": "ROAD",
+      "distance_km": "31.206966476",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN006_ICD001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 31.206966475738202,
+      "proof_sha256": "141f93298d6c80a8f7ac794b2d4eedb7cd41e1f95194a978fc16637a13d46442",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 201,
+      "tags": {},
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN006_PORT001_GATE",
+      "origin_id": "KCN006",
+      "dest_id": "PORT001_GATE",
+      "mode": "ROAD",
+      "distance_km": "117.297899985",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN006_PORT001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 117.29789998542282,
+      "proof_sha256": "1f0e461c3eb7a0344ef6ea7b2beaee2c0a6d927a2f926f39305c20097399a788",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 668,
+      "tags": {
+        "motor_vehicle": [
+          "yes"
+        ],
+        "hgv:conditional": [
+          "no @ (weight>=15)"
+        ],
+        "maxspeed": [
+          "40",
+          "50",
+          "60",
+          "90"
+        ],
+        "maxweight": [
+          "20"
+        ]
+      },
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN007_ICD001_GATE",
+      "origin_id": "KCN007",
+      "dest_id": "ICD001_GATE",
+      "mode": "ROAD",
+      "distance_km": "31.791380873",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN007_ICD001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 31.79138087251566,
+      "proof_sha256": "18cb803184a7cab0ff26aa5685bf36dbefe640a2397e745366721fe7fbc1137b",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 183,
+      "tags": {},
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN007_PORT001_GATE",
+      "origin_id": "KCN007",
+      "dest_id": "PORT001_GATE",
+      "mode": "ROAD",
+      "distance_km": "116.554862423",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN007_PORT001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 116.55486242254902,
+      "proof_sha256": "cc9a76f500a5d11b136ae90e677a995e9b56a54c0647f1d7238a40fb94695e81",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 636,
+      "tags": {
+        "maxspeed": [
+          "40",
+          "50",
+          "60",
+          "90"
+        ],
+        "maxweight": [
+          "20"
+        ]
+      },
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN008_ICD001_GATE",
+      "origin_id": "KCN008",
+      "dest_id": "ICD001_GATE",
+      "mode": "ROAD",
+      "distance_km": "19.790079979",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN008_ICD001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 19.790079978701915,
+      "proof_sha256": "b54bc1312710befcf76995a15169724d32f37c326486304781c563fd86bc46f2",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 103,
+      "tags": {},
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    },
+    {
+      "route_id": "ROAD_KCN008_PORT001_GATE",
+      "origin_id": "KCN008",
+      "dest_id": "PORT001_GATE",
+      "mode": "ROAD",
+      "distance_km": "112.721461756",
+      "duration_h": "",
+      "calculation_status": "SUCCESS",
+      "verification_status": "PENDING",
+      "truck_access_status": "UNVERIFIED",
+      "method": "Local BBBike OSM PBF read with pyosmium, OSMnx drive_service filter + OSMnx graph builder, directed NetworkX Dijkstra length; snapped-node to snapped-node, no access connectors",
+      "source_url": "https://download.BBBike.org",
+      "accessed_at": "2026-10-23T16:41:49Z",
+      "calculated_at": "2026-10-23T16:59:07Z",
+      "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "evidence_file": "data/road_routing/evidence/ROAD_KCN008_PORT001_GATE.json",
+      "error": "",
+      "summed_edge_distance_km": 112.72146175575003,
+      "proof_sha256": "872b81715caebfd973f2a765eef62064da13d2f025c5fb5e32bd130fd8c2ae58",
+      "proof_matches_git_0564f3c": true,
+      "path_edges": 567,
+      "tags": {
+        "motor_vehicle": [
+          "yes"
+        ],
+        "hgv:conditional": [
+          "no @ (weight>=15)"
+        ],
+        "maxspeed": [
+          "40",
+          "50",
+          "60",
+          "90"
+        ],
+        "maxweight": [
+          "20"
+        ]
+      },
+      "hard_deny_edges": [],
+      "hard_deny_length_m": 0,
+      "edges_match_directed_graph": true
+    }
+  ],
+  "hash_checks": [
+    {
+      "context": "graph_manifest.graph",
+      "path": "data/road_routing/evidence/road.graphml",
+      "expected_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "exists": true,
+      "observed_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "matches": true
+    },
+    {
+      "context": "graph_manifest.nodes",
+      "path": "data/processed/nodes_candidates.csv",
+      "expected_sha256": "f3c519ab2e7530445f82e73c1b4a0c999e92e8f7114555286d4d028c74150986",
+      "exists": true,
+      "observed_sha256": "99da2e71cf6e25a662afe93d4eaf90afead956801eaa13e2450c32f1eb2442cb",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "run_manifest.inputs",
+      "path": "data/processed/nodes_candidates.csv",
+      "expected_sha256": "f3c519ab2e7530445f82e73c1b4a0c999e92e8f7114555286d4d028c74150986",
+      "exists": true,
+      "observed_sha256": "99da2e71cf6e25a662afe93d4eaf90afead956801eaa13e2450c32f1eb2442cb",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "run_manifest.inputs",
+      "path": "data/processed/locations.csv",
+      "expected_sha256": "99b658c69bc93919bfdf801c2003fff3a4e2721d10744ebf1269066d795f8ad4",
+      "exists": true,
+      "observed_sha256": "6e31301df6ef8e5a19d2f0148b189d933eaf4c406c7972294612d18f0cd0a6ed",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/road_routing/evidence/road.graphml",
+      "expected_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "exists": true,
+      "observed_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "matches": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/icd_terminal_validation_queue.csv",
+      "expected_sha256": "6628a111e89aada0b8f79a939532d34552353b5f2136032a78bd52182bc06652",
+      "exists": true,
+      "observed_sha256": "7458b81e683539ffda8d2262a464b7abd871aa0473ab072cfae5c9836f3bd0d0",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/locations.csv",
+      "expected_sha256": "6e31301df6ef8e5a19d2f0148b189d933eaf4c406c7972294612d18f0cd0a6ed",
+      "exists": true,
+      "observed_sha256": "6e31301df6ef8e5a19d2f0148b189d933eaf4c406c7972294612d18f0cd0a6ed",
+      "matches": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/logistics_node_details.csv",
+      "expected_sha256": "0dd0e2b1145c6a63d540e1ea60423a63b45dd2a342767dfe43a55d9941a2d398",
+      "exists": true,
+      "observed_sha256": "3f77fb6c45b9866e3a13e67d3da4fe4587bdf3c73ed62869951361db5b63245f",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/nodes.csv",
+      "expected_sha256": "583514d02c53b02b146514baace64bbec67477a6e1dbb125c83bdbb478483f4d",
+      "exists": true,
+      "observed_sha256": "583514d02c53b02b146514baace64bbec67477a6e1dbb125c83bdbb478483f4d",
+      "matches": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/nodes_candidates.csv",
+      "expected_sha256": "f3c519ab2e7530445f82e73c1b4a0c999e92e8f7114555286d4d028c74150986",
+      "exists": true,
+      "observed_sha256": "99da2e71cf6e25a662afe93d4eaf90afead956801eaa13e2450c32f1eb2442cb",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/nodes_pending.csv",
+      "expected_sha256": "b30019317eee0cc4bae3ea97ae3937f2a65560dda6c38c794eeda3d4d38699df",
+      "exists": true,
+      "observed_sha256": "26f565c531c198dfaf9a7672383a44713ce77c8207497250e98285bbc97de86d",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/osm_coordinate_candidates.csv",
+      "expected_sha256": "72e4112012d9602f3c9bf64c43a2f1ab9c9508ec61b15e84ef8f56e70fa5b098",
+      "exists": true,
+      "observed_sha256": "7fd07007708824283ae2527ed4fd41dc8b9c5416f3def250ba1e407123bf327a",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/osm_lookup_queue.csv",
+      "expected_sha256": "e09fbf0bc0c43fa8d75016a2880138956dcb2e9f6c8eab2cfde938e85560808b",
+      "exists": true,
+      "observed_sha256": "f51f84e702e7dd3fd7b240f72a72c4451eb8346466bb63c8787395b6b789840c",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/road_endpoint_connectivity.csv",
+      "expected_sha256": "0489b2b68a4fc76b58ab5fc8348e661f3245ac6094a3584b8c7ae74b53aba29b",
+      "exists": true,
+      "observed_sha256": "d14f7c3541fdb1fb850db3158648a388844797ea2d4a3b255760b1280eb22358",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/routes.csv",
+      "expected_sha256": "4382ed3cc7e178c969d08d3f0f39957cabdd54c9555ddd97a0ca74f220201699",
+      "exists": true,
+      "observed_sha256": "0e8c4a06c3796c9aea47b7435ba2f0f75684e67993e7a10735d52afd7316feba",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/terminal_barge_validation.csv",
+      "expected_sha256": "210440f10edfb26bfb5693988645d0ca316f9c0a3ed8fc0498721735c9c3443f",
+      "exists": true,
+      "observed_sha256": "73a27081dcada4857f7f06d1fccaf0832e9ae48b8b5941307095bb748a387594",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/waterway_research.csv",
+      "expected_sha256": "f671125a10a24b185a54f0dd976af5feb61a6808b35c248bf6d6d1c5500b14dc",
+      "exists": true,
+      "observed_sha256": "3b7c45c815fc62335075fd5c12904b42880a4ab2ce3c306bdf0f4d6f4d38e5ab",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/locations_normalization_manifest.json",
+      "expected_sha256": "06ec17689d38c8de01c8b9121db26fb755fd7209addfc8863ef1dfead6d95127",
+      "exists": true,
+      "observed_sha256": "e6296d61b21289d2b26ffc6691a80b9843c3db9f5ab3545e797f9378494d9c14",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/crawl_kcn_bac_ninh_cu.py",
+      "expected_sha256": "a25df9321143d959b985f9335e201a5a11afa84a49b1b44223749cdf6c282cf3",
+      "exists": true,
+      "observed_sha256": "a25df9321143d959b985f9335e201a5a11afa84a49b1b44223749cdf6c282cf3",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_evidence/16884c4ca76aa7ef.html",
+      "expected_sha256": "95ebd1d6a026e13ca83cfeccf5e1420bd03e3f508a63a66945f2e9f082d90423",
+      "exists": true,
+      "observed_sha256": "95ebd1d6a026e13ca83cfeccf5e1420bd03e3f508a63a66945f2e9f082d90423",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_evidence/726c3e06f20d14d9.html",
+      "expected_sha256": "f164cfa9833eb2093b42ecf18b4a923b97357b9cbc6c7868c1ac523f05f0fd1c",
+      "exists": true,
+      "observed_sha256": "f164cfa9833eb2093b42ecf18b4a923b97357b9cbc6c7868c1ac523f05f0fd1c",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_evidence/8ee1e79e5cf9a6fa.html",
+      "expected_sha256": "62ed278ecfa082cc03198fa74ccc0ea3df9355bdda26b45ec7e18c87f514f5f5",
+      "exists": true,
+      "observed_sha256": "62ed278ecfa082cc03198fa74ccc0ea3df9355bdda26b45ec7e18c87f514f5f5",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_evidence/988bdc78a1e2014f.html",
+      "expected_sha256": "19eb21120786a58f7022a3e836dd4419d75b027a6f4f3bbcafed3d2625e1ed18",
+      "exists": true,
+      "observed_sha256": "19eb21120786a58f7022a3e836dd4419d75b027a6f4f3bbcafed3d2625e1ed18",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_evidence/a9d5ee649917a313.html",
+      "expected_sha256": "742258f268ca6c188ce70855a795a822b6f91765c2b8b449d49002e9355ca2e3",
+      "exists": true,
+      "observed_sha256": "742258f268ca6c188ce70855a795a822b6f91765c2b8b449d49002e9355ca2e3",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_evidence/b3000bd28f53bebe.html",
+      "expected_sha256": "79c48ac0007679f2ed67f62747368a84935510a2b7572346f1007a3c479c20a9",
+      "exists": true,
+      "observed_sha256": "79c48ac0007679f2ed67f62747368a84935510a2b7572346f1007a3c479c20a9",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_evidence/c23f6a0a80e9d2f0.html",
+      "expected_sha256": "8fed0c9b6a8fedd398c9ff4f4856871c8e80656c1a619224d10fece22aba027b",
+      "exists": true,
+      "observed_sha256": "8fed0c9b6a8fedd398c9ff4f4856871c8e80656c1a619224d10fece22aba027b",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_evidence/ce2af6c2e9c0428a.html",
+      "expected_sha256": "37af49536b1cb14de8da345316f278e3916f1ab320fa6c477fece6d1fcee8e31",
+      "exists": true,
+      "observed_sha256": "37af49536b1cb14de8da345316f278e3916f1ab320fa6c477fece6d1fcee8e31",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_evidence/ef9d464e6e86a49f.html",
+      "expected_sha256": "3cf15ff8fb2bef47b164a2ab9a98324788c631175aff2677d755e7c4c7e5f59d",
+      "exists": true,
+      "observed_sha256": "3cf15ff8fb2bef47b164a2ab9a98324788c631175aff2677d755e7c4c7e5f59d",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_evidence/source_news.js",
+      "expected_sha256": "29f1469da0f8ef376511715e7bd9c05d85e2466c5959815f3fb74191c00951e9",
+      "exists": true,
+      "observed_sha256": "29f1469da0f8ef376511715e7bd9c05d85e2466c5959815f3fb74191c00951e9",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_osm_queue.csv",
+      "expected_sha256": "260e923b2cd8146c62b4068d7e1b3c38c3f5f1542d01a0a5be1ee957952222b4",
+      "exists": true,
+      "observed_sha256": "260e923b2cd8146c62b4068d7e1b3c38c3f5f1542d01a0a5be1ee957952222b4",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_raw.csv",
+      "expected_sha256": "80d7fc3294f9d1a0c5b0a5ad9912353475da130d5b5fb744f089dbfd655a3e68",
+      "exists": true,
+      "observed_sha256": "80d7fc3294f9d1a0c5b0a5ad9912353475da130d5b5fb744f089dbfd655a3e68",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_report.json",
+      "expected_sha256": "b8285c9922731fb063effeea6bc568864200bada050a6a7dc521939817884c0a",
+      "exists": true,
+      "observed_sha256": "b8285c9922731fb063effeea6bc568864200bada050a6a7dc521939817884c0a",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/kcn_bac_ninh_cu_report.md",
+      "expected_sha256": "a3fa554378c5d702f193b047c3e6b221f51e56a9acfdd0c0607bc01a93b16510",
+      "exists": true,
+      "observed_sha256": "a3fa554378c5d702f193b047c3e6b221f51e56a9acfdd0c0607bc01a93b16510",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/manual_coordinates.csv",
+      "expected_sha256": "aba4e668ae16fffb7eb0637fb26973d3999e79ecdff3f5d73e2a67ea47c8467f",
+      "exists": true,
+      "observed_sha256": "aba4e668ae16fffb7eb0637fb26973d3999e79ecdff3f5d73e2a67ea47c8467f",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/manual_coordinates_batch_evidence.md",
+      "expected_sha256": "417656275058cded9be9b74618e5df59a2190f8fe9490e874666d31d6702419d",
+      "exists": true,
+      "observed_sha256": "417656275058cded9be9b74618e5df59a2190f8fe9490e874666d31d6702419d",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/manual_coordinates_evidence.md",
+      "expected_sha256": "d61c4e4d217976e70e021d443f15e1de85835cdd47c219f4341d98da36562341",
+      "exists": true,
+      "observed_sha256": "d61c4e4d217976e70e021d443f15e1de85835cdd47c219f4341d98da36562341",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/manual_coordinates_history/2026-10-20_before_batch.csv",
+      "expected_sha256": "f481ea8ae6cf250f50027e42a219794b7a084248fdfe1c673f7eb20e95d369fb",
+      "exists": true,
+      "observed_sha256": "f481ea8ae6cf250f50027e42a219794b7a084248fdfe1c673f7eb20e95d369fb",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/manual_logistics_nodes.csv",
+      "expected_sha256": "8075e48a6a26e97d721538c62b1fb0f8f5b822f2193f5a415f479ea1a6b9f07e",
+      "exists": true,
+      "observed_sha256": "8075e48a6a26e97d721538c62b1fb0f8f5b822f2193f5a415f479ea1a6b9f07e",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/manual_logistics_nodes_evidence.md",
+      "expected_sha256": "8658e4727bba837f3ece54a6bf914bc6ffc29a766e0f05343cb625d20e13ade4",
+      "exists": true,
+      "observed_sha256": "8658e4727bba837f3ece54a6bf914bc6ffc29a766e0f05343cb625d20e13ade4",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/collection/test_crawl_kcn_bac_ninh_cu.py",
+      "expected_sha256": "16f71a0f8597aea9dc1b2c133cb0bd82034808569c27d111fdb1b8dca4cb4cc0",
+      "exists": true,
+      "observed_sha256": "16f71a0f8597aea9dc1b2c133cb0bd82034808569c27d111fdb1b8dca4cb4cc0",
+      "matches": true
+    },
+    {
+      "context": "normalization.inputs",
+      "path": "data/raw/kcn_bac_ninh_cu.csv",
+      "expected_sha256": "0843afa0238ffcb2cd102c8419c1b262ca0593c16f2e893ac75569f673f7adcb",
+      "exists": true,
+      "observed_sha256": "0843afa0238ffcb2cd102c8419c1b262ca0593c16f2e893ac75569f673f7adcb",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/21e64e4b036f3463.txt",
+      "expected_sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+      "exists": true,
+      "observed_sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/b231c145c9fd7435.txt",
+      "expected_sha256": "658b1cd273d9d0be8535388700a93b02d7e22047ec0371d8448ae847b47a994f",
+      "exists": true,
+      "observed_sha256": "658b1cd273d9d0be8535388700a93b02d7e22047ec0371d8448ae847b47a994f",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/c5cceaf0450e4393.txt",
+      "expected_sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+      "exists": true,
+      "observed_sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/fd92259b6e67b8ed.txt",
+      "expected_sha256": "2567e826623d2adbf94279f94b953ab5834dc5fb7f458d3df7d10ab5e3718c67",
+      "exists": true,
+      "observed_sha256": "2567e826623d2adbf94279f94b953ab5834dc5fb7f458d3df7d10ab5e3718c67",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/a8f80aed4b4a95a4.html",
+      "expected_sha256": "3d75126df43d46667947e3c54b0e470337c5ca3cb29f27e737ce904768a082fa",
+      "exists": true,
+      "observed_sha256": "3d75126df43d46667947e3c54b0e470337c5ca3cb29f27e737ce904768a082fa",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/a5cda1c34b90f275.html",
+      "expected_sha256": "9d8ec9bb3fd1fe5327d70fa5a9cad94d49ffadc826dae802774a15bdd46f1cc1",
+      "exists": true,
+      "observed_sha256": "9d8ec9bb3fd1fe5327d70fa5a9cad94d49ffadc826dae802774a15bdd46f1cc1",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/4f9371487300a871.txt",
+      "expected_sha256": "60271ea8c4296e135e6a5a74b9c0ebdc74e36881afabfcf2eba00cce5e157c6c",
+      "exists": true,
+      "observed_sha256": "60271ea8c4296e135e6a5a74b9c0ebdc74e36881afabfcf2eba00cce5e157c6c",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/bf8e02bb4ec33e79.html",
+      "expected_sha256": "92cb30a93a77c532116f1d3abc1dfa51abb1a6add35180e55b554647de15c33a",
+      "exists": true,
+      "observed_sha256": "92cb30a93a77c532116f1d3abc1dfa51abb1a6add35180e55b554647de15c33a",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/31b7f1246ef875fc.txt",
+      "expected_sha256": "6284baa43d92b7c142877fbbe655a014f1213b17dfc368510b1224c2ab7e25b0",
+      "exists": true,
+      "observed_sha256": "6284baa43d92b7c142877fbbe655a014f1213b17dfc368510b1224c2ab7e25b0",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/26118a07d95272fe.html",
+      "expected_sha256": "002eb1ca314c7236b05900efc792fc84586d0f66c634b935540a51eb2f50e6e5",
+      "exists": true,
+      "observed_sha256": "002eb1ca314c7236b05900efc792fc84586d0f66c634b935540a51eb2f50e6e5",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/21e64e4b036f3463.txt",
+      "expected_sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+      "exists": true,
+      "observed_sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/b231c145c9fd7435.txt",
+      "expected_sha256": "658b1cd273d9d0be8535388700a93b02d7e22047ec0371d8448ae847b47a994f",
+      "exists": true,
+      "observed_sha256": "658b1cd273d9d0be8535388700a93b02d7e22047ec0371d8448ae847b47a994f",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/c5cceaf0450e4393.txt",
+      "expected_sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+      "exists": true,
+      "observed_sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/31b7f1246ef875fc.txt",
+      "expected_sha256": "6284baa43d92b7c142877fbbe655a014f1213b17dfc368510b1224c2ab7e25b0",
+      "exists": true,
+      "observed_sha256": "6284baa43d92b7c142877fbbe655a014f1213b17dfc368510b1224c2ab7e25b0",
+      "matches": true
+    },
+    {
+      "context": "geospatial.acquisition",
+      "path": "data/geospatial/evidence/4828ce696db5b161.html",
+      "expected_sha256": "4434dde71854b4b615bb680bebf3b589770021affe046a3ad7e836e82cf4934b",
+      "exists": true,
+      "observed_sha256": "4434dde71854b4b615bb680bebf3b589770021affe046a3ad7e836e82cf4934b",
+      "matches": true
+    }
+  ],
+  "hash_mismatches": [
+    {
+      "context": "graph_manifest.nodes",
+      "path": "data/processed/nodes_candidates.csv",
+      "expected_sha256": "f3c519ab2e7530445f82e73c1b4a0c999e92e8f7114555286d4d028c74150986",
+      "exists": true,
+      "observed_sha256": "99da2e71cf6e25a662afe93d4eaf90afead956801eaa13e2450c32f1eb2442cb",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "run_manifest.inputs",
+      "path": "data/processed/nodes_candidates.csv",
+      "expected_sha256": "f3c519ab2e7530445f82e73c1b4a0c999e92e8f7114555286d4d028c74150986",
+      "exists": true,
+      "observed_sha256": "99da2e71cf6e25a662afe93d4eaf90afead956801eaa13e2450c32f1eb2442cb",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "run_manifest.inputs",
+      "path": "data/processed/locations.csv",
+      "expected_sha256": "99b658c69bc93919bfdf801c2003fff3a4e2721d10744ebf1269066d795f8ad4",
+      "exists": true,
+      "observed_sha256": "6e31301df6ef8e5a19d2f0148b189d933eaf4c406c7972294612d18f0cd0a6ed",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/icd_terminal_validation_queue.csv",
+      "expected_sha256": "6628a111e89aada0b8f79a939532d34552353b5f2136032a78bd52182bc06652",
+      "exists": true,
+      "observed_sha256": "7458b81e683539ffda8d2262a464b7abd871aa0473ab072cfae5c9836f3bd0d0",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/logistics_node_details.csv",
+      "expected_sha256": "0dd0e2b1145c6a63d540e1ea60423a63b45dd2a342767dfe43a55d9941a2d398",
+      "exists": true,
+      "observed_sha256": "3f77fb6c45b9866e3a13e67d3da4fe4587bdf3c73ed62869951361db5b63245f",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/nodes_candidates.csv",
+      "expected_sha256": "f3c519ab2e7530445f82e73c1b4a0c999e92e8f7114555286d4d028c74150986",
+      "exists": true,
+      "observed_sha256": "99da2e71cf6e25a662afe93d4eaf90afead956801eaa13e2450c32f1eb2442cb",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/nodes_pending.csv",
+      "expected_sha256": "b30019317eee0cc4bae3ea97ae3937f2a65560dda6c38c794eeda3d4d38699df",
+      "exists": true,
+      "observed_sha256": "26f565c531c198dfaf9a7672383a44713ce77c8207497250e98285bbc97de86d",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/osm_coordinate_candidates.csv",
+      "expected_sha256": "72e4112012d9602f3c9bf64c43a2f1ab9c9508ec61b15e84ef8f56e70fa5b098",
+      "exists": true,
+      "observed_sha256": "7fd07007708824283ae2527ed4fd41dc8b9c5416f3def250ba1e407123bf327a",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/osm_lookup_queue.csv",
+      "expected_sha256": "e09fbf0bc0c43fa8d75016a2880138956dcb2e9f6c8eab2cfde938e85560808b",
+      "exists": true,
+      "observed_sha256": "f51f84e702e7dd3fd7b240f72a72c4451eb8346466bb63c8787395b6b789840c",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/road_endpoint_connectivity.csv",
+      "expected_sha256": "0489b2b68a4fc76b58ab5fc8348e661f3245ac6094a3584b8c7ae74b53aba29b",
+      "exists": true,
+      "observed_sha256": "d14f7c3541fdb1fb850db3158648a388844797ea2d4a3b255760b1280eb22358",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/routes.csv",
+      "expected_sha256": "4382ed3cc7e178c969d08d3f0f39957cabdd54c9555ddd97a0ca74f220201699",
+      "exists": true,
+      "observed_sha256": "0e8c4a06c3796c9aea47b7435ba2f0f75684e67993e7a10735d52afd7316feba",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/terminal_barge_validation.csv",
+      "expected_sha256": "210440f10edfb26bfb5693988645d0ca316f9c0a3ed8fc0498721735c9c3443f",
+      "exists": true,
+      "observed_sha256": "73a27081dcada4857f7f06d1fccaf0832e9ae48b8b5941307095bb748a387594",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/waterway_research.csv",
+      "expected_sha256": "f671125a10a24b185a54f0dd976af5feb61a6808b35c248bf6d6d1c5500b14dc",
+      "exists": true,
+      "observed_sha256": "3b7c45c815fc62335075fd5c12904b42880a4ab2ce3c306bdf0f4d6f4d38e5ab",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    },
+    {
+      "context": "experiment.inputs",
+      "path": "data/processed/locations_normalization_manifest.json",
+      "expected_sha256": "06ec17689d38c8de01c8b9121db26fb755fd7209addfc8863ef1dfead6d95127",
+      "exists": true,
+      "observed_sha256": "e6296d61b21289d2b26ffc6691a80b9843c3db9f5ab3545e797f9378494d9c14",
+      "matches": false,
+      "matches_if_LF_to_CRLF_only": true
+    }
+  ],
+  "pbf": {
+    "path": "E:\\BargeLink_OSM\\corridor.osm.pbf",
+    "exists": true,
+    "expected_sha256": "a404a72828e014de439e3d7b2e9155ab4b89d68246fa1e1bc00abc94bee1a565",
+    "observed_sha256": "a404a72828e014de439e3d7b2e9155ab4b89d68246fa1e1bc00abc94bee1a565",
+    "size_bytes": 42296602,
+    "matches": true
+  },
+  "graph_nodes": 612279,
+  "graph_edges": 1424005,
+  "unique_proof_edges_checked": 1854,
+  "graph_attributes_not_retained": [
+    "vehicle",
+    "access:conditional",
+    "motor_vehicle:conditional"
+  ],
+  "road_snap_nearest_checks": 10,
+  "original_data_files_fingerprinted": 109,
+  "notes": [
+    "Observed audit hashes do not replace historical expected hashes.",
+    "LF-to-CRLF comparisons are diagnostics only; no source file was rewritten.",
+    "Path validity and node snapping were checked; shortest-path optimization was not rerun.",
+    "Truck restrictions are stored OSM tags, not verification of present legal road access."
+  ]
+}

@@ -1,0 +1,23 @@
+User-agent: *
+
+Disallow: /_vti_bin/
+Disallow: /_catalogs/
+Disallow: /_cts/
+Disallow: /_private/
+Disallow: /Cache Profiles/
+Disallow: /DeviceChannels/
+Disallow: /Notification Pages/
+Disallow: /Quick Deploy Items/
+Disallow: /Relationships List/
+Disallow: /Reports List/
+Disallow: /ReusableContent/
+Disallow: /SiteAssets/
+Disallow: /Translation Packages/
+Disallow: /Translation Status/
+Disallow: /Variation Labels/
+Disallow: /WorkflowTasks/
+Disallow: /author/
+Disallow: /SitePages/
+
+
+Sitemap: http://saigonnewport.com.vn/sitemap.xml

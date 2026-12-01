@@ -1,0 +1,294 @@
+{
+  "route_choices": [
+    {
+      "route_id": "ROAD_KCN001_ICD001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN001_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN001_PORT001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN001_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN002_ICD001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN002_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN002_PORT001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN002_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN003_ICD001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN003_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN003_PORT001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN003_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN004_ICD001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN004_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN004_PORT001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN004_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN005_ICD001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN005_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN005_PORT001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN005_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN006_ICD001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN006_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN006_PORT001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN006_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN007_ICD001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN007_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN007_PORT001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN007_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN008_ICD001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN008_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN008_PORT001_GATE",
+      "profile_id": "CONTAINER_20FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_20FT_UNKNOWN/ROAD_KCN008_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN001_ICD001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN001_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN001_PORT001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN001_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN002_ICD001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN002_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN002_PORT001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN002_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN003_ICD001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN003_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN003_PORT001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN003_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN004_ICD001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN004_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN004_PORT001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN004_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN005_ICD001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN005_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN005_PORT001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN005_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN006_ICD001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN006_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN006_PORT001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN006_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN007_ICD001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN007_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN007_PORT001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN007_PORT001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN008_ICD001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "OSM_NO_RESTRICTION_FOUND",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN008_ICD001_GATE.json"
+    },
+    {
+      "route_id": "ROAD_KCN008_PORT001_GATE",
+      "profile_id": "CONTAINER_40FT_UNKNOWN",
+      "source_status": "NEEDS_VERIFICATION",
+      "routing_status": "CANDIDATE_FOUND",
+      "allowed_for_research": null,
+      "reason": null,
+      "evidence_file": "data/research/road-access-v1-2026-11-23/evidence/CONTAINER_40FT_UNKNOWN/ROAD_KCN008_PORT001_GATE.json"
+    }
+  ],
+  "allow_unverified_route_ids": [],
+  "research_approval_supplied": false
+}

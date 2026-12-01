@@ -1,0 +1,37 @@
+{
+  "accepted_prices": 0,
+  "accessorial_reference_records": 2,
+  "as_of_local": "2026-11-23",
+  "container_sizes_ft": [
+    20,
+    40
+  ],
+  "dates": "accessed_at is actual acquisition UTC; publication/update does not establish effective validity",
+  "destination_ids": [
+    "ICD001_GATE",
+    "PORT001_GATE"
+  ],
+  "f5_ready": false,
+  "linehaul_reference_records": 22,
+  "logistics_ready": false,
+  "missing_prices": 32,
+  "no_price_from_distance": true,
+  "not_contacted_carriers": true,
+  "origin_ids": [
+    "KCN001",
+    "KCN002",
+    "KCN003",
+    "KCN004",
+    "KCN005",
+    "KCN006",
+    "KCN007",
+    "KCN008"
+  ],
+  "reference_records": 24,
+  "references": "Keep regional rates, old rates, aliases and illustrative cases outside prices.csv; no midpoint or provider mixing",
+  "registry": "Separate versioned same-column registry; production main registry/catalog unchanged to preserve old hashes",
+  "required_prices": 32,
+  "routing_version": "identity-routing-v1-2026-11-22",
+  "schema_version": "road-price.1",
+  "status": "MISSING_EXACT_OD_PRICES"
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "E:\DATTSM\data\cost_model.py", line 860, in <module>
+    main()
+    ~~~~^^
+  File "E:\DATTSM\data\cost_model.py", line 844, in main
+    result = artifacts()
+  File "E:\DATTSM\data\cost_model.py", line 667, in artifacts
+    protected = verify_protected()
+  File "E:\DATTSM\data\cost_model.py", line 65, in verify_protected
+    require(digest(ROOT / name) == expected, "Protected source changed: " + name)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\DATTSM\data\cost_model.py", line 30, in require
+    raise ValueError(message)
+ValueError: Protected source changed: data/research/barge-price-v1-2026-11-23/acquisition.json

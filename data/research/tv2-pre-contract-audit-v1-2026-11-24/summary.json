@@ -1,0 +1,19 @@
+{
+  "all38_identical_to_head": true,
+  "all38_identical_to_pre_road": true,
+  "logistics_ready": false,
+  "overlap_rows": 16,
+  "protected_changes": 0,
+  "protected_files": 520,
+  "provenance_classifications": {
+    "PREEXISTING_BYTE_MISMATCH_CAUSE_UNPROVEN": 6,
+    "PROVEN_EOL_ONLY": 32
+  },
+  "routes_with_overlap": 5,
+  "turn_categories": {
+    "MISSING_OR_NONSTANDARD_MEMBERS": 25,
+    "MULTIPLE_FROM_OR_TO_REQUIRES_SET_SEMANTICS": 3,
+    "VIA_WAY_REQUIRES_ORDERED_MULTI_EDGE_STATE": 146
+  },
+  "unique_unsupported_relations_overlapping": 2
+}

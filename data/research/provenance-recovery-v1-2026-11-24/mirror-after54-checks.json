@@ -1,0 +1,75 @@
+[
+  {
+    "group": "mirror",
+    "check": "regression",
+    "exit_code": 1,
+    "tail": [
+      "----------------------------------------------------------------------",
+      "Ran 138 tests in 36.664s",
+      "",
+      "FAILED (failures=1)"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "collection",
+    "exit_code": 0,
+    "tail": [
+      "----------------------------------------------------------------------",
+      "Ran 7 tests in 0.008s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "handling_price",
+    "exit_code": 0,
+    "tail": [
+      "PASS: 10 versioned artifacts; provenance and routing-v1 integrity checked; PARTIAL_UNVERIFIED, logistics_ready=false"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "road_price",
+    "exit_code": 0,
+    "tail": [
+      "PASS: 9 reproducible ROAD_PRICE artifacts; 0 accepted / 32 MISSING; F5 NOT READY"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "barge_price",
+    "exit_code": 0,
+    "tail": [
+      "PASS WITH LIMITATIONS: 10 artifacts; 2 historical / 2 within published validity; USD scenario conditional, F5 NOT READY"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "cost_model",
+    "exit_code": 0,
+    "tail": [
+      "PASS: 12 COST_MODEL artifacts; 48 conditional scenarios; original 32 road prices MISSING; logistics_ready=false"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "schedule_time",
+    "exit_code": 0,
+    "tail": [
+      "{\"check\": true, \"artifacts\": 13, \"validation_status\": \"PASS\", \"scope\": \"Schema, source-quote alignment, provenance, time arithmetic and protected-input hashes; not operational validation or test-suite status\", \"source_documents\": 8, \"actual_road_time_missing\": 16, \"actual_schedule_missing\": 1, \"scenario_cases\": 288, \"scenario_counts\": {\"SYNTHETIC_TIME_PASS\": 192, \"SYNTHETIC_TIME_FAIL\": 96}, \"protected_files\": 323, \"source_parameters\": 4, \"synthetic_duration_assumptions\": 36, \"actual_time_result\": \"UNDETERMINED\", \"logistics_ready\": false, \"f5_ready\": false}"
+    ]
+  },
+  {
+    "group": "mirror",
+    "check": "capacity",
+    "exit_code": 1,
+    "tail": [
+      "    ^",
+      "  File \"E:\\DATTSM\\.cache\\provenance-recovery-v1-2026-11-24\\data\\schedule_time.py\", line 52, in require",
+      "    raise ValueError(message)",
+      "ValueError: Artifact differs or missing: manifest.json"
+    ]
+  }
+]
