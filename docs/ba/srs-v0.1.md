@@ -6,7 +6,6 @@
 |---|---|
 | Dự án | Red River BargeLink — tối ưu phân bổ container xuất khẩu giữa xe tải và sà lan, tuyến Bắc Ninh – Hải Phòng |
 | Tài liệu | TV4-04 — Software Requirements Specification |
-| Phiên bản | 0.1 (DRAFT) |
 | Người soạn | TV4 — BA / SRS / QA-UAT |
 | Tài liệu liên quan | [use-case-specifications.md](use-case-specifications.md), [use-case-overview.png](use-case-overview.png), [srs-uc-checklist.md](srs-uc-checklist.md) |
 | Căn cứ | Repository red-river-bargelink (nhánh main, bản zip đã nhận) và phiếu giao việc TV4-04/TV4-05 |
@@ -56,7 +55,7 @@ Tài liệu ghi các yêu cầu chức năng (FR), phi chức năng (NFR), quy t
 | ROUTE | data/research/identity-routing-v1-2026-11-22/report.md |
 | PHIEU | Phiếu giao việc TV4-04/TV4-05 |
 
-**Giới hạn đầu vào.** Các tài liệu sau được phiếu giao việc nêu làm đầu vào nhưng **không có trong repo đã nhận**: SRS v0.1 cũ (lịch sử git ghi commit xóa docs/requirements/SRS_v0.1.md), sơ đồ UC cũ và danh sách UC-01–UC-11, đề xuất đồ án (mục 1.3, 2.2, 4.1–4.3, 8.4), báo cáo Q1–Q7/P1–P6 (OQ-01, OQ-15). Vì vậy SRS này **không đối chiếu được** với tài liệu cũ; nội dung dựa trên README, AGENTS, các contract DRAFT và tài liệu thiết kế trong repo. Khi có tài liệu cũ, TV4 cần đối chiếu và cập nhật.
+**Giới hạn đầu vào.** Sơ đồ UC cũ (UC-01–UC-11) đã nhận dưới dạng **ảnh** do người dùng gửi ngày 01/12/2026; mã UC cũ được giữ và đối chiếu trong use-case-specifications.md mục 3. Các tài liệu sau được phiếu giao việc nêu làm đầu vào nhưng **không có trong repo đã nhận**: SRS v0.1 cũ (lịch sử git ghi commit xóa docs/requirements/SRS_v0.1.md), đề xuất đồ án (mục 1.3, 2.2, 4.1–4.3, 8.4), báo cáo Q1–Q7/P1–P6 (OQ-01, OQ-15). Vì vậy SRS này **không đối chiếu được** với SRS cũ và đề xuất đồ án; nội dung dựa trên README, AGENTS, các contract DRAFT, tài liệu thiết kế trong repo và sơ đồ UC cũ. Khi có các tài liệu còn thiếu, TV4 cần đối chiếu và cập nhật.
 
 ### 1.4 Thuật ngữ
 
@@ -79,9 +78,9 @@ Tài liệu ghi các yêu cầu chức năng (FR), phi chức năng (NFR), quy t
 | Mã | Actor | Vai trò | Nguồn / trạng thái |
 |---|---|---|---|
 | A1 | Điều phối viên forwarder (Forwarder Coordinator) | Người dùng chính: nhập lô, số hóa EIR, lập và xem kế hoạch, so sánh, xuất báo cáo | README, AGENTS |
-| A2 | Đại diện ICD/sà lan (ICD/Barge Representative) | Tên vai trò có trong README; nhiệm vụ cụ thể (cung cấp lịch chuyến/sức chở, phiếu EIR) là PENDING_APPROVAL | README; PENDING_APPROVAL |
+| A2 | Đại diện ICD/sà lan (ICD/Barge Representative) | Tên vai trò có trong README; sơ đồ UC cũ chỉ nối với đề xuất «Cập nhật lịch & sức chứa ICD/sà lan» (chưa duyệt); nhiệm vụ cụ thể là PENDING_APPROVAL | README, sơ đồ UC cũ; PENDING_APPROVAL |
 | A3 | Quản trị viên (Admin) | Duy trì danh mục; quyền chi tiết PENDING_APPROVAL (F14 Optional) | README; PENDING_APPROVAL |
-| A4 | Cán bộ quản lý what-if (Management Staff) | Chạy what-if (F12); xem so sánh (F7) và CO₂e (F11) là PENDING_APPROVAL | README; PENDING_APPROVAL |
+| A4 | Cán bộ quản lý what-if (Management Staff) | Sơ đồ UC cũ nối với UC-06 (xem kết quả), UC-09 (what-if), UC-10 (dashboard CO₂e), UC-11 (xuất); phần so sánh phương án (F7) nằm trong UC-06 | README, sơ đồ UC cũ; PENDING_APPROVAL |
 | S1 | Dịch vụ Optimizer (Python) | Giải MILP/mô phỏng/validator; chỉ NestJS gọi | ARCH |
 | S2 | Dịch vụ OCR (Python) | Trích xuất EIR, kiểm tra ISO 6346, tính thời gian vận chuyển; chỉ NestJS gọi | ARCH, OCR |
 
@@ -125,18 +124,18 @@ Theo repo: nền tảng đã có health, quy đổi TEU và kiểm tra check dig
 | F | Chức năng | Mức | Số FR | UC liên quan |
 |---|---|---|---:|---|
 | F1 | Quản lý danh mục | P0 – Bắt buộc | 8 | UC-01 |
-| F2 | Nhập lô hàng (form / Excel) | P0 – Bắt buộc | 9 | UC-02, UC-03 |
-| F3 | Số hóa phiếu EIR (OCR) | P0 – Bắt buộc | 9 | UC-04, UC-05 |
-| F4 | Tính hòa vốn nhanh một lô | P0 – Bắt buộc | 5 | UC-06 |
-| F5 | Lập kế hoạch tuần | P0 – Bắt buộc | 11 | UC-07 |
-| F6 | Kết quả phân bổ | P0 – Bắt buộc | 7 | UC-08 |
-| F7 | So sánh phương án | P0 – Bắt buộc | 5 | UC-09 |
-| F8 | Khóa lô và chạy lại | P1 – Nên có | 3 | UC-10 |
-| F9 | Chia chi phí sà lan theo TEU | P1 – Nên có | 2 | UC-11 |
+| F2 | Nhập lô hàng (form / Excel) | P0 – Bắt buộc | 9 | UC-02 |
+| F3 | Số hóa phiếu EIR (OCR) | P0 – Bắt buộc | 9 | UC-03 |
+| F4 | Tính hòa vốn nhanh một lô | P0 – Bắt buộc | 5 | UC-04 |
+| F5 | Lập kế hoạch tuần | P0 – Bắt buộc | 11 | UC-05 |
+| F6 | Kết quả phân bổ | P0 – Bắt buộc | 7 | UC-06 |
+| F7 | So sánh phương án | P0 – Bắt buộc | 5 | UC-06 |
+| F8 | Khóa lô và chạy lại | P1 – Nên có | 3 | UC-07 |
+| F9 | Chia chi phí sà lan theo TEU | P1 – Nên có | 2 | UC-08 |
 | F10 | Thống kê thời gian vận chuyển từ EIR | P1 – Nên có | 5 | UC-12 |
-| F11 | Dashboard CO₂e | P1 – Nên có | 3 | UC-13 |
-| F12 | What-if | P1 – Nên có | 3 | UC-14 |
-| F13 | Xuất Excel / PDF | P1 – Nên có | 3 | UC-15 |
+| F11 | Dashboard CO₂e | P1 – Nên có | 3 | UC-10 |
+| F12 | What-if | P1 – Nên có | 3 | UC-09 |
+| F13 | Xuất Excel / PDF | P1 – Nên có | 3 | UC-11 |
 | F14 | Phân quyền | Có thể có (Optional) | 1 | — |
 | F15 | Kết nối ePort | Ngoài phạm vi | 1 | — |
 
@@ -280,7 +279,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Mẫu thiếu sheet hoặc header sai thứ tự so với contract → mẫu không hợp lệ, không dùng để nhập. API tải mẫu chưa có (TBD_CONTRACT) nên mẫu được lấy từ repository.
 - Tiêu chí đạt: Mở mẫu thấy đủ 4 sheet; header đúng thứ tự theo contract; không có dòng dữ liệu.
 - Nguồn: XLS (Template)
-- UC: UC-03
+- UC: UC-02
 
 **FR-F2-04 — Kiểm tra workbook không ghi (dry-run)**
 
@@ -292,7 +291,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Workbook hỏng/sai định dạng → báo lỗi, không ghi.
 - Tiêu chí đạt: Sau dry-run thành công, số bản ghi trong cơ sở dữ liệu không đổi.
 - Nguồn: XLS (Endpoint và chế độ chạy)
-- UC: UC-03
+- UC: UC-02
 
 **FR-F2-05 — Nhập Excel và ghi (insert-only, all-or-nothing)**
 
@@ -304,7 +303,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Trùng mã, FK không tìm thấy, xung đột đồng thời → rollback toàn bộ, báo conflict, không tự retry.
 - Tiêu chí đạt: Một dòng lỗi giữa workbook làm toàn bộ lần nhập không ghi gì; dòng trùng bản ghi có sẵn không bị ghi đè.
 - Nguồn: XLS (Thứ tự nhập, insert-only)
-- UC: UC-03
+- UC: UC-02
 
 **FR-F2-06 — Báo lỗi nhập theo từng ô**
 
@@ -316,7 +315,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Không xác định được sheet/dòng/trường của một lỗi → vẫn hiển thị message lỗi, không bỏ qua lỗi; workbook hỏng toàn bộ → báo lỗi chung theo FR-F2-04 (BA đề xuất).
 - Tiêu chí đạt: Mỗi lỗi hiển thị đúng sheet/dòng/trường; người dùng sửa và nhập lại thành công.
 - Nguồn: XLS (Endpoint và chế độ chạy)
-- UC: UC-03
+- UC: UC-02
 
 **FR-F2-07 — Giới hạn và an toàn file Excel**
 
@@ -328,7 +327,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Vượt giới hạn hoặc có nội dung chủ động → từ chối kèm lý do.
 - Tiêu chí đạt: File có công thức hoặc vượt 5 MiB bị từ chối; file hợp lệ không còn được lưu sau khi xử lý.
 - Nguồn: XLS (Giới hạn file)
-- UC: UC-03
+- UC: UC-02
 
 **FR-F2-08 — Nguồn gốc dữ liệu từng dòng nhập**
 
@@ -340,7 +339,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Thiếu nhãn/nguồn → lỗi theo dòng.
 - Tiêu chí đạt: Dòng thiếu sourceName bị từ chối; dòng synthetic hiển thị nhãn ở màn hình Lô hàng.
 - Nguồn: XLS (Provenance), DB
-- UC: UC-02, UC-03
+- UC: UC-02
 
 **FR-F2-09 — Tiền phạt lỡ tàu theo lô (π)**
 
@@ -368,7 +367,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Sai loại (400), quá lớn/quá nhiều trang (413), hỏng/không đọc được (422) → thông báo rõ.
 - Tiêu chí đạt: Tệp .pdf hợp lệ được nhận; tệp đổi đuôi hoặc vượt giới hạn bị từ chối đúng mã lỗi.
 - Nguồn: OCR (Endpoint, Lỗi)
-- UC: UC-04
+- UC: UC-03
 
 **FR-F3-02 — Trích xuất trường từ phiếu**
 
@@ -380,7 +379,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Engine OCR không khả dụng (503) → báo lỗi, không trả kết quả giả.
 - Tiêu chí đạt: Mỗi bản ghi trả về có status = pending và đủ các trường nêu trên (có thể null).
 - Nguồn: OCR (Nguyên tắc, ExtractResponse), EIR
-- UC: UC-04
+- UC: UC-03
 
 **FR-F3-03 — Hiển thị song song bản gốc và kết quả OCR**
 
@@ -392,7 +391,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Không có bản xem trước → vẫn hiển thị trường và cảnh báo.
 - Tiêu chí đạt: Người dùng thấy tệp gốc và từng trường kèm điểm tin cậy cùng lúc.
 - Nguồn: README (F3), OCR (confidence_by_field)
-- UC: UC-04
+- UC: UC-03
 
 **FR-F3-04 — Kiểm tra số container theo ISO 6346**
 
@@ -404,7 +403,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Số sai ISO 6346 → khóa nút xác nhận cho đến khi sửa.
 - Tiêu chí đạt: Số container sai check digit luôn có lỗi chặn và không xác nhận được; checksum đúng không được hiểu là container có thật.
 - Nguồn: OCR (Nguyên tắc, mã lỗi), EIR, UAT
-- UC: UC-05
+- UC: UC-03
 
 **FR-F3-05 — Gợi ý sửa ký tự nhầm**
 
@@ -416,7 +415,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Không có hoặc nhiều hơn một phương án → không gợi ý.
 - Tiêu chí đạt: Gợi ý chỉ hiện khi duy nhất; dữ liệu không đổi cho đến khi người dùng đồng ý.
 - Nguồn: OCR (Nguyên tắc)
-- UC: UC-05
+- UC: UC-03
 
 **FR-F3-06 — Người dùng sửa, xác nhận hoặc từ chối bản ghi**
 
@@ -428,7 +427,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: can_confirm = false → từ chối xác nhận và nêu lỗi chặn.
 - Tiêu chí đạt: Bản ghi có lỗi chặn không thể ở trạng thái confirmed; bản ghi confirmed lưu cả giá trị trích xuất và giá trị đã xác nhận.
 - Nguồn: OCR (Nguyên tắc), DB (ban_ghi_eir)
-- UC: UC-05
+- UC: UC-03
 
 **FR-F3-07 — Bảo vệ thông tin cá nhân trên phiếu**
 
@@ -440,7 +439,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Response hoặc log vẫn chứa biển số, tên khách hàng hoặc tên tài xế → ghi nhận test FAIL; giá trị đó không được lưu hoặc trả về (NFR-10).
 - Tiêu chí đạt: Kiểm tra response và log của phiếu mẫu có biển số: không còn biển số.
 - Nguồn: OCR, EIR
-- UC: UC-04
+- UC: UC-03
 
 **FR-F3-08 — Lỗi dịch vụ và timeout OCR**
 
@@ -452,7 +451,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: 503 OCR_ENGINE_UNAVAILABLE, timeout → báo lỗi.
 - Tiêu chí đạt: Khi tắt OCR engine, người dùng nhận lỗi rõ ràng và không có bản ghi giả nào được tạo.
 - Nguồn: OCR (Việc cần TV5 quyết định)
-- UC: UC-04
+- UC: UC-03
 
 **FR-F3-09 — Lưu phiếu và bản ghi EIR**
 
@@ -464,7 +463,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Trùng nội dung → nhận biết trùng, không tạo bản ghi thừa.
 - Tiêu chí đạt: Tải lại cùng một tệp không tạo thêm phiếu mới; lịch sử các lần OCR còn truy xuất được.
 - Nguồn: DB (phieu_eir, ban_ghi_eir), OCR
-- UC: UC-05
+- UC: UC-03
 
 ---
 
@@ -480,7 +479,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Optimizer lỗi hoặc timeout → thông báo, cho phép thử lại, không hiển thị số giả.
 - Tiêu chí đạt: Với một lô mẫu, kết quả khớp tính tay trong phạm vi sai số đã thỏa thuận (3 lô theo UAT).
 - Nguồn: README (F4), DEC D13, UAT; endpoint /hoa-von chỉ là dự kiến (ARCH)
-- UC: UC-06
+- UC: UC-04
 
 **FR-F4-02 — Công thức hòa vốn**
 
@@ -492,7 +491,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Công thức/contract chưa được chốt → không hiển thị kết quả hòa vốn như kết quả đã kiểm chứng; nêu rõ «công thức chưa chốt» (TBD_CONTRACT).
 - Tiêu chí đạt: Đạt khi có contract có phiên bản và ví dụ tính tay làm căn cứ test.
 - Nguồn: DEC (việc cần làm), OPT (DRAFT)
-- UC: UC-06
+- UC: UC-04
 
 **FR-F4-03 — Các trạng thái kết quả hòa vốn**
 
@@ -504,7 +503,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Status ngoài danh sách → hiển thị lỗi chung, ghi log.
 - Tiêu chí đạt: Mỗi status có test case với thông báo tiếng Việt riêng.
 - Nguồn: DEC (Xử lý lỗi)
-- UC: UC-06
+- UC: UC-04
 
 **FR-F4-04 — Thiếu dữ liệu và dữ liệu giả lập**
 
@@ -516,7 +515,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Thiếu cước, lịch sà lan hoặc π → INSUFFICIENT_DATA kèm danh sách mục thiếu, không điền giá trị mặc định. Dữ liệu synthetic ở chế độ vận hành thật → bị từ chối (SYNTHETIC_NOT_ALLOWED mới là đề nghị, PENDING_APPROVAL).
 - Tiêu chí đạt: Thiếu π hoặc cước → INSUFFICIENT_DATA nêu rõ mục thiếu; kết quả synthetic luôn có nhãn.
 - Nguồn: DEC (D14, Xử lý lỗi), AGENTS, các báo cáo research
-- UC: UC-06
+- UC: UC-04
 
 **FR-F4-05 — Khoảng thời gian chờ và thử lại**
 
@@ -528,7 +527,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Quá thời gian → báo timeout.
 - Tiêu chí đạt: Bấm liên tiếp chỉ tạo một yêu cầu; timeout có thông báo rõ.
 - Nguồn: BA đề xuất; DEC D13
-- UC: UC-06
+- UC: UC-04
 
 ---
 
@@ -544,7 +543,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Thiếu lô, β ngoài [0,1], đầu vào thiếu dữ liệu (cước/lịch/π) → từ chối hoặc INSUFFICIENT_DATA, nêu mục thiếu.
 - Tiêu chí đạt: Đầu vào hợp lệ tạo kế hoạch có seed; β = 1,2 bị từ chối.
 - Nguồn: DB (ke_hoach), MILP, DEC D13, D14; route F5 chưa chốt (OPT)
-- UC: UC-07
+- UC: UC-05
 
 **FR-F5-02 — Mỗi lô được gán đúng một lựa chọn (R1)**
 
@@ -556,7 +555,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Lô không có lựa chọn khả thi → kế hoạch không khả thi.
 - Tiêu chí đạt: Validator xác nhận mỗi lô có đúng một lựa chọn (R1) với toàn bộ test.
 - Nguồn: MILP R1, PLAN
-- UC: UC-07
+- UC: UC-05
 
 **FR-F5-03 — Sức chở chuyến sà lan (R2)**
 
@@ -568,7 +567,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Vượt sức chở → vi phạm, kế hoạch không được hiển thị là hợp lệ.
 - Tiêu chí đạt: Không có chuyến nào vượt sức chở trong các test case; test D12 chờ quyết định.
 - Nguồn: MILP R2, DEC D12
-- UC: UC-07
+- UC: UC-05
 
 **FR-F5-04 — Phù hợp cảng đích và thời gian (R3)**
 
@@ -580,7 +579,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Vi phạm → kế hoạch không hợp lệ.
 - Tiêu chí đạt: Test case lô tới sau chuyến khởi hành không bị ghép vào chuyến đó.
 - Nguồn: MILP R3
-- UC: UC-07
+- UC: UC-05
 
 **FR-F5-05 — Ngưỡng rủi ro lỡ tàu (R4)**
 
@@ -592,7 +591,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Không còn phương án thỏa β → lô đi xe tải hoặc kế hoạch không khả thi.
 - Tiêu chí đạt: Với β thấp, các lô đi sà lan đều có xác suất lỡ tàu ≤ β trong kết quả.
 - Nguồn: MILP R4, Monte Carlo
-- UC: UC-07
+- UC: UC-05
 
 **FR-F5-06 — Giới hạn chuyến thuê nguyên (R5) và phát thải (R7)**
 
@@ -604,7 +603,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: K hoặc ε âm → từ chối.
 - Tiêu chí đạt: Để trống K và ε thì không có ràng buộc tương ứng; nhập 0 là ràng buộc thật và khác để trống.
 - Nguồn: MILP R5, R7; DEC D6 (CHỜ TV4)
-- UC: UC-07
+- UC: UC-05
 
 **FR-F5-07 — Chạy bất đồng bộ và trạng thái tác vụ**
 
@@ -616,7 +615,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: failed hoặc timed_out → hiển thị lỗi và cho phép tạo lần chạy mới.
 - Tiêu chí đạt: Trạng thái hiển thị khớp trạng thái kế hoạch; bấm trùng không tạo hai kế hoạch giống nhau (BA đề xuất).
 - Nguồn: DEC D13, PLAN, DB (plan_status)
-- UC: UC-07
+- UC: UC-05
 
 **FR-F5-08 — Validator độc lập trước khi hiển thị**
 
@@ -628,7 +627,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Có vi phạm → báo vi phạm cụ thể.
 - Tiêu chí đạt: 0 vi phạm ràng buộc trên các test case; phương án cố tình sai bị validator bắt.
 - Nguồn: README, MILP, UAT
-- UC: UC-07
+- UC: UC-05
 
 **FR-F5-09 — Không có phương án khả thi, timeout, lỗi**
 
@@ -640,7 +639,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Khóa lô mâu thuẫn → báo vô nghiệm.
 - Tiêu chí đạt: Với test β = 0 và toàn bộ lô bị khóa mâu thuẫn, người dùng nhận thông báo vô nghiệm thay vì bảng phân bổ.
 - Nguồn: MILP R6, PLAN (giới hạn), DB
-- UC: UC-07
+- UC: UC-05
 
 **FR-F5-10 — Tái lập kết quả**
 
@@ -652,7 +651,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Không lưu được seed, phiên bản solver hoặc snapshot → kế hoạch không được ghi là tái lập được; chạy lại cùng đầu vào và seed cho kết quả khác ngoài sai số → ghi nhận lỗi tái lập (test FAIL).
 - Tiêu chí đạt: Chạy lại cùng đầu vào và seed cho cùng kết quả trong sai số đã thỏa thuận.
 - Nguồn: DB (ke_hoach), DEC D13, MILP
-- UC: UC-07
+- UC: UC-05
 
 **FR-F5-11 — Nhãn dữ liệu của kế hoạch**
 
@@ -664,7 +663,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Đầu vào thiếu nhãn dữ liệu → bị từ chối ở bước nhập (FR-F1-08, FR-F2-08); kế hoạch dùng dữ liệu chưa được duyệt mà hiển thị là «dữ liệu thật» → lỗi hiển thị (test FAIL).
 - Tiêu chí đạt: Mọi kế hoạch demo hiển thị nhãn SYNTHETIC; không có kế hoạch nào nêu «dữ liệu thật» khi dữ liệu chưa được duyệt.
 - Nguồn: AGENTS, UAT, báo cáo TV1 scenario sign-off
-- UC: UC-07
+- UC: UC-05
 
 ---
 
@@ -680,7 +679,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: ID sai định dạng (400), kế hoạch không tồn tại (404).
 - Tiêu chí đạt: Kế hoạch không tồn tại trả thông báo không tìm thấy; danh sách rỗng hiển thị trạng thái rỗng.
 - Nguồn: PLAN
-- UC: UC-08
+- UC: UC-06
 
 **FR-F6-02 — Bảng phân bổ**
 
@@ -692,7 +691,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Không có phân bổ → trạng thái rỗng.
 - Tiêu chí đạt: Tổng TEU trên bảng khớp tổng TEU của các lô trong kế hoạch.
 - Nguồn: PLAN, DB (phan_bo)
-- UC: UC-08
+- UC: UC-06
 
 **FR-F6-03 — Bản đồ tuyến**
 
@@ -704,7 +703,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Thiếu tọa độ → ẩn điểm và nêu lý do.
 - Tiêu chí đạt: Mọi tuyến chưa VERIFIED có nhãn cảnh báo trên bản đồ.
 - Nguồn: README (F6), ROUTE
-- UC: UC-08
+- UC: UC-06
 
 **FR-F6-04 — Gantt chuyến sà lan**
 
@@ -716,7 +715,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Thiếu dữ liệu thời gian → báo không đủ dữ liệu.
 - Tiêu chí đạt: Số lô và TEU trên mỗi thanh khớp bảng phân bổ.
 - Nguồn: README (F6)
-- UC: UC-08
+- UC: UC-06
 
 **FR-F6-05 — Xác suất lỡ tàu từng lô**
 
@@ -728,7 +727,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Thiếu kết quả mô phỏng → «chưa có».
 - Tiêu chí đạt: Lô đi sà lan có xác suất ≤ β.
 - Nguồn: README (F6), MILP R4
-- UC: UC-08
+- UC: UC-06
 
 **FR-F6-06 — Cảnh báo và trạng thái kết quả**
 
@@ -740,7 +739,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Trạng thái kế hoạch ngoài các giá trị đã biết (infeasible, timed_out, failed) → hiển thị cảnh báo chung và ghi log, không hiển thị như kết quả hợp lệ.
 - Tiêu chí đạt: Mỗi loại cảnh báo trong cột Xử lý có ít nhất một test hiển thị.
 - Nguồn: PLAN, ROUTE, AGENTS
-- UC: UC-08
+- UC: UC-06
 
 **FR-F6-07 — Thông tin tái hiện kết quả**
 
@@ -752,7 +751,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Snapshot thiếu seed, phiên bản solver, nhãn dữ liệu hoặc thời điểm tạo → hiển thị «chưa có» cho trường thiếu, không tự điền giá trị.
 - Tiêu chí đạt: Các trường truy vết có mặt ở mọi kế hoạch đã chạy.
 - Nguồn: DB (ke_hoach), PLAN
-- UC: UC-08
+- UC: UC-06
 
 ---
 
@@ -768,7 +767,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Thiếu dữ liệu → INSUFFICIENT_DATA.
 - Tiêu chí đạt: Hai phương án dùng cùng đầu vào; bảng so sánh nêu nguồn và nhãn dữ liệu.
 - Nguồn: README (F7), UAT; endpoint so-sanh chỉ dự kiến (ARCH)
-- UC: UC-09
+- UC: UC-06
 
 **FR-F7-02 — So sánh với «luật kinh nghiệm»**
 
@@ -777,10 +776,10 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Input: Định nghĩa luật kinh nghiệm.
 - Kiểm tra/xử lý: Luật kinh nghiệm chưa được định nghĩa trong repo; TV4 không tự đặt luật.
 - Output: NOT_PROVIDED — luật kinh nghiệm chưa được định nghĩa nên chưa xác định đầu ra.
-- Lỗi: Người dùng chọn baseline luật kinh nghiệm khi luật chưa được định nghĩa → hiển thị NOT_PROVIDED, không tự đặt luật (UC-09 E2).
+- Lỗi: Người dùng chọn baseline luật kinh nghiệm khi luật chưa được định nghĩa → hiển thị NOT_PROVIDED, không tự đặt luật (UC-06 E7).
 - Tiêu chí đạt: Chưa kiểm thử được cho đến khi TV1 định nghĩa luật.
 - Nguồn: README (F7); thiếu định nghĩa
-- UC: UC-09
+- UC: UC-06
 
 **FR-F7-03 — Cùng điều kiện so sánh**
 
@@ -792,7 +791,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Hai phương án không cùng lô/dữ liệu/giả định hoặc khác đơn vị → không hiển thị bảng so sánh, nêu lý do.
 - Tiêu chí đạt: Số liệu hai cột cùng đơn vị và cùng cửa sổ lô.
 - Nguồn: UAT, BA đề xuất
-- UC: UC-09
+- UC: UC-06
 
 **FR-F7-04 — Không cam kết mức tiết kiệm**
 
@@ -804,7 +803,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Giao diện hiển thị con số bối cảnh (98% xe tải, rẻ hơn 25–35%, tiết kiệm 15–18%) như kết quả của hệ thống → lỗi nội dung (test FAIL).
 - Tiêu chí đạt: Giao diện không chứa con số tiết kiệm nào không đến từ kết quả chạy.
 - Nguồn: README (Bối cảnh), UAT
-- UC: UC-09
+- UC: UC-06
 
 **FR-F7-05 — Không có phương án khả thi để so sánh**
 
@@ -816,7 +815,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Kế hoạch infeasible hoặc thiếu dữ liệu → không hiển thị bảng so sánh, nêu lý do (INSUFFICIENT_DATA nếu thiếu dữ liệu).
 - Tiêu chí đạt: Kế hoạch infeasible không hiển thị số so sánh.
 - Nguồn: BA đề xuất
-- UC: UC-09
+- UC: UC-06
 
 ---
 
@@ -832,7 +831,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Lô không thuộc kế hoạch → từ chối.
 - Tiêu chí đạt: Lô khóa được đánh dấu và có trong đầu vào của lần chạy lại.
 - Nguồn: README (F8), MILP R6
-- UC: UC-10
+- UC: UC-07
 
 **FR-F8-02 — Chạy lại giữ nguyên lô đã khóa**
 
@@ -844,7 +843,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Khóa mâu thuẫn → báo vô nghiệm.
 - Tiêu chí đạt: Lô khóa ở kế hoạch mới có lựa chọn giống kế hoạch gốc.
 - Nguồn: DB (ke_hoach_goc_id), MILP R6
-- UC: UC-10
+- UC: UC-07
 
 **FR-F8-03 — Khóa mâu thuẫn**
 
@@ -856,7 +855,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Tập lô khóa không thể cùng thỏa ràng buộc (ví dụ tổng TEU khóa vượt sức chở chuyến) → thông báo vô nghiệm, nêu các lô khóa liên quan.
 - Tiêu chí đạt: Tập khóa tổng TEU vượt sức chở chuyến cho thông báo vô nghiệm.
 - Nguồn: MILP R6
-- UC: UC-10
+- UC: UC-07
 
 ---
 
@@ -872,7 +871,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Thiếu dữ liệu chi phí → thông báo, không bịa.
 - Tiêu chí đạt: Tổng chi phí chia cho các lô bằng chi phí chuyến (BA đề xuất kiểm tra).
 - Nguồn: README (F9)
-- UC: UC-11
+- UC: UC-08
 
 **FR-F9-02 — Dữ liệu thiếu khi chia chi phí**
 
@@ -884,7 +883,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Chuyến thiếu biểu phí hiệu lực → không hiển thị phần chia chi phí, nêu lý do.
 - Tiêu chí đạt: Chuyến không có biểu phí hiệu lực không hiển thị phần chia.
 - Nguồn: BA đề xuất
-- UC: UC-11
+- UC: UC-08
 
 ---
 
@@ -964,7 +963,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Thiếu hệ số → không báo chỉ số thực tế.
 - Tiêu chí đạt: Không hiển thị chỉ số CO₂e thực tế khi chưa có nguồn hệ số.
 - Nguồn: README (F11), MILP
-- UC: UC-13
+- UC: UC-10
 
 **FR-F11-02 — Đường chi phí – CO₂e**
 
@@ -976,7 +975,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Thiếu điểm → báo không đủ dữ liệu.
 - Tiêu chí đạt: Mỗi điểm trên đường tương ứng một kế hoạch có thể truy vết.
 - Nguồn: README (F11), MILP R7
-- UC: UC-13
+- UC: UC-10
 
 **FR-F11-03 — Nhãn nguồn hệ số**
 
@@ -988,7 +987,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Chỉ số CO₂e không có chú thích nguồn → không hiển thị chỉ số đó.
 - Tiêu chí đạt: Mỗi chỉ số có chú thích nguồn.
 - Nguồn: BA đề xuất
-- UC: UC-13
+- UC: UC-10
 
 ---
 
@@ -1004,7 +1003,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Giá trị ngoài giới hạn → từ chối.
 - Tiêu chí đạt: Tham số hợp lệ tạo kịch bản; giá trị ngoài giới hạn bị từ chối.
 - Nguồn: README (F12); endpoint /what-if dự kiến (ARCH)
-- UC: UC-14
+- UC: UC-09
 
 **FR-F12-02 — Chạy và so sánh với kịch bản gốc**
 
@@ -1016,7 +1015,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Không khả thi → thông báo.
 - Tiêu chí đạt: Dữ liệu gốc không đổi sau what-if.
 - Nguồn: README (F12)
-- UC: UC-14
+- UC: UC-09
 
 **FR-F12-03 — Ghi nhận kịch bản**
 
@@ -1028,7 +1027,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: PENDING_APPROVAL — chưa xác định; không tự đặt cách xử lý lỗi khi lưu kịch bản.
 - Tiêu chí đạt: Chưa kiểm thử được cho đến khi chốt cách ghi nhận kịch bản (PENDING_APPROVAL).
 - Nguồn: Thiếu contract
-- UC: UC-14
+- UC: UC-09
 
 ---
 
@@ -1044,7 +1043,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Lỗi tạo file → báo lỗi.
 - Tiêu chí đạt: File mở được và số liệu khớp màn hình.
 - Nguồn: README (F13), XLS
-- UC: UC-15
+- UC: UC-11
 
 **FR-F13-02 — Xuất báo cáo PDF**
 
@@ -1056,7 +1055,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Lỗi tạo file → báo lỗi.
 - Tiêu chí đạt: File mở được và số liệu khớp màn hình.
 - Nguồn: README (F13)
-- UC: UC-15
+- UC: UC-11
 
 **FR-F13-03 — Nhãn dữ liệu và thời điểm trên file xuất**
 
@@ -1068,7 +1067,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: File xuất từ kế hoạch synthetic thiếu nhãn synthetic hoặc thời điểm tạo → coi là lỗi (test FAIL).
 - Tiêu chí đạt: File từ kế hoạch synthetic hiển thị nhãn synthetic.
 - Nguồn: BA đề xuất
-- UC: UC-15
+- UC: UC-11
 
 ---
 
@@ -1084,7 +1083,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: PENDING_APPROVAL — chưa xác định.
 - Tiêu chí đạt: Không kiểm thử trong MVP trừ khi được duyệt.
 - Nguồn: README (F14)
-- UC: — F14 Optional, chưa được duyệt vào MVP — không vẽ UC
+- UC: — F14 Optional, chưa được duyệt vào MVP; chỉ là đề xuất «Quản lý tk & phân quyền» trên sơ đồ cũ, chưa đánh mã UC
 
 ---
 
@@ -1100,7 +1099,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Lỗi: Ngoài phạm vi, không triển khai nên không có xử lý lỗi.
 - Tiêu chí đạt: Không có trong sơ đồ UC như chức năng đang triển khai.
 - Nguồn: README (Phạm vi)
-- UC: — F15 ngoài phạm vi — không vẽ UC
+- UC: — F15 ngoài phạm vi; không có UC, không vẽ trên sơ đồ
 
 ### 4.17 Ngoại lệ và xử lý lỗi tổng hợp
 
@@ -1108,16 +1107,16 @@ Bảng này gom các tình huống lỗi bắt buộc theo nhóm và chỉ **tr�
 
 | # | Nhóm ngoại lệ | FR áp dụng | Hành vi bắt buộc (tóm tắt) | UC |
 |---|---|---|---|---|
-| EX-01 | Thiếu trường bắt buộc / thiếu nhãn-nguồn dữ liệu | FR-F1-01, FR-F1-08, FR-F2-01, FR-F2-08, FR-F5-01 | Từ chối, báo đúng trường hoặc đúng dòng/ô; không lưu; với đầu vào kế hoạch thiếu dữ liệu: từ chối hoặc INSUFFICIENT_DATA, nêu mục thiếu | UC-01, UC-02, UC-03, UC-07 |
-| EX-02 | Dữ liệu sai định dạng hoặc giá trị | FR-F1-01, FR-F1-03, FR-F1-05, FR-F1-06, FR-F2-01, FR-F2-04, FR-F2-07, FR-F2-09, FR-F5-06, FR-F12-01 | Từ chối kèm lý do và vị trí lỗi; file Excel hỏng/vượt giới hạn không được ghi | UC-01, UC-02, UC-03, UC-07, UC-14 |
-| EX-03 | Số container sai ISO 6346 | FR-F3-04, FR-F3-05, FR-F3-06 | Khóa xác nhận (`can_confirm = false`) cho đến khi sửa; gợi ý sửa chỉ khi có đúng một phương án | UC-05 |
-| EX-04 | Bản ghi EIR cần xác nhận (pending) | FR-F3-06, FR-F3-09, FR-F10-01, FR-F10-02 | Bản ghi pending/rejected không được dùng để ghép thời gian vận chuyển; bản ghi bị loại phải có lý do | UC-05, UC-12 |
-| EX-05 | Không có phương án khả thi / khóa mâu thuẫn | FR-F5-02, FR-F5-05, FR-F5-08, FR-F5-09, FR-F7-05, FR-F8-03, FR-F12-02 | Báo không khả thi hoặc vô nghiệm; kế hoạch vi phạm không hiển thị như hợp lệ; không so sánh khi không có phương án | UC-07, UC-09, UC-10, UC-14 |
-| EX-06 | Timeout / dịch vụ nội bộ lỗi | FR-F3-02, FR-F3-08, FR-F4-01, FR-F4-05, FR-F5-07, FR-F5-09 | Báo lỗi hoặc timeout, cho thử lại/tạo lần chạy mới; không hiển thị kết quả giả (NFR-11). Ngưỡng timeout chưa chốt | UC-04, UC-06, UC-07 |
-| EX-07 | Tuyến chưa VERIFIED | FR-F1-04, FR-F6-03, FR-F6-06 | Hiển thị trạng thái xác minh và cảnh báo; không gắn VERIFIED khi chưa có quyết định được duyệt; không suy thời gian từ khoảng cách (BR-10) | UC-01, UC-06, UC-07, UC-08 |
-| EX-08 | Xung đột khi nhập / trùng | FR-F2-05, FR-F3-09, FR-F1-02 | Rollback toàn bộ khi nhập Excel xung đột, không tự thử lại; nhận biết phiếu trùng; sửa mã làm vỡ tham chiếu bị từ chối | UC-01, UC-03, UC-04 |
-| EX-09 | Thiếu dữ liệu để hiển thị chỉ số | FR-F6-02, FR-F6-04, FR-F6-05, FR-F9-01, FR-F10-03, FR-F11-01, FR-F11-02 | Hiển thị «không đủ dữ liệu / chưa có»; không bịa số (đặc biệt CO₂e khi chưa có nguồn hệ số) | UC-08, UC-11, UC-12, UC-13 |
-| EX-10 | Lỗi tạo file xuất | FR-F13-01, FR-F13-02 | Báo lỗi tạo file; file tạo ra phải mở được | UC-15 |
+| EX-01 | Thiếu trường bắt buộc / thiếu nhãn-nguồn dữ liệu | FR-F1-01, FR-F1-08, FR-F2-01, FR-F2-08, FR-F5-01 | Từ chối, báo đúng trường hoặc đúng dòng/ô; không lưu; với đầu vào kế hoạch thiếu dữ liệu: từ chối hoặc INSUFFICIENT_DATA, nêu mục thiếu | UC-01, UC-02, UC-05 |
+| EX-02 | Dữ liệu sai định dạng hoặc giá trị | FR-F1-01, FR-F1-03, FR-F1-05, FR-F1-06, FR-F2-01, FR-F2-04, FR-F2-07, FR-F2-09, FR-F5-06, FR-F12-01 | Từ chối kèm lý do và vị trí lỗi; file Excel hỏng/vượt giới hạn không được ghi | UC-01, UC-02, UC-05, UC-09 |
+| EX-03 | Số container sai ISO 6346 | FR-F3-04, FR-F3-05, FR-F3-06 | Khóa xác nhận (`can_confirm = false`) cho đến khi sửa; gợi ý sửa chỉ khi có đúng một phương án | UC-03 |
+| EX-04 | Bản ghi EIR cần xác nhận (pending) | FR-F3-06, FR-F3-09, FR-F10-01, FR-F10-02 | Bản ghi pending/rejected không được dùng để ghép thời gian vận chuyển; bản ghi bị loại phải có lý do | UC-03, UC-12 |
+| EX-05 | Không có phương án khả thi / khóa mâu thuẫn | FR-F5-02, FR-F5-05, FR-F5-08, FR-F5-09, FR-F7-05, FR-F8-03, FR-F12-02 | Báo không khả thi hoặc vô nghiệm; kế hoạch vi phạm không hiển thị như hợp lệ; không so sánh khi không có phương án | UC-05, UC-06, UC-07, UC-09 |
+| EX-06 | Timeout / dịch vụ nội bộ lỗi | FR-F3-02, FR-F3-08, FR-F4-01, FR-F4-05, FR-F5-07, FR-F5-09 | Báo lỗi hoặc timeout, cho thử lại/tạo lần chạy mới; không hiển thị kết quả giả (NFR-11). Ngưỡng timeout chưa chốt | UC-03, UC-04, UC-05 |
+| EX-07 | Tuyến chưa VERIFIED | FR-F1-04, FR-F6-03, FR-F6-06 | Hiển thị trạng thái xác minh và cảnh báo; không gắn VERIFIED khi chưa có quyết định được duyệt; không suy thời gian từ khoảng cách (BR-10) | UC-01, UC-04, UC-05, UC-06 |
+| EX-08 | Xung đột khi nhập / trùng | FR-F2-05, FR-F3-09, FR-F1-02 | Rollback toàn bộ khi nhập Excel xung đột, không tự thử lại; nhận biết phiếu trùng; sửa mã làm vỡ tham chiếu bị từ chối | UC-01, UC-02, UC-03 |
+| EX-09 | Thiếu dữ liệu để hiển thị chỉ số | FR-F6-02, FR-F6-04, FR-F6-05, FR-F9-01, FR-F10-03, FR-F11-01, FR-F11-02 | Hiển thị «không đủ dữ liệu / chưa có»; không bịa số (đặc biệt CO₂e khi chưa có nguồn hệ số) | UC-06, UC-08, UC-10, UC-12 |
+| EX-10 | Lỗi tạo file xuất | FR-F13-01, FR-F13-02 | Báo lỗi tạo file; file tạo ra phải mở được | UC-11 |
 
 ---
 
@@ -1186,13 +1185,13 @@ Tên bảng/cột là đề xuất thiết kế của TV5 (DB); TV4 chỉ trích
 
 | Màn hình | F liên quan (đề xuất) | UC |
 |---|---|---|
-| Tổng quan | Chưa xác định (F4 nếu TV6 xác nhận) | UC-06 (nếu TV6 xác nhận) |
-| Lô hàng | F2 | UC-02, UC-03 |
-| Số hóa EIR | F3 (F10 nếu TV6 xác nhận) | UC-04, UC-05 (UC-12 nếu TV6 xác nhận) |
-| Lập kế hoạch | F5, F8 | UC-07, UC-10 |
-| Kết quả | F6, F9, F13 | UC-08, UC-11, UC-15 |
-| So sánh & xanh | F7, F11 | UC-09, UC-13 |
-| What-if | F12 | UC-14 |
+| Tổng quan | Chưa xác định (F4 nếu TV6 xác nhận) | UC-04 (nếu TV6 xác nhận) |
+| Lô hàng | F2 | UC-02 |
+| Số hóa EIR | F3 (F10 nếu TV6 xác nhận) | UC-03 (UC-12 nếu TV6 xác nhận) |
+| Lập kế hoạch | F5, F8 | UC-05, UC-07 |
+| Kết quả | F6, F9, F13 | UC-06, UC-08, UC-11 |
+| So sánh & xanh | F7, F11 | UC-06, UC-10 |
+| What-if | F12 | UC-09 |
 | Danh mục | F1 | UC-01 |
 
 F14 và F15 không có màn hình. Bảng ánh xạ đầy đủ F ↔ FR ↔ UC ↔ màn hình nằm trong srs-uc-checklist.md (mục 4.2).
@@ -1246,7 +1245,7 @@ Tiêu chí dưới đây là **điều kiện cấp chức năng**, rút từ m�
 
 | Mã | Vấn đề | Nhãn | Người phản hồi | Cần làm |
 |---|---|---|---|---|
-| OQ-01 | Đầu vào cũ không có trong repo: SRS v0.1 cũ (đã bị xóa khỏi repo), sơ đồ UC cũ và danh sách UC-01–UC-11, đề xuất đồ án (mục 1.3, 2.2, 4.1–4.3, 8.4), báo cáo Q1–Q7/P1–P6. | NOT_PROVIDED | TV4 / nhóm | Cung cấp file để đối chiếu; trước đó bảng đối chiếu UC cũ ↔ F1–F15 chưa làm được. |
+| OQ-01 | Đầu vào cũ chưa có đủ: SRS v0.1 cũ (đã bị xóa khỏi repo), đề xuất đồ án (mục 1.3, 2.2, 4.1–4.3, 8.4), báo cáo Q1–Q7/P1–P6 chưa có. Sơ đồ UC cũ đã nhận dưới dạng ảnh (chưa có file nguồn .drawio). | NOT_PROVIDED | TV4 / nhóm | Cung cấp các file còn thiếu để đối chiếu. |
 | OQ-02 | D5: một lô có thể trộn 20ft và 40ft không? Ảnh hưởng schema, mẫu Excel và FR-F2-02. | PENDING_APPROVAL | TV1 | Chốt D5. |
 | OQ-03 | D6: K và ε để trống (null) nghĩa là không ràng buộc, khác 0. TV4 là người cần xác nhận cách kiểm thử UAT. Đề xuất TV4: chấp nhận cách hiểu này và kiểm thử 3 trường hợp (để trống, 0, giá trị dương). | PENDING_APPROVAL | TV4 → TV1 | TV4 xác nhận bằng văn bản sau khi nhóm đồng ý. |
 | OQ-04 | D12: ràng buộc 40ft ≤ ⌊Q/2⌋ khi sức chở lẻ. | PENDING_APPROVAL | TV1 | Chốt D12. |
@@ -1276,18 +1275,18 @@ Tiêu chí dưới đây là **điều kiện cấp chức năng**, rút từ m�
 | F | FR | UC |
 |---|---|---|
 | F1 | FR-F1-01, FR-F1-02, FR-F1-03, FR-F1-04, FR-F1-05, FR-F1-06, FR-F1-07, FR-F1-08 | UC-01 |
-| F2 | FR-F2-01, FR-F2-02, FR-F2-03, FR-F2-04, FR-F2-05, FR-F2-06, FR-F2-07, FR-F2-08, FR-F2-09 | UC-02, UC-03 |
-| F3 | FR-F3-01, FR-F3-02, FR-F3-03, FR-F3-04, FR-F3-05, FR-F3-06, FR-F3-07, FR-F3-08, FR-F3-09 | UC-04, UC-05 |
-| F4 | FR-F4-01, FR-F4-02, FR-F4-03, FR-F4-04, FR-F4-05 | UC-06 |
-| F5 | FR-F5-01, FR-F5-02, FR-F5-03, FR-F5-04, FR-F5-05, FR-F5-06, FR-F5-07, FR-F5-08, FR-F5-09, FR-F5-10, FR-F5-11 | UC-07 |
-| F6 | FR-F6-01, FR-F6-02, FR-F6-03, FR-F6-04, FR-F6-05, FR-F6-06, FR-F6-07 | UC-08 |
-| F7 | FR-F7-01, FR-F7-02, FR-F7-03, FR-F7-04, FR-F7-05 | UC-09 |
-| F8 | FR-F8-01, FR-F8-02, FR-F8-03 | UC-10 |
-| F9 | FR-F9-01, FR-F9-02 | UC-11 |
+| F2 | FR-F2-01, FR-F2-02, FR-F2-03, FR-F2-04, FR-F2-05, FR-F2-06, FR-F2-07, FR-F2-08, FR-F2-09 | UC-02 |
+| F3 | FR-F3-01, FR-F3-02, FR-F3-03, FR-F3-04, FR-F3-05, FR-F3-06, FR-F3-07, FR-F3-08, FR-F3-09 | UC-03 |
+| F4 | FR-F4-01, FR-F4-02, FR-F4-03, FR-F4-04, FR-F4-05 | UC-04 |
+| F5 | FR-F5-01, FR-F5-02, FR-F5-03, FR-F5-04, FR-F5-05, FR-F5-06, FR-F5-07, FR-F5-08, FR-F5-09, FR-F5-10, FR-F5-11 | UC-05 |
+| F6 | FR-F6-01, FR-F6-02, FR-F6-03, FR-F6-04, FR-F6-05, FR-F6-06, FR-F6-07 | UC-06 |
+| F7 | FR-F7-01, FR-F7-02, FR-F7-03, FR-F7-04, FR-F7-05 | UC-06 |
+| F8 | FR-F8-01, FR-F8-02, FR-F8-03 | UC-07 |
+| F9 | FR-F9-01, FR-F9-02 | UC-08 |
 | F10 | FR-F10-01, FR-F10-02, FR-F10-03, FR-F10-04, FR-F10-05 | UC-12 |
-| F11 | FR-F11-01, FR-F11-02, FR-F11-03 | UC-13 |
-| F12 | FR-F12-01, FR-F12-02, FR-F12-03 | UC-14 |
-| F13 | FR-F13-01, FR-F13-02, FR-F13-03 | UC-15 |
+| F11 | FR-F11-01, FR-F11-02, FR-F11-03 | UC-10 |
+| F12 | FR-F12-01, FR-F12-02, FR-F12-03 | UC-09 |
+| F13 | FR-F13-01, FR-F13-02, FR-F13-03 | UC-11 |
 | F14 | FR-F14-01 | — |
 | F15 | FR-F15-01 | — |
 
@@ -1297,4 +1296,6 @@ Tiêu chí dưới đây là **điều kiện cấp chức năng**, rút từ m�
 |---|---|---|---|
 | 0.1 | 01/12/2026 | TV4 | Bản DRAFT đầu tiên; viết mới do không có SRS cũ trong repo (OQ-01). |
 | 0.1 (bổ sung) | 01/12/2026 | TV4 | Thêm tên actor tiếng Anh, mục 4.17 (ngoại lệ tổng hợp), mục 8.1 (tiêu chí nghiệm thu), cột UC ở mục 7.1. |
+| 0.1 (đánh mã UC) | 01/12/2026 | TV4 | Nhận sơ đồ UC cũ (ảnh): giữ mã UC-01–UC-11 cũ, gộp form/Excel vào UC-02 và OCR/xác nhận vào UC-03, thêm UC-06 (F7) và UC-12 (F10); cập nhật mọi liên kết FR → UC. |
+| 0.1 (hợp nhất F7) | 01/12/2026 | TV4 | Theo tài liệu use_case của nhóm: F7 (so sánh phương án) gộp vào UC-06; F10 (thống kê thời gian từ EIR) là UC-12. Cập nhật mọi liên kết FR → UC. |
 | 0.1 (rà soát) | 01/12/2026 | TV4 | Bổ sung mục «Lỗi» cụ thể cho các FR trước đây ghi «Không áp dụng»/«Chưa xác định» (F1–F13); FR thiếu nguồn ghi rõ NOT_PROVIDED/PENDING_APPROVAL. |
