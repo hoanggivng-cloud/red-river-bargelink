@@ -19,7 +19,9 @@ Phạm vi không gồm chỉnh sửa phân bổ thủ công, sửa/xóa snapshot
 - `LoHang` lưu số container nguyên `containers20ft`, `containers40ft`; TEU suy ra là `containers20ft + 2 × containers40ft`. Không có cột TEU trùng lặp.
 - `BieuPhi.amountVnd` là `Decimal(18,0)`, trong khi fee basis có `per_teu`; không được giả định trực tiếp rằng mọi phí tương ứng với định dạng đầu ra của solver.
 - API đọc hiện có là `GET /api/v1/plans`, `GET /api/v1/plans/:id` và `GET /api/v1/plans/:id/allocations`. Response serialize Decimal/BigInt thành chuỗi, ngày giờ thành ISO UTC. Contract nằm tại `docs/api/planning-read-api-v1.md`.
-- `docs/model/f5-offline-spec.md` và mã Python offline là bài tập solver với synthetic data, không phải HTTP API đã được duyệt. Fixture dùng các khái niệm như `ROAD`/`MULTIMODAL`, `shipment_id`, `trip_id`, `f5-offline.1` và chi phí rational; không được coi đây là contract production.
+- `data/research/data-contract-v1-2026-11-24/f5-input.schema.json` là JSON Schema thực của F5 offline input, phiên bản **`f5-offline.1`**. Nó chỉ nhận `data_status=synthetic`, cấm thuộc tính dư và không phải HTTP API.
+- Run `TV1_BASE_CONTROL_APPROVED_20261124` có trạng thái `APPROVED_RESEARCH_ONLY`: 16 lô đồng nhất cỡ container, 25 container, 38 TEU, hai chuyến synthetic, 32 cặp, cost breakdown và precheck. Solver chưa chạy; `logistics_ready=false`. Phê duyệt này giới hạn ở so sánh nghiên cứu tổng hợp, không phê duyệt nguồn vận hành hay HTTP integration.
+- Phiên bản HTTP nội bộ trong ví dụ dưới đây là proposal độc lập, tạm ký hiệu `planning-optimizer-http.v1`. Nó **chưa được TV1 duyệt/chưa tồn tại**. Không gọi nó là `f5.v1` hoặc `f5-offline.1`; chỉ `f5-offline.1` là schema offline đã được chứng cứ hóa.
 
 Đây là căn cứ repository tại thời điểm viết draft. D1–D14 trong decision log là các mục review; các mục liên quan F5 chưa được xem là đã phê duyệt chỉ vì xuất hiện trong tài liệu. Đặc biệt D1–D3 mô tả F4, không phải quyết định endpoint F5.
 
@@ -88,9 +90,9 @@ Validation đề xuất:
 - `riskBeta`: chuỗi decimal, miền `[0,1]`, tối đa scale 4 theo DB `Decimal(5,4)`; ý nghĩa và default cần TV1 xác nhận.
 - `emissionLimitKg`: `null` hoặc chuỗi decimal không âm, tối đa scale 3 theo DB `Decimal(18,3)`. Chưa chốt `null` có nghĩa là không giới hạn hay không truyền constraint.
 - `maxCharteredTrips`: tùy chọn số nguyên không âm. Ý nghĩa `null` và cách tương thích solver cần TV1 xác nhận; không tự đổi `null` thành 0.
-- `randomSeed`: tùy chọn chuỗi số nguyên để tránh mất chính xác JSON/BigInt; nếu bỏ trống, Backend đề xuất sinh một lần và ghi lại snapshot. Giới hạn seed cần đối chiếu Optimizer.
+- `randomSeed`: tùy chọn chuỗi số nguyên để tránh mất chính xác JSON/BigInt; nếu bỏ trống, Backend đề xuất sinh một lần và ghi lại snapshot. Khi chuyển sang F5 `f5-offline.1`, seed bắt buộc là số nguyên `0..2147483647`; giá trị ngoài miền phải bị từ chối, không cắt hoặc đổi kiểu gây mất chính xác.
 - `basedOnPlanId`: tùy chọn UUID nullable; chỉ biểu thị lineage, không sao chép snapshot/assignments ngầm.
-- Không nhận `dataLabel`, tariff amount, assignments, TEU, tổng chi phí hoặc solver result do client gửi. Backend lấy/tính các giá trị này từ nguồn có thẩm quyền.
+- Không nhận `dataLabel`, tariff amount, assignments, TEU, tổng chi phí hoặc solver result do client gửi. Backend lấy/tính các giá trị này từ nguồn có thẩm quyền. Đây là public request proposal; nó không phải F5 input.
 - Cửa sổ thời gian đề xuất suy ra từ `min(readyAt)` và `max(cutoffAt)` của shipments được chọn. Không cho client ghi đè tới khi business contract quy định semantics.
 
 ### 4.3 Accepted response (PROPOSED)
@@ -179,13 +181,31 @@ Worker khởi động lại tìm plan `queued` chưa claim và plan `running` c�
 
 **Blocker:** `FeeBasis.per_teu` trong DB không khớp trực tiếp fee basis F5 offline (`VND/container`, `VND/trip`), đặc biệt với mixed 20FT/40FT và charter cost theo trip. Không tự ánh xạ hay cộng fixed trip cost vào từng shipment.
 
+F5 hiện biểu diễn một đơn giá `VND/container` cho mỗi shipment/alternative. Khi giá 20FT và 40FT khác nhau, một `LoHang` hỗn hợp không thể nhận một hệ số duy nhất mà vẫn giữ đúng chi phí. Run BASE đã duyệt dùng các lô đồng nhất theo cỡ; không chứng minh quy tắc chia một shipment production thành nhiều lô. Cho tới khi TV1 chốt semantics và Backend persistence hỗ trợ rõ việc đó, từ chối lô có cả `n20 > 0` và `n40 > 0` tại ranh giới F5. Không lấy trung bình giá hoặc âm thầm tách shipment.
+
 ### 6.2 Provenance
 
 Backend lấy provenance từ DB, không tin nhãn client. Đề xuất production từ chối `synthetic`; môi trường demo/test chỉ cho phép bằng cấu hình server-side và kết quả phải giữ nhãn synthetic. Policy với `estimated` cần được duyệt theo loại trường. Không biến synthetic thành real bằng cách ghi lại provenance.
 
 ### 6.3 Input snapshot (PROPOSED)
 
-`inputSnapshot` là canonical, versioned record của dữ liệu solver dùng. Đề xuất gồm `snapshotVersion`, `contractVersion`, `requestId`, thời điểm chụp, objective/constraints/seed, danh sách shipment đã sort (UUID, endpoints, ready/cutoff, n20/n40/count/TEU, provenance), candidate trips (UUID, route, schedule, capacity, provenance), route/tariff được chọn (UUID, basis, amount dạng decimal string, currency/unit, validity, provenance) và version mapping/normalization.
+`inputSnapshot` là canonical, versioned record của dữ liệu solver dùng. Đề xuất gồm `snapshotVersion`, version HTTP nội bộ (nếu sau này được duyệt), `f5InputSchemaVersion=f5-offline.1`, `requestId`, thời điểm chụp, objective/constraints/seed, danh sách shipment đã sort (DB UUID + F5 external ID, endpoints, ready/cutoff, n20/n40/count/TEU, provenance), candidate trips (DB UUID + F5 external ID, route, schedule, capacity, provenance), các pair/cost components được tạo, source row bindings, scenario/version/hash, assumptions, cùng kết quả kiểm tra trước solver. Snapshot phải phân biệt DB IDs (UUID) với F5 IDs (string), không dùng tên để join.
+
+F5 input được tạo như một projection riêng, không nối sidecar vào payload vì schema đặt `additionalProperties=false`. Envelope bắt buộc: `contract_version`, `scenario_id`, `data_status`, `generation_method`, `seed`, `model`, `road_costs`, `multimodal_costs`, `trip_costs`. `model` có `status`, `reason`, `industrial_parks`, `icd`, `terminal`, `beta_bps`, `max_chartered_trips`, `emission_cap_kgco2e`, `shipments`, `trips`, `pairs`, và `locks` tùy chọn. Mỗi shipment cần ID/park/terminal, n20/n40, UTC ready/cutoff, truck VND/container, penalty VND/container và kgCO2e cả lô. Mỗi trip cần ID/ICD/terminal, UTC departure/arrival, capacity TEU, fixed VND/trip và `chartered`. `pairs` là đầy đủ Cartesian product shipment × trip; từng cặp chứa multimodal VND/container, p_bps, drayage/buffer giờ nguyên và kgCO2e cả lô. Ba nhóm cost cần breakdown `components` không rỗng: ROAD/MULTIMODAL theo `VND/container`, trip theo `VND/trip`; mỗi component có code duy nhất trong alternative và amount VND nguyên. Tổng component phải khớp đúng hệ số solver tương ứng.
+
+| Planning request / Prisma | Canonical snapshot | Projection `f5-offline.1` |
+|---|---|---|
+| `shipmentIds` UUID → `LoHang` + node IDs | DB UUID ↔ F5 external ID; endpoint codes, n20/n40, ready/cutoff và provenance | `model.shipments[]`; một row đồng nhất cỡ cho mỗi input shipment; `road_costs[]` theo shipment và một `multimodal_costs[]`/`pairs[]` cho từng trip ứng viên |
+| `bargeTripIds` UUID → `ChuyenSaLan` + `Tuyen` | DB trip UUID ↔ F5 trip ID; route, schedule, capacity, source lineage | `model.trips[]`; đầy đủ `model.pairs[]` và `trip_costs[]` theo trip |
+| `riskBeta`, `maxCharteredTrips`, `emissionLimitKg`, seed | Lưu giá trị public và giá trị chuẩn hóa chính xác cùng giới hạn | `beta_bps` (nhân 10.000 chính xác), `max_chartered_trips`, `emission_cap_kgco2e`, `seed` |
+| `BieuPhi`/các nguồn thành phần, không gửi từ client | Tariff IDs, fee basis, validity, provenance, scenario bindings và invoice-event ledger | `road_costs`, `multimodal_costs`, `trip_costs`; chỉ sau khi tổng component khớp; không map thẳng `per_teu` |
+| `objectiveMode`, `requestId`, `planId` | Giữ nguyên yêu cầu và correlation trong snapshot | Không có field tương ứng trong schema offline; không chèn thêm. Objective/mode phải có HTTP semantics riêng được duyệt |
+
+Đây là mapping khái niệm, chưa khẳng định mọi giá trị có thể đọc từ Prisma: pair risk/time/emission, bundle/event accounting, provenance theo source row và prechecks cần projection/sidecar có lineage rõ ràng.
+
+Các số gửi vào schema này phải là integer chính xác, không âm khi schema yêu cầu; giới hạn bps là `0..10000`, seed là `0..2147483647`. BPS chuyển từ decimal chỉ khi nhân `10000` cho kết quả nguyên chính xác; không làm tròn. Trường Decimal DB có scale lớn hơn số nguyên F5 không được ép sang JS `number` ngoài miền integer chính xác. Emissions/cost fractional không được làm tròn ngầm; cần policy được duyệt hoặc fail validation.
+
+Ba giá trị `beta_bps`, `max_chartered_trips`, `emission_cap_kgco2e` đều bắt buộc ở F5. Vì vậy request thiếu/null `maxCharteredTrips` hoặc `emissionLimitKg` không được tự đổi thành `0`, “unbounded” hay một default khác; projection phải từ chối cho đến khi có giá trị và semantics được duyệt. Seed cũng bắt buộc trong F5: nếu public request bỏ seed, chỉ dùng seed do Backend sinh theo policy đã duyệt, ghi lại trong snapshot và kiểm giới hạn trước khi tạo payload.
 
 JSONB không enforce shape; cần versioned DTO/schema validator. Decimal/BigInt là chuỗi, timestamp UTC ISO-8601. Sort theo UUID để canonical hash ổn định. Sau tạo, snapshot không sửa; hiện DB không có trigger ngăn update nên đây là invariant ở service layer.
 
@@ -195,13 +215,13 @@ Lưu contract version, correlation/request ID, solver version, status, assignmen
 
 ## 7. Internal Optimizer boundary (PROPOSED, chưa tồn tại như HTTP contract)
 
-Đề xuất internal request/response có `contractVersion` độc lập public API, `requestId` và `planId` UUID correlation. Endpoint/path, auth, content type, timeout và payload cần TV1 xác nhận; không suy ra từ offline CLI/fixture.
+Đề xuất internal request/response có version độc lập public API, `requestId` và `planId` UUID correlation. Ví dụ `planning-optimizer-http.v1` chỉ là nhãn proposal của đường HTTP; không làm thay đổi `f5-offline.1`. Endpoint/path, auth, content type, timeout và payload cần TV1 xác nhận; không suy ra từ offline CLI/fixture.
 
 ### 7.1 Request concept
 
 ```json
 {
-  "contractVersion": "f5.v1",
+  "contractVersion": "planning-optimizer-http.v1",
   "requestId": "44444444-4444-4444-8444-444444444444",
   "planId": "33333333-3333-4333-8333-333333333333",
   "objective": {"mode": "cheapest", "riskBeta": "0.2500"},
@@ -213,7 +233,16 @@ Lưu contract version, correlation/request ID, solver version, status, assignmen
 }
 ```
 
-Example synthetic; `f5.v1`, field names và `costInputs` shape là proposal. `costInputs` để rỗng vì tariff mapping chưa được chốt.
+Ví dụ trên là DTO boundary proposal, **không phải** object thỏa JSON Schema `f5-offline.1`; `costInputs: []` cũng chưa đủ để tạo F5 payload. Adapter tương lai phải tạo đúng envelope/schema F5 từ dữ liệu đã chọn, gồm model/shipments/trips/pairs và đủ ba cost arrays. Không gửi các trường HTTP correlation vào F5 input vì schema strict. Không coi DTO này là HTTP integration đã được phê duyệt.
+
+### 7.1.1 Quy tắc chuyển đổi và kiểm tra F5 input
+
+- F5 external IDs là chuỗi; mỗi shipment/trip phải bind duy nhất tới DB UUID trong snapshot. Kiểm UUID ở public/DB boundary, kiểm uniqueness/reference ở F5 boundary; không join bằng tên node. Phải giữ mapping hai chiều để chuyển assignment về đúng `LoHang`/`ChuyenSaLan`.
+- Mỗi lô được gán đúng một phương án nguyên lô theo mô hình F5; không chia container hoặc tạo assignment giả để giải quyết hỗn hợp cỡ. Một lô mixed-size bị từ chối nếu không có cách biểu diễn chi phí đồng nhất đã được TV1 duyệt.
+- Tạo đủ pair cho mọi shipment × trip, kể cả pair không khả thi; F5 dùng dữ liệu đó cho R3/R4. Từ chối ID trùng, pair trùng/thừa/thiếu hoặc tham chiếu ngoài danh sách.
+- Mỗi shipment phải có đúng một road-cost breakdown; mỗi pair đúng một multimodal breakdown; mỗi trip đúng một trip-cost breakdown. Components không rỗng, amount là integer VND chính xác, mã component không trùng trong alternative và tổng bằng hệ số tương ứng. Chi phí không có nguồn/binding hoặc ledger sự kiện trùng bị từ chối; không thay thiếu bằng 0.
+- `f5-offline.1` chỉ nhận synthetic. Production không được đổi `real`/`estimated` thành `synthetic`; validation hiện tại chỉ cho phép run nghiên cứu khi caller đưa approval/source-lineage tương ứng. Provenance nguồn phải ở sidecar/snapshot, không thêm field ngoài schema F5.
+- F5 không tự kiểm ROAD deadline, gross/capacity theo kg, quyền tuyến hay ICD receipt/cutoff/loading. Phải có chứng cứ precheck ngoài solver cho lô/chuyến đang dùng; thiếu chứng cứ hoặc kết quả fail thì không chuyển input sang solver. Bằng chứng precheck của BASE là cho fixture đóng băng, phải tính lại khi đổi lô/thời gian/chuyến.
 
 ### 7.2 Response concept
 
@@ -269,6 +298,9 @@ Schema hiện không có idempotency key/hash, lease owner/expiry, attempt count
 | VND scale 0 không chứa fractional expected cost | Typed totals có thể không biểu diễn chính xác | Snapshot giữ rational; chốt nullable-vs-schema extension và rounding trước. |
 | `PhanBo.costVnd` theo shipment, fixed trip cost tính một lần | Attribution không duy nhất | Snapshot giữ breakdown; TV1/TV4 chốt rule. |
 | `FeeBasis.per_teu` khác basis offline F5 | Sai chi phí, nhất là mixed containers/charter | TV1 xác nhận input model/công thức trước tích hợp. |
+| F5 schema chỉ nhận synthetic; approved BASE là research-only | Không thể dùng approval này để cho phép dữ liệu sản xuất/HTTP | Giữ gate môi trường và provenance fail-closed; cần contract/policy riêng trước production. |
+| F5 yêu cầu pair matrix, cost arrays và precheck ngoài solver | DTO ID-only/`costInputs: []` không đủ tạo payload; một phần input không có trong Prisma | Định nghĩa adapter projection + sidecar lineage/prechecks trước khi gọi Optimizer. |
+| F5 giới hạn integer/bps/seed và một đơn giá mỗi cỡ-lô | Decimal DB hoặc mixed-size shipment có thể mất chính xác/sai giá | Chỉ chuyển đổi exact; từ chối mixed-size cho đến khi semantics được duyệt. |
 | Route không unique theo endpoint/mode; tariff overlap không bị DB chặn | Input có thể ambiguous | Chọn theo UUID/kiểm tra ambiguity; chốt D11 tariff selection. |
 | Chưa có testable internal F5 HTTP contract | Không thể viết adapter chắc chắn | TV1 chốt versioned endpoint/request/response/error/SLO trước adapter. |
 
@@ -309,7 +341,7 @@ Không gộp lifecycle, adapter và persistence trước khi endpoint contract v
 
 ## 14. Câu hỏi cần TV1 xác nhận
 
-1. F5 v1 giới hạn `cheapest`, whole-shipment, một ICD/một cảng đích không? Có road-only khi không truyền trip không?
+1. HTTP objective v1 có giới hạn `cheapest` không? F5 offline `f5-offline.1` hiện là input schema riêng; whole-shipment, một ICD/một cảng đích và road-only semantics cần xác nhận cho integration.
 2. HTTP endpoint thực sự chạy là gì: method/path, auth, payload, response, error schema, contract version, OpenAPI? Có job API riêng hay endpoint sync?
 3. Mapping `ROAD`/`MULTIMODAL` sang `truck`/`barge`? `MULTIMODAL` có nghĩa một trip cụ thể hay chuỗi legs?
 4. Optimizer cần shipment/trip fields nào; route/port/ICD constraints biểu diễn thế nào?
@@ -332,7 +364,7 @@ Không gộp lifecycle, adapter và persistence trước khi endpoint contract v
 | D6 | `K`, `epsilon`/risk, null constraint | UNRESOLVED | TV1 + TV4 |
 | D8 | Synthetic data | PROPOSED: production reject, demo flag riêng | Technical Lead + TV1 |
 | D9 | Numeric representation | Proposal cũ không tự quyết F5 rational-to-VND | TV1 + TV5 + TV4 |
-| D10 | Versioning | PROPOSED internal `f5.v1`; chưa có interface proof | TV1 |
+| D10 | Versioning | PROPOSED HTTP label `planning-optimizer-http.v1`; tách khỏi schema offline `f5-offline.1`, chưa có interface proof | TV1 |
 | D11 | Tariff structure | UNRESOLVED: basis/validity/overlap | TV1 + TV2 + TV5 |
 | D12 | Capacity | Schema có capacity/checks; solver mapping cần xác nhận | TV1 + TV5 |
 | D13 | Seed, timeout, async/job proposal | PROPOSED durable async; cần endpoint/recovery/SLO approval | TV1 + TV5 + Technical Lead |
