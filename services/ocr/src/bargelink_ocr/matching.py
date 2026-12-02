@@ -143,11 +143,18 @@ def match_travel_times(
         ]
         dests = [r for r in leftovers if r.transaction_type is TransactionType.GATE_IN]
         negative: set[str] = set()
+        # Both lists ascend in time, so one forward pointer is enough (O(n log n)):
+        # an origin not later than this receipt is not later than any following one.
+        later_origins = sorted(origins, key=_when)
+        i = 0
         for d in sorted(dests, key=_when):
-            for o in sorted(origins, key=_when):
-                if o.record_id not in negative and _when(o) > _when(d):
-                    negative.update({d.record_id, o.record_id})
-                    break
+            arrived = _when(d)
+            while i < len(later_origins) and _when(later_origins[i]) <= arrived:
+                i += 1
+            if i == len(later_origins):
+                break
+            negative.update({d.record_id, later_origins[i].record_id})
+            i += 1
         for r in leftovers:
             reasons[r.record_id] = (
                 ExcludeReason.NEGATIVE_TIME
