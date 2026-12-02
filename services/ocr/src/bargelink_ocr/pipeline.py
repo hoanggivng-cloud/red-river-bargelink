@@ -47,6 +47,17 @@ def _ms(start: float) -> float:
     return round((time.perf_counter() - start) * 1000, 2)
 
 
+def _decode_image(data: bytes) -> Image.Image:
+    """Fully decode an uploaded image (detection only looked at its header)."""
+    try:
+        with Image.open(io.BytesIO(data)) as img:
+            return ImageOps.exif_transpose(img).convert("RGB")
+    except Exception as exc:  # truncated/corrupt data raises various types
+        raise OcrServiceError(
+            ErrorCode.UNREADABLE_DOCUMENT, "Không giải mã được file ảnh."
+        ) from exc
+
+
 def _render_pages(data: bytes, pages: list[int]) -> dict[int, Image.Image]:
     out: dict[int, Image.Image] = {}
     try:
@@ -109,8 +120,7 @@ def process(
             )
         engine_info = EngineInfo(name=engine.name, version=engine.version)
         if detected.kind is SourceKind.IMAGE:
-            with Image.open(io.BytesIO(data)) as img:
-                images = {1: ImageOps.exif_transpose(img).convert("RGB")}
+            images = {1: _decode_image(data)}
         else:
             # Mixed PDF: pages with a text layer keep using it.
             for p in read_text_pages(data, detected.text_pages):
