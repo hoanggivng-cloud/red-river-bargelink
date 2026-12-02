@@ -21,9 +21,17 @@ Phạm vi không gồm chỉnh sửa phân bổ thủ công, sửa/xóa snapshot
 - API đọc hiện có là `GET /api/v1/plans`, `GET /api/v1/plans/:id` và `GET /api/v1/plans/:id/allocations`. Response serialize Decimal/BigInt thành chuỗi, ngày giờ thành ISO UTC. Contract nằm tại `docs/api/planning-read-api-v1.md`.
 - `data/research/data-contract-v1-2026-11-24/f5-input.schema.json` là JSON Schema thực của F5 offline input, phiên bản **`f5-offline.1`**. Nó chỉ nhận `data_status=synthetic`, cấm thuộc tính dư và không phải HTTP API.
 - Run `TV1_BASE_CONTROL_APPROVED_20261124` có trạng thái `APPROVED_RESEARCH_ONLY`: 16 lô đồng nhất cỡ container, 25 container, 38 TEU, hai chuyến synthetic, 32 cặp, cost breakdown và precheck. Solver chưa chạy; `logistics_ready=false`. Phê duyệt này giới hạn ở so sánh nghiên cứu tổng hợp, không phê duyệt nguồn vận hành hay HTTP integration.
-- Phiên bản HTTP nội bộ trong ví dụ dưới đây là proposal độc lập, tạm ký hiệu `planning-optimizer-http.v1`. Nó **chưa được TV1 duyệt/chưa tồn tại**. Không gọi nó là `f5.v1` hoặc `f5-offline.1`; chỉ `f5-offline.1` là schema offline đã được chứng cứ hóa.
+- `planning-optimizer-http.v1` là Backend baseline được `ACCEPTED_BY_TV5`; F5 HTTP adapter mock-first hiện có. Python solve endpoint/response compatibility vẫn `PENDING_INTEGRATION_VERIFICATION`; đây không phải phê duyệt của TV1 hoặc public Planning API. `f5-offline.1` là phiên bản schema input, độc lập với HTTP contract.
 
 Đây là căn cứ repository tại thời điểm viết draft. D1–D14 trong decision log là các mục review; các mục liên quan F5 chưa được xem là đã phê duyệt chỉ vì xuất hiện trong tài liệu. Đặc biệt D1–D3 mô tả F4, không phải quyết định endpoint F5.
+
+### 2.1 Nền tảng chuẩn bị đã triển khai
+
+`apps/backend/src/plans/planning-preparation.ts` cung cấp pure preparation nội bộ, không phải DTO/controller HTTP. Nó kiểm request `cheapest`, UUID và tập ID đã đối chiếu với mapper input; chuyển risk beta, emission cap và seed chính xác; gọi F5 Input Mapper + Boundary Validator; tạo snapshot `planning-input-snapshot.v1` canonical JCS, SHA-256 và deep-freeze. Chỉ research synthetic có `APPROVED_RESEARCH_ONLY`, source lineage, UUID bindings và prechecks hợp lệ mới qua được. Lớp này không đọc PostgreSQL, không gửi Optimizer và không tạo queued plan.
+
+Request fingerprint JCS được tính từ request đã chuẩn hóa: UUID shipment/trip đã sort, objective, beta chuẩn hóa 4 chữ số, emission cap integer, charter limit, seed và `basedOnPlanId=null`. Fingerprint không gồm timestamp hoặc dữ liệu server-side; snapshot hash riêng bao gồm toàn snapshot và lineage. `comparePlanningRequestFingerprints` chỉ phân loại `REPLAY_EXISTING`/`CONFLICT`; nó không giữ key, không tìm plan cũ và không bảo đảm duplicate/concurrent request trong PostgreSQL. `Idempotency-Key` thuộc Backend/public boundary; không chuyển key đó sang Python như một cam kết dedupe.
+
+Giới hạn rõ: caller cung cấp records đã đọc/đối chiếu và `F5BoundaryContext`; validator xác minh cấu trúc/source lock/source binding/scenario scope/precheck coverage nhưng chưa đối chiếu từng giá trị số với source ledger. Mọi nguồn/cost/precheck phải được ghép với hàng nguồn có thẩm quyền trước khi gọi preparation; nếu không đủ binding thì chưa đủ điều kiện gọi public POST.
 
 ## 3. Kiến trúc đề xuất
 
@@ -213,27 +221,13 @@ JSONB không enforce shape; cần versioned DTO/schema validator. Decimal/BigInt
 
 Lưu contract version, correlation/request ID, solver version, status, assignments raw/canonical, diagnostics, metrics và Backend validator result. Giữ rational cost string nguyên dạng dù không biểu diễn chính xác được trong typed VND columns. Không lưu traceback/secret. Kết quả lỗi/infeasible nên có sanitized output snapshot nếu có response; không tạo allocation giả.
 
-## 7. Internal Optimizer boundary (PROPOSED, chưa tồn tại như HTTP contract)
+## 7. Internal Optimizer boundary
 
-Đề xuất internal request/response có version độc lập public API, `requestId` và `planId` UUID correlation. Ví dụ `planning-optimizer-http.v1` chỉ là nhãn proposal của đường HTTP; không làm thay đổi `f5-offline.1`. Endpoint/path, auth, content type, timeout và payload cần TV1 xác nhận; không suy ra từ offline CLI/fixture.
+Request/response nội bộ có baseline riêng `planning-optimizer-http.v1`, được định nghĩa trong `docs/api/f5-http-integration-contract-v1.md`; F5 input bên trong dùng `f5-offline.1`. F5 HTTP adapter mock-first đã có trong `apps/backend/src/integrations/`; Python solve endpoint và interoperability còn pending. Chỉ tài liệu F5 HTTP contract là nguồn cho endpoint, envelope, errors, timeout và retry; các ví dụ DTO cũ của draft này không phải wire contract.
 
-### 7.1 Request concept
+### 7.1 Request boundary
 
-```json
-{
-  "contractVersion": "planning-optimizer-http.v1",
-  "requestId": "44444444-4444-4444-8444-444444444444",
-  "planId": "33333333-3333-4333-8333-333333333333",
-  "objective": {"mode": "cheapest", "riskBeta": "0.2500"},
-  "constraints": {"emissionLimitKg": null, "maxCharteredTrips": null},
-  "randomSeed": "42",
-  "shipments": [{"shipmentId": "11111111-1111-4111-8111-111111111111", "containers20ft": 2, "containers40ft": 1, "teu": 4}],
-  "trips": [{"tripId": "22222222-2222-4222-8222-222222222222", "capacityTeu": 100}],
-  "costInputs": []
-}
-```
-
-Ví dụ trên là DTO boundary proposal, **không phải** object thỏa JSON Schema `f5-offline.1`; `costInputs: []` cũng chưa đủ để tạo F5 payload. Adapter tương lai phải tạo đúng envelope/schema F5 từ dữ liệu đã chọn, gồm model/shipments/trips/pairs và đủ ba cost arrays. Không gửi các trường HTTP correlation vào F5 input vì schema strict. Không coi DTO này là HTTP integration đã được phê duyệt.
+Adapter nhận snapshot F5 đã chuẩn bị và metadata theo HTTP baseline. Không gửi trực tiếp DTO Planning vào Python, không nối UUID/sidecar vào strict `f5_input`, và không tạo mặc định cho cost, pair, provenance hoặc precheck.
 
 ### 7.1.1 Quy tắc chuyển đổi và kiểm tra F5 input
 
@@ -248,11 +242,9 @@ Implementation boundary hiện có trong `apps/backend/src/plans/f5-input-mapper
 
 Mapper yêu cầu mọi database ID có external ID duy nhất; pair/cost/lock tham chiếu database ID rồi mới resolve qua binding, không suy ra external ID từ UUID. Mapper không tự chứng minh một giá trị số bắt nguồn từ đúng source row: caller phải cung cấp sidecar/source bindings và precheck đúng với snapshot; hiện validator kiểm tra cấu trúc, scenario binding và độ phủ nhưng chưa đối chiếu từng amount/time/emission với source ledger. Việc kiểm tra lineage theo giá trị cần quy tắc nguồn/conversion đã duyệt trước khi dùng cho integration.
 
-### 7.2 Response concept
+### 7.2 Response boundary
 
-Các trường đề xuất: `contractVersion`, `requestId`, `solverVersion`, `solveStatus` (`OPTIMAL|FEASIBLE|INFEASIBLE|TIMEOUT|ERROR`), `assignments[]` với `shipmentId`, `assignmentMode` (`truck|barge`), nullable `tripId`, exact cost representation, `co2eKg`, `missProbability`; opened trip IDs/fixed costs nếu cần; objective metrics; validator result và diagnostics. Infeasible/no-solution có thể có assignments rỗng. Cần xác định timeout có thể trả feasible incumbent và diagnostics là warning hay fatal.
-
-Offline identifiers `ROAD`/`MULTIMODAL` phải map tường minh sang DB `truck`/`barge` sau khi TV1 xác nhận semantics. `ROAD` có thể tương ứng `truck`; không được mặc định `MULTIMODAL` tương đương `barge` nếu chưa xác nhận route/trip semantics. Error response đề xuất có `code`, `message`, `retryable`, `requestId`; không trả raw traceback.
+Dùng đúng response/status/metric/assignment mapping trong F5 HTTP baseline. HTTP adapter kiểm tra response và map nó thành dữ liệu nội bộ; phần này chưa persist, chưa tạo `PhanBo`, và không biến mock response thành plan tối ưu hóa thật.
 
 ## 8. Persistence, allocation validation và concurrency
 
@@ -271,9 +263,11 @@ Không persist allocations dở dang. `infeasible`/`timed_out`/`failed` chỉ l�
 
 ### 8.3 Idempotency và concurrent worker
 
-`Idempotency-Key` public đề xuất bắt buộc. Cùng key/cùng canonical request hash trả cùng plan; cùng key/khác hash là `409`. Concurrent duplicate chỉ tạo một plan. Worker claim/finalize compare-and-set theo lease/attempt; retry cùng request Optimizer cần correlation/idempotency phía TV1 hoặc Backend phải reconcile trước khi gọi lại.
+Backend sẽ sở hữu `Idempotency-Key` tại public boundary. Khi có persistence: key trong cùng scope + cùng fingerprint phải trả lại plan/snapshot đã tạo; cùng key + fingerprint khác phải trả conflict; concurrent create phải bị unique constraint chặn rồi đọc/so fingerprint của winner. Scope hiện chưa thể gắn user/tenant vì auth/owner model chưa có. Cho tới khi scope, retention và response replay policy được chốt, foundation chỉ tính/so fingerprint thuần; không ghi key, không có in-memory map và không nhận POST.
 
-Schema hiện không có idempotency key/hash, lease owner/expiry, attempt count hoặc optimizer request ID unique. Cần additive migration (ví dụ nullable unique key + request hash + lease fields/attempt + request correlation). Không dùng in-memory map; không tuyên bố exactly-once qua HTTP. Đảm bảo thực tế đề xuất là at-least-once dispatch với idempotent accept/finalize nếu Optimizer hỗ trợ correlation/idempotency. Cần duyệt schema change/semantics trước.
+Schema hiện không có idempotency key/hash, lease owner/expiry, attempt count hoặc optimizer request ID unique. Migration tối thiểu cần: (1) key digest + canonical request fingerprint + idempotency scope và unique `(scope, keyDigest)` cùng FK tới plan; (2) worker lease owner, lease expiry, attempt counter và active correlation; (3) attempt history có request ID unique, request/input digest, start/end/status và sanitized error snapshot để reconcile ambiguous calls. Các trường accept/key/fingerprint và queued plan phải insert trong cùng transaction. Lease claim/finalize dùng conditional update/CAS và transaction ngắn; HTTP solve ngoài transaction. Không hứa exactly-once: Python cần hỗ trợ correlation/dedupe hoặc Backend phải reconcile trước khi gọi lại sau trạng thái mơ hồ. Không migration nào được tạo trong foundation này.
+
+Migration đề xuất cụ thể (chưa được duyệt/triển khai): thêm `idempotencyScope VARCHAR(128)`, `idempotencyKeySha256 CHAR(64)`, `requestFingerprint CHAR(64)` vào `KeHoach`; tạo unique index `(idempotencyScope, idempotencyKeySha256)` cho các hàng có key và FK giữ cùng plan row. `scope` phải là principal/tenant ổn định khi auth có mặt; trước khi có auth chỉ dùng một scope anonymous và không được tuyên bố cô lập caller. Thêm `leaseOwner VARCHAR(100) NULL`, `leaseExpiresAt TIMESTAMPTZ NULL`, `attemptCount INTEGER NOT NULL DEFAULT 0`; constraint `attemptCount >= 0`. Tạo `PlanAttempt` với UUID PK, `planId` FK, `attemptNumber`, `optimizerRequestId UUID UNIQUE`, `inputSha256 CHAR(64)`, `status`, `startedAt`, nullable `completedAt`, nullable HTTP status và sanitized error JSON; unique `(planId, attemptNumber)`. Accept transaction ghi plan/snapshot + idempotency fields; claim transaction cập nhật lease + attempt; finalize dùng CAS theo plan/attempt/lease và ghi output/allocations/status nguyên tử. Key retention/xóa cần policy riêng, không tái dùng key sau khi xoá plan.
 
 ## 9. Numeric precision và VND reconciliation
 
@@ -303,20 +297,20 @@ Schema hiện không có idempotency key/hash, lease owner/expiry, attempt count
 | `PhanBo.costVnd` theo shipment, fixed trip cost tính một lần | Attribution không duy nhất | Snapshot giữ breakdown; TV1/TV4 chốt rule. |
 | `FeeBasis.per_teu` khác basis offline F5 | Sai chi phí, nhất là mixed containers/charter | TV1 xác nhận input model/công thức trước tích hợp. |
 | F5 schema chỉ nhận synthetic; approved BASE là research-only | Không thể dùng approval này để cho phép dữ liệu sản xuất/HTTP | Giữ gate môi trường và provenance fail-closed; cần contract/policy riêng trước production. |
-| F5 yêu cầu pair matrix, cost arrays và precheck ngoài solver | DTO ID-only/`costInputs: []` không đủ tạo payload; một phần input không có trong Prisma | Định nghĩa adapter projection + sidecar lineage/prechecks trước khi gọi Optimizer. |
+| F5 yêu cầu pair matrix, cost arrays và precheck ngoài solver | Pure mapper/preparation đã tạo payload từ input tường minh; Prisma chưa cung cấp projection/lineage cho mọi giá trị | Hoàn thiện nguồn dữ liệu và đối soát từng cost/pair với source row trước khi gọi Optimizer. |
 | F5 giới hạn integer/bps/seed và một đơn giá mỗi cỡ-lô | Decimal DB hoặc mixed-size shipment có thể mất chính xác/sai giá | Chỉ chuyển đổi exact; từ chối mixed-size cho đến khi semantics được duyệt. |
 | Route không unique theo endpoint/mode; tariff overlap không bị DB chặn | Input có thể ambiguous | Chọn theo UUID/kiểm tra ambiguity; chốt D11 tariff selection. |
-| Chưa có testable internal F5 HTTP contract | Không thể viết adapter chắc chắn | TV1 chốt versioned endpoint/request/response/error/SLO trước adapter. |
+| Python chưa có F5 solve endpoint; compatibility còn pending | Mock không chứng minh được wire/auth/solver semantics | TV1 implement/verify endpoint theo Backend baseline; chạy interoperability và solver tests trước integration thật. |
 
 Không thay đổi schema trong tài liệu này. Mọi migration nêu trên là đề xuất riêng cần approval và compatibility review.
 
 ## 11. Acceptance tests đề xuất
 
-1. Request hợp lệ tạo đúng một `queued` plan và input snapshot; trả `202`, Location đọc được bằng GET.
+1. Sau khi có durable acceptance/lifecycle được duyệt, request hợp lệ mới tạo đúng một `queued` plan và input snapshot; trả `202`, Location đọc được bằng GET. Foundation hiện tại không thực hiện bước này.
 2. UUID sai, mảng rỗng/trùng, objective không hỗ trợ trả `400`/`422`; không tạo plan.
 3. Shipment/trip thiếu trả lỗi xác định; không tạo plan hay partial snapshot.
 4. Mixed 20FT/40FT tính đúng count/TEU; từ chối container rỗng/âm/non-integer.
-5. Cùng idempotency key/body tạo một plan; cùng key/body khác conflict; thử request đồng thời trên PostgreSQL.
+5. Foundation hiện chỉ kiểm tra request fingerprint: cùng fingerprint được phân loại replay, khác fingerprint conflict. Future persistence phải ràng buộc idempotency key và fingerprint trong PostgreSQL, gồm kiểm thử request đồng thời; hành vi này chưa được triển khai.
 6. Worker claim chỉ thuộc một consumer; restart lấy queued/expired lease đúng policy, không finalize hai lần.
 7. Optimizer unavailable, timeout, `INFEASIBLE`, `ERROR` map status theo contract; không allocations giả.
 8. Response thiếu/extra/duplicate shipment, sai trip/mode, vượt capacity, sai precision/correlation bị từ chối; finalize rollback toàn bộ.
@@ -335,19 +329,19 @@ Validation message nêu field/path, không lộ SQL, stack trace hoặc dữ li�
 
 ## 13. Implementation PR roadmap (sau approval)
 
-1. **PR A — Contract/decision approval:** TV1 xác nhận payload, lifecycle, solver status, numeric/provenance/tariff semantics; cập nhật đúng decision IDs, không sửa quyết định F4.
-2. **PR B — Durable plan acceptance:** migration metadata, DTO, idempotent create, queued persistence, Swagger và unit/PostgreSQL tests; chưa gọi Optimizer.
+1. **PR A — Contract/decision approval:** xác nhận public Planning DTO/lifecycle/auth và data projection; không thay đổi D1–D14.
+2. **PR B — Durable plan acceptance:** duyệt và thêm migration metadata, idempotent create, queued persistence, Swagger và PostgreSQL tests; chưa gọi Optimizer.
 3. **PR C — Worker lifecycle:** durable claim/lease/recovery, metrics/correlation; transaction ngắn.
-4. **PR D — Optimizer adapter:** chỉ khi TV1 có HTTP endpoint/versioned request/response/error contract; contract tests với Python.
+4. **PR D — Python interoperability:** implement/verify Python endpoint theo accepted TV5 HTTP baseline; kiểm request/response/errors/mTLS/timeout với contract tests.
 5. **PR E — Result validation/persistence:** validate assignments, numeric/provenance, atomic snapshot+allocation; E2E timeout/retry/concurrency/rollback.
 
 Không gộp lifecycle, adapter và persistence trước khi endpoint contract và migration được review.
 
 ## 14. Câu hỏi cần TV1 xác nhận
 
-1. HTTP objective v1 có giới hạn `cheapest` không? F5 offline `f5-offline.1` hiện là input schema riêng; whole-shipment, một ICD/một cảng đích và road-only semantics cần xác nhận cho integration.
-2. HTTP endpoint thực sự chạy là gì: method/path, auth, payload, response, error schema, contract version, OpenAPI? Có job API riêng hay endpoint sync?
-3. Mapping `ROAD`/`MULTIMODAL` sang `truck`/`barge`? `MULTIMODAL` có nghĩa một trip cụ thể hay chuỗi legs?
+1. Backend baseline đã chọn `cheapest` cho HTTP v1; TV1 cần xác nhận solver thực thi đúng objective và semantics whole-shipment, một ICD/một cảng đích, road-only trước interoperability.
+2. Xác nhận/triển khai Python route theo Backend baseline `POST /internal/v1/f5/solve`, envelope/error DTO, auth/mTLS và sync response; compatibility status hiện vẫn pending.
+3. Baseline Backend map `ROAD`/`MULTIMODAL` lần lượt sang `truck`/`barge` và cấm split-shipment; TV1 cần xác minh solver semantics có khớp mapping đó không.
 4. Optimizer cần shipment/trip fields nào; route/port/ICD constraints biểu diễn thế nào?
 5. `FeeBasis.per_teu` tính mixed 20/40 ra sao? Fixed charter cost tính một lần theo trip và output breakdown thế nào? Xử lý tariff overlap/coverage?
 6. Ý nghĩa/range/default của `riskBeta`, `emissionLimitKg`, `maxCharteredTrips`; `null` khác 0/không giới hạn thế nào?
@@ -368,7 +362,7 @@ Không gộp lifecycle, adapter và persistence trước khi endpoint contract v
 | D6 | `K`, `epsilon`/risk, null constraint | UNRESOLVED | TV1 + TV4 |
 | D8 | Synthetic data | PROPOSED: production reject, demo flag riêng | Technical Lead + TV1 |
 | D9 | Numeric representation | Proposal cũ không tự quyết F5 rational-to-VND | TV1 + TV5 + TV4 |
-| D10 | Versioning | PROPOSED HTTP label `planning-optimizer-http.v1`; tách khỏi schema offline `f5-offline.1`, chưa có interface proof | TV1 |
+| D10 | Versioning | `planning-optimizer-http.v1` là baseline nội bộ do TV5 chấp nhận; tách khỏi schema offline `f5-offline.1`. Python conformance vẫn pending; trạng thái chính thức trong decision log không bị ghi đè | TV1 |
 | D11 | Tariff structure | UNRESOLVED: basis/validity/overlap | TV1 + TV2 + TV5 |
 | D12 | Capacity | Schema có capacity/checks; solver mapping cần xác nhận | TV1 + TV5 |
 | D13 | Seed, timeout, async/job proposal | PROPOSED durable async; cần endpoint/recovery/SLO approval | TV1 + TV5 + Technical Lead |
@@ -389,4 +383,4 @@ Các trạng thái trên là đánh giá của draft, không sửa trạng thái
 
 ## 17. Trạng thái review
 
-Tài liệu này là đề xuất kiến trúc để review nhóm, chưa phải phê duyệt F5 và chưa đủ cơ sở để triển khai public Planning Write API hoặc Python adapter. Sau khi TV1 trả lời §14, TV5 cập nhật contract và đề nghị Technical Lead chốt thay đổi trong decision log chính thức. Offline synthetic fixtures chỉ là bằng chứng cho bài tập solver, không phải dữ liệu vận hành hay HTTP contract.
+Tài liệu này vẫn là **PROPOSED** cho public Planning Write API; foundation pure preparation đã triển khai nhưng không phê duyệt/không expose POST. F5 HTTP baseline đã `ACCEPTED_BY_TV5`, adapter mock-first đã có; Python compatibility vẫn pending. Offline synthetic fixtures chỉ là bằng chứng nghiên cứu, không phải dữ liệu vận hành hay kết quả solver.

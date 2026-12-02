@@ -281,3 +281,9 @@ Trên `feature/optimizer-f4`, lần rà soát trước ghi nhận F4 Python + HT
 - Kết quả thật: 82 tests F5 PASS; toàn bộ Optimizer **264 passed, 1 xfailed** (xfail P0.4 có sẵn), lint/format/mypy và generator --check đạt. Một mẫu 120 lô synthetic đạt OPTIMAL/validator và solver <60 s; không suy ra production-ready.
 - F4/HTTP app/MC/emissions không sửa. Giữ các giới hạn sandbox và quyết định còn mở; không tự chốt schema API F5 hoặc policy nghiệp vụ mới.
 - Chi tiết và lệnh chạy ở PROJECT_MEMORY.md, docs/model/f5-offline-spec.md và docs/reviews/f5-offline-verification-2026-11-17.md trong worktree F5. Các thay đổi chưa commit/push; giữ worktree này để review/tiếp tục.
+
+## TV5 Planning Write foundation — 03/12/2026
+
+- Làm trên `feature/backend-planning-write-foundation`; không đổi Prisma schema/migration, Optimizer, TV2 dataset hoặc public controller. `planning-preparation.ts` là pure service/function nội bộ: strict request shape, UUID bindings, `cheapest`/synthetic research provenance, exact beta/cap/seed/charter checks, F5 mapper + boundary validator, immutable JCS `planning-input-snapshot.v1`, separate SHA-256 request fingerprint và snapshot hash. So sánh fingerprint chỉ là helper, không cung cấp persisted idempotency.
+- Thêm `planning-preparation.spec.ts` dùng pinned approved synthetic BASE fixture; 9 focused tests, full Backend 26 suites/202 tests. PASS: Prisma generate/validate, ESLint, TypeScript, Nest build và `git diff --check` (kiểm cuối).
+- `KeHoach` không có idempotency/lease/attempt metadata; không tạo migration, queued plan, solver call hay POST. Dữ liệu source/cost lineage chưa được đối chiếu số trị tới từng source ledger row; provenance chỉ research synthetic. Python interoperability tiếp tục pending. Planning public POST còn PROPOSED; durable acceptance + worker/recovery + source projection/provenance là các gate tiếp theo.
