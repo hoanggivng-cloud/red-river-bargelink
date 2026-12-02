@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from bargelink_ocr.app import app
+from bargelink_ocr.engine import PageOcr
 from bargelink_ocr.limits import MAX_IMAGE_PIXELS
 
 client = TestClient(app)
@@ -111,3 +112,43 @@ def test_truncated_inputs_do_not_crash_the_service():
         assert r.status_code in (400, 422)
         assert "code" in r.json()
     assert client.get("/health").json() == {"status": "ok"}
+
+
+def _fake_engine():
+    return SimpleNamespace(
+        name="test", version="0", read_page=lambda image: PageOcr("", 0.0)
+    )
+
+
+def _jpeg_and_png() -> dict[str, bytes]:
+    out = {}
+    for fmt in ("JPEG", "PNG"):
+        buf = io.BytesIO()
+        Image.effect_noise((600, 400), 80).convert("RGB").save(buf, format=fmt)
+        out[fmt] = buf.getvalue()
+    return out
+
+
+@pytest.mark.parametrize("fmt", ["JPEG", "PNG"])
+@pytest.mark.parametrize("keep", [0.9, 0.5, 0.1])
+def test_truncated_image_with_valid_header_is_422(monkeypatch, fmt, keep):
+    """The header passes detection but decoding fails: must not become a 500."""
+    from bargelink_ocr import pipeline
+
+    monkeypatch.setattr(pipeline, "get_engine", _fake_engine)
+    data = _jpeg_and_png()[fmt]
+    response = post(data[: int(len(data) * keep)], "cut.img", "image/jpeg")
+    assert response.status_code == 422
+    assert response.json()["code"] == "UNREADABLE_DOCUMENT"
+
+
+@pytest.mark.parametrize("side", [12000, 20000])
+def test_extremely_large_image_is_413_not_500(side):
+    """Beyond Pillow's own bomb threshold Image.open raises a different error."""
+    buf = io.BytesIO()
+    previous = Image.MAX_IMAGE_PIXELS
+    Image.new("1", (side, side)).save(buf, format="PNG")
+    assert Image.MAX_IMAGE_PIXELS == previous
+    response = post(buf.getvalue(), "huge.png", "image/png")
+    assert response.status_code == 413
+    assert response.json()["code"] == "FILE_TOO_LARGE"

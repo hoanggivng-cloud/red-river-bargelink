@@ -69,6 +69,11 @@ def _detect_image(data: bytes, media_type: str) -> Detected:
     try:
         with Image.open(io.BytesIO(data)) as img:
             width, height = img.size
+    except Image.DecompressionBombError as exc:
+        # Pillow refuses very large canvases itself, before we can read the size.
+        raise OcrServiceError(
+            ErrorCode.FILE_TOO_LARGE, "Ảnh có quá nhiều điểm ảnh (giới hạn 25 MP)."
+        ) from exc
     except (UnidentifiedImageError, OSError, ValueError) as exc:
         raise OcrServiceError(
             ErrorCode.UNREADABLE_DOCUMENT, "Không đọc được file ảnh."
