@@ -14,6 +14,23 @@ export function validateEnvironment(env: Record<string, unknown>) {
       throw new Error(`Invalid ${key}`);
     result[key] = value;
   }
+  const insecureLoopback = env.OPTIMIZER_ALLOW_INSECURE_LOOPBACK ?? false;
+  if (
+    insecureLoopback !== true &&
+    insecureLoopback !== false &&
+    insecureLoopback !== 'true' &&
+    insecureLoopback !== 'false'
+  )
+    throw new Error('Invalid OPTIMIZER_ALLOW_INSECURE_LOOPBACK');
+  result.OPTIMIZER_ALLOW_INSECURE_LOOPBACK =
+    insecureLoopback === true || insecureLoopback === 'true';
+  if (
+    env.NODE_ENV === 'production' &&
+    result.OPTIMIZER_ALLOW_INSECURE_LOOPBACK === true
+  )
+    throw new Error(
+      'OPTIMIZER_ALLOW_INSECURE_LOOPBACK must be false in production',
+    );
   for (const [key, fallback] of Object.entries({
     OPTIMIZER_URL: 'http://localhost:8001',
     OCR_URL: 'http://localhost:8002',
@@ -25,6 +42,11 @@ export function validateEnvironment(env: Record<string, unknown>) {
       throw new Error(`Invalid ${key}`);
     result[key] = value;
   }
+  if (
+    env.NODE_ENV === 'production' &&
+    new URL(result.OPTIMIZER_URL as string).protocol !== 'https:'
+  )
+    throw new Error('OPTIMIZER_URL must use HTTPS in production');
   const database =
     env.DATABASE_URL ??
     'postgresql://bargelink:change_me@localhost:5433/bargelink';
