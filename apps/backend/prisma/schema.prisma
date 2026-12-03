@@ -74,6 +74,18 @@ enum PlanStatus {
   @@map("plan_status")
 }
 
+enum PlanAttemptStatus {
+  running
+  succeeded
+  feasible
+  infeasible
+  timed_out
+  failed
+  abandoned
+
+  @@map("plan_attempt_status")
+}
+
 enum ObjectiveMode {
   cheapest
   balanced
@@ -215,29 +227,60 @@ model LoHang {
 }
 
 model KeHoach {
-  id                 String         @id @default(uuid()) @db.Uuid
-  basedOnPlanId      String?        @map("ke_hoach_goc_id") @db.Uuid
-  status             PlanStatus     @map("trang_thai")
-  objectiveMode      ObjectiveMode  @map("muc_tieu")
-  riskBeta           Decimal        @map("risk_beta") @db.Decimal(5, 4)
-  emissionLimitKg    Decimal?       @map("gioi_han_phat_thai_kg") @db.Decimal(18, 3)
-  windowStart        DateTime       @map("cua_so_tu") @db.Timestamptz(6)
-  windowEnd          DateTime       @map("cua_so_den") @db.Timestamptz(6)
-  randomSeed         BigInt?        @map("seed")
-  solverVersion      String?        @map("phien_ban_solver") @db.VarChar(100)
-  inputSnapshot      Json           @map("snapshot_dau_vao") @db.JsonB
-  outputSnapshot     Json?          @map("snapshot_dau_ra") @db.JsonB
-  totalCostVnd       Decimal?       @map("tong_chi_phi_vnd") @db.Decimal(18, 0)
-  totalCo2eKg        Decimal?       @map("tong_co2e_kg") @db.Decimal(18, 3)
-  createdAt          DateTime       @default(now()) @map("tao_luc") @db.Timestamptz(6)
-  updatedAt          DateTime       @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
-  basedOnPlan        KeHoach?       @relation("ke_hoach_chay_lai", fields: [basedOnPlanId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  reruns             KeHoach[]      @relation("ke_hoach_chay_lai")
-  assignments        PhanBo[]
+  id                   String         @id @default(uuid()) @db.Uuid
+  basedOnPlanId        String?        @map("ke_hoach_goc_id") @db.Uuid
+  status               PlanStatus     @map("trang_thai")
+  objectiveMode        ObjectiveMode  @map("muc_tieu")
+  riskBeta             Decimal        @map("risk_beta") @db.Decimal(5, 4)
+  emissionLimitKg      Decimal?       @map("gioi_han_phat_thai_kg") @db.Decimal(18, 3)
+  windowStart          DateTime       @map("cua_so_tu") @db.Timestamptz(6)
+  windowEnd            DateTime       @map("cua_so_den") @db.Timestamptz(6)
+  randomSeed           BigInt?        @map("seed")
+  solverVersion        String?        @map("phien_ban_solver") @db.VarChar(100)
+  inputSnapshot        Json           @map("snapshot_dau_vao") @db.JsonB
+  inputSnapshotSha256  String?        @map("snapshot_dau_vao_sha256") @db.Char(64)
+  outputSnapshot       Json?          @map("snapshot_dau_ra") @db.JsonB
+  totalCostVnd         Decimal?       @map("tong_chi_phi_vnd") @db.Decimal(18, 0)
+  totalCo2eKg          Decimal?       @map("tong_co2e_kg") @db.Decimal(18, 3)
+  idempotencyScope     String?        @map("idempotency_scope") @db.VarChar(128)
+  idempotencyKeySha256 String?        @map("idempotency_key_sha256") @db.Char(64)
+  requestFingerprint   String?        @map("request_fingerprint") @db.Char(64)
+  attemptCount         Int            @default(0) @map("attempt_count")
+  leaseOwner           String?        @map("lease_owner") @db.VarChar(128)
+  leaseExpiresAt       DateTime?      @map("lease_expires_at") @db.Timestamptz(6)
+  activeRequestId      String?        @map("active_request_id") @db.Uuid
+  finalizedAt          DateTime?      @map("finalized_at") @db.Timestamptz(6)
+  createdAt            DateTime       @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt            DateTime       @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  basedOnPlan          KeHoach?       @relation("ke_hoach_chay_lai", fields: [basedOnPlanId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  reruns               KeHoach[]      @relation("ke_hoach_chay_lai")
+  assignments          PhanBo[]
+  attempts             KeHoachAttempt[]
 
+  @@unique([idempotencyScope, idempotencyKeySha256], map: "ke_hoach_idempotency_scope_key_sha256_key")
   @@index([status, createdAt], map: "ke_hoach_status_created_idx")
   @@index([basedOnPlanId], map: "ke_hoach_goc_idx")
   @@map("ke_hoach")
+}
+
+model KeHoachAttempt {
+  id                   String            @id @default(uuid()) @db.Uuid
+  planId               String            @map("ke_hoach_id") @db.Uuid
+  attemptNumber        Int               @map("attempt_number")
+  requestId            String            @unique(map: "ke_hoach_attempt_request_id_key") @map("request_id") @db.Uuid
+  responseRequestId    String?           @unique(map: "ke_hoach_attempt_response_request_id_key") @map("response_request_id") @db.Uuid
+  workerId             String            @map("worker_id") @db.VarChar(128)
+  status               PlanAttemptStatus @default(running) @map("trang_thai")
+  leaseExpiresAt       DateTime          @map("lease_expires_at") @db.Timestamptz(6)
+  startedAt            DateTime          @default(now()) @map("bat_dau_luc") @db.Timestamptz(6)
+  finishedAt           DateTime?         @map("ket_thuc_luc") @db.Timestamptz(6)
+  errorCode            String?           @map("ma_loi") @db.VarChar(80)
+  resultSnapshotSha256 String?            @map("snapshot_ket_qua_sha256") @db.Char(64)
+  plan                 KeHoach           @relation(fields: [planId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "ke_hoach_attempt_plan_fkey")
+
+  @@unique([planId, attemptNumber], map: "ke_hoach_attempt_plan_number_key")
+  @@index([planId, startedAt], map: "ke_hoach_attempt_plan_started_idx")
+  @@map("ke_hoach_attempt")
 }
 
 model PhanBo {

@@ -46,6 +46,8 @@ export interface PlanningCreateRequestV1 {
   emissionLimitKg: string | null;
   maxCharteredTrips: number | null;
   randomSeed: string;
+  windowStart: string;
+  windowEnd: string;
   basedOnPlanId?: string | null;
 }
 
@@ -67,6 +69,8 @@ export interface PlanningInputSnapshotV1 {
     emissionLimitKg: string;
     maxCharteredTrips: number;
     randomSeed: string;
+    windowStart: string;
+    windowEnd: string;
     basedOnPlanId: string | null;
   };
   f5InputSchemaVersion: 'f5-offline.1';
@@ -123,6 +127,8 @@ function assertRequestShape(
     'emissionLimitKg',
     'maxCharteredTrips',
     'randomSeed',
+    'windowStart',
+    'windowEnd',
     'basedOnPlanId',
   ]);
   const unknown = Object.keys(value).filter((key) => !allowed.has(key));
@@ -233,6 +239,26 @@ function validateTimestamp(value: unknown, path: string): void {
     fail('REQUEST_INVALID', path, `${path} must be a valid UTC timestamp.`);
 }
 
+function canonicalWindowTimestamp(value: unknown, path: string): string {
+  if (
+    typeof value !== 'string' ||
+    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(value)
+  )
+    fail(
+      'REQUEST_INVALID',
+      path,
+      `${path} must be a UTC timestamp with at most millisecond precision.`,
+    );
+  const date = new Date(value);
+  const canonical = value.replace(
+    /(?:\.(\d{1,3}))?Z$/,
+    (_, fraction?: string) => `.${(fraction ?? '').padEnd(3, '0')}Z`,
+  );
+  if (!Number.isFinite(date.getTime()) || date.toISOString() !== canonical)
+    fail('REQUEST_INVALID', path, `${path} must be a valid UTC timestamp.`);
+  return canonical;
+}
+
 function jcs(value: unknown): string {
   const canonical = canonicalize(value);
   if (canonical === undefined)
@@ -310,6 +336,10 @@ function assertJsonCompatible(
   visited.delete(value);
 }
 
+export function assertPlanningSnapshotJsonCompatible(value: unknown): void {
+  assertJsonCompatible(value);
+}
+
 function mapMapperError(message: string): PlanningPreparationIssue {
   if (/objectiveMode/.test(message))
     return { code: 'OBJECTIVE_UNSUPPORTED', path: 'objectiveMode', message };
@@ -343,8 +373,16 @@ function requestFingerprintBody(request: PlanningInputSnapshotV1['request']) {
     emissionLimitKg: request.emissionLimitKg,
     maxCharteredTrips: request.maxCharteredTrips,
     randomSeed: request.randomSeed,
+    windowStart: request.windowStart,
+    windowEnd: request.windowEnd,
     basedOnPlanId: request.basedOnPlanId,
   };
+}
+
+export function computePlanningRequestFingerprint(
+  request: PlanningInputSnapshotV1['request'],
+): string {
+  return sha256(jcs(requestFingerprintBody(request)));
 }
 
 /** Prepares an immutable, validated snapshot from explicit backend-side values only. */
@@ -378,6 +416,17 @@ export function preparePlanningInput(
     'randomSeed',
     2_147_483_647n,
   );
+  const windowStart = canonicalWindowTimestamp(
+    request.windowStart,
+    'windowStart',
+  );
+  const windowEnd = canonicalWindowTimestamp(request.windowEnd, 'windowEnd');
+  if (windowEnd <= windowStart)
+    fail(
+      'REQUEST_INVALID',
+      'windowEnd',
+      'windowEnd must be after windowStart.',
+    );
   const basedOnPlanId = request.basedOnPlanId ?? null;
   if (basedOnPlanId !== null && !UUID_PATTERN.test(basedOnPlanId))
     fail(
@@ -501,11 +550,12 @@ export function preparePlanningInput(
     emissionLimitKg,
     maxCharteredTrips: request.maxCharteredTrips,
     randomSeed,
+    windowStart,
+    windowEnd,
     basedOnPlanId: null,
   };
-  const requestFingerprint = sha256(
-    jcs(requestFingerprintBody(normalizedRequest)),
-  );
+  const requestFingerprint =
+    computePlanningRequestFingerprint(normalizedRequest);
   const snapshot: PlanningInputSnapshotV1 = {
     snapshotVersion: 'planning-input-snapshot.v1',
     capturedAt: input.capturedAt,
