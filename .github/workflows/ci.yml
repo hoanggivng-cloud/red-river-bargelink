@@ -24,6 +24,137 @@ on:
 permissions:
   contents: read
 jobs:
+  planning-durable-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.5
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bargelink_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d bargelink_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bargelink_test?schema=public
+      PLANNING_DURABLE_TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bargelink_test?schema=public
+      PSQL_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bargelink_test
+      PGPASSWORD: postgres
+    defaults:
+      run:
+        working-directory: apps/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
+      - run: npm ci
+      - name: Apply the complete migration chain to an empty PostGIS database
+        run: npx prisma migrate deploy
+      - name: Verify PostGIS and durable database objects
+        run: |
+          psql "$PSQL_DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE
+            expected_name TEXT;
+          BEGIN
+            IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'postgis') THEN
+              RAISE EXCEPTION 'PostGIS extension is missing';
+            END IF;
+            IF NOT EXISTS (
+              SELECT 1 FROM pg_trigger
+              WHERE tgname = 'ke_hoach_immutable_snapshots_trg' AND NOT tgisinternal
+            ) THEN
+              RAISE EXCEPTION 'Snapshot immutability trigger is missing';
+            END IF;
+            FOREACH expected_name IN ARRAY ARRAY[
+              'ke_hoach_idempotency_binding_chk',
+              'ke_hoach_input_snapshot_sha256_chk',
+              'ke_hoach_attempt_count_chk',
+              'ke_hoach_lease_binding_chk',
+              'ke_hoach_lease_running_chk',
+              'ke_hoach_finalized_terminal_chk',
+              'diem_nut_geom_not_empty_chk',
+              'diem_nut_geom_coordinates_chk',
+              'ke_hoach_attempt_number_chk',
+              'ke_hoach_attempt_worker_id_chk',
+              'ke_hoach_attempt_finished_chk',
+              'ke_hoach_attempt_result_hash_chk',
+              'ke_hoach_attempt_plan_fkey'
+            ] LOOP
+              IF NOT EXISTS (
+                SELECT 1 FROM pg_constraint WHERE conname = expected_name
+              ) THEN
+                RAISE EXCEPTION 'Required constraint % is missing', expected_name;
+              END IF;
+            END LOOP;
+            FOREACH expected_name IN ARRAY ARRAY[
+              'ke_hoach_idempotency_scope_key_sha256_key',
+              'ke_hoach_attempt_plan_number_key',
+              'ke_hoach_attempt_request_id_key',
+              'ke_hoach_attempt_response_request_id_key',
+              'ke_hoach_attempt_plan_started_idx',
+              'ke_hoach_attempt_one_running_per_plan_key',
+              'diem_nut_geom_gist_idx'
+            ] LOOP
+              IF NOT EXISTS (
+                SELECT 1 FROM pg_indexes WHERE indexname = expected_name
+              ) THEN
+                RAISE EXCEPTION 'Required index % is missing', expected_name;
+              END IF;
+            END LOOP;
+          END $$;
+          SQL
+      - name: Verify upgrade preserves a pre-existing plan row
+        run: |
+          psql "$PSQL_DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -c 'CREATE DATABASE bargelink_upgrade_test'
+          upgrade_url='postgresql://postgres:postgres@127.0.0.1:5432/bargelink_upgrade_test'
+          psql "$upgrade_url" -v ON_ERROR_STOP=1 \
+            -f prisma/migrations/20261015000000_enable_postgis/migration.sql
+          psql "$upgrade_url" -v ON_ERROR_STOP=1 \
+            -f prisma/migrations/20261118000000_domain_schema_v1/migration.sql
+          psql "$upgrade_url" -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO ke_hoach
+            (id, trang_thai, muc_tieu, risk_beta, cua_so_tu, cua_so_den, snapshot_dau_vao)
+          VALUES
+            ('00000000-0000-4000-8000-000000000001', 'queued', 'cheapest', 0,
+             TIMESTAMPTZ '2026-01-01 00:00:00+00', TIMESTAMPTZ '2026-01-01 01:00:00+00',
+             '{"fixture":"existing-main-row"}'::jsonb);
+          SQL
+          psql "$upgrade_url" -v ON_ERROR_STOP=1 \
+            -f prisma/migrations/20261203000000_planning_durable_execution_v1/migration.sql
+          psql "$upgrade_url" -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          BEGIN
+            IF (SELECT count(*) FROM ke_hoach) <> 1 THEN
+              RAISE EXCEPTION 'Upgrade did not preserve the existing plan row';
+            END IF;
+            IF NOT EXISTS (
+              SELECT 1 FROM ke_hoach
+              WHERE id = '00000000-0000-4000-8000-000000000001'
+                AND snapshot_dau_vao = '{"fixture":"existing-main-row"}'::jsonb
+                AND attempt_count = 0
+                AND idempotency_scope IS NULL
+                AND lease_owner IS NULL
+            ) THEN
+              RAISE EXCEPTION 'Upgrade changed legacy plan data or defaults';
+            END IF;
+          END $$;
+          SQL
+      - name: Run the 21 PostgreSQL planning execution integration tests
+        run: >-
+          npm test -- --runTestsByPath
+          src/plans/planning-execution.repository.integration.spec.ts
+          --runInBand
+
   backend:
     runs-on: ubuntu-latest
     defaults:
