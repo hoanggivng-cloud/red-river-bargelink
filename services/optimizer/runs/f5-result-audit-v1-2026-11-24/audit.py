@@ -16,15 +16,15 @@ ROOT = OUT.parents[3]
 BASE = OUT.parent / "f5-base-control-approved-v1-2026-11-24"
 APPROVED = (
     ROOT
-    / "data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24"
+    / "data/research/research-dataset-v1-2026-11-24"
+    / "runs/base-control-approved-v1-2026-11-24"
 )
 SRC = ROOT / ".cache/worktrees/f5-offline/services/optimizer/src"
 sys.path.insert(0, str(SRC))
-from bargelink_optimizer.f5_models import F5Input, OfflinePlan
-from bargelink_optimizer.f7_baselines import evaluate_baseline
-
-from bargelink_optimizer.milp import solve_plan
-from bargelink_optimizer.validator import validate_plan
+from bargelink_optimizer.f5_models import F5Input, OfflinePlan  # noqa: E402
+from bargelink_optimizer.f7_baselines import evaluate_baseline  # noqa: E402
+from bargelink_optimizer.milp import solve_plan  # noqa: E402
+from bargelink_optimizer.validator import validate_plan  # noqa: E402
 
 
 def need(ok, message):
@@ -267,7 +267,8 @@ def run():
     relaxed = inp.model_dump(mode="json")
     relaxed["scenario_id"] = "AUDIT_BASE_R7_REDUNDANT_20261124"
     relaxed["generation_method"] += (
-        " Audit-only R7 control; epsilon=all-road upper bound, not a new approved source."
+        " Audit-only R7 control; epsilon=all-road upper bound,"
+        " not a new approved source."
     )
     cap = sum(s.truck_kgco2e for s in inp.model.shipments)
     ss = {s.id: s for s in inp.model.shipments}

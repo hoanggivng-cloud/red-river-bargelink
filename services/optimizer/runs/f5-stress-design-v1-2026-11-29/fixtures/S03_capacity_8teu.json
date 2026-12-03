@@ -1,0 +1,179 @@
+{
+  "contract_version": "f5-offline.1",
+  "scenario_id": "STRESS_S03_CAP_8",
+  "data_status": "synthetic",
+  "seed": 20261202,
+  "generation_method": "STRESS v1 hand-built synthetic fixture; no operating data.",
+  "model": {
+    "status": "synthetic",
+    "reason": "SYNTHETIC F5 stress fixture; no real tariffs or operating data.",
+    "industrial_parks": [
+      "SYN-P1",
+      "SYN-P2",
+      "SYN-P3"
+    ],
+    "icd": "SYN-ICD",
+    "terminal": "SYN-PORT",
+    "beta_bps": 1000,
+    "max_chartered_trips": 0,
+    "emission_cap_kgco2e": 1260,
+    "shipments": [
+      {
+        "id": "L1",
+        "park": "SYN-P1",
+        "terminal": "SYN-PORT",
+        "n20": 0,
+        "n40": 3,
+        "ready_at": "2026-12-07T00:00:00Z",
+        "cutoff_at": "2026-12-10T18:00:00Z",
+        "truck_vnd_per_container": 6900000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 540
+      },
+      {
+        "id": "L2",
+        "park": "SYN-P1",
+        "terminal": "SYN-PORT",
+        "n20": 0,
+        "n40": 2,
+        "ready_at": "2026-12-07T00:00:00Z",
+        "cutoff_at": "2026-12-11T04:00:00Z",
+        "truck_vnd_per_container": 6900000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 360
+      },
+      {
+        "id": "L3",
+        "park": "SYN-P1",
+        "terminal": "SYN-PORT",
+        "n20": 0,
+        "n40": 2,
+        "ready_at": "2026-12-07T00:00:00Z",
+        "cutoff_at": "2026-12-11T14:00:00Z",
+        "truck_vnd_per_container": 6900000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 360
+      }
+    ],
+    "trips": [
+      {
+        "id": "J1",
+        "icd": "SYN-ICD",
+        "terminal": "SYN-PORT",
+        "departure_at": "2026-12-08T00:00:00Z",
+        "arrival_at": "2026-12-09T00:00:00Z",
+        "capacity_teu": 8,
+        "fixed_vnd": 0,
+        "chartered": false
+      }
+    ],
+    "pairs": [
+      {
+        "shipment": "L1",
+        "trip": "J1",
+        "multimodal_vnd_per_container": 6750000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 270
+      },
+      {
+        "shipment": "L2",
+        "trip": "J1",
+        "multimodal_vnd_per_container": 5900000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 180
+      },
+      {
+        "shipment": "L3",
+        "trip": "J1",
+        "multimodal_vnd_per_container": 5900000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 180
+      }
+    ]
+  },
+  "road_costs": [
+    {
+      "shipment": "L1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_ROAD_TOTAL",
+          "amount_vnd": 6900000
+        }
+      ]
+    },
+    {
+      "shipment": "L2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_ROAD_TOTAL",
+          "amount_vnd": 6900000
+        }
+      ]
+    },
+    {
+      "shipment": "L3",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_ROAD_TOTAL",
+          "amount_vnd": 6900000
+        }
+      ]
+    }
+  ],
+  "multimodal_costs": [
+    {
+      "shipment": "L1",
+      "trip": "J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 6750000
+        }
+      ]
+    },
+    {
+      "shipment": "L2",
+      "trip": "J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 5900000
+        }
+      ]
+    },
+    {
+      "shipment": "L3",
+      "trip": "J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 5900000
+        }
+      ]
+    }
+  ],
+  "trip_costs": [
+    {
+      "trip": "J1",
+      "basis": "VND/trip",
+      "components": [
+        {
+          "code": "SYN_TRIP_FIXED",
+          "amount_vnd": 0
+        }
+      ]
+    }
+  ]
+}

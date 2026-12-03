@@ -1,0 +1,9 @@
+{
+  "checked_before_freeze_utc_date": "2026-11-29",
+  "f5_worktree_pytest": "321 passed, 1 xfailed (worktree b192e68)",
+  "audit_check": "PASS audit hashes and original preservation",
+  "stress_fixture_check": "PASS 45 fixtures",
+  "stress_core": "FAILED: none (45 fixtures, 475 expectations, 12 invariants)",
+  "ruff_stress_scripts": "clean",
+  "note": "Preflight only; not part of the 480-case result."
+}

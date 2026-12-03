@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "manifest_files": 490,
+    "manifest_mismatches": [],
+    "files_not_in_manifest": [],
+    "cases": 480,
+    "unique_ids": 480,
+    "input_hash_mismatches": 0,
+    "grid_complete": true,
+    "config_hash_matches": true,
+    "time_limit_ms": 60000,
+    "solver_versions": [
+      "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]"
+    ],
+    "environment": {
+      "python": "3.11.17",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "ortools": "9.15.6755",
+      "scip": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+      "pydantic": "2.14.1"
+    },
+    "case_table_rows": 480,
+    "case_table_agrees_with_results": true
+  },
+  "problems": [],
+  "ok": true
+}

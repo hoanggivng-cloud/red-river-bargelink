@@ -67,8 +67,8 @@ Mọi con số dưới đây được tính lại từ assignment + `f5_input.js
 
 - 9/9 hash BASE khớp. `protected_inputs.json` lưu hash toàn bộ file BASE, dữ liệu duyệt, mã optimizer và `scratch/`; chạy lại audit cho `originals_unchanged = true`.
 - Chạy lại solver (Python 3.11 venv riêng, OR-Tools 9.15.6755, Pydantic 2.14.1, SCIP): cùng OPTIMAL/chi phí/assignment; hai file nghiệm khác byte chỉ ở `elapsed_s` ⇒ **đừng dùng hash byte của file nghiệm làm tiêu chí tái lập**; dùng plan + chi phí.
-- Báo cáo gốc ghi OR-Tools/SCIP 10.0.0; venv audit dùng OR-Tools 9.15.6755: kết quả số trùng, nhưng chưa kiểm cùng phiên bản solver.
-- Cảnh báo: chưa chạy bộ test optimizer đầy đủ trong phiên audit này.
+- Phiên bản: BASE và hai lần chạy lại đều ghi `SCIP 10.0.0 [LP solver: SoPlex 8.0.0]`. Venv audit dùng OR-Tools 9.15.6755 (gói này nhúng SCIP 10.0.0); BASE không ghi phiên bản OR-Tools, nên chỉ xác nhận được trùng phiên bản SCIP, không xác nhận được trùng phiên bản OR-Tools.
+- Kiểm tra bổ sung (29/11/2026): bộ test optimizer ở worktree F5 (`b192e68`) **321 passed, 1 xfailed**; `ruff check` và `mypy src` sạch; `audit.py` đã sửa 6 lỗi Ruff (chỉ style), chạy lại cho cùng kết quả (chỉ `elapsed_s` đổi).
 
 ## 8. Có thể chốt `F5_BASE_RUN_VALIDATED` chưa?
 
