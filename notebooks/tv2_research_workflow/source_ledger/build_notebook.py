@@ -158,5 +158,29 @@ M("""
 4. Muốn chạy lại: `python -P build_source_ledger.py` (offline), `python -P live_recheck.py` rồi `python -P check_binaries.py` (cần mạng; tôn trọng robots.txt).
 5. Số liệu trước 2025/2026 phải ghi năm khi trình bày (phí hạ tầng 2017/2022; ANT 2025).
 """)
+
+M("""
+## 10. Nguồn mới tìm thêm (nghiên cứu 04/12/2026) — ỨNG VIÊN, chưa vào registry
+
+Tìm các nghiên cứu/nguồn chính thức gần đây cho phần còn thiếu. Mỗi nguồn được tải trực tiếp (robots.txt), lưu bản gốc vào `research_evidence/`, băm SHA256 và đối chiếu từng trích dẫn. **Chưa ghi vào `data/source_registry.csv`**: cần nhóm quyết định và chạy `/check-data`.
+""")
+C("""
+A = pd.read_csv(H/'research_additions_2026-12-04.csv', dtype=str).fillna('')
+A[['id','tier','result','quotes_found','quotes_total','gap']]
+""")
+C("""
+for _, r in A.iterrows():
+    print('[' + r['id'] + '] ' + r['publisher'])
+    print('  Điền khoảng trống: ' + r['gap'])
+    print('  Giá trị: ' + r['values'])
+    print('  Lưu ý: ' + r['caveat'])
+    print()
+assert (A[A.result!='SKIPPED_ROBOTS'].result=='ALL_QUOTES_FOUND').all()
+""")
+M("""
+**R05 (Bộ Xây dựng)**: `moc.gov.vn` chặn robots với client của dự án nên **không tải trực tiếp**; câu trích chỉ đọc được qua công cụ tìm kiếm → cần thành viên mở bằng trình duyệt và lưu PDF trước khi dùng.
+**Chưa tìm được nguồn chính thức cho cước xe đúng từng OD**; các bảng giá còn lại chỉ là bảng giá niêm yết của công ty vận tải (tier C).
+""")
+
 nbf.write(nb, HERE.parent/'14_Source_and_Coordinate_Ledger.ipynb')
 print('ok')

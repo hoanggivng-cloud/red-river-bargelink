@@ -4,6 +4,7 @@
 
 - Thêm `notebooks/tv2_research_workflow/14_Source_and_Coordinate_Ledger.ipynb` và `source_ledger/` (script, CSV, 5 PDF MSC/CMA gốc); không sửa `data/`, registry hay baseline; chưa commit/push. Kiểm lại thực chạy: 50 URL; evidence SHA 32/36 khớp (4 HTML road-price lệch như đã ghi ở provenance-recovery); mọi trích dẫn dòng web khớp bằng chứng, riêng 67 dòng PDF/PNG scan được AI đọc ảnh và khớp 17/17 nhóm (cần người đối chiếu chéo).
 - Tải lại trực tiếp: 16 trang đủ quote; HICT/Tân Cảng Quế Võ/Petrolimex/Công báo/NQ-52/HHIT byte giống evidence; MSC (70/100 USD §4–5 ICD Quế Võ→Hải Phòng; 65/130 là §3 Vũng Tàu, không dùng) và CMA tải được PDF gốc. Chưa kiểm lại: 8 trang bacninh.gov.vn (chặn bot), antvina.com (lỗi SSL robots). Tier C (ANT, HL, vantaihaiphong) chỉ tham khảo. 12 tọa độ Google Maps do người dùng xác thực, chỉ lưu.
+- Nghiên cứu bổ sung 04/12/2026: 6 nguồn ứng viên (Delft JSCMS 2024; GLEC v3; Tờ trình phí hạ tầng Hải Phòng 2026; NDO 09/2026; Bộ Xây dựng 2025; ADB/HHIT 2026) trong `source_ledger/research_additions_2026-12-04.csv` + `research_evidence/`; 5/5 tải được đủ trích dẫn, Bộ Xây dựng bị robots chặn. CHƯA vào registry/`data/`; cước xe đúng OD vẫn không có nguồn chính thức. Phí hạ tầng Hải Phòng: dự thảo NQ mới hiệu lực 01/01/2027, chưa ban hành, chưa có mức phí.
 
 ## TV1 F5 RESULT AUDIT — xác nhận lại 01/12/2026
 

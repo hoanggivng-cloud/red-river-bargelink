@@ -13,6 +13,17 @@ Hệ thống tối ưu phân bổ container xuất khẩu giữa xe tải và s�
 
 Các số liệu trên lấy từ bối cảnh đề bài, được mô tả là nguồn công bố/thứ cấp; TV2 cần tìm nguồn và kiểm chứng trước khi dùng làm bằng chứng. Đây không phải kết quả đo của dự án.
 
+**Đối chiếu nguồn ngày 04/12/2026** (chi tiết, trích dẫn và bản gốc: [notebook 14](notebooks/tv2_research_workflow/14_Source_and_Coordinate_Ledger.ipynb)). Các nguồn mới còn là *ứng viên*, chưa vào `data/source_registry.csv`:
+
+| Số liệu đề bài | Kết quả đối chiếu | Cách dùng |
+|---|---|---|
+| ~98% container đi xe tải | Báo Nhân Dân (NDO) 28/09/2026 nêu "98%" container đi đường bộ | Khớp, nhưng là bài báo (thứ cấp) |
+| Cước sà lan rẻ hơn 25–35% | Chưa có nguồn chính thức. Bộ Xây dựng (~09/2025) nêu chi phí thủy có thể giảm **10–15%** cùng cự ly (chưa tải trực tiếp được, cần đọc thủ công) | **Không dùng 25–35% làm căn cứ**; chạy kịch bản cả hai mức |
+| Cửa-đến-cửa tiết kiệm 15–18% | Chưa tìm được nguồn | Chưa kiểm chứng; không trình bày như kết quả |
+| Chờ 12–20 giờ (số liệu 2023) | Chưa kiểm chứng. HHIT tự báo cáo turnaround xe tải 16 phút (ADB, 01/2026), khác định nghĩa | Phải định nghĩa "thời gian chờ" trước khi dùng; ghi năm 2023 |
+
+Nguồn mới đáng chú ý: hành lang Hải Phòng–Bắc Ninh khoảng 20 chuyến/tuần, tàu sông dưới 120 TEU (NDO 09/2026); phí hạ tầng cảng Hải Phòng đang có **dự thảo** nghị quyết mới (dự kiến hiệu lực 01/01/2027, chưa ban hành, chưa nêu mức phí). Cước xe đúng từng cặp điểm vẫn **chưa có** nguồn chính thức.
+
 ## Hệ thống làm gì
 
 1. Điều phối viên forwarder nhập danh sách lô hàng theo tuần; số hóa EIR và xác nhận trường OCR.
@@ -171,7 +182,7 @@ Branch riêng → PR → ít nhất một reviewer khác tác giả → CI xanh 
 ## Dữ liệu và giới hạn
 
 Mỗi tham số có nguồn, ngày lấy/ngày hiệu lực, đơn vị, nhãn `real|estimated|synthetic`. EIR mô phỏng phải ghi `synthetic`; không commit dữ liệu cá nhân/biển số xe. TEU, VND, giờ, km, kgCO₂e; lưu thời gian UTC, hiển thị Asia/Ho_Chi_Minh.
-Kết quả chỉ có giá trị trong bộ giả định công bố. CO₂e dự kiến ước tính theo GLEC v3.0 / ISO 14083, không phải số đo và chưa được triển khai. Không cam kết trước mức tiết kiệm. Xem [quy tắc dữ liệu](data/README.md).
+Kết quả chỉ có giá trị trong bộ giả định công bố. CO₂e dự kiến ước tính theo GLEC v3.0 / ISO 14083 (phiên bản của file GLEC v3 đã tìm thấy cần đối chiếu với v3.0; hệ số mặc định là của châu Âu), không phải số đo và chưa được triển khai. Không cam kết trước mức tiết kiệm. Xem [quy tắc dữ liệu](data/README.md).
 
 ## Tài liệu
 

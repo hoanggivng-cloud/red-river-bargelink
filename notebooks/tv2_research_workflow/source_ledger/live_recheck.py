@@ -7,7 +7,7 @@ import requests
 HERE = Path(__file__).resolve().parent
 UA = "Mozilla/5.0 (compatible; source-recheck/1.0)"
 def norm(s):
-    s = html.unescape(s or ""); s = unicodedata.normalize("NFKC", s).lower(); s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s or ""); s = unicodedata.normalize("NFKC", s).lower(); s = re.sub(r"</?[A-Za-z][^<>]*>", " ", s)
     return re.sub(r"[\s \*\|_`]+", " ", s).strip()
 ledger = list(csv.DictReader(open(HERE/"source_ledger.csv", encoding="utf-8-sig")))
 rows = list(csv.DictReader(open(HERE/"registry_row_checks.csv", encoding="utf-8-sig")))

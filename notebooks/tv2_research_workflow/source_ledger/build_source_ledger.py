@@ -23,7 +23,7 @@ def sha_file(p):
 def norm(s: str) -> str:
     s = html.unescape(s or "")
     s = unicodedata.normalize("NFKC", s).lower()
-    s = re.sub(r"<[^>]+>", " ", s)
+    s = re.sub(r"</?[A-Za-z][^<>]*>", " ", s)
     s = re.sub(r"[\s\u00a0\*\|_`]+", " ", s)
     return s.strip()
 
