@@ -1,5 +1,30 @@
 export function validateEnvironment(env: Record<string, unknown>) {
   const result = { ...env };
+  const booleanSetting = (key: string, fallback: boolean): boolean => {
+    const value = env[key] ?? fallback;
+    if (
+      value !== true &&
+      value !== false &&
+      value !== 'true' &&
+      value !== 'false'
+    )
+      throw new Error(`Invalid ${key}`);
+    const parsed = value === true || value === 'true';
+    result[key] = parsed;
+    return parsed;
+  };
+  const integerSetting = (
+    key: string,
+    fallback: number,
+    minimum: number,
+    maximum: number,
+  ): number => {
+    const value = Number(env[key] ?? fallback);
+    if (!Number.isSafeInteger(value) || value < minimum || value > maximum)
+      throw new Error(`Invalid ${key}`);
+    result[key] = value;
+    return value;
+  };
   for (const [key, fallback] of Object.entries({
     PORT: 3000,
     OPTIMIZER_TIMEOUT_MS: 3000,
@@ -24,6 +49,46 @@ export function validateEnvironment(env: Record<string, unknown>) {
     throw new Error('Invalid OPTIMIZER_ALLOW_INSECURE_LOOPBACK');
   result.OPTIMIZER_ALLOW_INSECURE_LOOPBACK =
     insecureLoopback === true || insecureLoopback === 'true';
+  const planningWorkerEnabled = booleanSetting(
+    'PLANNING_WORKER_ENABLED',
+    false,
+  );
+  const optimizerIntegrationVerified = booleanSetting(
+    'OPTIMIZER_INTEGRATION_VERIFIED',
+    false,
+  );
+  const solverBudgetSeconds = integerSetting(
+    'PLANNING_SOLVER_TIME_BUDGET_S',
+    45,
+    1,
+    60,
+  );
+  const workerLeaseMs = integerSetting(
+    'PLANNING_WORKER_LEASE_MS',
+    90_000,
+    1,
+    300_000,
+  );
+  integerSetting('PLANNING_WORKER_POLL_INTERVAL_MS', 1_000, 100, 60_000);
+  const workerId = env.PLANNING_WORKER_ID ?? '';
+  if (typeof workerId !== 'string' || workerId.length > 128)
+    throw new Error('Invalid PLANNING_WORKER_ID');
+  if (
+    planningWorkerEnabled &&
+    (workerId.trim().length === 0 || workerId.trim() !== workerId)
+  )
+    throw new Error(
+      'PLANNING_WORKER_ID is required when PLANNING_WORKER_ENABLED=true',
+    );
+  result.PLANNING_WORKER_ID = workerId;
+  if (planningWorkerEnabled && !optimizerIntegrationVerified)
+    throw new Error(
+      'PLANNING_WORKER_ENABLED requires OPTIMIZER_INTEGRATION_VERIFIED=true',
+    );
+  if (workerLeaseMs < solverBudgetSeconds * 1000 + 20_000)
+    throw new Error(
+      'PLANNING_WORKER_LEASE_MS must cover the F5 HTTP deadline with safety margin',
+    );
   if (
     env.NODE_ENV === 'production' &&
     result.OPTIMIZER_ALLOW_INSECURE_LOOPBACK === true

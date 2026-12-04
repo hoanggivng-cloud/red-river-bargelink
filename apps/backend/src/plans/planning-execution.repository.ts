@@ -24,6 +24,11 @@ const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const MAX_DECIMAL_18_0 = 999_999_999_999_999_999n;
 const MAX_DECIMAL_18_3_INTEGER = 999_999_999_999_999n;
+const AMBIGUOUS_EXECUTION_DIAGNOSTIC = {
+  code: 'EXECUTION_OUTCOME_UNKNOWN',
+  message:
+    'Optimizer dispatch may have started; automatic redispatch was suppressed.',
+} as const;
 
 export interface PlanningReservationInput {
   idempotencyScope: string;
@@ -43,6 +48,11 @@ export interface PlanningLease {
   idempotencyKey: string;
   attemptNumber: number;
   expiresAt: Date;
+}
+
+export interface PlanningDispatchSnapshot {
+  inputSnapshot: Prisma.JsonValue;
+  inputSnapshotSha256: string;
 }
 
 interface SnapshotBindings {
@@ -535,6 +545,259 @@ function validateAssignment(
 export class PlanningExecutionRepository {
   constructor(private readonly prisma: PrismaService) {}
 
+  async claimNext(
+    workerId: string,
+    leaseDurationMs: number,
+  ): Promise<PlanningLease | null> {
+    if (
+      typeof workerId !== 'string' ||
+      workerId.trim().length === 0 ||
+      workerId.trim() !== workerId ||
+      workerId.length > 128
+    )
+      throw new TypeError('workerId must contain 1..128 characters.');
+    assertLeaseDuration(leaseDurationMs);
+
+    return this.prisma.$transaction(async (tx) => {
+      await this.finalizeAmbiguousAttempts(tx);
+      const candidates = await tx.$queryRaw<
+        Array<{ id: string; previous_request_id: string | null }>
+      >`
+        SELECT p.id::text, p.active_request_id::text AS previous_request_id
+        FROM ke_hoach p
+        WHERE (
+          p.trang_thai = 'queued'
+          AND p.lease_owner IS NULL
+          AND p.finalized_at IS NULL
+          AND p.idempotency_scope IS NOT NULL
+          AND p.request_fingerprint IS NOT NULL
+          AND p.snapshot_dau_vao_sha256 ~ '^[a-f0-9]{64}$'
+        ) OR (
+          p.trang_thai = 'running'
+          AND p.lease_owner IS NOT NULL
+          AND p.lease_expires_at <= clock_timestamp()
+          AND EXISTS (
+            SELECT 1
+            FROM ke_hoach_attempt a
+            WHERE a.ke_hoach_id = p.id
+              AND a.request_id = p.active_request_id
+              AND a.worker_id = p.lease_owner
+              AND a.trang_thai = 'running'
+              AND a.dispatch_started_at IS NULL
+          )
+        )
+        ORDER BY p.tao_luc, p.id
+        LIMIT 1
+        FOR UPDATE OF p SKIP LOCKED
+      `;
+      if (candidates.length !== 1) return null;
+      const planId = candidates[0].id;
+      const previousRequestId = candidates[0].previous_request_id;
+      const requestId = randomUUID();
+      const claimed = await tx.$queryRaw<
+        Array<{ attempt_count: number; lease_expires_at: Date }>
+      >`
+        UPDATE ke_hoach
+        SET trang_thai = 'running',
+            lease_owner = ${workerId},
+            lease_expires_at = clock_timestamp() + (${leaseDurationMs} * INTERVAL '1 millisecond'),
+            active_request_id = ${requestId}::uuid,
+            attempt_count = attempt_count + 1,
+            cap_nhat_luc = clock_timestamp()
+        WHERE id = ${planId}::uuid
+          AND (
+            (trang_thai = 'queued' AND lease_owner IS NULL)
+            OR (
+              trang_thai = 'running'
+              AND lease_expires_at <= clock_timestamp()
+              AND active_request_id IS NOT DISTINCT FROM ${previousRequestId}::uuid
+              AND EXISTS (
+                SELECT 1
+                FROM ke_hoach_attempt a
+                WHERE a.ke_hoach_id = ke_hoach.id
+                  AND a.request_id = ke_hoach.active_request_id
+                  AND a.worker_id = ke_hoach.lease_owner
+                  AND a.trang_thai = 'running'
+                  AND a.dispatch_started_at IS NULL
+              )
+            )
+          )
+        RETURNING attempt_count, lease_expires_at
+      `;
+      if (claimed.length !== 1) return null;
+      const plan = claimed[0];
+      if (previousRequestId !== null) {
+        const abandoned = await tx.$executeRaw`
+          UPDATE ke_hoach_attempt
+          SET trang_thai = 'abandoned',
+              ket_thuc_luc = clock_timestamp(),
+              ma_loi = 'LEASE_EXPIRED_BEFORE_DISPATCH'
+          WHERE ke_hoach_id = ${planId}::uuid
+            AND request_id = ${previousRequestId}::uuid
+            AND trang_thai = 'running'
+            AND dispatch_started_at IS NULL
+        `;
+        if (abandoned !== 1)
+          throw new ConflictException(
+            'Undispatched expired planning attempt was not found.',
+          );
+      }
+      await tx.keHoachAttempt.create({
+        data: {
+          planId,
+          attemptNumber: plan.attempt_count,
+          requestId,
+          workerId,
+          status: 'running',
+          leaseExpiresAt: plan.lease_expires_at,
+        },
+      });
+      return {
+        planId,
+        workerId,
+        requestId,
+        idempotencyKey: `plan-${planId}-attempt-${plan.attempt_count}`,
+        attemptNumber: plan.attempt_count,
+        expiresAt: plan.lease_expires_at,
+      };
+    });
+  }
+
+  private async finalizeAmbiguousAttempts(
+    tx: Prisma.TransactionClient,
+  ): Promise<void> {
+    const diagnosticJson = canonicalJson(
+      AMBIGUOUS_EXECUTION_DIAGNOSTIC,
+      'ambiguousExecutionDiagnostic',
+    );
+    const diagnosticHash = hash(diagnosticJson);
+    const ambiguous = await tx.$queryRaw<
+      Array<{
+        plan_id: string;
+        active_request_id: string | null;
+        attempt_id: string | null;
+      }>
+    >`
+      SELECT p.id::text AS plan_id,
+             p.active_request_id::text AS active_request_id,
+             a.id::text AS attempt_id
+      FROM ke_hoach p
+      LEFT JOIN ke_hoach_attempt a
+        ON a.ke_hoach_id = p.id
+       AND a.request_id = p.active_request_id
+              AND a.worker_id = p.lease_owner
+       AND a.trang_thai = 'running'
+      WHERE p.trang_thai = 'running'
+        AND (
+          p.lease_owner IS NULL
+          OR (
+            p.lease_expires_at <= clock_timestamp()
+            AND (a.id IS NULL OR a.dispatch_started_at IS NOT NULL)
+          )
+        )
+      ORDER BY p.tao_luc, p.id
+      LIMIT 50
+      FOR UPDATE OF p SKIP LOCKED
+    `;
+
+    for (const row of ambiguous) {
+      const finalized = await tx.$queryRaw<Array<{ finalized_at: Date }>>`
+        UPDATE ke_hoach
+        SET trang_thai = 'failed',
+            snapshot_dau_ra = ${diagnosticJson}::jsonb,
+            tong_chi_phi_vnd = NULL,
+            tong_co2e_kg = NULL,
+            phien_ban_solver = NULL,
+            finalized_at = clock_timestamp(),
+            lease_owner = NULL,
+            lease_expires_at = NULL,
+            active_request_id = NULL,
+            cap_nhat_luc = clock_timestamp()
+        WHERE id = ${row.plan_id}::uuid
+          AND trang_thai = 'running'
+          AND (
+            lease_owner IS NULL
+            OR (
+              lease_expires_at <= clock_timestamp()
+              AND active_request_id IS NOT DISTINCT FROM ${row.active_request_id}::uuid
+            )
+          )
+        RETURNING finalized_at
+      `;
+      if (finalized.length !== 1) continue;
+      if (row.attempt_id !== null) {
+        const attempt = await tx.keHoachAttempt.updateMany({
+          where: { id: row.attempt_id, status: 'running' },
+          data: {
+            status: 'failed',
+            finishedAt: finalized[0].finalized_at,
+            errorCode: AMBIGUOUS_EXECUTION_DIAGNOSTIC.code,
+            resultSnapshotSha256: diagnosticHash,
+          },
+        });
+        if (attempt.count !== 1)
+          throw new ConflictException(
+            'Ambiguous planning attempt changed during recovery.',
+          );
+      }
+    }
+  }
+
+  async markDispatchStarted(lease: PlanningLease): Promise<boolean> {
+    assertLease(lease);
+    const marked = await this.prisma.$queryRaw<Array<{ id: string }>>`
+      UPDATE ke_hoach_attempt a
+      SET dispatch_started_at = clock_timestamp()
+      FROM ke_hoach p
+      WHERE a.ke_hoach_id = p.id
+        AND a.ke_hoach_id = ${lease.planId}::uuid
+        AND a.request_id = ${lease.requestId}::uuid
+        AND a.worker_id = ${lease.workerId}
+        AND a.trang_thai = 'running'
+        AND a.dispatch_started_at IS NULL
+        AND p.trang_thai = 'running'
+        AND p.lease_owner = ${lease.workerId}
+        AND p.active_request_id = ${lease.requestId}::uuid
+        AND p.lease_expires_at > clock_timestamp()
+        AND p.finalized_at IS NULL
+      RETURNING a.id::text
+    `;
+    return marked.length === 1;
+  }
+
+  async loadSnapshotForLease(
+    lease: PlanningLease,
+  ): Promise<PlanningDispatchSnapshot | null> {
+    assertLease(lease);
+    const rows = await this.prisma.$queryRaw<
+      Array<{
+        input_snapshot: Prisma.JsonValue;
+        input_snapshot_sha256: string | null;
+      }>
+    >`
+      SELECT snapshot_dau_vao AS input_snapshot,
+             snapshot_dau_vao_sha256 AS input_snapshot_sha256
+      FROM ke_hoach
+      WHERE id = ${lease.planId}::uuid
+        AND trang_thai = 'running'
+        AND lease_owner = ${lease.workerId}
+        AND active_request_id = ${lease.requestId}::uuid
+        AND lease_expires_at > clock_timestamp()
+        AND finalized_at IS NULL
+    `;
+    if (rows.length !== 1) return null;
+    const row = rows[0];
+    if (
+      typeof row.input_snapshot_sha256 !== 'string' ||
+      snapshotHash(row.input_snapshot) !== row.input_snapshot_sha256
+    )
+      throw new TypeError('Stored planning snapshot failed integrity check.');
+    return {
+      inputSnapshot: row.input_snapshot,
+      inputSnapshotSha256: row.input_snapshot_sha256,
+    };
+  }
+
   async reserve(
     input: PlanningReservationInput,
   ): Promise<PlanningReservationResult> {
@@ -616,9 +879,25 @@ export class PlanningExecutionRepository {
             attempt_count = attempt_count + 1,
             cap_nhat_luc = clock_timestamp()
         WHERE id = ${planId}::uuid
+          AND finalized_at IS NULL
+          AND idempotency_scope IS NOT NULL
+          AND request_fingerprint IS NOT NULL
+          AND snapshot_dau_vao_sha256 ~ '^[a-f0-9]{64}$'
           AND (
             (trang_thai = 'queued' AND lease_owner IS NULL)
-            OR (trang_thai = 'running' AND lease_expires_at <= clock_timestamp())
+            OR (
+              trang_thai = 'running'
+              AND lease_expires_at <= clock_timestamp()
+              AND EXISTS (
+                SELECT 1
+                FROM ke_hoach_attempt a
+                WHERE a.ke_hoach_id = ke_hoach.id
+                  AND a.request_id = ke_hoach.active_request_id
+                  AND a.worker_id = ke_hoach.lease_owner
+                  AND a.trang_thai = 'running'
+                  AND a.dispatch_started_at IS NULL
+              )
+            )
           )
         RETURNING attempt_count, lease_expires_at
       `;
@@ -628,8 +907,9 @@ export class PlanningExecutionRepository {
         UPDATE ke_hoach_attempt
         SET trang_thai = 'abandoned',
             ket_thuc_luc = clock_timestamp(),
-            ma_loi = 'LEASE_EXPIRED'
+            ma_loi = 'LEASE_EXPIRED_BEFORE_DISPATCH'
         WHERE ke_hoach_id = ${planId}::uuid AND trang_thai = 'running'
+          AND dispatch_started_at IS NULL
       `;
       await tx.keHoachAttempt.create({
         data: {
@@ -715,6 +995,15 @@ export class PlanningExecutionRepository {
           AND active_request_id = ${lease.requestId}::uuid
           AND lease_expires_at > clock_timestamp()
           AND finalized_at IS NULL
+          AND EXISTS (
+            SELECT 1
+            FROM ke_hoach_attempt a
+            WHERE a.ke_hoach_id = ke_hoach.id
+              AND a.request_id = ke_hoach.active_request_id
+              AND a.worker_id = ke_hoach.lease_owner
+              AND a.trang_thai = 'running'
+              AND a.dispatch_started_at IS NOT NULL
+          )
         FOR UPDATE
       `;
       if (plans.length !== 1) return false;
