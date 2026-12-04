@@ -316,3 +316,41 @@ def test_travel_endpoint_rejects_impossible_calendar_date():
         "/v1/travel-times", json={"records": [record], "rules": RULES.model_dump()}
     )
     assert response.status_code == 422
+
+
+def test_negative_time_marks_each_early_port_receipt_with_one_later_origin():
+    res = match_travel_times(
+        [
+            into("d1", "2026-10-01T00:00:00Z"),
+            into("d2", "2026-10-02T00:00:00Z"),
+            into("d3", "2026-10-03T00:00:00Z"),
+            out("o1", "2026-10-04T00:00:00Z"),
+            out("o2", "2026-10-05T00:00:00Z"),
+        ],
+        RULES,
+    )
+    assert res.pairs == []
+    assert reasons(res) == {
+        "d1": "NEGATIVE_TIME",
+        "d2": "NEGATIVE_TIME",
+        "o1": "NEGATIVE_TIME",
+        "o2": "NEGATIVE_TIME",
+        "d3": "MISSING_COUNTERPART",
+    }
+
+
+def test_many_unmatched_receipts_of_one_container_stay_fast():
+    """The leftover classification used to be quadratic (about 45 s for 4000)."""
+    import time
+    from datetime import datetime, timedelta
+
+    def stamp(minute: int) -> str:
+        moment = datetime(2026, 10, 1) + timedelta(minutes=minute)
+        return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    records = [into(f"d{i}", stamp(i)) for i in range(2000)]
+    records += [out(f"o{i}", stamp(2000 + i)) for i in range(2000)]
+    started = time.perf_counter()
+    res = match_travel_times(records, RULES)
+    assert time.perf_counter() - started < 10  # generous bound for slow CI
+    assert res.pairs == [] and res.counts.excluded == 4000
