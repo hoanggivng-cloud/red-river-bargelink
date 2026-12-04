@@ -74,6 +74,20 @@ jobs:
             ) THEN
               RAISE EXCEPTION 'Snapshot immutability trigger is missing';
             END IF;
+            IF NOT EXISTS (
+              SELECT 1 FROM pg_trigger
+              WHERE tgname = 'ke_hoach_attempt_dispatch_marker_trg' AND NOT tgisinternal
+            ) THEN
+              RAISE EXCEPTION 'Dispatch marker protection trigger is missing';
+            END IF;
+            IF NOT EXISTS (
+              SELECT 1 FROM information_schema.columns
+              WHERE table_schema = current_schema()
+                AND table_name = 'ke_hoach_attempt'
+                AND column_name = 'dispatch_started_at'
+            ) THEN
+              RAISE EXCEPTION 'Attempt dispatch marker column is missing';
+            END IF;
             FOREACH expected_name IN ARRAY ARRAY[
               'ke_hoach_idempotency_binding_chk',
               'ke_hoach_input_snapshot_sha256_chk',
@@ -132,10 +146,32 @@ jobs:
           psql "$upgrade_url" -v ON_ERROR_STOP=1 \
             -f prisma/migrations/20261203000000_planning_durable_execution_v1/migration.sql
           psql "$upgrade_url" -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO ke_hoach
+            (id, trang_thai, muc_tieu, risk_beta, cua_so_tu, cua_so_den,
+             snapshot_dau_vao, attempt_count, lease_owner, lease_expires_at,
+             active_request_id)
+          VALUES
+            ('00000000-0000-4000-8000-000000000002', 'running', 'cheapest', 0,
+             TIMESTAMPTZ '2026-01-01 00:00:00+00', TIMESTAMPTZ '2026-01-01 01:00:00+00',
+             '{"fixture":"legacy-running"}'::jsonb, 1, 'legacy-worker',
+             clock_timestamp() + INTERVAL '1 hour',
+             '00000000-0000-4000-8000-000000000003');
+          INSERT INTO ke_hoach_attempt
+            (id, ke_hoach_id, attempt_number, request_id, worker_id,
+             trang_thai, lease_expires_at)
+          VALUES
+            ('00000000-0000-4000-8000-000000000004',
+             '00000000-0000-4000-8000-000000000002', 1,
+             '00000000-0000-4000-8000-000000000003', 'legacy-worker', 'running',
+             clock_timestamp() + INTERVAL '1 hour');
+          SQL
+          psql "$upgrade_url" -v ON_ERROR_STOP=1 \
+            -f prisma/migrations/20261204000000_planning_dispatch_safety_v1/migration.sql
+          psql "$upgrade_url" -v ON_ERROR_STOP=1 <<'SQL'
           DO $$
           BEGIN
-            IF (SELECT count(*) FROM ke_hoach) <> 1 THEN
-              RAISE EXCEPTION 'Upgrade did not preserve the existing plan row';
+            IF (SELECT count(*) FROM ke_hoach) <> 2 THEN
+              RAISE EXCEPTION 'Upgrade did not preserve both existing plan rows';
             END IF;
             IF NOT EXISTS (
               SELECT 1 FROM ke_hoach
@@ -147,9 +183,20 @@ jobs:
             ) THEN
               RAISE EXCEPTION 'Upgrade changed legacy plan data or defaults';
             END IF;
+            IF NOT EXISTS (
+              SELECT 1
+              FROM ke_hoach_attempt a
+              JOIN ke_hoach p ON p.id = a.ke_hoach_id
+              WHERE p.id = '00000000-0000-4000-8000-000000000002'
+                AND p.trang_thai = 'running'
+                AND a.request_id = '00000000-0000-4000-8000-000000000003'
+                AND a.dispatch_started_at = a.bat_dau_luc
+            ) THEN
+              RAISE EXCEPTION 'Upgrade did not conservatively mark the legacy running attempt';
+            END IF;
           END $$;
           SQL
-      - name: Run the 21 PostgreSQL planning execution integration tests
+      - name: Run PostgreSQL planning execution integration tests
         run: >-
           npm test -- --runTestsByPath
           src/plans/planning-execution.repository.integration.spec.ts
