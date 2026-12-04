@@ -1,6 +1,6 @@
 {
   "container_number": "JVRU0984423",
-  "data_label": "synthetic",
+  "data_status": "SYNTHETIC",
   "defect": "missing_time",
   "event_time_local": null,
   "event_time_utc": null,

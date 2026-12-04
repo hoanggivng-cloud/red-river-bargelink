@@ -1,4 +1,9 @@
-"""Field validation: blocking errors, warnings, suggestions, can_confirm."""
+"""Field validation: blocking errors, review reasons, suggestions, can_confirm.
+
+``can_confirm`` is never true on its own: a person must first confirm the event
+time (``event_time_confirmed``). A correct check digit does not prove a correct
+reading, so a container that is not in the planned list is flagged for review.
+"""
 
 from __future__ import annotations
 
@@ -6,6 +11,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
+from bargelink_ocr import settings
 from bargelink_ocr.catalog import classify_size_type, issuer_known
 from bargelink_ocr.iso6346 import PREFIX, validate_container_number
 from bargelink_ocr.schemas import (
@@ -24,6 +30,13 @@ FIELD_NAMES = (
     "event_time_utc",
 )
 
+# Review reasons that describe the data itself (they set review_required).
+NOT_IN_PLAN = "NOT_IN_PLAN"
+PLAN_UNAVAILABLE = "PLAN_UNAVAILABLE"
+SECOND_PASS_READ = "SECOND_PASS_READ"
+# Always present until a person confirms the time.
+EVENT_TIME_UNCONFIRMED = "EVENT_TIME_UNCONFIRMED"
+
 
 @dataclass(frozen=True)
 class ReviewConfig:
@@ -37,10 +50,21 @@ class ValidationResult:
     errors: list[FieldError] = field(default_factory=list)
     suggestions: list[Suggestion] = field(default_factory=list)
     needs_review: list[str] = field(default_factory=list)
+    review_reasons: list[str] = field(default_factory=list)
+    event_time_confirmed: bool = False
+
+    @property
+    def fields_ok(self) -> bool:
+        """No blocking field error (says nothing about human confirmation)."""
+        return not any(e.blocking for e in self.errors)
+
+    @property
+    def review_required(self) -> bool:
+        return any(r != EVENT_TIME_UNCONFIRMED for r in self.review_reasons)
 
     @property
     def can_confirm(self) -> bool:
-        return not any(e.blocking for e in self.errors)
+        return self.fields_ok and self.event_time_confirmed
 
 
 def _err(name: str, code: str, message: str, blocking: bool = True) -> FieldError:
@@ -70,8 +94,11 @@ def validate_fields(
     confidence: dict[str, float] | None = None,
     now: datetime | None = None,
     config: ReviewConfig = ReviewConfig(),
+    event_time_confirmed: bool = False,
+    raw_container: str | None = None,
+    second_pass: bool = False,
 ) -> ValidationResult:
-    result = ValidationResult()
+    result = ValidationResult(event_time_confirmed=event_time_confirmed)
     already = {e.field for e in extraction_errors}
     result.errors.extend(extraction_errors)
 
@@ -82,12 +109,35 @@ def validate_fields(
             )
 
     if fields.container_number is None:
-        missing("container_number")
+        if raw_container:  # something was read but it is not container-shaped
+            result.errors.append(
+                _err(
+                    "container_number",
+                    "ISO6346_SYNTAX",
+                    "Ô số container không đọc ra đúng mẫu 3 chữ + U/J/Z + 7 số.",
+                )
+            )
+            hint = suggest_container(raw_container)
+            if hint is not None:
+                result.suggestions.append(hint)
+        else:
+            missing("container_number")
     elif (e := _container_error(fields.container_number)) is not None:
         result.errors.append(e)
         hint = suggest_container(fields.container_number)
         if hint is not None:
             result.suggestions.append(hint)
+    else:
+        plan = settings.planned_containers()
+        if plan is None:
+            result.review_reasons.append(PLAN_UNAVAILABLE)
+        elif fields.container_number not in plan:
+            result.review_reasons.append(NOT_IN_PLAN)
+
+    if second_pass:
+        result.review_reasons.append(SECOND_PASS_READ)
+    if not event_time_confirmed:
+        result.review_reasons.append(EVENT_TIME_UNCONFIRMED)
 
     if fields.size_type_code is None:
         missing("size_type_code")
@@ -162,6 +212,10 @@ def validate_fields(
         for name, score in (confidence or {}).items()
         if score < config.confidence_threshold
     }
+    if not event_time_confirmed:
+        flagged.add("event_time_utc")
+    if NOT_IN_PLAN in result.review_reasons or second_pass:
+        flagged.add("container_number")
     result.needs_review = [
         n for n in (*FIELD_NAMES, "vehicle_mode") if n in flagged | low
     ]

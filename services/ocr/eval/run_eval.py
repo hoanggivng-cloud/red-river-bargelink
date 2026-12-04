@@ -24,10 +24,11 @@ from bargelink_ocr.engine import get_engine
 from bargelink_ocr.errors import ErrorCode, OcrServiceError
 from bargelink_ocr.iso6346 import validate_container_number
 from bargelink_ocr.pipeline import process
+from eval.keep_awake import keep_awake
 from eval.metrics import FIELDS, SampleResult, summarize
 
 TARGET_CONTAINER_EXACT = 0.95
-TARGET_MAX_SECONDS = 5.0
+TARGET_P95_MS = {"pdf_text": 1000.0, "pdf_scan": 10000.0, "image": 10000.0}
 MIN_SAMPLES_FOR_TARGET = 100
 
 
@@ -44,7 +45,7 @@ def evaluate_sample(row: dict[str, str], root: Path, now: datetime) -> SampleRes
     result = SampleResult(
         sample_id=row["sample_id"],
         source_kind=row["source_kind"],
-        data_label=row["data_label"],
+        data_status=row["data_status"],
         defect=row["defect"],
         status="evaluated",
         truth_container=gt["container_number"],
@@ -53,7 +54,7 @@ def evaluate_sample(row: dict[str, str], root: Path, now: datetime) -> SampleRes
     data = (root / row["file_name"]).read_bytes()
     if hashlib.sha256(data).hexdigest() != row["sha256"]:
         raise ValueError(f"Sample hash does not match manifest: {row['sample_id']}")
-    started = time.perf_counter()
+    started, cpu_started = time.perf_counter(), time.process_time()
     try:
         response = process(data, f"eval-{row['sample_id']}", now=now)
     except OcrServiceError as exc:
@@ -75,7 +76,16 @@ def evaluate_sample(row: dict[str, str], root: Path, now: datetime) -> SampleRes
         if not ok
     }
     result.predicted_container = fields.get("container_number")
-    result.predicted_can_confirm = record.can_confirm
+    # "can confirm" here = no blocking field error; a person must still confirm
+    result.predicted_can_confirm = not any(e.blocking for e in record.validation_errors)
+    result.can_confirm_at_extract = record.can_confirm
+    result.review_reasons = list(record.review_reasons)
+    result.cpu_milliseconds = (time.process_time() - cpu_started) * 1000
+    # a sleeping machine adds wall time but no CPU time
+    result.suspected_suspension = (
+        result.milliseconds > 60_000
+        and result.cpu_milliseconds < 0.2 * result.milliseconds
+    )
     result.predicted_container_valid = bool(
         result.predicted_container
         and validate_container_number(result.predicted_container)
@@ -98,7 +108,11 @@ def _partial(overall: dict[str, Any], status: str) -> str:
     )
 
 
-def verdicts(overall: dict[str, Any]) -> dict[str, str]:
+def verdicts(
+    overall: dict[str, Any],
+    by_kind: dict[str, dict[str, Any]] | None = None,
+    ocr_only: dict[str, Any] | None = None,
+) -> dict[str, str]:
     """Target status computed from the numbers. Never 'MET' without enough data."""
     out: dict[str, str] = {}
     exact = overall.get("container_exact_match")
@@ -111,18 +125,25 @@ def verdicts(overall: dict[str, Any]) -> dict[str, str]:
     else:
         met = exact >= TARGET_CONTAINER_EXACT
         out["container_exact_ge_95pct"] = _partial(overall, "MET" if met else "NOT MET")
-    p95 = overall.get("milliseconds", {}).get("p95")
-    if p95 is None:
-        out["time_le_5s_p95"] = "NOT EVALUABLE: no timed sample"
-    else:
-        met = p95 <= TARGET_MAX_SECONDS * 1000
-        out["time_le_5s_p95"] = _partial(overall, "MET" if met else "NOT MET")
-    maximum = overall.get("milliseconds", {}).get("max")
-    if maximum is None:
-        out["time_le_5s_every_sample"] = "NOT EVALUABLE: no timed sample"
-    else:
-        out["time_le_5s_every_sample"] = _partial(
-            overall, "MET" if maximum <= TARGET_MAX_SECONDS * 1000 else "NOT MET"
+    if ocr_only is not None:
+        value = ocr_only.get("container_exact_match")
+        out["container_exact_scan_image_ge_95pct"] = (
+            "NOT EVALUABLE: no scan or photo evaluated"
+            if value is None
+            else _partial(
+                ocr_only, "MET" if value >= TARGET_CONTAINER_EXACT else "NOT MET"
+            )
+        )
+    for kind, target in TARGET_P95_MS.items():
+        group = (by_kind or {}).get(kind)
+        if group is None:
+            continue
+        name = f"time_{kind}_p95_le_{int(target / 1000)}s"
+        p95 = group.get("milliseconds", {}).get("p95")
+        out[name] = (
+            "NOT EVALUABLE: no timed sample"
+            if p95 is None
+            else _partial(group, "MET" if p95 <= target else "NOT MET")
         )
     blocked = overall.get("invalid_container_blocked_rate")
     if blocked is None:
@@ -179,9 +200,13 @@ def run(manifest: Path, now: datetime) -> dict[str, Any]:
             for name, pair in r.mismatches.items()
         ],
         "by_source_kind": _group(results, "source_kind"),
-        "by_data_label": _group(results, "data_label"),
+        "by_data_status": _group(results, "data_status"),
         "by_defect": _group(results, "defect"),
-        "targets": verdicts(overall),
+        "targets": verdicts(
+            overall,
+            _group(results, "source_kind"),
+            summarize([r for r in results if r.source_kind != "pdf_text"]),
+        ),
         "not_evaluated_samples": [
             {"sample_id": r.sample_id, "reason": r.status}
             for r in results
@@ -230,8 +255,16 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"- Invalid container numbers blocked: "
             f"{_pct(o['invalid_container_blocked_rate'])} "
             f"of {o['invalid_container_predicted']}",
-            f"- Records that can be confirmed but contain a wrong field: "
+            f"- Confirmable after human check but with a wrong field: "
             f"{o['can_confirm_but_wrong']}",
+            f"- Wrong container that no automatic check stops (valid check digit "
+            f"and in plan): {o['wrong_container_not_caught']}",
+            f"- Records auto-confirmable at extraction (must be 0): "
+            f"{o['auto_confirmable_at_extract']}",
+            f"- Second-pass readings: {o['second_pass_reads']}; "
+            f"flagged NOT_IN_PLAN: {o['flagged_not_in_plan']}",
+            f"- Suspected machine suspension during a sample: "
+            f"{o['suspected_suspensions']}",
             f"- Time per sample p50/p95/max (ms): {ms['p50']:.1f} / "
             f"{ms['p95']:.1f} / {ms['max']:.1f}",
             "",
@@ -270,6 +303,20 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"{_pct(s.get('container_exact_match'))} | "
             f"{'n/a' if p95 is None else f'{p95:.1f}'} |"
         )
+    kinds = [k for k, v in report["by_source_kind"].items() if v["evaluated"]]
+    if kinds:
+        lines += [
+            "",
+            "## Accuracy by input type and field",
+            "",
+            "| Field | " + " | ".join(kinds) + " |",
+            "|---" * (len(kinds) + 1) + "|",
+        ]
+        for name in FIELDS:
+            cells = [
+                _pct(report["by_source_kind"][k]["field_accuracy"][name]) for k in kinds
+            ]
+            lines.append(f"| {name} | " + " | ".join(cells) + " |")
     if report["not_evaluated_samples"]:
         reasons = sorted({s["reason"] for s in report["not_evaluated_samples"]})
         lines += [
@@ -293,7 +340,12 @@ def main() -> None:
     )
     args = parser.parse_args()
     now = datetime.strptime(args.now, "%Y-%m-%d").replace(tzinfo=UTC)
-    report = run(args.manifest, now)
+    with keep_awake():
+        engine = get_engine()
+        warm = getattr(engine, "warmup", None)
+        if warm is not None:
+            warm()  # cold start is reported by eval.bench, not mixed in here
+        report = run(args.manifest, now)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

@@ -1,12 +1,13 @@
 """Optional OCR engine for scans/photos (extra ``[ocr]``).
 
-Heavy libraries (OpenCV, PaddleOCR, VietOCR) are imported lazily so the service
-starts and serves PDF-text without them. No model is trained here.
+Heavy libraries (OpenCV, PaddleOCR, ONNX Runtime) are imported lazily so the
+service starts and serves PDF-text without them. No model is trained here.
 ``set_engine`` lets tests inject a fake engine.
 """
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from importlib import import_module
 from importlib.util import find_spec
@@ -21,17 +22,39 @@ _REQUIRED_MODULES = ("cv2", "paddleocr")
 
 
 @dataclass(frozen=True)
+class Row:
+    """One recognised text line; ``box`` is (x0, y0, x1, y1) in ``PageOcr.image``."""
+
+    text: str
+    score: float
+    box: tuple[int, int, int, int]
+
+
+@dataclass(frozen=True)
 class PageOcr:
     text: str
     mean_confidence: float  # 0..1
     line_confidences: tuple[float, ...] = ()  # aligned with text.splitlines()
+    rows: tuple[Row, ...] = ()
+    image: Image.Image | None = None  # the pre-processed page the boxes refer to
+
+
+@dataclass(frozen=True)
+class ReadHints:
+    """What the caller knows, so the engine can skip work safely."""
+
+    is_upright: Callable[[str], bool] | None = None  # otherwise try rotating 180
+    is_complete: Callable[[str], bool] | None = None  # otherwise read every row
+    read_all: bool = False  # e.g. when the page must be masked before storing
 
 
 class OcrEngine(Protocol):
     name: str
     version: str
 
-    def read_page(self, image: Image.Image) -> PageOcr: ...
+    def read_page(
+        self, image: Image.Image, hints: ReadHints | None = None
+    ) -> PageOcr: ...
 
 
 _override: OcrEngine | None = None

@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from itertools import combinations
 
-from bargelink_ocr.catalog import ISSUERS
+from bargelink_ocr import settings
 from bargelink_ocr.iso6346 import validate_container_number
 from bargelink_ocr.schemas import Suggestion
 
@@ -71,9 +71,10 @@ def suggest_issuer(value: str | None) -> Suggestion | None:
     Only when exactly ONE catalogue code matches after folding look-alikes, and
     never applied automatically.
     """
-    if not value or value in ISSUERS:
+    known = settings.nodes().facilities
+    if not value or value in known:
         return None
-    matches = [code for code in ISSUERS if _fold(code) == _fold(value)]
+    matches = [code for code in known if _fold(code) == _fold(value)]
     if len(matches) != 1:
         return None
     return Suggestion(

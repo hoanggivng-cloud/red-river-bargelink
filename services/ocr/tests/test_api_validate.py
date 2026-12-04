@@ -16,13 +16,14 @@ GOOD = {
 
 
 def post(fields):
-    return client.post("/v1/validate", json={"extracted_fields": fields})
+    body = {"extracted_fields": fields, "event_time_confirmed": True}
+    return client.post("/v1/validate", json=body)
 
 
 def test_valid_after_user_edit():
     body = post(GOOD).json()
     assert body["can_confirm"] is True and body["validation_errors"] == []
-    assert body["contract_version"] == "0.2-proposed"
+    assert body["contract_version"] == "0.3-proposed"
 
 
 def test_user_fixes_wrong_number_then_can_confirm():

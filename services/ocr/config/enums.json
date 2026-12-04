@@ -1,0 +1,4 @@
+{
+  "season": ["DRY", "FLOOD"],
+  "data_status_weakest_first": ["SYNTHETIC", "CANDIDATE", "VERIFIED"]
+}

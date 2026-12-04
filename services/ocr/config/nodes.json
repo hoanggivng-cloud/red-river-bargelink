@@ -1,0 +1,39 @@
+{
+  "note": "TEMPORARY. TV1/TV2 will provide the official file; only this file should need editing.",
+  "facilities": {
+    "ICD001": { "type": "ICD" },
+    "PORT001": { "type": "PORT" }
+  },
+  "nodes": [
+    { "node_id": "ICD001_GATE", "facility": "ICD001", "kind": "GATE" },
+    { "node_id": "ICD001_BERTH", "facility": "ICD001", "kind": "BERTH" },
+    { "node_id": "PORT001_GATE", "facility": "PORT001", "kind": "GATE" },
+    { "node_id": "PORT001_BERTH", "facility": "PORT001", "kind": "BERTH" }
+  ],
+  "events": {
+    "GATE_OUT": {
+      "node_kind": "GATE",
+      "facility_type": "ICD",
+      "role": "origin",
+      "pattern": "GATE[ \\-]?[O0]UT|\\bXUAT\\b"
+    },
+    "GATE_IN": {
+      "node_kind": "GATE",
+      "facility_type": "PORT",
+      "role": "destination",
+      "pattern": "GATE[ \\-]?[IL1(]N\\b|\\bHA BA[IL1]\\b|\\bNHAP BA[IL1]\\b"
+    },
+    "BARGE_LOAD": {
+      "node_kind": "BERTH",
+      "facility_type": "ICD",
+      "role": "origin",
+      "pattern": "\\bXEP (LEN )?SA LAN\\b|BARGE[ \\-]?LOAD"
+    },
+    "BARGE_DISCHARGE": {
+      "node_kind": "BERTH",
+      "facility_type": "PORT",
+      "role": "destination",
+      "pattern": "\\bDO (TU )?SA LAN\\b|BARGE[ \\-]?DISCH"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "container_number": "NIOU0641582",
-  "data_label": "synthetic",
+  "data_status": "SYNTHETIC",
   "defect": "bad_check_digit",
   "event_time_local": "06/11/2026 04:05",
   "event_time_utc": "2026-11-05T21:05:00Z",

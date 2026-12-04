@@ -44,7 +44,7 @@ def test_all_three_kinds_and_magic_bytes():
 def test_every_record_is_labelled_synthetic():
     for s in generate_batch(5, 30):
         gt = s.ground_truth
-        assert gt["data_label"] == "synthetic"
+        assert gt["data_status"] == "SYNTHETIC"
         assert BANNER in s.lines
         assert gt["vehicle_name"].startswith("SYN-")
         assert "(MAU)" in "\n".join(s.lines)
@@ -110,7 +110,7 @@ def test_write_dataset_manifest(tmp_path):
         data = (tmp_path / str(row["file_name"])).read_bytes()
         assert hashlib.sha256(data).hexdigest() == row["sha256"]
         gt = json.loads((tmp_path / str(row["ground_truth_file"])).read_text("utf-8"))
-        assert gt["data_label"] == "synthetic"
+        assert gt["data_status"] == "SYNTHETIC"
 
 
 def test_unknown_defect_rejected():

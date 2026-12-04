@@ -1,6 +1,6 @@
 {
   "container_number": "HMLU5704164",
-  "data_label": "synthetic",
+  "data_status": "SYNTHETIC",
   "defect": "none",
   "event_time_local": "11/10/2026 06:30",
   "event_time_utc": "2026-10-10T23:30:00Z",

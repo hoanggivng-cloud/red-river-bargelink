@@ -1,6 +1,6 @@
 {
   "container_number": "GMPU4129525",
-  "data_label": "synthetic",
+  "data_status": "SYNTHETIC",
   "defect": "bad_check_digit",
   "event_time_local": "23/11/2026 16:16",
   "event_time_utc": "2026-11-23T09:16:00Z",

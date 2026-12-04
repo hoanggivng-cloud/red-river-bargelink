@@ -2,7 +2,7 @@
 
 Everything produced here is SYNTHETIC:
 - every printed page carries a "SYNTHETIC" banner;
-- every ground-truth record has ``data_label = "synthetic"``;
+- every ground-truth record has ``data_status = "SYNTHETIC"``;
 - vehicle names use a ``SYN-`` prefix that cannot be mistaken for a real plate;
 - facility names are generic and end with "(MAU)"; no company or customer names;
 - time gaps between paired records are PLACEHOLDERS, not measured transit times.
@@ -22,6 +22,7 @@ import pdfplumber
 from fpdf import FPDF
 from PIL import Image, ImageChops, ImageFilter
 
+from bargelink_ocr import settings
 from bargelink_ocr.iso6346 import calculate_check_digit
 
 BANNER = "*** SYNTHETIC - MAU MO PHONG - KHONG PHAI CHUNG TU THAT ***"
@@ -180,7 +181,7 @@ def generate_sample(
     local_text = when.strftime("%d/%m/%Y %H:%M") if defect != "missing_time" else None
     gt: dict[str, Any] = {
         "sample_id": sample_id,
-        "data_label": "synthetic",
+        "data_status": "SYNTHETIC",
         "source_kind": kind,
         "generator_seed": seed,
         "receipt_no": f"SYN-{index:06d}",
@@ -238,7 +239,8 @@ def generate_batch(
             hours=plan.randrange(6, 20),
             minutes=plan.randrange(60),
         )
-        hours = round(plan.uniform(8.0, 30.0), 1)  # PLACEHOLDER, not measured
+        bounds = settings.transit_bounds()  # PLACEHOLDER, not measured
+        hours = round(plan.uniform(bounds.min_hours, bounds.max_hours), 1)
         in_time = (out_time + timedelta(hours=hours)).replace(second=0, microsecond=0)
         for issuer, when in (("ICD001", out_time), ("PORT001", in_time)):
             if index >= count:

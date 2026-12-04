@@ -72,6 +72,8 @@ def test_confirmed_not_allowed_in_ocr_record():
         "validation_errors": [],
         "suggestions": [],
         "needs_review_fields": [],
+        "review_required": False,
+        "review_reasons": [],
         "can_confirm": True,
     }
     EirRecord.model_validate({**base, "status": "pending"})

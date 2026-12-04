@@ -1,6 +1,6 @@
 {
   "container_number": "HUDU9238351",
-  "data_label": "synthetic",
+  "data_status": "SYNTHETIC",
   "defect": "bad_check_digit",
   "event_time_local": "05/10/2026 05:51",
   "event_time_utc": "2026-10-04T22:51:00Z",

@@ -12,10 +12,10 @@ import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
+from bargelink_ocr import settings
 from bargelink_ocr.catalog import (
     ISSUER_TOKEN,
     SIZE_TYPE_TOKEN,
-    TRANSACTION_PATTERNS,
     classify_size_type,
 )
 from bargelink_ocr.extract.normalize import find_event_time, norm
@@ -40,12 +40,17 @@ FUZZY_LABEL_RATIO = 0.85
 CONTAINER_TOKEN = re.compile(r"[A-Z]{3}[UJZ][ \-]?[A-Z0-9]{6}[ \-]?[A-Z0-9]")
 
 
+# The container field only ever holds this shape; anything else stays raw_container.
+CONTAINER_STRICT = re.compile(r"[A-Z]{3}[UJZ][0-9]{7}")
+
+
 @dataclass
 class ExtractionResult:
     fields: ExtractedFields
     confidence: dict[str, float] = field(default_factory=dict)
     errors: list[FieldError] = field(default_factory=list)  # known only at extraction
     synthetic_marker: bool = False
+    raw_container: str | None = None  # what was read, even if not container-shaped
 
 
 def _matches_label(line_n: str, synonym: str) -> bool:
@@ -87,7 +92,11 @@ def _transaction(raw: str | None) -> TransactionType | None:
     if not raw:
         return None
     value = norm(raw)
-    hits = {t for t, rx in TRANSACTION_PATTERNS.items() if rx.search(value)}
+    hits = {
+        TransactionType(name)
+        for name, event in settings.nodes().events.items()
+        if event.pattern.search(value)
+    }
     return hits.pop() if len(hits) == 1 else None
 
 
@@ -111,7 +120,12 @@ def extract_fields(
     lines = _label_lines(clean)
     errors: list[FieldError] = []
 
-    container = _container(lines.get("container_number"), clean)
+    raw_container = _container(lines.get("container_number"), clean)
+    container = (
+        raw_container
+        if raw_container and CONTAINER_STRICT.fullmatch(raw_container)
+        else None
+    )
 
     size = None
     if "size_type_code" in lines:
@@ -156,6 +170,9 @@ def extract_fields(
         teu=teu,  # type: ignore[arg-type]  # classify_size_type yields 1, 2 or None
         issuer_code=issuer,
         transaction_type=transaction,
+        node_id=settings.nodes().node_id(
+            issuer, transaction.value if transaction else None
+        ),
         event_time_utc=time_utc,
         event_time_raw=time_raw,
         vehicle_mode=_vehicle(lines.get("vehicle")),
@@ -176,7 +193,7 @@ def extract_fields(
     confidence = {
         name: scores.get(lines.get(field_labels[name], ""), base_confidence)
         for name, value in extracted.model_dump().items()
-        if name != "teu" and value not in (None, "")
+        if name not in ("teu", "node_id") and value not in (None, "")
     }
     if container is not None and "container_number" not in lines and scores:
         supporting = [
@@ -189,4 +206,5 @@ def extract_fields(
         confidence=confidence,
         errors=errors,
         synthetic_marker="SYNTHETIC" in norm(text),
+        raw_container=raw_container,
     )

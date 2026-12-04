@@ -40,7 +40,7 @@ class FakeEngine:
     def __init__(self, text: str, confidence: float = 0.9):
         self.text, self.confidence, self.calls = text, confidence, 0
 
-    def read_page(self, image: Image.Image) -> PageOcr:
+    def read_page(self, image: Image.Image, hints=None) -> PageOcr:
         assert image.size[0] > 50
         self.calls += 1
         return PageOcr(self.text, self.confidence)
@@ -57,7 +57,9 @@ def test_pdf_text_valid_record_status_pending(fixture):
     assert body.synthetic_marker_detected is True
     rec = body.records[0]
     assert rec.status.value == "pending"  # OCR never confirms
-    assert rec.can_confirm is True
+    assert rec.can_confirm is False  # a person must confirm the event time
+    assert not any(e.blocking for e in rec.validation_errors)
+    assert rec.review_reasons == ["EVENT_TIME_UNCONFIRMED"]
     assert rec.extracted_fields.container_number == gt["container_number"]
     assert body.timings_ms["total"] >= 0
 
@@ -125,7 +127,8 @@ def test_low_engine_confidence_marks_review_but_not_blocking(fixture):
     set_engine(FakeEngine("\n".join(build_lines(gt)), confidence=0.4))
     rec = post(data).json()["records"][0]
     assert "container_number" in rec["needs_review_fields"]
-    assert rec["can_confirm"] is True  # valid number, only low confidence
+    assert rec["can_confirm"] is False
+    assert not any(e["blocking"] for e in rec["validation_errors"])
 
 
 def test_field_confidence_uses_its_own_supporting_ocr_line(fixture):
@@ -134,7 +137,7 @@ def test_field_confidence_uses_its_own_supporting_ocr_line(fixture):
     scores = tuple(0.3 if "Container No" in line else 0.99 for line in lines)
 
     class LineEngine(FakeEngine):
-        def read_page(self, image):
+        def read_page(self, image, hints=None):
             return PageOcr("\n".join(lines), 0.95, scores)
 
     set_engine(LineEngine(""))
@@ -147,7 +150,7 @@ def test_field_confidence_uses_its_own_supporting_ocr_line(fixture):
 
 def test_engine_exception_becomes_422(fixture):
     class Boom(FakeEngine):
-        def read_page(self, image):
+        def read_page(self, image, hints=None):
             raise RuntimeError("model crashed with secret text")
 
     data, _ = fixture("port_image_jpg")
