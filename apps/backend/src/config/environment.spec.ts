@@ -1,0 +1,46 @@
+import { validateEnvironment } from './environment';
+
+describe('validateEnvironment planning worker gates', () => {
+  it('keeps the worker disabled by default', () => {
+    expect(validateEnvironment({}).PLANNING_WORKER_ENABLED).toBe(false);
+    expect(validateEnvironment({}).OPTIMIZER_INTEGRATION_VERIFIED).toBe(false);
+  });
+
+  it('requires explicit Python interoperability verification before enabling', () => {
+    expect(() =>
+      validateEnvironment({
+        PLANNING_WORKER_ENABLED: 'true',
+        PLANNING_WORKER_ID: 'worker-a',
+      }),
+    ).toThrow(/OPTIMIZER_INTEGRATION_VERIFIED/);
+  });
+
+  it('requires an explicit worker identity and lease coverage', () => {
+    expect(() =>
+      validateEnvironment({
+        PLANNING_WORKER_ENABLED: 'true',
+        OPTIMIZER_INTEGRATION_VERIFIED: 'true',
+      }),
+    ).toThrow(/PLANNING_WORKER_ID/);
+    expect(() =>
+      validateEnvironment({
+        PLANNING_WORKER_ENABLED: 'true',
+        OPTIMIZER_INTEGRATION_VERIFIED: 'true',
+        PLANNING_WORKER_ID: 'worker-a',
+        PLANNING_WORKER_LEASE_MS: '60000',
+      }),
+    ).toThrow(/cover the F5 HTTP deadline/);
+  });
+
+  it('accepts a verified and bounded worker configuration', () => {
+    const result = validateEnvironment({
+      PLANNING_WORKER_ENABLED: 'true',
+      OPTIMIZER_INTEGRATION_VERIFIED: 'true',
+      PLANNING_WORKER_ID: 'backend-worker-1',
+      PLANNING_WORKER_LEASE_MS: '90000',
+      PLANNING_SOLVER_TIME_BUDGET_S: '45',
+    });
+    expect(result.PLANNING_WORKER_ENABLED).toBe(true);
+    expect(result.PLANNING_WORKER_LEASE_MS).toBe(90_000);
+  });
+});

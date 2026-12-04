@@ -1,8 +1,12 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import canonicalize from 'canonicalize';
 import { PrismaClient } from '../generated/prisma/client';
-import type { F5SolveResult } from '../integrations/f5-http.adapter';
+import type {
+  F5HttpRequest,
+  F5SolveResult,
+} from '../integrations/f5-http.adapter';
 import {
   PlanningExecutionRepository,
   type PlanningLease,
@@ -14,6 +18,7 @@ import {
   type PlanningPreparationResult,
 } from './planning-preparation';
 import { preparedPlanningSnapshot } from './planning-preparation.test-fixture';
+import { PlanningWorker } from './planning.worker';
 
 const databaseUrl = process.env.PLANNING_DURABLE_TEST_DATABASE_URL;
 const enabled = databaseUrl !== undefined;
@@ -31,7 +36,7 @@ if (databaseUrl) {
 }
 
 const describePostgres = enabled ? describe : describe.skip;
-const migrationName = '20261203000000_planning_durable_execution_v1';
+const migrationName = '20261204000000_planning_dispatch_safety_v1';
 const testConnectionString =
   databaseUrl ?? 'postgresql://127.0.0.1:1/disabled_planning_durable_test';
 const sha256 = (value: string): string =>
@@ -179,11 +184,26 @@ describePostgres('PlanningExecutionRepository PostgreSQL integration', () => {
         AND table_name = 'lo_hang'
         AND column_name IN ('diem_di_id', 'diem_den_id', 'container_20ft')
     `;
+    const dispatchMarker = await prisma.$queryRaw<Array<{ count: bigint }>>`
+      SELECT count(*)::bigint AS count
+      FROM information_schema.columns
+      WHERE table_schema = current_schema()
+        AND table_name = 'ke_hoach_attempt'
+        AND column_name = 'dispatch_started_at'
+    `;
+    const dispatchTrigger = await prisma.$queryRaw<Array<{ count: bigint }>>`
+      SELECT count(*)::bigint AS count
+      FROM pg_trigger
+      WHERE tgname = 'ke_hoach_attempt_dispatch_marker_trg'
+        AND NOT tgisinternal
+    `;
     hasFullShipmentSchema = shipmentSchema[0]?.count === 3n;
     if (
       columns[0]?.count !== 9n ||
       triggers[0]?.count !== 1n ||
-      indexes[0]?.count !== 2n
+      indexes[0]?.count !== 2n ||
+      dispatchMarker[0]?.count !== 1n ||
+      dispatchTrigger[0]?.count !== 1n
     )
       throw new Error(`Required migration ${migrationName} is not applied.`);
   });
@@ -292,6 +312,266 @@ describePostgres('PlanningExecutionRepository PostgreSQL integration', () => {
     expect(stored.requestFingerprint).toBe(input.prepared.requestFingerprint);
     expect(stored.inputSnapshotSha256).toBe(input.prepared.snapshotSha256);
     expect(stored.inputSnapshot).toEqual(input.prepared.snapshot);
+  });
+
+  it('claims the oldest queued plan through the worker queue boundary', async () => {
+    const planId = await reserveAndTrack();
+    const lease = await repository.claimNext('queue-worker', 60_000);
+    expect(lease).toMatchObject({ planId, workerId: 'queue-worker' });
+    expect(lease?.attemptNumber).toBe(1);
+    expect(await repository.markDispatchStarted(lease!)).toBe(true);
+    const attempt = await prisma.keHoachAttempt.findUniqueOrThrow({
+      where: { requestId: lease!.requestId },
+    });
+    expect(attempt.dispatchStartedAt).toBeInstanceOf(Date);
+  });
+
+  it('does not claim legacy queued rows without a frozen snapshot digest', async () => {
+    const planId = randomUUID();
+    createdPlanIds.add(planId);
+    await prisma.$executeRaw`
+      INSERT INTO ke_hoach
+        (id, trang_thai, muc_tieu, risk_beta, cua_so_tu, cua_so_den, snapshot_dau_vao)
+      VALUES
+        (${planId}::uuid, 'queued', 'cheapest', 0,
+         clock_timestamp(), clock_timestamp() + INTERVAL '1 hour', '{}'::jsonb)
+    `;
+    await expect(
+      repository.claimNext('queue-worker', 60_000),
+    ).resolves.toBeNull();
+  });
+
+  it('does not expose the same queued plan to concurrent queue workers', async () => {
+    const firstPlanId = await reserveAndTrack();
+    await reserveAndTrack();
+    const claims = await Promise.all([
+      repository.claimNext('queue-worker-a', 60_000),
+      repository.claimNext('queue-worker-b', 60_000),
+    ]);
+    expect(claims).toHaveLength(2);
+    expect(claims.every((claim) => claim !== null)).toBe(true);
+    expect(new Set(claims.map((claim) => claim?.planId)).size).toBe(2);
+    expect(claims.some((claim) => claim?.planId === firstPlanId)).toBe(true);
+  });
+
+  it('does not redispatch an expired running lease from the queued scanner', async () => {
+    const planId = await reserveAndTrack();
+    const activeLease = await claim(planId, 'active-worker');
+    await expireLease(planId);
+    await expect(
+      repository.claimNext('recovery-worker', 60_000),
+    ).resolves.toBeNull();
+    expect(await repository.renewLease(activeLease, 60_000)).toBe(false);
+  });
+
+  it('rejects dispatch after lease expiry without writing a marker', async () => {
+    const planId = await reserveAndTrack();
+    const lease = await claim(planId, 'dispatch-expired-worker');
+    await expireLease(planId);
+    expect(await repository.markDispatchStarted(lease)).toBe(false);
+    const attempt = await prisma.keHoachAttempt.findUniqueOrThrow({
+      where: { requestId: lease.requestId },
+    });
+    expect(attempt.dispatchStartedAt).toBeNull();
+  });
+
+  it('safely reclaims a crashed attempt that never crossed the dispatch marker', async () => {
+    const input = reservation();
+    const planId = await reserveAndTrack(input);
+    const oldLease = await claim(planId, 'crashed-before-dispatch');
+    const before = await prisma.keHoach.findUniqueOrThrow({
+      where: { id: planId },
+    });
+    await expireLease(planId);
+    const recovered = await repository.claimNext('recovery-worker', 60_000);
+    expect(recovered).toMatchObject({
+      planId,
+      workerId: 'recovery-worker',
+      attemptNumber: oldLease.attemptNumber + 1,
+    });
+    const previousAttempt = await prisma.keHoachAttempt.findUniqueOrThrow({
+      where: { requestId: oldLease.requestId },
+    });
+    const after = await prisma.keHoach.findUniqueOrThrow({
+      where: { id: planId },
+    });
+    expect(previousAttempt).toMatchObject({
+      status: 'abandoned',
+      errorCode: 'LEASE_EXPIRED_BEFORE_DISPATCH',
+      dispatchStartedAt: null,
+    });
+    expect(after.inputSnapshot).toEqual(before.inputSnapshot);
+    expect(after.inputSnapshotSha256).toBe(before.inputSnapshotSha256);
+  });
+
+  it('finalizes an expired dispatched attempt as ambiguous without creating a retry', async () => {
+    const planId = await reserveAndTrack();
+    const lease = await claim(planId, 'dispatched-worker');
+    expect(await repository.markDispatchStarted(lease)).toBe(true);
+    await expireLease(planId);
+    await expect(
+      repository.claim(planId, 'unsafe-direct-recovery', 60_000),
+    ).resolves.toBeNull();
+    await expect(repository.claimNext('recovery-worker', 60_000)).resolves.toBe(
+      null,
+    );
+    const plan = await prisma.keHoach.findUniqueOrThrow({
+      where: { id: planId },
+    });
+    const attempt = await prisma.keHoachAttempt.findUniqueOrThrow({
+      where: { requestId: lease.requestId },
+    });
+    expect(plan).toMatchObject({ status: 'failed', attemptCount: 1 });
+    expect(plan.outputSnapshot).toMatchObject({
+      code: 'EXECUTION_OUTCOME_UNKNOWN',
+    });
+    expect(attempt).toMatchObject({
+      status: 'failed',
+      errorCode: 'EXECUTION_OUTCOME_UNKNOWN',
+    });
+    expect(attempt.dispatchStartedAt).toBeInstanceOf(Date);
+  });
+
+  it('records legacy running rows without lease history as ambiguous failures', async () => {
+    const planId = randomUUID();
+    createdPlanIds.add(planId);
+    await prisma.$executeRaw`
+      INSERT INTO ke_hoach
+        (id, trang_thai, muc_tieu, risk_beta, cua_so_tu, cua_so_den, snapshot_dau_vao)
+      VALUES
+        (${planId}::uuid, 'running', 'cheapest', 0,
+         clock_timestamp(), clock_timestamp() + INTERVAL '1 hour', '{}'::jsonb)
+    `;
+    await expect(repository.claimNext('recovery-worker', 60_000)).resolves.toBe(
+      null,
+    );
+    const plan = await prisma.keHoach.findUniqueOrThrow({
+      where: { id: planId },
+    });
+    expect(plan).toMatchObject({ status: 'failed', attemptCount: 0 });
+    expect(plan.outputSnapshot).toMatchObject({
+      code: 'EXECUTION_OUTCOME_UNKNOWN',
+    });
+  });
+
+  it('allows only one worker to recover the same undispatched expired attempt', async () => {
+    const planId = await reserveAndTrack();
+    await claim(planId, 'crashed-worker');
+    await expireLease(planId);
+    const claims = await Promise.all([
+      repository.claimNext('recovery-worker-a', 60_000),
+      repository.claimNext('recovery-worker-b', 60_000),
+    ]);
+    expect(claims.filter(Boolean)).toHaveLength(1);
+    expect(claims.filter((value) => value === null)).toHaveLength(1);
+    expect(await prisma.keHoachAttempt.count({ where: { planId } })).toBe(2);
+  });
+
+  it('fences old lease operations after safe undispatched recovery', async () => {
+    const planId = await reserveAndTrack();
+    const oldLease = await claim(planId, 'worker-old');
+    await expireLease(planId);
+    const newLease = await repository.claimNext('worker-new', 60_000);
+    expect(newLease).not.toBeNull();
+    expect(await repository.renewLease(oldLease, 60_000)).toBe(false);
+    expect(await repository.markDispatchStarted(oldLease)).toBe(false);
+    expect(
+      await repository.finalizeTransportFailure(oldLease, 'failed', 'STALE'),
+    ).toBe(false);
+    expect(newLease?.requestId).not.toBe(oldLease.requestId);
+  });
+
+  it('rejects mutation or clearing of a committed dispatch marker', async () => {
+    const planId = await reserveAndTrack();
+    const lease = await claim(planId, 'marker-worker');
+    expect(await repository.markDispatchStarted(lease)).toBe(true);
+    await expect(
+      prisma.keHoachAttempt.update({
+        where: { requestId: lease.requestId },
+        data: { dispatchStartedAt: null },
+      }),
+    ).rejects.toThrow(/dispatch marker is immutable/i);
+  });
+
+  it('rolls back all dispatch transition writes when the lease guard rejects the marker', async () => {
+    const planId = await reserveAndTrack();
+    const lease = await claim(planId, 'rollback-marker-worker');
+    await expect(
+      prisma.$transaction(async (tx) => {
+        await tx.$executeRaw`
+          UPDATE ke_hoach
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+          WHERE id = ${planId}::uuid
+        `;
+        await tx.$executeRaw`
+          UPDATE ke_hoach_attempt
+          SET dispatch_started_at = clock_timestamp()
+          WHERE request_id = ${lease.requestId}::uuid
+        `;
+      }),
+    ).rejects.toThrow(/active unexpired lease/i);
+    const plan = await prisma.keHoach.findUniqueOrThrow({
+      where: { id: planId },
+    });
+    const attempt = await prisma.keHoachAttempt.findUniqueOrThrow({
+      where: { requestId: lease.requestId },
+    });
+    expect(plan.leaseExpiresAt!.getTime()).toBeGreaterThan(Date.now());
+    expect(attempt.dispatchStartedAt).toBeNull();
+  });
+
+  it('does not dispatch a second solve after restart while the first HTTP call is ambiguous', async () => {
+    const planId = await reserveAndTrack();
+    let solveRequest!: F5HttpRequest;
+    let resolveSolve!: (value: F5SolveResult) => void;
+    let signalStarted!: () => void;
+    const started = new Promise<void>((resolve) => {
+      signalStarted = resolve;
+    });
+    const solve = jest.fn(
+      (request: F5HttpRequest) =>
+        new Promise<F5SolveResult>((resolve) => {
+          solveRequest = request;
+          resolveSolve = resolve;
+          signalStarted();
+        }),
+    );
+    const config = new ConfigService({
+      PLANNING_WORKER_ENABLED: true,
+      OPTIMIZER_INTEGRATION_VERIFIED: true,
+      PLANNING_WORKER_ID: 'crash-window-worker',
+      PLANNING_WORKER_LEASE_MS: 90_000,
+      PLANNING_WORKER_POLL_INTERVAL_MS: 1_000,
+      PLANNING_SOLVER_TIME_BUDGET_S: 45,
+    });
+    const worker = new PlanningWorker(config, repository, { solve } as never);
+    const firstRun = worker.runOnce();
+    await started;
+    await expireLease(planId);
+    await expect(repository.claimNext('recovery-worker', 60_000)).resolves.toBe(
+      null,
+    );
+    expect(solve).toHaveBeenCalledTimes(1);
+    resolveSolve({
+      requestId: solveRequest.request_id,
+      planId: solveRequest.plan_id,
+      idempotencyKey: solveRequest.idempotency_key,
+      inputSha256: sha256(canonicalize(solveRequest.f5_input)!),
+      contractVersion: 'planning-optimizer-http.v1',
+      inputSchemaVersion: 'f5-offline.1',
+      solverVersion: 'TEST_FIXTURE_ONLY',
+      solveStatus: 'INFEASIBLE',
+      planStatus: 'infeasible',
+      assignments: [],
+      openedTripCosts: [],
+      metrics: null,
+      diagnostics: [],
+    });
+    await firstRun;
+    expect(solve).toHaveBeenCalledTimes(1);
+    expect(
+      await prisma.keHoach.findUniqueOrThrow({ where: { id: planId } }),
+    ).toMatchObject({ status: 'failed', attemptCount: 1 });
   });
 
   it.each([
@@ -530,7 +810,10 @@ describePostgres('PlanningExecutionRepository PostgreSQL integration', () => {
       await prisma.keHoachAttempt.findUniqueOrThrow({
         where: { requestId: oldLease.requestId },
       }),
-    ).toMatchObject({ status: 'abandoned', errorCode: 'LEASE_EXPIRED' });
+    ).toMatchObject({
+      status: 'abandoned',
+      errorCode: 'LEASE_EXPIRED_BEFORE_DISPATCH',
+    });
   });
 
   it('does not reclaim legacy running rows without lease metadata or finalized plans', async () => {
@@ -566,6 +849,7 @@ describePostgres('PlanningExecutionRepository PostgreSQL integration', () => {
     );
     await insertShipmentRows(shipmentIds);
     const lease = await claim(planId, 'worker-a');
+    expect(await repository.markDispatchStarted(lease)).toBe(true);
     const result = feasibleResult(lease, input);
     expect(await repository.finalizeSolverResult(lease, result)).toBe(true);
     expect(await repository.finalizeSolverResult(lease, result)).toBe(false);
@@ -582,6 +866,7 @@ describePostgres('PlanningExecutionRepository PostgreSQL integration', () => {
     const input = reservation();
     const planId = await reserveAndTrack(input);
     const lease = await claim(planId, 'worker-a');
+    expect(await repository.markDispatchStarted(lease)).toBe(true);
     const shipmentId = Object.values(
       input.prepared.snapshot.uuidBindings.shipments,
     )[0];
