@@ -354,14 +354,26 @@ describePostgres('PlanningExecutionRepository PostgreSQL integration', () => {
     expect(claims.some((claim) => claim?.planId === firstPlanId)).toBe(true);
   });
 
-  it('does not redispatch an expired running lease from the queued scanner', async () => {
+  it('does not redispatch an expired dispatched attempt from the queue scanner', async () => {
     const planId = await reserveAndTrack();
     const activeLease = await claim(planId, 'active-worker');
+    expect(await repository.markDispatchStarted(activeLease)).toBe(true);
     await expireLease(planId);
     await expect(
       repository.claimNext('recovery-worker', 60_000),
     ).resolves.toBeNull();
     expect(await repository.renewLease(activeLease, 60_000)).toBe(false);
+    const plan = await prisma.keHoach.findUniqueOrThrow({
+      where: { id: planId },
+    });
+    const attempt = await prisma.keHoachAttempt.findUniqueOrThrow({
+      where: { requestId: activeLease.requestId },
+    });
+    expect(plan).toMatchObject({ status: 'failed', attemptCount: 1 });
+    expect(plan.outputSnapshot).toMatchObject({
+      code: 'EXECUTION_OUTCOME_UNKNOWN',
+    });
+    expect(attempt.dispatchStartedAt).toBeInstanceOf(Date);
   });
 
   it('rejects dispatch after lease expiry without writing a marker', async () => {
