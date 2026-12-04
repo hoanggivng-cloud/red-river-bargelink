@@ -1,0 +1,14 @@
+{
+  "contract_version": "f4.1",
+  "request_id": "f4f4f4f4-0000-4000-8000-000000000008",
+  "status": "ERROR",
+  "code": "UNSUPPORTED_VERSION",
+  "message": "Phiên bản contract không được hỗ trợ.",
+  "missing_inputs": [],
+  "details": {
+    "received_version": "f9.9",
+    "supported_versions": [
+      "f4.1"
+    ]
+  }
+}
