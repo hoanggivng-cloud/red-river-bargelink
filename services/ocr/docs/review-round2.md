@@ -9,7 +9,7 @@ Máy đo: Windows 11, CPU 10 nhân/12 luồng 1,3 GHz, Python 3.13.3; paddleocr 
 | 1 Tốc độ | cold/warm; PDF ≤1 s; ảnh/scan p95 ≤10 s; nguyên nhân 671 s | Đạt |
 | 2 Độ chính xác | container ≥95% trên ảnh/scan; bảng loại × trường | Đạt trên synthetic |
 | 3 Đọc sai đúng check digit | đối chiếu kế hoạch; giờ luôn cần người; có test | Đạt |
-| 4 Docker + 3.11 | CI build image, smoke 5 phiếu, ghim version | **Đã viết; CI chưa chạy** (cần push) |
+| 4 Docker + 3.11 | CI build image, smoke 5 phiếu, ghim version | Đạt: CI xanh trên PR #30 |
 | 5 Bảo vệ dữ liệu | chỉ lưu ảnh đã che; có test | Đạt (xem giới hạn) |
 | 6 Tích hợp | config, enum, adapter, ngưỡng PLACEHOLDER | Đạt |
 
@@ -71,7 +71,7 @@ Bảng loại đầu vào × trường: mục "Accuracy by input type and field"
 - `Dockerfile` mặc định Python 3.11, chép `config/` và `fixtures/`, tải model lúc build.
 - Workflow `.github/workflows/ocr-docker.yml`: build `INSTALL_OCR=true`, chạy container, `scripts/smoke_test.py` 5 phiếu và in thời gian.
 - Đã kiểm trên máy dev: bộ ghim trên Python 3.11.18 → 343 test qua; smoke test với service cục bộ qua.
-- **Chưa kiểm:** image Docker (máy không có Docker). Tiêu chí "CI xanh" chỉ đạt khi workflow chạy sau khi push.
+- **CI trên PR #30 xanh** (run 47290399723): build image Python 3.11 với `INSTALL_OCR=true` và smoke test 5 phiếu. Log trên runner GitHub: service healthy sau 2,0 s; PDF chữ 0,02–0,03 s; PDF scan 2,63 s; ảnh 2,77 s; `smoke test OK`. Máy dev không có Docker nên image chỉ được kiểm trên CI.
 
 ## 5. Bảo vệ dữ liệu
 
@@ -92,4 +92,4 @@ Bảng loại đầu vào × trường: mục "Accuracy by input type and field"
 
 ## Còn mở
 
-CI Docker (sau khi push) · TV5 duyệt contract 0.3 và ánh xạ `data_status` với enum DB `data_label` · file node chính thức (TV1/TV2) · API danh sách kế hoạch (TV1) · EIR thật · NestJS/UI.
+TV5 duyệt contract 0.3 và ánh xạ `data_status` với enum DB `data_label` · file node chính thức (TV1/TV2) · API danh sách kế hoạch (TV1) · EIR thật · NestJS/UI.
