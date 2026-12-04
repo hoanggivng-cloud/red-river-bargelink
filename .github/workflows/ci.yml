@@ -197,9 +197,12 @@ jobs:
           END $$;
           SQL
       - name: Run PostgreSQL planning execution integration tests
+        env:
+          PLANNING_RESEARCH_E2E_REQUIRED: "1"
         run: >-
           npm test -- --runTestsByPath
           src/plans/planning-execution.repository.integration.spec.ts
+          src/plans/planning-research-e2e.integration.spec.ts
           --runInBand
 
   backend:
