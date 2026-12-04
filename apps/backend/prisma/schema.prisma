@@ -272,6 +272,7 @@ model KeHoachAttempt {
   workerId             String            @map("worker_id") @db.VarChar(128)
   status               PlanAttemptStatus @default(running) @map("trang_thai")
   leaseExpiresAt       DateTime          @map("lease_expires_at") @db.Timestamptz(6)
+  dispatchStartedAt    DateTime?         @map("dispatch_started_at") @db.Timestamptz(6)
   startedAt            DateTime          @default(now()) @map("bat_dau_luc") @db.Timestamptz(6)
   finishedAt           DateTime?         @map("ket_thuc_luc") @db.Timestamptz(6)
   errorCode            String?           @map("ma_loi") @db.VarChar(80)

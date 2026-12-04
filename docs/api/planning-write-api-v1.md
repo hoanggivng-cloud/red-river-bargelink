@@ -44,7 +44,7 @@ Giới hạn rõ: caller cung cấp records đã đọc/đối chiếu và `F5Bo
 5. Backend kiểm tra response độc lập. Transaction ngắn khác ghi output snapshot, allocations hợp lệ và trạng thái cuối cùng nguyên tử; khi lỗi không để allocations dở dang.
 6. Client theo dõi qua các GET hiện có.
 
-**Durability:** HTTP `202 Accepted` tự nó không bảo đảm xử lý nền bền vững. Durable foundation đã có reservation, metadata queue/lease/attempt, claim/recovery và conditional finalization trong PostgreSQL; chưa có public POST, worker polling, outbox, dispatch hoặc lịch vận hành. Chỉ expose `202` sau khi các phần đó được triển khai và kiểm thử.
+**Durability:** HTTP `202 Accepted` tự nó không bảo đảm xử lý nền bền vững. PostgreSQL hiện có reservation, attempt/lease, dispatch marker, safe recovery và conditional finalization; worker nội bộ đã có nhưng mặc định tắt. Chưa có public POST hoặc durable outbox/dispatch API. Chỉ expose `202` sau khi Python interoperability, auth/idempotency ownership và operational gates được duyệt, triển khai và kiểm thử.
 
 ### 3.2 Responsibility matrix
 
@@ -174,7 +174,7 @@ Không hỗ trợ hủy v1 vì `PlanStatus` không có `cancelled` và chưa có
 
 ### 5.3 Khôi phục
 
-Future worker phải tìm plan `queued` chưa claim và `running` có lease hết hạn. Repository claim/recovery hiện dùng compare-and-set để chỉ một worker sở hữu attempt. Plan `running` legacy không có lease metadata không được tự reclaim; cần manual reconciliation. Worker scanner/loop chưa triển khai.
+`PlanningWorker` poll qua `claimNext` với `FOR UPDATE SKIP LOCKED` và conditional update. Plan `running` hết lease chỉ được reclaim nếu attempt hiện tại có `dispatch_started_at IS NULL`; attempt có marker bị kết thúc `failed` kèm `EXECUTION_OUTCOME_UNKNOWN`, không gửi lại F5. Legacy `running` không có lease cũng được ghi ambiguity diagnostic và không redispatch. `PLANNING_WORKER_ENABLED=false` mặc định và phải bật tường minh cùng cờ operator `OPTIMIZER_INTEGRATION_VERIFIED=true`; cờ này không thay thế kiểm chứng Python thật.
 
 ## 6. Lựa chọn dữ liệu và snapshot
 
@@ -265,7 +265,7 @@ Không persist allocations dở dang. `infeasible`/`timed_out`/`failed` chỉ l�
 
 Backend sở hữu idempotency reservation ở repository foundation: key được lưu dạng SHA-256 theo scope, fingerprint canonical được so sau unique conflict; cùng key/fingerprint replay plan cũ, cùng key/fingerprint khác trả conflict. Scope hiện do caller cung cấp vì auth/owner model chưa có. Public POST vẫn chưa tồn tại; retention và response replay policy cần chốt trước expose API.
 
-Migration `20261203000000_planning_durable_execution_v1` bổ sung idempotency/lease metadata, attempt history, correlation IDs và snapshot hash/trigger. Chi tiết invariant, rollout và rollback ở `docs/api/planning-execution-durable-v1.md`. Repository dùng DB uniqueness/CAS và transaction ngắn, không dùng in-memory map. Lease claim, renew và finalization dùng `clock_timestamp()` của PostgreSQL làm nguồn thời gian; caller chỉ truyền duration khi claim/renew, không truyền thời điểm có thể làm lùi expiry. Đây không tạo exactly-once solver execution; durable dispatch/worker chưa có.
+Migration `20261203000000_planning_durable_execution_v1` và `20261204000000_planning_dispatch_safety_v1` bổ sung idempotency/lease metadata, attempt history, dispatch marker, correlation IDs và snapshot hash/trigger. Chi tiết invariant, rollout và recovery ở `docs/api/planning-execution-durable-v1.md`. Repository dùng DB uniqueness/CAS và transaction ngắn, không dùng in-memory map. Lease claim, renewal, dispatch gate và finalization dùng `clock_timestamp()` của PostgreSQL. Đây không tạo exactly-once solver execution; HTTP/Python compatibility vẫn pending.
 
 Migration foundation dùng `idempotencyScope VARCHAR(128)`, digest key/fingerprint, `leaseOwner VARCHAR(128)`, `leaseExpiresAt`, `activeRequestId`, `attemptCount`, `finalizedAt`, snapshot SHA-256 và `KeHoachAttempt`. Scope chưa gắn principal/tenant; không tuyên bố cô lập caller. Reservation dùng unique scope+key digest; claim/finalize dùng conditional update và transaction. Xem bảng invariant ở `docs/api/planning-execution-durable-v1.md`. Key retention vẫn cần policy trước public API.
 
@@ -290,7 +290,7 @@ Migration foundation dùng `idempotencyScope VARCHAR(128)`, digest key/fingerpri
 
 | Giới hạn thực tế | Tác động | Hướng tối thiểu |
 |---|---|---|
-| Có idempotency reservation, lease và attempt foundation nhưng chưa có worker loop/outbox | Chưa có dispatch/restart orchestration vận hành được | Thêm worker polling, lease renew/recovery policy và giám sát; không expose POST trước. |
+| Có worker nội bộ và safe dispatch recovery, nhưng chưa có public POST/outbox | Chưa xác minh Python interoperability, ownership scope và vận hành production | Hoàn tất các deployment gates, rồi mới expose durable acceptance API. |
 | `PlanStatus` không có `cancelled`/`retrying` | Không biểu diễn cancel/retry riêng | Không hỗ trợ cancel; retry tạo plan mới; xác nhận policy. |
 | JSONB không enforce shape; trigger khóa snapshot/hash sau insert | Shape cần application validation; DB không tự kiểm digest với JSON | Versioned validator + JCS hash verification ở Backend; trigger ngăn mutation. |
 | VND scale 0 không chứa fractional expected cost | Typed totals có thể không biểu diễn chính xác | Snapshot giữ rational; chốt nullable-vs-schema extension và rounding trước. |
@@ -331,7 +331,7 @@ Validation message nêu field/path, không lộ SQL, stack trace hoặc dữ li�
 
 1. **PR A — Contract/decision approval:** xác nhận public Planning DTO/lifecycle/auth và data projection; không thay đổi D1–D14.
 2. **PR B — Durable execution foundation:** review migration, idempotency reservation, claim/lease/recovery/finalization và PostgreSQL concurrency tests; code nền và test DB cục bộ đã có.
-3. **PR C — Public durable acceptance + worker:** DTO/auth/replay semantics, worker loop, lease renewal/recovery policy và monitoring; chỉ sau khi operational policy được duyệt.
+3. **PR C — Public durable acceptance:** DTO/auth/replay semantics, monitoring và policy vận hành; worker v1 đã có nhưng chỉ bật sau integration gates.
 4. **PR D — Python interoperability:** implement/verify Python endpoint theo accepted TV5 HTTP baseline; kiểm request/response/errors/mTLS/timeout với contract tests.
 5. **PR E — Result validation/persistence:** validate assignments, numeric/provenance, atomic snapshot+allocation; E2E timeout/retry/concurrency/rollback.
 
