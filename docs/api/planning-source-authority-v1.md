@@ -1,42 +1,28 @@
 # Planning Source Authority v1
 
-**Status: TV5 Backend foundation — review draft.** This document and verifier do not approve a research package, production source, tariff conversion, or Planning POST. No endpoint or database write is introduced.
+## 1. Approved BASE research input
 
-## 1. What the pinned artifacts prove
+The internal entry point `prepareBaseResearchRun(repositoryRoot, selection)` in `apps/backend/src/plans/planning-research-base.ts` accepts `usage=research` and scenario `TV1_BASE_CONTROL_APPROVED_20261124`. The source directory is `data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/`. Its decision `USER_TV1_TV2_BASE_RESEARCH_SIGNOFF_20261124` covers synthetic cost, risk and emissions comparison. The run records `PASS_RESEARCH_ONLY`, `logistics_ready=false` and `milp_executed=false`. The historical `tv1-scenario-signoff-v1-2026-11-24/field_audit.csv` describes the distinct scenario `TV1_BASE_REVIEW_20261124`.
 
-The current BASE package is useful as a schema and reproducibility fixture, but it is not a currently authorized source package for a Backend reservation:
+Backend pins the run manifest SHA-256 `fc3e23a7981204816446db86a5fdba9edbfab9cc157a3c24616e2ccaa5a8f15a`. It reads the 27 files listed in that manifest and the 12 source files in `decision_source_lock.json`. Two source files come from verified members of `data/research/provenance-recovery-v1-2026-11-24/recovered_originals.zip`. The package lock is the canonical map of paths to the verified file digests. The adapter retains both original source locks as evidence.
 
-- `research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/manifest.json` records `research_approved=true`, `logistics_ready=false`, and `milp_executed=false`. Its `f5_input.json` hash is `0afcf30a84cb44aabe048ed3e40180d52b29c654d2640e6e280c0433c364a524`; the run source-lock hash is `28ba703d7631be78b2f29937211b36617201639af71682d7e6cc4f03b8628a`.
-- The same run's `decision.json` says `APPROVED_RESEARCH_ONLY`, decision `USER_TV1_TV2_BASE_RESEARCH_SIGNOFF_20261124`, and scope `BASE_CONTROL_SYNTHETIC_COST_RISK_EMISSIONS_COMPARISON_NOT_OPERATIONAL`.
-- The later `tv1-scenario-signoff-v1-2026-11-24/manifest.json` says `research_approved=false`; `signoff.csv` marks `EXPORT_SIGNOFF` as `BLOCKED`; and its report concludes export is blocked pending an owner decision. Its audit says `logistics_ready=false` and does not claim a MILP run.
-- `tv1-scenario-signoff-v1-2026-11-24/field_audit.csv` lists all 53 F5 paths as schema `PASS`, but approval `PROPOSED_NOT_SIGNED`.
+For each F5 path the adapter checks `tv1_parameters.approved.csv` against the exported values, including order and empty arrays. Field bindings identify those approved CSV rows. Source Authority units describe the target F5 field (e.g. the model cap is kgCO₂e for the plan). Identity conversion copies the approved number. Preparation also retains the six original trip bindings, scenario versions, prechecks and package digest in its immutable snapshot.
 
-These artifacts are not silently reconciled. The run's conditional research decision remains evidence of a prior synthetic scope; the later signoff blocks a currently exported configuration. The new verifier therefore requires a separate server-owned trust anchor matching exact scenario/version, manifest/source-lock/approval digests and field-evidence digest. No trust anchor for the real BASE package is supplied by this Backend change.
-
-### Evidence classification
-
-| Evidence | Present and machine-checkable | Documented, not machine-authoritative | Missing or unapproved |
-|---|---|---|---|
-| F5 input and schema | `f5-offline.1` schema, pinned `f5_input.json`, JCS/file hashes, fixed seed, structure and exact integer types | Source catalog, field audit and cost reconciliation describe sources/assumptions | Current approval to export/use the combined source package is blocked; no operational readiness or solver execution |
-| Provenance | Run, dataset, source-lock, signoff and approval artifact files with hashes | Some bindings identify dataset/field/target/conversion and scenario versions | Field audit is unsigned; latest signoff has `research_approved=false`; several numeric values are conditional research assumptions |
-| Prechecks | Road/ICD/gross checks are recorded in `validation.json` and `tv1_input.approved.json` | Their scope and assumptions are described in reports | Evidence is for this frozen synthetic input only; it is not recalculated from current PostgreSQL rows |
-| DB binding | Prisma has UUID primary keys, codes, labels, source names/URLs/timestamps and relational links | Test fixture builds explicit UUID ↔ external-ID bindings | No production source-binding or research-approval records; fixture UUIDs are test IDs |
-
-The hashes above identify files; a matching hash proves byte identity only. It does not prove source truth, approval authority, logistics readiness, or commercial applicability.
+The caller supplies the Planning request, capture time and explicit shipment/trip bindings. `baseResearchUuid(kind, externalId)` gives the deterministic UUID for this isolated research scenario. Preparation checks the selected IDs and constraints. Reservation stores the snapshot without requiring shipment/trip foreign keys. Persisting allocations would require matching domain rows, including a reviewed value for the mandatory trip season. The CAPACITY source lists season as unknown.
 
 ## 2. Coverage matrix for all `f5-offline.1` paths
 
-`READY` below means the schema/field format is implemented or a direct domain field exists; it does not mean current rows are approved or present. `MISSING` means no authoritative Backend source/mapping exists. `UNAPPROVED` means data exists in a research artifact but its current use/export or semantics lacks approval. The latest field audit is `PROPOSED_NOT_SIGNED` for every row below.
+All 53 paths are covered by the approved parameters for this single research run. Availability in the matrix below refers to source semantics for operational projection.
 
 | F5 field path(s) | Current source or derivation | Unit / precision | Provenance, approval and validation | Availability / owner |
 |---|---|---|---|---|
 | `contract_version` | Constant from F5 schema | Version string | Must equal `f5-offline.1`; schema validator enforces | READY for schema / TV1 |
-| `scenario_id` | BASE `decision.json`, run manifest | Identifier string | Must match package, approval and input; latest export signoff conflicts/blocks | UNAPPROVED / TV1 + TV2 |
-| `data_status` | F5 schema requires literal `synthetic` | Enum string | Synthetic label is not approval; production/real rows must not be relabeled | READY for schema; UNAPPROVED package / TV1 |
+| `scenario_id` | BASE `decision.json`, run manifest | Identifier string | Must match package, approval and input; BASE approval is scenario-specific | UNAPPROVED / TV1 + TV2 |
+| `data_status` | F5 schema requires literal `synthetic` | Enum string | Synthetic label is not approval; production/real rows must not be relabeled | READY for schema; operational package UNAPPROVED / TV1 |
 | `generation_method` | BASE preparation/decision artifact | Description string | Must identify the synthetic method and scope; not a source of numeric authority | UNAPPROVED / TV1 |
-| `seed` | BASE run and approved parameter artifact | Integer `0..2,147,483,647` | Exact integer; no coercion/rounding | Value present, export UNAPPROVED / TV1 |
+| `seed` | BASE run and approved parameter artifact | Integer `0..2,147,483,647` | Exact integer; no coercion/rounding | Value present, operational use UNAPPROVED / TV1 |
 | `model.status`, `model.reason` | F5 schema plus scenario decision | Literal `synthetic`; text | `status` must match root; reason must retain limitations, not imply operations | READY for schema; reason/approval UNAPPROVED / TV1 |
-| `model.industrial_parks[]`, `model.icd`, `model.terminal` | Identity/routing artifacts; possible DB `DiemNut.code` bindings | External IDs | Requires explicit role/scope mapping; names are not join keys; research approval unresolved | UNAPPROVED; runtime UUID mapping MISSING / TV2 + TV5 |
+| `model.industrial_parks[]`, `model.icd`, `model.terminal` | Identity/routing artifacts; possible DB `DiemNut.code` bindings | External IDs | Requires explicit role/scope mapping; names are not join keys; operational mapping unresolved | UNAPPROVED; runtime UUID mapping MISSING / TV2 + TV5 |
 | `model.beta_bps` | BASE parameter artifact | Integer basis points `0..10000` | Exact bps; risk policy is a synthetic stress heuristic, not calibrated probability | UNAPPROVED / TV1 |
 | `model.max_chartered_trips` | BASE parameter/candidate trips | Non-negative integer trips | Exact integer; charter semantics and `null` mapping need approved rule | UNAPPROVED / TV1 |
 | `model.emission_cap_kgco2e` | BASE synthetic emissions scenario | Integer kgCO2e | Exact integer; not GLEC/ISO operational inventory; no rounding | UNAPPROVED / TV1 |
@@ -64,7 +50,7 @@ The hashes above identify files; a matching hash proves byte identity only. It d
 | `road_costs[].components[].code`, `multimodal_costs[].components[].code`, `trip_costs[].components[].code` | Research cost ledgers or approved DB tariff component mapping | Non-empty component code | Unique within alternative; code must bind to source evidence, not be fabricated | Artifact codes exist; operational mapping MISSING / TV2 + TV5 |
 | `road_costs[].components[].amount_vnd`, `multimodal_costs[].components[].amount_vnd`, `trip_costs[].components[].amount_vnd` | Research reconciliation/cost artifacts; candidate DB `BieuPhi.amountVnd` | Exact integer VND | Sum must match coefficient; `per_teu` conversion, coverage, bundles, VAT treatment and fixed-trip attribution are not inferred | Values present in synthetic run; operational authority UNAPPROVED / TV1 + TV2 |
 
-Repeated field paths above enumerate the 53 entries in `field_audit.csv`. The research package includes source catalogs, cost audits and pair audits, but those artifacts currently identify proposed values and assumptions; they do not furnish a signed per-field approval. `data_contract/source_field_mapping.csv` is research mapping guidance, not a DB migration or automatic export rule (`automatic_export=false`).
+The approved BASE run retains 176 cost reconciliation events and 394 numeric assumptions. Source applicability and booking availability require separate operational evidence.
 
 ## 3. Versioned research source package contract
 
@@ -85,7 +71,7 @@ Raw artifact hashes use exact UTF-8 bytes. F5 input and package hashes use JCS b
 
 The verifier reuses `validateF5InputBoundary` for actual `f5-offline.1` structure, integer/bps limits, whole-shipment/container math, required pair/cost structure, provenance, prechecks and UUID bindings. It rejects missing field evidence, unknown targets, unknown/duplicate bindings, hash mismatch, unapproved conversion, missing approval, precision/unit mismatch, or package/precheck/input mismatch. It never constructs or repairs an input and never performs DB or solver operations.
 
-Test approvals in `planning-source-authority.spec.ts` are explicitly `TEST_ONLY`; they test the verifier mechanics, not BASE approval or acceptance of production data. No production or BASE trust entry is installed.
+Test approvals in `planning-source-authority.spec.ts` are explicitly `TEST_ONLY`; they test the verifier mechanics, not BASE approval or acceptance of production data. The BASE adapter supplies its own pinned research-only entry.
 
 ## 4. PostgreSQL projection and transaction strategy
 
@@ -130,7 +116,7 @@ Repository inspection found no auth guard, JWT/OIDC principal, user/tenant model
 
 | Owner | Concrete decision/evidence needed |
 |---|---|
-| TV1 | Approve one versioned F5 research source-package/field-evidence mapping; define cost component semantics, `per_teu` conversion, fixed trip cost, expected penalty, p-bps, emissions, hours, mixed-size support and exact precision/conversion IDs. Resolve the current BASE signoff conflict. |
+| TV1 | Approve one versioned F5 research source-package/field-evidence mapping; define cost component semantics, `per_teu` conversion, fixed trip cost, expected penalty, p-bps, emissions, hours, mixed-size support and exact precision/conversion IDs. Scope future scenarios separately from the approved BASE run. |
 | TV2 | Publish the signed source/assumption mapping and row keys for every F5 path; state which source rows are real/estimated/synthetic and refresh/version policy; approve any dataset package export. |
 | Backend | Provide source projector reads from actual DB, explicit DB UUID ↔ F5 ID bindings, exact source hashes, and same-transaction reservation entry point. Do not trust request-supplied cost/provenance. |
 | Security/Technical Lead | Establish authentication and principal/tenant ownership so the idempotency scope and GET access are caller-bound; define research-only route access and deployment gate. |

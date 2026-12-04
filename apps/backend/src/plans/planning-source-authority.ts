@@ -199,7 +199,7 @@ function sourceLockDigestEntries(
   return entries;
 }
 
-function expectedFieldUnit(target: string): string | null {
+export function expectedFieldUnit(target: string): string | null {
   if (/beta_bps$|p_bps$/.test(target)) return 'basis_point';
   if (
     /truck_vnd_per_container$|penalty_vnd_per_container$|multimodal_vnd_per_container$/.test(
@@ -220,7 +220,7 @@ function expectedFieldUnit(target: string): string | null {
   return null;
 }
 
-function expectedPrecision(target: string): string {
+export function expectedPrecision(target: string): string {
   if (target === 'seed') return 'exact-integer';
   if (/\.ready_at$|\.cutoff_at$|\.departure_at$|\.arrival_at$/.test(target))
     return 'exact-UTC';

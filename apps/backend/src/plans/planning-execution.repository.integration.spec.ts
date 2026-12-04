@@ -18,6 +18,11 @@ import {
   type PlanningPreparationResult,
 } from './planning-preparation';
 import { preparedPlanningSnapshot } from './planning-preparation.test-fixture';
+import { prepareBaseResearchRun } from './planning-research-base';
+import {
+  researchRoot,
+  researchSelection,
+} from './planning-research-base.test-fixture';
 import { PlanningWorker } from './planning.worker';
 
 const databaseUrl = process.env.PLANNING_DURABLE_TEST_DATABASE_URL;
@@ -302,6 +307,27 @@ describePostgres('PlanningExecutionRepository PostgreSQL integration', () => {
         ON CONFLICT (id) DO NOTHING
       `;
   }
+
+  it('reserves and replays the verified BASE research snapshot in the isolated database', async () => {
+    const { prepared } = await prepareBaseResearchRun(
+      researchRoot,
+      researchSelection(),
+    );
+    const input = {
+      prepared,
+      idempotencyKey: randomUUID(),
+      idempotencyScope: 'planning-durable-integration-test',
+    };
+    const planId = await reserveAndTrack(input);
+    const replay = await repository.reserve(input);
+    expect(replay).toMatchObject({ planId, kind: 'replay' });
+    const stored = await prisma.keHoach.findUniqueOrThrow({
+      where: { id: planId },
+    });
+    expect(stored.inputSnapshot).toEqual(prepared.snapshot);
+    expect(stored.inputSnapshotSha256).toBe(prepared.snapshotSha256);
+    expect(stored.attemptCount).toBe(0);
+  });
 
   it('accepts a valid snapshot produced by Planning Preparation', async () => {
     const input = reservation();
