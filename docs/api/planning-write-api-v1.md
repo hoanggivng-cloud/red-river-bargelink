@@ -33,6 +33,14 @@ Request fingerprint JCS được tính từ request đã chuẩn hóa: UUID ship
 
 Giới hạn rõ: caller cung cấp records đã đọc/đối chiếu và `F5BoundaryContext`; validator xác minh cấu trúc/source lock/source binding/scenario scope/precheck coverage nhưng chưa đối chiếu từng giá trị số với source ledger. Mọi nguồn/cost/precheck phải được ghép với hàng nguồn có thẩm quyền trước khi gọi preparation; nếu không đủ binding thì chưa đủ điều kiện gọi public POST.
 
+### 2.2 Source authority foundation
+
+`docs/api/planning-source-authority-v1.md` và `planning-source-authority.ts` bổ sung hợp đồng gói chứng cứ `planning-research-source-package.v1` cùng verifier thuần, fail-closed. Verifier yêu cầu trust anchor do server quản lý, hash nội dung nguồn và JCS, lineage cho từng trường F5, UUID/external-ID bindings, approval evidence và prechecks gắn với đúng F5 input. Test evidence chỉ kiểm tra cơ chế; không cài trust anchor cho BASE và không tạo dữ liệu vận hành.
+
+Các artifact BASE hiện có không đủ căn cứ để tạo reservation Backend: run manifest ghi `research_approved=true` nhưng `logistics_ready=false`; signoff sau đó ghi `research_approved=false`, `EXPORT_SIGNOFF=BLOCKED`, còn field audit là `PROPOSED_NOT_SIGNED`. `APPROVED_RESEARCH_ONLY` vì vậy không phải chấp thuận export hiện tại, nguồn vận hành hay HTTP integration. Prisma hiện chưa có authoritative values/bindings cho một số F5 costs, risk/emissions, hours, pairs và prechecks; `BieuPhi.per_teu` không được tự đổi sang cost/container. Xem coverage matrix và blockers trong source authority contract.
+
+Do chưa có auth principal/tenant trong Backend, chưa thể xác định idempotency scope an toàn; không được dùng scope global. Planning POST tiếp tục **gated/NOT READY** cho tới khi có source approval được tin cậy, projector dữ liệu có thẩm quyền, auth ownership và các gate worker/Optimizer đã xác minh.
+
 ## 3. Kiến trúc đề xuất
 
 ### 3.1 Luồng xử lý
