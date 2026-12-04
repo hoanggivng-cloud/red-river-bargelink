@@ -280,6 +280,28 @@ function makeError(
 }
 
 describe('F5 HTTP adapter v1', () => {
+  it.each([
+    [404, JSON.stringify({ detail: 'Not Found' })],
+    [422, JSON.stringify({ detail: [{ msg: 'Field required' }] })],
+    [500, 'Internal Server Error'],
+    [200, JSON.stringify({ status: 'ok' })],
+  ])(
+    'rejects a framework/default response (HTTP %s) without retry or fabricated results',
+    async (statusCode, body) => {
+      // Protocol fixtures only; these are not observed Python solve responses.
+      const input = fixtureInput();
+      const before = structuredClone(input);
+      const transport = new ControlledTransport();
+      transport.replies.push({ statusCode, headers: {}, body });
+
+      await expect(
+        createAdapter(transport).solve(input),
+      ).rejects.toBeInstanceOf(F5InvalidResponseError);
+      expect(transport.calls).toHaveLength(1);
+      expect(input).toEqual(before);
+    },
+  );
+
   it('sends the strict envelope and pinned f5-offline.1 input with a verified JCS digest', async () => {
     const input = fixtureInput();
     const transport = new ControlledTransport();
@@ -297,6 +319,10 @@ describe('F5 HTTP adapter v1', () => {
     });
     expect(sent.input_sha256).toBe(
       createHash('sha256').update(canonical).digest('hex'),
+    );
+    // Pinned BASE interoperability vector: JCS payload hash, not raw file hash.
+    expect(sent.input_sha256).toBe(
+      '090ff43bc98f7feb8903035f46f37ed62e48d37d41c53414bb1350c25721c036',
     );
     expect(result.planStatus).toBe('succeeded');
     expect(result.assignments).toHaveLength(
