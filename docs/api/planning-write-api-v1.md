@@ -29,7 +29,7 @@ Phạm vi không gồm chỉnh sửa phân bổ thủ công, sửa/xóa snapshot
 
 `apps/backend/src/plans/planning-preparation.ts` cung cấp pure preparation nội bộ, không phải DTO/controller HTTP. Nó kiểm request `cheapest`, UUID và tập ID đã đối chiếu với mapper input; chuyển risk beta, emission cap và seed chính xác; gọi F5 Input Mapper + Boundary Validator; tạo snapshot `planning-input-snapshot.v1` canonical JCS, SHA-256 và deep-freeze. Chỉ research synthetic có `APPROVED_RESEARCH_ONLY`, source lineage, UUID bindings và prechecks hợp lệ mới qua được. Lớp này không đọc PostgreSQL, không gửi Optimizer và không tạo queued plan.
 
-Request fingerprint JCS được tính từ request đã chuẩn hóa: UUID shipment/trip đã sort, objective, beta chuẩn hóa 4 chữ số, emission cap integer, charter limit, seed và `basedOnPlanId=null`. Fingerprint không gồm timestamp hoặc dữ liệu server-side; snapshot hash riêng bao gồm toàn snapshot và lineage. `comparePlanningRequestFingerprints` chỉ phân loại `REPLAY_EXISTING`/`CONFLICT`; nó không giữ key, không tìm plan cũ và không bảo đảm duplicate/concurrent request trong PostgreSQL. `Idempotency-Key` thuộc Backend/public boundary; không chuyển key đó sang Python như một cam kết dedupe.
+Request fingerprint JCS được tính từ request đã chuẩn hóa: UUID shipment/trip đã sort, objective, beta chuẩn hóa 4 chữ số, emission cap integer, charter limit, seed, window UTC canonical đến millisecond và `basedOnPlanId=null`. Fingerprint không gồm timestamp capture hoặc dữ liệu server-side; mọi field persisted từ request đều phải được buộc vào fingerprint/snapshot. Snapshot hash riêng bao gồm toàn snapshot và lineage. Durable repository chỉ nhận `PlanningPreparationResult`; trước insert, nó xác minh cấu trúc/hash JCS, chạy lại F5 Boundary Validator với research approval/source lineage/prechecks/UUID bindings, và đối chiếu numeric constraints. `comparePlanningRequestFingerprints` là helper thuần; durable repository mới thực hiện unique reservation/replay/conflict trong PostgreSQL. `Idempotency-Key` thuộc Backend/public boundary; không chuyển key đó sang Python như một cam kết dedupe.
 
 Giới hạn rõ: caller cung cấp records đã đọc/đối chiếu và `F5BoundaryContext`; validator xác minh cấu trúc/source lock/source binding/scenario scope/precheck coverage nhưng chưa đối chiếu từng giá trị số với source ledger. Mọi nguồn/cost/precheck phải được ghép với hàng nguồn có thẩm quyền trước khi gọi preparation; nếu không đủ binding thì chưa đủ điều kiện gọi public POST.
 
@@ -44,7 +44,7 @@ Giới hạn rõ: caller cung cấp records đã đọc/đối chiếu và `F5Bo
 5. Backend kiểm tra response độc lập. Transaction ngắn khác ghi output snapshot, allocations hợp lệ và trạng thái cuối cùng nguyên tử; khi lỗi không để allocations dở dang.
 6. Client theo dõi qua các GET hiện có.
 
-**Durability:** HTTP `202 Accepted` tự nó không bảo đảm xử lý nền bền vững. Cần durable queue/outbox hoặc dùng hàng `ke_hoach` trạng thái `queued` làm durable work queue với worker polling, claim nguyên tử, lease và khôi phục worker. Đề xuất tối thiểu là PostgreSQL-backed queue dùng `ke_hoach`, nhưng cần bổ sung metadata lease/attempt (§9). Không giữ transaction mở trong lúc chờ solver.
+**Durability:** HTTP `202 Accepted` tự nó không bảo đảm xử lý nền bền vững. Durable foundation đã có reservation, metadata queue/lease/attempt, claim/recovery và conditional finalization trong PostgreSQL; chưa có public POST, worker polling, outbox, dispatch hoặc lịch vận hành. Chỉ expose `202` sau khi các phần đó được triển khai và kiểm thử.
 
 ### 3.2 Responsibility matrix
 
@@ -174,7 +174,7 @@ Không hỗ trợ hủy v1 vì `PlanStatus` không có `cancelled` và chưa có
 
 ### 5.3 Khôi phục
 
-Worker khởi động lại tìm plan `queued` chưa claim và plan `running` có lease hết hạn. Claim/finalize bằng compare-and-set để chỉ một worker sở hữu attempt. Không có metadata lease/attempt thì không thể phân biệt worker chết với solver còn chạy chỉ dựa trên `status=running`; đây là blocker schema cho recovery an toàn.
+Future worker phải tìm plan `queued` chưa claim và `running` có lease hết hạn. Repository claim/recovery hiện dùng compare-and-set để chỉ một worker sở hữu attempt. Plan `running` legacy không có lease metadata không được tự reclaim; cần manual reconciliation. Worker scanner/loop chưa triển khai.
 
 ## 6. Lựa chọn dữ liệu và snapshot
 
@@ -215,7 +215,7 @@ Các số gửi vào schema này phải là integer chính xác, không âm khi 
 
 Ba giá trị `beta_bps`, `max_chartered_trips`, `emission_cap_kgco2e` đều bắt buộc ở F5. Vì vậy request thiếu/null `maxCharteredTrips` hoặc `emissionLimitKg` không được tự đổi thành `0`, “unbounded” hay một default khác; projection phải từ chối cho đến khi có giá trị và semantics được duyệt. Seed cũng bắt buộc trong F5: nếu public request bỏ seed, chỉ dùng seed do Backend sinh theo policy đã duyệt, ghi lại trong snapshot và kiểm giới hạn trước khi tạo payload.
 
-JSONB không enforce shape; cần versioned DTO/schema validator. Decimal/BigInt là chuỗi, timestamp UTC ISO-8601. Sort theo UUID để canonical hash ổn định. Sau tạo, snapshot không sửa; hiện DB không có trigger ngăn update nên đây là invariant ở service layer.
+JSONB không enforce shape; cần versioned DTO/schema validator. Decimal/BigInt là chuỗi, timestamp UTC ISO-8601. Sort theo UUID để canonical hash ổn định. Migration `20261203000000_planning_durable_execution_v1` thêm snapshot SHA-256 và trigger cấm sửa input snapshot/hash sau insert. Backend tính/kiểm hash RFC 8785 JCS; DB kiểm hash syntax và immutability, không tự băm JSON.
 
 ### 6.4 Output snapshot (PROPOSED)
 
@@ -263,11 +263,11 @@ Không persist allocations dở dang. `infeasible`/`timed_out`/`failed` chỉ l�
 
 ### 8.3 Idempotency và concurrent worker
 
-Backend sẽ sở hữu `Idempotency-Key` tại public boundary. Khi có persistence: key trong cùng scope + cùng fingerprint phải trả lại plan/snapshot đã tạo; cùng key + fingerprint khác phải trả conflict; concurrent create phải bị unique constraint chặn rồi đọc/so fingerprint của winner. Scope hiện chưa thể gắn user/tenant vì auth/owner model chưa có. Cho tới khi scope, retention và response replay policy được chốt, foundation chỉ tính/so fingerprint thuần; không ghi key, không có in-memory map và không nhận POST.
+Backend sở hữu idempotency reservation ở repository foundation: key được lưu dạng SHA-256 theo scope, fingerprint canonical được so sau unique conflict; cùng key/fingerprint replay plan cũ, cùng key/fingerprint khác trả conflict. Scope hiện do caller cung cấp vì auth/owner model chưa có. Public POST vẫn chưa tồn tại; retention và response replay policy cần chốt trước expose API.
 
-Schema hiện không có idempotency key/hash, lease owner/expiry, attempt count hoặc optimizer request ID unique. Migration tối thiểu cần: (1) key digest + canonical request fingerprint + idempotency scope và unique `(scope, keyDigest)` cùng FK tới plan; (2) worker lease owner, lease expiry, attempt counter và active correlation; (3) attempt history có request ID unique, request/input digest, start/end/status và sanitized error snapshot để reconcile ambiguous calls. Các trường accept/key/fingerprint và queued plan phải insert trong cùng transaction. Lease claim/finalize dùng conditional update/CAS và transaction ngắn; HTTP solve ngoài transaction. Không hứa exactly-once: Python cần hỗ trợ correlation/dedupe hoặc Backend phải reconcile trước khi gọi lại sau trạng thái mơ hồ. Không migration nào được tạo trong foundation này.
+Migration `20261203000000_planning_durable_execution_v1` bổ sung idempotency/lease metadata, attempt history, correlation IDs và snapshot hash/trigger. Chi tiết invariant, rollout và rollback ở `docs/api/planning-execution-durable-v1.md`. Repository dùng DB uniqueness/CAS và transaction ngắn, không dùng in-memory map. Lease claim, renew và finalization dùng `clock_timestamp()` của PostgreSQL làm nguồn thời gian; caller chỉ truyền duration khi claim/renew, không truyền thời điểm có thể làm lùi expiry. Đây không tạo exactly-once solver execution; durable dispatch/worker chưa có.
 
-Migration đề xuất cụ thể (chưa được duyệt/triển khai): thêm `idempotencyScope VARCHAR(128)`, `idempotencyKeySha256 CHAR(64)`, `requestFingerprint CHAR(64)` vào `KeHoach`; tạo unique index `(idempotencyScope, idempotencyKeySha256)` cho các hàng có key và FK giữ cùng plan row. `scope` phải là principal/tenant ổn định khi auth có mặt; trước khi có auth chỉ dùng một scope anonymous và không được tuyên bố cô lập caller. Thêm `leaseOwner VARCHAR(100) NULL`, `leaseExpiresAt TIMESTAMPTZ NULL`, `attemptCount INTEGER NOT NULL DEFAULT 0`; constraint `attemptCount >= 0`. Tạo `PlanAttempt` với UUID PK, `planId` FK, `attemptNumber`, `optimizerRequestId UUID UNIQUE`, `inputSha256 CHAR(64)`, `status`, `startedAt`, nullable `completedAt`, nullable HTTP status và sanitized error JSON; unique `(planId, attemptNumber)`. Accept transaction ghi plan/snapshot + idempotency fields; claim transaction cập nhật lease + attempt; finalize dùng CAS theo plan/attempt/lease và ghi output/allocations/status nguyên tử. Key retention/xóa cần policy riêng, không tái dùng key sau khi xoá plan.
+Migration foundation dùng `idempotencyScope VARCHAR(128)`, digest key/fingerprint, `leaseOwner VARCHAR(128)`, `leaseExpiresAt`, `activeRequestId`, `attemptCount`, `finalizedAt`, snapshot SHA-256 và `KeHoachAttempt`. Scope chưa gắn principal/tenant; không tuyên bố cô lập caller. Reservation dùng unique scope+key digest; claim/finalize dùng conditional update và transaction. Xem bảng invariant ở `docs/api/planning-execution-durable-v1.md`. Key retention vẫn cần policy trước public API.
 
 ## 9. Numeric precision và VND reconciliation
 
@@ -290,9 +290,9 @@ Migration đề xuất cụ thể (chưa được duyệt/triển khai): thêm `
 
 | Giới hạn thực tế | Tác động | Hướng tối thiểu |
 |---|---|---|
-| Không có durable queue/lease/retry/idempotency fields | Restart và request cạnh tranh không recover chắc chắn | PostgreSQL-backed queued worker + additive metadata migration hoặc queue service vận hành được; cần duyệt. |
+| Có idempotency reservation, lease và attempt foundation nhưng chưa có worker loop/outbox | Chưa có dispatch/restart orchestration vận hành được | Thêm worker polling, lease renew/recovery policy và giám sát; không expose POST trước. |
 | `PlanStatus` không có `cancelled`/`retrying` | Không biểu diễn cancel/retry riêng | Không hỗ trợ cancel; retry tạo plan mới; xác nhận policy. |
-| JSONB không enforce shape/immutability | Snapshot có thể drift hoặc update nhầm | Versioned service validation; trigger chỉ nếu được duyệt. |
+| JSONB không enforce shape; trigger khóa snapshot/hash sau insert | Shape cần application validation; DB không tự kiểm digest với JSON | Versioned validator + JCS hash verification ở Backend; trigger ngăn mutation. |
 | VND scale 0 không chứa fractional expected cost | Typed totals có thể không biểu diễn chính xác | Snapshot giữ rational; chốt nullable-vs-schema extension và rounding trước. |
 | `PhanBo.costVnd` theo shipment, fixed trip cost tính một lần | Attribution không duy nhất | Snapshot giữ breakdown; TV1/TV4 chốt rule. |
 | `FeeBasis.per_teu` khác basis offline F5 | Sai chi phí, nhất là mixed containers/charter | TV1 xác nhận input model/công thức trước tích hợp. |
@@ -302,7 +302,7 @@ Migration đề xuất cụ thể (chưa được duyệt/triển khai): thêm `
 | Route không unique theo endpoint/mode; tariff overlap không bị DB chặn | Input có thể ambiguous | Chọn theo UUID/kiểm tra ambiguity; chốt D11 tariff selection. |
 | Python chưa có F5 solve endpoint; compatibility còn pending | Mock không chứng minh được wire/auth/solver semantics | TV1 implement/verify endpoint theo Backend baseline; chạy interoperability và solver tests trước integration thật. |
 
-Không thay đổi schema trong tài liệu này. Mọi migration nêu trên là đề xuất riêng cần approval và compatibility review.
+Migration additive hiện có trong branch; đã chạy trên PostgreSQL tạm biệt lập cho kiểm thử migration và concurrency, chưa apply vào shared/production DB. Triển khai sau review; thay đổi schema tiếp theo vẫn cần approval và compatibility review.
 
 ## 11. Acceptance tests đề xuất
 
@@ -330,8 +330,8 @@ Validation message nêu field/path, không lộ SQL, stack trace hoặc dữ li�
 ## 13. Implementation PR roadmap (sau approval)
 
 1. **PR A — Contract/decision approval:** xác nhận public Planning DTO/lifecycle/auth và data projection; không thay đổi D1–D14.
-2. **PR B — Durable plan acceptance:** duyệt và thêm migration metadata, idempotent create, queued persistence, Swagger và PostgreSQL tests; chưa gọi Optimizer.
-3. **PR C — Worker lifecycle:** durable claim/lease/recovery, metrics/correlation; transaction ngắn.
+2. **PR B — Durable execution foundation:** review migration, idempotency reservation, claim/lease/recovery/finalization và PostgreSQL concurrency tests; code nền và test DB cục bộ đã có.
+3. **PR C — Public durable acceptance + worker:** DTO/auth/replay semantics, worker loop, lease renewal/recovery policy và monitoring; chỉ sau khi operational policy được duyệt.
 4. **PR D — Python interoperability:** implement/verify Python endpoint theo accepted TV5 HTTP baseline; kiểm request/response/errors/mTLS/timeout với contract tests.
 5. **PR E — Result validation/persistence:** validate assignments, numeric/provenance, atomic snapshot+allocation; E2E timeout/retry/concurrency/rollback.
 
@@ -379,7 +379,7 @@ Các trạng thái trên là đánh giá của draft, không sửa trạng thái
 | Không có cancel/retry endpoint v1 | TV5; cần duyệt | PROPOSED | Chưa có cancel semantics; retry bằng plan mới giữ lịch sử. |
 | Không tự làm tròn rational VND | TV5; TV1/TV4/Lead duyệt | PROPOSED | Bảo toàn kết quả, tránh sai lệch tài chính âm thầm. |
 | Không nhận provenance, cost, assignment từ client | TV5; cần duyệt | PROPOSED | Backend chọn nguồn; solver là nguồn kết quả. |
-| Bổ sung idempotency + lease metadata trước production async | TV5; cần duyệt schema change | PROPOSED | Schema hiện thiếu thông tin dedupe/recovery. |
+| Dùng durable idempotency + lease metadata trước production async | TV5; cần review rollout/policy | PROPOSED | Foundation schema/repository đã có trên branch; worker vận hành, scope auth, retention và deployment policy còn thiếu. |
 
 ## 17. Trạng thái review
 
