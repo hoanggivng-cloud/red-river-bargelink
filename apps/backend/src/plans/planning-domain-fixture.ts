@@ -636,7 +636,7 @@ export async function loadApprovedBasePlanningDomainFixture(
 
   const inserted = await prisma.$transaction(
     async (tx) => {
-      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${PLANNING_DOMAIN_FIXTURE_SOURCE}, 0))`;
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${PLANNING_DOMAIN_FIXTURE_SOURCE}, 0))`;
       const postgis = await tx.$queryRaw<Array<{ installed: boolean }>>`
       SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'postgis') AS installed
     `;
@@ -983,7 +983,7 @@ export async function cleanupApprovedBasePlanningDomainFixture(
     fail('Cleanup crosswalk coverage is incomplete.');
   await prisma.$transaction(
     async (tx) => {
-      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${PLANNING_DOMAIN_FIXTURE_SOURCE}, 0))`;
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${PLANNING_DOMAIN_FIXTURE_SOURCE}, 0))`;
       await tx.chuyenSaLan.deleteMany({
         where: {
           id: { in: tripIds },
