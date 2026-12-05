@@ -55,7 +55,12 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: apps/backend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - run: npm ci
+      - name: Install the real F5 HTTP service and SCIP dependencies
+        run: python -m pip install -e "../../services/optimizer[dev]"
       - name: Apply the complete migration chain to an empty PostGIS database
         run: npx prisma migrate deploy
       - name: Verify PostGIS and durable database objects
@@ -199,10 +204,13 @@ jobs:
       - name: Run PostgreSQL planning execution integration tests
         env:
           PLANNING_RESEARCH_E2E_REQUIRED: "1"
+          PLANNING_REAL_F5_E2E_REQUIRED: "1"
+          PLANNING_REAL_F5_PYTHON: python
         run: >-
           npm test -- --runTestsByPath
           src/plans/planning-execution.repository.integration.spec.ts
           src/plans/planning-research-e2e.integration.spec.ts
+          src/plans/planning-real-solver-e2e.integration.spec.ts
           --runInBand
 
   backend:

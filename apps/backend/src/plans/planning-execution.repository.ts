@@ -399,7 +399,26 @@ function decimalFromFixedScale(
   maxInteger: bigint,
   maxFraction: bigint,
 ): Prisma.Decimal | null {
-  const match = /^(0|[1-9]\d*)(?:\.(\d+))?$/.exec(value);
+  let decimalValue = value;
+  if (value.includes('/')) {
+    let exact: ExactVnd;
+    try {
+      exact = parseExactVnd(value);
+    } catch {
+      throw new TypeError('Validated F5 decimal is malformed.');
+    }
+    const scaleFactor = 10n ** BigInt(scale);
+    const scaledNumerator = exact.numerator * scaleFactor;
+    if (scaledNumerator % exact.denominator !== 0n) return null;
+    const scaledValue = scaledNumerator / exact.denominator;
+    const integer = scaledValue / scaleFactor;
+    const fraction = (scaledValue % scaleFactor)
+      .toString()
+      .padStart(scale, '0')
+      .replace(/0+$/, '');
+    decimalValue = fraction ? `${integer}.${fraction}` : integer.toString();
+  }
+  const match = /^(0|[1-9]\d*)(?:\.(\d+))?$/.exec(decimalValue);
   if (!match) throw new TypeError('Validated F5 decimal is malformed.');
   const fraction = match[2] ?? '';
   if (fraction.length > scale) return null;
@@ -409,7 +428,7 @@ function decimalFromFixedScale(
     (integer === maxInteger && BigInt(fraction || '0') > maxFraction)
   )
     return null;
-  return new Prisma.Decimal(value);
+  return new Prisma.Decimal(decimalValue);
 }
 
 function assignmentsFromSnapshot(snapshot: unknown): SnapshotBindings | null {
