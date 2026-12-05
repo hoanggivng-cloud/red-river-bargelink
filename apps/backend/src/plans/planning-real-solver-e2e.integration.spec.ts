@@ -28,21 +28,21 @@ import {
   researchSelection,
 } from './planning-research-base.test-fixture';
 import { PlanningWorker } from './planning.worker';
+import {
+  assertPlanningDomainFixtureDatabaseUrl,
+  cleanupApprovedBasePlanningDomainFixture,
+  loadApprovedBasePlanningDomainFixture,
+  PLANNING_DOMAIN_FIXTURE_SOURCE,
+  type PlanningDomainFixturePackage,
+} from './planning-domain-fixture';
 
-const databaseUrl = process.env.PLANNING_DURABLE_TEST_DATABASE_URL;
+const databaseUrl = process.env.PLANNING_DOMAIN_FIXTURE_DATABASE_URL;
 const required = process.env.PLANNING_REAL_F5_E2E_REQUIRED === '1';
 if (required && !databaseUrl)
-  throw new Error('Real F5 E2E requires PLANNING_DURABLE_TEST_DATABASE_URL.');
-if (databaseUrl) {
-  const url = new URL(databaseUrl);
-  if (
-    !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) ||
-    !decodeURIComponent(url.pathname).endsWith('_test')
-  )
-    throw new Error(
-      'Real F5 E2E requires an isolated loopback database ending in _test.',
-    );
-}
+  throw new Error('Real F5 E2E requires PLANNING_DOMAIN_FIXTURE_DATABASE_URL.');
+if (required && process.env.PLANNING_DOMAIN_FIXTURE_ENABLE !== '1')
+  throw new Error('Real F5 E2E requires PLANNING_DOMAIN_FIXTURE_ENABLE=1.');
+if (databaseUrl) assertPlanningDomainFixtureDatabaseUrl();
 const databaseDescribe = databaseUrl ? describe : describe.skip;
 
 function isHealthResponse(value: unknown): value is { status: string } {
@@ -104,6 +104,7 @@ databaseDescribe(
     let prepared: Awaited<
       ReturnType<typeof prepareBaseResearchRun>
     >['prepared'];
+    let fixturePackage: PlanningDomainFixturePackage | undefined;
     let optimizerUrl: string;
     const scope = 'TEST_ONLY_REAL_F5_E2E_' + randomUUID();
 
@@ -167,10 +168,75 @@ databaseDescribe(
         new ConfigService({ DATABASE_URL: databaseUrl }),
       );
       await prisma.$connect();
-      ({ prepared } = await prepareBaseResearchRun(
+      const conflictingNodeId = randomUUID();
+      try {
+        await prisma.$executeRaw`
+          INSERT INTO diem_nut
+            (id, ma, ten, loai, geom, dang_hoat_dong, nhan_du_lieu, ten_nguon)
+          VALUES
+            (${conflictingNodeId}::uuid, 'KCN001', 'TEST_ONLY_CONFLICT',
+             'industrial_cluster'::node_type,
+             ST_SetSRID(ST_MakePoint(0, 0), 4326)::geometry(Point, 4326),
+             TRUE, 'synthetic'::data_label, 'TEST_ONLY_FIXTURE_CONFLICT')
+        `;
+        await expect(
+          loadApprovedBasePlanningDomainFixture(
+            prisma,
+            researchRoot,
+            researchSelection(),
+          ),
+        ).rejects.toThrow(/Existing node KCN001 row conflicts/);
+        expect(
+          await prisma.diemNut.count({
+            where: { sourceName: PLANNING_DOMAIN_FIXTURE_SOURCE },
+          }),
+        ).toBe(0);
+        expect(
+          await prisma.tuyen.count({
+            where: { sourceName: PLANNING_DOMAIN_FIXTURE_SOURCE },
+          }),
+        ).toBe(0);
+        expect(
+          await prisma.loHang.count({
+            where: { sourceName: PLANNING_DOMAIN_FIXTURE_SOURCE },
+          }),
+        ).toBe(0);
+        expect(
+          await prisma.chuyenSaLan.count({
+            where: { sourceName: PLANNING_DOMAIN_FIXTURE_SOURCE },
+          }),
+        ).toBe(0);
+      } finally {
+        await prisma.$executeRaw`
+          DELETE FROM diem_nut
+          WHERE id = ${conflictingNodeId}::uuid
+            AND ten_nguon = 'TEST_ONLY_FIXTURE_CONFLICT'
+        `;
+      }
+      const loadedFixture = await loadApprovedBasePlanningDomainFixture(
+        prisma,
         researchRoot,
         researchSelection(),
-      ));
+      );
+      prepared = loadedFixture.prepared;
+      fixturePackage = loadedFixture.fixture;
+      expect(loadedFixture.inserted).toEqual({
+        nodes: 12,
+        routes: 1,
+        shipments: 16,
+        trips: 2,
+      });
+      const replay = await loadApprovedBasePlanningDomainFixture(
+        prisma,
+        researchRoot,
+        researchSelection(),
+      );
+      expect(replay.inserted).toEqual({
+        nodes: 0,
+        routes: 0,
+        shipments: 0,
+        trips: 0,
+      });
       repository = new PlanningExecutionRepository(prisma);
       const config = new ConfigService({
         OPTIMIZER_URL: optimizerUrl,
@@ -200,40 +266,33 @@ databaseDescribe(
 
     afterAll(async () => {
       await worker?.stop();
-      await app?.close();
-      await prisma?.$disconnect();
-      if (optimizer && optimizer.exitCode === null) {
-        const exited = once(optimizer, 'exit');
-        optimizer.kill('SIGTERM');
-        let timeout: NodeJS.Timeout | undefined;
-        await Promise.race([
-          exited,
-          new Promise<void>((resolveWait) => {
-            timeout = setTimeout(resolveWait, 5_000);
-          }),
-        ]);
-        if (timeout) clearTimeout(timeout);
-        if (optimizer.exitCode === null) optimizer.kill('SIGKILL');
+      try {
+        if (prisma && fixturePackage)
+          await cleanupApprovedBasePlanningDomainFixture(
+            prisma,
+            fixturePackage,
+          );
+      } finally {
+        await app?.close();
+        await prisma?.$disconnect();
+        if (optimizer && optimizer.exitCode === null) {
+          const exited = once(optimizer, 'exit');
+          optimizer.kill('SIGTERM');
+          let timeout: NodeJS.Timeout | undefined;
+          await Promise.race([
+            exited,
+            new Promise<void>((resolveWait) => {
+              timeout = setTimeout(resolveWait, 5_000);
+            }),
+          ]);
+          if (timeout) clearTimeout(timeout);
+          if (optimizer.exitCode === null) optimizer.kill('SIGKILL');
+        }
       }
     });
 
-    it('runs the real Python HTTP + SCIP solve and safely rolls back unbindable allocations', async () => {
+    it('runs the approved BASE CONTROL through real Python SCIP and persists all allocations', async () => {
       if (!databaseUrl) return;
-      const finalizationErrors: string[] = [];
-      const finalizeSolverResult =
-        repository.finalizeSolverResult.bind(repository);
-      jest
-        .spyOn(repository, 'finalizeSolverResult')
-        .mockImplementation(async (...args) => {
-          try {
-            return await finalizeSolverResult(...args);
-          } catch (error) {
-            finalizationErrors.push(
-              error instanceof Error ? error.message : String(error),
-            );
-            throw error;
-          }
-        });
       const reservation = await repository.reserve({
         idempotencyScope: scope,
         idempotencyKey: randomUUID(),
@@ -245,8 +304,6 @@ databaseDescribe(
 
       expect(await worker.runOnce()).toBe(true);
       expect(transport.statusCodes).toEqual([200]);
-      expect(finalizationErrors).toHaveLength(1);
-      expect(finalizationErrors[0]).toMatch(/Foreign key constraint/i);
       expect(adapter.results).toHaveLength(1);
       const result = adapter.results[0];
       expect(typeof result.requestId).toBe('string');
@@ -269,10 +326,15 @@ databaseDescribe(
       );
       expect(result.assignments).toHaveLength(16);
       expect(
-        result.assignments.some(
-          (assignment) => assignment.assignmentMode === 'barge',
+        result.assignments.filter(
+          ({ assignmentMode }) => assignmentMode === 'truck',
         ),
-      ).toBe(true);
+      ).toHaveLength(9);
+      expect(
+        result.assignments.filter(
+          ({ assignmentMode }) => assignmentMode === 'barge',
+        ),
+      ).toHaveLength(7);
       expect(
         new Set(result.assignments.map((assignment) => assignment.shipmentId)),
       ).toEqual(
@@ -291,43 +353,68 @@ databaseDescribe(
       const attempt = await prisma.keHoachAttempt.findFirstOrThrow({
         where: { planId: reservation.planId },
       });
-      expect(attempt.status).toBe('failed');
+      expect(attempt.status).toBe('succeeded');
       expect(attempt.dispatchStartedAt).toBeInstanceOf(Date);
       expect(attempt.requestId).toBe(result.requestId);
-      expect(attempt.errorCode).toBe('WORKER_EXECUTION_FAILED');
+      expect(attempt.errorCode).toBeNull();
       expect(attempt.resultSnapshotSha256).toMatch(/^[a-f0-9]{64}$/);
 
-      // Approved research does not establish the required ChuyenSaLan.season or
-      // matching operational LoHang/Tuyen rows. FK rejection must roll back every
-      // assignment and the provisional successful plan finalization atomically.
       expect(
         await prisma.phanBo.count({ where: { planId: reservation.planId } }),
-      ).toBe(0);
+      ).toBe(16);
       const stored = await prisma.keHoach.findUniqueOrThrow({
         where: { id: reservation.planId },
       });
-      expect(stored).toMatchObject({
-        status: 'failed',
-        solverVersion: null,
-        totalCostVnd: null,
-        totalCo2eKg: null,
-        inputSnapshot: prepared.snapshot,
-        inputSnapshotSha256: prepared.snapshotSha256,
+      expect(stored.status).toBe('succeeded');
+      expect(stored.solverVersion).toBe(result.solverVersion);
+      expect(stored.totalCostVnd?.toString()).toBe('152556800');
+      expect(stored.totalCo2eKg?.toString()).toBe('3000');
+      expect(stored.inputSnapshot).toEqual(prepared.snapshot);
+      expect(stored.inputSnapshotSha256).toBe(prepared.snapshotSha256);
+      const persisted = await prisma.phanBo.findMany({
+        where: { planId: reservation.planId },
+        include: { shipment: true, bargeTrip: true },
       });
+      expect(persisted).toHaveLength(16);
+      expect(persisted.filter(({ mode }) => mode === 'truck')).toHaveLength(9);
+      expect(persisted.filter(({ mode }) => mode === 'barge')).toHaveLength(7);
+      expect(
+        persisted.every(({ shipment }) => shipment.dataLabel === 'synthetic'),
+      ).toBe(true);
+      expect(
+        persisted.filter(({ bargeTrip }) => bargeTrip !== null),
+      ).toHaveLength(7);
 
       const read = await request(app.getHttpServer() as Server)
         .get(`/api/v1/plans/${reservation.planId}`)
         .expect(200);
-      expect(read.body).toMatchObject({
+      const readBody = read.body as unknown as {
+        id: string;
+        status: string;
+        inputSnapshot: unknown;
+        assignments: Array<{ mode: string }>;
+      };
+      expect(readBody).toMatchObject({
         id: reservation.planId,
-        status: 'failed',
+        status: 'succeeded',
         inputSnapshot: prepared.snapshot,
-        assignments: [],
       });
+      expect(readBody.assignments).toHaveLength(16);
+      expect(
+        readBody.assignments.filter((row) => row.mode === 'truck'),
+      ).toHaveLength(9);
+      expect(
+        readBody.assignments.filter((row) => row.mode === 'barge'),
+      ).toHaveLength(7);
       const allocations = await request(app.getHttpServer() as Server)
         .get(`/api/v1/plans/${reservation.planId}/allocations`)
         .expect(200);
-      expect(JSON.stringify(allocations.body)).toContain('"data":[]');
+      const allocationsBody = allocations.body as unknown as {
+        data: unknown[];
+        meta: { total: number };
+      };
+      expect(allocationsBody.meta.total).toBe(16);
+      expect(allocationsBody.data).toHaveLength(16);
       expect(await worker.runOnce()).toBe(false);
     });
 

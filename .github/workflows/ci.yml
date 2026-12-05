@@ -43,6 +43,9 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bargelink_test?schema=public
       PLANNING_DURABLE_TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bargelink_test?schema=public
+      PLANNING_DOMAIN_FIXTURE_ENABLE: "1"
+      PLANNING_DOMAIN_FIXTURE_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bargelink_planning_fixture_test?schema=public
+      PLANNING_DOMAIN_FIXTURE_PSQL_URL: postgresql://postgres:postgres@127.0.0.1:5432/bargelink_planning_fixture_test
       PSQL_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bargelink_test
       PGPASSWORD: postgres
     defaults:
@@ -63,6 +66,12 @@ jobs:
         run: python -m pip install -e "../../services/optimizer[dev]"
       - name: Apply the complete migration chain to an empty PostGIS database
         run: npx prisma migrate deploy
+      - name: Create isolated planning fixture PostGIS database
+        run: |
+          createdb -h 127.0.0.1 -U postgres bargelink_planning_fixture_test
+          DATABASE_URL="$PLANNING_DOMAIN_FIXTURE_DATABASE_URL" npx prisma migrate deploy
+          psql "$PLANNING_DOMAIN_FIXTURE_PSQL_URL" -v ON_ERROR_STOP=1 \
+            -c "SELECT 1 FROM pg_extension WHERE extname = 'postgis'" | grep -q 1
       - name: Verify PostGIS and durable database objects
         run: |
           psql "$PSQL_DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
@@ -212,6 +221,9 @@ jobs:
           src/plans/planning-research-e2e.integration.spec.ts
           src/plans/planning-real-solver-e2e.integration.spec.ts
           --runInBand
+      - name: Drop isolated planning fixture database
+        if: always()
+        run: dropdb -h 127.0.0.1 -U postgres --if-exists bargelink_planning_fixture_test
 
   backend:
     runs-on: ubuntu-latest
