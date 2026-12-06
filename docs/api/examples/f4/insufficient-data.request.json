@@ -1,0 +1,130 @@
+{
+  "contract_version": "f4.1",
+  "request_id": "f4f4f4f4-0000-4000-8000-000000000004",
+  "lot_id": "SYN-BASE",
+  "containers": {
+    "40FT": 20
+  },
+  "cost_items": [
+    {
+      "item_id": "R_TRUCK",
+      "cost_code": "truck_kcn_port",
+      "scope": "ROAD",
+      "applies_to": "ALL",
+      "basis": "PER_CONTAINER",
+      "unit": "VND/container",
+      "amount_vnd": null,
+      "status": "synthetic",
+      "applicability": "APPLIES"
+    },
+    {
+      "item_id": "R_EXPRESSWAY",
+      "cost_code": "expressway_fee",
+      "scope": "ROAD",
+      "applies_to": "ALL",
+      "basis": "PER_CONTAINER",
+      "unit": "VND/container",
+      "amount_vnd": null,
+      "status": "synthetic",
+      "applicability": "NOT_APPLICABLE"
+    },
+    {
+      "item_id": "R_PORT_INFRA",
+      "cost_code": "port_infra_fee",
+      "scope": "ROAD",
+      "applies_to": "ALL",
+      "basis": "PER_CONTAINER",
+      "unit": "VND/container",
+      "amount_vnd": null,
+      "status": "synthetic",
+      "applicability": "NOT_APPLICABLE"
+    },
+    {
+      "item_id": "M_DRAYAGE",
+      "cost_code": "truck_kcn_icd",
+      "scope": "MULTIMODAL",
+      "applies_to": "ALL",
+      "basis": "PER_CONTAINER",
+      "unit": "VND/container",
+      "amount_vnd": 1500000,
+      "status": "synthetic",
+      "applicability": "APPLIES"
+    },
+    {
+      "item_id": "M_ICD_HANDLING",
+      "cost_code": "lift_icd",
+      "scope": "MULTIMODAL",
+      "applies_to": "ALL",
+      "basis": "PER_CONTAINER",
+      "unit": "VND/container",
+      "amount_vnd": 1200000,
+      "status": "synthetic",
+      "applicability": "APPLIES"
+    },
+    {
+      "item_id": "M_BARGE_FREIGHT",
+      "cost_code": "barge_freight",
+      "scope": "MULTIMODAL",
+      "applies_to": "ALL",
+      "basis": "PER_TEU",
+      "unit": "VND/TEU",
+      "amount_vnd": 500000,
+      "status": "synthetic",
+      "applicability": "APPLIES"
+    },
+    {
+      "item_id": "M_BARGE_TRIP",
+      "cost_code": "barge_freight",
+      "scope": "MULTIMODAL",
+      "applies_to": "ALL",
+      "basis": "PER_TRIP",
+      "unit": "VND/trip",
+      "amount_vnd": 30000000,
+      "status": "synthetic",
+      "applicability": "APPLIES"
+    },
+    {
+      "item_id": "M_DISCHARGE",
+      "cost_code": "barge_discharge_port",
+      "scope": "MULTIMODAL",
+      "applies_to": "ALL",
+      "basis": "PER_TEU",
+      "unit": "VND/TEU",
+      "amount_vnd": null,
+      "status": "synthetic",
+      "applicability": "INCLUDED_IN",
+      "included_in": "M_BARGE_FREIGHT"
+    },
+    {
+      "item_id": "M_PORT_INFRA",
+      "cost_code": "port_infra_fee",
+      "scope": "MULTIMODAL",
+      "applies_to": "ALL",
+      "basis": "PER_CONTAINER",
+      "unit": "VND/container",
+      "amount_vnd": null,
+      "status": "synthetic",
+      "applicability": "NOT_APPLICABLE"
+    },
+    {
+      "item_id": "C_PORT_TERMINAL",
+      "cost_code": "terminal_handling",
+      "scope": "COMMON",
+      "applies_to": "ALL",
+      "basis": "PER_CONTAINER",
+      "unit": "VND/container",
+      "amount_vnd": 2000000,
+      "status": "synthetic",
+      "applicability": "APPLIES"
+    }
+  ],
+  "barge_capacity_teu": 100,
+  "capacity_status": "synthetic",
+  "risk": {
+    "miss_probability": "0.05",
+    "penalty_vnd_per_container": 10000000,
+    "risk_beta": "0.10",
+    "status": "synthetic"
+  },
+  "allow_synthetic": true
+}

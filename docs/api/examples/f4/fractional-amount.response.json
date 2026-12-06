@@ -1,0 +1,12 @@
+{
+  "contract_version": "f4.1",
+  "request_id": "f4f4f4f4-0000-4000-8000-000000000007",
+  "status": "ERROR",
+  "code": "INVALID_INPUT",
+  "message": "Dữ liệu đầu vào không hợp lệ.",
+  "missing_inputs": [],
+  "details": {
+    "field": "cost_items[3].amount_vnd",
+    "reason": "amount_vnd must be a JSON integer"
+  }
+}
