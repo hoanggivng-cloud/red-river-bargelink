@@ -1,0 +1,47 @@
+name: Optimizer interop
+# Separate from ci.yml on purpose (ci.yml is hash-protected by TV2). Runs the Python F5
+# HTTP service against the REAL Backend F5HttpAdapter. A missing prerequisite is a
+# FAILURE here (F5_INTEROP_REQUIRED=1), never a silent skip, and an empty selection
+# (pytest exit code 5) also fails the job.
+on:
+  pull_request:
+    paths:
+      - 'services/optimizer/**'
+      - 'apps/backend/src/integrations/**'
+      - 'data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/**'
+      - '.github/workflows/optimizer-interop.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'services/optimizer/**'
+      - 'apps/backend/src/integrations/**'
+      - '.github/workflows/optimizer-interop.yml'
+permissions:
+  contents: read
+jobs:
+  interop:
+    runs-on: ubuntu-latest
+    env:
+      F5_INTEROP_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
+      - name: Backend dependencies (provides tsx; no postinstall scripts)
+        working-directory: apps/backend
+        run: npm ci --ignore-scripts
+      - name: Optimizer dependencies
+        working-directory: services/optimizer
+        run: python -m pip install -e ".[dev]"
+      - name: Type-check F7 modules
+        working-directory: services/optimizer
+        run: mypy
+      - name: Interop (real Backend adapter, real SCIP)
+        working-directory: services/optimizer
+        run: pytest -m interop -v -rs
