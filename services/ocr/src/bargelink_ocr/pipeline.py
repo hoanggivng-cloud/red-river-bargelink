@@ -17,6 +17,7 @@ from importlib import metadata
 import pdfplumber
 from PIL import Image, ImageOps
 
+from bargelink_ocr import settings
 from bargelink_ocr.detect import Detected, detect
 from bargelink_ocr.engine import OcrEngine, PageOcr, ReadHints, get_engine
 from bargelink_ocr.errors import ErrorCode, OcrServiceError
@@ -117,7 +118,9 @@ def _ocr_page(engine: OcrEngine, image: Image.Image) -> PageOcr:
     hints = ReadHints(
         is_upright=_looks_upright,
         is_complete=_is_complete,
-        read_all=storage_dir() is not None,  # masking needs every line
+        # Every line unless the ROI shortcut is opted in (BARGELINK_OCR_ROI=1);
+        # masking and second-container detection need every line.
+        read_all=storage_dir() is not None or not settings.roi_enabled(),
     )
     try:
         return engine.read_page(image, hints)
@@ -256,6 +259,7 @@ def process(
             now=now or datetime.now(UTC),
             raw_container=result.raw_container,
             second_pass=reread,
+            multiple_containers=result.multiple_containers,
         )
         if page_ocr.image is not None:
             name = store_masked(

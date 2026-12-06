@@ -51,6 +51,9 @@ class ExtractionResult:
     errors: list[FieldError] = field(default_factory=list)  # known only at extraction
     synthetic_marker: bool = False
     raw_container: str | None = None  # what was read, even if not container-shaped
+    # More than one distinct container-shaped number on the page: the chosen one may
+    # be the wrong one (valid check digit does not prove it is THE container).
+    multiple_containers: bool = False
 
 
 def _matches_label(line_n: str, synonym: str) -> bool:
@@ -77,8 +80,21 @@ def _after_label(line: str) -> str:
     return value.strip() if sep else line.strip()
 
 
+def _container_tokens(text: str) -> list[str]:
+    """Distinct container-shaped numbers in the text, in order of appearance."""
+    found: dict[str, None] = {}
+    for line in text.splitlines():
+        for m in CONTAINER_TOKEN.finditer(norm(line)):
+            found[re.sub(r"[^A-Z0-9]", "", m.group(0))] = None
+    return list(found)
+
+
 def _container(line: str | None, text: str) -> str | None:
-    for source in (norm(line) if line else "", norm(text)):
+    # A labelled line that holds no container-shaped value is NOT a licence to take
+    # a number from some other line (remark, booking, previous container): report
+    # it as unreadable instead and let a person look at the page.
+    sources = (norm(line),) if line else (norm(text),)
+    for source in sources:
         m = CONTAINER_TOKEN.search(source)
         if m:
             return re.sub(r"[^A-Z0-9]", "", m.group(0))
@@ -207,4 +223,5 @@ def extract_fields(
         errors=errors,
         synthetic_marker="SYNTHETIC" in norm(text),
         raw_container=raw_container,
+        multiple_containers=len(_container_tokens(clean)) > 1,
     )
