@@ -1,0 +1,159 @@
+{
+  "generator_version": "f7-gen.1",
+  "config_sha256": "c3716a7c332d0271eba310c508559076b841d2fb8da6eef262001ac46402c39e",
+  "config": {
+    "seed_mix": {
+      "seed_multiplier": 1000003,
+      "added": "n_lots"
+    },
+    "industrial_parks": [
+      "SYN-IP-A",
+      "SYN-IP-B",
+      "SYN-IP-C"
+    ],
+    "trips": {
+      "min_trips": 4,
+      "lots_per_trip": 5,
+      "schedule_span_h": 156,
+      "first_departure_offset_h": 6,
+      "transit_h": 6,
+      "capacity_teu_choices": [
+        16,
+        24,
+        32
+      ],
+      "fixed_vnd_range": {
+        "min": 4000000,
+        "max": 8000000,
+        "step": 1000000
+      },
+      "chartered_probability": 0.5
+    },
+    "lots": {
+      "ready_window_h": 96,
+      "cutoff_after_ready_h": {
+        "min": 48,
+        "max": 144
+      },
+      "container_mix_choices": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "truck_direct_vnd_range": {
+        "min": 7000000,
+        "max": 10000000,
+        "step": 100000
+      },
+      "truck_toll_vnd_range": {
+        "min": 50000,
+        "max": 150000,
+        "step": 50000
+      },
+      "truck_port_fee_vnd_range": {
+        "min": 50000,
+        "max": 150000,
+        "step": 50000
+      },
+      "penalty_vnd_per_container": 10000000,
+      "truck_kgco2e_per_container": 100,
+      "truck_kgco2e_extra_per_40ft": 50
+    },
+    "pairs": {
+      "icd_vnd_range": {
+        "min": 300000,
+        "max": 700000,
+        "step": 100000
+      },
+      "drayage_vnd_range": {
+        "min": 800000,
+        "max": 1200000,
+        "step": 100000
+      },
+      "lifting_vnd_range": {
+        "min": 300000,
+        "max": 600000,
+        "step": 100000
+      },
+      "barge_variable_vnd_range": {
+        "min": 1500000,
+        "max": 2500000,
+        "step": 100000
+      },
+      "port_fee_vnd": 100000,
+      "p_bps_choices": [
+        200,
+        400,
+        600,
+        800,
+        1000,
+        1200
+      ],
+      "drayage_h": {
+        "min": 2,
+        "max": 4
+      },
+      "terminal_buffer_h": {
+        "min": 2,
+        "max": 4
+      },
+      "kgco2e_per_container": 40,
+      "kgco2e_extra_per_40ft": 20
+    },
+    "model": {
+      "beta_bps": 1000,
+      "max_chartered_fraction_floor_divisor": 2,
+      "min_max_chartered_trips": 1,
+      "emission_cap_factor": 1.1
+    }
+  },
+  "seed_sets": {
+    "calibration": [
+      20261117,
+      20261118,
+      20261119,
+      20261120,
+      20261121
+    ],
+    "validation": [
+      20270101,
+      20270102,
+      20270103,
+      20270104,
+      20270105,
+      20270106,
+      20270107,
+      20270108,
+      20270109,
+      20270110
+    ]
+  },
+  "sizes": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "calibration_note": "Parameters were tuned on the calibration seeds; validation seeds were run only after the configuration was frozen."
+}
