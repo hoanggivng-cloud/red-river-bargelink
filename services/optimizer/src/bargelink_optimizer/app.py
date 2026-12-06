@@ -12,11 +12,13 @@ import rfc8785
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from .breakeven_api import router as breakeven_router
 from .f5_input import prepare_problem
 from .milp import solve_plan
 from .research_base import load_base
 
 app = FastAPI(title="BargeLink optimizer (internal)")
+app.include_router(breakeven_router)
 
 HTTP_CONTRACT = "planning-optimizer-http.v1"
 F5_SCHEMA = "f5-offline.1"
@@ -34,10 +36,42 @@ except Exception:
     # The service can start without research artifacts, but must reject solve.
     BASE_INPUT = BASE_EXTERNAL = BASE_LOADING = BASE_JCS = BASE_DIGEST = None
 
-MAX_CONCURRENT_SOLVES = int(os.environ.get("F5_MAX_CONCURRENT_SOLVES", "1"))
-if MAX_CONCURRENT_SOLVES < 1:
-    raise RuntimeError("F5_MAX_CONCURRENT_SOLVES must be positive")
+
+def _positive_env(name, default):
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    if not raw.isdigit() or int(raw) < 1:
+        raise RuntimeError(f"{name} must be a positive integer")
+    return int(raw)
+
+
+MAX_CONCURRENT_SOLVES = _positive_env("F5_MAX_CONCURRENT_SOLVES", 1)
+# PROPOSED resource limits (TV1-06H). Values come from the feature-branch proposal
+# and are NOT yet confirmed by TV5; the HTTP mapping is body -> 400 INVALID_ENVELOPE,
+# size -> 422 UNSUPPORTED_F5_FEATURE (no HTTP 413 outside the contract).
+MAX_BODY_BYTES = _positive_env("F5_MAX_BODY_BYTES", 4 * 1024 * 1024)
+MAX_SHIPMENTS = _positive_env("F5_MAX_SHIPMENTS", 120)
+MAX_TRIPS = _positive_env("F5_MAX_TRIPS", 50)
 _admission = threading.BoundedSemaphore(MAX_CONCURRENT_SOLVES)
+
+
+class _BodyTooLarge(Exception):
+    pass
+
+
+async def _read_bounded_body(request: Request, limit: int) -> bytes:
+    """Read the body but stop as soon as it exceeds ``limit`` bytes."""
+    declared = request.headers.get("content-length")
+    if declared is not None and declared.isdigit() and int(declared) > limit:
+        raise _BodyTooLarge
+    chunks, total = [], 0
+    async for chunk in request.stream():
+        total += len(chunk)
+        if total > limit:
+            raise _BodyTooLarge
+        chunks.append(chunk)
+    return b"".join(chunks)
 
 
 def _error(status, code, message, *, retryable=False, request=None):
@@ -141,8 +175,10 @@ def health() -> dict[str, str]:
 async def solve(request: Request):
     """Run one bounded, synchronous solve for the pinned research scenario."""
     try:
-        raw = await request.body()
+        raw = await _read_bounded_body(request, MAX_BODY_BYTES)
         value = json.loads(raw)
+    except _BodyTooLarge:
+        return _error(400, "INVALID_ENVELOPE", "Request body exceeds the size limit.")
     except (json.JSONDecodeError, UnicodeDecodeError):
         return _error(400, "INVALID_ENVELOPE", "Request body must be valid JSON.")
     try:
@@ -170,6 +206,17 @@ async def solve(request: Request):
             str(error),
             request=value if isinstance(value, dict) else None,
         )
+
+    model = value["f5_input"].get("model")
+    for key, cap in (("shipments", MAX_SHIPMENTS), ("trips", MAX_TRIPS)):
+        items = model.get(key) if isinstance(model, dict) else None
+        if isinstance(items, list) and len(items) > cap:
+            return _error(
+                422,
+                "UNSUPPORTED_F5_FEATURE",
+                f"f5_input.model.{key} exceeds the supported size ({cap}).",
+                request=value,
+            )
 
     if BASE_INPUT is None:
         return _error(
