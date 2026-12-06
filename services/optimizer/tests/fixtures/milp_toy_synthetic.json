@@ -1,0 +1,129 @@
+{
+  "status": "synthetic",
+  "reason": "Hand-selected arithmetic exercise only; no operational evidence or tariffs.",
+  "industrial_parks": [
+    "SYN-IP-A",
+    "SYN-IP-B"
+  ],
+  "icd": "SYN-ICD",
+  "terminal": "SYN-PORT",
+  "beta_bps": 1000,
+  "max_chartered_trips": 2,
+  "emission_cap_kgco2e": 250,
+  "shipments": [
+    {
+      "id": "S1",
+      "park": "SYN-IP-A",
+      "terminal": "SYN-PORT",
+      "n20": 2,
+      "n40": 0,
+      "ready_at": "2026-11-02T00:00:00Z",
+      "cutoff_at": "2026-11-04T00:00:00Z",
+      "truck_vnd_per_container": 10000000,
+      "penalty_vnd_per_container": 10000000,
+      "truck_kgco2e": 200
+    },
+    {
+      "id": "S2",
+      "park": "SYN-IP-B",
+      "terminal": "SYN-PORT",
+      "n20": 0,
+      "n40": 1,
+      "ready_at": "2026-11-02T00:00:00Z",
+      "cutoff_at": "2026-11-03T00:00:00Z",
+      "truck_vnd_per_container": 9000000,
+      "penalty_vnd_per_container": 10000000,
+      "truck_kgco2e": 100
+    },
+    {
+      "id": "S3",
+      "park": "SYN-IP-A",
+      "terminal": "SYN-PORT",
+      "n20": 1,
+      "n40": 0,
+      "ready_at": "2026-11-03T00:00:00Z",
+      "cutoff_at": "2026-11-05T00:00:00Z",
+      "truck_vnd_per_container": 8000000,
+      "penalty_vnd_per_container": 10000000,
+      "truck_kgco2e": 100
+    }
+  ],
+  "trips": [
+    {
+      "id": "J1",
+      "icd": "SYN-ICD",
+      "terminal": "SYN-PORT",
+      "departure_at": "2026-11-02T12:00:00Z",
+      "arrival_at": "2026-11-02T18:00:00Z",
+      "capacity_teu": 4,
+      "fixed_vnd": 4000000,
+      "chartered": true
+    },
+    {
+      "id": "J2",
+      "icd": "SYN-ICD",
+      "terminal": "SYN-PORT",
+      "departure_at": "2026-11-03T12:00:00Z",
+      "arrival_at": "2026-11-03T18:00:00Z",
+      "capacity_teu": 4,
+      "fixed_vnd": 5000000,
+      "chartered": true
+    }
+  ],
+  "pairs": [
+    {
+      "shipment": "S1",
+      "trip": "J1",
+      "multimodal_vnd_per_container": 3000000,
+      "p_bps": 1000,
+      "drayage_h": 2,
+      "terminal_buffer_h": 2,
+      "kgco2e": 80
+    },
+    {
+      "shipment": "S1",
+      "trip": "J2",
+      "multimodal_vnd_per_container": 3000000,
+      "p_bps": 1000,
+      "drayage_h": 2,
+      "terminal_buffer_h": 2,
+      "kgco2e": 80
+    },
+    {
+      "shipment": "S2",
+      "trip": "J1",
+      "multimodal_vnd_per_container": 3000000,
+      "p_bps": 500,
+      "drayage_h": 2,
+      "terminal_buffer_h": 2,
+      "kgco2e": 40
+    },
+    {
+      "shipment": "S2",
+      "trip": "J2",
+      "multimodal_vnd_per_container": 3000000,
+      "p_bps": 500,
+      "drayage_h": 2,
+      "terminal_buffer_h": 2,
+      "kgco2e": 40
+    },
+    {
+      "shipment": "S3",
+      "trip": "J1",
+      "multimodal_vnd_per_container": 3000000,
+      "p_bps": 1000,
+      "drayage_h": 2,
+      "terminal_buffer_h": 2,
+      "kgco2e": 40
+    },
+    {
+      "shipment": "S3",
+      "trip": "J2",
+      "multimodal_vnd_per_container": 3000000,
+      "p_bps": 1000,
+      "drayage_h": 2,
+      "terminal_buffer_h": 2,
+      "kgco2e": 40
+    }
+  ]
+}
