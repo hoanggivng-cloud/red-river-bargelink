@@ -75,7 +75,8 @@ class F5Problem:
         )
 
 
-def prepare_problem(payload, external_checks, icd_loading_checks, *, allow_synthetic):
+def _validated(payload, *, allow_synthetic):
+    """Canonical payload-only validation shared by the solver path and offline tools."""
     require(allow_synthetic is True, "explicit research-only synthetic opt-in required")
     schema = json.loads(files(__package__).joinpath("f5-input.schema.json").read_text())
     errors = list(
@@ -88,9 +89,7 @@ def prepare_problem(payload, external_checks, icd_loading_checks, *, allow_synth
         "invalid f5-offline.1 input: " + (errors[0].message if errors else ""),
     )
     exact_numbers(payload)
-    payload, external, loading_rows = deepcopy(
-        (payload, external_checks, icd_loading_checks)
-    )
+    payload = deepcopy(payload)
     m = payload["model"]
     shipments = {k[0]: v for k, v in unique(m["shipments"], ["id"]).items()}
     trips = {k[0]: v for k, v in unique(m["trips"], ["id"]).items()}
@@ -100,6 +99,7 @@ def prepare_problem(payload, external_checks, icd_loading_checks, *, allow_synth
         m["reason"].strip() and payload["generation_method"].strip(),
         "synthetic reason required",
     )
+    require(m["icd"].strip(), "model.icd must be non-blank")
     require(
         len(set(m["industrial_parks"])) == len(m["industrial_parks"]), "duplicate parks"
     )
@@ -110,6 +110,7 @@ def prepare_problem(payload, external_checks, icd_loading_checks, *, allow_synth
         require(not (s["n20"] and s["n40"]), "mixed-size cost semantics unsupported")
         require(utc(s["ready_at"]) < utc(s["cutoff_at"]), "invalid shipment window")
     for t in trips.values():
+        require(t["icd"] == m["icd"], "trip icd must match model.icd")
         require(utc(t["departure_at"]) < utc(t["arrival_at"]), "invalid trip window")
     pairs = unique(m["pairs"], ["shipment", "trip"])
     require(
@@ -140,7 +141,24 @@ def prepare_problem(payload, external_checks, icd_loading_checks, *, allow_synth
         require(
             lock["option"] == "ROAD" or lock["option"] in trips, "unknown locked option"
         )
+    return payload, shipments, trips, pairs
 
+
+def validate_payload(payload, *, allow_synthetic):
+    """Public payload-only validation.
+
+    Schema, exact numbers, coverage, cost reconciliation and locks: the same checks, in
+    the same order, as the first half of prepare_problem, without external prechecks.
+    Returns a validated deep copy (plain dict).
+    """
+    return _validated(payload, allow_synthetic=allow_synthetic)[0]
+
+
+def prepare_problem(payload, external_checks, icd_loading_checks, *, allow_synthetic):
+    payload, shipments, trips, pairs = _validated(
+        payload, allow_synthetic=allow_synthetic
+    )
+    external, loading_rows = deepcopy((external_checks, icd_loading_checks))
     require(isinstance(external, dict), "external prechecks required")
     groups = {"road_times", "shipment_gross", "trip_weight_budgets"}
     require(set(external) == groups, "external precheck groups mismatch")
