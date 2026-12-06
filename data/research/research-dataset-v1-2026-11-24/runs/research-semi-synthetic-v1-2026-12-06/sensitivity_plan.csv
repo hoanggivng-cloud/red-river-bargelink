@@ -1,0 +1,12 @@
+id,axis,class,levels,source,limit,status
+S01,HICT payer,Conditional Scenario,A (BASE: on ROAD) vs B (inside carrier charge: remove HICT_TRUCK_RECEIPT + fuel from ROAD),"128/QĐ-HICT I.1, 3.5","ROAD -1,350,000 / -1,879,200 per container (20/40ft) under B",NOT_GENERATED
+S02,MSC handling inclusion,Conditional Scenario,C (BASE: bundled) vs D (add ICD barge load + HICT barge unload),21/KD-CNMB; 128/QĐ-HICT 4.1,"MULTIMODAL +968,760 / +1,422,360 under D (QV VAT 8%)",NOT_GENERATED
+S03,Direct trucking,Research Estimate (reference-only),"TTL 4,674,000/4,981,500 (KCN001-003), 4,797,000/5,166,000 (others), x1.08 if excl. VAT; ANT 2025 low 3.9M/4.3M","road-price TTL, ANT",Direction/VAT/BOT unverified; not a quote,NOT_GENERATED
+S04,Feeder trucking,Synthetic Stress Test,40ft 1.2M (HL illustration); 20ft none,HL simulation,No sourced range; not a real price interval,NOT_GENERATED
+S05,Fuel surcharge,Conditional Scenario,"0 (pre-VAT threshold) vs tier 100,000/140,000 x1.08 or x1.10",532/QĐ-HICT; Petrolimex,24/11 price unobserved,NOT_GENERATED
+S06,VAT,Conditional Scenario,8% vs 10% on HICT/Que Vo services,128/QĐ-HICT columns,Legal rate for service date unestablished,NOT_GENERATED
+S07,FX USD/VND,Synthetic Stress Test,"24,000 / 26,000 / 28,000",none (cost-model synthetic),No sourced range,NOT_GENERATED
+S08,Barge capacity,Synthetic Stress Test,48 / 72 / 96 TEU,"Nam Duong, SNP (nominal)",Nominal is not bookable,NOT_GENERATED
+S09,"Schedule, time, p_bps",Synthetic Stress Test,drayage/buffer/arrival and p_bps variants,none (reference 10h/2 days),No observed distribution,NOT_GENERATED
+S10,Emissions and cap,Synthetic Stress Test,"blocked until real mass, barge km, hub factor",GLEC v3.2 via secondary page,Prerequisites missing (DATA-06),NOT_GENERATED
+S11,Combination,Conditional Scenario,S01(B) + S02(D),"as S01, S02",Largest cost swing found,NOT_GENERATED

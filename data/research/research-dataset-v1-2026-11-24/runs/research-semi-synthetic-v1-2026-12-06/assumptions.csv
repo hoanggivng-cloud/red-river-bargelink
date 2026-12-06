@@ -1,0 +1,17 @@
+id,topic,assumption,basis_and_limit,origin_class,treatment
+A01,Inheritance,All numeric/boolean values equal locked BASE_CONTROL,No evidence in DATA-02..06 meets the bar to replace any value,F,Keep
+A02,Truck boundary,"Direct/feeder gross includes linehaul, VAT, fuel, tolls, ordinary surcharges, empty/depot",Author boundary; terminal events listed separately,D,Keep; sensitivity S03/S04
+A03,HICT payer,Shipper pays HICT_TRUCK_RECEIPT and fuel on ROAD,128/QĐ-HICT payer depends on contract; 129/QĐ-HICT absent,B,Conditional; sensitivity S01
+A04,MSC bundle,ICD barge loading and HICT barge unloading are inside MSC fee,MSC extract lists no inclusions,D,Conditional; sensitivity S02
+A05,VAT,8% on exclusive services; HICT 8% column; MSC tax-inclusive,128/QĐ-HICT has 8% and 10% columns; rate for 24/11/2026 not established,D,Conditional; sensitivity S06
+A06,FX,"26,000 VND/USD",No sourced FX in repository,D,Synthetic stress S07
+A07,Fuel surcharge,"Tier 25,001-30,000 applied, x1.08","Petrolimex 26,340 (19/11/2026); 24/11 09:00 price unobserved",B,Conditional; sensitivity S05
+A08,Common costs,"THC/sea loading, infrastructure fee, seal/documents/ocean excluded from both alternatives","Equal-cost hypothesis, unproven; unknown is MISSING not zero",D,Keep; disclose
+A09,Charter,"K0: no chartered trips, fixed 0",Per-container slot purchase,F,Keep
+A10,Barge schedule,"SYN_J1/SYN_J2 depart 2026-11-24T03:00Z, arrive 17:00Z",Advertised 2/week has no dated ETD/ETA,D,Keep; S09
+A11,Barge capacity,48 TEU per trip,Nominal 72/96 TEU and ICD 128 TEU are not bookable,D,Keep; S08
+A12,Shipments,"16 lots, 25 containers, 38 TEU, seed 20261124","Seeded simulation, no real shipment",D,Keep
+A13,Time and risk,"drayage_h 27/11, buffer 6h, p_bps 200/800/1400 by slack",No observed times; EIR samples are synthetic,D,Keep; S09
+A14,Risk policy,"beta 1000 bps, penalty 1,500,000 VND per container","Author policy, not measured loss",F,Keep
+A15,Emissions,"truck 120/180, multimodal 60/90 kgCO2e per box; cap 3,024",Author values; GLEC factors found are secondary and need mass/km,D,Keep; S10
+A16,Routes,"Distances/access from OSM, not certified for container trucks",logistics_ready=false,D,Keep

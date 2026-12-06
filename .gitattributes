@@ -20,3 +20,11 @@ data/geospatial/evidence/** -text whitespace=cr-at-eol
 data/collection/kcn_bac_ninh_cu_evidence/** -text whitespace=cr-at-eol
 data/collection/manual_coordinates.csv -text whitespace=cr-at-eol
 data/raw/kcn_bac_ninh_cu.csv -text whitespace=cr-at-eol
+
+# TV2-DATA-12: acquired-byte evidence (mixed/CRLF newlines) kept exactly as recorded in locked manifests.
+# acquisition.json is NOT listed: provenance-recovery/.gitattributes (locked) forces eol=lf and overrides this file; handled by guard.py.
+data/research/road-price-v1-2026-11-23/evidence/ttl-regional.html -text
+data/research/road-price-v1-2026-11-23/evidence/ttl-bacninh.html -text
+data/research/road-price-v1-2026-11-23/evidence/antvina.html -text
+data/research/road-price-v1-2026-11-23/evidence/hlshipping.html -text
+data/research/handling-price-v1-2026-11-22/evidence/hict-price-index.html -text
