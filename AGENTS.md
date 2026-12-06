@@ -2,6 +2,7 @@
 
 > Bối cảnh dự án cho mọi AI agent (Claude Code, Cursor, Copilot, Codex…). Đọc file này trước khi làm bất kỳ việc gì.
 > Giữ file < 200 dòng. Cập nhật mục "Quyết định đã chốt" mỗi khi nhóm chốt điều gì mới.
+> Đọc PROJECT_MEMORY.md tại đúng worktree và kiểm tra Git trước khi tiếp tục.
 
 ## 1. Dự án
 - **Tên:** Red River BargeLink – hệ thống tối ưu phân bổ container xuất khẩu giữa xe tải và sà lan, tuyến Bắc Ninh – Hải Phòng.
@@ -72,9 +73,15 @@ Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm rà
 | 19/10/2026 | Không phỏng vấn, không xin báo giá doanh nghiệp. Dữ liệu chỉ từ nguồn công khai, bài báo và giả lập (phương án dự phòng mục 5.3 bản đề xuất) |
 | 19/10/2026 | Phí cao tốc: Nghị định 130/2024 chỉ áp dụng cao tốc do Nhà nước đầu tư; trạm BOT tra biểu phí riêng |
 | 19/10/2026 | Một người đảm nhận cả TV1 và TV2 |
+| 17/11/2026 | Người dùng giao F5 offline synthetic bằng OR-Tools/SCIP, tái sử dụng toy/validator; chưa làm API, Monte Carlo, mô hình CO2e hoặc F7; không quyết định solver production toàn hệ thống |
 | (chờ chốt) | Phạm vi KCN: Bắc Ninh cũ (trước sáp nhập Bắc Giang), đề xuất 7 cụm: Quế Võ, Yên Phong, VSIP Bắc Ninh, Tiên Sơn, Đại Đồng–Hoàn Sơn, Thuận Thành, Gia Bình |
 
 ## 9. Câu hỏi còn mở
 - Chọn solver chính: OR-Tools hay PuLP + CBC.
 - Văn bản gốc phí hạ tầng cảng Hải Phòng đang hiệu lực.
 - Cảng đích đại diện cho khu Đình Vũ.
+
+## 10. Bộ nhớ tiến độ
+- Đọc PROJECT_MEMORY.md theo đúng nhánh/worktree; kết quả test lịch sử không thay kết quả chạy hiện tại.
+- Cập nhật memory sau công việc đáng kể, ghi rõ file, kiểm tra thực chạy và việc còn thiếu.
+- Bảo toàn thay đổi chưa commit và stash. Không tự commit/push/apply/pop/drop stash.
