@@ -1,6 +1,6 @@
 {
   "container_number": "XIKU1756495",
-  "data_label": "synthetic",
+  "data_status": "SYNTHETIC",
   "defect": "bad_check_digit",
   "event_time_local": "09/11/2026 13:08",
   "event_time_utc": "2026-11-09T06:08:00Z",

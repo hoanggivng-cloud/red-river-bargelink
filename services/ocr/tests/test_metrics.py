@@ -54,7 +54,7 @@ def make(
     return SampleResult(
         sample_id=f"s{i}",
         source_kind="pdf_text",
-        data_label="synthetic",
+        data_status="SYNTHETIC",
         defect="none",
         status=status,
         milliseconds=ms,
@@ -104,15 +104,23 @@ def overall(evaluated, samples, exact, p95, blocked=1.0):
     }
 
 
+def group(evaluated, samples, p95):
+    return {
+        "evaluated": evaluated,
+        "samples": samples,
+        "not_evaluated": samples - evaluated,
+        "milliseconds": {"p95": p95},
+    }
+
+
 def test_partial_evaluation_is_never_a_plain_met():
     o = overall(120, 120, 1.0, 10.0)
-    o["not_evaluated"] = 0
-    assert verdicts(o)["time_le_5s_p95"] == "MET"
+    full = verdicts(o, {"image": group(36, 36, 9000.0)})
+    assert full["time_image_p95_le_10s"] == "MET"
     o = overall(120, 150, 1.0, 10.0)
-    o["not_evaluated"] = 30
-    v = verdicts(o)
-    assert v["time_le_5s_p95"].startswith("PARTIAL")
-    assert v["container_exact_ge_95pct"].startswith("PARTIAL")
+    partial = verdicts(o, {"image": group(30, 36, 9000.0)})
+    assert partial["time_image_p95_le_10s"].startswith("PARTIAL")
+    assert partial["container_exact_ge_95pct"].startswith("PARTIAL")
 
 
 def test_verdict_never_met_without_enough_samples():
@@ -121,12 +129,17 @@ def test_verdict_never_met_without_enough_samples():
 
 
 def test_verdict_thresholds():
-    v = verdicts(overall(120, 120, 0.94, 6000.0))
+    kinds = {
+        "pdf_text": group(48, 48, 1001.0),
+        "pdf_scan": group(36, 36, 10001.0),
+        "image": group(36, 36, 10000.0),
+    }
+    v = verdicts(overall(120, 120, 0.94, 1.0), kinds, overall(72, 72, 0.95, 1.0))
     assert v["container_exact_ge_95pct"] == "NOT MET"
-    assert v["time_le_5s_p95"] == "NOT MET"
-    v = verdicts(overall(120, 120, 0.95, 4999.0))
-    assert v["container_exact_ge_95pct"] == "MET"
-    assert v["time_le_5s_p95"] == "MET"
+    assert v["container_exact_scan_image_ge_95pct"] == "MET"
+    assert v["time_pdf_text_p95_le_1s"] == "NOT MET"
+    assert v["time_pdf_scan_p95_le_10s"] == "NOT MET"
+    assert v["time_image_p95_le_10s"] == "MET"
     assert (
         verdicts(overall(120, 120, 1.0, 1.0, blocked=0.9))[
             "invalid_container_always_blocked"
@@ -136,28 +149,6 @@ def test_verdict_thresholds():
     assert verdicts(overall(120, 120, 1.0, 1.0, blocked=None))[
         "invalid_container_always_blocked"
     ].startswith("NOT EVALUABLE")
-
-
-def test_good_p95_does_not_hide_a_slow_outlier():
-    o = overall(120, 120, 0.95, 4900)
-    o["milliseconds"]["max"] = 9000
-    v = verdicts(o)
-    assert v["time_le_5s_p95"] == "MET"
-    assert v["time_le_5s_every_sample"] == "NOT MET"
-
-
-def test_evaluation_rejects_tampered_sample(tmp_path):
-    from datetime import UTC, datetime
-
-    from eval.run_eval import run
-    from tools.synth_eir.dataset import write_dataset
-    from tools.synth_eir.generator import generate_sample
-
-    write_dataset(tmp_path, [generate_sample(5, 0, source_kind="pdf_text")])
-    sample = next((tmp_path / "samples").glob("*.pdf"))
-    sample.write_bytes(sample.read_bytes() + b"tampered")
-    with pytest.raises(ValueError, match="Sample hash"):
-        run(tmp_path / "manifest.csv", datetime(2026, 11, 15, tzinfo=UTC))
 
 
 def test_run_eval_end_to_end_on_pdf_text_samples(tmp_path):

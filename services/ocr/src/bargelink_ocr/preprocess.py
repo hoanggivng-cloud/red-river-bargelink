@@ -1,4 +1,4 @@
-"""Image pre-processing with OpenCV (extra ``[ocr]``): deskew, denoise, crop.
+"""Image pre-processing with OpenCV (extra ``[ocr]``): deskew, crop, resize.
 
 ``cv2`` is imported inside the functions so the base service never needs it.
 Rotation by 90/180/270 degrees is left to the OCR engine's orientation
@@ -12,7 +12,7 @@ from typing import Any
 import numpy as np  # type: ignore[import-not-found, unused-ignore]
 from PIL import Image
 
-MAX_SIDE = 2000  # larger scans are shrunk: speed matters more than extra pixels
+TARGET_SIDE = 1600  # long side of the page handed to OCR (shrunk or enlarged)
 MAX_DESKEW_DEGREES = 15.0
 MIN_DESKEW_DEGREES = 0.3
 CROP_MARGIN = 20
@@ -91,15 +91,33 @@ def crop_to_content(image: np.ndarray) -> np.ndarray:
 
 
 def preprocess(image: Image.Image) -> Image.Image:
-    """Return an RGB image: shrunk if huge, lightly denoised, deskewed, cropped."""
+    """Return an RGB page: deskewed, cropped, long side TARGET_SIDE.
+
+    No denoising filter: a 3x3 median erased thin glyphs on low-resolution
+    scans and was the main cause of wrong container numbers.
+    """
     cv2 = _cv2()
     array = np.array(image.convert("RGB"))
-    scale = MAX_SIDE / max(array.shape[:2])
-    if scale < 1:
+    if max(array.shape[:2]) > 2 * TARGET_SIDE:  # shrink huge scans before processing
+        scale = 2 * TARGET_SIDE / max(array.shape[:2])
         array = cv2.resize(
             array, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA
         )
-    array = cv2.medianBlur(array, 3)
     array = deskew(array)
     array = crop_to_content(array)
+    scale = TARGET_SIDE / max(array.shape[:2])
+    method = cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC
+    array = cv2.resize(array, None, fx=scale, fy=scale, interpolation=method)
     return Image.fromarray(array)
+
+
+def second_pass_variants(crop: Image.Image) -> list[Image.Image]:
+    """Different renderings of one text line, for a second recognition attempt."""
+    cv2 = _cv2()
+    gray = cv2.cvtColor(np.array(crop.convert("RGB")), cv2.COLOR_RGB2GRAY)
+    gray = cv2.resize(gray, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+    _, binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    contrast = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8)).apply(gray)
+    return [
+        Image.fromarray(cv2.cvtColor(v, cv2.COLOR_GRAY2RGB)) for v in (binary, contrast)
+    ]

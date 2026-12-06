@@ -10,8 +10,9 @@ CN = "CSQU3054383"  # valid ISO 6346
 CN2 = "MSCU6639870"
 
 
-def rec(rid, tx, t, *, cn=CN, status="confirmed", issuer=None, label="synthetic", **kw):
-    issuer = issuer or ("ICD001" if tx == "GATE_OUT" else "PORT001")
+def rec(rid, tx, t, *, cn=CN, status="confirmed", issuer=None, label="SYNTHETIC", **kw):
+    at_icd = tx in ("GATE_OUT", "BARGE_LOAD")
+    issuer = issuer or ("ICD001" if at_icd else "PORT001")
     return TravelRecord(
         record_id=rid,
         status=status,
@@ -19,7 +20,7 @@ def rec(rid, tx, t, *, cn=CN, status="confirmed", issuer=None, label="synthetic"
         issuer_code=issuer,
         transaction_type=tx,
         event_time_utc=t,
-        data_label=label,
+        data_status=label,
         **kw,
     )
 
@@ -196,31 +197,31 @@ def test_wrong_direction_or_unknown_issuer():
 def test_label_is_synthetic_if_any_end_is_synthetic():
     res = match_travel_times(
         [
-            out("a", "2026-10-12T01:00:00Z", label="real"),
-            into("b", "2026-10-12T19:00:00Z", label="synthetic"),
+            out("a", "2026-10-12T01:00:00Z", label="VERIFIED"),
+            into("b", "2026-10-12T19:00:00Z", label="SYNTHETIC"),
         ],
         RULES,
     )
-    assert res.pairs[0].data_label.value == "synthetic"
+    assert res.pairs[0].data_status == "SYNTHETIC"
     both = match_travel_times(
         [
-            out("a", "2026-10-12T01:00:00Z", label="real"),
-            into("b", "2026-10-12T19:00:00Z", label="real"),
+            out("a", "2026-10-12T01:00:00Z", label="VERIFIED"),
+            into("b", "2026-10-12T19:00:00Z", label="VERIFIED"),
         ],
         RULES,
     )
-    assert both.pairs[0].data_label.value == "real"
+    assert both.pairs[0].data_status == "VERIFIED"
 
 
 def test_season_taken_from_destination_record():
     res = match_travel_times(
         [
-            out("a", "2026-10-12T01:00:00Z", season="dry"),
-            into("b", "2026-10-12T19:00:00Z", season="flood"),
+            out("a", "2026-10-12T01:00:00Z", season="DRY"),
+            into("b", "2026-10-12T19:00:00Z", season="FLOOD"),
         ],
         RULES,
     )
-    assert res.pairs[0].season == "flood"
+    assert res.pairs[0].season == "FLOOD"
 
 
 def test_counts_are_consistent():
@@ -265,7 +266,7 @@ def test_endpoint_rejects_unknown_status_and_extra_fields():
         "issuer_code": "ICD001",
         "transaction_type": "GATE_OUT",
         "event_time_utc": "2026-10-12T01:00:00Z",
-        "data_label": "synthetic",
+        "data_status": "SYNTHETIC",
     }
     rules = {"min_hours": 1, "max_hours": 72}
     bad_status = {"records": [{**base, "status": "maybe"}], "rules": rules}

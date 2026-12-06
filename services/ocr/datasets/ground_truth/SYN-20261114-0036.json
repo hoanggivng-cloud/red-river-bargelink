@@ -1,6 +1,6 @@
 {
   "container_number": "MJYU1034178",
-  "data_label": "synthetic",
+  "data_status": "SYNTHETIC",
   "defect": "bad_check_digit",
   "event_time_local": "28/10/2026 07:51",
   "event_time_utc": "2026-10-28T00:51:00Z",

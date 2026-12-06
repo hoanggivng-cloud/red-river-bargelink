@@ -70,9 +70,10 @@ def test_accented_vietnamese_labels_are_understood():
     assert f.vehicle_mode is VehicleMode.BARGE
 
 
-def test_container_kept_verbatim_even_when_invalid():
-    f = extract_fields("Container No: CSQU3O54383").fields  # letter O, not zero
-    assert f.container_number == "CSQU3O54383"
+def test_container_field_only_takes_the_strict_shape():
+    r = extract_fields("Container No: CSQU3O54383")  # letter O, not zero
+    assert r.fields.container_number is None
+    assert r.raw_container == "CSQU3O54383"  # kept for the hint, not as value
 
 
 def test_container_found_without_label():
@@ -208,6 +209,7 @@ def test_slightly_garbled_label_still_found():
     assert f.container_number == "CSQU3054383"
 
 
-def test_ocr_error_in_value_is_kept_not_corrected():
-    f = extract_fields("So container: CSQU3O54383").fields
-    assert f.container_number == "CSQU3O54383"  # validation, not extraction, flags it
+def test_ocr_error_is_not_corrected_by_extraction():
+    r = extract_fields("So container: CSQU3O54383")
+    assert r.fields.container_number is None  # never silently turned into 0
+    assert r.raw_container == "CSQU3O54383"

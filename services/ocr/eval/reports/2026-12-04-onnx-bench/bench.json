@@ -1,0 +1,47 @@
+{
+  "generated_at_utc": "2026-12-04T07:03:51Z",
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "ocr_engine": "paddleocr 3.7.0 (medium, onnxruntime)"
+  },
+  "cold": {
+    "engine_load_ms": 4080.1073999991786,
+    "warmup_ms": 242.8103000002011
+  },
+  "per_kind": {
+    "pdf_text": {
+      "status": "measured",
+      "cold_first_request_ms": 57.422800000495045,
+      "warm_samples": 20,
+      "target_warm_p95_ms": 1000.0,
+      "warm_p50_ms": 27.815100000225357,
+      "warm_p95_ms": 58.823399998800596,
+      "warm_max_ms": 104.13169999992533,
+      "target": "MET"
+    },
+    "pdf_scan": {
+      "status": "measured",
+      "cold_first_request_ms": 2014.0905999996903,
+      "warm_samples": 20,
+      "target_warm_p95_ms": 10000.0,
+      "warm_p50_ms": 3006.840000000011,
+      "warm_p95_ms": 3912.257899999531,
+      "warm_max_ms": 3976.7848000010417,
+      "target": "MET"
+    },
+    "image": {
+      "status": "measured",
+      "cold_first_request_ms": 2940.501100001711,
+      "warm_samples": 20,
+      "target_warm_p95_ms": 10000.0,
+      "warm_p50_ms": 2909.52119999929,
+      "warm_p95_ms": 4338.412400000379,
+      "warm_max_ms": 4531.971200000044,
+      "target": "MET"
+    }
+  },
+  "note": "Synthetic samples on one machine; not a statement about real documents."
+}

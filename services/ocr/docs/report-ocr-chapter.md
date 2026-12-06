@@ -1,5 +1,7 @@
 # Chương OCR – số hóa phiếu EIR (bản nháp của TV3 cho báo cáo đồ án)
 
+> **Cập nhật 04/12/2026 (vòng review 2):** mục 4 (độ chính xác), mục 5 (hiệu năng) và một số giới hạn dưới đây mô tả **trạng thái trước** vòng review 2 và được giữ làm lịch sử. Số hiện hành: container ảnh+scan đúng 100% (bộ đánh giá và bộ holdout synthetic), p95 ảnh/scan ≤6 s, PDF có chữ ≤0,12 s; nguyên nhân các ca hàng trăm giây là máy ngủ. Xem [review-round2.md](review-round2.md) và `eval/reports/2026-12-04-onnx-*`.
+
 Nguồn mọi con số: các tệp `report.json` / `bench.json` trong `services/ocr/eval/reports/` (tên thư mục ghi ở từng bảng). Không con số nào được gõ tay từ trí nhớ. **Toàn bộ dữ liệu là synthetic** do nhóm tự sinh; xem mục 6 trước khi trích dẫn bất kỳ kết quả nào.
 
 ## 1. Mục tiêu và nguyên tắc

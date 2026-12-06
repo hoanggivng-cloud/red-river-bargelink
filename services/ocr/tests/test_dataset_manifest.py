@@ -37,7 +37,7 @@ def test_unique_ids_and_hashes(rows):
 
 def test_every_row_is_labelled_synthetic_and_anonymised(rows):
     for r in rows:
-        assert r["data_label"] == "synthetic"
+        assert r["data_status"] == "SYNTHETIC"
         assert r["anonymized"] == "true"
         assert r["owner"] == "TV3"
 
@@ -58,7 +58,7 @@ def test_ground_truth_files_match_manifest(rows):
     for r in rows:
         gt = json.loads((DATASETS / r["ground_truth_file"]).read_text("utf-8"))
         assert gt["sample_id"] == r["sample_id"]
-        assert gt["data_label"] == "synthetic"
+        assert gt["data_status"] == "SYNTHETIC"
         assert gt["source_kind"] == r["source_kind"]
         assert gt["defect"] == r["defect"]
         assert gt["issuer_code"] == r["issuer_code"]

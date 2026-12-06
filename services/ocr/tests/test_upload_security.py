@@ -116,7 +116,7 @@ def test_truncated_inputs_do_not_crash_the_service():
 
 def _fake_engine():
     return SimpleNamespace(
-        name="test", version="0", read_page=lambda image: PageOcr("", 0.0)
+        name="test", version="0", read_page=lambda image, hints=None: PageOcr("", 0.0)
     )
 
 

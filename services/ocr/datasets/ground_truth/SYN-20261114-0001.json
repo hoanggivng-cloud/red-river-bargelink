@@ -1,6 +1,6 @@
 {
   "container_number": "CHRU9782705",
-  "data_label": "synthetic",
+  "data_status": "SYNTHETIC",
   "defect": "none",
   "event_time_local": "02/10/2026 00:11",
   "event_time_utc": "2026-10-01T17:11:00Z",

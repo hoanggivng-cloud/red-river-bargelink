@@ -1,10 +1,16 @@
+import logging
+import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.formparsers import MultiPartParser
 
+from bargelink_ocr.engine import get_engine
 from bargelink_ocr.errors import ErrorBody, ErrorCode, OcrServiceError
 from bargelink_ocr.limits import MAX_FILE_BYTES
 from bargelink_ocr.logging_setup import quiet_content_loggers
@@ -21,7 +27,31 @@ from bargelink_ocr.schemas import (
 from bargelink_ocr.validation import validate_fields
 
 quiet_content_loggers()
-app = FastAPI(title="BargeLink ocr (internal)")
+# Keep uploads in memory: Starlette would otherwise spool files over 1 MB to a
+# temporary file on disk, which would be an unmasked copy of the original.
+MultiPartParser.spool_max_size = MAX_FILE_BYTES + 64 * 1024
+
+
+def warm_up() -> None:
+    """Load the OCR models once at start-up, not on the first request."""
+    if os.environ.get("BARGELINK_OCR_WARMUP", "1") == "0":
+        return
+    try:
+        engine = get_engine()
+        warm = getattr(engine, "warmup", None)
+        if warm is not None:
+            warm()
+    except Exception:  # PDF-text must keep working without the engine
+        logging.getLogger(__name__).warning("OCR engine warm-up failed")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    warm_up()
+    yield
+
+
+app = FastAPI(title="BargeLink ocr (internal)", lifespan=lifespan)
 
 
 def _error(code: ErrorCode, message: str, status: int) -> JSONResponse:
@@ -62,10 +92,16 @@ def travel_times(body: TravelTimeRequest) -> TravelTimeResponse:
 
 @app.post("/v1/validate", response_model=ValidateResponse)
 def validate(body: ValidateRequest) -> ValidateResponse:
-    result = validate_fields(body.extracted_fields, now=datetime.now(UTC))
+    result = validate_fields(
+        body.extracted_fields,
+        now=datetime.now(UTC),
+        event_time_confirmed=body.event_time_confirmed,
+    )
     return ValidateResponse(
         contract_version=CONTRACT_VERSION,
         validation_errors=result.errors,
         suggestions=result.suggestions,
+        review_required=result.review_required,
+        review_reasons=result.review_reasons,
         can_confirm=result.can_confirm,
     )

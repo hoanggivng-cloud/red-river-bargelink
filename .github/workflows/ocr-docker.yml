@@ -1,0 +1,38 @@
+name: OCR Docker image
+on:
+  pull_request:
+    paths:
+      - 'services/ocr/**'
+      - '.github/workflows/ocr-docker.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'services/ocr/**'
+      - '.github/workflows/ocr-docker.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (Python 3.11, with the OCR extra)
+        run: >-
+          docker build
+          --build-arg PYTHON_VERSION=3.11
+          --build-arg INSTALL_OCR=true
+          -t bargelink-ocr:ci
+          services/ocr
+      - name: Start the service
+        run: docker run -d --name ocr -p 8002:8000 bargelink-ocr:ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install "httpx>=0.28,<1"
+      - name: Smoke test five receipts and log timings
+        run: python services/ocr/scripts/smoke_test.py --url http://127.0.0.1:8002
+      - name: Service logs
+        if: always()
+        run: docker logs ocr
