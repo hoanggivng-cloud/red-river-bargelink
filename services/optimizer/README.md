@@ -52,3 +52,80 @@ pytest -q tests/test_f5_http.py
 Sau khi đã admit, lỗi là non-retryable và service không chạy solver nền. HTTP client
 disconnect không hủy được native SCIP đang chạy; SCIP có budget nội bộ tối đa 60 giây.
 Local loopback chưa bật TLS/mTLS. Không expose service lên public/network chưa bảo vệ.
+
+## TV1-06H — tích hợp F4/F7 trên nền `main`
+
+F5 chuẩn là **core dict của `main`** (`f5_input.py`, `milp.py`, `validator.py`, service
+HTTP trong `app.py`). Không có lõi F5 thứ hai: F4 và F7 chỉ bổ sung quanh nó.
+
+| Phần | Nơi | Ghi chú |
+|---|---|---|
+| F4 hòa vốn | `breakeven.py`, `breakeven_api.py`, `POST /v1/breakeven` ([contract f4.1](../../docs/api/optimizer-contract.md)) | Cần `OPTIMIZER_ALLOW_SYNTHETIC=true` cho dữ liệu synthetic; không đụng F5 |
+| F7 baseline/benchmark | `f7_baselines.py`, `f7_benchmark.py`, `f7_charts.py`, `scripts/run_f7.py` | Gọi `milp.solve_plan` và `validate_plan` của `main`; xem bên dưới |
+| Giới hạn tài nguyên (**PROPOSED**) | `app.py` | Body > 4 MiB → 400 `INVALID_ENVELOPE`; > 120 lô hoặc > 50 chuyến → 422 `UNSUPPORTED_F5_FEATURE`; không dùng HTTP 413. Env `F5_MAX_BODY_BYTES`, `F5_MAX_SHIPMENTS`, `F5_MAX_TRIPS`. **Chưa được TV5 xác nhận.** |
+| Interop Backend | `tests/test_f5_backend_interop.py`, `tests/interop/` | Xem [tests/interop/README.md](tests/interop/README.md) |
+
+### F7
+
+```sh
+python scripts/run_f7.py --out-dir .cache/f7                       # đủ 4 cỡ × (5 + 10) seed
+python scripts/run_f7.py --sizes 10 30 --validation-seeds 20270101 --out-dir .cache/f7
+```
+
+Kết quả mặc định ghi vào `.cache/` (đã ignore), **không commit artifact**. Dữ liệu 100%
+synthetic; saving phản ánh hệ số bịa của generator, không phải kinh tế thực.
+Generator `f7-gen.2` khác bản nhánh feature (`f7-gen.1`) chỉ ở những điểm core của `main`
+bắt buộc: lô đồng kích cỡ (core từ chối lô 20ft+40ft), mọi chuyến khởi hành sau khi mọi lô
+sẵn sàng (điều kiện bằng chứng ICD), và sidecar precheck synthetic *không ràng buộc*
+(road time, tổng trọng lượng, bằng chứng ICD) sinh kèm mỗi instance. Digest vàng mới nằm
+trong `tests/test_f7.py` (tự ghim generator, không phải bằng chứng ngoài). Thông số vẫn là
+`SYN_F7_*` trong file provenance cạnh kết quả; **không** thêm vào `data/source_registry.csv`.
+`--time-limit-ms` được thay bằng `--time-budget-s` (số nguyên 1..60, đúng chữ ký `solve_plan`);
+suite "fixtures" của nhánh feature không được mang sang (nó phụ thuộc fixture SYN_F5).
+INFEASIBLE thật qua HTTP chưa kiểm được vì service pin BASE; F7 kiểm INFEASIBLE trực tiếp
+trên core.
+
+### Kiểm tra
+
+```sh
+ruff check . && ruff format --check . && mypy      # mypy chỉ phủ các module F7
+pytest                                             # interop bị deselect mặc định
+F5_INTEROP_REQUIRED=1 pytest -m interop            # cần Node + `npm ci --ignore-scripts` ở apps/backend
+```
+
+### Docker
+
+Dockerfile có hai chế độ tách biệt (target), chỉ chung stage `runtime`:
+
+| Chế độ | Lệnh | Nội dung image | Solve |
+|---|---|---|---|
+| **default** (stage cuối; `docker build .` và `docker-compose` build chế độ này) | `docker build -t bargelink-optimizer:default .` | Không có dữ liệu research; `/srv/research` không tồn tại | `503 OPTIMIZER_UNAVAILABLE` (fail closed); `/health` vẫn 200 |
+| **research** (chỉ khi chỉ định rõ) | xem dưới | Đúng 8 file BASE đã pin tại `/srv/research` | BASE: 200 OPTIMAL |
+
+```sh
+python scripts/stage_research_context.py --repo-root ../.. --out ../../.cache/research-stage
+docker build --target with-research   --build-context research=../../.cache/research-stage   --build-arg RESEARCH_TREE_ID=$(python scripts/stage_research_context.py --tree-id ../../.cache/research-stage)   -t bargelink-optimizer:research .
+```
+
+Build `with-research` **thất bại** nếu thiếu `RESEARCH_TREE_ID`, thiếu named context, hoặc
+`/srv/research` không chứa đúng 8 file với tree id đó và qua `research_base.load_base`
+(hash manifest + từng artifact). An toàn **không** phụ thuộc `--no-cache`.
+
+Vì sao có `RESEARCH_TREE_ID`: cache key của BuildKit cho `COPY --from=<named context>` không
+bao gồm nội dung context; layer cache từ nguồn này từng bị dùng lại cho nguồn kia (cả hai
+chiều). Build-arg được dùng trong một `RUN` đặt trước `COPY` nên cây khác nhau là chuỗi cache
+khác nhau, và bước verify sau `COPY` loại mọi nội dung khác. Không đặt tên stage trùng tên
+named context (stage `research` cũ bị context ghi đè).
+
+Cấu hình thời gian chạy: `F5_RESEARCH_ROOT` (image đặt `/srv/research`). Có thể chạy image
+default và mount cây staging read-only tại đường dẫn đó (hoặc đặt `F5_RESEARCH_ROOT` tới nơi
+khác) thay vì build image research. Giới hạn: fail-closed chỉ bảo đảm service không giải
+input khi thiếu gói BASE đúng hash; không thay thế cổng triển khai của ops. Không dùng `docker-compose.yml` này để chạy solve cho tới khi TV5 chọn cách triển khai.
+Staging/verify được test không cần Docker (`tests/test_stage_research_context.py`).
+
+Kiểm chứng sau khi build:
+
+```sh
+docker run --rm --entrypoint sh bargelink-optimizer:default  -c 'find /srv/research -type f | wc -l'   # 0
+docker run --rm --entrypoint sh bargelink-optimizer:research -c 'find /srv/research -type f | wc -l'   # 8
+```
