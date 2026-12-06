@@ -1,0 +1,30 @@
+{
+  "contract_version": "f4.1",
+  "request_id": "f4f4f4f4-0000-4000-8000-000000000004",
+  "lot_id": "SYN-BASE",
+  "status": "INSUFFICIENT_DATA",
+  "recommendation": null,
+  "data_status": "synthetic",
+  "containers": {
+    "20FT": 0,
+    "40FT": 20
+  },
+  "total_teu": 40,
+  "barge_trips": null,
+  "road_cost_vnd": null,
+  "multimodal_cost_vnd": null,
+  "common_cost_vnd": null,
+  "delta_vnd": null,
+  "unit_margin_vnd_per_container": null,
+  "fixed_difference_vnd": null,
+  "trip_fixed_cost_vnd": null,
+  "breakeven_containers_continuous": null,
+  "breakeven_min_containers": null,
+  "max_miss_probability_for_breakeven": null,
+  "multimodal_win_ranges": null,
+  "breakdown": [],
+  "missing_inputs": [
+    "cost_items[R_TRUCK].amount_vnd"
+  ],
+  "notes": []
+}
