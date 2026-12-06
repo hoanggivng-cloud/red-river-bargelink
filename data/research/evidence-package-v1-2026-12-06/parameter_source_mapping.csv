@@ -1,0 +1,17 @@
+﻿id,parameter,current_BASE,proposed_source_backed_value,source,unit,classification,applicability,confidence,required_validation
+P01,HICT truck receipt 20/40,"1,242,000 / 1,728,000",keep BASE (no new evidence),repo 128/QĐ-HICT,VND/container,VERIFIED_SOURCE_VALUE,"export, truck gate, HICT",high,payer/direction mapping
+P02,HICT yard truck fuel,"108,000 / 151,200",keep BASE,repo 532/QĐ-HICT,VND/container,DERIVED_WITH_ASSUMPTIONS,as above,medium,VAT multiplier
+P03,ICD truck receipt,"820,800 / 1,209,600",keep BASE,repo 1548/QĐ-TCg,VND/container,DERIVED_WITH_ASSUMPTIONS,ICD Quế Võ,medium,"decision validity 2026, VAT"
+P04,"MSC barge fee, USD base",70 / 100 USD,keep USD base,repo BP1_MSC_EXPORT_AUG,USD/container,VERIFIED_SOURCE_VALUE (applicability pending),"laden dry ICD Quế Võ -> HP terminals incl. HICT, to 2026-12-31",medium,"booking applicability, exclusions"
+P05,USD/VND rate,"26,000","candidate 25,900 (buy-transfer) or 26,280 (sell), snapshot 2026-12-05",S01,VND/USD,DERIVED_WITH_ASSUMPTIONS,reference only; not the tariff-date rate,low,team decision F2
+P06,MSC barge fee in VND,"1,820,000 / 2,600,000","1,813,000/2,590,000 or 1,839,600/2,628,000 depending on P05",S01 + P04,VND/container,DERIVED_WITH_ASSUMPTIONS,,low,after P05
+P07,Direct truck freight,4.5M / 5.0M,"none (reference 4.22M/4.57M, undated)","S02,S03",VND/container,REFERENCE_ONLY,scope differs,low,dated VAT-explicit tariff
+P08,Feeder truck KCN->ICD,2.0M / 3.2M,none,-,VND/container,ASSUMED,,-,business quote or keep assumption
+P09,Barge capacity,48 TEU,"none (reference 128 TEU nominal, 2023)",S08,TEU,REFERENCE_ONLY,"capability, not bookable",low,policy choice
+P10,Trip schedule / transit,synthetic,none,-,h,MISSING,,-,dated schedule
+P11,Vessel fixed cost Fj,BASE,none,-,VND/trip,MISSING,,-,charter quote or policy
+P12,Public infrastructure fee,not itemised,none,-,VND,MISSING,,-,fee document
+P13,"beta, pi, p_bps, buffer, drayage hours",policy,none,-,mixed,ASSUMED (policy parameters),,-,team policy
+P14,"Emission factors per container (truck, multimodal) and cap","120/180, 60/90, 3,024",none (inputs partial),"S04,S06,S07",kgCO2e,ASSUMED,,-,see emission_conversion_readiness.csv
+P15,Coordinates KCN001-008,set B,keep; OSM gives region evidence for 6 of 8,coordinate_evidence_matrix.csv,deg,REFERENCE_ONLY,region only,low,independent gate evidence
+P16,Coordinates ICD/PORT gate and berth,set B,none,-,deg,REFERENCE_ONLY,,-,independent evidence

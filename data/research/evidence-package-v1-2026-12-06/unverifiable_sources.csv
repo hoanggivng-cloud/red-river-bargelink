@@ -1,0 +1,9 @@
+﻿id,item,where,what_happened,consequence
+U1,SBV central exchange rate page,https://www.sbv.gov.vn,HTTP 404 in DATA-16; not retried to avoid guessing a URL,FX reference limited to a bank page
+U2,vinamarine notice ID=8831 (water-area parameters),vinamarine.gov.vn,ERR_TUNNEL_CONNECTION_FAILED in DATA-16; not retried here,no waterway parameter evidence
+U3,GLEC numeric default intensities,smartfreightcentre.org / reusables.org PDF / scribd,full document gated or copyrighted; only a bulk-sea line captured,no emission default usable
+U4,IPCC default NCV for diesel,IPCC 2006 Guidelines Vol.2 Ch.1,search returned no citable text,NCV missing
+U5,SNP / VPA ICD and HICT profile pages cited in DATA-16,snp / vpa sites,pages were not saved to disk; not in this package,cannot be cited as evidence until re-fetched; removed from the usable list
+U6,Bnews article publication date (19/04/2023),bnews.vn,"date taken from DATA-16 notes, not present in the saved page metadata","keep as ""2023"" only"
+U7,"Dated barge schedule, bookable capacity, charter quote",none found,no public source,must stay SYNTHETIC/ASSUMED or need business data
+U8,"Independent gate/berth coordinates (ICD001, PORT001)",OSM returned 0 results,-,coordinates stay PENDING

@@ -1,0 +1,13 @@
+﻿node_id,osm_file,osm_type,osm_id,osm_name,osm_class,osm_centroid_lat,osm_centroid_lon,match_status,B_lat,B_lon,B_in_bbox,B_to_centroid_m,A_lat,A_lon,A_in_bbox,A_to_centroid_m,A_to_B_m,evidence_use
+KCN001,O01.json,way,597872887,Khu công nghiệp Quế Võ,landuse/industrial,21.1543117,106.1179011,MATCH_OK,21.154216,106.130375,Y,1294,21.153635,106.114523,Y,358,1645,"REGION_ONLY (bbox/centroid; not a gate, not a berth, not VERIFIED)"
+KCN002,O11.json,way,597920929,Khu công nghiệp Quế Võ II,landuse/industrial,21.129771,106.2220853,MATCH_OK,21.124054,106.222169,Y,636,21.124021,106.223056,Y,647,92,"REGION_ONLY (bbox/centroid; not a gate, not a berth, not VERIFIED)"
+KCN003,O13.json,way,1184113104,Khu công nghiệp Quế Võ III,landuse/industrial,21.1478971,106.1806752,MATCH_OK,21.138441,106.178677,Y,1072,21.138581,106.178801,Y,1054,20,"REGION_ONLY (bbox/centroid; not a gate, not a berth, not VERIFIED)"
+KCN004,O02.json,node,4541304288,Khu công nghiệp Yên Phong,highway/motorway_junction,21.1960678,105.9936903,WRONG_ENTITY_TYPE_JUNCTION_NODE,21.202861,106.000222,N,1014,21.202861,106.000222,N,1014,0,EXCLUDED_WRONG_ENTITY
+KCN005,O03.json,way,1257183941,Khu Công Nghiệp Yên Phong II,landuse/industrial,21.2239149,105.933021,WRONG_ENTITY_VSIP_NOT_VIGLACERA_C,21.209353,105.963097,N,3513,21.212661,105.958254,N,2900,622,EXCLUDED_WRONG_ENTITY
+KCN006,O04.json,way,28473576,Khu công nghiệp Tiên Sơn,landuse/industrial,21.1227914,105.9927081,MATCH_OK,21.119255,105.999263,Y,785,21.124155,105.997971,Y,567,561,"REGION_ONLY (bbox/centroid; not a gate, not a berth, not VERIFIED)"
+KCN007,O05.json,way,642268651,Khu công nghiệp Đại Đồng - Hoàn Sơn,landuse/industrial,21.0964591,106.0058385,MATCH_OK,21.101399,105.988489,Y,1882,21.101399,105.988489,Y,1882,0,"REGION_ONLY (bbox/centroid; not a gate, not a berth, not VERIFIED)"
+KCN008,O06.json,way,1265422032,Khu công nghiệp Nam Sơn - Hạp Lĩnh,landuse/industrial,21.1300065,106.0937432,MATCH_OK,21.130999,106.098371,Y,493,21.130999,106.098371,Y,493,0,"REGION_ONLY (bbox/centroid; not a gate, not a berth, not VERIFIED)"
+ICD001_GATE,,,,"OSM query ""ICD Tân Cảng Quế Võ"" returned 0 results; no independent gate evidence",,,,NO_INDEPENDENT_EVIDENCE,21.118366,106.257466,,,,,,,,NONE
+ICD001_BERTH,,,,no independent berth evidence,,,,NO_INDEPENDENT_EVIDENCE,21.116497,106.258879,,,,,,,,NONE
+PORT001_GATE,,,,OSM queries for TC-HICT / Lạch Huyện returned 0 results,,,,NO_INDEPENDENT_EVIDENCE,20.796887,106.903123,,,,,,,,NONE
+PORT001_BERTH,,,,no independent berth evidence,,,,NO_INDEPENDENT_EVIDENCE,20.790485,106.912229,,,,,,,,NONE

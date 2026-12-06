@@ -1,0 +1,13 @@
+﻿id,input,value_or_unit,status,source,note
+E1,"CO2 factor, diesel, road","74,100 kg CO2/TJ",AVAILABLE,S04,Tier 1; per energy
+E2,"CH4 factor, diesel, road",3.9 kg CH4/TJ (only as fragment of English text; row 1.47 not captured in the table rows),PARTIAL,S05,re-capture row 1.47 before use
+E3,"N2O factor, diesel, road",3.9 kg N2O/TJ,AVAILABLE,S04,
+E4,"CO2 / CH4 / N2O, diesel, inland waterway","74,100 / 7 / 2 kg per TJ",AVAILABLE,S04,"sector is ""đường thủy nội địa và hàng hải nội địa"""
+E5,Net calorific value (NCV) of diesel,TJ/Gg or MJ/kg,MISSING,-,no citable text retrieved in this task; do not use a remembered value
+E6,Fuel density,kg/L,REFERENCE_RANGE,S06,"spec range 820-860 kg/m3 at 15C, not a typical value"
+E7,"GWP-100 CH4, N2O",CH4 non-fossil 25/28/27.0; N2O 298/265/273 (AR4/AR5/AR6),PARTIAL,S07,diesel methane is fossil; the fossil CH4 row is not in the captured excerpt; basis (AR5 vs AR6) is a policy choice
+E8,"Fuel consumption, truck (L/km or L/TEU-km)",L/km,MISSING,-,no public activity data captured
+E9,"Fuel consumption, barge (L/TEU-km)",L/TEU-km,MISSING,-,nominal 128 TEU (S08) is not consumption
+E10,Allocation method per container/TEU,ISO 14083 allocation rule,MISSING,-,S09/S10 give no numeric or allocation text
+E11,Distances per leg,km,REFERENCE,repo routes.csv (OSM graph),coordinates PENDING
+E12,Method version,GLEC / ISO 14083,UNVERIFIED,S09/S10,version statement in AGENTS.md not re-confirmed from a source in this task
