@@ -30,6 +30,7 @@ files = [
     "src/bargelink_optimizer/emissions.py",
     "src/bargelink_optimizer/base_regression.py",
     "src/bargelink_optimizer/evidence_provenance.py",
+    "src/bargelink_optimizer/http_v2.py",
     "src/bargelink_optimizer/risk_pipeline.py",
     "scripts/run_f7.py",
 ]
