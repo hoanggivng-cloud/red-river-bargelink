@@ -1,0 +1,3912 @@
+{
+  "generated_at_utc": "2026-12-07T18:55:54Z",
+  "validation_reference_time_utc": "2026-12-08T00:00:00Z",
+  "manifest": "manifest.csv",
+  "manifest_sha256": "dbebb353a71eda0ef32b914ebf5feff6cf1b6549f3578a7d9d5c87286c89bb26",
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "ocr_engine": "paddleocr 3.7.0 (medium, onnxruntime)"
+  },
+  "overall": {
+    "samples": 120,
+    "evaluated": 120,
+    "not_evaluated": 0,
+    "container_exact_match": 1.0,
+    "container_cer": 0.0,
+    "field_accuracy": {
+      "container_number": 1.0,
+      "size_type_code": 1.0,
+      "teu": 1.0,
+      "issuer_code": 1.0,
+      "transaction_type": 1.0,
+      "event_time_utc": 1.0,
+      "vehicle_mode": 1.0
+    },
+    "time_exact_match": 1.0,
+    "manual_fix_rate": 0.14166666666666666,
+    "invalid_container_predicted": 12,
+    "invalid_container_blocked_rate": 1.0,
+    "can_confirm_but_wrong": 0,
+    "can_confirm_agrees_with_expected": 1.0,
+    "second_pass_reads": 0,
+    "flagged_not_in_plan": 108,
+    "wrong_container_not_caught": 0,
+    "auto_confirmable_at_extract": 0,
+    "suspected_suspensions": 0,
+    "milliseconds": {
+      "p50": 3100.835499999448,
+      "p95": 4059.525499999836,
+      "max": 4811.461899999813
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "SYN-20261204-0000",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 45.72569999982079,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "XPAU5132187",
+      "truth_container": "XPAU5132187",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 562.5,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0001",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 50.94250000001921,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "XPAU5132187",
+      "truth_container": "XPAU5132187",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 562.5,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0002",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 45.812600000317616,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "CSLU2690783",
+      "truth_container": "CSLU2690783",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 531.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0003",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 34.84200000002602,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "CSLU2690783",
+      "truth_container": "CSLU2690783",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 328.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0004",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 2942.446199999722,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "BSWU3104998",
+      "truth_container": "BSWU3104998",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 25750.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0005",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 2950.3052999998545,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "BSWU3104998",
+      "truth_container": "BSWU3104998",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 27234.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0006",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 2932.113699999718,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "WYCU0733748",
+      "truth_container": "WYCU0733748",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 26906.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0007",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3486.5548999996463,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "WYCU0733748",
+      "truth_container": "WYCU0733748",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31468.75,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0008",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3571.61189999988,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "QKFU3109155",
+      "truth_container": "QKFU3109155",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 32171.875,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0009",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 4114.7408999995605,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "QKFU3109155",
+      "truth_container": "QKFU3109155",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 36078.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0010",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 36.57120000025316,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "RSQU3043362",
+      "truth_container": "RSQU3043362",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 265.625,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0011",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 33.26729999935196,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "RSQU3043362",
+      "truth_container": "RSQU3043362",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0012",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 34.37220000068919,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "BNDU8654477",
+      "truth_container": "BNDU8654477",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 281.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0013",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 36.14029999971535,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "BNDU8654477",
+      "truth_container": "BNDU8654477",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0014",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 4600.312599999597,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "INOU6517957",
+      "truth_container": "INOU6517957",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 38671.875,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0015",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 2893.102799999724,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "INOU6517958",
+      "truth_container": "INOU6517958",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 26359.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0016",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 3826.570900000661,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "JZVU3270830",
+      "truth_container": "JZVU3270830",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 33531.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0017",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3689.4079999992755,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "JZVU3270831",
+      "truth_container": "JZVU3270831",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 32484.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0018",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3580.3845000000365,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "YAMU7392815",
+      "truth_container": "YAMU7392815",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31765.625,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0019",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 3995.1687000002494,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "YAMU7392811",
+      "truth_container": "YAMU7392811",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 35015.625,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0020",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 40.90489999998681,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "QCQU0134045",
+      "truth_container": "QCQU0134045",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 328.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0021",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 37.685899999814865,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "QCQU0134045",
+      "truth_container": "QCQU0134045",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 281.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0022",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 34.19519999988552,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "AZCU9410149",
+      "truth_container": "AZCU9410149",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0023",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 37.51529999954073,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "AZCU9410149",
+      "truth_container": "AZCU9410149",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 375.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0024",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3037.167099999351,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "AVNU9698746",
+      "truth_container": "AVNU9698746",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 26390.625,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0025",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 3341.758999999911,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "AVNU9698742",
+      "truth_container": "AVNU9698742",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 30359.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0026",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3830.983699999706,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "BZCU4102588",
+      "truth_container": "BZCU4102588",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 33796.875,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0027",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 4425.339800000074,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "BZCU4102588",
+      "truth_container": "BZCU4102588",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 39453.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0028",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3458.0833999998504,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "WVQU5051518",
+      "truth_container": "WVQU5051518",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31781.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0029",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3410.5773999999656,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "WVQU5051518",
+      "truth_container": "WVQU5051518",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31187.5,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0030",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 37.15749999992113,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "YPWU9805544",
+      "truth_container": "YPWU9805544",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 375.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0031",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 32.094099999994796,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "YPWU9805544",
+      "truth_container": "YPWU9805544",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0032",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 35.12700000010227,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "QWTU3225514",
+      "truth_container": "QWTU3225514",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 375.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0033",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 32.93000000030588,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "QWTU3225514",
+      "truth_container": "QWTU3225514",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0034",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 2867.7658000005977,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "MXDU1140538",
+      "truth_container": "MXDU1140538",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 25218.75,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0035",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3473.59139999935,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "MXDU1140538",
+      "truth_container": "MXDU1140538",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31437.5,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0036",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3108.306099999936,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "OMWU4595012",
+      "truth_container": "OMWU4595012",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 28156.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0037",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3380.807999999888,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "OMWU4595012",
+      "truth_container": "OMWU4595012",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 30812.5,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0038",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 3792.545700000119,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "BCFU9213691",
+      "truth_container": "BCFU9213691",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 33343.75,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0039",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3400.660600000265,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "BCFU9213698",
+      "truth_container": "BCFU9213698",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 30593.75,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0040",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 34.1139000001931,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "GACU2219795",
+      "truth_container": "GACU2219795",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 359.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0041",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 31.86939999977767,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "GACU2219792",
+      "truth_container": "GACU2219792",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0042",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "missing_time",
+      "status": "evaluated",
+      "milliseconds": 32.55910000007134,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "RYOU8260622",
+      "truth_container": "RYOU8260622",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 234.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0043",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 36.90839999944728,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "RYOU8260622",
+      "truth_container": "RYOU8260622",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 375.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0044",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3309.0123000001768,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "JLGU8815663",
+      "truth_container": "JLGU8815663",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 28484.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0045",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3447.954199999913,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "JLGU8815663",
+      "truth_container": "JLGU8815663",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31296.875,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0046",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 4019.662000000608,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "HKZU0539636",
+      "truth_container": "HKZU0539636",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 34406.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0047",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "missing_time",
+      "status": "evaluated",
+      "milliseconds": 3362.583099999938,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "HKZU0539636",
+      "truth_container": "HKZU0539636",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 30718.75,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0048",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3669.9796000002607,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "WIVU2501494",
+      "truth_container": "WIVU2501494",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 32828.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0049",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3572.976700000254,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "WIVU2501494",
+      "truth_container": "WIVU2501494",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 32109.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0050",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 41.363299999829906,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "YEPU1114761",
+      "truth_container": "YEPU1114761",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 375.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0051",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 42.05590000037773,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "YEPU1114761",
+      "truth_container": "YEPU1114761",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 359.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0052",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 39.47520000019722,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "DDDU2412457",
+      "truth_container": "DDDU2412457",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0053",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 40.27870000027178,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "DDDU2412457",
+      "truth_container": "DDDU2412457",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0054",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 2837.311199999931,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "TZDU6108800",
+      "truth_container": "TZDU6108800",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 25093.75,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0055",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 4811.461899999813,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "TZDU6108800",
+      "truth_container": "TZDU6108800",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 41171.875,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0056",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3586.8321999996624,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "ZWWU3478780",
+      "truth_container": "ZWWU3478780",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 30812.5,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0057",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3819.7312000002057,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "ZWWU3478780",
+      "truth_container": "ZWWU3478780",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 34265.625,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0058",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3829.4120000000476,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "JRGU2616578",
+      "truth_container": "JRGU2616578",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 33390.625,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0059",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 4043.862900000022,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "JRGU2616578",
+      "truth_container": "JRGU2616578",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 35296.875,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0060",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 58.92489999951067,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "IUAU8751213",
+      "truth_container": "IUAU8751213",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 500.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0061",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 42.76339999978518,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "IUAU8751213",
+      "truth_container": "IUAU8751213",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 343.75,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0062",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 43.737299999520474,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "QVDU2464980",
+      "truth_container": "QVDU2464980",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 375.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0063",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 43.944899999587506,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "QVDU2464984",
+      "truth_container": "QVDU2464984",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0064",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3462.0624999997744,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "BWYU7813051",
+      "truth_container": "BWYU7813051",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 29609.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0065",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3906.421099999534,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "BWYU7813051",
+      "truth_container": "BWYU7813051",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 34328.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0066",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3100.835499999448,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "EFNU7373430",
+      "truth_container": "EFNU7373430",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 28171.875,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0067",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3288.1958000007216,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "EFNU7373430",
+      "truth_container": "EFNU7373430",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 30203.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0068",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3463.0271999994875,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "WSRU1922525",
+      "truth_container": "WSRU1922525",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31234.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0069",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3360.2302999997846,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "WSRU1922525",
+      "truth_container": "WSRU1922525",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 30750.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0070",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 32.39639999992505,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "TRNU0584424",
+      "truth_container": "TRNU0584424",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0071",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 37.82260000025417,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "TRNU0584423",
+      "truth_container": "TRNU0584423",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0072",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 31.552400000691705,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "OJDU5257490",
+      "truth_container": "OJDU5257490",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0073",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 36.52249999959167,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "OJDU5257490",
+      "truth_container": "OJDU5257490",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0074",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3271.1638999999195,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "FIDU9677320",
+      "truth_container": "FIDU9677320",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 28437.5,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0075",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3126.913200000672,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "FIDU9677320",
+      "truth_container": "FIDU9677320",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 28593.75,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0076",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3920.219399999951,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "YOAU2925890",
+      "truth_container": "YOAU2925890",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 34500.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0077",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3480.0169999998616,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "YOAU2925890",
+      "truth_container": "YOAU2925890",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31062.5,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0078",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "missing_time",
+      "status": "evaluated",
+      "milliseconds": 3470.692300000337,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "HQXU5230901",
+      "truth_container": "HQXU5230901",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 30687.5,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0079",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3652.8874999994514,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "HQXU5230901",
+      "truth_container": "HQXU5230901",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 32031.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0080",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 40.14740000002348,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "DGAU5903161",
+      "truth_container": "DGAU5903161",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 375.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0081",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 39.52469999967434,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "DGAU5903166",
+      "truth_container": "DGAU5903166",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0082",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 34.32710000015504,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "ZJMU7410712",
+      "truth_container": "ZJMU7410712",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0083",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 37.29680000014923,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "ZJMU7410712",
+      "truth_container": "ZJMU7410712",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0084",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3146.6441000002305,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "MBXU5459052",
+      "truth_container": "MBXU5459052",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 27078.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0085",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "missing_time",
+      "status": "evaluated",
+      "milliseconds": 3735.879599999862,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "MBXU5459052",
+      "truth_container": "MBXU5459052",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 33984.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0086",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 3552.3653999998714,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "XROU0315111",
+      "truth_container": "XROU0315111",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31703.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0087",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3505.08869999976,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "XROU0315119",
+      "truth_container": "XROU0315119",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31796.875,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0088",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 4258.777000000009,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "EFWU1555460",
+      "truth_container": "EFWU1555460",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 37781.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0089",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "bad_check_digit",
+      "status": "evaluated",
+      "milliseconds": 3723.066500000641,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "EFWU1555464",
+      "truth_container": "EFWU1555464",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 33968.75,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0090",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 36.6438000000926,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "ZTEU4994029",
+      "truth_container": "ZTEU4994029",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0091",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 39.00479999992967,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "ZTEU4994029",
+      "truth_container": "ZTEU4994029",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 359.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0092",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 30.8485000005021,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "GPGU4591699",
+      "truth_container": "GPGU4591699",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 203.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0093",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "missing_time",
+      "status": "evaluated",
+      "milliseconds": 35.154099999999744,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "GPGU4591699",
+      "truth_container": "GPGU4591699",
+      "predicted_can_confirm": false,
+      "expected_can_confirm": false,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 312.5,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0094",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 2689.8222999998325,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "YQVU7598620",
+      "truth_container": "YQVU7598620",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 23812.5,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0095",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 4059.525499999836,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "YQVU7598620",
+      "truth_container": "YQVU7598620",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 36203.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0096",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3463.07059999981,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "LIMU4856393",
+      "truth_container": "LIMU4856393",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31140.625,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0097",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3441.2845999995625,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "LIMU4856393",
+      "truth_container": "LIMU4856393",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31578.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0098",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3442.701699999816,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "CXYU1354997",
+      "truth_container": "CXYU1354997",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31203.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0099",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 4021.009099999901,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "CXYU1354997",
+      "truth_container": "CXYU1354997",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 36343.75,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0100",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 35.672900000463414,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "OVCU9628539",
+      "truth_container": "OVCU9628539",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 328.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0101",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 40.55049999988114,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "OVCU9628539",
+      "truth_container": "OVCU9628539",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 359.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0102",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 34.040700000332436,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "KBQU4509060",
+      "truth_container": "KBQU4509060",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 375.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0103",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 36.65550000005169,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "KBQU4509060",
+      "truth_container": "KBQU4509060",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0104",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 2848.0370000006587,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "SRYU4126400",
+      "truth_container": "SRYU4126400",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 25015.625,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0105",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3865.605500000129,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "SRYU4126400",
+      "truth_container": "SRYU4126400",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 33953.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0106",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 2988.209399999505,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "PEXU6468946",
+      "truth_container": "PEXU6468946",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 27406.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0107",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3014.966099999583,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "PEXU6468946",
+      "truth_container": "PEXU6468946",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 27906.25,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0108",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3471.7688000000635,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "CCLU9265677",
+      "truth_container": "CCLU9265677",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31859.375,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0109",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3490.792899999178,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "CCLU9265677",
+      "truth_container": "CCLU9265677",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 31203.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0110",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 40.944800000033865,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "KCKU7536240",
+      "truth_container": "KCKU7536240",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0111",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 33.64060000058089,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "KCKU7536240",
+      "truth_container": "KCKU7536240",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0112",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 36.946399999578716,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "LBTU6896192",
+      "truth_container": "LBTU6896192",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 265.625,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0113",
+      "source_kind": "pdf_text",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 36.12650000013673,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "LBTU6896192",
+      "truth_container": "LBTU6896192",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 250.0,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0114",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3380.738900000324,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "PTGU1814856",
+      "truth_container": "PTGU1814856",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 29140.625,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0115",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3711.1244999996416,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "PTGU1814856",
+      "truth_container": "PTGU1814856",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 32468.75,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0116",
+      "source_kind": "pdf_scan",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 4607.728999999381,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "IHFU7590682",
+      "truth_container": "IHFU7590682",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 39453.125,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0117",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3599.065499999597,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "IHFU7590682",
+      "truth_container": "IHFU7590682",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 32171.875,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0118",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3680.429500000173,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "IOUU1302354",
+      "truth_container": "IOUU1302354",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 33296.875,
+      "suspected_suspension": false
+    },
+    {
+      "sample_id": "SYN-20261204-0119",
+      "source_kind": "image",
+      "data_status": "SYNTHETIC",
+      "defect": "none",
+      "status": "evaluated",
+      "milliseconds": 3913.5321000003387,
+      "fields_match": {
+        "container_number": true,
+        "size_type_code": true,
+        "teu": true,
+        "issuer_code": true,
+        "transaction_type": true,
+        "event_time_utc": true,
+        "vehicle_mode": true
+      },
+      "mismatches": {},
+      "predicted_container": "IOUU1302354",
+      "truth_container": "IOUU1302354",
+      "predicted_can_confirm": true,
+      "expected_can_confirm": true,
+      "predicted_container_valid": true,
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false,
+      "cpu_milliseconds": 34218.75,
+      "suspected_suspension": false
+    }
+  ],
+  "overall_ocr_only": {
+    "samples": 72,
+    "evaluated": 72,
+    "not_evaluated": 0,
+    "container_exact_match": 1.0,
+    "container_cer": 0.0,
+    "field_accuracy": {
+      "container_number": 1.0,
+      "size_type_code": 1.0,
+      "teu": 1.0,
+      "issuer_code": 1.0,
+      "transaction_type": 1.0,
+      "event_time_utc": 1.0,
+      "vehicle_mode": 1.0
+    },
+    "time_exact_match": 1.0,
+    "manual_fix_rate": 0.1388888888888889,
+    "invalid_container_predicted": 7,
+    "invalid_container_blocked_rate": 1.0,
+    "can_confirm_but_wrong": 0,
+    "can_confirm_agrees_with_expected": 1.0,
+    "second_pass_reads": 0,
+    "flagged_not_in_plan": 65,
+    "wrong_container_not_caught": 0,
+    "auto_confirmable_at_extract": 0,
+    "suspected_suspensions": 0,
+    "milliseconds": {
+      "p50": 3480.0169999998616,
+      "p95": 4425.339800000074,
+      "max": 4811.461899999813
+    }
+  },
+  "failures": [],
+  "by_source_kind": {
+    "image": {
+      "samples": 36,
+      "evaluated": 36,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "teu": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 0.1388888888888889,
+      "invalid_container_predicted": 3,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "second_pass_reads": 0,
+      "flagged_not_in_plan": 33,
+      "wrong_container_not_caught": 0,
+      "auto_confirmable_at_extract": 0,
+      "suspected_suspensions": 0,
+      "milliseconds": {
+        "p50": 3571.61189999988,
+        "p95": 4258.777000000009,
+        "max": 4425.339800000074
+      }
+    },
+    "pdf_scan": {
+      "samples": 36,
+      "evaluated": 36,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "teu": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 0.1388888888888889,
+      "invalid_container_predicted": 4,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "second_pass_reads": 0,
+      "flagged_not_in_plan": 32,
+      "wrong_container_not_caught": 0,
+      "auto_confirmable_at_extract": 0,
+      "suspected_suspensions": 0,
+      "milliseconds": {
+        "p50": 3380.738900000324,
+        "p95": 4607.728999999381,
+        "max": 4811.461899999813
+      }
+    },
+    "pdf_text": {
+      "samples": 48,
+      "evaluated": 48,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "teu": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 0.14583333333333334,
+      "invalid_container_predicted": 5,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "second_pass_reads": 0,
+      "flagged_not_in_plan": 43,
+      "wrong_container_not_caught": 0,
+      "auto_confirmable_at_extract": 0,
+      "suspected_suspensions": 0,
+      "milliseconds": {
+        "p50": 36.65550000005169,
+        "p95": 45.812600000317616,
+        "max": 58.92489999951067
+      }
+    }
+  },
+  "by_data_status": {
+    "SYNTHETIC": {
+      "samples": 120,
+      "evaluated": 120,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "teu": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 0.14166666666666666,
+      "invalid_container_predicted": 12,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "second_pass_reads": 0,
+      "flagged_not_in_plan": 108,
+      "wrong_container_not_caught": 0,
+      "auto_confirmable_at_extract": 0,
+      "suspected_suspensions": 0,
+      "milliseconds": {
+        "p50": 3100.835499999448,
+        "p95": 4059.525499999836,
+        "max": 4811.461899999813
+      }
+    }
+  },
+  "by_defect": {
+    "bad_check_digit": {
+      "samples": 12,
+      "evaluated": 12,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "teu": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 1.0,
+      "invalid_container_predicted": 12,
+      "invalid_container_blocked_rate": 1.0,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "second_pass_reads": 0,
+      "flagged_not_in_plan": 0,
+      "wrong_container_not_caught": 0,
+      "auto_confirmable_at_extract": 0,
+      "suspected_suspensions": 0,
+      "milliseconds": {
+        "p50": 3341.758999999911,
+        "p95": 4600.312599999597,
+        "max": 4600.312599999597
+      }
+    },
+    "missing_time": {
+      "samples": 5,
+      "evaluated": 5,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "teu": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 1.0,
+      "invalid_container_predicted": 0,
+      "invalid_container_blocked_rate": null,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "second_pass_reads": 0,
+      "flagged_not_in_plan": 5,
+      "wrong_container_not_caught": 0,
+      "auto_confirmable_at_extract": 0,
+      "suspected_suspensions": 0,
+      "milliseconds": {
+        "p50": 3362.583099999938,
+        "p95": 3735.879599999862,
+        "max": 3735.879599999862
+      }
+    },
+    "none": {
+      "samples": 103,
+      "evaluated": 103,
+      "not_evaluated": 0,
+      "container_exact_match": 1.0,
+      "container_cer": 0.0,
+      "field_accuracy": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "teu": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "time_exact_match": 1.0,
+      "manual_fix_rate": 0.0,
+      "invalid_container_predicted": 0,
+      "invalid_container_blocked_rate": null,
+      "can_confirm_but_wrong": 0,
+      "can_confirm_agrees_with_expected": 1.0,
+      "second_pass_reads": 0,
+      "flagged_not_in_plan": 103,
+      "wrong_container_not_caught": 0,
+      "auto_confirmable_at_extract": 0,
+      "suspected_suspensions": 0,
+      "milliseconds": {
+        "p50": 3037.167099999351,
+        "p95": 4059.525499999836,
+        "max": 4811.461899999813
+      }
+    }
+  },
+  "targets": {
+    "container_exact_ge_95pct": "MET",
+    "container_exact_scan_image_ge_95pct": "MET",
+    "time_pdf_text_p95_le_1s": "MET",
+    "time_pdf_scan_p95_le_10s": "MET",
+    "time_image_p95_le_10s": "MET",
+    "invalid_container_always_blocked": "MET"
+  },
+  "not_evaluated_samples": [],
+  "limitations": [
+    "All samples are SYNTHETIC with a layout designed by the team; accuracy here must NOT be read as accuracy on real EIR documents.",
+    "Synthetic labels use ASCII only, so Vietnamese diacritics are not tested.",
+    "Timing is for this machine only (see environment)."
+  ]
+}

@@ -213,3 +213,26 @@ def test_ocr_error_is_not_corrected_by_extraction():
     r = extract_fields("So container: CSQU3O54383")
     assert r.fields.container_number is None  # never silently turned into 0
     assert r.raw_container == "CSQU3O54383"
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("Ngay gio / Date-Time. 18/10/2026 08.59", "2026-10-18T01:59:00Z"),
+        ("Ngay gio / Date-Time: 27/11/2026 09 44", "2026-11-27T02:44:00Z"),
+        ("Ngay gio / Date-Time: 15/09/2026 08.26", "2026-09-15T01:26:00Z"),
+    ],
+)
+def test_time_colon_misread_as_dot_or_space(raw, expected):
+    """Real OCR output on three scanned synthetic receipts (eval 08/12/2026)."""
+    f = extract_fields(raw).fields
+    assert f.event_time_utc == expected
+
+
+@pytest.mark.parametrize(
+    "raw", ["Ngay gio: 18/10/2026 25.10", "Ngay gio: 18/10/2026 08.75"]
+)
+def test_dot_separated_time_is_still_range_checked(raw):
+    r = extract_fields(raw)
+    assert r.fields.event_time_utc is None
+    assert [e.code for e in r.errors] == ["INVALID_TIME"]
