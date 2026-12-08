@@ -31,6 +31,7 @@ services:
       OCR_URL: ${OCR_URL:-http://ocr:8000}
       OPTIMIZER_TIMEOUT_MS: ${OPTIMIZER_TIMEOUT_MS:-3000}
       OCR_TIMEOUT_MS: ${OCR_TIMEOUT_MS:-3000}
+      OCR_EXTRACT_TIMEOUT_MS: ${OCR_EXTRACT_TIMEOUT_MS:-30000}
     depends_on:
       db:
         condition: service_healthy
