@@ -43,7 +43,9 @@ describe('OcrValidationClient real Python HTTP integration', () => {
       expect(Array.isArray(result.validation_errors)).toBe(true);
       expect(Array.isArray(result.suggestions)).toBe(true);
       expect(typeof result.review_required).toBe('boolean');
-      expect(typeof result.can_confirm).toBe('boolean');
+      expect(result.review_required).toBe(false);
+      expect(result.review_reasons).toEqual([]);
+      expect(result.can_confirm).toBe(true);
     },
     Number(process.env.OCR_TIMEOUT_MS ?? 3_000) + 5_000,
   );
