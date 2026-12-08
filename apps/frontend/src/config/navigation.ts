@@ -23,7 +23,7 @@ export const NAV_PAGES: readonly NavPage[] = [
   {
     id: 'overview',
     name: 'Tổng quan',
-    featureCode: 'FOUNDATION',
+    featureCode: 'CORE',
     group: 'operations',
     subtitle:
       'Theo dõi sức khỏe hệ thống, mức sẵn sàng API và điều phối hành lang Bắc Ninh – Hải Phòng.',
@@ -62,12 +62,12 @@ export const NAV_PAGES: readonly NavPage[] = [
     featureCode: 'F6 · F9',
     group: 'operations',
     subtitle:
-      'Hiển thị bản đồ tuyến, bảng phân bổ lô hàng, lịch trình Gantt sà lan và xác suất lỡ tàu.',
-    stageLabel: 'F6 · Bản đồ & Gantt',
+      'Theo dõi kết quả phân bổ, bản đồ hành lang và lịch trình sà lan.',
+    stageLabel: 'Bản đồ & Gantt',
   },
   {
     id: 'comparison',
-    name: 'So sánh & xanh',
+    name: 'So sánh',
     featureCode: 'F7 · F11',
     group: 'analytics',
     subtitle:

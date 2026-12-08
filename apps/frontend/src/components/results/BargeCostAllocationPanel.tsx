@@ -4,6 +4,8 @@ import type { F6PlanDataOrigin, F6PlanResultBundle } from '../../types/planning'
 import { resolveBargeCostTrip } from '../../utils/bargeCostAllocation'
 import { formatDateTimeVn, formatNullableMetric, formatVndString } from '../../utils/formatters'
 import type { F6TripCapacitySummary } from '../../utils/resultsViewHelpers'
+import { EntityIdPill } from '../ui/EntityIdPill'
+import { KpiCard } from '../ui/KpiCard'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
@@ -21,8 +23,10 @@ export function BargeCostTripDetails({ details }: { details: TripDetails }) {
   return (
     <>
       <div className="page-stack cell-secondary" style={{ overflowWrap: 'anywhere' }}>
-        <div>Mã chuyến <code>{trip.code}</code> · Barge Trip ID <code>{trip.tripId}</code></div>
-        <div>Plan ID <code>{trip.planId}</code></div>
+        <div className="f4-result-badges">
+          <EntityIdPill id={trip.tripId} label={`Chuyến ${trip.code}`} />
+          <EntityIdPill id={trip.planId} label="Plan ID" />
+        </div>
         <div>ETD {formatDateTimeVn(trip.departureAt)} · ETA {formatDateTimeVn(trip.arrivalAt)} (Asia/Ho_Chi_Minh)</div>
         <div>{trip.shipmentCount} lô · Số doanh nghiệp chưa có dữ liệu</div>
       </div>
@@ -36,24 +40,38 @@ export function BargeCostTripDetails({ details }: { details: TripDetails }) {
           description="Cần đối chiếu sức chứa và các lô được phân bổ trước khi hiển thị tỷ lệ lấp đầy."
         />
       )}
-      <div className="kpi-skeleton-grid">
-        <article className="kpi-tile">
-          <span className="kpi-tile__label">TEU theo phân bổ</span>
-          <strong className="kpi-tile__value">{formatNullableMetric(usedTeu, 'TEU')}</strong>
-        </article>
-        <article className="kpi-tile">
-          <span className="kpi-tile__label">Sức chứa chuyến</span>
-          <strong className="kpi-tile__value">{formatNullableMetric(capacityTeu, 'TEU')}</strong>
-        </article>
-        <article className="kpi-tile">
-          <span className="kpi-tile__label">Tỷ lệ lấp đầy</span>
-          <strong className="kpi-tile__value">{utilizationPercent === null ? 'Chưa có dữ liệu' : `${utilizationPercent}%`}</strong>
-        </article>
-        <article className="kpi-tile">
-          <span className="kpi-tile__label">Chi phí cố định mở chuyến</span>
-          <strong className="kpi-tile__value">{openedFixedCostVnd === null ? 'Chưa có dữ liệu' : formatVndString(openedFixedCostVnd)}</strong>
-          {openedFixedCostVnd !== null && <span className="kpi-tile__hint">Kết quả TV1 · opened_trip_costs</span>}
-        </article>
+      <div className="kpi-grid">
+        <KpiCard
+          label="TEU theo phân bổ"
+          value={formatNullableMetric(usedTeu, 'TEU')}
+          accent="cyan"
+        />
+        <KpiCard
+          label="Sức chứa chuyến"
+          value={formatNullableMetric(capacityTeu, 'TEU')}
+          accent="teal"
+        />
+        <KpiCard
+          label="Tỷ lệ lấp đầy"
+          value={utilizationPercent === null ? 'Chưa có dữ liệu' : `${utilizationPercent}%`}
+          accent="navy"
+          hint={
+            utilizationPercent !== null ? (
+              <span className="f6-gantt-cap-meter" aria-hidden="true" style={{ display: 'block', marginTop: '4px' }}>
+                <span
+                  className="f6-gantt-cap-meter__fill"
+                  style={{ width: `${Math.min(100, Math.max(0, utilizationPercent))}%` }}
+                />
+              </span>
+            ) : undefined
+          }
+        />
+        <KpiCard
+          label="Chi phí cố định mở chuyến"
+          value={openedFixedCostVnd === null ? 'Chưa có dữ liệu' : formatVndString(openedFixedCostVnd)}
+          accent="amber"
+          hint={openedFixedCostVnd !== null ? 'Kết quả TV1 · opened_trip_costs' : undefined}
+        />
       </div>
       <StateNotice
         kind="empty"

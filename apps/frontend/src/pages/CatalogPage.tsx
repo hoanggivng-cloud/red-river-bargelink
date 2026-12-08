@@ -47,11 +47,11 @@ export function CatalogPage() {
   return (
     <div className="page-stack">
       <PageHeader
-        featureCode="F1 · DANH MỤC"
+        featureCode="F1 · Danh mục"
         title="Quản lý danh mục & dữ liệu nguồn"
-        subtitle="Quản trị địa điểm (KCN, ICD, cảng), tuyến vận tải đường bộ/đường thủy và biểu phí có ngày hiệu lực kèm truy vết nguồn."
+        subtitle="Quản trị địa điểm, tuyến vận tải và biểu phí có ngày hiệu lực kèm truy vết nguồn."
         stageLabel={
-          dataMode === 'mock' ? 'MOCK DATA · TV6-03A' : 'TV6-02 · Đã tích hợp F1'
+          dataMode === 'mock' ? 'Mock Data · TV6-03A' : 'TV6-02 · Đã tích hợp F1'
         }
         stageTone={dataMode === 'mock' ? 'warning' : 'success'}
       />
@@ -71,7 +71,7 @@ export function CatalogPage() {
         headerRight={
           dataMode === 'mock' ? (
             <StatusBadge tone="warning" dot>
-              MOCK DATA (synthetic)
+              Mock Data (synthetic)
             </StatusBadge>
           ) : (
             <StatusBadge tone="info">Chỉ gọi NestJS /api/v1</StatusBadge>

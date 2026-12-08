@@ -454,14 +454,14 @@ export function RoutesTab({
                           {TRANSPORT_MODE_LABELS[route.mode]}
                         </StatusBadge>
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {route.distanceKm === null ? (
                           <span className="text-muted">Chưa có dữ liệu</span>
                         ) : (
                           formatNullableMetric(route.distanceKm, 'km')
                         )}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {route.durationHours === null ? (
                           <span className="text-muted">Chưa có dữ liệu</span>
                         ) : (

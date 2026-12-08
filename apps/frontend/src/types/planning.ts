@@ -73,11 +73,11 @@ export type DomainDataStatus =
   | 'unknown'
 
 export const DOMAIN_DATA_STATUS_LABELS: Record<DomainDataStatus, string> = {
-  real: 'Nhãn nghiệp vụ: real (chứng từ thật)',
-  estimated: 'Nhãn nghiệp vụ: estimated (ước lượng)',
-  synthetic: 'Nhãn nghiệp vụ: synthetic (giả lập)',
-  mixed: 'Nhãn nghiệp vụ: nhiều nguồn lẫn (real/estimated/synthetic)',
-  unknown: 'Nhãn nghiệp vụ: chưa gắn trên snapshot',
+  real: 'Dữ liệu: real (chứng từ thật)',
+  estimated: 'Dữ liệu: estimated (ước lượng)',
+  synthetic: 'Dữ liệu: synthetic (giả lập)',
+  mixed: 'Dữ liệu: nhiều nguồn lẫn',
+  unknown: 'Dữ liệu: chưa gắn nhãn',
 }
 
 export type ResearchTripUsage = {

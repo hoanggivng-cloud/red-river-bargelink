@@ -35,6 +35,8 @@ import {
   validateF5Configuration,
 } from '../../utils/planningHelpers'
 import { AlertCircleIcon, InfoIcon, RefreshIcon } from '../icons/AppIcons'
+import { EntityIdPill } from '../ui/EntityIdPill'
+import { KpiCard } from '../ui/KpiCard'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge, type BadgeTone } from '../ui/StatusBadge'
@@ -1159,44 +1161,33 @@ export function WeeklyPlanningPanel() {
                 )}
 
                 <div className="f4-cost-compare">
-                  <article className="kpi-tile">
-                    <span className="kpi-tile__label">Tổng chi phí (VND)</span>
-                    <strong className="kpi-tile__value cell-mono">
-                      {f6Bundle.totalCostVnd !== null
+                  <KpiCard
+                    label="Chi phí vận tải"
+                    value={
+                      f6Bundle.totalCostVnd !== null
                         ? formatVndString(f6Bundle.totalCostVnd)
-                        : 'Chưa có dữ liệu (null)'}
-                    </strong>
-                    <span className="kpi-tile__hint">
-                      KeHoach.totalCostVnd
-                    </span>
-                  </article>
-                  <article className="kpi-tile">
-                    <span className="kpi-tile__label">
-                      Tổng phát thải (kgCO₂e)
-                    </span>
-                    <strong className="kpi-tile__value cell-mono">
-                      {f6Bundle.totalCo2eKg !== null
-                        ? `${f6Bundle.totalCo2eKg} kgCO₂e`
-                        : 'Chưa có dữ liệu (null)'}
-                    </strong>
-                    <span className="kpi-tile__hint">
-                      KeHoach.totalCo2eKg
-                    </span>
-                  </article>
+                        : 'Chưa có dữ liệu'
+                    }
+                    accent="teal"
+                  />
+                  <KpiCard
+                    label="Tổng phát thải"
+                    value={f6Bundle.totalCo2eKg !== null ? f6Bundle.totalCo2eKg : 'Chưa có dữ liệu'}
+                    unit={f6Bundle.totalCo2eKg !== null ? 'kgCO₂e' : undefined}
+                    accent="green"
+                  />
                 </div>
 
                 <div className="f5-handoff-box">
                   <div className="f5-handoff-box__content">
-                    <div>
-                      <strong>Đầu ra bàn giao sang màn hình F6:</strong> Plan ID{' '}
-                      <code className="code-pill">{f6Bundle.planId}</code> · Cửa
-                      sổ: {formatDateTimeVn(f6Bundle.windowStart)} →{' '}
-                      {formatDateTimeVn(f6Bundle.windowEnd)} ·{' '}
-                      {f6Bundle.allocations.length} phân bổ.
-                    </div>
-                    <div className="cell-secondary">
-                      Route ID &amp; điểm trung gian giữ nguyên{' '}
-                      <code>null</code> khi Read DTO chưa trả về.
+                    <div className="f4-result-badges">
+                      <strong>Đầu ra bàn giao sang màn hình F6:</strong>
+                      <EntityIdPill id={f6Bundle.planId} label="Plan ID" />
+                      <span>
+                        {formatDateTimeVn(f6Bundle.windowStart)} →{' '}
+                        {formatDateTimeVn(f6Bundle.windowEnd)} ·{' '}
+                        {f6Bundle.allocations.length} phân bổ
+                      </span>
                     </div>
                   </div>
                   <button

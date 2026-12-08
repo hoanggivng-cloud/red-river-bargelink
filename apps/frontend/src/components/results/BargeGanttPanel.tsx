@@ -50,12 +50,10 @@ export function BargeGanttPanel({
     <div className="page-stack">
       <div className="f6-gantt-head">
         <div className="cell-secondary">
-          Hiển thị thời gian theo múi giờ <strong>Asia/Ho_Chi_Minh</strong> (giữ
-          UTC ở tầng dữ liệu).
+          Múi giờ <strong>Asia/Ho_Chi_Minh</strong>
           {ganttModel.axisStartIso && ganttModel.axisEndIso && (
             <>
-              {' '}
-              Khung trục:{' '}
+              {' · Khung trục: '}
               <span title={ganttModel.axisStartIso}>
                 {formatDateTimeVn(ganttModel.axisStartIso)}
               </span>{' '}
@@ -142,7 +140,7 @@ export function BargeGanttPanel({
                       <span>{trip.code}</span>
                     </div>
                   </div>
-                  <div className="f6-gantt-times cell-mono">
+                  <div className="f6-gantt-times cell-num">
                     <span title={trip.departureAt ?? undefined}>
                       ETD: {formatDateTimeVn(trip.departureAt)}
                     </span>
@@ -150,6 +148,16 @@ export function BargeGanttPanel({
                       ETA: {formatDateTimeVn(trip.arrivalAt)}
                     </span>
                   </div>
+                  {trip.utilizationPercent !== null && (
+                    <div className="f6-gantt-cap-meter" aria-hidden="true">
+                      <span
+                        className="f6-gantt-cap-meter__fill"
+                        style={{
+                          width: `${Math.min(100, Math.max(0, trip.utilizationPercent))}%`,
+                        }}
+                      />
+                    </div>
+                  )}
                 </div>
               </button>
             )
@@ -247,7 +255,7 @@ export function BargeGanttPanel({
                       />
                     )}
                   </div>
-                  <div className="cell-secondary cell-mono">
+                  <div className="cell-secondary cell-num">
                     {formatDateTimeVn(win.readyAt)} →{' '}
                     {formatDateTimeVn(win.cutoffAt)}
                   </div>

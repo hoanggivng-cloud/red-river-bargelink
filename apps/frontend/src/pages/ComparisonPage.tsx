@@ -1,12 +1,14 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { formatApiError, isAbortError } from '../api/client'
-import { ComparisonCharts } from '../components/comparison/ComparisonCharts'
+import { ComparisonCharts, ModalSplitComparisonSection } from '../components/comparison/ComparisonCharts'
 import { GreenLogisticsDashboard } from '../components/comparison/GreenLogisticsDashboard'
 import {
   AlertCircleIcon,
   InfoIcon,
   RefreshIcon,
 } from '../components/icons/AppIcons'
+import { EntityIdPill } from '../components/ui/EntityIdPill'
+import { KpiCard } from '../components/ui/KpiCard'
 import { PageHeader } from '../components/ui/PageHeader'
 import { SectionCard } from '../components/ui/SectionCard'
 import { StateNotice } from '../components/ui/StateNotice'
@@ -224,7 +226,7 @@ export function ComparisonPage() {
   return (
     <div className="page-stack">
       <PageHeader
-        featureCode="F7 · F11 · SO SÁNH & XANH"
+        featureCode="F7 · F11 · So sánh & Xanh"
         title={tab === 'green' ? 'Dashboard logistics xanh' : 'So sánh phương án & Chỉ số phát thải CO₂e'}
         subtitle={tab === 'green'
           ? 'Xem CO₂e, cường độ phát thải, cơ cấu TEU và điểm chi phí – CO₂e của kế hoạch đang chọn.'
@@ -472,10 +474,10 @@ export function ComparisonPage() {
                     dot
                   >
                     {f7Bundle.dataOrigin === 'real_read_api'
-                      ? 'NGUỒN TẢI: BACKEND READ API'
+                      ? 'Nguồn: Backend Read API'
                       : f7Bundle.dataOrigin === 'research_base_control'
-                        ? 'NGUỒN TẢI: NGHIÊN CỨU TV1 (BASE CONTROL)'
-                        : 'NGUỒN TẢI: MOCK UI FIXTURE'}
+                        ? 'Nguồn: Nghiên cứu TV1 (BASE CONTROL)'
+                        : 'Nguồn: Dữ liệu mô phỏng'}
                   </StatusBadge>
                   <StatusBadge
                     tone={f7Bundle.domainDataStatus === 'real' ? 'success' : 'neutral'}
@@ -488,14 +490,13 @@ export function ComparisonPage() {
               <div className="f7-meta-grid">
                 <div className="f7-meta-item">
                   <span>Mã kế hoạch</span>
-                  <strong
-                    className="cell-mono"
-                    title={f7Bundle.planId}
-                  >
-                    {f7Bundle.scenarioId
-                      ? `${f7Bundle.scenarioId} (${formatPlanShortId(f7Bundle.planId)})`
-                      : formatPlanShortId(f7Bundle.planId)}
-                  </strong>
+                  <div>
+                    {f7Bundle.scenarioId ? (
+                      <strong title={f7Bundle.planId}>{f7Bundle.scenarioId}</strong>
+                    ) : (
+                      <EntityIdPill id={f7Bundle.planId} />
+                    )}
+                  </div>
                 </div>
                 <div className="f7-meta-item">
                   <span>Khoảng thời gian (Asia/Ho_Chi_Minh)</span>
@@ -508,7 +509,7 @@ export function ComparisonPage() {
                   <span>Mục tiêu &amp; Rủi ro β</span>
                   <strong>
                     {OBJECTIVE_MODE_META[f7Bundle.objectiveMode].label} · β ={' '}
-                    <span className="cell-mono">{f7Bundle.riskBeta}</span>
+                    <span className="cell-num">{f7Bundle.riskBeta}</span>
                   </strong>
                 </div>
                 <div className="f7-meta-item">
@@ -523,13 +524,13 @@ export function ComparisonPage() {
                       </StatusBadge>
                     )}
                     <span className="cell-secondary cell-mono">
-                      {f7Bundle.solverVersion ?? 'Chưa ghi nhận solverVersion'}
+                      {f7Bundle.solverVersion ?? 'Chưa ghi nhận solver'}
                     </span>
                   </div>
                 </div>
                 <div className="f7-meta-item">
                   <span>Quy mô tập lô hàng</span>
-                  <strong className="cell-mono">
+                  <strong className="cell-num">
                     {f7Bundle.shipmentCount === null ? 'Chưa có số lô' : `${f7Bundle.shipmentCount} lô`} ·{' '}
                     {f7Bundle.containerCount !== null
                       ? `${f7Bundle.containerCount} cont`
@@ -542,10 +543,10 @@ export function ComparisonPage() {
                 </div>
                 <div className="f7-meta-item">
                   <span>Giới hạn phát thải ε</span>
-                  <strong className="cell-mono">
+                  <strong className="cell-num">
                     {f7Bundle.emissionLimitKg !== null
                       ? `${f7Bundle.emissionLimitKg} kgCO₂e`
-                      : 'Không giới hạn (null)'}
+                      : 'Không giới hạn'}
                   </strong>
                 </div>
               </div>
@@ -585,8 +586,8 @@ export function ComparisonPage() {
 
                       <div className="f7-alt-card__hero">
                         <div className="f7-hero-metric">
-                          <span>Tổng chi phí vận tải</span>
-                          <strong className="cell-mono">
+                          <span>Chi phí vận tải</span>
+                          <strong className="cell-num">
                             {alt.availability === 'available' &&
                             alt.totalCostVnd !== null
                               ? formatVndString(alt.totalCostVnd)
@@ -615,7 +616,7 @@ export function ComparisonPage() {
 
                         <div className="f7-hero-metric">
                           <span>Tổng phát thải CO₂e</span>
-                          <strong className="cell-mono">
+                          <strong className="cell-num">
                             {alt.availability === 'available' &&
                             alt.totalCo2eKg !== null
                               ? formatCo2eKg(alt.totalCo2eKg)
@@ -638,7 +639,7 @@ export function ComparisonPage() {
                       <dl className="f7-alt-card__dl">
                         <div>
                           <dt>Tổng số lô</dt>
-                          <dd className="cell-mono">
+                          <dd className="cell-num">
                             {alt.shipmentCount !== null
                               ? `${alt.shipmentCount} lô`
                               : 'Chưa có'}
@@ -646,7 +647,7 @@ export function ComparisonPage() {
                         </div>
                         <div>
                           <dt>Đường bộ / Đa phương thức (lô)</dt>
-                          <dd className="cell-mono">
+                          <dd className="cell-num">
                             {alt.roadShipmentCount !== null &&
                             alt.multimodalShipmentCount !== null
                               ? `${alt.roadShipmentCount} ROAD · ${alt.multimodalShipmentCount} ĐPT`
@@ -655,7 +656,7 @@ export function ComparisonPage() {
                         </div>
                         <div>
                           <dt>Tổng TEU / TEU đường thủy</dt>
-                          <dd className="cell-mono">
+                          <dd className="cell-num">
                             {alt.teuTotal !== null && alt.multimodalTeu !== null
                               ? `${alt.teuTotal} TEU (${alt.multimodalTeu} TEU thủy)`
                               : 'Chưa có'}
@@ -663,7 +664,7 @@ export function ComparisonPage() {
                         </div>
                         <div>
                           <dt>Tỷ lệ TEU đường thủy</dt>
-                          <dd className="cell-mono">
+                          <dd className="cell-num">
                             {alt.waterwayTeuSharePercent !== null
                               ? formatSharePercent(alt.waterwayTeuSharePercent)
                               : 'Chưa có'}
@@ -703,10 +704,13 @@ export function ComparisonPage() {
             {/* C. Các biểu đồ so sánh F7 */}
             <SectionCard
               title="C. Biểu đồ so sánh phương án (F7)"
-              description="Trực quan hóa chi phí, phát thải CO₂e và cơ cấu phương thức vận tải theo từng mẫu số tách biệt."
+              description="Đối chiếu chi phí vận tải và phát thải CO₂e giữa các phương án trên cùng tập lô hàng."
             >
-              <ComparisonCharts bundle={f7Bundle} />
+              <ComparisonCharts bundle={f7Bundle} showModalSplit={false} />
             </SectionCard>
+
+            {/* Cơ cấu vận tải (section độc lập) */}
+            <ModalSplitComparisonSection bundle={f7Bundle} />
 
             {/* D. Bảng đối chiếu chỉ tiêu chi tiết */}
             <SectionCard
@@ -730,29 +734,29 @@ export function ComparisonPage() {
                       <td colSpan={6}>1. Chi phí vận tải</td>
                     </tr>
                     <tr>
-                      <td>Tổng chi phí kế hoạch (VND)</td>
-                      <td className="cell-mono">
+                      <td>Chi phí vận tải (VND)</td>
+                      <td className="cell-num">
                         {f7Bundle.optimal.availability === 'available' &&
                         f7Bundle.optimal.totalCostVnd !== null
                           ? formatVndString(f7Bundle.optimal.totalCostVnd)
                           : 'Chưa có / Không khả thi'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.allTruck.availability === 'available' &&
                         f7Bundle.allTruck.totalCostVnd !== null
                           ? formatVndString(f7Bundle.allTruck.totalCostVnd)
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.heuristic.availability === 'available' &&
                         f7Bundle.heuristic.totalCostVnd !== null
                           ? formatVndString(f7Bundle.heuristic.totalCostVnd)
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {formatCostDifference(f7Bundle.costVsAllTruck)}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {formatCostDifference(f7Bundle.costVsHeuristic)}
                       </td>
                     </tr>
@@ -762,41 +766,41 @@ export function ComparisonPage() {
                     </tr>
                     <tr>
                       <td>Tổng phát thải (kgCO₂e)</td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.optimal.availability === 'available'
                           ? formatCo2eKg(f7Bundle.optimal.totalCo2eKg)
                           : 'Chưa có / Không khả thi'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.allTruck.availability === 'available'
                           ? formatCo2eKg(f7Bundle.allTruck.totalCo2eKg)
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.heuristic.availability === 'available'
                           ? formatCo2eKg(f7Bundle.heuristic.totalCo2eKg)
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {formatCo2eDifference(f7Bundle.co2eVsAllTruck)}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {formatCo2eDifference(f7Bundle.co2eVsHeuristic)}
                       </td>
                     </tr>
                     <tr>
                       <td>Cường độ phát thải (kgCO₂e / TEU)</td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.optimal.co2eKgPerTeu !== null
                           ? `${f7Bundle.optimal.co2eKgPerTeu} kgCO₂e/TEU`
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.allTruck.co2eKgPerTeu !== null
                           ? `${f7Bundle.allTruck.co2eKgPerTeu} kgCO₂e/TEU`
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.heuristic.co2eKgPerTeu !== null
                           ? `${f7Bundle.heuristic.co2eKgPerTeu} kgCO₂e/TEU`
                           : 'Chưa có dữ liệu'}
@@ -810,19 +814,19 @@ export function ComparisonPage() {
                     </tr>
                     <tr>
                       <td>ROAD / Đa phương thức (% lô ĐPT)</td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.optimal.roadShipmentCount !== null &&
                         f7Bundle.optimal.multimodalShipmentCount !== null
                           ? `${f7Bundle.optimal.roadShipmentCount} ROAD / ${f7Bundle.optimal.multimodalShipmentCount} ĐPT (${formatSharePercent(f7Bundle.optimal.multimodalShipmentSharePercent)})`
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.allTruck.roadShipmentCount !== null &&
                         f7Bundle.allTruck.multimodalShipmentCount !== null
                           ? `${f7Bundle.allTruck.roadShipmentCount} ROAD / ${f7Bundle.allTruck.multimodalShipmentCount} ĐPT (${formatSharePercent(f7Bundle.allTruck.multimodalShipmentSharePercent)})`
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.heuristic.roadShipmentCount !== null &&
                         f7Bundle.heuristic.multimodalShipmentCount !== null
                           ? `${f7Bundle.heuristic.roadShipmentCount} ROAD / ${f7Bundle.heuristic.multimodalShipmentCount} ĐPT (${formatSharePercent(f7Bundle.heuristic.multimodalShipmentSharePercent)})`
@@ -833,25 +837,25 @@ export function ComparisonPage() {
                     </tr>
 
                     <tr className="f7-table-group">
-                      <td colSpan={6}>4. Phân bổ Container &amp; TEU</td>
+                      <td colSpan={6}>4. Container &amp; TEU</td>
                     </tr>
                     <tr>
                       <td>Tổng container (ROAD / ĐPT)</td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.optimal.containerCount !== null &&
                         f7Bundle.optimal.roadContainerCount !== null &&
                         f7Bundle.optimal.multimodalContainerCount !== null
                           ? `${f7Bundle.optimal.containerCount} cont (${f7Bundle.optimal.roadContainerCount} / ${f7Bundle.optimal.multimodalContainerCount})`
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.allTruck.containerCount !== null &&
                         f7Bundle.allTruck.roadContainerCount !== null &&
                         f7Bundle.allTruck.multimodalContainerCount !== null
                           ? `${f7Bundle.allTruck.containerCount} cont (${f7Bundle.allTruck.roadContainerCount} / ${f7Bundle.allTruck.multimodalContainerCount})`
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.heuristic.containerCount !== null &&
                         f7Bundle.heuristic.roadContainerCount !== null &&
                         f7Bundle.heuristic.multimodalContainerCount !== null
@@ -863,19 +867,19 @@ export function ComparisonPage() {
                     </tr>
                     <tr>
                       <td>Tổng TEU · TEU đường thủy (% TEU thủy)</td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.optimal.teuTotal !== null &&
                         f7Bundle.optimal.multimodalTeu !== null
                           ? `${f7Bundle.optimal.teuTotal} TEU · ${f7Bundle.optimal.multimodalTeu} TEU (${formatSharePercent(f7Bundle.optimal.waterwayTeuSharePercent)})`
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.allTruck.teuTotal !== null &&
                         f7Bundle.allTruck.multimodalTeu !== null
                           ? `${f7Bundle.allTruck.teuTotal} TEU · ${f7Bundle.allTruck.multimodalTeu} TEU (${formatSharePercent(f7Bundle.allTruck.waterwayTeuSharePercent)})`
                           : 'Chưa có dữ liệu'}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {f7Bundle.heuristic.teuTotal !== null &&
                         f7Bundle.heuristic.multimodalTeu !== null
                           ? `${f7Bundle.heuristic.teuTotal} TEU · ${f7Bundle.heuristic.multimodalTeu} TEU (${formatSharePercent(f7Bundle.heuristic.waterwayTeuSharePercent)})`
@@ -965,57 +969,56 @@ export function ComparisonPage() {
                 <StatusBadge tone="warning">F11 cơ bản · Chờ đa nghiệm TV1</StatusBadge>
               }
             >
-              <div className="kpi-skeleton-grid">
-                <article className="kpi-tile">
-                  <span className="kpi-tile__label">CO₂e phương án tối ưu</span>
-                  <strong className="kpi-tile__value cell-mono">
-                    {f7Bundle.optimal.availability === 'available'
+              <div className="kpi-grid">
+                <KpiCard
+                  label="CO₂e phương án tối ưu"
+                  value={
+                    f7Bundle.optimal.availability === 'available'
                       ? formatCo2eKg(f7Bundle.f11Summary.optimalCo2eKg)
-                      : 'Chưa có / Vô nghiệm'}
-                  </strong>
-                  <span className="kpi-tile__hint">
-                    {f7Bundle.optimal.availability === 'available'
+                      : 'Chưa có / Vô nghiệm'
+                  }
+                  accent="green"
+                  hint={
+                    f7Bundle.optimal.availability === 'available'
                       ? formatCo2eTonnesFromKg(f7Bundle.f11Summary.optimalCo2eKg)
-                      : 'Không tính khi thiếu nghiệm'}
-                  </span>
-                </article>
-
-                <article className="kpi-tile">
-                  <span className="kpi-tile__label">Chênh lệch CO₂e vs All-Truck</span>
-                  <strong className="kpi-tile__value cell-mono">
-                    {formatCo2eDifference(f7Bundle.f11Summary.co2eVsAllTruck)}
-                  </strong>
-                  {!f7Bundle.f11Summary.co2eVsAllTruck.comparable && f7Bundle.f11Summary.co2eVsAllTruck.note && (
-                    <span className="kpi-tile__hint">{f7Bundle.f11Summary.co2eVsAllTruck.note}</span>
-                  )}
-                </article>
-
-                <article className="kpi-tile">
-                  <span className="kpi-tile__label">Chênh lệch CO₂e vs Heuristic</span>
-                  <strong className="kpi-tile__value cell-mono">
-                    {formatCo2eDifference(f7Bundle.f11Summary.co2eVsHeuristic)}
-                  </strong>
-                  {!f7Bundle.f11Summary.co2eVsHeuristic.comparable && f7Bundle.f11Summary.co2eVsHeuristic.note && (
-                    <span className="kpi-tile__hint">{f7Bundle.f11Summary.co2eVsHeuristic.note}</span>
-                  )}
-                </article>
-
-                <article className="kpi-tile">
-                  <span className="kpi-tile__label">Tỷ lệ TEU đi đường thủy</span>
-                  <strong className="kpi-tile__value cell-mono">
-                    {f7Bundle.f11Summary.waterwayTeuSharePercent !== null
-                      ? formatSharePercent(
-                          f7Bundle.f11Summary.waterwayTeuSharePercent,
-                        )
-                      : 'Chưa có'}
-                  </strong>
-                  <span className="kpi-tile__hint">
-                    {f7Bundle.f11Summary.waterwayTeu !== null &&
+                      : 'Không tính khi thiếu nghiệm'
+                  }
+                />
+                <KpiCard
+                  label="Chênh lệch CO₂e vs All-Truck"
+                  value={formatCo2eDifference(f7Bundle.f11Summary.co2eVsAllTruck)}
+                  accent="teal"
+                  hint={
+                    !f7Bundle.f11Summary.co2eVsAllTruck.comparable && f7Bundle.f11Summary.co2eVsAllTruck.note
+                      ? f7Bundle.f11Summary.co2eVsAllTruck.note
+                      : undefined
+                  }
+                />
+                <KpiCard
+                  label="Chênh lệch CO₂e vs Heuristic"
+                  value={formatCo2eDifference(f7Bundle.f11Summary.co2eVsHeuristic)}
+                  accent="cyan"
+                  hint={
+                    !f7Bundle.f11Summary.co2eVsHeuristic.comparable && f7Bundle.f11Summary.co2eVsHeuristic.note
+                      ? f7Bundle.f11Summary.co2eVsHeuristic.note
+                      : undefined
+                  }
+                />
+                <KpiCard
+                  label="Tỷ lệ TEU đi đường thủy"
+                  value={
+                    f7Bundle.f11Summary.waterwayTeuSharePercent !== null
+                      ? formatSharePercent(f7Bundle.f11Summary.waterwayTeuSharePercent)
+                      : 'Chưa có'
+                  }
+                  accent="navy"
+                  hint={
+                    f7Bundle.f11Summary.waterwayTeu !== null &&
                     f7Bundle.f11Summary.totalTeu !== null
                       ? `${f7Bundle.f11Summary.waterwayTeu}/${f7Bundle.f11Summary.totalTeu} TEU qua ICD–sà lan`
-                      : 'Thiếu metadata TEU từng lô'}
-                  </span>
-                </article>
+                      : 'Thiếu metadata TEU từng lô'
+                  }
+                />
               </div>
 
               <div className="f7-pareto-wait-box">

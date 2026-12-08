@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { HealthState } from '../../api/client'
 import {
   getHashForPage,
@@ -7,16 +7,20 @@ import {
   type NavPage,
   type PageId,
 } from '../../config/navigation'
+import type { UiSession } from '../../context/authSession'
 import { useDataMode } from '../../context/useDataMode'
 import type { MockSimulationBehavior } from '../../services/dataService'
 import {
   AnchorIcon,
   BrandMarkIcon,
+  ChevronDownIcon,
   CloseIcon,
   InfoIcon,
+  LogOutIcon,
   MenuIcon,
   NavIcon,
   RefreshIcon,
+  UserIcon,
 } from '../icons/AppIcons'
 import { StatusBadge } from '../ui/StatusBadge'
 
@@ -24,6 +28,8 @@ type AppShellProps = {
   activePage: PageId
   currentPage: NavPage
   healthState: HealthState
+  session?: UiSession | null
+  onLogout?: () => void
   children: ReactNode
 }
 
@@ -38,7 +44,7 @@ function TopbarHealthPill({
     return (
       <a href="#/overview" className="topbar-health-link">
         <StatusBadge tone="warning" dot>
-          MOCK DATA
+          Mock Data
         </StatusBadge>
       </a>
     )
@@ -81,9 +87,13 @@ export function AppShell({
   activePage,
   currentPage,
   healthState,
+  session = null,
+  onLogout,
   children,
 }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false)
+  const accountMenuRef = useRef<HTMLDivElement | null>(null)
   const {
     dataMode,
     setDataMode,
@@ -93,15 +103,29 @@ export function AppShell({
   } = useDataMode()
 
   useEffect(() => {
-    if (!mobileMenuOpen) return
+    if (!mobileMenuOpen && !accountMenuOpen) return
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileMenuOpen(false)
+        setAccountMenuOpen(false)
+      }
+    }
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        accountMenuOpen &&
+        accountMenuRef.current &&
+        !accountMenuRef.current.contains(event.target as Node)
+      ) {
+        setAccountMenuOpen(false)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [mobileMenuOpen])
+    window.addEventListener('mousedown', handlePointerDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('mousedown', handlePointerDown)
+    }
+  }, [mobileMenuOpen, accountMenuOpen])
 
   return (
     <div className="app-shell">
@@ -189,7 +213,7 @@ export function AppShell({
           <p className="sidebar__footer-meta">
             TEU · VND · kgCO₂e · Asia/Ho_Chi_Minh
           </p>
-          <p className="sidebar__footer-phase">TV6-01 · Foundation UI</p>
+          <p className="sidebar__footer-phase">Smart Logistics · Control Tower</p>
         </footer>
       </aside>
 
@@ -252,23 +276,72 @@ export function AppShell({
             </div>
 
             <TopbarHealthPill healthState={healthState} dataMode={dataMode} />
+
+            <div className="account-menu" ref={accountMenuRef}>
+              <button
+                type="button"
+                className="account-menu__trigger"
+                aria-haspopup="menu"
+                aria-expanded={accountMenuOpen}
+                aria-label="Menu tài khoản"
+                onClick={() => setAccountMenuOpen((open) => !open)}
+              >
+                <span className="account-menu__avatar" aria-hidden="true">
+                  <UserIcon size={15} />
+                </span>
+                <span className="account-menu__name">
+                  {session ? session.displayName : 'Xem trước UI'}
+                </span>
+                <span className="account-menu__tag">Demo</span>
+                <ChevronDownIcon size={14} className="account-menu__chevron" />
+              </button>
+
+              {accountMenuOpen && (
+                <div className="account-menu__dropdown" role="menu" aria-label="Tùy chọn tài khoản">
+                  <div className="account-menu__summary">
+                    <strong>{session ? session.displayName : 'Phiên xem trước'}</strong>
+                    <span>
+                      {session
+                        ? `Tài khoản Demo (@${session.username}) · Chưa kết nối xác thực TV5`
+                        : 'Chưa kết nối xác thực Backend (F14 chờ triển khai)'}
+                    </span>
+                  </div>
+                  <div className="account-menu__divider" />
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="account-menu__action account-menu__action--danger"
+                    onClick={() => {
+                      setAccountMenuOpen(false)
+                      if (onLogout) {
+                        onLogout()
+                      } else {
+                        window.location.hash = '#/login'
+                      }
+                    }}
+                  >
+                    <LogOutIcon size={15} />
+                    <span>Đăng xuất</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </header>
 
         {dataMode === 'mock' && (
           <div className="mock-banner" role="region" aria-label="Thanh chế độ Mock Data">
             <div className="mock-banner__info">
-              <InfoIcon size={16} />
+              <InfoIcon size={15} />
               <span>
-                <strong>MOCK DATA:</strong> F1–F5 và màn hình Kết quả (F6) đang
-                dùng dữ liệu mô phỏng / fixture <code>synthetic</code> trong bộ
-                nhớ trình duyệt (không gửi request ghi tới Backend).
+                <strong>Chế độ Mock:</strong> Đang dùng dữ liệu mô phỏng{' '}
+                <code>synthetic</code> trên trình duyệt (không ghi Backend).
               </span>
             </div>
 
             <div className="mock-banner__controls">
               <label className="mock-banner__select-wrap">
-                <span>Trạng thái mô phỏng:</span>
+                <span>Mô phỏng:</span>
                 <select
                   className="field-select field-select--compact"
                   value={mockSimulation}
@@ -290,7 +363,7 @@ export function AppShell({
                 onClick={resetMockData}
               >
                 <RefreshIcon size={13} />
-                <span>Reset dữ liệu Mock</span>
+                <span>Reset Mock</span>
               </button>
 
               <button
@@ -298,7 +371,7 @@ export function AppShell({
                 className="btn btn--secondary btn--sm"
                 onClick={() => setDataMode('api')}
               >
-                Chuyển về API Mode
+                Về API Mode
               </button>
             </div>
           </div>

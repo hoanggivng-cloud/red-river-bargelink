@@ -488,7 +488,7 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                         </div>
                       </td>
                       <td>
-                        <div className="cell-mono cell-amount">
+                        <div className="cell-num cell-amount">
                           {formatVndString(tariff.amountVnd)}
                         </div>
                         <StatusBadge tone="navy">
@@ -502,7 +502,7 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                           <span className="text-muted">Áp dụng chung</span>
                         )}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         <div>Từ: {formatDateTimeVn(tariff.validFrom)}</div>
                         <div className="cell-secondary">
                           Đến:{' '}

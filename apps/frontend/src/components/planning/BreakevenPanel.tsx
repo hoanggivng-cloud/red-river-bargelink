@@ -31,6 +31,7 @@ import {
 } from '../../utils/breakevenHelpers'
 import { formatShortEntityId, formatVndString } from '../../utils/formatters'
 import { AlertCircleIcon, InfoIcon, RefreshIcon } from '../icons/AppIcons'
+import { KpiCard } from '../ui/KpiCard'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge, type BadgeTone } from '../ui/StatusBadge'
@@ -980,8 +981,8 @@ export function BreakevenPanel() {
 
               <div className="f4-breakeven-box">
                 <div className="f4-breakeven-box__metric">
-                  <span>Điểm hòa vốn (breakeven_point · chuỗi D9)</span>
-                  <strong className="cell-mono">
+                  <span>Điểm hòa vốn</span>
+                  <strong className="cell-num">
                     {result.breakeven_point ?? 'Chưa có dữ liệu'}
                   </strong>
                 </div>
@@ -1004,33 +1005,27 @@ export function BreakevenPanel() {
               </div>
 
               <div className="f4-cost-compare">
-                <article className="kpi-tile">
-                  <span className="kpi-tile__label">
-                    Chi phí Đường bộ (tham chiếu)
-                  </span>
-                  <strong className="kpi-tile__value cell-mono">
-                    {result.road_total_vnd !== null
+                <KpiCard
+                  label="Chi phí Đường bộ (tham chiếu)"
+                  value={
+                    result.road_total_vnd !== null
                       ? formatVndString(result.road_total_vnd)
-                      : 'Chưa có dữ liệu'}
-                  </strong>
-                  <span className="kpi-tile__hint">
-                    Không biến null thành 0
-                  </span>
-                </article>
+                      : 'Chưa có dữ liệu'
+                  }
+                  accent="amber"
+                  hint="Không quy đổi null thành 0"
+                />
 
-                <article className="kpi-tile">
-                  <span className="kpi-tile__label">
-                    Chi phí Đa phương thức (tham chiếu)
-                  </span>
-                  <strong className="kpi-tile__value cell-mono">
-                    {result.multimodal_total_vnd !== null
+                <KpiCard
+                  label="Chi phí Đa phương thức (tham chiếu)"
+                  value={
+                    result.multimodal_total_vnd !== null
                       ? formatVndString(result.multimodal_total_vnd)
-                      : 'Chưa có dữ liệu'}
-                  </strong>
-                  <span className="kpi-tile__hint">
-                    Không biến null thành 0
-                  </span>
-                </article>
+                      : 'Chưa có dữ liệu'
+                  }
+                  accent="teal"
+                  hint="Không quy đổi null thành 0"
+                />
               </div>
 
               {result.cost_scope_label && (
@@ -1082,7 +1077,7 @@ export function BreakevenPanel() {
                             </td>
                             <td>{APPLIES_TO_LABELS[row.applies_to]}</td>
                             <td>{FEE_BASIS_LABELS[row.basis]}</td>
-                            <td className="cell-mono">
+                            <td className="cell-num">
                               {formatVndString(row.amount_vnd)}
                             </td>
                           </tr>

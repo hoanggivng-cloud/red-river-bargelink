@@ -219,7 +219,7 @@ export function WhatIfPage() {
   return (
     <div className="page-stack">
       <PageHeader
-        featureCode="F12 · WHAT-IF"
+        featureCode="F12 · What-if"
         title="Phân tích độ nhạy (What-if)"
         subtitle="Chọn kế hoạch tham chiếu và xem trước cấu hình thay đổi tham số vận tải."
         stageLabel="F12 · Chờ API phân tích"

@@ -121,15 +121,15 @@ export function PlanningAllocations({ bundle }: { bundle: F6PlanResultBundle }) 
                         )}
                       </div>
                     </td>
-                    <td className="cell-mono">
+                    <td className="cell-num">
                       {row.containerCount !== null
                         ? `${row.containers20ft ?? 0}×20 · ${row.containers40ft ?? 0}×40 (${row.teuTotal ?? '—'} TEU)`
                         : 'Chờ join F2'}
                     </td>
-                    <td className="cell-mono">
-                      <div>{row.costVnd !== null ? formatVndString(row.costVnd) : 'Chưa có (null)'}</div>
+                    <td className="cell-num">
+                      <div>{row.costVnd !== null ? formatVndString(row.costVnd) : 'Chưa có dữ liệu'}</div>
                       <div className="cell-secondary">
-                        {row.co2eKg ?? 'null'} kgCO₂e · p = {row.missProbability ?? 'null'}
+                        {row.co2eKg ?? '—'} kgCO₂e · p = {row.missProbability ?? '—'}
                       </div>
                     </td>
                     {canPreviewLocks && (

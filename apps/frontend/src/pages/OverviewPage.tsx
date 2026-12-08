@@ -69,10 +69,10 @@ export function OverviewPage({
   return (
     <div className="page-stack">
       <PageHeader
-        featureCode="TV6-01 · TỔNG QUAN"
+        featureCode="TV6-01 · Tổng quan"
         title="Điều phối hành lang Bắc Ninh – Hải Phòng"
-        subtitle="Nền tảng quản lý và tối ưu phân bổ container khô 20/40 ft xuất khẩu giữa đường bộ và vận tải đa phương thức qua ICD Quế Võ."
-        stageLabel="Foundation sẵn sàng"
+        subtitle="Theo dõi trạng thái hệ thống và điều phối container xuất khẩu 20/40 ft giữa xe tải và sà lan qua ICD Quế Võ."
+        stageLabel="Control Tower"
         stageTone="navy"
       />
 
@@ -163,8 +163,8 @@ export function OverviewPage({
       </div>
 
       <SectionCard
-        title="Các màn hình chức năng (7 phân hệ nghiệp vụ)"
-        description="Cấu trúc điều hướng đã được thiết lập đầy đủ; chọn từng phân hệ để xem khung giao diện."
+        title="Các màn hình chức năng (7 phân hệ)"
+        description="Chọn phân hệ nghiệp vụ để thao tác nhập liệu, tối ưu và đối chiếu kết quả."
       >
         <div className="module-grid">
           {modulePages.map((page) => (

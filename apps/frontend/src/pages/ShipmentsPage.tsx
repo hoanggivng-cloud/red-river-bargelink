@@ -22,6 +22,7 @@ import {
   FeedbackBanner,
   type FeedbackMessage,
 } from '../components/ui/FeedbackBanner'
+import { KpiCard } from '../components/ui/KpiCard'
 import { ModalDialog } from '../components/ui/ModalDialog'
 import { PageHeader } from '../components/ui/PageHeader'
 import { PaginationBar } from '../components/ui/PaginationBar'
@@ -264,11 +265,11 @@ function ShipmentsWorkspace() {
   return (
     <div className="page-stack">
       <PageHeader
-        featureCode="F2 · LÔ HÀNG"
+        featureCode="F2 · Lô hàng"
         title="Quản lý lô hàng xuất khẩu tuần"
-        subtitle="Nhập và quản lý danh sách lô hàng container khô 20/40 ft theo từng KCN Bắc Ninh, quy đổi TEU và import từ Excel mẫu."
+        subtitle="Nhập và quản lý lô hàng container 20/40 ft theo từng KCN Bắc Ninh, quy đổi TEU và import từ Excel."
         stageLabel={
-          dataMode === 'mock' ? 'MOCK DATA · TV6-03A' : 'TV6-03 · Đã tích hợp F2'
+          dataMode === 'mock' ? 'Mock Data · TV6-03A' : 'TV6-03 · Đã tích hợp F2'
         }
         stageTone={dataMode === 'mock' ? 'warning' : 'success'}
         actions={
@@ -300,49 +301,35 @@ function ShipmentsWorkspace() {
         onDismiss={() => setFeedback(null)}
       />
 
-      <div className="kpi-skeleton-grid">
-        <article className="kpi-tile">
-          <span className="kpi-tile__label">Tổng số lô theo bộ lọc</span>
-          <strong className="kpi-tile__value">
-            {loading || loadError ? '—' : meta.total}
-          </strong>
-          <span className="kpi-tile__hint">
-            {dataMode === 'mock'
-              ? 'MockDataService (synthetic)'
-              : 'GET /api/v1/shipments'}
-          </span>
-        </article>
-        <article className="kpi-tile">
-          <span className="kpi-tile__label">Lô trên trang hiện tại</span>
-          <strong className="kpi-tile__value">
-            {loading || loadError ? '—' : items.length}
-          </strong>
-          <span className="kpi-tile__hint">
-            Trang {meta.page} / {Math.max(1, meta.totalPages)}
-            {dataMode === 'mock' ? ' · MOCK' : ''}
-          </span>
-        </article>
-        <article className="kpi-tile">
-          <span className="kpi-tile__label">Container trang hiện tại</span>
-          <strong className="kpi-tile__value">
-            {loading || loadError ? '—' : pageContainerTotal}
-          </strong>
-          <span className="kpi-tile__hint">
-            {dataMode === 'mock'
-              ? 'Tổng containerCount (MOCK)'
-              : 'Tổng containerCount từ API'}
-          </span>
-        </article>
-        <article className="kpi-tile">
-          <span className="kpi-tile__label">Quy đổi TEU trang hiện tại</span>
-          <strong className="kpi-tile__value">
-            {loading || loadError ? '—' : `${pageTeuTotal} TEU`}
-          </strong>
-          <span className="kpi-tile__hint">
-            20 ft = 1 TEU · 40 ft = 2 TEU
-            {dataMode === 'mock' ? ' · MOCK' : ''}
-          </span>
-        </article>
+      <div className="kpi-grid">
+        <KpiCard
+          label="Tổng số lô theo bộ lọc"
+          value={loading || loadError ? '—' : meta.total}
+          unit="lô"
+          accent="navy"
+          hint={dataMode === 'mock' ? 'Dữ liệu mô phỏng (synthetic)' : 'Danh sách từ API'}
+        />
+        <KpiCard
+          label="Lô trên trang hiện tại"
+          value={loading || loadError ? '—' : items.length}
+          unit="lô"
+          accent="teal"
+          hint={`Trang ${meta.page} / ${Math.max(1, meta.totalPages)}`}
+        />
+        <KpiCard
+          label="Số container trên trang"
+          value={loading || loadError ? '—' : pageContainerTotal}
+          unit="container"
+          accent="cyan"
+          hint="Tổng container theo trang đang xem"
+        />
+        <KpiCard
+          label="Quy đổi TEU trên trang"
+          value={loading || loadError ? '—' : pageTeuTotal}
+          unit="TEU"
+          accent="amber"
+          hint="20 ft = 1 TEU · 40 ft = 2 TEU"
+        />
       </div>
 
       <SectionCard
@@ -355,7 +342,7 @@ function ShipmentsWorkspace() {
         headerRight={
           dataMode === 'mock' ? (
             <StatusBadge tone="warning" dot>
-              MOCK DATA (synthetic)
+              Mock Data (synthetic)
             </StatusBadge>
           ) : (
             <StatusBadge tone="info">Chỉ gọi NestJS /api/v1</StatusBadge>
@@ -550,7 +537,7 @@ function ShipmentsWorkspace() {
                               </span>
                             </div>
                           </td>
-                          <td className="cell-mono">
+                          <td className="cell-num">
                             <div>
                               {shipment.containers20ft} /{' '}
                               {shipment.containers40ft}
@@ -559,13 +546,13 @@ function ShipmentsWorkspace() {
                               Tổng: {shipment.containerCount} cont
                             </div>
                           </td>
-                          <td className="cell-mono">
+                          <td className="cell-num">
                             <strong>{shipment.teuTotal} TEU</strong>
                           </td>
-                          <td className="cell-mono">
+                          <td className="cell-num">
                             {formatDateTimeVn(shipment.readyAt)}
                           </td>
-                          <td className="cell-mono">
+                          <td className="cell-num">
                             {formatDateTimeVn(shipment.cutoffAt)}
                           </td>
                           <td>
@@ -727,7 +714,7 @@ function ShipmentsWorkspace() {
                 </div>
                 <div className="detail-row">
                   <dt>Container 20 ft / 40 ft</dt>
-                  <dd className="cell-mono">
+                  <dd className="cell-num">
                     {detailRecord.containers20ft} × 20 ft ·{' '}
                     {detailRecord.containers40ft} × 40 ft
                   </dd>
@@ -735,23 +722,23 @@ function ShipmentsWorkspace() {
                 <div className="detail-row">
                   <dt>
                     Tổng số container (
-                    {dataMode === 'mock' ? 'MOCK' : 'API'})
+                    {dataMode === 'mock' ? 'Mock' : 'API'})
                   </dt>
-                  <dd className="cell-mono">{detailRecord.containerCount}</dd>
+                  <dd className="cell-num">{detailRecord.containerCount}</dd>
                 </div>
                 <div className="detail-row">
-                  <dt>Tổng TEU ({dataMode === 'mock' ? 'MOCK' : 'API'})</dt>
-                  <dd className="cell-mono">{detailRecord.teuTotal} TEU</dd>
+                  <dt>Tổng TEU ({dataMode === 'mock' ? 'Mock' : 'API'})</dt>
+                  <dd className="cell-num">{detailRecord.teuTotal} TEU</dd>
                 </div>
                 <div className="detail-row">
                   <dt>Sẵn sàng lúc (UTC+7)</dt>
-                  <dd className="cell-mono">
+                  <dd className="cell-num">
                     {formatDateTimeVn(detailRecord.readyAt)}
                   </dd>
                 </div>
                 <div className="detail-row">
                   <dt>Cut-off lúc (UTC+7)</dt>
-                  <dd className="cell-mono">
+                  <dd className="cell-num">
                     {formatDateTimeVn(detailRecord.cutoffAt)}
                   </dd>
                 </div>
