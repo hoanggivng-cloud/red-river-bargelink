@@ -1,6 +1,17 @@
 import { validateEnvironment } from './environment';
 
 describe('validateEnvironment planning worker gates', () => {
+  it('uses a separate provisional OCR extraction timeout and validates its bounds', () => {
+    expect(validateEnvironment({}).OCR_EXTRACT_TIMEOUT_MS).toBe(30_000);
+    expect(
+      validateEnvironment({ OCR_EXTRACT_TIMEOUT_MS: '45000' })
+        .OCR_EXTRACT_TIMEOUT_MS,
+    ).toBe(45_000);
+    expect(() => validateEnvironment({ OCR_EXTRACT_TIMEOUT_MS: '0' })).toThrow(
+      /OCR_EXTRACT_TIMEOUT_MS/,
+    );
+  });
+
   it('keeps the worker disabled by default', () => {
     expect(validateEnvironment({}).PLANNING_WORKER_ENABLED).toBe(false);
     expect(validateEnvironment({}).OPTIMIZER_INTEGRATION_VERIFIED).toBe(false);
