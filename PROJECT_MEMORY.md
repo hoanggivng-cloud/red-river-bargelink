@@ -363,3 +363,12 @@ Trên `feature/optimizer-f4`, lần rà soát trước ghi nhận F4 Python + HT
 - Nâng real Planning E2E harness từ kỳ vọng FK rollback sang insert fixture → real Worker/Python HTTP/SCIP → atomically persist 16 allocations → Planning GET readback; thêm kiểm tra conflict không ghi dở và replay load idempotent. CI tạo/migrate DB PostGIS riêng và `PLANNING_REAL_F5_E2E_REQUIRED=1`, sau đó drop DB cụ thể.
 - Local kiểm tra: Prisma generate/validate, ESLint, TypeScript, Nest build PASS; fixture focused 7/7 PASS; Backend Jest 32 suites/259 tests PASS, 3 DB suites (43 tests) skipped vì không có fixture/test DB URL; Nest E2E 1 pass/6 skipped khi chạy được loopback listener. YAML parse và diff-check PASS. Không chạy migration/real SCIP E2E: Docker daemon unavailable; Homebrew PostgreSQL nghe cổng 5433 nhưng sandbox từ chối kết nối và PostGIS extension không cài. Hosted CI chưa chạy.
 - Không commit/push. Real 16-allocation persistence chưa được xác minh trong phiên này; kết quả đang chờ CI PostGIS E2E thật.
+
+
+## TV4 BA consolidation review ? 08/12/2026
+
+- Branch: `docs/tv4-ba-canonical-review`, based on main `dcf4ac430a0be88b9b41aeadb955eea82ad4b7ee` (PR #15 merged). User requested one BA document and review links before deleting other TV4 files from main.
+- Added `docs/ba/BA-TV4.md`: proposed consolidated review draft, retaining 75 FR, 13 NFR, 11 UC and 23 source test cases. Normalized workflow/RTM UC references; F10 still has no approved UC. Updated stale main/source and routing statements.
+- Checked source ID preservation, FR/UC/TC counts, internal anchor targets and removal of legacy UC identifiers from workflow. No UAT/runtime tests executed. Test coverage remains at feature level; per-FR coverage needs review.
+- Exact proposed replacement list: 15 existing docs/ba and docs/qa files, linked to immutable source snapshot with SHA256. No source files deleted, no main changes or merge. Technical contracts, code, data and docs/uat remain outside cleanup scope.
+- Next: user reviews consolidated document and replacement list; only after approval update incoming links and prepare cleanup PR. Preserve editable drawio if the user requires continued draw.io editing.
