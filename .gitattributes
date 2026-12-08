@@ -28,3 +28,8 @@ data/research/road-price-v1-2026-11-23/evidence/ttl-bacninh.html -text
 data/research/road-price-v1-2026-11-23/evidence/antvina.html -text
 data/research/road-price-v1-2026-11-23/evidence/hlshipping.html -text
 data/research/handling-price-v1-2026-11-22/evidence/hict-price-index.html -text
+
+# TV2-DATA-18: three acquired collection files whose locked digests are CRLF; git had stored them LF-normalized.
+data/collection/kcn_bac_ninh_cu_osm_queue.csv -text
+data/collection/kcn_bac_ninh_cu_raw.csv -text
+data/collection/kcn_bac_ninh_cu_report.json -text
