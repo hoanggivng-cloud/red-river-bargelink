@@ -36,6 +36,9 @@ describe('OcrExtractionClient real Python HTTP integration', () => {
       const result = await client.extract(fixture);
 
       expect(result.contract_version).toBe('0.3-proposed');
+      expect(result.file_id).toMatch(
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+      );
       expect(result.source_kind).toBe('pdf_text');
       expect(result.synthetic_marker_detected).toBe(true);
       expect(result.records.length).toBe(result.page_count);

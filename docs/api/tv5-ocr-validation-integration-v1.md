@@ -70,8 +70,9 @@ OCR_EXTRACT_INTEGRATION_TEST=1 npm test -- --runInBand integrations/ocr-extracti
 Both tests use synthetic EIR data/documents and do not require PostgreSQL. They
 are opt-in; the normal Jest command skips them unless their respective
 environment flags are set. The validation test checks the response's boolean
-`can_confirm` without assuming the OCR service's external plan-list
-configuration.
+`can_confirm` and expects `true` for the synthetic container included in the
+checked-in `services/ocr/fixtures/planned_containers.json`; use the service's
+default plan-file configuration when reproducing this assertion.
 
 ## Pending cross-team decisions
 
