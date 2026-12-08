@@ -39,6 +39,14 @@ export function validateEnvironment(env: Record<string, unknown>) {
       throw new Error(`Invalid ${key}`);
     result[key] = value;
   }
+  const ocrExtractTimeoutMs = Number(env.OCR_EXTRACT_TIMEOUT_MS ?? 30_000);
+  if (
+    !Number.isSafeInteger(ocrExtractTimeoutMs) ||
+    ocrExtractTimeoutMs < 1 ||
+    ocrExtractTimeoutMs > 300_000
+  )
+    throw new Error('Invalid OCR_EXTRACT_TIMEOUT_MS');
+  result.OCR_EXTRACT_TIMEOUT_MS = ocrExtractTimeoutMs;
   const insecureLoopback = env.OPTIMIZER_ALLOW_INSECURE_LOOPBACK ?? false;
   if (
     insecureLoopback !== true &&
