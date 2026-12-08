@@ -48,3 +48,16 @@ VietOCR chưa tích hợp. Chữ có dấu mới được kiểm ở mức extra
 ## Sample registry
 
 `datasets/sample_registry.csv`, cột: `sample_id, file_name, sha256, source_kind, issuer_code, data_label, anonymized, generator_seed, owner, note`. `data_label` ∈ `real|synthetic`. Phiếu `real` chỉ được lưu ngoài git (`data/raw/private/`) và phải `anonymized=true` trước khi dùng. Registry được sinh lại từ manifest ở T12.
+
+## Bố cục bảng của EIR thật (08/12/2026)
+
+Phiếu thật (ví dụ eEIR cảng) in dạng bảng; OCR thường gộp nhiều ô vào một dòng. Bổ sung trong `extract/fields.py`:
+
+- Nhãn không ở đầu dòng được tìm **giữa dòng**, chỉ khớp chính xác cả từ (không khớp gần đúng); giá trị phải nằm ngay sau nhãn (≤24 ký tự), không mượn giá trị của ô sau.
+- Nhãn thêm: `Tác nghiệp`, `Phương án giao nhận` → `transaction_type`; `Số xe`, `Truck No/Number` → `vehicle_mode = truck` **chỉ khi** ô có biển số (ô trống → `unknown`); `Size/Type`, `Số Cont`, `Container:` giữa dòng.
+- Số container: 7 ký tự số hiệu phải có ≥4 chữ số (chữ như `INDUSTRIAL Z…` không còn được nhận).
+- Không có nhãn giao dịch: lấy từ toàn trang (ví dụ tiêu đề `Hạ bãi`) chỉ khi đúng **một** loại xuất hiện, kèm lỗi không chặn `TRANSACTION_WITHOUT_LABEL`. `Hạ hàng xuất` → `GATE_IN` (`config/nodes.json`); chữ chỉ chiều hàng (`hàng xuất/nhập`) không tính là `GATE_OUT`.
+- Có cả giờ vào và giờ ra: `GATE_IN`/`BARGE_DISCHARGE` lấy giờ vào, `GATE_OUT`/`BARGE_LOAD` lấy giờ ra; chưa rõ giao dịch → lỗi chặn `AMBIGUOUS_EVENT_TIME`, không chọn. `Ngày phát hành / Issued date` không phải giờ sự kiện.
+- Nhãn đầu dòng của bố cục synthetic đi theo nhánh cũ, không đổi.
+
+Bộ phiếu thật công khai để thử: metadata ở `datasets/real/` (manifest, `ground_truth.json` bản nháp chưa người kiểm), ảnh ở `data/raw/private/ocr_real/` (gitignore, quyền dùng chưa rõ, chỉ đánh giá). Luật trên được sửa sau khi xem 3 phiếu đó nên kết quả trên chúng không phải bằng chứng độc lập.

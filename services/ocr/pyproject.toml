@@ -8,7 +8,7 @@ requires-python = ">=3.11,<3.14"
 dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pdfplumber>=0.11,<1", "python-multipart>=0.0.9,<1"]
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1", "mypy>=1.15,<2", "fpdf2>=2.8,<3"]
-ocr = ["paddleocr==3.7.0", "paddlex==3.7.2", "paddlepaddle==3.3.1", "onnxruntime==1.32.0", "opencv-python-headless==4.14.0.94", "opencv-contrib-python==4.10.0.84", "numpy==2.3.5"]
+ocr = ["paddleocr==3.7.0", "paddlex==3.7.2", "paddlepaddle==3.3.1", "onnxruntime==1.32.0", "opencv-contrib-python==4.10.0.84", "numpy==2.3.5"]
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.ruff]

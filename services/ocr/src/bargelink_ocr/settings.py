@@ -95,6 +95,16 @@ def transit_bounds() -> TransitBounds:
     )
 
 
+def roi_enabled() -> bool:
+    """Skip-rows shortcut for the synthetic layout; off by default (TV3-OCR-01).
+
+    Row indices belong to one team-designed layout. On any other layout the shortcut
+    silently skips lines (vehicle, a second container number). Measured on 30
+    scans/photos: full-page recognition costs ~+0.35 s p50, p95 unchanged.
+    """
+    return os.environ.get("BARGELINK_OCR_ROI", "0") == "1"
+
+
 @lru_cache(maxsize=1)
 def roi_rows() -> tuple[int, ...]:
     return tuple(_load("roi.json")["template_rows"])

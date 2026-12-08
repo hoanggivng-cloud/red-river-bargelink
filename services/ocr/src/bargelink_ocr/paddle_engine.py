@@ -35,6 +35,7 @@ RUNTIMES: dict[str, dict[str, Any]] = {
 }
 DEFAULT_RUNTIME = "onnxruntime"
 PAD = 4  # pixels around a line when re-reading it
+PROBE_ROWS = 5  # top lines read first to decide whether the page is upside down
 # Longest side the detector works on; lines are still cut from the 1600 px page.
 DET_PARAMS: dict[str, Any] = {"limit_side_len": 736, "limit_type": "max"}
 
@@ -201,12 +202,29 @@ class PaddleEngine:
         return " ".join(t for t, _ in parts), min(score for _, score in parts)
 
     def _read_rows(
-        self, bgr: np.ndarray, lines: list[Line], hints: ReadHints
+        self,
+        bgr: np.ndarray,
+        lines: list[Line],
+        hints: ReadHints,
+        done: dict[int, tuple[str, float]] | None = None,
     ) -> dict[int, tuple[str, float]]:
         wanted = [i for i in settings.roi_rows() if i < len(lines)]
         if hints.read_all or hints.is_complete is None or not wanted:
             wanted = list(range(len(lines)))
-        return {i: self._recognise(bgr, lines[i]) for i in wanted}
+        read = dict(done or {})
+        for i in wanted:
+            if i not in read:
+                read[i] = self._recognise(bgr, lines[i])
+        return read
+
+    def _probe(
+        self, bgr: np.ndarray, lines: list[Line]
+    ) -> dict[int, tuple[str, float]]:
+        """Read only the top lines, enough to tell whether the page is upright."""
+        return {
+            i: self._recognise(bgr, lines[i])
+            for i in range(min(PROBE_ROWS, len(lines)))
+        }
 
     def read_page(self, image: Image.Image, hints: ReadHints | None = None) -> PageOcr:
         hints = hints or ReadHints()
@@ -226,20 +244,34 @@ class PaddleEngine:
                 page = page.rotate(90, expand=True)
                 bgr = pixels(page)
             lines = group_rows(polys)
-            read = self._read_rows(bgr, lines, hints)
-            if hints.is_upright and not hints.is_upright(joined(read)):
-                flipped_polys = turn_polys(polys, 180, page.size)
-                flipped = page.rotate(180)
-                flipped_bgr = pixels(flipped)
-                flipped_lines = group_rows(flipped_polys)
-                flipped_read = self._read_rows(flipped_bgr, flipped_lines, hints)
-                if hints.is_upright(joined(flipped_read)):
-                    page, bgr = flipped, flipped_bgr
-                    lines, read = flipped_lines, flipped_read
-            if hints.is_complete and not hints.is_complete(joined(read)):
-                for i in range(len(lines)):
-                    if i not in read:
-                        read[i] = self._recognise(bgr, lines[i])
+            done: dict[int, tuple[str, float]] = {}
+            if hints.is_upright:
+                # Decide the orientation on a few lines before reading the page, so
+                # an upside-down page is not recognised twice in full.
+                done = self._probe(bgr, lines)
+                if not hints.is_upright(joined(done)):
+                    flipped_polys = turn_polys(polys, 180, page.size)
+                    flipped = page.rotate(180)
+                    flipped_bgr = pixels(flipped)
+                    flipped_lines = group_rows(flipped_polys)
+                    flipped_done = self._probe(flipped_bgr, flipped_lines)
+                    if not hints.is_upright(joined(flipped_done)):
+                        # Neither probe is conclusive (noisy page): fall back to
+                        # reading both orientations in full, as before.
+                        done = self._read_rows(bgr, lines, hints, done)
+                        flipped_done = self._read_rows(
+                            flipped_bgr, flipped_lines, hints, flipped_done
+                        )
+                    if not hints.is_upright(joined(done)) and hints.is_upright(
+                        joined(flipped_done)
+                    ):
+                        page, bgr = flipped, flipped_bgr
+                        lines, done = flipped_lines, flipped_done
+            read = self._read_rows(bgr, lines, hints, done)
+        if hints.is_complete and not hints.is_complete(joined(read)):
+            for i in range(len(lines)):
+                if i not in read:
+                    read[i] = self._recognise(bgr, lines[i])
         rows = tuple(
             Row(read[i][0], read[i][1], line_box(lines[i])) for i in sorted(read)
         )

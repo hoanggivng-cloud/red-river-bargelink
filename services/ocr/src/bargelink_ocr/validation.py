@@ -34,6 +34,8 @@ FIELD_NAMES = (
 NOT_IN_PLAN = "NOT_IN_PLAN"
 PLAN_UNAVAILABLE = "PLAN_UNAVAILABLE"
 SECOND_PASS_READ = "SECOND_PASS_READ"
+# PROPOSED addition to the v0.3 review reasons (TV3-OCR-01): not yet agreed with TV5.
+MULTIPLE_CONTAINER_NUMBERS = "MULTIPLE_CONTAINER_NUMBERS"
 # Always present until a person confirms the time.
 EVENT_TIME_UNCONFIRMED = "EVENT_TIME_UNCONFIRMED"
 
@@ -97,6 +99,7 @@ def validate_fields(
     event_time_confirmed: bool = False,
     raw_container: str | None = None,
     second_pass: bool = False,
+    multiple_containers: bool = False,
 ) -> ValidationResult:
     result = ValidationResult(event_time_confirmed=event_time_confirmed)
     already = {e.field for e in extraction_errors}
@@ -136,6 +139,8 @@ def validate_fields(
 
     if second_pass:
         result.review_reasons.append(SECOND_PASS_READ)
+    if multiple_containers:
+        result.review_reasons.append(MULTIPLE_CONTAINER_NUMBERS)
     if not event_time_confirmed:
         result.review_reasons.append(EVENT_TIME_UNCONFIRMED)
 
@@ -214,7 +219,7 @@ def validate_fields(
     }
     if not event_time_confirmed:
         flagged.add("event_time_utc")
-    if NOT_IN_PLAN in result.review_reasons or second_pass:
+    if NOT_IN_PLAN in result.review_reasons or second_pass or multiple_containers:
         flagged.add("container_number")
     result.needs_review = [
         n for n in (*FIELD_NAMES, "vehicle_mode") if n in flagged | low

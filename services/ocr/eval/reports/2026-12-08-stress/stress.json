@@ -1,0 +1,117 @@
+{
+  "generated_at_utc": "2026-12-07T18:45:22Z",
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 12,
+    "roi_shortcut": false
+  },
+  "startup_until_healthy_ms": 5154.519900000196,
+  "multi_page_pdf_scan": {
+    "1_pages": {
+      "requests": 2,
+      "request_p50_ms": 2939.8129000001063,
+      "request_max_ms": 3051.9451999998637,
+      "per_receipt_p50_ms": 2939.8129000001063,
+      "per_receipt_p95_ms": 3051.9451999998637,
+      "target_per_receipt_le_5s": "MET"
+    },
+    "3_pages": {
+      "requests": 2,
+      "request_p50_ms": 9884.516000000076,
+      "request_max_ms": 10105.477500000234,
+      "per_receipt_p50_ms": 3294.838666666692,
+      "per_receipt_p95_ms": 3368.492500000078,
+      "target_per_receipt_le_5s": "MET"
+    },
+    "5_pages": {
+      "requests": 2,
+      "request_p50_ms": 16632.277200000317,
+      "request_max_ms": 17280.51510000023,
+      "per_receipt_p50_ms": 3326.4554400000634,
+      "per_receipt_p95_ms": 3456.103020000046,
+      "target_per_receipt_le_5s": "MET"
+    },
+    "10_pages": {
+      "requests": 2,
+      "request_p50_ms": 35319.411200000104,
+      "request_max_ms": 35324.24540000011,
+      "per_receipt_p50_ms": 3531.9411200000104,
+      "per_receipt_p95_ms": 3532.424540000011,
+      "target_per_receipt_le_5s": "MET"
+    }
+  },
+  "rotated_image": {
+    "0_deg": {
+      "requests": 6,
+      "request_p50_ms": 3567.03060000018,
+      "request_max_ms": 3656.9278000006307,
+      "per_receipt_p50_ms": 3567.03060000018,
+      "per_receipt_p95_ms": 3656.9278000006307,
+      "target_per_receipt_le_5s": "MET"
+    },
+    "90_deg": {
+      "requests": 6,
+      "request_p50_ms": 3972.16010000011,
+      "request_max_ms": 4179.985400000078,
+      "per_receipt_p50_ms": 3972.16010000011,
+      "per_receipt_p95_ms": 4179.985400000078,
+      "target_per_receipt_le_5s": "MET"
+    },
+    "180_deg": {
+      "requests": 6,
+      "request_p50_ms": 4304.006200000003,
+      "request_max_ms": 4929.158699999789,
+      "per_receipt_p50_ms": 4304.006200000003,
+      "per_receipt_p95_ms": 4929.158699999789,
+      "target_per_receipt_le_5s": "MET"
+    },
+    "270_deg": {
+      "requests": 6,
+      "request_p50_ms": 3168.1256000001667,
+      "request_max_ms": 3685.0791999995636,
+      "per_receipt_p50_ms": 3168.1256000001667,
+      "per_receipt_p95_ms": 3685.0791999995636,
+      "target_per_receipt_le_5s": "MET"
+    }
+  },
+  "concurrent_images": {
+    "1_clients": {
+      "requests": 2,
+      "request_p50_ms": 3329.0118999993865,
+      "request_max_ms": 3803.419099999701,
+      "per_receipt_p50_ms": 3329.0118999993865,
+      "per_receipt_p95_ms": 3803.419099999701,
+      "target_per_receipt_le_5s": "MET",
+      "receipts_per_minute": 16.821136093924537
+    },
+    "2_clients": {
+      "requests": 4,
+      "request_p50_ms": 7097.958800000015,
+      "request_max_ms": 7499.94180000067,
+      "per_receipt_p50_ms": 7097.958800000015,
+      "per_receipt_p95_ms": 7499.94180000067,
+      "target_per_receipt_le_5s": "NOT MET",
+      "receipts_per_minute": 16.438684487698335
+    },
+    "4_clients": {
+      "requests": 8,
+      "request_p50_ms": 14177.001500000188,
+      "request_max_ms": 14603.156899999703,
+      "per_receipt_p50_ms": 14177.001500000188,
+      "per_receipt_p95_ms": 14603.156899999703,
+      "target_per_receipt_le_5s": "NOT MET",
+      "receipts_per_minute": 16.879415523230428
+    },
+    "8_clients": {
+      "requests": 16,
+      "request_p50_ms": 27785.604100000455,
+      "request_max_ms": 29121.24380000023,
+      "per_receipt_p50_ms": 27785.604100000455,
+      "per_receipt_p95_ms": 29121.24380000023,
+      "target_per_receipt_le_5s": "NOT MET",
+      "receipts_per_minute": 16.887964827928084
+    }
+  },
+  "note": "Synthetic samples on one machine. Latency includes HTTP and waiting for the single OCR engine, which serves one page at a time."
+}
