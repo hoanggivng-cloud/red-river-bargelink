@@ -129,3 +129,14 @@ Kiểm chứng sau khi build:
 docker run --rm --entrypoint sh bargelink-optimizer:default  -c 'find /srv/research -type f | wc -l'   # 0
 docker run --rm --entrypoint sh bargelink-optimizer:research -c 'find /srv/research -type f | wc -l'   # 8
 ```
+
+## TV1-07 — Monte Carlo risk (offline)
+
+`simulation.py` (1.000 mẫu trước tối ưu → `p_bps` cho F5; 10.000 mẫu mới sau tối ưu →
+xác suất trễ, chi phí kỳ vọng, P95) và `risk_pipeline.py` (nối với `milp.solve_plan`, không
+có solver thứ hai). Offline: HTTP service vẫn chỉ nhận BASE hash-pinned. Chi tiết, bảng dữ
+liệu TV2 cần cấp và giới hạn: [MONTE_CARLO_V1.md](MONTE_CARLO_V1.md). Fixture SYNTHETIC:
+`tests/fixtures/mc/`; chạy minh chứng: `python scripts/run_mc_synthetic.py`.
+`apply_pair_risk` từ chối rủi ro cũ (lịch, cut-off, ICD, mùa, time model); mùa theo enum
+Prisma `dry`/`wet`/`all_year`; seed 0..2147483647; `plan_with_risk` có ngân sách tổng
+(`budget.status`). Test đo thời gian thực gắn marker `perf` (`pytest -m perf`).

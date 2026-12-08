@@ -19,11 +19,14 @@ line-length = 88
 select = ["E", "F", "I", "UP", "B"]
 [tool.mypy]
 python_version = "3.11"
-# Scoped to the F7 modules: main's F5 core is untyped dict code and is not re-typed here.
+# Scoped to the F7 and Monte Carlo modules: main's F5 core is untyped dict code and is
+# not re-typed here.
 files = [
     "src/bargelink_optimizer/f7_baselines.py",
     "src/bargelink_optimizer/f7_benchmark.py",
     "src/bargelink_optimizer/f7_charts.py",
+    "src/bargelink_optimizer/simulation.py",
+    "src/bargelink_optimizer/risk_pipeline.py",
     "scripts/run_f7.py",
 ]
 follow_imports = "silent"
@@ -36,5 +39,10 @@ testpaths = ["tests"]
 # Interop tests need Node + apps/backend dependencies. They are DESELECTED here (not
 # skipped) and run with `-m interop` and F5_INTEROP_REQUIRED=1 in
 # .github/workflows/optimizer-interop.yml, where a missing prerequisite is a failure.
-addopts = "-m 'not interop'"
-markers = ["interop: runs the real Backend F5HttpAdapter via Node (see tests/interop/README.md)"]
+# Perf tests assert wall-clock time and are DESELECTED by default so slow CI runners
+# cannot fail correctness runs; run them with `pytest -m perf` on the target machine.
+addopts = "-m 'not interop and not perf'"
+markers = [
+    "interop: runs the real Backend F5HttpAdapter via Node (see tests/interop/README.md)",
+    "perf: wall-clock performance assertions (run explicitly with -m perf)",
+]

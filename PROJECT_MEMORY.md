@@ -363,3 +363,16 @@ Trên `feature/optimizer-f4`, lần rà soát trước ghi nhận F4 Python + HT
 - Nâng real Planning E2E harness từ kỳ vọng FK rollback sang insert fixture → real Worker/Python HTTP/SCIP → atomically persist 16 allocations → Planning GET readback; thêm kiểm tra conflict không ghi dở và replay load idempotent. CI tạo/migrate DB PostGIS riêng và `PLANNING_REAL_F5_E2E_REQUIRED=1`, sau đó drop DB cụ thể.
 - Local kiểm tra: Prisma generate/validate, ESLint, TypeScript, Nest build PASS; fixture focused 7/7 PASS; Backend Jest 32 suites/259 tests PASS, 3 DB suites (43 tests) skipped vì không có fixture/test DB URL; Nest E2E 1 pass/6 skipped khi chạy được loopback listener. YAML parse và diff-check PASS. Không chạy migration/real SCIP E2E: Docker daemon unavailable; Homebrew PostgreSQL nghe cổng 5433 nhưng sandbox từ chối kết nối và PostGIS extension không cài. Hosted CI chưa chạy.
 - Không commit/push. Real 16-allocation persistence chưa được xác minh trong phiên này; kết quả đang chờ CI PostGIS E2E thật.
+
+## TV1-07 Monte Carlo risk — 08/12/2026
+
+- Worktree `.cache/worktrees/tv1-postmerge`, nhánh `feature/tv1-postmerge-integration` (HEAD đầu lượt `b9d799d`, chứa main `52597cd` + 7 commit TV1-06H/J). `main` chưa chứa TV1-06J nên không triển khai trên main. Không commit/push.
+- Thay stub `simulation.py` bằng Monte Carlo thật (`estimate_pair_risk` 1.000 mẫu → `apply_pair_risk` → `milp.solve_plan` → `evaluate_plan` 10.000 mẫu độc lập) + `risk_pipeline.py`; mô hình trễ, chính sách bảo thủ và bảng dữ liệu TV2 ở `services/optimizer/MONTE_CARLO_V1.md`. Một F5 core, HTTP không đổi (vẫn chỉ BASE), BASE/TV2/Backend không sửa.
+- Fixture SYNTHETIC riêng `tests/fixtures/mc/` (có đáp án giải tích). Pytest 334 PASS (274 cũ + 60 mới), interop 10 PASS, ruff/format/mypy/pip check PASS. 120 lô đo cục bộ ≈ 4,4–4,8 s cho MC+F5+MC (không phải SLA). Chưa có phân phối thật; chờ TV2/TV3.
+
+## TV1-07F Monte Carlo fix — 08/12/2026
+
+- Cùng worktree/nhánh, chưa commit. Chỉ sửa `simulation.py`, `risk_pipeline.py`, test MC, fixture MC, script/evidence MC, `pyproject.toml` (mypy + marker `perf`), tài liệu MC; không sửa F5 core/validator/HTTP/BASE/TV2/Backend.
+- Sửa: `apply_pair_risk` kiểm tra rủi ro cũ (schedule_sha256 gồm lịch/cut-off/ICD, mùa, hash time model, pairs_sha256), không tự bật synthetic; `icd_loading_checks` trùng/sai/thiếu bị từ chối; mùa = enum Prisma `dry/wet/all_year` không bí danh (fixture đổi `flood`→`wet`); seed 0..2147483647; timestamp không cắt lẻ giây; ngân sách tổng trong `plan_with_risk` (WITHIN_BUDGET/EXHAUSTED_BEFORE_SOLVE/EXHAUSTED_BEFORE_POST/EXCEEDED); báo p_point/p_bps/CI riêng.
+- Kiểm chứng: pytest 368 PASS (mặc định), perf 4 PASS, interop 10 PASS; ruff/format/mypy PASS. Số đếm golden MC không đổi.
+- Chờ duyệt: R4 khi 0/N (PENDING_APPROVAL), mùa theo chuyến + contract v2/ánh xạ lỗi/timeout/lưu kết quả (PENDING_TV5_APPROVAL).
