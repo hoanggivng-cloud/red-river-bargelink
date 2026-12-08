@@ -1,30 +1,116 @@
-import { useEffect, useState } from 'react'
-import { apiGet, type Health } from './api/client'
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { AppShell } from './components/layout/AppShell'
+import { StateNotice } from './components/ui/StateNotice'
+import {
+  getHashForPage,
+  getPageById,
+  getPageFromHash,
+  type PageId,
+} from './config/navigation'
+import { DataModeProvider } from './context/DataModeContext'
+import { useHealthStatus } from './hooks/useHealthStatus'
+import { OverviewPage } from './pages/OverviewPage'
 import './App.css'
 
-type State = { kind: 'loading' } | { kind: 'error'; message: string } | { kind: 'ready'; health: Health }
+const CatalogPage = lazy(() => import('./pages/CatalogPage').then(({ CatalogPage }) => ({ default: CatalogPage })))
+const ComparisonPage = lazy(() => import('./pages/ComparisonPage').then(({ ComparisonPage }) => ({ default: ComparisonPage })))
+const EirPage = lazy(() => import('./pages/EirPage').then(({ EirPage }) => ({ default: EirPage })))
+const PlanningPage = lazy(() => import('./pages/PlanningPage').then(({ PlanningPage }) => ({ default: PlanningPage })))
+const ResultsPage = lazy(() => import('./pages/ResultsPage').then(({ ResultsPage }) => ({ default: ResultsPage })))
+const ShipmentsPage = lazy(() => import('./pages/ShipmentsPage').then(({ ShipmentsPage }) => ({ default: ShipmentsPage })))
+const WhatIfPage = lazy(() => import('./pages/WhatIfPage').then(({ WhatIfPage }) => ({ default: WhatIfPage })))
+
+class PageErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children
+    return (
+      <StateNotice
+        kind="error"
+        title="Không thể mở màn hình"
+        description="Hãy tải lại trang hoặc chọn màn hình khác trong menu."
+        actionLabel="Tải lại trang"
+        onAction={() => window.location.reload()}
+      />
+    )
+  }
+}
 
 export default function App() {
-  const [state, setState] = useState<State>({ kind: 'loading' })
-  const [attempt, setAttempt] = useState(0)
+  const [activePage, setActivePage] = useState<PageId>(() =>
+    getPageFromHash(window.location.hash),
+  )
+  const { state: healthState, refresh: refreshHealth } = useHealthStatus()
+
   useEffect(() => {
-    const controller = new AbortController()
-    apiGet<Health>('/health', AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]))
-      .then(health => { if (!controller.signal.aborted) setState({ kind: 'ready', health }) })
-      .catch((error: unknown) => { if (!controller.signal.aborted) setState({ kind: 'error', message: error instanceof Error ? error.message : 'Không thể kết nối API' }) })
-    return () => controller.abort()
-  }, [attempt])
-  return <main>
-    <p className="eyebrow">SMART LOGISTICS · FOUNDATION</p>
-    <h1>Red River BargeLink</h1>
-    <p>Nền tảng phân bổ container tuyến Bắc Ninh – Hải Phòng.</p>
-    <section aria-live="polite" aria-label="Trạng thái hệ thống">
-      <h2>Trạng thái kết nối</h2>
-      {state.kind === 'loading' && <p>Đang kiểm tra hệ thống…</p>}
-      {state.kind === 'error' && <p role="alert">Không kết nối được backend: {state.message}</p>}
-      {state.kind === 'ready' && <><p>{state.health.status === 'ok' ? 'Các dịch vụ sẵn sàng' : 'Một số dịch vụ chưa sẵn sàng'}</p><dl>{(['db', 'optimizer', 'ocr'] as const).map(key => <div key={key}><dt>{key === 'db' ? 'PostgreSQL / PostGIS' : key}</dt><dd data-status={state.health[key]}>{state.health[key]}</dd></div>)}</dl></>}
-      <button disabled={state.kind === 'loading'} onClick={() => { setState({ kind: 'loading' }); setAttempt(n => n + 1) }}>Kiểm tra lại</button>
-    </section>
-    <small>Tuần 1 · Chức năng nghiệp vụ đang được phát triển.</small>
-  </main>
+    if (!window.location.hash) {
+      window.history.replaceState(null, '', getHashForPage(activePage))
+    }
+
+    const handleHashChange = () => {
+      setActivePage(getPageFromHash(window.location.hash))
+    }
+
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [activePage])
+
+  const currentPage = getPageById(activePage)
+
+  useEffect(() => {
+    document.title = `${currentPage.name} · Red River BargeLink`
+  }, [currentPage.name])
+
+  const renderPage = () => {
+    switch (activePage) {
+      case 'overview':
+        return (
+          <OverviewPage
+            healthState={healthState}
+            onRefreshHealth={refreshHealth}
+          />
+        )
+      case 'shipments':
+        return <ShipmentsPage />
+      case 'eir':
+        return <EirPage />
+      case 'planning':
+        return <PlanningPage />
+      case 'results':
+        return <ResultsPage />
+      case 'comparison':
+        return <ComparisonPage />
+      case 'what-if':
+        return <WhatIfPage />
+      case 'catalog':
+        return <CatalogPage />
+    }
+  }
+
+  return (
+    <DataModeProvider>
+      <AppShell
+        activePage={activePage}
+        currentPage={currentPage}
+        healthState={healthState}
+      >
+        <PageErrorBoundary key={activePage}>
+          <Suspense fallback={
+            <StateNotice
+              kind="loading"
+              title={`Đang mở ${currentPage.name}…`}
+              description="Đang tải màn hình đã chọn."
+            />
+          }>
+            {renderPage()}
+          </Suspense>
+        </PageErrorBoundary>
+      </AppShell>
+    </DataModeProvider>
+  )
 }

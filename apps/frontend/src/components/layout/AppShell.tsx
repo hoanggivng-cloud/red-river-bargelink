@@ -1,0 +1,311 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import type { HealthState } from '../../api/client'
+import {
+  getHashForPage,
+  NAV_GROUPS,
+  NAV_PAGES,
+  type NavPage,
+  type PageId,
+} from '../../config/navigation'
+import { useDataMode } from '../../context/useDataMode'
+import type { MockSimulationBehavior } from '../../services/dataService'
+import {
+  AnchorIcon,
+  BrandMarkIcon,
+  CloseIcon,
+  InfoIcon,
+  MenuIcon,
+  NavIcon,
+  RefreshIcon,
+} from '../icons/AppIcons'
+import { StatusBadge } from '../ui/StatusBadge'
+
+type AppShellProps = {
+  activePage: PageId
+  currentPage: NavPage
+  healthState: HealthState
+  children: ReactNode
+}
+
+function TopbarHealthPill({
+  healthState,
+  dataMode,
+}: {
+  healthState: HealthState
+  dataMode: 'api' | 'mock'
+}) {
+  if (dataMode === 'mock') {
+    return (
+      <a href="#/overview" className="topbar-health-link">
+        <StatusBadge tone="warning" dot>
+          MOCK DATA
+        </StatusBadge>
+      </a>
+    )
+  }
+  if (healthState.kind === 'loading') {
+    return (
+      <a href="#/overview" className="topbar-health-link">
+        <StatusBadge tone="info">Đang kiểm tra API</StatusBadge>
+      </a>
+    )
+  }
+  if (healthState.kind === 'error') {
+    return (
+      <a href="#/overview" className="topbar-health-link">
+        <StatusBadge tone="danger" dot>
+          Backend offline
+        </StatusBadge>
+      </a>
+    )
+  }
+  if (healthState.health.status === 'ok') {
+    return (
+      <a href="#/overview" className="topbar-health-link">
+        <StatusBadge tone="success" dot>
+          API sẵn sàng
+        </StatusBadge>
+      </a>
+    )
+  }
+  return (
+    <a href="#/overview" className="topbar-health-link">
+      <StatusBadge tone="warning" dot>
+        API degraded
+      </StatusBadge>
+    </a>
+  )
+}
+
+export function AppShell({
+  activePage,
+  currentPage,
+  healthState,
+  children,
+}: AppShellProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const {
+    dataMode,
+    setDataMode,
+    mockSimulation,
+    setMockSimulation,
+    resetMockData,
+  } = useDataMode()
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [mobileMenuOpen])
+
+  return (
+    <div className="app-shell">
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          className="sidebar-backdrop"
+          aria-label="Đóng menu điều hướng"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+
+      <aside
+        id="primary-sidebar"
+        className={mobileMenuOpen ? 'sidebar sidebar--open' : 'sidebar'}
+        aria-label="Thanh điều hướng chính"
+      >
+        <div className="sidebar__header">
+          <a
+            href="#/overview"
+            className="brand"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <span className="brand__mark" aria-hidden="true">
+              <BrandMarkIcon size={22} />
+            </span>
+            <span className="brand__text">
+              <strong>Red River BargeLink</strong>
+              <small>Smart Logistics · Bắc Ninh – Hải Phòng</small>
+            </span>
+          </a>
+
+          <button
+            type="button"
+            className="sidebar__close"
+            aria-label="Đóng menu"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <CloseIcon size={18} />
+          </button>
+        </div>
+
+        <div className="corridor-badge">
+          <AnchorIcon size={14} />
+          <span>Hành lang xuất khẩu 20/40 ft</span>
+        </div>
+
+        <nav className="sidebar__nav" aria-label="Menu chức năng">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.id} className="nav-group">
+              <p className="nav-group__label">{group.label}</p>
+              <ul className="nav-list">
+                {NAV_PAGES.filter((page) => page.group === group.id).map(
+                  (page) => {
+                    const isActive = activePage === page.id
+                    return (
+                      <li key={page.id}>
+                        <a
+                          href={getHashForPage(page.id)}
+                          className={
+                            isActive ? 'nav-item nav-item--active' : 'nav-item'
+                          }
+                          aria-current={isActive ? 'page' : undefined}
+                          onClick={() => setMobileMenuOpen(false)}
+                        >
+                          <span className="nav-item__icon">
+                            <NavIcon pageId={page.id} size={18} />
+                          </span>
+                          <span className="nav-item__label">{page.name}</span>
+                          <span className="nav-item__code">
+                            {page.featureCode}
+                          </span>
+                        </a>
+                      </li>
+                    )
+                  },
+                )}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <footer className="sidebar__footer">
+          <p className="sidebar__footer-title">Quy chuẩn vận hành</p>
+          <p className="sidebar__footer-meta">
+            TEU · VND · kgCO₂e · Asia/Ho_Chi_Minh
+          </p>
+          <p className="sidebar__footer-phase">TV6-01 · Foundation UI</p>
+        </footer>
+      </aside>
+
+      <div className="workspace">
+        <header className="topbar">
+          <div className="topbar__left">
+            <button
+              type="button"
+              className="topbar__menu-btn"
+              aria-label="Mở menu điều hướng"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="primary-sidebar"
+              onClick={() => setMobileMenuOpen(true)}
+            >
+              <MenuIcon size={20} />
+            </button>
+            <div className="breadcrumb" aria-label="Vị trí hiện tại">
+              <span className="breadcrumb__root">Red River BargeLink</span>
+              <span className="breadcrumb__sep" aria-hidden="true">
+                /
+              </span>
+              <span className="breadcrumb__current">{currentPage.name}</span>
+            </div>
+          </div>
+
+          <div className="topbar__right">
+            <span className="topbar__corridor">
+              KCN Bắc Ninh → ICD Quế Võ → Hải Phòng / Lạch Huyện
+            </span>
+
+            <div
+              className="mode-switch"
+              role="group"
+              aria-label="Nguồn dữ liệu F1/F2"
+            >
+              <button
+                type="button"
+                className={
+                  dataMode === 'api'
+                    ? 'mode-switch__btn mode-switch__btn--active'
+                    : 'mode-switch__btn'
+                }
+                aria-pressed={dataMode === 'api'}
+                onClick={() => setDataMode('api')}
+              >
+                API Mode
+              </button>
+              <button
+                type="button"
+                className={
+                  dataMode === 'mock'
+                    ? 'mode-switch__btn mode-switch__btn--mock'
+                    : 'mode-switch__btn'
+                }
+                aria-pressed={dataMode === 'mock'}
+                onClick={() => setDataMode('mock')}
+              >
+                Mock Mode
+              </button>
+            </div>
+
+            <TopbarHealthPill healthState={healthState} dataMode={dataMode} />
+          </div>
+        </header>
+
+        {dataMode === 'mock' && (
+          <div className="mock-banner" role="region" aria-label="Thanh chế độ Mock Data">
+            <div className="mock-banner__info">
+              <InfoIcon size={16} />
+              <span>
+                <strong>MOCK DATA:</strong> F1–F5 và màn hình Kết quả (F6) đang
+                dùng dữ liệu mô phỏng / fixture <code>synthetic</code> trong bộ
+                nhớ trình duyệt (không gửi request ghi tới Backend).
+              </span>
+            </div>
+
+            <div className="mock-banner__controls">
+              <label className="mock-banner__select-wrap">
+                <span>Trạng thái mô phỏng:</span>
+                <select
+                  className="field-select field-select--compact"
+                  value={mockSimulation}
+                  onChange={(e) =>
+                    setMockSimulation(e.target.value as MockSimulationBehavior)
+                  }
+                  aria-label="Chọn trạng thái mô phỏng giao diện"
+                >
+                  <option value="normal">Bình thường</option>
+                  <option value="slow">Loading chậm (1.2s)</option>
+                  <option value="empty">Danh sách rỗng (Empty)</option>
+                  <option value="error">Lỗi API (HTTP 500)</option>
+                </select>
+              </label>
+
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                onClick={resetMockData}
+              >
+                <RefreshIcon size={13} />
+                <span>Reset dữ liệu Mock</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                onClick={() => setDataMode('api')}
+              >
+                Chuyển về API Mode
+              </button>
+            </div>
+          </div>
+        )}
+
+        <main className="page-content">{children}</main>
+      </div>
+    </div>
+  )
+}
