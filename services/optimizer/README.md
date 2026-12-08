@@ -140,3 +140,15 @@ liệu TV2 cần cấp và giới hạn: [MONTE_CARLO_V1.md](MONTE_CARLO_V1.md).
 `apply_pair_risk` từ chối rủi ro cũ (lịch, cut-off, ICD, mùa, time model); mùa theo enum
 Prisma `dry`/`wet`/`all_year`; seed 0..2147483647; `plan_with_risk` có ngân sách tổng
 (`budget.status`). Test đo thời gian thực gắn marker `perf` (`pytest -m perf`).
+
+## TV1-08 — Cheapest / Balanced / Green (offline)
+
+`multiobjective.py` chạy ba chế độ bằng ε-constraint trên **cùng** mô hình F5
+(`milp.solve_epsilon`; `milp.solve_plan` và HTTP v1 giữ nguyên, chỉ `cheapest`).
+`emissions.py` tính lại CO₂e chính xác từ hệ số payload (SYNTHETIC). Δ và ε phải truyền
+tường minh (PROPOSED, chưa có chính sách). `pareto_front` quét 2..10 mức ε cho F11. Chi
+tiết, công thức và giới hạn: [MULTIOBJECTIVE_V1.md](MULTIOBJECTIVE_V1.md); minh chứng:
+`python scripts/run_multiobjective_synthetic.py`. TV1-08G: `OPTIMAL` luôn kèm bằng chứng
+(mục tiêu dựng lại chính xác so với best bound), kiểm tra từ điển, `objective` tách mục tiêu chính
+và tie-break, evidence có `provenance` và đường dẫn POSIX, oracle độc lập
+(`tests/oracle_f5.py`).

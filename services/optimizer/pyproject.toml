@@ -26,6 +26,10 @@ files = [
     "src/bargelink_optimizer/f7_benchmark.py",
     "src/bargelink_optimizer/f7_charts.py",
     "src/bargelink_optimizer/simulation.py",
+    "src/bargelink_optimizer/multiobjective.py",
+    "src/bargelink_optimizer/emissions.py",
+    "src/bargelink_optimizer/base_regression.py",
+    "src/bargelink_optimizer/evidence_provenance.py",
     "src/bargelink_optimizer/risk_pipeline.py",
     "scripts/run_f7.py",
 ]

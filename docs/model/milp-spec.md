@@ -12,6 +12,7 @@ min Σ_l n_l c^R_l y_l + Σ_j F_j z_j
     + Σ_l Σ_j n_l (c^B_lj + π_l p_lj) x_lj
 ```
 Objective mode cân bằng/xanh nhất cần chốt trọng số hoặc epsilon-constraint, không tự coi công thức chi phí là đủ ba mode.
+TV1-08 (offline, PROPOSED): ba mode dùng ε-constraint trên cùng mô hình — cheapest min C; green min E s.t. C ≤ C_min + Δ; balanced min C s.t. E ≤ ε; Δ/ε truyền tường minh, chưa có giá trị chính thức. Chi tiết `services/optimizer/MULTIOBJECTIVE_V1.md`. HTTP v1 vẫn chỉ `cheapest`. `OPTIMAL` chỉ khi mục tiêu nguyên dựng lại từ nghiệm khớp best bound của solver (không còn số nguyên nào ở giữa); `FEASIBLE` không bao giờ được coi là tối ưu.
 
 ## Ràng buộc
 - R1: y_l + Σ_j x_lj = 1 với mỗi lô.
