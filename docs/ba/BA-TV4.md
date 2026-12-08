@@ -1976,11 +1976,11 @@ flowchart LR
 ## 5. Thuật ngữ và từ điển dữ liệu
 
 ### TỪ ĐIỂN NGHIỆP VỤ VÀ TỪ ĐIỂN DỮ LIỆU
-**Dự án:** Red River BargeLink  
-**Mã tài liệu:** TV4-03  
-**Phiên bản:** 0.1  
-**Trạng thái:** DRAFT – READY_FOR_REVIEW  
-**Người soạn:** TV4 – BA/QA  
+**Dự án:** Red River BargeLink
+**Mã tài liệu:** TV4-03
+**Phiên bản:** 0.1
+**Trạng thái:** DRAFT – READY_FOR_REVIEW
+**Người soạn:** TV4 – BA/QA
 **Phạm vi:** Từ điển nghiệp vụ và dữ liệu ở mức khái niệm
 
 #### 1. Mục đích tài liệu
