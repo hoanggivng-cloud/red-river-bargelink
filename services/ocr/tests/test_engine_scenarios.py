@@ -93,3 +93,30 @@ def test_unreadable_label_value_is_not_replaced_by_a_remark_number(sample):
     rec = record(jpeg(page(lines2)))
     assert rec.extracted_fields.container_number is None
     assert any(e.blocking for e in rec.validation_errors)
+
+
+def test_container_number_printed_below_its_label(sample):
+    gt, lines = sample
+    number = gt["container_number"]
+    i = next(k for k, line in enumerate(lines) if number in line)
+    split = [*lines[:i], lines[i].replace(number, "").rstrip(), number, *lines[i + 1 :]]
+    rec = record(jpeg(page(split)))
+    assert rec.extracted_fields.container_number == number
+    assert "MULTIPLE_CONTAINER_NUMBERS" not in rec.review_reasons
+
+
+def test_noisy_upside_down_scan_is_still_read():
+    """Regression 08/12: a 180-degree noisy scan whose top lines were unreadable."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "datasets"
+    sample = root / "samples" / "SYN-20261114-0085.pdf"
+    if not sample.exists():
+        pytest.skip("datasets/samples not generated")
+    gt = json.loads(
+        (root / "ground_truth" / "SYN-20261114-0085.json").read_text("utf-8")
+    )
+    f = record(sample.read_bytes()).extracted_fields
+    assert f.container_number == gt["container_number"]
+    assert f.issuer_code == gt["issuer_code"]

@@ -82,3 +82,47 @@ def test_roi_shortcut_is_opt_in(monkeypatch):
         except Exception:
             pass
     assert seen == [True, False]
+
+
+# Label and number printed on two lines.
+
+
+def test_number_on_the_line_below_the_label():
+    result, checked = check(
+        page("So container / Container No:", GOOD, "Size-Type: 22G1")
+    )
+    assert result.fields.container_number == GOOD
+    assert result.multiple_containers is False
+
+
+def test_number_below_with_spaces_or_hyphen_is_joined():
+    result, _ = check(page("Container No", "CSQU 305438-3"))
+    assert result.fields.container_number == GOOD
+
+
+def test_labelled_line_below_is_not_borrowed():
+    result, checked = check(page("So container:", f"Ghi chu / Remark: {GOOD}"))
+    assert result.fields.container_number is None
+    assert any(
+        e.code == "MISSING_FIELD" or e.code == "ISO6346_SYNTAX" for e in checked.errors
+    )
+
+
+def test_long_free_text_line_below_is_not_borrowed():
+    result, _ = check(
+        page("So container:", f"xe vao cong luc 8h chuyen hang {GOOD} sang bai B")
+    )
+    assert result.fields.container_number is None
+
+
+def test_number_below_plus_another_number_elsewhere_is_flagged():
+    result, checked = check(page("So container:", GOOD, f"Ghi chu: thay cho {OTHER}"))
+    assert result.fields.container_number == GOOD
+    assert MULTIPLE_CONTAINER_NUMBERS in checked.review_reasons
+    assert "container_number" in checked.needs_review
+
+
+def test_value_on_label_line_wins_over_line_below():
+    result, checked = check(page(f"So container: {GOOD}", OTHER))
+    assert result.fields.container_number == GOOD
+    assert MULTIPLE_CONTAINER_NUMBERS in checked.review_reasons

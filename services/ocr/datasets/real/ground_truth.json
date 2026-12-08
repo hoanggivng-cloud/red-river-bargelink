@@ -1,0 +1,65 @@
+{
+  "note": "Real EIR images from public guides/appendices. Labels read visually by Claude on 2026-12-08 and NOT yet checked by a person. null = field not scored (not printed as an ISO/enum value, or ambiguous). Times: local text as printed; UTC only when the timezone is known AND the pipeline's Asia/Ho_Chi_Minh assumption applies.",
+  "labeled_by": "claude-visual-draft",
+  "human_checked": false,
+  "samples": {
+    "REAL-TANVU-01": {
+      "receipt_id": "TANVU-E230505125138760",
+      "container_number": "UETU5216817",
+      "container_label_confidence": "high",
+      "size_type_code": null,
+      "size_type_printed": "45HC or 40HC (blurry); result table on the same page shows 45G0",
+      "transaction_type": "GATE_IN",
+      "transaction_printed": "Ha bai",
+      "event_time_local": "06/05/2023 01:36:11",
+      "event_time_utc": "2023-05-05T18:36:11Z",
+      "event_time_note": "Gate-in time (Thoi gian xe vao); Vietnam port so UTC+7 applies",
+      "vehicle_mode": "truck",
+      "data_label": "REAL_PUBLIC_DOC"
+    },
+    "REAL-TANVU-02": {
+      "receipt_id": "TANVU-E230505125138760",
+      "duplicate_of": "REAL-TANVU-01",
+      "container_number": "UETU5216817",
+      "container_label_confidence": "high",
+      "size_type_code": null,
+      "size_type_printed": "45HC or 40HC (blurry)",
+      "transaction_type": "GATE_IN",
+      "transaction_printed": "Ha bai",
+      "event_time_local": "06/05/2023 01:36:11",
+      "event_time_utc": "2023-05-05T18:36:11Z",
+      "event_time_note": "Same receipt as REAL-TANVU-01, second screenshot (guide p.21)",
+      "vehicle_mode": "truck",
+      "data_label": "REAL_PUBLIC_DOC"
+    },
+    "REAL-PNCT-01": {
+      "receipt_id": "PNCT-EIR-REPRINT-20527",
+      "container_number": "GESU6113610",
+      "container_label_confidence": "high",
+      "size_type_code": null,
+      "size_type_printed": "40' GP 9'6\" (text, not an ISO 6346 code)",
+      "transaction_type": "GATE_OUT",
+      "transaction_printed": "DELIVER IMPORT",
+      "event_time_local": "Jan 25 2017 08:51 (second time; first is 07:28)",
+      "event_time_utc": null,
+      "event_time_note": "US Eastern time; which printed time is the gate event is not stated; not scored",
+      "vehicle_mode": "truck",
+      "data_label": "REAL_PUBLIC_DOC"
+    },
+    "REAL-HKQF-01": {
+      "receipt_id": "EITC-01A0054239",
+      "container_number": "TGHU9008099",
+      "container_label_confidence": "low",
+      "container_label_note": "Printed '9008C99' in a degraded fax/scan; '0' chosen because only TGHU9008099 passes the ISO 6346 check digit",
+      "size_type_code": null,
+      "size_type_printed": "40 LASH",
+      "transaction_type": "GATE_OUT",
+      "transaction_printed": "OUT, Loaded",
+      "event_time_local": "2012/02/29 13:25",
+      "event_time_utc": null,
+      "event_time_note": "Hong Kong time (UTC+8); not scored in UTC",
+      "vehicle_mode": null,
+      "data_label": "REAL_PUBLIC_DOC"
+    }
+  }
+}

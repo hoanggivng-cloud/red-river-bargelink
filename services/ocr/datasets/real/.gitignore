@@ -1,0 +1,9 @@
+# Real EIR images live only in git-ignored data/raw/private/ocr_real/ (repo root),
+# never here: usage rights unconfirmed, evaluation only. Guard against copies.
+raw/
+work/
+samples/
+*.png
+*.jpg
+*.jpeg
+*.pdf

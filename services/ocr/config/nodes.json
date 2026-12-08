@@ -21,7 +21,7 @@
       "node_kind": "GATE",
       "facility_type": "PORT",
       "role": "destination",
-      "pattern": "GATE[ \\-]?[IL1(]N\\b|\\bHA BA[IL1]\\b|\\bNHAP BA[IL1]\\b"
+      "pattern": "GATE[ \\-]?[IL1(]N\\b|\\bHA BA[IL1]\\b|\\bNHAP BA[IL1]\\b|\\bHA HANG\\b"
     },
     "BARGE_LOAD": {
       "node_kind": "BERTH",
