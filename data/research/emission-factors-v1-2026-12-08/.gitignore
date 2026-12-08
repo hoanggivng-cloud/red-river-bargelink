@@ -1,0 +1,5 @@
+# DATA-20F: evidence archived locally but not redistributed (reuse licence not verified).
+# Keep in step with LOCAL_ONLY_EVIDENCE in build_emission_parameters.py. URL, access time,
+# SHA-256, page and quote stay in evidence_register.csv; manifest.json pins the hashes.
+/evidence/worldbank-vn-road-freight-2019.pdf
+/evidence/worldbank-vn-road-freight-2019.pdftotext.txt

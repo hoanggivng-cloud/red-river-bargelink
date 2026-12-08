@@ -1,0 +1,3316 @@
+BỘ44T32ÀI NGU1Y1Ê/1N0/2V0À22MÔI TRƯỜNG ––––––––––––––
+Số: 2626 /QĐ-BTNMT
+
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc –––––––––––––––––––––––
+Hà Nội, ngày 10 tháng 10 năm 2022
+
+QUYẾT ĐỊNH Công bố danh mục hệ số phát thải phục vụ kiểm kê khí nhà kính
+––––––––––––––––
+BỘ TRƯỞNG BỘ TÀI NGUYÊN VÀ MÔI TRƯỜNG
+Căn cứ Luật Bảo vệ môi trường ngày 17 tháng 11 năm 2020;
+Căn cứ Nghị định số 36/2017/NĐ-CP ngày 04 tháng 4 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường;
+Căn cứ Nghị định số 06/2022/NĐ-CP ngày 07 tháng 01 năm 2022 của Chính phủ quy định giảm nhẹ phát thải khí nhà kính và bảo vệ tầng ô-dôn;
+Theo đề nghị của Cục trưởng Cục Biến đổi khí hậu,
+QUYẾT ĐỊNH:
+Điều 1. Công bố danh mục hệ số phát thải phục vụ kiểm kê khí nhà kính, bao gồm:
+1. Danh mục hệ số phát thải phục vụ kiểm kê khí nhà kính lĩnh vực năng lượng tại Phụ lục I;
+2. Danh mục hệ số phát thải phục vụ kiểm kê khí nhà kính lĩnh vực các quá trình công nghiệp và sử dụng sản phẩm tại Phụ lục II;
+3. Danh mục hệ số phát thải phục vụ kiểm kê khí nhà kính lĩnh vực nông nghiệp, lâm nghiệp và sử dụng đất tại Phụ lục III;
+4. Danh mục hệ số phát thải phục vụ kiểm kê khí nhà kính lĩnh vực chất thải tại Phụ lục IV.
+Điều 2. Giao Cục Biến đổi khí hậu chủ trì rà soát, cập nhật danh mục hệ số phát thải khi có hệ số phát thải khí nhà kính đặc trưng quốc gia mới, hoặc khi có hướng dẫn kiểm kê khí nhà kính cập nhật của Ban liên chính phủ về biến đổi khí hậu, trình Bộ trưởng Bộ Tài nguyên và Môi trường quyết định cập nhật danh mục.
+Điều 3. Quyết định này có hiệu lực thi hành kể từ ngày ký. Chánh Văn phòng Bộ, Cục trưởng Cục Biến đổi khí hậu, các cơ quan, tổ chức có liên quan chịu trách nhiệm thi hành Quyết định này./.
+
+Nơi nhận: - Như Điều 3; - Thủ tướng Chính phủ (để báo cáo); - PTTgCP Lê Văn Thành (để báo cáo); - Bộ trưởng Trần Hồng Hà (để báo cáo); - Văn phòng Chính phủ; - Các Bộ: CT, GTVT, XD, NNPTNT; - UBND các tỉnh, thành phố trực thuộc Trung ương; - Cổng thông tin điện tử Bộ TN&MT; - Lưu: VT, VP(TH), BĐKH.
+
+KT. BỘ TRƯỞNG THỨ TRƯỞNG
+Lê Công Thành
+
+PHỤ LỤC I DANH MỤC HỆ SỐ PHÁT THẢI PHỤC VỤ KIỂM KÊ KHÍ NHÀ KÍNH LĨNH VỰC NĂNG LƯỢNG1
+(Ban hành kèm theo Quyết định số /QĐ-BTNMT ngày tháng 10 năm 2022 của Bộ trưởng Bộ Tài nguyên và Môi trường)
+
+STT
+
+Tên hệ số phát thải khí nhà kính
+
+Loại khí nhà kính
+
+Nguồn phát thải
+
+Giá trị
+
+Đơn vị
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+
+1 Các hoạt động đốt nhiên liệu
+
+1.1 Hệ số phát thải CO2 của than antraxit
+
+CO2
+
+Công nghiệp năng lượng
+
+98.300
+
+Kg CO2/TJ
+
+Bậc 1
+
+1.2 Hệ số phát thải CH4 của than antraxit
+
+CH4
+
+Công nghiệp năng lượng
+
+1
+
+Kg CH4/TJ
+
+Bậc 1
+
+1.3 Hệ số phát thải N2O của than antraxit
+
+N2O
+
+Công nghiệp năng lượng
+
+1,5
+
+Kg N2O/TJ
+
+Bậc 1
+
+1.4 Hệ số phát thải CO2 của than sub-bitum
+
+CO2
+
+Công nghiệp năng lượng
+
+96.100
+
+Kg CO2/TJ
+
+Bậc 1
+
+1.5 Hệ số phát thải CH4 của than sub-bitum
+
+CH4
+
+Công nghiệp năng lượng
+
+1
+
+Kg CH4/TJ
+
+Bậc 1
+
+1.6 Hệ số phát thải N2O của than sub-bitum
+
+N2O
+
+Công nghiệp năng lượng
+
+1,5
+
+Kg N2O/TJ
+
+Bậc 1
+
+1.7 Hệ số phát thải CO2 của dầu thô
+
+CO2
+
+Công nghiệp năng lượng
+
+73.300
+
+Kg CO2/TJ
+
+Bậc 1
+
+1.8 Hệ số phát thải CH4 của dầu thô
+
+CH4
+
+Công nghiệp năng lượng
+
+3
+
+Kg CH4/TJ
+
+Bậc 1
+
+1.9 Hệ số phát thải N2O của dầu thô
+
+N2O
+
+Công nghiệp năng lượng
+
+0,6
+
+Kg N2O/TJ
+
+Bậc 1
+
+1.10 Hệ số phát thải CO2 của dầu diesel
+
+CO2
+
+Công nghiệp năng lượng
+
+74.100
+
+Kg CO2/TJ
+
+Bậc 1
+
+1.11 Hệ số phát thải CH4 của dầu diesel
+
+CH4
+
+Công nghiệp năng lượng
+
+3
+
+Kg CH4/TJ
+
+Bậc 1
+
+1.12 Hệ số phát thải N2O của dầu diesel
+
+N2O
+
+Công nghiệp năng lượng
+
+0,6
+
+Kg N2O/TJ
+
+Bậc 1
+
+1.13 Hệ số phát thải CO2 của dầu nhiên liệu
+
+CO2
+
+Công nghiệp năng lượng
+
+77.400
+
+Kg CO2/TJ
+
+Bậc 1
+
+1.14 Hệ số phát thải CH4 của dầu nhiên liệu
+
+CH4
+
+Công nghiệp năng lượng
+
+3
+
+Kg CH4/TJ
+
+Bậc 1
+
+1.15 Hệ số phát thải N2O của dầu nhiên liệu
+
+N2O
+
+Công nghiệp năng lượng
+
+0,6
+
+Kg N2O/TJ
+
+Bậc 1
+
+1.16 Hệ số phát thải CO2 của khí tự nhiên
+
+CO2
+
+Công nghiệp năng lượng
+
+56.100
+
+Kg CO2/TJ
+
+Bậc 1
+
+1.17 Hệ số phát thải CH4 của khí tự nhiên
+
+CH4
+
+Công nghiệp năng lượng
+
+1
+
+Kg CH4/TJ
+
+Bậc 1
+
+1.18 Hệ số phát thải N2O của khí tự nhiên
+
+N2O
+
+Công nghiệp năng lượng
+
+0,1
+
+Kg N2O/TJ
+
+Bậc 1
+
+1.19 Hệ số phát thải CO2 của sinh khối
+
+CO2
+
+Công nghiệp năng lượng
+
+100.000
+
+Kg CO2/TJ
+
+Bậc 1
+
+1.20 Hệ số phát thải CH4 của sinh khối
+
+CH4
+
+Công nghiệp năng lượng
+
+30
+
+Kg CH4/TJ
+
+Bậc 1
+
+1 Bao gồm cả tiêu thụ năng lượng trong giao thông vận tải; tiêu thụ năng lượng trong ngành xây dựng; tiêu thụ năng lượng trong nông nghiệp, lâm nghiệp và thủy sản.
+
+2
+
+Loại
+
+STT
+
+Tên hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+1.21 Hệ số phát thải N2O của sinh khối
+
+1.22 Hệ số phát thải CO2 của than củi
+
+1.23 Hệ số phát thải CH4 của than củi
+
+1.24 Hệ số phát thải N2O của than củi
+
+1.25 Hệ số phát thải CO2 của than antraxit
+
+1.26 Hệ số phát thải CH4 của than antraxit
+
+1.27 Hệ số phát thải N2O của than antraxit
+
+1.28 Hệ số phát thải CO2 của dầu diesel
+
+1.29 Hệ số phát thải CH4 của dầu diesel
+
+1.30 Hệ số phát thải N2O của dầu diesel
+
+1.31 Hệ số phát thải CO2 của dầu nhiên liệu
+
+1.32 Hệ số phát thải CH4 của dầu nhiên liệu
+
+1.33 Hệ số phát thải N2O của dầu nhiên liệu
+
+1.34 Hệ số phát thải CO2 của khí hóa lỏng
+
+1.35 Hệ số phát thải CH4 của khí hóa lỏng
+
+1.36 Hệ số phát thải N2O của khí hóa lỏng
+
+1.37 Hệ số phát thải CO2 của khí tự nhiên
+
+1.38 Hệ số phát thải CH4 của khí tự nhiên
+
+1.39 Hệ số phát thải N2O của khí tự nhiên
+
+1.40 Hệ số phát thải CH4 của sinh khối
+
+1.41 Hệ số phát thải N2O của sinh khối
+
+1.42
+
+Hệ số phát thải CO2 của nhiên liệu hàng không (Jet Kerosene)
+
+1.43
+
+Hệ số phát thải CO2 của xăng hàng không (Aviation Gasoline)
+
+1.44 Hệ số phát thải CH4 của tất cả các loại nhiên liệu
+
+1.45 Hệ số phát thải N2O của tất cả các loại nhiên liệu
+
+N2O
+
+Công nghiệp năng lượng
+
+CO2
+
+Công nghiệp năng lượng
+
+CH4
+
+Công nghiệp năng lượng
+
+N2O
+
+Công nghiệp năng lượng
+
+CO2
+
+Công nghiệp sản xuất và xây dựng
+
+CH4
+
+Công nghiệp sản xuất và xây dựng
+
+N2O
+
+Công nghiệp sản xuất và xây dựng
+
+CO2
+
+Công nghiệp sản xuất và xây dựng
+
+CH4
+
+Công nghiệp sản xuất và xây dựng
+
+N2O
+
+Công nghiệp sản xuất và xây dựng
+
+CO2
+
+Công nghiệp sản xuất và xây dựng
+
+CH4
+
+Công nghiệp sản xuất và xây dựng
+
+N2O
+
+Công nghiệp sản xuất và xây dựng
+
+CO2
+
+Công nghiệp sản xuất và xây dựng
+
+CH4
+
+Công nghiệp sản xuất và xây dựng
+
+N2O
+
+Công nghiệp sản xuất và xây dựng
+
+CO2
+
+Công nghiệp sản xuất và xây dựng
+
+CH4
+
+Công nghiệp sản xuất và xây dựng
+
+N2O
+
+Công nghiệp sản xuất và xây dựng
+
+CH4
+
+Công nghiệp sản xuất và xây dựng
+
+N2O
+
+Công nghiệp sản xuất và xây dựng
+
+CO2
+
+Giao thông vận tải hàng không nội địa
+
+CO2
+
+Giao thông vận tải hàng không nội địa
+
+CH4
+
+Giao thông vận tải hàng không nội địa
+
+N2O
+
+Giao thông vận tải hàng không nội địa
+
+Giá trị
+4 112.000
+200 4
+98.300 10 1,5
+74.100 3 0,6
+77.400 3 0,6
+63.100 1 0,1
+56.100 1 0,1 30 4
+71.500
+70.000
+0,5 2
+
+Đơn vị
+Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CH4/TJ Kg N2O/TJ
+Kg CO2/TJ
+Kg CO2/TJ
+Kg CH4/TJ Kg N2O/TJ
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+Bậc 1
+Bậc 1
+Bậc 1 Bậc 1
+
+STT
+
+Tên hệ số phát thải khí nhà kính
+
+1.46 Hệ số phát thải CO2 của dầu diesel 1.47 Hệ số phát thải CH4 của dầu diesel 1.48 Hệ số phát thải N2O của dầu diesel 1.49 Hệ số phát thải CO2 của xăng 1.50 Hệ số phát thải CH4 của xăng 1.51 Hệ số phát thải N2O của xăng 1.52 Hệ số phát thải CO2 của khí hóa lỏng 1.53 Hệ số phát thải CH4 của khí hóa lỏng 1.54 Hệ số phát thải N2O của khí hóa lỏng 1.55 Hệ số phát thải CO2 của khí tự nhiên 1.56 Hệ số phát thải CH4 của khí tự nhiên 1.57 Hệ số phát thải N2O của khí tự nhiên 1.58 Hệ số phát thải CO2 của dầu diesel 1.59 Hệ số phát thải CH4 của dầu diesel 1.60 Hệ số phát thải N2O của dầu diesel
+1.61 Hệ số phát thải CO2 của dầu diesel
+
+1.62 Hệ số phát thải CH4 của dầu diesel
+
+1.63 Hệ số phát thải N2O của dầu diesel
+
+1.64 Hệ số phát thải CO2 của dầu nhiên liệu
+
+1.65 Hệ số phát thải CH4 của dầu nhiên liệu
+
+1.66 Hệ số phát thải N2O của dầu nhiên liệu
+1.67 Hệ số phát thải CO2 của than antraxit 1.68 Hệ số phát thải CH4 của than antraxit
+
+3
+
+Loại khí nhà kính
+
+Nguồn phát thải
+
+CO2
+
+Giao thông vận tải đường bộ
+
+CH4
+
+Giao thông vận tải đường bộ
+
+N2O
+
+Giao thông vận tải đường bộ
+
+CO2
+
+Giao thông vận tải đường bộ
+
+CH4
+
+Giao thông vận tải đường bộ
+
+N2O
+
+Giao thông vận tải đường bộ
+
+CO2
+
+Giao thông vận tải đường bộ
+
+CH4
+
+Giao thông vận tải đường bộ
+
+N2O
+
+Giao thông vận tải đường bộ
+
+CO2
+
+Giao thông vận tải đường bộ
+
+CH4
+
+Giao thông vận tải đường bộ
+
+N2O
+
+Giao thông vận tải đường bộ
+
+CO2
+
+Giao thông vận tải đường sắt
+
+CH4
+
+Giao thông vận tải đường sắt
+
+N2O
+
+Giao thông vận tải đường sắt
+
+CO2
+
+Giao thông vận tải đường thủy nội địa và hàng hải nội địa
+
+CH4
+
+Giao thông vận tải đường thủy nội địa và hàng hải nội địa
+
+N2O
+
+Giao thông vận tải đường thủy nội địa và hàng hải nội địa
+
+CO2
+
+Giao thông vận tải đường thủy nội địa và hàng hải nội địa
+
+CH4
+
+Giao thông vận tải đường thủy nội địa và hàng hải nội địa
+
+N2O
+
+Giao thông vận tải đường thủy nội địa và hàng hải nội địa
+
+CO2
+
+Thương mại và dịch vụ
+
+CH4
+
+Thương mại và dịch vụ
+
+Giá trị
+74.100 3,9 3,9
+69.300 33 3,2
+63.100 62 0,2
+56.100 92 3
+74.100 4,15 28,6
+74.100
+7
+2
+77.400
+7
+2 98.300
+10
+
+Đơn vị
+Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ
+Kg CH4/TJ
+Kg N2O/TJ
+Kg CO2/TJ
+Kg CH4/TJ
+Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+Bậc 1
+Bậc 1
+Bậc 1
+Bậc 1
+Bậc 1
+Bậc 1
+Bậc 1 Bậc 1
+
+STT
+
+Tên hệ số phát thải khí nhà kính
+
+1.69 Hệ số phát thải N2O của than antraxit 1.70 Hệ số phát thải CO2 của dầu diesel 1.71 Hệ số phát thải CH4 của dầu diesel 1.72 Hệ số phát thải N2O của dầu diesel 1.73 Hệ số phát thải CO2 của khí hóa lỏng 1.74 Hệ số phát thải CH4 của khí hóa lỏng 1.75 Hệ số phát thải N2O của khí hóa lỏng 1.76 Hệ số phát thải CO2 của than củi 1.77 Hệ số phát thải CH4 của than củi 1.78 Hệ số phát thải N2O của than củi 1.79 Hệ số phát thải CO2 của than antraxit 1.80 Hệ số phát thải CH4 của than antraxit 1.81 Hệ số phát thải N2O của than antraxit 1.82 Hệ số phát thải CO2 của dầu hỏa 1.83 Hệ số phát thải CH4 của dầu hỏa 1.84 Hệ số phát thải N2O của dầu hỏa 1.85 Hệ số phát thải CO2 của khí hóa lỏng 1.86 Hệ số phát thải CH4 của khí hóa lỏng 1.87 Hệ số phát thải N2O của khí hóa lỏng 1.88 Hệ số phát thải CO2 của sinh khối 1.89 Hệ số phát thải CH4 của sinh khối 1.90 Hệ số phát thải N2O của sinh khối 1.91 Hệ số phát thải CO2 của than củi 1.92 Hệ số phát thải CH4 của than củi 1.93 Hệ số phát thải N2O của than củi 1.94 Hệ số phát thải CO2 của xăng 1.95 Hệ số phát thải CH4 của xăng
+
+4
+
+Loại khí nhà kính
+
+Nguồn phát thải
+
+N2O
+
+Thương mại và dịch vụ
+
+CO2
+
+Thương mại và dịch vụ
+
+CH4
+
+Thương mại và dịch vụ
+
+N2O
+
+Thương mại và dịch vụ
+
+CO2
+
+Thương mại và dịch vụ
+
+CH4
+
+Thương mại và dịch vụ
+
+N2O
+
+Thương mại và dịch vụ
+
+CO2
+
+Thương mại và dịch vụ
+
+CH4
+
+Thương mại và dịch vụ
+
+N2O
+
+Thương mại và dịch vụ
+
+CO2
+
+Dân dụng
+
+CH4
+
+Dân dụng
+
+N2O
+
+Dân dụng
+
+CO2
+
+Dân dụng
+
+CH4
+
+Dân dụng
+
+N2O
+
+Dân dụng
+
+CO2
+
+Dân dụng
+
+CH4
+
+Dân dụng
+
+N2O
+
+Dân dụng
+
+CO2
+
+Dân dụng
+
+CH4
+
+Dân dụng
+
+N2O
+
+Dân dụng
+
+CO2
+
+Dân dụng
+
+CH4
+
+Dân dụng
+
+N2O
+
+Dân dụng
+
+CO2
+
+Nông nghiệp, lâm nghiệp và thủy sản
+
+CH4
+
+Nông nghiệp, lâm nghiệp và thủy sản
+
+Giá trị
+1,5 74.100
+10 0,6 63.100 5 0,1 112.000 200 1 98.300 300 1,5 71.900 10 0,6 63.100 5 0,1 100.000 300 4 112.000 200 1 69.300 10
+
+Đơn vị
+Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O /TJ Kg CO2/TJ Kg CH4/TJ
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+
+5
+
+STT
+
+Tên hệ số phát thải khí nhà kính
+
+1.96 1.97 1.98 1.99 1.100 1.101
+2 2.1 2.2 2.3 2.4
+
+Hệ số phát thải N2O của xăng Hệ số phát thải CO2 của dầu diesel Hệ số phát thải CH4 của dầu diesel Hệ số phát thải N2O của dầu diesel Hệ số phát thải CH4 của sinh khối Hệ số phát thải N2O của sinh khối Phát thải do phát tán Hệ số phát tán CH4 trong khai thác than hầm lò* Hệ số phát tán CH4 sau khai thác than hầm lò* Hệ số phát tán CH4 trong khai thác than lộ thiên* Hệ số phát tán CH4 sau khai thác than lộ thiên*
+
+Loại khí nhà kính
+
+Nguồn phát thải
+
+N2O
+
+Nông nghiệp, lâm nghiệp và thủy sản
+
+CO2
+
+Nông nghiệp, lâm nghiệp và thủy sản
+
+CH4
+
+Nông nghiệp, lâm nghiệp và thủy sản
+
+N2O
+
+Nông nghiệp, lâm nghiệp và thủy sản
+
+CH4
+
+Nông nghiệp, lâm nghiệp và thủy sản
+
+N2O
+
+Nông nghiệp, lâm nghiệp và thủy sản
+
+CH4
+
+Khai thác than hầm lò
+
+CH4
+
+Khai thác than hầm lò
+
+CH4
+
+Khai thác than lộ thiên
+
+CH4
+
+Khai thác than lộ thiên
+
+2.5 Hệ số phát thải CO2 rò rỉ từ sản xuất dầu
+
+CO2
+
+Khai thác dầu
+
+2.6 Hệ số phát thải CH4 rò rỉ từ sản xuất dầu
+
+2.7
+
+Hệ số phát thải CO2 do đốt cháy tự nhiên từ sản xuất dầu
+
+2.8
+
+Hệ số phát thải CH4 do đốt cháy tự nhiên từ sản xuất dầu
+
+2.9
+
+Hệ số phát thải N2O do đốt cháy tự nhiên trong sản xuất dầu
+
+2.10 Hệ số phát thải CO2 phát tán trong sản xuất dầu
+
+CH4
+
+Khai thác dầu
+
+CO2
+
+Khai thác dầu
+
+CH4
+
+Khai thác dầu
+
+N2O
+
+Khai thác dầu
+
+CO2
+
+Khai thác dầu
+
+2.11 Hệ số phát thải CH4 phát tán trong sản xuất dầu 2.12 Hệ số phát thải CO2 rò rỉ trong xử lý khí
+
+CH4
+
+Khai thác dầu
+
+CO2
+
+Khai thác khí tự nhiên
+
+Giá trị
+0,6 74.100
+10 0,6 300 4
+
+Đơn vị
+Kg N2O/TJ Kg CO2/TJ Kg CH4/TJ Kg N2O/TJ Kg CH4/TJ Kg N2O/TJ
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+
+1,5789 0,1697 0,05375 0,1697 0,00215
+0,01035
+0,0405
+0,000025 0,00000064
+0,00249
+0,0196 0,0675
+
+m3CH4/tấn
+m3CH4/tấn
+m3CH4/tấn
+m3CH4/tấn
+Nghìn tấn CO2/103m3 tổng sản phẩm dầu
+Nghìn tấn CH4/103m3 tổng sản phẩm dầu
+Nghìn tấn CO2/103m3 tổng sản phẩm dầu
+Nghìn tấn CH4/103m3 tổng sản phẩm dầu Nghìn tấn/103m3 tổng sản phẩm dầu
+Nghìn tấn CO2/103m3 tổng sản phẩm dầu
+Nghìn tấn CH4/103m3 tổng sản
+phẩm dầu
+Nghìn tấn CO2/
+
+Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 1
+Bậc 1
+Bậc 1
+Bậc 1 Bậc 1 Bậc 1
+Bậc 1 Bậc 1
+
+Loại
+
+STT
+
+Tên hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+6
+Nguồn phát thải
+
+2.13
+
+Hệ số phát thải CO2 do đốt cháy tự nhiên trong xử lý khí
+
+CO2
+
+Khai thác khí tự nhiên
+
+2.14
+
+Hệ số phát thải CH4 do đốt cháy tự nhiên trong xử lý khí
+
+CH4
+
+Khai thác khí tự nhiên
+
+2.15
+
+Hệ số phát thải N2O do đốt cháy tự nhiên trong xử lý khí
+
+N2O
+
+Khai thác khí tự nhiên
+
+2.16
+
+Hệ số phát thải CO2 do đốt cháy tự nhiên trong sản xuất khí
+
+CO2
+
+Khai thác khí tự nhiên
+
+2.17
+
+Hệ số phát thải CH4 do đốt cháy tự nhiên trong sản xuất khí
+
+CH4
+
+Khai thác khí tự nhiên
+
+2.18
+
+Hệ số phát thải N2O do đốt cháy tự nhiên trong sản xuất khí
+
+N2O
+
+Khai thác khí tự nhiên
+
+2.19 Hệ số phát thải CO2 phát tán trong sản xuất khí
+
+CO2
+
+Khai thác khí tự nhiên
+
+2.20 Hệ số phát thải CH4 phát tán trong sản xuất khí
+
+CH4
+
+Khai thác khí tự nhiên
+
+2.21 Hệ số phát thải CO2 phát tán trong xử lý khí
+
+CO2
+
+Khai thác khí tự nhiên
+
+2.22 Hệ số phát thải CH4 phát tán trong xử lý khí (*): Hệ số phát thải khí nhà kính đặc trưng quốc gia.
+
+CH4
+
+Khai thác khí tự nhiên
+
+Giá trị
+0,00355 0,0000024
+3,9E-08 0,0014 0,00000088 2,5E-08 0,000097 0,01219 0,00025 0,00079
+
+Đơn vị
+106m3 tổng lượng khí thô đầu vào Nghìn tấn CO2/
+106m3 tổng sản phẩm khí
+Nghìn tấn CH4/106m3 tổng
+sản phẩm khí Nghìn tấn
+N2O/106m3 tổng sản phẩm khí Nghìn tấn
+CO2/106m3 tổng sản phẩm khí Nghìn tấn
+CH4/106m3 tổng sản phẩm khí Nghìn tấn
+N2O/106m3 tổng sản phẩm khí Nghìn tấn
+CO2/106m3 tổng sản phẩm khí Nghìn tấn
+CH4/106m3 tổng sản phẩm khí Nghìn tấn
+CO2/106m3 tổng sản phẩm khí thô
+đầu vào Nghìn tấn CH4/106m3 tổng sản phẩm khí thô đầu vào
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+Bậc 1
+Bậc 1
+
+7
+PHỤ LỤC II DANH MỤC HỆ SỐ PHÁT THẢI PHỤC VỤ KIỂM KÊ KHÍ NHÀ KÍNH LĨNH VỰC CÁC QUÁ TRÌNH CÔNG NGHIỆP VÀ SỬ DỤNG SẢN PHẨM (Ban hành kèm theo Quyết định số /QĐ-BTNMT ngày tháng 10 năm 2022
+của Bộ trưởng Bộ Tài nguyên và Môi trường)
+
+Loại
+
+STT
+
+Tên hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+Giá trị
+
+Đơn vị
+
+1 Công nghiệp khoáng sản
+
+1.1 Hệ số phát thải CO2 của phối liệu sản xuất clinker2
+
+CO2
+
+Quá trình sản xuất xi măng
+
+1.2 2Hàm lượng CaO/clinker
+
+CO2
+
+Quá trình sản xuất xi măng
+
+1.3 Hệ số hiệu chỉnh CKD
+
+CO2
+
+Quá trình sản xuất xi măng
+
+1.4
+
+Hệ số phát thải CO2 của nguyên liệu sản xuất vôi sống có độ canxi cao (% CaO: 93-98, % MgO: 0,3-2,5)
+
+CO2
+
+Quá trình sản xuất vôi
+
+1.5
+
+Hệ số phát thải CO2 của nguyên liệu sản xuất vôi sống đôlômit (% CaO: 55-57; % MgO: 38-41)
+
+CO2
+
+Quá trình sản xuất vôi
+
+1.6
+
+Hệ số phát thải CO2 của quá trình sản xuất thủy tinh
+
+CO2
+
+Quá trình sản xuất thủy tinh
+
+2 Công nghiệp hóa chất
+
+2.1
+
+Hệ số tiêu thụ than của công nghệ oxy hóa một phần
+
+CO2
+
+Quá trình sản xuất amoniac
+
+2.2
+
+Hệ số tiêu thụ khí tự nhiên của công nghệ chế biến khí
+
+CO2
+
+Quá trình sản xuất amoniac
+
+2.3
+
+Hệ số hàm lượng các-bon trong than của công nghệ oxy hóa một phần
+
+CO2
+
+Quá trình sản xuất amoniac
+
+2.4
+
+Hệ số hàm lượng các-bon trong khí tự nhiên của công nghệ chế biến khí
+
+CO2
+
+Quá trình sản xuất amoniac
+
+2.5
+
+Tỷ lệ oxy hóa các-bon công nghệ oxy hóa một phần
+
+CO2
+
+Quá trình sản xuất amoniac
+
+2.6 Tỷ lệ oxy hóa các-bon công nghệ chế biến khí
+
+CO2
+
+Quá trình sản xuất amoniac
+
+0,525 65 1,02 0,75
+0,77
+0,21
+
+Tấn CO2/tấn clinker % -
+Tấn CO2/tấn vôi
+Tấn CO2/tấn vôi Tấn CO2/tấn kính
+nổi
+
+42,5 37,5 21 15,30
+1 1
+
+GJ/tấn NH3 GJ/tấn NH3
+Kg C/GJ Kg C/GJ
+-
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+
+2 Trong quá trình sản xuất clinker, đá vôi được gia nhiệt tạo ra CaO và khí CO2
+
+8
+
+Loại
+
+STT
+
+Tên hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+2.7
+
+Hệ số phát thải N2O đối với quá trình sản xuất HNO3 với công nghệ áp suất trung bình
+
+N2O
+
+Quá trình sản xuất axit nitric
+
+3 Luyện kim
+
+3.1 Hệ số phát thải CO2 với công nghệ lò thổi BOF*
+
+CO2
+
+Quá trình sản xuất sắt thép
+
+3.2
+
+Hệ số phát thải CO2 với công nghệ lò hồ quang điện EAF*
+
+CO2
+
+Quá trình sản xuất sắt thép
+
+(*): Hệ số phát thải khí nhà kính đặc trưng quốc gia.
+
+Giá trị 8
+
+Đơn vị Kg N2O/tấn HNO3
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+Bậc 1
+
+2,47
+
+Tấn CO2/tấn thép thô
+
+0,06
+
+Tấn CO2/tấn thép thô
+
+Bậc 2 Bậc 2
+
+9
+PHỤ LỤC III DANH MỤC HỆ SỐ PHÁT THẢI PHỤC VỤ KIỂM KÊ KHÍ NHÀ KÍNH
+LĨNH VỰC NÔNG NGHIỆP, LÂM NGHIỆP VÀ SỬ DỤNG ĐẤT (Ban hành kèm theo Quyết định số /QĐ-BTNMT ngày tháng 10 năm 2022
+của Bộ trưởng Bộ Tài nguyên và Môi trường)
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+Giá trị
+
+Đơn vị
+
+1 Chăn nuôi 1.1 1Hệ số phát thải CH4 của bò sữa
+
+CH4
+
+Tiêu hóa thức ăn
+
+1.2 Hệ số phát thải CH4 của bò thịt
+
+CH4
+
+Tiêu hóa thức ăn
+
+1.3 Hệ số phát thải CH4 của trâu
+
+CH4
+
+Tiêu hóa thức ăn
+
+1.4 Hệ số phát thải CH4 của cừu
+
+CH4
+
+Tiêu hóa thức ăn
+
+1.5 Hệ số phát thải CH4 của dê
+
+CH4
+
+Tiêu hóa thức ăn
+
+1.6 Hệ số phát thải CH4 của ngựa
+
+CH4
+
+Tiêu hóa thức ăn
+
+1.7 Hệ số phát thải CH4 của lợn
+
+CH4
+
+Tiêu hóa thức ăn
+
+1.8
+
+Tỷ lệ bài tiết chất rắn bay hơi từ chất thải của bò sữa
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.9
+
+Khả năng sản sinh khí CH4 tối đa từ chất thải của bò sữa
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.10
+
+Tỷ lệ bài tiết chất rắn bay hơi từ chất thải của bò thịt
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.11
+
+Khả năng sản sinh khí CH4 tối đa từ chất thải của bò thịt
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.12 Tỷ lệ bài tiết chất rắn bay hơi từ chất thải của trâu
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+78
+
+Kg CH4/
+
+vật nuôi/năm
+
+54
+
+Kg CH4/
+
+vật nuôi/năm
+
+76
+
+Kg CH4/
+
+vật nuôi/năm
+
+5
+
+Kg CH4/
+
+vật nuôi/năm
+
+5
+
+Kg CH4/
+
+vật nuôi/năm
+
+18
+
+Kg CH4/
+
+vật nuôi/năm
+
+1
+
+Kg CH4/
+
+vật nuôi/năm
+
+8,1
+
+Kg/1000kg/ngày
+
+0,13
+
+m3CH4/kg chất rắn bài tiết (VS)
+
+11,3
+
+Kg/1000kg/ngày
+
+0,13
+
+m3CH4/kg VS
+
+13,1
+
+Kg/1000kg/ngày
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2
+
+10
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+1.13
+
+Khả năng sản sinh khí CH4 tối đa từ chất thải của trâu
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.14 Tỷ lệ bài tiết chất rắn bay hơi từ chất thải của cừu
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.15
+
+Khả năng sản sinh khí CH4 tối đa từ chất thải của cừu
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.16 Tỷ lệ bài tiết chất rắn bay hơi từ chất thải của dê
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.17
+
+Khả năng sản sinh khí CH4 tối đa từ chất thải của dê
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.18 Tỷ lệ bài tiết chất rắn bay hơi từ chất thải của ngựa
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.19
+
+Khả năng sản sinh khí CH4 tối đa từ chất thải của ngựa
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.20 Tỷ lệ bài tiết chất rắn bay hơi từ chất thải của lợn
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.21
+
+Khả năng sản sinh khí CH4 tối đa từ chất thải của lợn
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.22
+
+Tỷ lệ bài tiết chất rắn bay hơi từ chất thải của gia cầm
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+1.23
+
+Khả năng sản sinh khí CH4 tối đa từ chất thải của gia cầm
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+Hệ số chuyển đổi CH4 của chất thải vật nuôi được
+
+1.24 xử lý bằng hệ thống ủ làm phân bón cho vùng có
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+nhiệt độ trung bình từ 15-25°C
+
+Hệ số chuyển đổi CH4 của chất thải vật nuôi được
+
+1.25 xử lý bằng hệ thống xử lý hiếu khí cho vùng có
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+nhiệt độ trung bình từ 15-25°C
+
+1.26
+
+Hệ số chuyển đổi CH4 của hệ thống đệm lót sinh học vùng 15-25°C
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+Hệ số chuyển đổi CH4 của chất thải vật nuôi được
+
+1.27 xử lý bằng hệ thống hầm ủ kỵ khí cho vùng có
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+nhiệt độ trung bình 15-25°C
+
+Giá trị
+0,10 8,30 0,13 10,40 0,13 7,20 0,26 5,80 0,29 11,20 0,24
+1,00
+
+Đơn vị
+m3CH4/kg VS kg/1000 kg/ngày
+m3CH4/kg VS Kg/1000kg/ngày
+m3CH4/kg VS Kg/1000 kg/ngày
+m3CH4/kg VS Kg/1000 kg/ngày
+m3CH4/kg VS Kg/1000 kg/
+ngày m3CH4/kg VS
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2
+Bậc 2
+Bậc 2
+
+%
+
+Bậc 2
+
+0,0
+
+%
+
+1,50
+
+%
+
+12,97
+
+%
+
+Bậc 2 Bậc 2 Bậc 2
+
+11
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+Hệ số chuyển đổi CH4 của chất thải vật nuôi được xử
+
+1.28 lý bằng hệ thống đồng cỏ và bãi chăn thả gia súc vùng
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+15-25°C
+
+Hệ số chuyển đổi CH4 của chất thải vật nuôi được
+
+1.29 xử lý bằng hệ thống ủ làm phân bón cho vùng có
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+nhiệt độ trung bình trên 25°C
+
+Hệ số chuyển đổi CH4 của chất thải vật nuôi được
+
+1.30 xử lý bằng hệ thống xử lý hiếu khí cho vùng có
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+nhiệt độ trung bình trên 25°C
+
+Hệ số chuyển đổi CH4 của chất thải vật nuôi được
+
+1.31 xử lý bằng hệ thống đệm lót sinh học cho vùng có
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+nhiệt độ trung bình trên 25°C
+
+Hệ số chuyển đổi CH4 của chất thải vật nuôi được
+
+1.32 xử lý bằng hệ thống hầm ủ kỵ khí cho vùng có
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+nhiệt độ trung bình trên 25°C
+
+Hệ số chuyển đổi CH4 của chất thải vật nuôi được
+
+1.33 xử lý bằng hệ thống đồng cỏ và bãi chăn thả gia
+
+CH4
+
+Quản lý chất thải vật nuôi
+
+súc vùng có nhiệt độ trung bình trên 25°C
+
+1.34 Tỷ lệ bài tiết N của bò sữa
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+1.35 Tỷ lệ bài tiết N của bò thịt
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+1.36 Tỷ lệ bài tiết N của trâu
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+1.37 Tỷ lệ bài tiết N của cừu
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+1.38 Tỷ lệ bài tiết N của dê
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+1.39 Tỷ lệ bài tiết N của ngựa
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+1.40 Tỷ lệ bài tiết N của lợn
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+Giá trị 1,50 1,50 0,0 1,50 13,17 2,00 0,47 0,34 0,32 1,17 1,37 0,46 0,42
+
+Đơn vị %
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+Bậc 2
+
+%
+
+Bậc 2
+
+%
+
+Bậc 2
+
+%
+
+Bậc 2
+
+%
+
+Bậc 2
+
+%
+Kg N/1000 kg khối lượng/ngày
+Kg N/1000 kg khối lượng/ngày
+Kg N/1000 kg khối lượng/ngày
+Kg N/1000 kg khối lượng/ngày
+Kg N/1000 kg khối lượng/ngày
+Kg N/1000 kg khối lượng/ngày
+Kg N/1000 kg khối lượng/ngày
+
+Bậc 2
+Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2
+
+12
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+1.41 Tỷ lệ bài tiết N của gia cầm
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+1.42
+
+Hệ số phát thải của chất thải vật nuôi được xử lý bằng hệ thống ủ phân làm phân bón
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+1.43
+
+Hệ số phát thải của chất thải vật nuôi được xử lý bằng hệ thống xử lý hiếu khí
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+1.44
+
+Hệ số phát thải của chất thải vật nuôi được xử lý bằng hệ thống đệm lót sinh học
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+1.45
+
+Hệ số phát thải của chất thải vật nuôi được xử lý bằng hệ thống hầm ủ kỵ khí
+
+N2O
+
+Quản lý chất thải vật nuôi (Phát thải trực tiếp N2O)
+
+2 Đất
+
+2.1 Tỷ lệ cacbon của sinh khối rừng trên mặt đất
+
+CO2
+
+Đất rừng nguyên trạng
+
+2.2
+
+Hệ số mở rộng và chuyển đổi sinh khối (BCEFi) của rừng gỗ tự nhiên
+
+CO2
+
+Đất rừng nguyên trạng
+
+2.3 Hệ số BCEFi của rừng tre nứa
+
+CO2
+
+Đất rừng nguyên trạng
+
+2.4 Hệ số BCEFi của rừng hỗn giao
+
+CO2
+
+Đất rừng nguyên trạng
+
+2.5 Hệ số BCEFi của rừng rừng ngập mặn
+
+CO2
+
+Đất rừng nguyên trạng
+
+2.6
+
+Hệ số phát thải CO2 đối với đất hữu cơ rút nước của đất rừng được quản lý
+
+CO2
+
+Đất rừng nguyên trạng
+
+2.7
+
+Các-bon sinh khối trên mặt đất trước chuyển đổi của đất trồng cây hàng năm
+
+CO2
+
+Đất trồng trọt chuyển đổi thành các phân loại sử dụng đất khác
+
+2.8
+
+Các-bon sinh khối trên mặt đất trước chuyển đổi của đất trồng cây lâu năm
+
+CO2
+
+Đất trồng trọt chuyển đổi thành các phân loại sử dụng đất khác
+
+2.9 bSinh khối trước chuyển đổi của đất cỏ
+
+CO2
+
+Đất chuyển đổi thành đất rừng/Đất trồng trọt/đất ngập nước, đất ở, đất khác
+
+2.10
+
+Các-bon sinh khối trên đất trồng cây hàng năm sau một năm
+
+CO2
+
+Đất chuyển đổi thành đất trồng trọt
+
+Giá trị 1,1 0,01 0,01
+0,001 0
+0,47 0,87 0,93 0,87 0,87 1,36 4,7 21 3,65 4,7
+
+Đơn vị
+Kg N/1000 kg khối lượng/ngày
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+Bậc 2
+
+Kg N2O-N/kg N
+
+Bậc 2
+
+Kg N2O-N/kg N
+
+Bậc 2
+
+Kg N2O-N/kg N
+
+Bậc 2
+
+Kg N2O-N/kg N
+
+Bậc 2
+
+t-C/t-d.m t-d.m/m3 t-d.m/m3 t-d.m/m3 t-d.m/m3 tC/ha/năm
+tC/ha tC/ha t-d.m/ha tC/ha/năm
+
+Bậc 2, Phương pháp Tăng-giảm Bậc 2, Phương pháp Tăng-giảm Bậc 2, Phương pháp Tăng-giảm Bậc 2, Phương pháp Tăng-giảm Bậc 2, Phương pháp Tăng-giảm
+Bậc 1
+Bậc 1
+Bậc 1
+Bậc 1
+Bậc 1
+
+13
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+2.11 Hệ số phát thải CO2 đối với đất hữu cơ có canh tác
+
+CO2
+
+2.12
+
+Các-bon sinh khối trên đất trồng cây lâu năm sau một năm
+
+CO2
+
+2.13 Hệ số phát thải CO2 đối với đất cỏ hữu cơ rút nước
+
+CO2
+
+3 Các nguồn phát thải khác và phát thải ngoài CO2
+
+3.1 Hệ số đốt cháy sinh khối
+
+CH4, N2O
+
+3.2 Hệ số phát thải của CH4 của chất khô bị cháy
+
+CH4
+
+3.3 cHệ số phát thải của N2O của chất khô bị cháy
+
+N2O
+
+3.4 Hệ số phát thải của CH4 của chất khô bị cháy
+
+CH4
+
+3.5 Hệ số phát thải của N2O của chất khô bị cháy
+
+N2O
+
+3.6 Hệ số phát thải của CH4 của chất khô bị cháy
+
+CH4
+
+3.7 Hệ số phát thải của N2O của chất khô bị cháy
+
+N2O
+
+3.8 Hệ số phát thải CO2 của vôi canxi
+
+CO2
+
+Đất trồng trọt nguyên trạng/Đất chuyển thành đất trồng trọt
+Đất chuyển đổi thành đất trồng trọt
+Đất cỏ nguyên trạng/Đất chuyển đổi thành đất cỏ
+Phát thải do đốt sinh khối từ đất rừng/ chuyển đổi thành các loại đất khác Phát thải do đốt sinh khối từ đất rừng/đất rừng chuyển đổi thành các loại đất khác Phát thải do đốt sinh khối từ đất rừng/đất rừng chuyển đổi thành các loại đất khác Phát thải do đốt sinh khối từ phụ phẩm nông nghiệp ngoài đồng Phát thải do đốt sinh khối từ phụ phẩm nông nghiệp ngoài đồng Phát thải do đốt đồng cỏ Phát thải do đốt đồng cỏ
+Vôi sử dụng trong canh tác nông nghiệp
+
+3.9 Hệ số phát thải CO2 của vôi đô-lô-mít
+
+CO2
+
+Vôi sử dụng trong canh tác nông nghiệp
+
+3.10 Hệ số phát thải CO2 của việc sử dụng phân đạm
+
+CO2
+
+Phân u-rê sử dụng trong canh tác nông nghiệp
+
+3.11
+
+Hệ số ước tính lượng N từ phân bón, chất thải vật nuôi, phụ phẩm nông nghiệp (EF1)
+
+N2O
+
+Phát thải từ phụ phẩm nông nghiệp, chất thải vật nuôi, chất thải bãi chăn thả gia súc/đồng cỏ
+
+3.12
+
+Hệ số ước tính lượng N từ bãi chăn thả đối với gia súc (bò, bò sữa, trâu), gia cầm, lợn (EF3PRP)
+
+N2O
+
+Phát thải từ phụ phẩm nông nghiệp, chất thải vật nuôi, chất thải bãi chăn thả gia súc/đồng cỏ
+
+Giá trị 20 2,60 5
+0,55 6,80 0,20 2,70 0,07 2,30 0,21 0,12 0,13 0,20 0,01
+0,02
+
+Đơn vị tC/ha/năm tC/ha/năm tC/ha/năm
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC Bậc 1
+Bậc 1
+Bậc 1
+
+-
+g/kgdm
+g/kgdm
+g/kgdm
+g/kgdm g/kgdm g/kgdm Tấn C/tấn vôi canxi Tấn C/tấn vôi đôlô-mít Tấn C/tấn u-rê
+Kg N2O-N/ (kg N)
+Kg N2O-N/ (kg N)
+
+Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+Bậc 1
+Bậc 1
+
+14
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+3.13
+
+Hệ số ước tính lượng N từ bãi chăn thả đối với cừu và động vật khác (EF3PRP)
+
+N2O
+
+Phát thải từ phụ phẩm nông nghiệp, chất thải vật nuôi, chất thải bãi chăn thả gia súc/đồng cỏ
+
+3.14
+
+Hệ số phát thải N2O-N từ đất lúa vụ xuân/đông xuân khu vực miền Bắc*
+
+N2O
+
+Phát thải từ phụ phẩm nông nghiệp, chất thải vật nuôi, chất thải bãi chăn thả gia súc/đồng cỏ
+
+3.15
+
+Hệ số phát thải N2O-N từ đất lúa vụ hè thu/vụ mùa khu vực miền Bắc*
+
+N2O
+
+Phát thải từ phụ phẩm nông nghiệp, chất thải vật nuôi, chất thải bãi chăn thả gia súc/đồng cỏ
+
+3.16
+
+Hệ số phát thải N2O-N từ đất lúa vụ xuân/đông xuân khu vực miền Trung*
+
+N2O
+
+Phát thải từ phụ phẩm nông nghiệp, chất thải vật nuôi, chất thải bãi chăn thả gia súc/đồng cỏ
+
+3.17
+
+Hệ số phát thải N2O-N từ đất lúa vụ hè thu/vụ mùa khu vực miền Trung*
+
+N2O
+
+Phát thải từ phụ phẩm nông nghiệp, chất thải vật nuôi, chất thải bãi chăn thả gia súc/đồng cỏ
+
+3.18
+
+Hệ số phát thải N2O-N từ đất lúa vụ xuân/đông xuân khu vực miền Nam*
+
+N2O
+
+Phát thải từ phụ phẩm nông nghiệp, chất thải vật nuôi, chất thải bãi chăn thả gia súc/đồng cỏ
+
+3.19
+
+Hệ số phát thải N2O-N từ đất lúa vụ hè thu/vụ mùa khu vực miền Nam*
+
+N2O
+
+Phát thải từ phụ phẩm nông nghiệp, chất thải vật nuôi, chất thải bãi chăn thả gia súc/đồng cỏ
+
+3.20
+
+Hệ số phát thải N2O-N từ đất lúa vụ thu đông khu vực miền Nam*
+
+N2O
+
+Phát thải từ phụ phẩm nông nghiệp, chất thải vật nuôi, chất thải bãi chăn thả gia súc/đồng cỏ
+
+3.21 Hệ số phát thải N2O-N3 từ đất trồng ngô*
+
+Phát thải từ phụ phẩm nông nghiệp, chất
+
+N2O
+
+thải vật nuôi, chất thải bãi chăn thả gia
+
+súc/đồng cỏ
+
+3.22 Hệ số phát thải N2O-N4 từ đất trồng sắn*
+
+Phát thải từ phụ phẩm nông nghiệp, chất
+
+N2O
+
+thải vật nuôi, chất thải bãi chăn thả gia
+
+súc/đồng cỏ
+
+Giá trị 0,01 0,34 0,25 0,24 0,17 0,15 0,20 0,17 0,98 1,52
+
+Đơn vị
+Kg N2O-N/ (kg N)
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+Bậc 1
+
+% kg N2O-N/kg N bón
+
+Bậc 2
+
+% kg N2O-N/kg N bón
+
+Bậc 2
+
+% kg N2O-N/kg N bón
+
+Bậc 2
+
+% kg N2O-N/kg N bón
+
+Bậc 2
+
+% kg N2O-N/kg N bón
+
+Bậc 2
+
+% kg N2O-N/kg N bón
+
+Bậc 2
+
+% kg N2O-N/kg N bón
+
+Bậc 2
+
+% kg N2O-N/kg N bón
+
+Bậc 2
+
+% kg N2O-N/kg N bón
+
+Bậc 2
+
+3 Lượng Ni-tơ được đưa vào đất trồng ngô 4 Lượng Ni-tơ được đưa vào đất trồng sắn
+
+15
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+3.23 Hệ số phát thải N2O-N5 từ đất trồng mía*
+
+Phát thải từ phụ phẩm nông nghiệp, chất
+
+N2O
+
+thải vật nuôi, chất thải bãi chăn thả gia
+
+súc/đồng cỏ
+
+3.24 Hệ số phát thải N2O-N6 từ đất trồng cà phê*
+
+Phát thải từ phụ phẩm nông nghiệp, chất
+
+N2O
+
+thải vật nuôi, chất thải bãi chăn thả gia
+
+súc/đồng cỏ
+
+3.25 Hệ số phát thải N2O-N7 từ đất trồng cao su*
+
+Phát thải từ phụ phẩm nông nghiệp, chất
+
+N2O
+
+thải vật nuôi, chất thải bãi chăn thả gia
+
+súc/đồng cỏ
+
+3.26 Hệ số phát thải N2O-N8 từ đất trồng chè*
+
+Phát thải từ phụ phẩm nông nghiệp, chất
+
+N2O
+
+thải vật nuôi, chất thải bãi chăn thả gia
+
+súc/đồng cỏ
+
+3.27 Hệ số phát thải N2O dùng cho đất rừng (EF2F)
+
+N2O
+
+Phát thải trực tiếp N2O từ đất hữu cơ
+
+3.28
+
+Hệ số phát thải N2O dùng cho đất trồng trọt và đất cỏ (EF2CG)
+
+N2O
+
+Phát thải trực tiếp N2O từ đất hữu cơ
+
+3.29 Hệ số phát thải N2O do bay hơi (EF4)
+
+N2O
+
+Phát thải gián tiếp từ đất/từ quản lý chất thải
+
+3.30 Hệ số phát thải N2O do rửa trôi và rò rỉ (EF5)
+
+N2O
+
+Phát thải gián tiếp từ đất/từ quản lý chất thải
+
+3.31
+
+Hệ số tỷ lệ để tính toán sự khác nhau về chế độ quản lý nước trước quá trình canh tác (SFp)
+
+CH4
+
+Canh tác lúa
+
+3.32
+
+Hệ số tỷ lệ về chế độ nước trong thời kỳ canh tác (SFw) cho lúa nương
+
+CH4
+
+Canh tác lúa
+
+3.33
+
+Hệ số tỷ lệ về chế độ nước trong thời kỳ canh tác (SFw) cho lúa ngập nước thường xuyên
+
+CH4
+
+Canh tác lúa
+
+Giá trị
+1,40
+1,76
+2,02
+1,71 8 16
+0,01 0,0075
+1,00 0 1
+
+Đơn vị
+% kg N2O-N/kg N bón
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+Bậc 2
+
+% kg N2O-N/kg N bón
+
+Bậc 2
+
+% kg N2O-N/kg N bón
+
+Bậc 2
+
+% kg N2O-N/kg N bón
+Kg N2O-N/ha
+Kg N2O-N/ha
+Kg N2O-N/(kg NH3-N + NOx-N do
+bay hơi) Kg N2O-N/(kg N bị
+rửa trôi và rò rỉ)
+-
+
+Bậc 2 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+
+-
+
+Bậc 1
+
+-
+
+Bậc 1
+
+5 Lượng Ni-tơ được đưa vào đất trồng mía 6 Lượng Ni-tơ được đưa vào đất trồng cà phê 7 Lượng Ni-tơ được đưa vào đất trồng cao su 8 Lượng Ni-tơ được đưa vào đất trồng chè
+
+16
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+Hệ số tỷ lệ về chế độ nước trong thời kỳ canh tác
+
+3.34 (SFw) cho lúa ngập nước gián đoạn - cạn nước một
+
+CH4
+
+Canh tác lúa
+
+lần
+
+Hệ số tỷ lệ về chế độ nước trong thời kỳ canh tác
+
+3.35 (SFw) cho lúa ngập nước gián đoạn - cạn nước
+
+CH4
+
+Canh tác lúa
+
+nhiều lần
+
+3.36
+
+Hệ số tỷ lệ về chế độ nước trong thời kỳ canh tác (SFw) cho lúa được tưới nhờ mưa
+
+CH4
+
+Canh tác lúa
+
+Hệ số chuyển đổi với chất hữu cơ được bổ sung
+
+3.37 (CFOA) đối với rơm trộn trong thời gian ngắn (<30
+
+CH4
+
+Canh tác lúa
+
+ngày) trước khi trồng trọt
+
+Hệ số chuyển đổi với chất hữu cơ được bổ sung
+
+3.38 (CFOA) của rơm trộn trong thời gian dài (>30
+
+CH4
+
+Canh tác lúa
+
+ngày) trước khi trồng trọt
+
+Tỷ lệ bổ sung chất hữu cơ theo trọng lượng khô
+
+3.39 (ROA) của lúa vụ xuân/đông xuân khu vực miền
+
+CH4
+
+Canh tác lúa
+
+Bắc*
+
+Tỷ lệ bổ sung chất hữu cơ theo trọng lượng khô
+
+3.40 (ROA) của lúa vụ hè thu/vụ mùa khu vực miền
+
+CH4
+
+Canh tác lúa
+
+Bắc*
+
+Tỷ lệ bổ sung chất hữu cơ theo trọng lượng khô
+
+3.41 (ROA) của lúa vụ xuân/đông xuân khu vực miền
+
+CH4
+
+Canh tác lúa
+
+Trung*
+
+Tỷ lệ bổ sung chất hữu cơ theo trọng lượng khô
+
+3.42 (ROA) của lúa vụ hè thu/vụ mùa khu vực miền
+
+CH4
+
+Canh tác lúa
+
+Trung*
+
+Tỷ lệ bổ sung chất hữu cơ theo trọng lượng khô
+
+3.43 (ROA) của lúa vụ xuân/đông xuân khu vực miền
+
+CH4
+
+Canh tác lúa
+
+Nam*
+
+Tỷ lệ bổ sung chất hữu cơ theo trọng lượng khô
+
+3.44 (ROA) của lúa vụ hè thu/vụ mùa khu vực miền
+
+CH4
+
+Canh tác lúa
+
+Nam*
+
+Giá trị 0,71 0,55 0,54 1,0 0,19 0,76 3,72 0,00 0,35 0,43 0,43
+
+Đơn vị -
+Tấn/ha Tấn/ha Tấn/ha Tấn/ha Tấn/ha Tấn/ha
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+Bậc 2 Bậc 2 Bậc 2
+Bậc 2 Bậc 2 Bậc 2
+
+17
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+3.45
+
+Tỷ lệ bổ sung chất hữu cơ theo trọng lượng khô (ROA) của lúa vụ thu đông khu vực miền Nam*
+
+CH4
+
+Canh tác lúa
+
+Tỷ lệ bổ sung chất hữu cơ theo trọng lượng khô
+
+3.46 (ROA) của lúa vụ xuân/đông xuân khu vực miền
+
+CH4
+
+Canh tác lúa
+
+Bắc*
+
+3.47
+
+Hệ số phát thải CH4 của lúa vụ xuân/đông xuân khu vực miền Bắc*
+
+CH4
+
+Canh tác lúa
+
+3.48
+
+Hệ số phát thải CH4 của lúa vụ hè thu/vụ mùa khu vực miền Bắc*
+
+CH4
+
+Canh tác lúa
+
+3.49
+
+Hệ số phát thải CH4 của lúa vụ xuân/đông xuân khu vực miền Trung*
+
+CH4
+
+Canh tác lúa
+
+3.50
+
+Hệ số phát thải CH4 của lúa vụ hè thu/vụ mùa khu vực miền Trung*
+
+CH4
+
+Canh tác lúa
+
+3.51
+
+Hệ số phát thải CH4 của lúa vụ xuân/đông xuân khu vực miền Nam*
+
+CH4
+
+Canh tác lúa
+
+3.52
+
+Hệ số phát thải CH4 của lúa vụ hè thu/vụ mùa khu vực miền Nam*
+
+CH4
+
+Canh tác lúa
+
+3.53
+
+Hệ số phát thải CH4 của lúa vụ thu đông khu vực miền Nam*
+
+CH4
+
+Canh tác lúa
+
+(*): Hệ số phát thải khí nhà kính đặc trưng quốc gia.
+
+Giá trị 0,45 0,57 1,61 3,43 1,92 1,91 1,95 1,83 2,20
+
+Đơn vị
+Tấn/ha
+Tấn/ha
+Kg CH4/ha/ ngày
+Kg CH4/ha/ ngày
+Kg CH4/ha/ ngày
+Kg CH4/ha/ ngày
+Kg CH4/ha/ ngày
+Kg CH4/ha/ ngày
+Kg CH4/ha/ ngày
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC Bậc 2
+Bậc 2
+Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2
+
+18
+
+PHỤ LỤC IV
+
+DANH MỤC HỆ SỐ PHÁT THẢI PHỤC VỤ KIỂM KÊ KHÍ NHÀ KÍNH LĨNH VỰC CHẤT THẢI (Ban hành kèm theo Quyết định số /QĐ-BTNMT ngày tháng 10 năm 2022 của Bộ trưởng Bộ Tài nguyên và Môi trường)
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+Giá trị
+
+Đơn vị
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+
+1 Bãi chôn lấp chất thải rắn
+
+1.1
+
+Hệ số điều chỉnh mê-tan (MCF) của bãi chôn lấp không quản lý - sâu (độ sâu từ 5m trở lên)
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+0,80
+
+-
+
+1.2
+
+Hệ số điều chỉnh mê-tan (MCF) của bãi chôn lấp không quản lý - nông (độ sâu dưới 5m)
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+0,40
+
+-
+
+1.3
+
+Hệ số điều chỉnh mê-tan (MCF) của bãi chôn lấp quản lý - kỵ khí
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+1,00
+
+-
+
+1.4
+
+Hệ số điều chỉnh mê-tan (MCF) của bãi chôn lấp quản lý tốt - bán hiếu khí
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+0,50
+
+-
+
+1.5
+
+Hệ số điều chỉnh mê-tan (MCF) của bãi chôn lấp quản lý kém - bán hiếu khí
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+0,7
+
+-
+
+1.6
+
+Hệ số điều chỉnh mê-tan (MCF) của bãi chôn lấp quản lý tốt - Sục khí liên tục
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+0,4
+
+-
+
+1.7
+
+Hệ số điều chỉnh mê-tan (MCF) của bãi chôn lấp quản lý kém - Sục khí liên tục
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+0,7
+
+-
+
+1.8
+
+Hệ số điều chỉnh mê-tan (MCF) của bãi chôn lấp còn lại
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+0,6
+
+-
+
+1.9
+
+Các-bon hữu cơ phân hủy (DOC) của thức ăn, chất hữu cơ
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+15
+
+%
+
+Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2 Bậc 2
+
+1.10 Các-bon hữu cơ phân hủy (DOC) của cây cối
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+20
+
+%
+
+1.11 Các-bon hữu cơ phân hủy (DOC) của giấy
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+40
+
+%
+
+1.12 Các-bon hữu cơ phân hủy (DOC) của gỗ
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+43
+
+%
+
+1.13 Các-bon hữu cơ phân hủy (DOC) của dệt may
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+24
+
+%
+
+Bậc 2 Bậc 2 Bậc 2 Bậc 2
+
+1.14 Các-bon hữu cơ phân hủy (DOC) của tã lót
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+24
+
+%
+
+Bậc 2
+
+19
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+Giá trị
+
+Đơn vị
+
+1.15 Các-bon hữu cơ phân hủy (DOC) của bùn thải
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+5
+
+%
+
+1.16
+
+Các-bon hữu cơ phân hủy (DOC) của chất thải công nghiệp
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+15
+
+%
+
+Tỷ lệ DOC dễ phân hủy trong điều kiện kỵ khí
+
+1.17 (DOCf) - Chất thải khó phân hủy: gỗ, sản phẩm
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+10
+
+%
+
+chế tạo từ gỗ, cành cây…
+
+Tỷ lệ DOC dễ phân hủy trong điều kiện kỵ khí
+
+1.18 (DOCf) - Chất thải phân hủy trung bình: giấy, các
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+50
+
+%
+
+sản phẩm dệt may, tã lót.
+
+Tỷ lệ DOC dễ phân hủy trong điều kiện kỵ khí
+
+%
+
+1.19 (DOCf) - Chất thải dễ phân hủy: thức ăn thừa, cỏ
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+70
+
+(rác vườn trừ cành cây)
+
+1.20 Tỷ lệ lượng CH4 trong khí từ bãi rác
+
+CH4
+
+Phát thải từ bãi chôn lấp chất thải rắn
+
+50
+
+%
+
+2 Xử lý chất thải rắn bằng phương pháp sinh học
+
+Xử lý chất thải bằng phương pháp ủ phân sinh học 2.1 (composting) - Hệ số phát thải CH4 theo trọng
+lượng khô
+
+CH4
+
+Xử lý chất thải rắn bằng phương pháp sinh học
+
+10,00
+
+g CH4/kg chất thải khô được xử lý
+
+Xử lý chất thải bằng phương pháp ủ phân sinh học 2.2 (composting) - Hệ số phát thải CH4 theo trọng
+lượng ướt
+
+CH4
+
+Xử lý chất thải rắn bằng phương pháp sinh học
+
+4,00
+
+gCH4/kg chất thải ướt được xử lý
+
+Xử lý chất thải bằng phương pháp ủ phân sinh học 2.3 (composting) - Hệ số phát thải của N2O theo trọng
+lượng khô
+
+N2O
+
+Xử lý chất thải rắn bằng phương pháp sinh học
+
+0,60
+
+gN2O/kg chất thải khô được xử lý
+
+Xử lý chất thải bằng phương pháp ủ phân sinh học 2.4 (composting) - Hệ số phát thải của N2O theo trọng
+lượng ướt
+
+N2O
+
+Xử lý chất thải rắn bằng phương pháp sinh học
+
+0,24
+
+gN2O /kg chất thải ướt được xử lý
+
+2.5
+
+Xử lý chất thải bằng hầm biogas kị khí - Hệ số phát thải CH4 theo trọng lượng khô
+
+CH4
+
+Xử lý chất thải rắn bằng phương pháp sinh học
+
+2,00
+
+gCH4/kg chất thải khô được xử lý
+
+2.6
+
+Xử lý chất thải bằng hầm biogas kị khí - Hệ số phát thải CH4 theo trọng lượng ướt
+
+CH4
+
+Xử lý chất thải rắn bằng phương pháp sinh học
+
+0,80
+
+gCH4/kg chất thải ướt được xử lý
+
+2.7
+
+Xử lý chất thải bằng hầm biogas kị khí - Hệ số phát thải của N2O theo trọng lượng khô
+
+N2O
+
+Xử lý chất thải rắn bằng phương pháp sinh Giả định không gN2O/kg chất thải
+
+học
+
+đáng kể
+
+khô được xử lý
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC Bậc 2 Bậc 2 Bậc 2
+Bậc 2
+Bậc 2 Bậc 2
+Bậc 1
+Bậc 1 Bậc 1
+Bậc 1 Bậc 1 Bậc 1 Bậc 1
+
+20
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+Giá trị
+
+Đơn vị
+
+2.8
+
+Xử lý chất thải bằng hầm biogas kị khí - Hệ số phát thải của N2O theo trọng lượng ướt
+
+N2O
+
+Xử lý chất thải rắn bằng phương pháp sinh Giả định không gN2O/kg chất thải
+
+học
+
+đáng kể
+
+ướt được xử lý
+
+3 Thiêu đốt và đốt lộ thiên chất thải
+
+3.1
+
+Hàm lượng khô theo thành phần chất thải rắn của nhựa
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+100
+
+%
+
+3.2 2Hdệàtmmlaưyợng khô theo thành phần chất thải rắn của
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+80
+
+%
+
+3.3 Hàm lượng khô theo thành phần chất thải rắn của gỗ
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+85
+
+%
+
+3.4 Hàm lượng khô theo thành phần chất thải rắn của tã lót
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+40
+
+%
+
+3.5
+
+Hàm lượng khô theo thành phần chất thải rắn của thực phẩm, chất hữu cơ
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+40
+
+%
+
+3.6
+
+Hàm lượng khô theo thành phần chất thải rắn của cây cối
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+40
+
+%
+
+3.7
+
+Hàm lượng khô theo thành phần chất thải rắn của giấy
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+90
+
+%
+
+3.8 Tỷ lệ tổng hàm lượng các-bon của nhựa (CF)
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+75
+
+%
+
+3.9 Tỷ lệ tổng hàm lượng các-bon của dệt may (CF)
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+50
+
+%
+
+3.10 Tỷ lệ tổng hàm lượng các-bon của gỗ (CF)
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+50
+
+%
+
+3.11 Tỷ lệ tổng hàm lượng các-bon của tã lót (CF)
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+70
+
+%
+
+3.12 2Thữỷulệcơtổ(nCgFh)àm lượng các-bon của thực phẩm, chất
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+38
+
+%
+
+3.13 Tỷ lệ tổng hàm lượng các-bon của cây cối (CF)
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+49
+
+%
+
+3.14 Tỷ lệ tổng hàm lượng các-bon của giấy (CF)
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+46
+
+%
+
+3.15
+
+Tỷ lệ các-bon hóa thạch trong tổng số các-bon của nhựa (FCF)
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+100
+
+%
+
+3.16
+
+2dTệỷt
+
+lệ các-bon hóa may (FCF)
+
+thạch
+
+trong
+
+tổng
+
+số
+
+các-bon
+
+của
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+20
+
+%
+
+3.17
+
+2Ttãỷlólệt
+
+các-bon (FCF)
+
+hóa
+
+thạch
+
+trong
+
+tổng
+
+số
+
+các-bon
+
+của
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+10
+
+%
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC Bậc 1
+Bậc 1
+Bậc 1 Bậc 1 Bậc 1 Bậc 1
+Bậc 1
+Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+Bậc 1
+Bậc 1
+
+21
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+3.18 CTỷ lệ các-bon hóa thạch trong tổng số các-bon của 2cây cối (FCF)
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+3.19
+
+Tỷ lệ các-bon hóa thạch trong tổng số các-bon của giấy (FCF)
+
+CO2
+
+Thiêu đốt chất thải (chất thải rắn sinh hoạt)
+
+3.20 Hệ số oxy hóa OF
+
+CO2
+
+Thiêu đốt chất thải
+
+Thiêu đốt chất thải - Lò đốt vỉ động liên tục
+
+Thiêu đốt chất thải - Lò đốt tầng sôi liên tục
+
+3.21 Hệ số phát thải của CH4
+
+Thiêu đốt chất thải - Lò đốt vỉ động bán liên tục
+
+CH4
+
+Thiêu đốt chất thải - Lò đốt tầng sôi bán
+
+liên tục
+
+Thiêu đốt chất thải - Lò đốt vỉ động - đốt hàng loạt
+
+Thiêu đốt chất thải - Lò đốt tầng sôi - đốt hàng loạt
+
+Thiêu đốt chất thải - Lò đốt vỉ động liên tục
+
+Thiêu đốt chất thải - Lò đốt tầng sôi liên tục
+
+3.22 Hệ số phát thải của N2O
+
+Thiêu đốt chất thải - Lò đốt vỉ động bán liên tục
+
+N2O
+
+Thiêu đốt chất thải - Lò đốt tầng sôi bán
+
+liên tục
+
+Thiêu đốt chất thải - Lò đốt vỉ động - đốt hàng loạt
+
+Thiêu đốt chất thải - Lò đốt tầng sôi - đốt hàng loạt
+
+3.23 Hệ số oxy hóa OF
+
+CO2
+
+Đốt lộ thiên chất thải
+
+3.24 Hệ số phát thải CH4
+
+CH4
+
+Đốt lộ thiên chất thải
+
+3.25 Hệ số phát thải N2O
+
+N2O
+
+Đốt lộ thiên chất thải
+
+Giá trị
+0 1 100 0,2 0 6 188 60 237 47 67 41 68 56 221 71 6.500 150
+
+Đơn vị
+% % %
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+Bậc 1
+Bậc 1
+Bậc 1
+
+Kg CH4/Gg chất thải ướt
+
+Bậc 1
+
+gN2O/t chất thải ướt
+
+Bậc 1
+
+%
+g/t chất thải theo trọng lượng ướt
+gN2O/t
+
+Bậc 1 Bậc 1 Bậc 1
+
+22
+
+Loại
+
+STT
+
+Tên Hệ số phát thải khí nhà kính
+
+khí nhà kính
+
+Nguồn phát thải
+
+4 Xử lý và xả thải nước thải
+
+4.1 Khả năng phát sinh khí CH4 tối đa - B0
+
+CH4
+
+Xử lý và xả nước thải sinh hoạt
+
+4.2
+
+Hệ số hiệu chỉnh mê-tan của hệ thống xử lý nước thải tập trung, hiếu khí
+
+CH4
+
+Xử lý và xả nước thải sinh hoạt
+
+4.3 Hệ số hiệu chỉnh mê-tan của hệ thống tự hoại
+
+CH4
+
+Xử lý và xả nước thải sinh hoạt
+
+4.4
+
+Hệ số hiệu chỉnh mê-tan của nước thải sinh hoạt không được xử lý, xả ra sông, hồ, biển
+
+CH4
+
+Xử lý và xả nước thải sinh hoạt
+
+4.5 Hệ số phát thải N2O
+
+N2O
+
+Xử lý và xả nước thải sinh hoạt
+
+4.6 Khả năng phát sinh khí CH4 tối đa - B0
+
+CH4
+
+Xử lý và xả thải nước thải công nghiệp
+
+4.7
+
+Hệ số hiệu chỉnh mê-tan của hệ thống xử lý nước thải tập trung, hiếu khí
+
+CH4
+
+Xử lý và xả thải nước thải công nghiệp
+
+4.8
+
+Hệ số hiệu chỉnh mê-tan của hệ thống xử lý bán hiếu khí (kị khí nông)
+
+CH4
+
+Xử lý và xả thải nước thải công nghiệp
+
+4.9 Hệ số hiệu chỉnh mê-tan của hệ thống kỵ khí sâu
+
+CH4
+
+Xử lý và xả thải nước thải công nghiệp
+
+4.10
+
+Hệ số hiệu chỉnh mê-tan của nước thải sinh hoạt không được xử lý, xả ra sông, hồ, biển
+
+CH4
+
+Xử lý và xả thải nước thải công nghiệp
+
+Giá trị
+0,60 0,30 0,50 0,10 0,01 0,25 0,30 0,2 0,8 0,10
+
+Đơn vị
+
+Phương pháp áp dụng theo Hướng
+dẫn của IPCC
+
+Kg CH4/kgBOD -
+Kg N2O-N/kg-N Kg CH4/kgCOD
+-
+-
+
+Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1 Bậc 1
+Bậc 1 Bậc 1 Bậc 1
+
+
