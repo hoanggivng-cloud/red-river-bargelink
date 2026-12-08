@@ -175,6 +175,7 @@ Kết quả chỉ có giá trị trong bộ giả định công bố. CO₂e d�
 
 ## Tài liệu
 
+- [BA TV4 hợp nhất — SRS, Use Case, workflow, UI, UAT và RTM](docs/ba/BA-TV4.md) · [Sơ đồ UML chỉnh sửa được (4 trang)](docs/ba/diagrams/use-cases.drawio)
 - [Kiến trúc](docs/architecture.md), [Database Design v1](docs/database/database-design.md), [ADR 0001](docs/adr/0001-nestjs-backend.md)
 - [Optimizer contract](docs/api/optimizer-contract.md), [OCR contract](docs/api/ocr-contract.md)
 - [MILP draft](docs/model/milp-spec.md), [tiêu chí nghiệm thu](docs/uat/README.md)
