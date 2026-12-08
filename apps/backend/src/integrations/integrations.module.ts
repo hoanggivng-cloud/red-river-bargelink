@@ -9,6 +9,11 @@ import {
   OCR_EXTRACT_TRANSPORT,
   OcrExtractionClient,
 } from './ocr-extraction.client';
+import {
+  NodeOcrValidateTransport,
+  OCR_VALIDATE_TRANSPORT,
+  OcrValidationClient,
+} from './ocr-validation.client';
 
 @Module({
   providers: [
@@ -21,7 +26,13 @@ import {
       provide: OCR_EXTRACT_TRANSPORT,
       useExisting: NodeOcrExtractTransport,
     },
+    OcrValidationClient,
+    NodeOcrValidateTransport,
+    {
+      provide: OCR_VALIDATE_TRANSPORT,
+      useExisting: NodeOcrValidateTransport,
+    },
   ],
-  exports: [F5HttpAdapter, OcrExtractionClient],
+  exports: [F5HttpAdapter, OcrExtractionClient, OcrValidationClient],
 })
 export class IntegrationsModule {}
