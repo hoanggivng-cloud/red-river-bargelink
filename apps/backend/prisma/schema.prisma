@@ -307,7 +307,7 @@ model PhanBo {
 model PhieuEir {
   id                String        @id @default(uuid()) @db.Uuid
   shipmentId        String?       @map("lo_hang_id") @db.Uuid
-  storageKey        String        @unique(map: "phieu_eir_storage_key_key") @map("storage_key") @db.VarChar(500)
+  storageKey        String?       @unique(map: "phieu_eir_storage_key_key") @map("storage_key") @db.VarChar(500)
   originalFilename  String?       @map("ten_file_goc") @db.VarChar(255)
   mimeType          String        @map("mime_type") @db.VarChar(100)
   fileSizeBytes     BigInt        @map("kich_thuoc_bytes")
