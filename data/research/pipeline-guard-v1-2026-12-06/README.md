@@ -92,3 +92,13 @@ Nhãn truy cập ánh xạ từ contract `road-access-v1-2026-11-23`:
 - **UNROUTABLE**: `routing_status=UNROUTABLE`.
 
 Kiểm thử: `python -m unittest discover -s data/research/pipeline-guard-v1-2026-12-06 -p test_network_check.py`. Có 6 ca dùng mini-repo tổng hợp.
+
+## Source Lock v2 (TV2-DATA-13L, 10/12/2026)
+
+Layer B now uses `data/research/source-lock-v2-2026-12-10/source_lock_v2.json`:
+- it may differ from `protected_data_v2.json` only at the rows declared in `supersedes.csv`;
+- the 7 historical `protected_inputs.json` snapshots are verified through `data/source_lock.py`.
+
+Layer C never reads `.env`. `--external-root` is repeatable.
+
+`protected_data_v2.json` and the historical snapshots are kept for traceability. Details are in the package README.

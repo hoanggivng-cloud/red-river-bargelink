@@ -256,3 +256,11 @@ Clean checkout (clone mới của commit cuối): xem báo cáo cuối.
    - access=no trên đường thô KCN004/005→ICD.
 6. Reviewer duyệt thay đổi quy tắc C13 trong `.claude/commands/check-data.md`.
 7. DATA-19: xử lý WARN `EV19B_HICT_RECEIVING_2023`, hoặc lưu bản local-only có kiểm hash.
+
+## Update TV2-DATA-13L (10/12/2026)
+
+Source Lock v2 (`data/research/source-lock-v2-2026-12-10/`) resolves 6 of the 8 FAIL tests in section C.
+
+The 2 remaining tests are `test_capacity` and `test_schedule_time`. The lock check now passes for them; they still fail on the CRLF output of the CSV builders versus the LF bytes stored in Git. A decision on the CSV line-ending policy is needed, and it is tied to the DATA-19 manifest.
+
+See the Source Lock v2 README.

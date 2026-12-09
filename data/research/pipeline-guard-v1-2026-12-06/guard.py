@@ -1,7 +1,10 @@
 """Three-layer pipeline guard. Read-only; never edits manifests, evidence or data.
 
 A  historical immutable snapshot : TV1/sign-off manifests + provenance-recovery package manifest.
-B  current research data         : protected_data_v2.json, strict, all data/ entries.
+B  current research data         : source lock v2 (data/research/source-lock-v2-2026-12-10/source_lock_v2.json), strict, all
+                                   data/ entries; it may differ from protected_data_v2.json only at its declared supersedes. Every
+                                   historical protected_inputs.json snapshot is verified through data/source_lock.py (TV2-DATA-13L).
+                                   Without a source lock file (synthetic test repos) protected_data_v2.json is the current lock.
    B-external                    : locked entries that Git does NOT track (e.g. road.graphml). Present+hash ok -> PASS,
                                    present+hash differs -> FAIL, absent -> NOT_VERIFIED (never PASS, never skipped).
 C  application source            : non-data/ entries of the historical protected_inputs.json, reported as drift only.
@@ -9,7 +12,7 @@ C  application source            : non-data/ entries of the historical protected
 Usage: python guard.py                      -> report the layers; exit 0 PASS, 1 FAIL, 2 NOT_VERIFIED, 3 BLOCKED
        python guard.py --json FILE          -> also write the machine-readable result
        python guard.py --external-root DIR  -> extra place (laid out like the repo root) to look for external artifacts;
-                                               also read from env BARGELINK_EXTERNAL_DATA_ROOT
+                                               repeatable; also read from env BARGELINK_EXTERNAL_DATA_ROOT
        python guard.py --export-check       -> run BASE export_base.py --check with layers A+B replacing its repo-wide byte
                                                lock (export_base.py itself is hash-locked and untouched). Needs the repo-native
                                                F5Input facade (services/optimizer); prints BLOCKED_BY_TV1_MERGE and exits 3 if absent.
@@ -22,6 +25,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = next(p for p in HERE.parents if (p / "data/research_dataset.py").exists())
 HIST = ROOT / "data/research/road-access-v1-2026-11-23/protected_inputs.json"
 V2 = HERE / "protected_data_v2.json"
+LOCK_REL = "data/research/source-lock-v2-2026-12-10/source_lock_v2.json"
+LOCK = ROOT / LOCK_REL
 REC = ROOT / "data/research/provenance-recovery-v1-2026-11-24"
 BASE_RUN = ROOT / "data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24"
 TV1_OUT = ROOT / "data/research/tv1-scenario-inputs-v1-2026-11-24"
@@ -48,8 +53,9 @@ crlf = lambda b: b.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
 
 def configure(root, v2=None, external_roots=()):
     """Point the guard at another repo root (used by tests and by auditors running a foreign checkout)."""
-    global ROOT, HIST, V2, REC, BASE_RUN, TV1_OUT, SIGNOFF, EXTERNAL_ROOTS
+    global ROOT, HIST, V2, LOCK, REC, BASE_RUN, TV1_OUT, SIGNOFF, EXTERNAL_ROOTS
     ROOT = Path(root).resolve()
+    LOCK = ROOT / LOCK_REL
     HIST = ROOT / "data/research/road-access-v1-2026-11-23/protected_inputs.json"
     V2 = Path(v2).resolve() if v2 else HERE / "protected_data_v2.json"
     REC = ROOT / "data/research/provenance-recovery-v1-2026-11-24"
@@ -100,16 +106,20 @@ def layer_b_detail():
     """-> dict(changed, missing, external_missing, external_mismatch, entries, superseded, manifest_problems)."""
     v2 = json.loads(V2.read_bytes())
     hist = json.loads(HIST.read_bytes())
+    current, external = dict(v2["entries"]), set(EXTERNAL_UNTRACKED)
     out = dict(changed=[], missing=[], external_missing=[], external_mismatch=[], manifest_problems=[],
-               entries=len(v2["entries"]), superseded=len(v2["supersedes"]))
+               entries=len(v2["entries"]), superseded=len(v2["supersedes"]), lock="protected_data_v2",
+               historical_snapshots={})
+    if LOCK.is_file():
+        current, external = source_lock_current(v2, out)
     # v2 may differ from the historical manifest ONLY at its declared supersede entries.
     for path, exp in hist.items():
         if path.startswith("data/") and v2["entries"].get(path) != exp and path not in v2["supersedes"]:
             out["manifest_problems"].append("Undeclared manifest change: " + path)
     if set(v2["entries"]) != {p for p in hist if p.startswith("data/")}:
         out["manifest_problems"].append("v2 entry set differs from historical data/ set")
-    for path, exp in v2["entries"].items():
-        if path in EXTERNAL_UNTRACKED:
+    for path, exp in current.items():
+        if path in external:
             found = [c for c in _external_candidates(path) if c.is_file()]
             if not found:
                 out["external_missing"].append(path)
@@ -126,6 +136,40 @@ def layer_b_detail():
     return out
 
 
+def source_lock_current(v2, out):
+    """Current lock = source lock v2. Checks its derivation from protected_data_v2 and every historical snapshot."""
+    lock = json.loads(LOCK.read_bytes())
+    out["lock"] = "source_lock_v2"
+    current = {**lock["repo_managed"], **{p: e["sha256"] for p, e in lock["external_required"].items()}}
+    if lock["derived_from"]["protected_data_v2"]["sha256"] != sha(V2.read_bytes()):
+        out["manifest_problems"].append("source lock v2 was derived from a different protected_data_v2.json")
+    if set(current) != set(v2["entries"]):
+        out["manifest_problems"].append("source lock v2 entry set differs from protected_data_v2")
+    for path, exp in v2["entries"].items():
+        new = current.get(path)
+        s = lock["supersedes"].get(path)
+        if new != exp and not (s and s["protected_data_v2_sha256"] == exp and s["sha256"] == new):
+            out["manifest_problems"].append("Undeclared source lock v2 change: " + path)
+    out["entries"], out["superseded"] = len(current), len(v2["supersedes"]) + len(lock["supersedes"])
+    spec = importlib.util.spec_from_file_location("source_lock", ROOT / "data/source_lock.py")
+    sl = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sl)
+    roots = list(EXTERNAL_ROOTS) + ([Path(os.environ[EXTERNAL_ENV])] if os.environ.get(EXTERNAL_ENV) else [])
+    for rel, rec in lock["historical_locks"].items():
+        try:
+            snap = json.loads((ROOT / rel).read_bytes().decode("utf-8-sig"))
+            same = sha((ROOT / rel).read_bytes()) == rec["sha256"]
+        except OSError:
+            out["manifest_problems"].append("Historical snapshot MISSING: " + rel)
+            continue
+        if not same:
+            out["manifest_problems"].append("Historical snapshot changed: " + rel)
+        r = sl.verify_entries(snap, root=ROOT, lock=lock, extra_roots=roots, label=rel)
+        out["historical_snapshots"][rel] = {"status": r["status"], "entries": r["entries"], "counts": r["counts"]}
+        out["manifest_problems"] += [f"{rel}: {f}" for f in r["fail"]]
+    return current, set(lock["external_required"])
+
+
 def layer_b():
     """Compatibility surface: (bad, entries, superseded). External-missing counts as bad (fail-closed) for export checks."""
     d = layer_b_detail()
@@ -136,9 +180,16 @@ def layer_b():
     return bad, d["entries"], d["superseded"]
 
 
+def is_secret(path):
+    name = path.rsplit("/", 1)[-1]
+    return name == ".env" or (name.startswith(".env.") and not name.endswith(".example"))
+
+
 def layer_c():
     drift = []
     for path, exp in json.loads(HIST.read_bytes()).items():
+        if is_secret(path):
+            continue  # never read or hash secrets (source lock v2: SECRET_EXCLUDED)
         if not path.startswith("data/"):
             try:
                 if sha((ROOT / path).read_bytes()) != exp:
@@ -195,7 +246,8 @@ def evaluate():
                 layer_b=dict(status="FAIL" if b_fail else ("NOT_VERIFIED" if d["external_missing"] else "PASS"),
                              entries=d["entries"], superseded=d["superseded"], changed=d["changed"], missing=d["missing"],
                              external_missing=d["external_missing"], external_mismatch=d["external_mismatch"],
-                             manifest_problems=d["manifest_problems"]),
+                             manifest_problems=d["manifest_problems"], lock=d["lock"],
+                             historical_snapshots=d["historical_snapshots"]),
                 layer_c=dict(status="INFORMATIONAL", drift=[x for x in c if x not in worktree_only],
                              worktree_local_not_applicable=worktree_only))
 
@@ -210,8 +262,12 @@ def report(json_out=None):
         print(f"C' app source vs app_source_snapshot_v1 : changed since snapshot={len(moved)} (informational)")
     A, B, C = r["layer_a"], r["layer_b"], r["layer_c"]
     print(f"A historical snapshot : {A['status']} {A['problems']}")
-    print(f"B current data (v2)   : {B['status']} entries={B['entries']} superseded={B['superseded']} "
+    print(f"B current data ({B['lock']}) : {B['status']} entries={B['entries']} superseded={B['superseded']} "
           f"changed={B['changed']} missing={B['missing']} manifest={B['manifest_problems']}")
+    if B["historical_snapshots"]:
+        hs = B["historical_snapshots"]
+        print(f"B historical snapshots: {len(hs)} verified through data/source_lock.py; "
+              f"status={sorted({v['status'] for v in hs.values()})}")
     print(f"B external artifacts  : {'PASS' if not (B['external_missing'] or B['external_mismatch']) else ('FAIL' if B['external_mismatch'] else 'NOT_VERIFIED')} "
           f"absent={B['external_missing']} hash_mismatch={B['external_mismatch']}")
     print(f"C application source  : drift={len(C['drift'])} (informational) {C['drift']}; "
