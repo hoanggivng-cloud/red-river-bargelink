@@ -26,6 +26,22 @@ describe('validateEnvironment planning worker gates', () => {
     ).toBe(true);
   });
 
+  it('keeps internal EIR review mutations disabled by default and rejects production enablement', () => {
+    expect(validateEnvironment({}).EIR_REVIEW_MUTATIONS_ENABLED).toBe(false);
+    expect(() =>
+      validateEnvironment({
+        NODE_ENV: 'production',
+        EIR_REVIEW_MUTATIONS_ENABLED: true,
+      }),
+    ).toThrow(/development or test/);
+    expect(
+      validateEnvironment({
+        NODE_ENV: 'test',
+        EIR_REVIEW_MUTATIONS_ENABLED: true,
+      }).EIR_REVIEW_MUTATIONS_ENABLED,
+    ).toBe(true);
+  });
+
   it('uses a separate provisional OCR extraction timeout and validates its bounds', () => {
     expect(validateEnvironment({}).OCR_EXTRACT_TIMEOUT_MS).toBe(30_000);
     expect(

@@ -2,13 +2,14 @@ import { createHash, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ConfigService } from '@nestjs/config';
-import { DataLabel } from '../generated/prisma/client';
+import { DataLabel, Prisma } from '../generated/prisma/client';
 import type { OcrExtractResponse } from '../integrations/ocr-extraction.client';
 import type { OcrValidationClient } from '../integrations/ocr-validation.client';
 import { PrismaService } from '../prisma/prisma.service';
 import { EirReviewValidationService } from './eir-review-validation.service';
 import { EirPersistenceRepository } from './eir-persistence.repository';
 import { EirPersistenceService } from './eir-persistence.service';
+import { EirLifecycleService } from './eir-lifecycle.service';
 import type { OcrValidationResponse } from '../integrations/ocr-validation.client';
 
 const databaseUrl = process.env.EIR_PERSISTENCE_TEST_DATABASE_URL;
@@ -97,10 +98,16 @@ describePostgres('EIR persistence PostgreSQL integration', () => {
     [unknown]
   >();
   const ownedDocumentIds: string[] = [];
+  let repository: EirPersistenceRepository;
+  let lifecycleService: EirLifecycleService;
 
   beforeAll(async () => {
     prisma = new PrismaService(
-      new ConfigService({ DATABASE_URL: testDatabaseUrl }),
+      new ConfigService({
+        DATABASE_URL: testDatabaseUrl,
+        NODE_ENV: 'test',
+        EIR_REVIEW_MUTATIONS_ENABLED: true,
+      }),
     );
     const identity = await prisma.$queryRaw<
       Array<{ name: string; username: string }>
@@ -117,15 +124,27 @@ describePostgres('EIR persistence PostgreSQL integration', () => {
       throw new Error(
         'Refusing EIR integration tests against a non-test database.',
       );
-    service = new EirPersistenceService(new EirPersistenceRepository(prisma));
+    repository = new EirPersistenceRepository(prisma);
+    service = new EirPersistenceService(repository);
     reviewService = new EirReviewValidationService(service, {
       validate: validateCandidate,
     } as unknown as OcrValidationClient);
+    lifecycleService = new EirLifecycleService(
+      repository,
+      reviewService,
+      new ConfigService({
+        NODE_ENV: 'test',
+        EIR_REVIEW_MUTATIONS_ENABLED: true,
+      }),
+    );
   });
 
   afterAll(async () => {
     try {
       if (ownedDocumentIds.length) {
+        await prisma.eirReviewAudit.deleteMany({
+          where: { eirId: { in: ownedDocumentIds } },
+        });
         await prisma.banGhiEir.deleteMany({
           where: { eirId: { in: ownedDocumentIds } },
         });
@@ -137,6 +156,61 @@ describePostgres('EIR persistence PostgreSQL integration', () => {
       await prisma.$disconnect();
     }
   });
+
+  async function createLifecycleDocument(filename: string) {
+    const bytes = syntheticPng();
+    const created = await service.createPending({
+      file: {
+        buffer: bytes,
+        originalname: filename,
+        mimetype: 'image/png',
+      } as Express.Multer.File,
+      ocrResult: extraction(bytes),
+      dataLabel: DataLabel.synthetic,
+    });
+    ownedDocumentIds.push(created.document.id);
+    const loaded = await reviewService.loadPendingHistory({
+      documentId: created.document.id,
+    });
+    return {
+      created,
+      snapshot: loaded.snapshot,
+      command: {
+        documentId: created.document.id,
+        expectedAttemptNumber: loaded.snapshot.latestAttemptNumber,
+        expectedSnapshotHash: loaded.snapshot.snapshotHash,
+        expectedRevision: loaded.snapshot.reviewRevision,
+        pages: loaded.snapshot.pageNumbers.map((pageNumber) => ({
+          pageNumber,
+          editedFields: {
+            container_number: 'CSQU3054383',
+            event_time_utc: '2026-12-10T10:00:00Z',
+          },
+          eventTimeConfirmed: true,
+        })),
+      },
+    };
+  }
+
+  function successfulValidation(): OcrValidationResponse {
+    return {
+      contract_version: '0.3-proposed',
+      validation_errors: [],
+      suggestions: [
+        { field: 'container_number', value: 'ABCU1234560', reason: 'ignored' },
+      ],
+      review_required: true,
+      review_reasons: ['SYNTHETIC_REVIEW'],
+      can_confirm: true,
+    };
+  }
+
+  function configureValidation(canConfirm = true) {
+    validateCandidate.mockResolvedValue({
+      ...successfulValidation(),
+      can_confirm: canConfirm,
+    });
+  }
 
   it('makes storage_key nullable while retaining existing values and uniqueness', async () => {
     const migrationSql = await readFile(migrationPath, 'utf8');
@@ -177,6 +251,30 @@ describePostgres('EIR persistence PostgreSQL integration', () => {
       SELECT indexdef FROM pg_indexes WHERE schemaname = current_schema() AND tablename = 'phieu_eir' AND indexname = 'phieu_eir_storage_key_key'
     `;
     expect(index[0]?.indexdef).toContain('UNIQUE');
+  });
+
+  it('provides document-level confirmed fields and a revision-unique audit table', async () => {
+    const confirmedColumn = await prisma.$queryRaw<
+      Array<{ data_type: string; is_nullable: string }>
+    >`
+      SELECT data_type, is_nullable FROM information_schema.columns
+      WHERE table_schema = current_schema() AND table_name = 'phieu_eir'
+        AND column_name = 'du_lieu_da_xac_nhan'
+    `;
+    expect(confirmedColumn).toEqual([
+      { data_type: 'jsonb', is_nullable: 'YES' },
+    ]);
+    const auditTable = await prisma.$queryRaw<Array<{ table_name: string }>>`
+      SELECT table_name FROM information_schema.tables
+      WHERE table_schema = current_schema() AND table_name = 'eir_review_audit'
+    `;
+    expect(auditTable).toHaveLength(1);
+    const revisionIndex = await prisma.$queryRaw<Array<{ indexdef: string }>>`
+      SELECT indexdef FROM pg_indexes WHERE schemaname = current_schema()
+        AND tablename = 'eir_review_audit'
+        AND indexname = 'eir_review_audit_document_revision_key'
+    `;
+    expect(revisionIndex[0]?.indexdef).toContain('UNIQUE');
   });
 
   it('persists pending multi-page extraction, appends concurrent attempts, and reads history in order', async () => {
@@ -277,6 +375,310 @@ describePostgres('EIR persistence PostgreSQL integration', () => {
     expect(persistedAttempt.confirmedBy).toBeNull();
     expect(persistedAttempt.confirmedAt).toBeNull();
     expect(persisted[0].document.status).toBe('pending');
+  });
+
+  it('confirms all pages atomically while preserving original OCR evidence and recording unverified actor attribution', async () => {
+    configureValidation();
+    const { created, command } = await createLifecycleDocument(
+      'lifecycle-confirm.png',
+    );
+    const original = await prisma.banGhiEir.findFirstOrThrow({
+      where: { eirId: created.document.id },
+    });
+
+    const result = await lifecycleService.confirm(command);
+    const document = await prisma.phieuEir.findUniqueOrThrow({
+      where: { id: created.document.id },
+    });
+    const confirmed = document.confirmedFields as {
+      schema: string;
+      sourceAttemptNumber: number;
+      pages: Array<{
+        pageNumber: number;
+        fields: { container_number: string };
+      }>;
+    };
+    const afterAttempt = await prisma.banGhiEir.findUniqueOrThrow({
+      where: { id: original.id },
+    });
+    const audits = await prisma.eirReviewAudit.findMany({
+      where: { eirId: created.document.id },
+    });
+
+    expect(result.status).toBe('confirmed');
+    expect(document.status).toBe('confirmed');
+    expect(document.confirmedAt).toBeInstanceOf(Date);
+    expect(confirmed).toMatchObject({
+      schema: 'tv5.eir-confirmed-data.v1',
+      sourceAttemptNumber: 1,
+      pages: [
+        { pageNumber: 1, fields: { container_number: 'CSQU3054383' } },
+        { pageNumber: 2, fields: { container_number: 'CSQU3054383' } },
+      ],
+    });
+    expect(afterAttempt.extractedFields).toEqual(original.extractedFields);
+    expect(afterAttempt.confirmedFields).toBeNull();
+    expect(afterAttempt.confirmedAt).toBeNull();
+    expect(afterAttempt.confirmedBy).toBeNull();
+    expect(audits).toHaveLength(1);
+    expect(audits[0]).toMatchObject({
+      eventType: 'confirmed',
+      resultingStatus: 'confirmed',
+      sourceAttemptNumber: 1,
+      revision: 1,
+      reason: null,
+      actorId: null,
+      actorVerification: 'unverified',
+      actorSource: 'local_demo',
+    });
+
+    await expect(lifecycleService.confirm(command)).rejects.toMatchObject({
+      response: { code: 'EIR_DOCUMENT_NOT_PENDING' },
+    });
+    await expect(
+      lifecycleService.reject({
+        documentId: command.documentId,
+        expectedAttemptNumber: command.expectedAttemptNumber,
+        expectedSnapshotHash: command.expectedSnapshotHash,
+        expectedRevision: command.expectedRevision,
+        reason: 'try again',
+      }),
+    ).rejects.toMatchObject({
+      response: { code: 'EIR_DOCUMENT_NOT_PENDING' },
+    });
+    expect(
+      await prisma.eirReviewAudit.count({
+        where: { eirId: created.document.id },
+      }),
+    ).toBe(1);
+  });
+
+  it('rejects a pending document with a bounded reason and leaves confirmed data unset', async () => {
+    const { created, command } = await createLifecycleDocument(
+      'lifecycle-reject.png',
+    );
+    const result = await lifecycleService.reject({
+      documentId: command.documentId,
+      expectedAttemptNumber: command.expectedAttemptNumber,
+      expectedSnapshotHash: command.expectedSnapshotHash,
+      expectedRevision: command.expectedRevision,
+      reason: '  Manual document review required.  ',
+    });
+    const document = await prisma.phieuEir.findUniqueOrThrow({
+      where: { id: created.document.id },
+    });
+    const audit = await prisma.eirReviewAudit.findFirstOrThrow({
+      where: { eirId: created.document.id },
+    });
+    expect(result.status).toBe('rejected');
+    expect(document.status).toBe('rejected');
+    expect(document.confirmedFields).toBeNull();
+    expect(document.confirmedAt).toBeNull();
+    expect(audit.reason).toBe('Manual document review required.');
+    expect(audit.actorId).toBeNull();
+    await expect(
+      lifecycleService.reject({
+        documentId: command.documentId,
+        expectedAttemptNumber: command.expectedAttemptNumber,
+        expectedSnapshotHash: command.expectedSnapshotHash,
+        expectedRevision: command.expectedRevision,
+        reason: 'second rejection',
+      }),
+    ).rejects.toMatchObject({
+      response: { code: 'EIR_DOCUMENT_NOT_PENDING' },
+    });
+    await expect(lifecycleService.confirm(command)).rejects.toMatchObject({
+      response: { code: 'EIR_DOCUMENT_NOT_PENDING' },
+    });
+  });
+
+  it('blocks an invalid page and multi-container ambiguity without partial writes', async () => {
+    const blocked = await createLifecycleDocument('lifecycle-blocked.png');
+    validateCandidate
+      .mockResolvedValueOnce(successfulValidation())
+      .mockResolvedValueOnce({
+        ...successfulValidation(),
+        can_confirm: false,
+      });
+    await expect(
+      lifecycleService.confirm(blocked.command),
+    ).rejects.toMatchObject({
+      response: { code: 'EIR_VALIDATION_BLOCKED' },
+    });
+    expect(
+      await prisma.phieuEir.findUniqueOrThrow({
+        where: { id: blocked.created.document.id },
+      }),
+    ).toMatchObject({
+      status: 'pending',
+      confirmedAt: null,
+      confirmedFields: null,
+    });
+    expect(
+      await prisma.eirReviewAudit.count({
+        where: { eirId: blocked.created.document.id },
+      }),
+    ).toBe(0);
+
+    const ambiguous = await createLifecycleDocument('lifecycle-ambiguous.png');
+    configureValidation();
+    validateCandidate.mockResolvedValueOnce({
+      ...successfulValidation(),
+      review_reasons: ['MULTIPLE_CONTAINERS'],
+    });
+    await expect(
+      lifecycleService.confirm(ambiguous.command),
+    ).rejects.toMatchObject({
+      response: { code: 'EIR_MULTI_CONTAINER_AMBIGUOUS' },
+    });
+    expect(
+      await prisma.phieuEir.findUniqueOrThrow({
+        where: { id: ambiguous.created.document.id },
+      }),
+    ).toMatchObject({
+      status: 'pending',
+      confirmedAt: null,
+      confirmedFields: null,
+    });
+  });
+
+  it('rejects stale attempt snapshots even when supplied directly to the transaction repository', async () => {
+    const { created, command } = await createLifecycleDocument(
+      'lifecycle-stale.png',
+    );
+    await service.appendPendingAttempt(
+      created.document.id,
+      extraction(syntheticPng()),
+    );
+    await expect(
+      repository.rejectPendingDocument({
+        documentId: command.documentId,
+        expectedAttemptNumber: command.expectedAttemptNumber,
+        expectedSnapshotHash: command.expectedSnapshotHash,
+        expectedRevision: command.expectedRevision,
+        reason: 'Stale review snapshot.',
+        safeContext: { schema: 'test' },
+      }),
+    ).rejects.toMatchObject({ code: 'EIR_REVIEW_SNAPSHOT_STALE' });
+    await expect(
+      repository.rejectPendingDocument({
+        documentId: command.documentId,
+        expectedAttemptNumber: 2,
+        expectedSnapshotHash: (
+          await reviewService.loadPendingHistory({
+            documentId: command.documentId,
+          })
+        ).snapshot.snapshotHash,
+        expectedRevision: 1,
+        reason: 'Stale revision.',
+        safeContext: { schema: 'test' },
+      }),
+    ).rejects.toMatchObject({ code: 'EIR_REVIEW_SNAPSHOT_STALE' });
+    expect(
+      await prisma.phieuEir.findUniqueOrThrow({
+        where: { id: created.document.id },
+      }),
+    ).toMatchObject({ status: 'pending', confirmedFields: null });
+  });
+
+  it('serializes concurrent confirm/reject and confirm/confirm commands to one terminal event', async () => {
+    configureValidation();
+    const confirmVsReject = await createLifecycleDocument(
+      'lifecycle-race-reject.png',
+    );
+    const rejectCommand = {
+      documentId: confirmVsReject.command.documentId,
+      expectedAttemptNumber: confirmVsReject.command.expectedAttemptNumber,
+      expectedSnapshotHash: confirmVsReject.command.expectedSnapshotHash,
+      expectedRevision: confirmVsReject.command.expectedRevision,
+      reason: 'Concurrent rejection.',
+    };
+    const mixedResults = await Promise.allSettled([
+      lifecycleService.confirm(confirmVsReject.command),
+      lifecycleService.reject(rejectCommand),
+    ]);
+    expect(
+      mixedResults.filter((item) => item.status === 'fulfilled'),
+    ).toHaveLength(1);
+    expect(
+      await prisma.eirReviewAudit.count({
+        where: { eirId: confirmVsReject.created.document.id },
+      }),
+    ).toBe(1);
+    const mixedDocument = await prisma.phieuEir.findUniqueOrThrow({
+      where: { id: confirmVsReject.created.document.id },
+    });
+    expect(['confirmed', 'rejected']).toContain(mixedDocument.status);
+    if (mixedDocument.status === 'confirmed') {
+      expect(mixedDocument.confirmedFields).not.toBeNull();
+      expect(mixedDocument.confirmedAt).toBeInstanceOf(Date);
+    } else {
+      expect(mixedDocument.confirmedFields).toBeNull();
+      expect(mixedDocument.confirmedAt).toBeNull();
+    }
+
+    const confirmTwice = await createLifecycleDocument(
+      'lifecycle-race-confirm.png',
+    );
+    const duplicateResults = await Promise.allSettled([
+      lifecycleService.confirm(confirmTwice.command),
+      lifecycleService.confirm(confirmTwice.command),
+    ]);
+    expect(
+      duplicateResults.filter((item) => item.status === 'fulfilled'),
+    ).toHaveLength(1);
+    expect(
+      await prisma.eirReviewAudit.count({
+        where: { eirId: confirmTwice.created.document.id },
+      }),
+    ).toBe(1);
+    expect(
+      await prisma.phieuEir.findUniqueOrThrow({
+        where: { id: confirmTwice.created.document.id },
+      }),
+    ).toMatchObject({ status: 'confirmed' });
+  });
+
+  it('rolls back status and confirmed fields when audit insertion fails', async () => {
+    const { created, command } = await createLifecycleDocument(
+      'lifecycle-rollback.png',
+    );
+    const loaded = await reviewService.loadPendingHistory({
+      documentId: created.document.id,
+    });
+    const latest = loaded.attempts.at(-1)!;
+    const confirmedFields = {
+      schema: 'tv5.eir-confirmed-data.v1' as const,
+      documentId: created.document.id,
+      sourceAttemptNumber: command.expectedAttemptNumber,
+      sourceSnapshotHash: command.expectedSnapshotHash,
+      pages: [],
+    };
+    await expect(
+      repository.confirmPendingDocument({
+        documentId: command.documentId,
+        expectedAttemptNumber: command.expectedAttemptNumber,
+        expectedSnapshotHash: command.expectedSnapshotHash,
+        expectedRevision: command.expectedRevision,
+        confirmedFields,
+        safeContext: Prisma.DbNull as unknown as Prisma.InputJsonValue,
+      }),
+    ).rejects.toThrow();
+    expect(latest.attemptNumber).toBe(command.expectedAttemptNumber);
+    expect(
+      await prisma.phieuEir.findUniqueOrThrow({
+        where: { id: created.document.id },
+      }),
+    ).toMatchObject({
+      status: 'pending',
+      confirmedAt: null,
+      confirmedFields: null,
+    });
+    expect(
+      await prisma.eirReviewAudit.count({
+        where: { eirId: created.document.id },
+      }),
+    ).toBe(0);
   });
 
   it('rejects a review result if a newer attempt is appended during validation', async () => {

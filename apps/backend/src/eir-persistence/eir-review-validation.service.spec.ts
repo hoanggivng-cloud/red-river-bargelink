@@ -94,6 +94,7 @@ const validation: OcrValidationResponse = {
 describe('EirReviewValidationService', () => {
   const persistence = {
     readHistory: jest.fn<Promise<PendingEirReadback[]>, [string]>(),
+    readReviewRevision: jest.fn<Promise<number>, [string]>(),
   };
   const ocrValidation = {
     validate: jest.fn<Promise<OcrValidationResponse>, [unknown]>(),
@@ -107,6 +108,7 @@ describe('EirReviewValidationService', () => {
       ocrValidation as unknown as OcrValidationClient,
     );
     persistence.readHistory.mockResolvedValue([readback()]);
+    persistence.readReviewRevision.mockResolvedValue(0);
     ocrValidation.validate.mockResolvedValue(validation);
   });
 
@@ -114,12 +116,14 @@ describe('EirReviewValidationService', () => {
     const result = await service.loadPendingHistory({
       documentId: 'document-1',
     });
-    expect(result.snapshot).toEqual({
+    expect(result.snapshot).toMatchObject({
       documentId: 'document-1',
       contentSha256: sha256,
       latestAttemptNumber: 3,
       pageNumbers: [1, 2],
+      reviewRevision: 0,
     });
+    expect(result.snapshot.snapshotHash).toMatch(/^[0-9a-f]{64}$/);
     expect(
       result.attempts[0].ocrResult.records.map((record) => record.page),
     ).toEqual([1, 2]);

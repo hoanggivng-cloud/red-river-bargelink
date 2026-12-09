@@ -40,10 +40,23 @@ export function validateEnvironment(env: Record<string, unknown>) {
     result[key] = value;
   }
   const eirUploadEnabled = booleanSetting('EIR_UPLOAD_ENABLED', false);
+  const eirReviewMutationsEnabled = booleanSetting(
+    'EIR_REVIEW_MUTATIONS_ENABLED',
+    false,
+  );
+  if (
+    eirReviewMutationsEnabled &&
+    env.NODE_ENV !== 'development' &&
+    env.NODE_ENV !== 'test'
+  )
+    throw new Error(
+      'EIR_REVIEW_MUTATIONS_ENABLED is allowed only in development or test.',
+    );
   const eirUploadDevToken = env.EIR_UPLOAD_DEV_TOKEN ?? '';
   if (typeof eirUploadDevToken !== 'string')
     throw new Error('Invalid EIR_UPLOAD_DEV_TOKEN');
   result.EIR_UPLOAD_DEV_TOKEN = eirUploadDevToken;
+  result.EIR_REVIEW_MUTATIONS_ENABLED = eirReviewMutationsEnabled;
   if (eirUploadEnabled) {
     if (env.NODE_ENV !== 'development' && env.NODE_ENV !== 'test')
       throw new Error(
