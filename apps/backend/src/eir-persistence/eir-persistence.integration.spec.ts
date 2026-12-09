@@ -4,9 +4,12 @@ import { join } from 'node:path';
 import { ConfigService } from '@nestjs/config';
 import { DataLabel } from '../generated/prisma/client';
 import type { OcrExtractResponse } from '../integrations/ocr-extraction.client';
+import type { OcrValidationClient } from '../integrations/ocr-validation.client';
 import { PrismaService } from '../prisma/prisma.service';
+import { EirReviewValidationService } from './eir-review-validation.service';
 import { EirPersistenceRepository } from './eir-persistence.repository';
 import { EirPersistenceService } from './eir-persistence.service';
+import type { OcrValidationResponse } from '../integrations/ocr-validation.client';
 
 const databaseUrl = process.env.EIR_PERSISTENCE_TEST_DATABASE_URL;
 const enabled = databaseUrl !== undefined;
@@ -88,6 +91,11 @@ function extraction(bytes: Buffer): OcrExtractResponse {
 describePostgres('EIR persistence PostgreSQL integration', () => {
   let prisma: PrismaService;
   let service: EirPersistenceService;
+  let reviewService: EirReviewValidationService;
+  const validateCandidate = jest.fn<
+    Promise<OcrValidationResponse>,
+    [unknown]
+  >();
   const ownedDocumentIds: string[] = [];
 
   beforeAll(async () => {
@@ -110,6 +118,9 @@ describePostgres('EIR persistence PostgreSQL integration', () => {
         'Refusing EIR integration tests against a non-test database.',
       );
     service = new EirPersistenceService(new EirPersistenceRepository(prisma));
+    reviewService = new EirReviewValidationService(service, {
+      validate: validateCandidate,
+    } as unknown as OcrValidationClient);
   });
 
   afterAll(async () => {
@@ -217,6 +228,96 @@ describePostgres('EIR persistence PostgreSQL integration', () => {
     const missingId = randomUUID();
     await expect(service.readPending(missingId)).resolves.toBeNull();
     await expect(service.readHistory(missingId)).resolves.toEqual([]);
+  });
+
+  it('validates a page candidate from pending history without writing review data', async () => {
+    const bytes = syntheticPng();
+    const ocrResult = extraction(bytes);
+    const created = await service.createPending({
+      file: {
+        buffer: bytes,
+        originalname: 'review-synthetic.png',
+        mimetype: 'image/png',
+      } as Express.Multer.File,
+      ocrResult,
+      dataLabel: DataLabel.synthetic,
+    });
+    ownedDocumentIds.push(created.document.id);
+    validateCandidate.mockResolvedValue({
+      contract_version: '0.3-proposed',
+      validation_errors: [],
+      suggestions: [
+        { field: 'container_number', value: 'ABCD', reason: 'synthetic' },
+      ],
+      review_required: true,
+      review_reasons: ['SYNTHETIC_REVIEW'],
+      can_confirm: true,
+    });
+
+    const result = await reviewService.validateCandidate({
+      documentId: created.document.id,
+      expectedAttemptNumber: 1,
+      expectedContentSha256: created.document.sha256,
+      pageNumber: 2,
+      editedFields: { container_number: 'ABCD' },
+    });
+
+    expect(result.originalRecord.page).toBe(2);
+    expect(result.originalRecord.extracted_fields.container_number).toBeNull();
+    expect(result.candidateFields.container_number).toBe('ABCD');
+    expect(result.validation.can_confirm).toBe(true);
+    expect(result.validation.review_reasons).toEqual(['SYNTHETIC_REVIEW']);
+    const persisted = await service.readHistory(created.document.id);
+    expect(persisted).toHaveLength(1);
+    expect(persisted[0].ocrResult).toEqual(ocrResult);
+    const persistedAttempt = await prisma.banGhiEir.findFirstOrThrow({
+      where: { eirId: created.document.id },
+    });
+    expect(persistedAttempt.confirmedFields).toBeNull();
+    expect(persistedAttempt.confirmedBy).toBeNull();
+    expect(persistedAttempt.confirmedAt).toBeNull();
+    expect(persisted[0].document.status).toBe('pending');
+  });
+
+  it('rejects a review result if a newer attempt is appended during validation', async () => {
+    const bytes = syntheticPng();
+    const ocrResult = extraction(bytes);
+    const created = await service.createPending({
+      file: {
+        buffer: bytes,
+        originalname: 'review-stale-synthetic.png',
+        mimetype: 'image/png',
+      } as Express.Multer.File,
+      ocrResult,
+      dataLabel: DataLabel.synthetic,
+    });
+    ownedDocumentIds.push(created.document.id);
+    validateCandidate.mockImplementationOnce(async () => {
+      await service.appendPendingAttempt(created.document.id, ocrResult);
+      return {
+        contract_version: '0.3-proposed',
+        validation_errors: [],
+        suggestions: [],
+        review_required: false,
+        review_reasons: [],
+        can_confirm: true,
+      };
+    });
+
+    await expect(
+      reviewService.validateCandidate({
+        documentId: created.document.id,
+        expectedAttemptNumber: 1,
+        expectedContentSha256: created.document.sha256,
+        pageNumber: 1,
+        editedFields: { container_number: 'ABCD' },
+      }),
+    ).rejects.toMatchObject({
+      response: { code: 'EIR_REVIEW_SNAPSHOT_STALE' },
+    });
+    const history = await service.readHistory(created.document.id);
+    expect(history.map((attempt) => attempt.attemptNumber)).toEqual([1, 2]);
+    expect(history[0].ocrResult).toEqual(ocrResult);
   });
 
   it('creates separate documents for identical bytes and rolls back invalid shipment references', async () => {
