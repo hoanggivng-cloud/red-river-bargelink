@@ -1,6 +1,31 @@
 import { validateEnvironment } from './environment';
 
 describe('validateEnvironment planning worker gates', () => {
+  it('disables EIR upload by default and requires a dev/test boundary and token to enable it', () => {
+    expect(validateEnvironment({}).EIR_UPLOAD_ENABLED).toBe(false);
+    expect(() =>
+      validateEnvironment({
+        NODE_ENV: 'production',
+        EIR_UPLOAD_ENABLED: true,
+        EIR_UPLOAD_DEV_TOKEN: 'a'.repeat(32),
+      }),
+    ).toThrow(/development or test/);
+    expect(() =>
+      validateEnvironment({
+        NODE_ENV: 'development',
+        EIR_UPLOAD_ENABLED: true,
+        EIR_UPLOAD_DEV_TOKEN: 'short',
+      }),
+    ).toThrow(/at least 32 bytes/);
+    expect(
+      validateEnvironment({
+        NODE_ENV: 'development',
+        EIR_UPLOAD_ENABLED: true,
+        EIR_UPLOAD_DEV_TOKEN: 'local-test-token-'.repeat(3),
+      }).EIR_UPLOAD_ENABLED,
+    ).toBe(true);
+  });
+
   it('uses a separate provisional OCR extraction timeout and validates its bounds', () => {
     expect(validateEnvironment({}).OCR_EXTRACT_TIMEOUT_MS).toBe(30_000);
     expect(

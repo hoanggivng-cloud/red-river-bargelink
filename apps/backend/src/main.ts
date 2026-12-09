@@ -2,14 +2,18 @@ import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import { AppModule } from './app.module';
 import { setupApp } from './setup';
+import { backendListenHost } from './config/listen-host';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   setupApp(app);
   app.enableShutdownHooks();
+  const uploadEnabled = app
+    .get(ConfigService)
+    .getOrThrow<boolean>('EIR_UPLOAD_ENABLED');
   await app.listen(
     app.get(ConfigService).getOrThrow<number>('PORT'),
-    '0.0.0.0',
+    backendListenHost(uploadEnabled),
   );
 }
 void bootstrap();

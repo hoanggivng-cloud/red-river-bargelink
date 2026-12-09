@@ -12,6 +12,7 @@ import { TariffsModule } from './tariffs/tariffs.module';
 import { ShipmentsModule } from './shipments/shipments.module';
 import { ImportsModule } from './imports/imports.module';
 import { IntegrationsModule } from './integrations/integrations.module';
+import { EirUploadModule } from './eir-upload/eir-upload.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { IntegrationsModule } from './integrations/integrations.module';
     ShipmentsModule,
     ImportsModule,
     IntegrationsModule,
+    EirUploadModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: HttpExceptionFilter },

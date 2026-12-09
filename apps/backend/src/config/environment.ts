@@ -39,6 +39,21 @@ export function validateEnvironment(env: Record<string, unknown>) {
       throw new Error(`Invalid ${key}`);
     result[key] = value;
   }
+  const eirUploadEnabled = booleanSetting('EIR_UPLOAD_ENABLED', false);
+  const eirUploadDevToken = env.EIR_UPLOAD_DEV_TOKEN ?? '';
+  if (typeof eirUploadDevToken !== 'string')
+    throw new Error('Invalid EIR_UPLOAD_DEV_TOKEN');
+  result.EIR_UPLOAD_DEV_TOKEN = eirUploadDevToken;
+  if (eirUploadEnabled) {
+    if (env.NODE_ENV !== 'development' && env.NODE_ENV !== 'test')
+      throw new Error(
+        'EIR_UPLOAD_ENABLED is allowed only in development or test.',
+      );
+    if (Buffer.byteLength(eirUploadDevToken, 'utf8') < 32)
+      throw new Error(
+        'EIR_UPLOAD_DEV_TOKEN must contain at least 32 bytes when EIR_UPLOAD_ENABLED=true.',
+      );
+  }
   const ocrExtractTimeoutMs = Number(env.OCR_EXTRACT_TIMEOUT_MS ?? 30_000);
   if (
     !Number.isSafeInteger(ocrExtractTimeoutMs) ||
