@@ -1,4 +1,10 @@
-# UAT — TODO TV4
+# UAT — kế hoạch và trạng thái thực thi
+
+Danh sách test case có mã và traceability nằm trong phần [UAT của BA-TV4](../ba/BA-TV4.md#uat). TC024–TC037 là các case overlay cho [F3 MVP Contract Baseline v1](../ba/f3-mvp-contract-v1.md); toàn bộ đang `NOT_RUN`. Không suy diễn trạng thái PASS từ việc có test tự động của Backend/OCR.
+
+TV4 sở hữu việc chuẩn bị và nghiệm thu UAT; TV5/TV6/TV3 cung cấp môi trường và bằng chứng theo phần việc. Chỉ đổi trạng thái sau khi có execution result và evidence được ghi vào đúng test case.
+
+## Chỉ tiêu mục tiêu
 
 Đây là tiêu chí mục tiêu, chưa phải kết quả PASS:
 - 100% P0 chạy trong demo; khớp tính tay 3 lô, 1–2 chuyến; 0 vi phạm ràng buộc.

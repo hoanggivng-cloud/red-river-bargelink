@@ -428,7 +428,7 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Trạng thái: `DRAFT; PENDING_APPROVAL`
 - Kích hoạt: Tệp EIR đã tải lên thành công.
 - Input: Tệp đã nhận và file_id.
-- Kiểm tra/xử lý: OCR trả extracted_fields: container_number, size_type_code, teu, issuer_code, transaction_type, event_time_utc, event_time_raw, vehicle_mode; confidence_by_field; mọi bản ghi trả về ở trạng thái pending (OCR chỉ đề xuất). Contract OCR v0.2 chưa được TV5 duyệt.
+- Kiểm tra/xử lý: OCR trả extracted_fields: container_number, size_type_code, teu, issuer_code, transaction_type, event_time_utc, event_time_raw, vehicle_mode; confidence_by_field; mọi bản ghi trả về ở trạng thái pending (OCR chỉ đề xuất). Ghi chú nguồn: bản nháp SRS tham chiếu OCR v0.2 chưa được TV5 duyệt; baseline triển khai hiện tại được ghi tại F3 MVP overlay bên dưới.
 - Output: Bản ghi đề xuất với điểm tin cậy từng trường.
 - Lỗi: Engine OCR không khả dụng (503) → báo lỗi, không trả kết quả giả.
 - Tiêu chí đạt: Mỗi bản ghi trả về có status = pending và đủ các trường nêu trên (có thể null).
@@ -518,6 +518,24 @@ Mỗi FR của F1–F7 nêu đủ: điều kiện kích hoạt, input, kiểm tr
 - Tiêu chí đạt: Tải lại cùng một tệp không tạo thêm phiếu mới; lịch sử các lần OCR còn truy xuất được.
 - Nguồn: DB (phieu_eir, ban_ghi_eir), OCR
 - UC: UC-03
+
+#### F3 MVP baseline overlay — TV5, 2026-12-10
+
+Tham chiếu [F3 — OCR/EIR MVP Contract Baseline v1](f3-mvp-contract-v1.md), trạng thái `MVP_BASELINE_DECIDED_BY_TV5`. Đây là baseline triển khai do TV5 quyết định, **không** thay trạng thái DRAFT/TBD_CONTRACT/PENDING_APPROVAL của SRS và không phải phê duyệt TV4/team. Nội dung FR phía trên được giữ làm lịch sử yêu cầu gốc; bảng dưới ghi rõ phần áp dụng cho local MVP và giới hạn chưa triển khai.
+
+| FR | Baseline MVP do TV5 quyết định | Tiêu chí chấp nhận bổ sung / giới hạn |
+|---|---|---|
+| FR-F3-01 | Một file upload gắn với một `PhieuEir.id`; chỉ dùng trong local demo cô lập/controlled testing. `POST /api/v1/eirs/extract` hiện disabled by default và dev token chỉ là isolation guard. | File hợp lệ được nhận theo giới hạn gốc; mutation không được public unauthenticated. Hiện route trích xuất chưa persist tự động. |
+| FR-F3-02 | NestJS dùng OCR baseline `0.3-proposed` đã tích hợp; mọi extraction record vẫn `pending`. Giữ `file_id`, pages, fields, lỗi, suggestions, review metadata và OCR provenance. | Dòng “contract v0.2 chưa được TV5 duyệt” ở FR gốc là lịch sử; `0.3-proposed` là lựa chọn baseline của TV5, không phải phê duyệt TV3. Xem OQ-12. |
+| FR-F3-03 | Frontend có thể preview file được chọn trong upload session hiện tại. Raw bytes không lưu lâu dài; không có public download; khi session kết thúc không đảm bảo re-display source document. `storageKey` chỉ có giá trị khi object storage thật được ghi. | Đạt trong MVP nếu preview được file local trong session; sau session không yêu cầu tải lại bản gốc. Không tạo storage path giả. Đây là giới hạn đã biết, không phải lỗi OCR. |
+| FR-F3-04 | Confirm ở cấp document. Backend revalidates mọi page record bắt buộc ngay trước confirm; chặn nếu có blocking error, bất kỳ record nào `can_confirm=false`, thiếu `event_time_confirmed` theo contract hoặc có ambiguity nhiều container. | Không có partial page confirmation. Candidate validation thành công không tự đổi trạng thái. Ambiguity multi-container chưa có tín hiệu chuyên biệt trong `0.3-proposed`; phải fail closed cho tới khi TV3 định nghĩa. |
+| FR-F3-05 | OCR suggestion luôn advisory. Người dùng chọn tường minh; suggestion mơ hồ cần rà tay. Original extracted value không bị ghi đè khi áp dụng candidate. | UAT xác nhận dữ liệu OCR gốc vẫn nguyên sau khi chọn/không chọn suggestion. Không tự động chọn một suggestion. |
+| FR-F3-06 | Lifecycle MVP dùng `pending -> confirmed` hoặc `pending -> rejected`; `confirmed`/`rejected` là terminal. Confirm chỉ sau validation hiện hành và mọi điều kiện ở D04. Reject cần `reason` không rỗng sau trim và có giới hạn độ dài hữu hạn; con số cụ thể chờ chốt trong API contract. | Không reopen hoặc transition ngược; transition stale/không hỗ trợ bị từ chối. Lưu original, candidate, validation, confirmed fields và review/audit riêng. Local MVP không tạo reviewer identity. Chưa có public confirm/reject route. |
+| FR-F3-07 | Giữ BR-13: không log/trả biển số, tên khách hàng hoặc tên tài xế. Không lưu raw document bytes trong Backend DB. | Test dùng fixture synthetic; không đưa nội dung nhạy cảm vào response, log hoặc audit context. |
+| FR-F3-08 | Dùng error/timeout mapping của OCR adapters hiện hữu, không trả kết quả giả. Không tự retry extraction/validation. | Giới hạn timeout hiện tại là operational config của TV5, không phải nghiệm thu ≤5 giây trên dữ liệu thật; mọi UAT dưới đây vẫn NOT_RUN. |
+| FR-F3-09 | Một file identity là một `PhieuEir`; mỗi explicit upload giống byte vẫn có thể tạo document UUID riêng. SHA-256 không unique; không deduplicate âm thầm và không tuyên bố exactly-once. OCR attempts và review revisions tách biệt, audit append-only. | Cố ý override phần idempotency theo `content_sha256` trong **bản nháp** FR-F3-09/UC-03 E7. Giữ nguyên yêu cầu gốc để truy vết; không thêm unique constraint SHA. `shipmentId` tùy chọn, do người dùng chọn, FK được kiểm tra; không auto-match/update shipment. |
+
+Các quyết định này chỉ áp dụng cho MVP local/demo và controlled test. Production auth/authorization, raw storage/retention, review ownership và truy cập chứng từ tiếp tục cần phê duyệt riêng.
 
 ---
 
@@ -1260,7 +1278,7 @@ Planning GET đã có code; public Planning POST vẫn đề xuất. Tên endpoi
 | POST /api/v1/imports/excel | Nhập Excel (dryRun tùy chọn) | XLS | Đề xuất TV5, chưa được Technical Lead duyệt |
 | GET /api/v1/plans, /plans/:id, /plans/:id/allocations | Đọc kế hoạch và phân bổ | PLAN | Đề xuất; chỉ đọc |
 | POST /lo-hang/import, /hoa-von, /ke-hoach, /what-if, /eir/upload, GET /ke-hoach/:id, /ke-hoach/:id/so-sanh, PUT /eir/:id/xac-nhan | Danh sách TODO của TV5 | ARCH | Dự kiến; tên chưa thống nhất với hai dòng trên (OQ-09) |
-| Dịch vụ OCR: GET /health, POST /v1/extract, /v1/validate, /v1/travel-times | OCR, kiểm tra, thời gian vận chuyển | OCR | v0.2-proposed, chờ TV5 duyệt |
+| Dịch vụ OCR: GET /health, POST /v1/extract, /v1/validate, /v1/travel-times | OCR, kiểm tra, thời gian vận chuyển | OCR | Nguồn BA cũ ghi v0.2-proposed; baseline MVP TV5 dùng v0.3-proposed, còn chờ phê duyệt chính thức TV3/TV4 (xem F3 MVP overlay) |
 | Optimizer: route F4/F5 | Hòa vốn, kế hoạch | OPT, DEC | F5: `POST /internal/v1/f5/solve` (ACCEPTED_BY_TV5, chờ xác minh tích hợp, OQ-11); F4: `POST /v1/breakeven` (nhánh `feature/optimizer-f4`) |
 
 ---
@@ -1275,7 +1293,7 @@ Tiêu chí dưới đây là **điều kiện cấp chức năng**, rút từ m�
 |---|---|---|---|---|
 | F1 | P0 | Bản ghi hợp lệ được lưu; bản ghi sai hoặc thiếu nhãn/nguồn bị từ chối đúng trường; không tuyến nào hiển thị VERIFIED khi chưa có quyết định được duyệt; tuyến KNOWN_PROHIBITION luôn có cảnh báo | FR-F1-01…06, FR-F1-08 | FR-F1-07 NOT_PROVIDED (chưa nghiệm thu); FR-F1-04 PENDING_APPROVAL |
 | F2 | P0 | Form và Excel đều tạo được lô hợp lệ; dry-run không ghi dữ liệu; lỗi báo theo từng ô; xung đột → rollback toàn bộ; số âm/không nguyên bị từ chối | FR-F2-01, FR-F2-04…09 | D5 (FR-F2-02), D14 (FR-F2-09) PENDING_APPROVAL |
-| F3 | P0 | Số container sai ISO 6346 không thể ở trạng thái confirmed; bản ghi confirmed lưu cả giá trị trích xuất và đã xác nhận; OCR lỗi → báo lỗi, không trả kết quả giả; độ đúng ≥95% là TARGET | FR-F3-02, FR-F3-04, FR-F3-06, FR-F3-08; NFR-02, NFR-03 | Contract OCR chờ TV5; phiếu EIR chỉ là mẫu mô phỏng (OQ-13) |
+| F3 | P0 | Số container sai ISO 6346 hoặc bất kỳ page record nào có lỗi chặn không thể confirm; confirm document-level lưu riêng OCR evidence và confirmed fields; OCR lỗi → báo lỗi, không trả kết quả giả; độ đúng ≥95% vẫn là TARGET | FR-F3-02, FR-F3-04, FR-F3-06, FR-F3-08; NFR-02, NFR-03; [F3 MVP baseline](f3-mvp-contract-v1.md) | TV5 chọn OCR `0.3-proposed` làm baseline triển khai nhưng chưa có phê duyệt TV3/TV4; phiếu thật chưa có (OQ-13); TC024–TC037 NOT_RUN |
 | F4 | P0 | Kết quả khớp tính tay trên 3 lô trong sai số đã thỏa thuận; optimizer lỗi/timeout → không hiển thị số giả | FR-F4-01; NFR-04 | Công thức đã có trong code, chờ nghiệm thu (OQ-06) |
 | F5 | P0 | 0 vi phạm R1–R7 theo validator độc lập; phương án cố tình sai bị validator bắt; β ngoài [0,1] bị từ chối; cùng đầu vào và seed cho cùng kết quả; ≤120 lô ≤60 giây là TARGET | FR-F5-01, FR-F5-08, FR-F5-10; NFR-01, NFR-04, NFR-07 | Contract F5 HTTP v1 ACCEPTED_BY_TV5 nhưng chờ xác minh tích hợp (OQ-11); D6, D12 PENDING_APPROVAL |
 | F6 | P0 | Danh sách/chi tiết kế hoạch hiển thị đúng; ID sai định dạng → 400, không tồn tại → 404; kết quả chưa qua validator không hiển thị như hợp lệ; tuyến chưa VERIFIED có cảnh báo | FR-F6-01, FR-F6-03, FR-F6-06 | API đọc chỉ là đề xuất (OQ-09) |
@@ -1312,12 +1330,12 @@ Tiêu chí dưới đây là **điều kiện cấp chức năng**, rút từ m�
 | OQ-09 | Tên route/endpoint chưa thống nhất giữa các tài liệu: architecture.md (/lo-hang/import, /hoa-von, /ke-hoach, /what-if) với excel-import-v1 (/api/v1/imports/excel) và planning-read-api-v1 (/api/v1/plans). | TBD_CONTRACT | TV5, TV1 | Thống nhất danh sách endpoint trước khi viết test API. |
 | OQ-10 | Enum mùa không thống nhất: DB design dùng dry/wet/all_year; D4 dùng DRY/FLOOD. | TBD_CONTRACT | TV2, TV5 | Thống nhất enum và ranh giới mùa. |
 | OQ-11 | Hợp đồng optimizer F5: `docs/api/f5-http-integration-contract-v1.md` ghi «TV5 BASELINE v1 — ACCEPTED_BY_TV5; Optimizer compatibility: PENDING_INTEGRATION_VERIFICATION»; service Python `planning-optimizer-http.v1` (input `f5-offline.1`) chỉ chạy kịch bản synthetic BASE đã duyệt, chưa có mTLS/auth, chưa production-ready (`services/optimizer/F5_HTTP_SERVICE_V1.md`). `optimizer-contract.md` vẫn ghi DRAFT v0.1 cho phần F5 và `milp-spec.md` ghi «Chưa triển khai solver» — lệch với code. | PENDING_APPROVAL | TV1, TV5 | Đồng bộ các tài liệu contract; chốt hủy/thử lại/state transition (OQ-18). |
-| OQ-12 | Contract OCR v0.2-proposed chờ TV5 duyệt; timeout /v1/extract và giới hạn đồng thời chưa chốt; ≤5 giây/phiếu chưa đạt với scan/ảnh (benchmark p95 59–122 giây, tối đa 671 giây). | PENDING_APPROVAL | TV3, TV5, TV1 | Chốt ngân sách chờ; đo lại. |
+| OQ-12 | Lịch sử yêu cầu gốc tham chiếu OCR v0.2-proposed. Baseline NestJS MVP hiện dùng v0.3-proposed theo quyết định TV5 ngày 10/12/2026; chưa phải phê duyệt chính thức TV3/TV4. Timeout `/v1/extract`, giới hạn đồng thời và mục tiêu ≤5 giây/phiếu vẫn cần nghiệm thu riêng. | RESOLVED_FOR_TV5_MVP_BASELINE; PENDING_APPROVAL (formal TV3/TV4 contract and performance) | TV3, TV4, TV5 | Đối chiếu schema Python/Frontend với baseline `docs/ba/f3-mvp-contract-v1.md`; chốt phê duyệt version, timeout/SLO và đo lại. |
 | OQ-13 | Chưa có phiếu EIR thật; toàn bộ là mẫu mô phỏng (phương án B). Độ chính xác đo trên phiếu mô phỏng không suy ra phiếu thật. | NOT_PROVIDED | TV2, TV3 | Cung cấp phiếu thật (đã ẩn danh) nếu có. |
 | OQ-14 | Hệ số CO₂e, phạm vi phát thải, phương pháp (GLEC v3.0 / ISO 14083 dự kiến). | NOT_PROVIDED | TV1, TV2 | Cung cấp nguồn hệ số. |
 | OQ-15 | Chính sách định tuyến Q1–Q7/P1–P6: nội dung ở [decision-register.md](#decisions), **tất cả 13 mục PENDING_APPROVAL**. Kết quả tuyến mới nhất (`data/research/identity-routing-v1-2026-11-22`): 16/16 tuyến tính SUCCESS; so với baseline cũ **13/16 tuyến đổi khoảng cách, 3 không đổi** (KCN004/007/008 → PORT001_GATE); theo `truck_access_status`: 14 UNVERIFIED + 2 KNOWN_PROHIBITION (KCN004 và KCN005 → ICD001_GATE, mỗi tuyến 13 cạnh access=no); sau khi loại cạnh no/private: 16 UNVERIFIED; `verification_status` = PENDING 16/16, 0 VERIFIED, `logistics_ready` = false. | PENDING_APPROVAL | TV1, TV2 | Chốt chính sách và quy trình xác minh tuyến; không tự đổi trạng thái tuyến. |
 | OQ-16 | Bộ `TV1_BASE_CONTROL_APPROVED_20261124` (thư mục `data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/`, nhánh `main`): `decision.json` ghi **APPROVED_RESEARCH_ONLY** (24/11/2026, phạm vi so sánh chi phí–rủi ro–phát thải synthetic, không vận hành); 16 lô = 25 container = 38 TEU, 2 chuyến synthetic SYN_J1/J2 (48 TEU/chuyến). Đã chạy solver: `services/optimizer/evidence/base-control-milp-v1.json` (04/12/2026) **OPTIMAL**, 0 vi phạm, 9 lô xe thẳng + 7 lô đa phương thức (SYN_J1 11 TEU, SYN_J2 4 TEU), tổng 152.556.800 VND, 3.000 kgCO₂e, seed 20261124, SCIP 10.0.0; `base-control-http-v1.json` (05/12/2026) qua HTTP: 200, OPTIMAL, cùng tổng. Vẫn `logistics_ready` = false (`manifest.json`, `validation.json`, `verification.json`): giá xe/ICD là giả định, 32 giá ROAD_PRICE MISSING, MSC là giá có điều kiện (theo `report.md` cùng thư mục), lịch/cut-off/risk/CO₂ là synthetic. Phê duyệt này **không** phải phê duyệt vận hành. | PENDING_APPROVAL (dữ liệu vận hành); APPROVED_RESEARCH_ONLY (BASE, theo `decision.json`) | TV2, TV1 | Báo giá đúng OD, lịch hiện hành, số đo risk/CO₂ trước khi dùng cho vận hành. |
-| OQ-17 | Quyền và vai trò: backlog liệt kê vai trò quản trị, ICD/sà lan, cán bộ what-if nhưng F14 phân quyền chỉ «Có thể có»; chưa rõ MVP có đăng nhập hay không và ai được sửa danh mục. | PENDING_APPROVAL | Cả nhóm | Chốt phạm vi MVP về vai trò. |
+| OQ-17 | Câu hỏi gốc về đăng nhập, quyền quản trị/danh mục và role production được giữ để truy vết. Theo baseline TV5 ngày 10/12/2026, F3 MVP chỉ chạy local demo cô lập/controlled testing, không có public unauthenticated EIR mutation APIs, không giả lập reviewer identity hoặc production roles. | RESOLVED_FOR_LOCAL_F3_MVP; PENDING_APPROVAL (production auth/authorization, user roles, ownership and catalog permissions) | Cả nhóm; TV4/TV5 | Dùng `docs/ba/f3-mvp-contract-v1.md` cho ranh giới local. Trước production phải chốt login, role matrix, ownership/access và quyền sửa danh mục. |
 | OQ-18 | Chạy lại, hủy, thử lại và chống submit trùng cho F5 chưa được định nghĩa. | PENDING_APPROVAL | TV1, TV5 | Định nghĩa vòng đời kế hoạch. |
 | OQ-19 | Báo cáo kiểm tra nền tảng ghi backend npm audit còn 25 cảnh báo (4 mức high); khi bỏ gói dev còn 6 cảnh báo, trong đó 4 high; chưa được coi là PASS. | PENDING_APPROVAL | TV1, TV5 | Rà bản vá trước khi phát hành. |
 | OQ-20 | Chỉ tiêu chưa nghiệm thu: ≤120 lô/≤60 giây (có số đo synthetic, xem NFR-01), OCR ≤5 giây/phiếu, đúng số container ≥95% trên ≥100 phiếu, khớp tính tay 3 lô; tất cả vẫn là TARGET. | TARGET | TV1, TV3 | Đo trọn luồng và ghi cấu hình máy, tập test. |
@@ -1545,6 +1563,8 @@ Ghi chú: báo cáo bàn giao của TV4 nhắc «UC04–UC05 / Workflow EIR», n
 - E6. Cảnh báo VEHICLE_UNKNOWN: không chặn, người dùng quyết định.
 - E7. Tải lại tệp đã có: nhận biết trùng theo nội dung.
 - E8. EIR cần xác nhận nhưng người dùng chưa xác nhận: bản ghi giữ pending và không vào thống kê.
+
+**Overlay UC-03 theo F3 MVP baseline TV5:** Mỗi file là một `PhieuEir` document; “mỗi trang một bản ghi” ở A2 được hiểu là OCR page records trong cùng document, không phải tự tạo business documents theo page. Confirm/reject ở cấp document; không partial confirm, mọi page bắt buộc phải đạt điều kiện; ambiguity nhiều container chặn confirm. Các trạng thái cuối MVP là `confirmed` hoặc `rejected`, không reopen. Raw file chỉ preview trong upload session, không có bảo đảm hiển thị lại sau session. Nội dung UC gốc phía trên được giữ nguyên làm lịch sử; xem [contract baseline](f3-mvp-contract-v1.md).
 
 
 ##### UC-04 — Tính hòa vốn xe tải – sà lan
@@ -3304,9 +3324,9 @@ TV4 chịu trách nhiệm đặc tả và chuẩn bị tiêu chí kiểm thử; 
 
 <a id="uat"></a>
 
-## 10. UAT — 23 test case nguồn
+## 10. UAT — 23 test case nguồn và F3 MVP overlay
 
-Bảo toàn nội dung và trạng thái từ CSV gốc. TC023 là kiểm tra phạm vi F15, không thực hiện tích hợp ePort; NOT_RUN là trạng thái bản ghi nguồn, không phải một UAT bắt buộc cho MVP. TC022 chỉ áp dụng khi F14 được duyệt. Tất cả actual_result/evidence còn trống. Tiền điều kiện và kết quả mong đợi tổng quát còn cần tách ca dữ liệu cụ thể trước khi nghiệm thu từng FR.
+Bảo toàn 23 test case nguồn và trạng thái từ CSV gốc. TC023 là kiểm tra phạm vi F15, không thực hiện tích hợp ePort; NOT_RUN là trạng thái bản ghi nguồn, không phải một UAT bắt buộc cho MVP. TC022 chỉ áp dụng khi F14 được duyệt. Bổ sung TC024–TC037 làm overlay kiểm thử cho [F3 MVP baseline TV5](f3-mvp-contract-v1.md); cả 14 ca đều `NOT_RUN`, chưa có actual result/evidence. Không tuyên bố UAT PASS. Tiền điều kiện và kết quả mong đợi tổng quát còn cần TV4 tách ca dữ liệu trước khi nghiệm thu.
 
 | test_case_id | requirement_id | test_scenario | preconditions | test_steps | expected_result | priority | test_data_type | execution_status | actual_result | evidence | notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -3334,6 +3354,27 @@ Bảo toàn nội dung và trạng thái từ CSV gốc. TC023 là kiểm tra ph
 | TC022 | F14 | Kiểm tra phân quyền người dùng | Chức năng phân quyền được triển khai và có tài khoản thử nghiệm | Đăng nhập bằng các vai trò khác nhau; thử truy cập chức năng | Hệ thống giới hạn quyền theo cấu hình đã được phê duyệt | OPTIONAL | SYNTHETIC | NOT_RUN | — | — | F14 là chức năng tùy chọn |
 | TC023 | F15 | Kiểm tra tích hợp trực tiếp ePort | Không thuộc phạm vi hiện tại | Đối chiếu phạm vi dự án và danh sách chức năng | Ghi nhận F15 ngoài phạm vi; không đánh giá là lỗi UAT của MVP | OUT_OF_SCOPE | SYNTHETIC | NOT_RUN | — | — | Không thực hiện kiểm thử tích hợp |
 
+### F3 MVP baseline cases — TV5 overlay
+
+Các case dưới đây kiểm tra hành vi đích theo contract TV5, không chứng minh tính năng đã triển khai. Case confirm/reject chỉ có thể chạy sau khi F3.6B có implementation và boundary local-only được cưỡng chế.
+
+| test_case_id | requirement_id | test_scenario | preconditions | test_steps | expected_result | priority | test_data_type | execution_status | actual_result | evidence | notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TC024 | FR-F3-01 | Tải EIR hợp lệ trong local demo | Backend/OCR local test được bật bằng cấu hình cô lập; synthetic PDF/JPEG/PNG hợp lệ | Upload một file | File được kiểm tra, OCR trả kết quả; khi persistence path được dùng, đúng một `PhieuEir.id` đại diện file | P0 | SYNTHETIC | NOT_RUN | — | — | Route hiện tại disabled by default và extraction chưa tự persist |
+| TC025 | FR-F3-01 | Từ chối file sai loại hoặc vượt giới hạn | Local upload boundary sẵn sàng; synthetic invalid/oversized files | Gửi file sai signature/type và file vượt giới hạn | Backend từ chối với lỗi phù hợp, không gọi OCR hoặc tạo EIR record | P0 | SYNTHETIC | NOT_RUN | — | — | Dùng giới hạn FR-F3-01 hiện có; không dùng tài liệu thật |
+| TC026 | FR-F3-02 | Giữ nguyên provenance OCR nhiều trang | Synthetic EIR có nhiều trang | Upload/extract và đọc kết quả | Tất cả page records, page number, fields, confidence, lỗi, suggestions và review metadata được giữ đúng thứ tự | P0 | SYNTHETIC | NOT_RUN | — | — | Một document; không tách file thành documents theo trang |
+| TC027 | FR-F3-05, FR-F3-06 | Sửa candidate không ghi đè OCR gốc | Pending document có OCR evidence | Sửa một field trong candidate, không áp suggestion tự động | Candidate đổi theo thao tác tường minh; OCR evidence giữ nguyên | P0 | SYNTHETIC | NOT_RUN | — | — | Review revision khác OCR attempt |
+| TC028 | FR-F3-04, FR-F3-06 | Validation hợp lệ trả metadata nhưng chưa confirm | Tất cả page records có candidate hợp lệ và event time được người dùng rà theo contract | Revalidate candidate | Lỗi, suggestions, review flags và `can_confirm` được trả; status vẫn `pending` trước thao tác confirm riêng | P0 | SYNTHETIC | NOT_RUN | — | — | `can_confirm=true` không tự xác nhận |
+| TC029 | FR-F3-04, FR-F3-06 | Blocking error ngăn confirm | Candidate có blocking validation error hoặc record trả `can_confirm=false` | Gửi yêu cầu confirm | Backend từ chối; không page nào/document nào chuyển confirmed; không ghi confirmed fields một phần | P0 | SYNTHETIC | NOT_RUN | — | — | Bao gồm sai ISO 6346 và lỗi chặn contract |
+| TC030 | FR-F3-06 | Xác nhận document hợp lệ | Pending document; mọi page record hợp lệ; expected attempt/revision hiện hành | Gửi confirm tường minh | Một transaction xác nhận toàn document, giữ riêng original OCR và confirmed fields, tạo audit event | P0 | SYNTHETIC | NOT_RUN | — | — | Chỉ sau khi F3.6B implementation tồn tại |
+| TC031 | FR-F3-06 | Multi-page confirmation là all-or-nothing | Pending document nhiều trang, một page có lỗi/ambiguity trong vòng thử đầu | Gửi confirm; sau đó sửa candidate và thử lại với snapshot hiện hành | Lần đầu không xác nhận trang nào; chỉ lần sau khi mọi required page hợp lệ mới confirm toàn document | P0 | SYNTHETIC | NOT_RUN | — | — | Không partial page confirmation; ambiguity nhiều container chặn |
+| TC032 | FR-F3-06 | Từ chối cần reason hợp lệ | Pending document; reason rỗng, whitespace-only, vượt giới hạn đã chốt và reason hợp lệ | Gửi các lệnh reject tương ứng | Reason không hợp lệ bị từ chối; reason hợp lệ tạo trạng thái `rejected` và audit event; original OCR không đổi | P0 | SYNTHETIC | NOT_RUN | — | — | Giới hạn cụ thể phải được chốt trong API contract trước khi chạy case |
+| TC033 | FR-F3-06 | Stale attempt/revision bị conflict | Review snapshot cũ; có attempt hoặc review revision mới hơn | Gửi confirm/reject bằng expected attempt/revision cũ | Trả conflict; không đổi trạng thái, confirmed fields hoặc audit decision result | P0 | SYNTHETIC | NOT_RUN | — | — | Không tự retry mutation |
+| TC034 | FR-F3-09 | Hai upload tường minh cùng SHA-256 | Synthetic file bytes giống nhau; hai thao tác upload riêng | Upload mỗi lần như một thao tác tường minh | Hai document UUID riêng; không deduplicate hoặc sửa document thứ nhất | P0 | SYNTHETIC | NOT_RUN | — | — | Không khẳng định exactly-once semantics cho request retry |
+| TC035 | FR-F3-02, FR-F3-06, FR-F3-09 | OCR evidence bất biến sau review | Pending OCR document có nhiều page records | Validate candidate, rồi confirm hoặc reject ở môi trường test | Original OCR JSONB/attempt giữ nguyên; review, validation, confirmed fields và audit nằm riêng | P0 | SYNTHETIC | NOT_RUN | — | — | Cần schema audit/revision khi F3.6B được duyệt |
+| TC036 | FR-F3-01, FR-F3-06 | Từ chối mutation ngoài boundary local | Backend chạy cấu hình mặc định hoặc local guard không nhận token hợp lệ | Thử upload; thử confirm/reject không có route/token hợp lệ | Upload bị disabled/unauthorized; không public unauthenticated mutation API; không tạo EIR mutation | P0 | SYNTHETIC | NOT_RUN | — | — | Dev token không phải user identity hoặc authorization |
+| TC037 | FR-F3-06, BR-05 | Chỉ confirmed data được dùng downstream | Bộ dữ liệu test có confirmed, pending và rejected EIR | Chạy consumer F10/downstream khi chức năng đó được triển khai | Chỉ confirmed EIR được sử dụng; pending/rejected bị loại; không sửa Shipment/Planning tự động | P0 | SYNTHETIC | NOT_RUN | — | — | F10 chưa phải scope của test Backend này |
+
 
 <a id="rtm"></a>
 
@@ -3345,7 +3386,7 @@ Bảng cấp F kế thừa liên kết test nguồn và sửa mã UC theo SRS. C
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Quản lý danh mục logistics | P0 | UC-01 | TC001 | #srs | PROPOSED | NOT_RUN | Cần đối chiếu danh mục và quyền thao tác với contract |
 | F2 | Nhập và quản lý thông tin lô hàng | P0 | UC-02 | TC002; TC003; TC004 | #srs | SOURCE_BASED | NOT_RUN | Cần xác nhận trường bắt buộc và cấu trúc Excel |
-| F3 | Số hóa phiếu EIR bằng OCR | P0 | UC-03 | TC005; TC006; TC007 | #srs | SOURCE_BASED | NOT_RUN | Người dùng cần kiểm tra chỉnh sửa và xác nhận kết quả OCR |
+| F3 | Số hóa phiếu EIR bằng OCR | P0 | UC-03 | TC005; TC006; TC007; TC024–TC037 | #srs | SOURCE_BASED + TV5_MVP_BASELINE | NOT_RUN | 23 test case gốc được giữ; TV5 overlay provisional, UAT chưa chạy; xem `docs/ba/f3-mvp-contract-v1.md` |
 | F4 | Tính nhanh điểm hòa vốn | P0 | UC-04 | TC008; TC009 | #srs | PENDING_APPROVAL | NOT_RUN | Chờ xác nhận công thức và tham số tính toán |
 | F5 | Lập kế hoạch phân bổ container theo tuần | P0 | UC-05 | TC010; TC011 | #srs | PENDING_APPROVAL | NOT_RUN | Chờ xác nhận contract và quy tắc lập kế hoạch R1-R7 |
 | F6 | Hiển thị kết quả phân bổ và tuyến đường | P0 | UC-06 | TC012; TC013 | #srs | PENDING_APPROVAL | NOT_RUN | Không xem tuyến PENDING là VERIFIED; duration_h hiện chưa có dữ liệu xác nhận |
