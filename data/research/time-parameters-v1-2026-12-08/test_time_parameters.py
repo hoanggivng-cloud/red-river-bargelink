@@ -215,7 +215,9 @@ def check_provenance(rows, root=ROOT):
             if r["source_url"] and not r["source_url"].startswith("https://"):
                 out.append(f"PROVENANCE: {pid} source_url is not https")
             ev = root / r["evidence_file"] if r["evidence_file"] else None
-            if ev is None or not ev.is_file():
+            if ev is not None and not ev.is_file() and B.local_only(r["evidence_file"]):
+                pass                                   # git-ignored full text (DATA-19F); hash kept in the register
+            elif ev is None or not ev.is_file():
                 out.append(f"PROVENANCE: {pid} evidence file missing: {r['evidence_file']!r}")
             elif B.sha256_file(ev) != r["evidence_sha256"]:
                 out.append(f"PROVENANCE: {pid} evidence sha256 does not match the file")
@@ -405,6 +407,8 @@ def check_register(reg, rows):
         if not r["evidence_file"]:
             continue
         ev = ROOT / r["evidence_file"]
+        if not ev.is_file() and B.local_only(r["evidence_file"]):
+            continue                                   # git-ignored full text (DATA-19F): checked where it exists
         if not ev.is_file():
             out.append(f"REG_FILE: {eid} evidence file missing {r['evidence_file']!r}")
             continue
@@ -416,16 +420,21 @@ def check_register(reg, rows):
                 out.append(f"REG_FILE: {eid} original_sha256 mismatch")
         elif ev.suffix in (".gz", ".pdf"):
             out.append(f"REG_FILE: {eid} original_sha256 required for {ev.suffix}")
-        side = None
+        side, side_absent = None, False
         if r["text_sidecar"]:
             side = ROOT / r["text_sidecar"]
-            if not side.is_file() or B.sha256_file(side) != r["text_sidecar_sha256"]:
+            side_absent = not side.is_file() and B.local_only(r["text_sidecar"])
+            if not side_absent and (not side.is_file() or B.sha256_file(side) != r["text_sidecar_sha256"]):
                 out.append(f"REG_FILE: {eid} text sidecar missing or sha256 mismatch")
         for item in filter(None, r["supporting_files"].split(";")):
             path, _, digest = item.partition("#")
+            if not (ROOT / path).is_file() and B.local_only(path):
+                continue
             if not (ROOT / path).is_file() or B.sha256_file(ROOT / path) != digest:
                 out.append(f"REG_FILE: {eid} supporting file missing or sha256 mismatch: {path}")
-        if r["quote_check"].startswith("PASS"):
+        if side_absent:
+            pass                                       # quote is checked against the sidecar where it exists
+        elif r["quote_check"].startswith("PASS"):
             src = side if side is not None and side.is_file() else ev
             if B.norm_text(r["quote"]) not in B.norm_text(B.evidence_text(src)):
                 out.append(f"REG_QUOTE: {eid} quote not found in the archived text")
@@ -527,7 +536,10 @@ class RealDataTests(unittest.TestCase):
         self.assertIs(m["logistics_ready"], False)
         self.assertEqual(m["package_status"], "CANDIDATE_PENDING_REVIEW")
         self.assertEqual(m["real_verified_values"], sum(r["data_status"] == "REAL_VERIFIED" for r in self.rows))
-        self.assertEqual(m["mc_contract"]["status"], "UNMERGED_TV1_WORKTREE_UNCOMMITTED")
+        self.assertEqual(m["mc_contract"]["status"], "COMMITTED_AND_PUSHED_ON_FEATURE_BRANCH_NOT_MERGED_TO_MAIN")
+        self.assertIs(m["mc_contract"]["git_state_2026_12_10"]["merged_to_origin_main"], False)
+        self.assertIs(m["operational_mc_ready"], False)
+        self.assertTrue((ROOT / m["tv1_handoff"]).is_file())
         self.assertEqual(set(m["mc_contract"]["valid_season_labels_in_tv1_contract"]), TV1_SEASONS)
         self.assertIn("PENDING_APPROVAL", m["mc_contract"]["season_labels_status"])
         self.assertTrue(all(r["season"] in ("", "UNSPECIFIED") for r in self.rows), "no row may take a season label before approval")
@@ -802,15 +814,17 @@ class RegisterCheckersFireTests(unittest.TestCase):
 
     def test_register_defects_are_detected(self):
         hict, bcp = "EV19B_HICT_RECEIVING_2023", "EV19B_BCP_SEASON_NEWS"
+        qd = "EV19B_SEASON_FLOOD_QD1936"        # tracked in Git, so byte checks run in a clean checkout too
         extract_ref, snippet = "EV19B_DDDN_HP_INLAND_WAIT_12_20H", "EV19B_FB_ICDTCQV_TRANSIT_9_10H"
         no_refs = [r for r in self.rows if not r["parameter_id"].startswith("DATA19-T05.ref.")]
         cites_unused = copy.deepcopy(self.rows)
         cites_unused[0]["source_ref"] += " evidence_register.csv#" + snippet
         cases = [
-            ("REG_FILE", self.reg_mut(hict, evidence_sha256="0" * 64), self.rows),
+            ("REG_FILE", self.reg_mut(qd, evidence_sha256="0" * 64), self.rows),
             ("REG_FILE", self.reg_mut(hict, evidence_file="data/research/time-parameters-v1-2026-12-08/evidence/missing.pdf"), self.rows),
-            ("REG_FILE", self.reg_mut(hict, original_sha256="0" * 64), self.rows),
-            ("REG_FILE", self.reg_mut(hict, text_sidecar="data/research/time-parameters-v1-2026-12-08/evidence/missing.txt", text_sidecar_sha256="0" * 64), self.rows),
+            ("REG_FILE", self.reg_mut(qd, original_sha256="0" * 64), self.rows),
+            ("REG_FILE", self.reg_mut(qd, text_sidecar="data/research/time-parameters-v1-2026-12-08/evidence/missing.txt", text_sidecar_sha256="0" * 64), self.rows),
+            ("REG_FILE", self.reg_mut(qd, supporting_files="data/research/time-parameters-v1-2026-12-08/evidence/missing.pdf#" + "0" * 64), self.rows),
             ("REG_QUOTE", self.reg_mut("EV19B_SEASON_DRY_QD1936", quote="Thời gian vận hành mùa cạn: từ ngày 02 tháng 11 đến ngày 14 tháng 6 năm sau"), self.rows),
             ("REG_QUOTE", self.reg_mut(extract_ref, quote="thường kéo dài từ 1 - 2 giờ"), self.rows),
             ("REG_VERIFIED", self.reg_mut(bcp, data_status="REAL_VERIFIED"), self.rows),          # secondary source
@@ -864,6 +878,79 @@ class RegisterCheckersFireTests(unittest.TestCase):
                 B.register_evidence(dict(reg, quote="mùa lũ từ ngày 16/6"), root)
             with self.assertRaises(SystemExit):
                 B.register_evidence(dict(reg, evidence_sha256="0" * 64), root)
+
+
+class LocalOnlyEvidenceTests(unittest.TestCase):
+    """DATA-19F: full texts without a verified redistribution right stay out of Git but keep their provenance."""
+
+    EXPECTED = {
+        "evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdf",
+        "evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdftotext.txt",
+        "evidence/baochinhphu-qd1936-season-news-2026-10-15.html.gz",
+        "evidence/hict-notice-export-receiving-2023-12-11.html.gz",
+        "evidence/hict-notice-export-receiving-2023-12-08.pdf",
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        cls.reg = load_register()
+
+    def test_the_local_only_list_is_exactly_the_unlicensed_full_texts(self):
+        self.assertEqual(set(B.LOCAL_ONLY_EVIDENCE), self.EXPECTED)
+        for name, info in B.LOCAL_ONLY_EVIDENCE.items():
+            self.assertTrue(info["publisher"] and info["rights_evidence"], name)
+        for kept in ("evidence/chinhphu-qd1936-quy-trinh-2026-10-06.pdf", "evidence/web-extracts-2026-12-08.csv"):
+            self.assertFalse(B.local_only(B.rel(HERE) + "/" + kept), kept)
+
+    def test_gitignore_lists_every_local_only_file(self):
+        lines = {ln.strip() for ln in (HERE / ".gitignore").read_text(encoding="utf-8").splitlines()}
+        self.assertTrue({"/" + p for p in self.EXPECTED} <= lines)
+
+    def test_manifest_keeps_recorded_hashes_and_excludes_them_from_inputs(self):
+        lo = self.manifest["local_only_evidence"]
+        prefix = B.rel(HERE) + "/"
+        self.assertEqual({p[len(prefix):] for p in lo["files"]}, self.EXPECTED)
+        recorded = {}
+        for r in self.reg:
+            recorded[r["evidence_file"]] = r["evidence_sha256"]
+            if r["text_sidecar"]:
+                recorded[r["text_sidecar"]] = r["text_sidecar_sha256"]
+            for item in filter(None, r["supporting_files"].split(";")):
+                path, _, digest = item.partition("#")
+                recorded[path] = digest
+        for path, info in lo["files"].items():
+            self.assertEqual(info["sha256_recorded"], recorded[path], path)
+            self.assertNotIn(path, self.manifest["inputs_sha256"], path)
+            if (ROOT / path).is_file():                       # verified on the machine that holds the file
+                self.assertEqual(B.sha256_file(ROOT / path), info["sha256_recorded"], path)
+
+    def test_register_rows_keep_url_time_hash_and_quote(self):
+        for r in self.reg:
+            if B.local_only(r["evidence_file"]):
+                for f in ("source_url", "accessed_at", "evidence_sha256", "quote"):
+                    self.assertTrue(r[f], (r["evidence_id"], f))
+                self.assertIn("LOCAL_ONLY", r["limitations"], r["evidence_id"])
+
+    def test_absent_local_only_file_is_tolerated_but_no_other_file_is(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            lo = B.rel(HERE) + "/evidence/hict-notice-export-receiving-2023-12-11.html.gz"
+            reg = {"evidence_id": "X", "evidence_file": lo, "evidence_sha256": "a" * 64, "quote_check": "PASS_ORIGINAL_BYTES",
+                   "text_sidecar": "", "quote": "q"}
+            self.assertEqual(B.register_evidence(reg, root), (lo, "a" * 64))
+            with self.assertRaises(OSError):
+                B.register_evidence(dict(reg, evidence_file=B.rel(HERE) + "/evidence/not-listed.pdf"), root)
+
+    def test_no_local_only_file_is_tracked_by_git(self):
+        try:
+            p = subprocess.run(["git", "ls-files", "--", "."], cwd=HERE, capture_output=True, text=True)
+        except OSError:
+            self.skipTest("git not available")
+        if p.returncode != 0:
+            self.skipTest("not a git checkout")
+        tracked = {ln.strip() for ln in p.stdout.splitlines()}
+        self.assertFalse(tracked & self.EXPECTED, "a local-only full text is tracked")
 
 
 if __name__ == "__main__":

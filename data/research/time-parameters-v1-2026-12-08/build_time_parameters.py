@@ -36,6 +36,50 @@ REGISTER = HERE / "evidence_register.csv"          # DATA-19B provenance, author
 SEASON_TABLE = HERE / "season_boundaries.csv"      # DATA-19B season definitions, authored
 EVIDENCE_DIR = HERE / "evidence"
 
+# DATA-19F (2026-12-10): full-text copies whose redistribution right is NOT verified. Each page
+# shows only a copyright line and an attribution request for republication, no licence that
+# permits a full-text copy in a public or shared Git repository. They stay on the machine that
+# fetched them (git-ignored) and are verified there; a clean checkout keeps URL, access time,
+# sha256 and quote in evidence_register.csv and skips the byte check for these paths only.
+LOCAL_ONLY_REASON = (
+    "redistribution right not verified: the publisher page shows only a copyright line and an attribution "
+    "request ('ghi rõ nguồn ... khi phát hành'), no licence for a full-text copy in a Git repository"
+)
+LOCAL_ONLY_EVIDENCE = {
+    "evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdf": {
+        "publisher": "Tạp chí Công Thương - Các kết quả nghiên cứu (Bộ Công Thương)",
+        "rights_evidence": "article page https://nckh.tapchicongthuong.vn/j/nckh/articles/2247 (read 2026-12-10): "
+                           "'Chủ sở hữu bản quyền 2025 Tạp chí Công Thương - Các kết quả nghiên cứu'; meta DC.Rights "
+                           "'Copyright 2025 Tạp chí Công Thương - Các kết quả nghiên cứu'; footer 'Ghi rõ nguồn \"Tạp chí "
+                           "Công Thương\" khi phát hành từ Website này.'; policies page lists no open licence",
+    },
+    "evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdftotext.txt": {
+        "publisher": "derived full text of the Tạp chí Công Thương PDF (pdftotext -raw)",
+        "rights_evidence": "same as the PDF: a full-text derivative carries the same restriction",
+    },
+    "evidence/baochinhphu-qd1936-season-news-2026-10-15.html.gz": {
+        "publisher": "Báo Điện tử Chính phủ - Cục Thông tin và Truyền thông Chính phủ",
+        "rights_evidence": "footer of the archived page: 'Bản quyền thuộc Báo Điện tử Chính phủ - Cục Thông tin và "
+                           "Truyền thông Chính phủ. Ghi rõ nguồn ... khi phát hành lại thông tin từ các nguồn này.' "
+                           "(an attribution condition for republishing information, not a licence for a full-page copy)",
+    },
+    "evidence/hict-notice-export-receiving-2023-12-11.html.gz": {
+        "publisher": "Công ty TNHH Cảng Công-ten-nơ Quốc tế Hải Phòng (HICT)",
+        "rights_evidence": "footer of the archived page: '© Copyright 2018 – Công ty TNHH Cảng Công-ten-nơ Quốc tế "
+                           "Hải Phòng (HICT)'; no terms of use or licence found",
+    },
+    "evidence/hict-notice-export-receiving-2023-12-08.pdf": {
+        "publisher": "Công ty TNHH Cảng Công-ten-nơ Quốc tế Hải Phòng (HICT)",
+        "rights_evidence": "signed notice PDF linked from the HICT page above; same copyright line, no licence",
+    },
+}
+
+
+def local_only(relpath: str) -> bool:
+    """True for a ROOT-relative path that is kept out of Git for lack of a verified redistribution right."""
+    prefix = HERE.relative_to(HERE.parents[2]).as_posix() + "/"
+    return relpath.startswith(prefix) and relpath[len(prefix):] in LOCAL_ONLY_EVIDENCE
+
 ASSUMPTIONS = ST / "assumptions.csv"
 SOURCES = ST / "sources.csv"
 SOURCE_REGISTRY = ST / "source_registry.csv"
@@ -53,15 +97,25 @@ FIELDS = [
     "ready_for_mc", "counted_in", "related_ref", "evidence_file", "evidence_sha256", "notes",
 ]
 
-# Interface facts of the TV1 contract as READ on 2026-12-08 from the TV1 worktree
-# (.cache/worktrees/tv1-postmerge, HEAD b9d799d). Those files are UNTRACKED there: the contract
-# is NOT merged. Recorded for traceability only; re-verify when TV1 commits it.
+# Interface facts of the TV1 contract. First READ on 2026-12-08 from the then-uncommitted TV1
+# worktree; re-checked on 2026-12-10 (DATA-19F) against Git: the three files are byte-identical in
+# commit 4c27f3f (pushed on origin/feature/tv1-postmerge-integration) and in the later local-only
+# TV1 commits 75050cc / 2197e02. None of them is on origin/main. Recorded for traceability only.
 MC_CONTRACT_SNAPSHOT = {
     "schema": "mc-time-model.v1",
-    "status": "UNMERGED_TV1_WORKTREE_UNCOMMITTED",
+    "status": "COMMITTED_AND_PUSHED_ON_FEATURE_BRANCH_NOT_MERGED_TO_MAIN",
     "read_on": "2026-12-08",
-    "read_from": ".cache/worktrees/tv1-postmerge/services/optimizer (HEAD b9d799d; files modified or untracked)",
-    "note": "TV1 was still editing while this was read in 19A (MONTE_CARLO_V1.md grew from 127 to 200 lines and season labels changed from dry/flood to the Prisma enum). The three files were re-read for 19B on 2026-12-08 and were byte-identical to the fingerprints below. The fingerprints are NOT an official pin of the contract: it is uncommitted and will change.",
+    "rechecked_on": "2026-12-10",
+    "read_from": ".cache/worktrees/tv1-postmerge/services/optimizer (2026-12-08, files then uncommitted)",
+    "git_state_2026_12_10": {
+        "committed_in": "4c27f3f feat(optimizer): implement Monte Carlo v1 risk simulation and tests",
+        "pushed_branch": "origin/feature/tv1-postmerge-integration (head 4c27f3f)",
+        "merged_to_origin_main": False,
+        "origin_main_checked": "e7c6887 (MONTE_CARLO_V1.md and tests/fixtures/mc/time_model.json absent; simulation.py differs)",
+        "later_local_unpushed_tv1_commits_same_bytes": ["75050cc (F5 v2 contract freeze)", "2197e02 (F5 HTTP v2 endpoint)"],
+        "http_v2_time_model_admission": "2197e02 http_v2.py APPROVED_TIME_MODEL_SHA256 = frozenset(): every monte_carlo request is refused (PROVENANCE_NOT_ALLOWED); DATA-19 adds no hash there",
+    },
+    "note": "The three files read on 2026-12-08 are byte-identical to the fingerprints below and to the committed blobs listed above. The fingerprints are NOT an official pin of the contract: it is not merged and may still change.",
     "read_time_fingerprint_sha256_not_a_pin": {
         "services/optimizer/MONTE_CARLO_V1.md": "db1fdd01eec653a8c6623072e2d93f1283f82c001426ff14eae2d8ee0865e847",
         "services/optimizer/tests/fixtures/mc/time_model.json": "8974022e57a795549a55c2c64e8d0f7b242eeadb3ec70ba271916b1c1e320e48",
@@ -159,16 +213,23 @@ def register_row(register: list[dict], evidence_id: str) -> dict:
 
 
 def register_evidence(reg: dict, root: Path = ROOT) -> tuple[str, str]:
-    """Re-hash the archived file of a register row and check its quote where the evidence allows it."""
+    """Re-hash the archived file of a register row and check its quote where the evidence allows it.
+
+    A local-only file (LOCAL_ONLY_EVIDENCE) that is absent, as in a clean Git checkout, returns the
+    recorded hash unchecked; when present it is checked exactly like any other file.
+    """
     path = root / reg["evidence_file"]
+    if not path.is_file() and local_only(reg["evidence_file"]):
+        return reg["evidence_file"], reg["evidence_sha256"]
     actual = sha256_file(path)
     if actual != reg["evidence_sha256"]:
         raise SystemExit(f"{reg['evidence_id']}: sha256 differs from evidence_register.csv")
     if reg["quote_check"].startswith("PASS"):
+        side_absent = bool(reg["text_sidecar"]) and not (root / reg["text_sidecar"]).is_file() and local_only(reg["text_sidecar"])
         src = root / reg["text_sidecar"] if reg["text_sidecar"] else path
-        if reg["text_sidecar"] and sha256_file(src) != reg["text_sidecar_sha256"]:
+        if reg["text_sidecar"] and not side_absent and sha256_file(src) != reg["text_sidecar_sha256"]:
             raise SystemExit(f"{reg['evidence_id']}: text sidecar sha256 differs from evidence_register.csv")
-        if norm_text(reg["quote"]) not in norm_text(evidence_text(src)):
+        if not side_absent and norm_text(reg["quote"]) not in norm_text(evidence_text(src)):
             raise SystemExit(f"{reg['evidence_id']}: quote not found in the archived text")
     elif reg["evidence_file"].endswith("web-extracts-2026-12-08.csv"):
         if norm_text(reg["quote"]) not in norm_text(evidence_text(path)):
@@ -485,10 +546,44 @@ def render_csv(rows: list[dict]) -> bytes:
     return buf.getvalue().encode("utf-8")
 
 
+def local_only_manifest(register: list[dict]) -> dict:
+    """Recorded (not re-hashed) sha256 of each local-only file, taken from evidence_register.csv."""
+    recorded: dict[str, set[str]] = {}
+    users: dict[str, set[str]] = {}
+    for r in register:
+        pairs = [(r["evidence_file"], r["evidence_sha256"]), (r["text_sidecar"], r["text_sidecar_sha256"])]
+        pairs += [tuple(x.partition("#")[::2]) for x in filter(None, r["supporting_files"].split(";"))]
+        for path, digest in pairs:
+            if path and local_only(path):
+                recorded.setdefault(path, set()).add(digest)
+                users.setdefault(path, set()).add(r["evidence_id"])
+    prefix = rel(HERE) + "/"
+    missing = sorted(set(LOCAL_ONLY_EVIDENCE) - {p[len(prefix):] for p in recorded})
+    if missing:
+        raise SystemExit(f"LOCAL_ONLY_EVIDENCE not cited by evidence_register.csv: {missing}")
+    files = {}
+    for path in sorted(recorded):
+        if len(recorded[path]) != 1:
+            raise SystemExit(f"{path}: evidence_register.csv records different sha256 values")
+        files[path] = {
+            "sha256_recorded": next(iter(recorded[path])),
+            "evidence_ids": sorted(users[path]),
+            **LOCAL_ONLY_EVIDENCE[path[len(prefix):]],
+        }
+    return {
+        "reason": LOCAL_ONLY_REASON,
+        "decided_on": "2026-12-10",
+        "in_git": "not tracked from DATA-19F on (listed in the package .gitignore); still present in the pushed commit 751930f, history is not rewritten",
+        "verification": "byte, original-hash and quote checks run where the file exists; a clean checkout keeps URL, access time, sha256 and quote only",
+        "files": files,
+    }
+
+
 def render_manifest(rows: list[dict], csv_bytes: bytes) -> bytes:
     inputs = [ASSUMPTIONS, SOURCES, SOURCE_REGISTRY, ROAD_TIMES, ACTUAL_SCHEDULE, CUTOFF_EXTRACT, REGISTER, SEASON_TABLE]
     inputs += sorted({ROOT / r["evidence_file"] for r in rows if r["evidence_file"] and not r["evidence_file"].startswith(rel(HERE))})
     inputs += sorted(p for p in EVIDENCE_DIR.rglob("*") if p.is_file())      # every archived file, robots checks included
+    inputs = [p for p in inputs if not local_only(rel(p))]                     # same manifest with or without them
     counts: dict[str, dict[str, int]] = {"data_status": {}, "ready_for_mc": {}}
     for r in rows:
         for k in counts:
@@ -501,12 +596,15 @@ def render_manifest(rows: list[dict], csv_bytes: bytes) -> bytes:
     manifest = {
         "package_id": "TIME_PARAMETERS_V1",
         "task": "TV2-DATA-19A",
-        "extended_by": "TV2-DATA-19B (evidence verification, 2026-12-08)",
+        "extended_by": "TV2-DATA-19B (evidence verification, 2026-12-08); TV2-DATA-19F (evidence rights and TV1 handoff, 2026-12-10)",
         "created_on": "2026-12-08",
         "package_status": "CANDIDATE_PENDING_REVIEW",
         "approved": False,
         "activated_on_backend": False,
         "logistics_ready": False,
+        "research_status": "RESEARCH_COMPLETE_NOT_SUFFICIENT_FOR_OPERATIONAL_MONTE_CARLO",
+        "operational_mc_ready": False,
+        "tv1_handoff": rel(HERE / "HANDOFF_TV1.md"),
         "real_verified_values": sum(r["data_status"] == "REAL_VERIFIED" for r in rows),
         "real_verified_values_scope": "rows of time_parameters.csv; no time duration is verified, so this stays 0",
         "evidence_register": {
@@ -517,6 +615,7 @@ def render_manifest(rows: list[dict], csv_bytes: bytes) -> bytes:
             "counts": reg_counts,
         },
         "season_table": rel(SEASON_TABLE),
+        "local_only_evidence": local_only_manifest(register),
         "claims": "Prepared mapping and status labels only; no duration here is verified operational data. BASE control, registry, catalog and historical manifests are untouched.",
         "mc_contract": MC_CONTRACT_SNAPSHOT,
         "inputs_sha256": {rel(p): sha256_file(p) for p in sorted(set(inputs))},

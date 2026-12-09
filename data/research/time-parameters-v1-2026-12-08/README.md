@@ -2,9 +2,17 @@
 
 **Trạng thái: CANDIDATE_PENDING_REVIEW. Chưa phê duyệt, chưa kích hoạt trên Backend, `logistics_ready=false`. Không có thời lượng nào được xác minh thực tế (`real_verified_values = 0`).**
 
+**DATA-19 đã hoàn thành phần nghiên cứu nhưng chưa đủ điều kiện chạy Monte Carlo vận hành thực tế** (`operational_mc_ready=false`). Bàn giao cho TV1: [`HANDOFF_TV1.md`](HANDOFF_TV1.md).
+
 Gói này chuẩn bị đầu vào thời gian cho Monte Carlo của TV1 (`mc-time-model.v1`). Nó **không tạo số mới**: mọi giá trị đọc từ dữ liệu TV2 đã ghi nhận (`schedule-time-v1-2026-11-23`), từ một mẫu cut-off hãng tàu, hoặc từ bằng chứng DATA-19B lưu kèm; mỗi dòng mang nhãn đúng bản chất của nó. Không sửa BASE, registry, catalog, manifest lịch sử, DATA-13, F5, Backend hay Frontend. Phạm vi khóa: 8 KCN Bắc Ninh → ICD Tân Cảng Quế Võ → TC-HICT.
 
-> Contract `mc-time-model.v1` và `MONTE_CARLO_V1.md` **chưa được merge**: chúng chỉ nằm (chưa commit) trong worktree `.cache/worktrees/tv1-postmerge` (HEAD b9d799d). TV1 vẫn đang sửa. Ba file contract được đọc lại lúc làm 19B và giống hệt lần đọc trước; dấu vân tay trong `manifest.json` (`read_time_fingerprint_sha256_not_a_pin`) **không phải bản ghim chính thức** và sẽ lỗi thời khi TV1 commit.
+> Trạng thái contract TV1 (kiểm tra Git ngày 10/12/2026):
+> - **Đã commit:** `mc-time-model.v1`, `MONTE_CARLO_V1.md`, `simulation.py` nằm trong commit `4c27f3f` ("feat(optimizer): implement Monte Carlo v1 risk simulation and tests"). Ba file này giống từng byte với dấu vân tay ghi trong `manifest.json` (đọc ngày 08/12/2026, lúc đó chưa commit).
+> - **Đã push:** lên nhánh `origin/feature/tv1-postmerge-integration` (head `4c27f3f`). Các commit TV1 sau đó (`75050cc` freeze contract F5 v2, `2197e02` endpoint HTTP v2) chỉ có ở máy cục bộ, chưa push; ba file trên không đổi.
+> - **Chưa merge main:** `origin/main` (`e7c6887`) không có `MONTE_CARLO_V1.md` và fixture MC, `simulation.py` ở main là bản khác.
+> - **Chưa kích hoạt:** trong `2197e02`, `http_v2.py` có `APPROVED_TIME_MODEL_SHA256 = frozenset()`, nên mọi yêu cầu `monte_carlo` qua HTTP v2 bị từ chối (`PROVENANCE_NOT_ALLOWED`). DATA-19 không thêm hash nào.
+>
+> Dấu vân tay trong `manifest.json` (`read_time_fingerprint_sha256_not_a_pin`) **không phải bản ghim chính thức**; contract chưa merge và còn có thể đổi.
 
 ## File
 
@@ -14,9 +22,11 @@ Gói này chuẩn bị đầu vào thời gian cho Monte Carlo của TV1 (`mc-ti
 | `evidence_register.csv` | 15 dòng lý lịch bằng chứng DATA-19B: nguồn, URL, ngày truy cập, ngày xuất bản, phạm vi địa lý, giai đoạn quan sát, giá trị gốc, đơn vị, trích dẫn, cách lấy, kiểm tra robots, hash, nhãn, quyết định dùng |
 | `season_boundaries.csv` | 7 dòng định nghĩa mùa có nguồn, đối chiếu với enum mùa của TV1 (chưa gán nhãn nào) |
 | `build_time_parameters.py` | Sinh CSV + manifest xác định; `--check` tính lại và so byte; không ghi đè khi khác (cần `--force`) |
-| `manifest.json` | SHA-256 mọi đầu vào (kể cả toàn bộ `evidence/`), quyết định còn chờ |
-| `evidence/` | Bản gốc đã tải (PDF; HTML lưu dạng `.gz` vì `.gitattributes` chuẩn hóa xuống dòng của file text), văn bản trích từ PDF (`*.pdftotext.txt`, file dẫn xuất), `web-extracts-2026-12-08.csv` (trích đoạn chép tay, không phải byte gốc), `carrier-port-cutoff-extract-2026-12-08.csv`, `robots/` (robots.txt của từng domain đã chạm tới) |
-| `test_time_parameters.py` | 30 test, gồm kiểm tra rằng mỗi bộ kiểm tra bắt được dữ liệu bị làm hỏng |
+| `manifest.json` | SHA-256 mọi đầu vào (kể cả `evidence/`, trừ file local-only), hash đã ghi của file local-only (`local_only_evidence`), quyết định còn chờ |
+| `HANDOFF_TV1.md` | Bàn giao ngắn cho TV1 (A–J): thành phần, phân phối synthetic, mục MISSING, ánh xạ sang `mc-time-model.v1`, admission HTTP v2 |
+| `.gitignore` | 5 file toàn văn chưa xác minh quyền phân phối (local-only, xem mục Quyền phân phối) |
+| `evidence/` | Bản gốc đã tải (PDF; HTML lưu dạng `.gz` vì `.gitattributes` chuẩn hóa xuống dòng của file text), văn bản trích từ PDF (`*.pdftotext.txt`, file dẫn xuất), `web-extracts-2026-12-08.csv` (trích đoạn chép tay, không phải byte gốc), `carrier-port-cutoff-extract-2026-12-08.csv`, `robots/` (robots.txt của từng domain đã chạm tới). 5 file toàn văn là local-only, không có trong Git từ DATA-19F |
+| `test_time_parameters.py` | 36 test, gồm kiểm tra rằng mỗi bộ kiểm tra bắt được dữ liệu bị làm hỏng |
 
 ```
 python data/research/time-parameters-v1-2026-12-08/build_time_parameters.py --check
@@ -64,7 +74,7 @@ Mâu thuẫn / lưu ý cần TV1–TV5 biết:
 - So với enum của TV1 (`dry`, `wet`, `all_year`; từ chối `flood`): nguồn dùng "mùa lũ"/"mùa cạn". Ánh xạ lũ → `wet`, cạn → `dry` chỉ là đề xuất, **PENDING_APPROVAL (TV5)**; `all_year` vẫn khớp với việc chưa có bằng chứng khác biệt theo mùa. TV1 hiện dùng một mùa cho cả kế hoạch trong khi Prisma có `season` theo chuyến; quy tắc ngày → mùa (cần xử lý khoảng vắt năm của mùa cạn) vẫn chờ duyệt.
 - Không có dòng thời gian nào được gán mùa.
 
-## So với contract TV1 (`mc-time-model.v1`, chưa merge)
+## So với contract TV1 (`mc-time-model.v1`: đã commit `4c27f3f`, chưa merge main)
 
 | Mục TV1 | Tương thích | Không tương thích / chưa đủ |
 |---|---|---|
@@ -79,7 +89,20 @@ Mâu thuẫn / lưu ý cần TV1–TV5 biết:
 | `shipments[].cutoff_at` | — | Chưa có quy tắc cut-off được xác minh; không áp ETA − 24 h |
 | UTC | Quy tắc dự án: lưu UTC, hiển thị Asia/Ho_Chi_Minh | Nguồn dùng giờ +07 và giờ không ghi múi; phải đổi |
 
-**Điều kiện để TV1 nhận:** (1) chỉ qua đường `allow_synthetic=True` và giữ nguyên nhãn; (2) kết quả MC không được trình bày là xác suất vận hành; (3) TV1 chốt thành phần nào của chuỗi thuộc component nào (`factory_load`, `wait_open` hiện không thuộc component nào); (4) chưa đưa vào HTTP Optimizer: service chỉ nhận BASE đã khóa hash.
+**Điều kiện để TV1 nhận:** (1) chỉ qua đường `allow_synthetic=True` và giữ nguyên nhãn; (2) kết quả MC không được trình bày là xác suất vận hành; (3) TV1 chốt thành phần nào của chuỗi thuộc component nào (`factory_load`, `wait_open` hiện không thuộc component nào); (4) không đi qua HTTP: registry `APPROVED_TIME_MODEL_SHA256` của HTTP v2 rỗng và DATA-19 không đề xuất hash nào.
+
+## Quyền phân phối bằng chứng (DATA-19F, 10/12/2026)
+
+| File | Nhà xuất bản | Điều kiện tìm thấy | Toàn văn trong Git |
+|---|---|---|---|
+| `evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdf` + `.pdftotext.txt` | Tạp chí Công Thương – Các kết quả nghiên cứu | "Chủ sở hữu bản quyền 2025 Tạp chí Công Thương…"; chân trang "Ghi rõ nguồn … khi phát hành từ Website này"; trang chính sách không nêu giấy phép mở | Không (local-only) |
+| `evidence/baochinhphu-qd1936-season-news-2026-10-15.html.gz` | Báo Điện tử Chính phủ | "Bản quyền thuộc Báo Điện tử Chính phủ… Ghi rõ nguồn … khi phát hành lại thông tin": điều kiện trích nguồn, không phải giấy phép sao lưu toàn trang | Không (local-only) |
+| `evidence/hict-notice-export-receiving-2023-12-11.html.gz`, `…-2023-12-08.pdf` | Cảng Công-ten-nơ Quốc tế Hải Phòng (HICT) | Chỉ có "© Copyright 2018 – … (HICT)", không có điều khoản sử dụng | Không (local-only) |
+| PDF và văn bản QĐ 1936/QĐ-TTg | Chính phủ | Văn bản quy phạm / hành chính, không thuộc đối tượng bảo hộ quyền tác giả (Luật SHTT, Điều 15) | Có |
+| `web-extracts-2026-12-08.csv`, `carrier-port-cutoff-extract-2026-12-08.csv`, `robots/` | nhiều nguồn | trích đoạn ngắn chép tay kèm nguồn; robots.txt | Có |
+
+- File local-only vẫn ở máy đã tải và được kiểm tra byte/hash/trích dẫn ở đó. Bản checkout sạch giữ URL, ngày truy cập, SHA-256 và trích dẫn trong `evidence_register.csv`, `manifest.json#local_only_evidence`; kiểm tra byte chỉ được bỏ qua cho đúng 5 đường dẫn này.
+- Năm file này **vẫn còn trong commit `751930f` đã push** lên `feature/tv2-data19a-time-parameters`. Lịch sử không bị viết lại. Merge kiểu squash (quy trình nhóm) chỉ đưa cây cuối vào `main`, nên `main` sẽ không chứa các file này; việc xóa khỏi lịch sử nhánh feature (hoặc xóa nhánh sau khi merge) do chủ dự án quyết định.
 
 ## Hồ sơ cần xin trực tiếp từ doanh nghiệp / ICD / cảng
 
