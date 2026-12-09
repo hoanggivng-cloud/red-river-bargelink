@@ -1,0 +1,168 @@
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { createHash } from 'node:crypto';
+import { Prisma } from '../generated/prisma/client';
+import {
+  validateOcrExtractResponse,
+  type OcrExtractResponse,
+} from '../integrations/ocr-extraction.client';
+import { validateEirUpload } from '../eir-upload/eir-upload.service';
+import { EirPersistenceRepository } from './eir-persistence.repository';
+import type {
+  EirAttemptEnvelopeV1,
+  PendingEirReadback,
+  PersistPendingEirInput,
+} from './eir-persistence.types';
+
+const ENVELOPE_SCHEMA = 'tv5.eir-extraction-attempt.v1' as const;
+const UUID_V4_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const DATA_LABELS = new Set(['real', 'estimated', 'synthetic']);
+
+function metadataFilename(file: Express.Multer.File): string | null {
+  if (!file.originalname) return null;
+  return file.originalname.slice(0, 255);
+}
+
+function validateEnvelope(
+  value: Prisma.JsonValue,
+  documentId: string,
+  attemptNumber: number,
+  sha256: string,
+): OcrExtractResponse {
+  if (
+    typeof value !== 'object' ||
+    value === null ||
+    Array.isArray(value) ||
+    value.schema !== ENVELOPE_SCHEMA ||
+    value.documentId !== documentId ||
+    value.attemptNumber !== attemptNumber ||
+    value.contentSha256 !== sha256 ||
+    typeof value.ocrResponse !== 'object' ||
+    value.ocrResponse === null ||
+    Array.isArray(value.ocrResponse)
+  )
+    throw new Error('Stored EIR extraction envelope is malformed.');
+  const response = value.ocrResponse as unknown as OcrExtractResponse;
+  if (!UUID_V4_PATTERN.test(response.file_id))
+    throw new Error('Stored EIR extraction envelope has an invalid file ID.');
+  return validateOcrExtractResponse(response, response.file_id, sha256);
+}
+
+@Injectable()
+export class EirPersistenceService {
+  constructor(private readonly repository: EirPersistenceRepository) {}
+
+  async createPending(
+    input: PersistPendingEirInput,
+  ): Promise<PendingEirReadback> {
+    validateEirUpload(input.file);
+    if (!DATA_LABELS.has(input.dataLabel))
+      throw new BadRequestException({
+        code: 'EIR_DATA_LABEL_INVALID',
+        message: 'The EIR data label is invalid.',
+      });
+    const sha256 = createHash('sha256').update(input.file.buffer).digest('hex');
+    if (!UUID_V4_PATTERN.test(input.ocrResult.file_id))
+      throw new BadRequestException({
+        code: 'EIR_OCR_CORRELATION_INVALID',
+        message: 'The OCR extraction correlation ID is invalid.',
+      });
+    const ocrResult = validateOcrExtractResponse(
+      input.ocrResult,
+      input.ocrResult.file_id,
+      sha256,
+    );
+    const envelope: EirAttemptEnvelopeV1 = {
+      schema: ENVELOPE_SCHEMA,
+      documentId: '',
+      attemptNumber: 1,
+      contentSha256: sha256,
+      ocrResponse: ocrResult,
+    };
+    try {
+      const created = await this.repository.createPendingDocument({
+        shipmentId: input.shipmentId,
+        originalFilename: metadataFilename(input.file),
+        mimeType: input.file.mimetype,
+        fileSizeBytes: BigInt(input.file.buffer.length),
+        sha256,
+        dataLabel: input.dataLabel,
+        envelope,
+      });
+      return {
+        document: created.document,
+        attemptNumber: created.attemptNumber,
+        ocrResult,
+      };
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError) {
+        if (error.code === 'P2003')
+          throw new BadRequestException({
+            code: 'EIR_SHIPMENT_NOT_FOUND',
+            message: 'The supplied shipment reference does not exist.',
+          });
+      }
+      throw new Error('EIR pending persistence failed.');
+    }
+  }
+
+  async appendPendingAttempt(
+    documentId: string,
+    ocrResult: OcrExtractResponse,
+  ): Promise<number> {
+    const document = await this.repository.findPendingDocument(documentId);
+    if (!document)
+      throw new BadRequestException({
+        code: 'EIR_PENDING_DOCUMENT_NOT_FOUND',
+        message: 'Pending EIR document was not found.',
+      });
+    const validated = validateOcrExtractResponse(
+      ocrResult,
+      ocrResult.file_id,
+      document.sha256,
+    );
+    const envelope: EirAttemptEnvelopeV1 = {
+      schema: ENVELOPE_SCHEMA,
+      documentId,
+      attemptNumber: 0,
+      contentSha256: document.sha256,
+      ocrResponse: validated,
+    };
+    return this.repository.appendPendingAttempt(documentId, envelope);
+  }
+
+  async readPending(documentId: string): Promise<PendingEirReadback | null> {
+    const document = await this.repository.findPendingDocument(documentId);
+    if (!document) return null;
+    const attempts = await this.repository.findAttempts(documentId);
+    const latest = attempts.at(-1);
+    if (!latest)
+      throw new Error('Pending EIR document has no extraction attempt.');
+    return {
+      document,
+      attemptNumber: latest.attemptNumber,
+      ocrResult: validateEnvelope(
+        latest.extractedFields,
+        document.id,
+        latest.attemptNumber,
+        document.sha256,
+      ),
+    };
+  }
+
+  async readHistory(documentId: string): Promise<PendingEirReadback[]> {
+    const document = await this.repository.findPendingDocument(documentId);
+    if (!document) return [];
+    const attempts = await this.repository.findAttempts(documentId);
+    return attempts.map((attempt) => ({
+      document,
+      attemptNumber: attempt.attemptNumber,
+      ocrResult: validateEnvelope(
+        attempt.extractedFields,
+        document.id,
+        attempt.attemptNumber,
+        document.sha256,
+      ),
+    }));
+  }
+}
