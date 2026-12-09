@@ -39,3 +39,56 @@ Content-addressed, fail-closed: chỉ ghi file khi có nguồn ứng viên có `
 - `road.graphml` (SHA-256 `63115a4f…7c16`, 629 MB) không được và không nên đưa vào Git. Đầu vào truy vết được: `corridor.osm.pbf` (42 MB, SHA-256 `a404a728…1bee`, ghi trong `graph_manifest.json`) + `data/road_routing/requirements.lock.txt` + `calculate_routes.py`. **Đề xuất (chờ quyết định)**: lưu PBF + GraphML ở kho ngoài (GitHub Release asset hoặc bucket riêng) kèm `SHA256SUMS`; guard xác minh qua `--external-root`; sinh lại từ PBF chỉ dùng khi bằng chứng tái tạo đúng hash (chưa kiểm chứng; không dùng Haversine hay graph thay thế).
 - `--export-check` và các suite `data/research/**/tests` cần facade `bargelink_optimizer.f5_models.F5Input` của TV1-06J **trong repo** (`services/optimizer/src`). Chưa merge ⇒ `BLOCKED_BY_TV1_MERGE` (mã 3), không rơi về worktree của người tạo. `data/data_contract.py` bị khóa hash nên không sửa; `guard.ensure_f5input` nạp facade trước khi import. `data/conftest.py` (nạp facade cho pytest) bị loại khỏi PR này và sẽ được review riêng sau khi TV1 merge.
 - Các khóa lịch sử vẫn ghim 25 file `.cache/worktrees/f5-offline/...` (kể cả 13 file trong `f5_source_lock.json` v1) và `apps/backend/.env` (file bí mật, bị `.gitignore`). Chúng không thể thỏa trên checkout sạch; cần "source lock v2"/`protected_inputs` v2 do TV1+TV2+owner quyết định. Không có "source lock v2" 11 hash nào trên main.
+
+## Trạng thái nhánh `feature/tv2-data13-18-final` (TV2-DATA-13/18-FINAL, 10/12/2026)
+
+Nhánh này cherry-pick `56f9ded` (commit `ea38e04`). Vì vậy, khác với mục "Trạng thái trên main" ở trên:
+- 14 HTML và 3 CSV/JSON collection đã được khôi phục đúng hash khóa;
+- `data/conftest.py` có mặt.
+
+Chi tiết nghiệm thu: [DATA13_18_FINAL.md](DATA13_18_FINAL.md).
+
+## Kiểm tra C13 evidence (`evidence_check.py`)
+
+`python data/research/pipeline-guard-v1-2026-12-06/evidence_check.py [--root DIR] [--json FILE]`. Chỉ dùng stdlib và chỉ đọc. Mã thoát: `1` khi có FAIL, `0` trong các trường hợp còn lại.
+
+Phạm vi: mọi `data/**/*.csv` có cột `evidence_file`.
+- Với `evidence_register.csv`: kiểm `evidence_sha256`, `text_sidecar_sha256` và `supporting_files` (dạng `path#sha`).
+- Với CSV khác: kiểm `evidence_sha256` hoặc `sha256`, khi dòng chỉ tham chiếu một file.
+
+Evidence thường thiếu hoặc lệch hash → `FAIL`.
+
+LOCAL_ONLY chỉ được chấp nhận khi khai báo trong `manifest.json → local_only_evidence.files` đủ các điều kiện sau:
+- đường dẫn nằm trong gói;
+- có SHA-256 (64 hex);
+- có lý do, publisher, URL https và ngày truy cập ISO (lấy từ khai báo hoặc từ dòng register);
+- có evidence id tồn tại trong register, và dòng đó tham chiếu đúng path với đúng hash;
+- path không nằm trong `inputs_sha256`.
+
+Kết quả với LOCAL_ONLY:
+- File vắng → `LOCAL_ONLY_ABSENT`: được chấp nhận nhưng **không** tính PASS. Kết quả tổng là `PASS_WITH_LOCAL_ONLY_NOT_VERIFIED`.
+- File có mặt → kiểm hash.
+- Khai báo sai → `FAIL_LOCAL_ONLY_META` / `FAIL_LOCAL_ONLY_HASH`, và không miễn lỗi cho file nào.
+- Dòng `REAL_VERIFIED` dựa vào LOCAL_ONLY vắng → `WARN`.
+
+Kiểm thử: `python -m unittest discover -s data/research/pipeline-guard-v1-2026-12-06 -p test_evidence_check.py`. Có 16 ca, gồm 10 ca LOCAL_ONLY không hợp lệ.
+
+## Kiểm tra nodes/routes và truy cập đường bộ (`network_check.py`)
+
+`python data/research/pipeline-guard-v1-2026-12-06/network_check.py [--root DIR] [--json FILE]`. Chỉ đọc, không tính tuyến và không điền tọa độ. Mã thoát: `0` PASS · `1` FAIL · `2` BLOCKED_BY_DATA.
+
+Nội dung kiểm:
+- B4 theo `data/processed/nodes.csv`: allowlist VERIFIED rỗng → BLOCKED_BY_DATA, không thay bằng candidates;
+- FK `routes.csv` → `nodes_candidates.csv`;
+- 12 node id;
+- khung tọa độ;
+- độ lệch tọa độ giữa processed và `identity-routing-v1` (chỉ báo cáo);
+- đơn vị km.
+
+Nhãn truy cập ánh xạ từ contract `road-access-v1-2026-11-23`:
+- **VERIFIED**: không bao giờ gán, vì `operational_status` luôn là `NEEDS_VERIFICATION`.
+- **RESTRICTED**: `OSM_RESTRICTED`, `NEEDS_VERIFICATION` với các cạnh blocked/unknown, hoặc `UNDETERMINED_RESTRICTIONS`.
+- **UNVERIFIED**: `OSM_NO_RESTRICTION_FOUND` / `NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL`.
+- **UNROUTABLE**: `routing_status=UNROUTABLE`.
+
+Kiểm thử: `python -m unittest discover -s data/research/pipeline-guard-v1-2026-12-06 -p test_network_check.py`. Có 6 ca dùng mini-repo tổng hợp.
