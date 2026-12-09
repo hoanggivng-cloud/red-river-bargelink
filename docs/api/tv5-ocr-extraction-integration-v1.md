@@ -48,7 +48,7 @@ Errors carry a stable code and optional upstream status, but never the upstream 
 ## Cross-team decisions still pending
 
 - TV3/TV5/BA still need to reconcile the proposed Python contract with Frontend types and agree when to version/freeze it. This adapter pins the currently verified Python behavior without changing that version.
-- OQ-17 remains pending: authentication, user roles and who may upload/confirm/reject. This client is internal-only and does not make an EIR upload route safe to expose.
+- At the time of this integration milestone, OQ-17 was pending. The 2026-12-10 `docs/ba/f3-mvp-contract-v1.md` resolves it only for the isolated local MVP boundary; production authentication/authorization, roles and mutation permissions remain pending. This internal client does not make an EIR upload route safe to expose.
 - EIR storage/retention, deduplication by document hash, page/attempt persistence, shipment association, review-reason persistence, timeout/retry lifecycle and PII treatment for the Backend-held original file remain outside this milestone.
 - OpenAPI currently identifies itself as version `0.1.0` and does not list all runtime Python error statuses. Tests assert the implemented runtime behavior, not formal TV3/BA approval.
 

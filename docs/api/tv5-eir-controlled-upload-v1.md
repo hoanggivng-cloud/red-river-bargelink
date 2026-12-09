@@ -116,7 +116,13 @@ BARGELINK_OCR_WARMUP=0 .venv/bin/python -m uvicorn bargelink_ocr.app:app --host 
 The Backend owns the controlled upload boundary and calls the existing Python
 adapter through `OcrExtractionClient`. The Python service validates document
 parsing and returns suggestions; NestJS preserves those values for a human
-review workflow that is not implemented here. BA OQ-17 remains unresolved, so
-this local-only boundary grants no user identity or production authorization.
+review workflow that is not implemented here. At the time of this milestone,
+BA OQ-17 was unresolved. This local-only boundary grants no user identity or
+production authorization.
+
+**Status clarification (2026-12-10):** `docs/ba/f3-mvp-contract-v1.md` records
+OQ-17 as resolved only for the isolated local MVP boundary. This upload API
+remains disabled by default and is not approved for public or production use;
+production authentication/authorization remains pending.
 TV3/TV4/group approval is still required before any authenticated public EIR
 workflow, persistence, lifecycle or shipment association is added.
