@@ -4,6 +4,7 @@ import { PrismaModule } from '../prisma/prisma.module';
 import { EirReviewValidationService } from './eir-review-validation.service';
 import { EirPersistenceRepository } from './eir-persistence.repository';
 import { EirPersistenceService } from './eir-persistence.service';
+import { EirLifecycleService } from './eir-lifecycle.service';
 
 @Module({
   imports: [PrismaModule, IntegrationsModule],
@@ -11,7 +12,12 @@ import { EirPersistenceService } from './eir-persistence.service';
     EirPersistenceRepository,
     EirPersistenceService,
     EirReviewValidationService,
+    EirLifecycleService,
   ],
-  exports: [EirPersistenceService, EirReviewValidationService],
+  exports: [
+    EirPersistenceService,
+    EirReviewValidationService,
+    EirLifecycleService,
+  ],
 })
 export class EirPersistenceModule {}

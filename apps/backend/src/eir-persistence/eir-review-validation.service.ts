@@ -15,6 +15,7 @@ import {
   type OcrValidationFields,
   type OcrValidationResponse,
 } from '../integrations/ocr-validation.client';
+import { eirSnapshotHash } from './eir-review-snapshot';
 import { EirPersistenceService } from './eir-persistence.service';
 import type { PendingEirReadback } from './eir-persistence.types';
 
@@ -36,6 +37,8 @@ export interface EirReviewSnapshot {
   contentSha256: string;
   latestAttemptNumber: number;
   pageNumbers: number[];
+  reviewRevision: number;
+  snapshotHash: string;
 }
 
 export interface EirReviewHistory {
@@ -99,14 +102,25 @@ function validateInput(
     throw invalidInput();
 }
 
-function snapshotOf(attempts: PendingEirReadback[]): EirReviewSnapshot {
+function snapshotOf(
+  attempts: PendingEirReadback[],
+  reviewRevision: number,
+): EirReviewSnapshot {
   const latest = attempts.at(-1);
   if (!latest) throw new NotFoundException('Pending EIR was not found.');
+  const snapshotHash = eirSnapshotHash({
+    documentId: latest.document.id,
+    contentSha256: latest.document.sha256,
+    attemptNumber: latest.attemptNumber,
+    ocrResponse: latest.ocrResult,
+  });
   return {
     documentId: latest.document.id,
     contentSha256: latest.document.sha256,
     latestAttemptNumber: latest.attemptNumber,
     pageNumbers: latest.ocrResult.records.map((record) => record.page),
+    reviewRevision,
+    snapshotHash,
   };
 }
 
@@ -126,7 +140,10 @@ export class EirReviewValidationService {
         code: 'EIR_PENDING_DOCUMENT_NOT_FOUND',
         message: 'Pending EIR document was not found.',
       });
-    return { snapshot: snapshotOf(attempts), attempts };
+    const revision = await this.persistence.readReviewRevision(
+      input.documentId,
+    );
+    return { snapshot: snapshotOf(attempts, revision), attempts };
   }
 
   async validateCandidate(
@@ -141,7 +158,10 @@ export class EirReviewValidationService {
         message: 'Pending EIR document was not found.',
       });
 
-    const currentSnapshot = snapshotOf(attempts);
+    const currentSnapshot = snapshotOf(
+      attempts,
+      await this.persistence.readReviewRevision(input.documentId),
+    );
     const sourceAttempt = attempts.find(
       (attempt) => attempt.attemptNumber === input.expectedAttemptNumber,
     );
@@ -181,7 +201,10 @@ export class EirReviewValidationService {
 
     const validation = await this.ocrValidation.validate(request);
     const latestAttempts = await this.persistence.readHistory(input.documentId);
-    if (!this.matchesSnapshot(latestAttempts, currentSnapshot))
+    const latestRevision = await this.persistence.readReviewRevision(
+      input.documentId,
+    );
+    if (!this.matchesSnapshot(latestAttempts, latestRevision, currentSnapshot))
       throw this.staleSnapshot();
 
     return {
@@ -196,15 +219,18 @@ export class EirReviewValidationService {
 
   private matchesSnapshot(
     attempts: PendingEirReadback[],
+    reviewRevision: number,
     expected: EirReviewSnapshot,
   ): boolean {
     if (!attempts.length) return false;
-    const actual = snapshotOf(attempts);
+    const actual = snapshotOf(attempts, reviewRevision);
     return (
       actual.documentId === expected.documentId &&
       actual.contentSha256 === expected.contentSha256 &&
       actual.latestAttemptNumber === expected.latestAttemptNumber &&
-      actual.pageNumbers.join(',') === expected.pageNumbers.join(',')
+      actual.pageNumbers.join(',') === expected.pageNumbers.join(',') &&
+      actual.snapshotHash === expected.snapshotHash &&
+      actual.reviewRevision === expected.reviewRevision
     );
   }
 
