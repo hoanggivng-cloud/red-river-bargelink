@@ -165,4 +165,8 @@ export class EirPersistenceService {
       ),
     }));
   }
+
+  readReviewRevision(documentId: string): Promise<number> {
+    return this.repository.findReviewRevision(documentId);
+  }
 }
