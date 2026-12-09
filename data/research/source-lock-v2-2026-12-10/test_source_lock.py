@@ -1,6 +1,7 @@
 """Tests for Source Lock v2 (TV2-DATA-13L). Standard library unittest; synthetic mini-repos plus read-only checks of the
 real lock. python -m unittest discover -s data/research/source-lock-v2-2026-12-10 -p test_source_lock.py
 """
+import csv
 import hashlib
 import importlib.util
 import json
@@ -24,6 +25,11 @@ SL = load("source_lock", ROOT / "data/source_lock.py")
 BUILD = load("build_source_lock_v2", HERE / "build_source_lock_v2.py")
 TEC = load("test_evidence_check", ROOT / "data/research/pipeline-guard-v1-2026-12-06/test_evidence_check.py")
 H = lambda b: hashlib.sha256(b).hexdigest()
+
+
+def eol_rows():
+    with (HERE / "eol_normalization.csv").open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
 
 DATA = "data/research/demo/table.csv"
 EXT = "data/road_routing/evidence/road.graphml"
@@ -191,12 +197,52 @@ class RealLock(unittest.TestCase):
         current = {**self.lock["repo_managed"], **{p: e["sha256"] for p, e in self.lock["external_required"].items()}}
         changed = {p for p, h in self.v2["entries"].items() if current[p] != h}
         self.assertEqual(changed, set(self.lock["supersedes"]))
-        allowed = {"BUILDER_LOCK_DELEGATION", "REGENERATED_MANIFEST", "RESTORED_ORIGINAL_SNAPSHOT_BYTES"}
+        allowed = {"BUILDER_LOCK_DELEGATION", "REGENERATED_MANIFEST", "RESTORED_ORIGINAL_SNAPSHOT_BYTES",
+                   # DATA-13E (LF policy): builder line terminator, manifests re-hashed over LF bytes, audit hash stamps
+                   "BUILDER_CSV_EOL_LF", "REGENERATED_MANIFEST_EOL_LF", "AUDIT_HASH_STAMP_EOL_LF"}
+        proven = {r["path"] for r in eol_rows() if r["difference"] == "HASH_STAMPS_ONLY" and r["proof"] == "PASS"}
         for path, row in self.lock["supersedes"].items():
             self.assertIn(row["change"], allowed, path)
             self.assertNotIn("/evidence/", path)
             self.assertFalse(path.startswith("data/research/research-dataset-v1-2026-11-24/"), path)  # BASE
-            self.assertTrue(path.endswith((".py", "/manifest.json", "/protected_inputs.json")), path)
+            if path.endswith(".csv"):
+                # the only data file a supersede may touch: an audit whose sha256 stamps alone moved CRLF -> LF
+                self.assertEqual(row["change"], "AUDIT_HASH_STAMP_EOL_LF", path)
+                self.assertIn(path, proven)
+            else:
+                self.assertTrue(path.endswith((".py", "/manifest.json", "/protected_inputs.json")), path)
+
+    def test_11_eol_normalization_is_proven_from_current_bytes(self):
+        """Every CSV re-hashed in DATA-13E is LF now, and converting it back to CRLF reproduces the hash the
+        previous manifest recorded (for the audit after restoring the CRLF stamps), so only line endings changed."""
+        rows = eol_rows()
+        self.assertEqual(len(rows), 24)
+        self.assertEqual({r["proof"] for r in rows}, {"PASS"})
+        audits = {p for p, s in self.lock["supersedes"].items() if s["change"] == "AUDIT_HASH_STAMP_EOL_LF"}
+        self.assertEqual({r["path"] for r in rows if r["difference"] != "EOL_ONLY"}, audits)
+        crlf = lambda b: b.replace(b"\n", b"\r\n")
+        for r in rows:
+            body = (ROOT / r["path"]).read_bytes()
+            self.assertNotIn(b"\r", body, r["path"])
+            self.assertEqual(H(body), r["sha256_lf_now"], r["path"])
+            manifest = json.loads((ROOT / r["path"]).with_name("manifest.json").read_text(encoding="utf-8-sig"))
+            self.assertEqual(manifest["output_sha256"][r["path"].rsplit("/", 1)[1]], r["sha256_lf_now"], r["path"])
+            if r["difference"] == "HASH_STAMPS_ONLY":
+                normalized = {x["path"] for x in rows}
+                for line in body.decode("utf-8").splitlines()[1:]:
+                    src, stamp = line.split(",")[0], line.split(",")[3]
+                    if src in normalized:  # only stamps of re-hashed CSVs moved; every other stamp must be untouched
+                        source = (ROOT / src).read_bytes()
+                        self.assertEqual(H(source), stamp, src)
+                        body = body.replace(stamp.encode(), H(crlf(source)).encode())
+            else:
+                self.assertEqual(r["difference"], "EOL_ONLY")
+            self.assertEqual(H(crlf(body)), r["previous_manifest_sha256_crlf"], r["path"])
+
+    def test_12_csv_builders_write_lf(self):
+        st = load("schedule_time_eol", ROOT / "data/schedule_time.py")
+        out = st.csv_bytes([{"a": "1", "b": "x\ny"}, {"a": "2", "b": "z"}])
+        self.assertEqual(out, b'a,b\n1,"x\ny"\n2,z\n')
 
     def test_secret_never_listed_as_input(self):
         for path in self.lock["repo_managed"]:

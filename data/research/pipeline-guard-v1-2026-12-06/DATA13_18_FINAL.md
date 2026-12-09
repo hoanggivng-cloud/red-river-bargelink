@@ -264,3 +264,13 @@ Source Lock v2 (`data/research/source-lock-v2-2026-12-10/`) resolves 6 of the 8 
 The 2 remaining tests are `test_capacity` and `test_schedule_time`. The lock check now passes for them; they still fail on the CRLF output of the CSV builders versus the LF bytes stored in Git. A decision on the CSV line-ending policy is needed, and it is tied to the DATA-19 manifest.
 
 See the Source Lock v2 README.
+
+## Update TV2-DATA-13E (10/12/2026)
+
+The owner approved the LF policy for current CSVs. `schedule_time.csv_bytes` writes LF explicitly, and the schedule-time and capacity manifests (plus capacity `input_schema_audit.csv`, hash stamps only) are regenerated and declared in Source Lock v2. `eol_normalization.csv` proves that the 24 CSVs differ from the previous manifest hashes only by line endings.
+
+`test_capacity` and `test_schedule_time` now PASS. Test set data/tests + data/collection + pipeline-guard + source-lock: 202 passed / 0 failed / 3 skipped. This is the 200 earlier tests plus 2 new EOL tests.
+
+Still open:
+- `road_access.py --check` needs its own task;
+- the TV1 suites (f5 source lock v1, owner TV1).

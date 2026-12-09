@@ -1,4 +1,4 @@
-# source-lock-v2-2026-12-10 (TV2-DATA-13L)
+# source-lock-v2-2026-12-10 (TV2-DATA-13L, closed by TV2-DATA-13E)
 
 Source Lock v2 versions the lock on the input data of the TV2 research builders. It fixes the root cause of the tests that stopped at `verify_protected()`, while still detecting any unauthorised change to the data.
 
@@ -50,12 +50,15 @@ The 38 changed `data/` files all have recorded causes:
 - Nothing is updated automatically: a changed file stays FAIL until a reviewed row is added to `supersedes.csv`.
 - Local-only evidence is never a protected input. It stays under rule C13 (`pipeline-guard-v1-2026-12-06/evidence_check.py`).
 
-## Changes declared in this version (18 rows of `supersedes.csv`)
+## Changes declared in this version (20 rows of `supersedes.csv`)
 
 | Type | Files | Meaning |
 |---|---|---|
 | `BUILDER_LOCK_DELEGATION` | 7 builders | Only the snapshot check now goes through `data/source_lock.py`; calculation logic and outputs are unchanged |
 | `REGENERATED_MANIFEST` | `manifest.json` of handling-price, road-price, barge-price, cost-model, schedule-time | Produced by the builders themselves, writing only `manifest.json` |
+| `BUILDER_CSV_EOL_LF` (13E) | `data/schedule_time.py` | 13L lock delegation plus an explicit LF line terminator in `csv_bytes()`; values, columns and row order unchanged |
+| `REGENERATED_MANIFEST_EOL_LF` (13E) | `manifest.json` of schedule-time, capacity | `output_sha256` of 9 + 15 CSVs move from CRLF-byte to LF-byte hashes; `input_sha256` of the edited builders and of capacity `acquisition.json` (unchanged in Git since 6a98e5e; the old value was its CRLF checkout hash) |
+| `AUDIT_HASH_STAMP_EOL_LF` (13E) | capacity `input_schema_audit.csv` | Only the 2 `sha256` cells of `scenario_times.csv` and `actual_schedule.csv` move from their CRLF to their LF hash; every other cell unchanged |
 | `RESTORED_ORIGINAL_SNAPSHOT_BYTES` | 6 `protected_inputs.json` | Original bytes (CRLF; identity-routing with BOM) from `recovered_originals.zip`, status PASS_EXACT_HASH. JSON content is unchanged; `.gitattributes -text` keeps the bytes |
 
 What changed in the regenerated manifests:
@@ -64,7 +67,7 @@ What changed in the regenerated manifests:
 
 The changed values are the hash of the edited builder and the hashes of inputs that Git stores as LF (`acquisition.json`, robots.txt, `creation.json`…). `output_sha256` is unchanged.
 
-The capacity manifest was **not** regenerated (see the limitations section).
+13L regenerated these manifests with `output_sha256` unchanged; 13E regenerated schedule-time again and capacity for the first time (LF policy, below).
 
 Two manifests still record the hash of the old `research_routes.py`, because rebuilding them needs `road.graphml` and the original Python:
 - identity-routing;
@@ -95,12 +98,17 @@ Conclusion: **the graph content is reproducible, but the bytes are not**. The on
 
 ## Limitations and remaining issues
 
-**1. `test_capacity::test_reproduce_outputs_and_old_inputs` and `test_schedule_time::test_full_reproduction_and_coverage` still FAIL.** Cause: `csv.DictWriter` in `schedule_time.csv_bytes` writes CRLF, but Git (`* text=auto eol=lf`) stores 9 schedule-time CSVs and 15 capacity CSVs as LF. In addition, capacity's `input_schema_audit.csv` records the CRLF hashes of the schedule-time inputs. There are two ways to fix it, and both need the owners' decision:
-- **Option (a):** store CRLF (`-text`) for those CSVs. This conflicts with the DATA-19 manifest (`time-parameters-v1-2026-12-08`), which pins the LF hashes of 5 schedule-time CSVs: `actual_schedule`, `assumptions`, `road_times`, `source_registry`, `sources`.
-- **Option (b):** have the builders write LF. That changes the builders' output format and capacity's `input_schema_audit.csv`, and diverges from the CRLF hashes in the TV1 source locks. TV1 reads those files from `recovered_originals.zip`.
+**1. RESOLVED in TV2-DATA-13E (LF policy approved by the owner).** `schedule_time.csv_bytes` (also used by capacity) now writes LF explicitly, so the 9 schedule-time and 15 capacity CSVs built on Windows or Linux equal the LF blobs Git stores; Git bytes of those CSVs did not change. `eol_normalization.csv` is the proof table, checked by `test_11` from current bytes alone:
+- 23 CSVs are `EOL_ONLY`: converting the LF file back to CRLF gives exactly the hash the previous manifest recorded;
+- capacity `input_schema_audit.csv` is `HASH_STAMPS_ONLY`: after restoring the 2 CRLF stamps and CRLF line endings, it gives the previous manifest hash.
 
-  Not done here, because it is outside Source Lock v2 and would affect DATA-19/TV1.
+Not changed: historical `protected_inputs.json` (capacity's still pins the CRLF hashes of the schedule-time CSVs and passes through recorded transitions), TV1 evidence and TV1 locks. The TV1 locks (`data-contract`, `research-dataset` and its BASE run, `tv1-scenario-inputs`, `tv1-scenario-signoff`) pin the CRLF hashes of `scenario_times.csv` and `capacity_scenarios.csv`. TV1 reads those two files from `recovered_originals.zip`, and the bytes in Git were already LF before 13E, so nothing changes for TV1. If TV1 later wants to read the LF files from Git, that is TV1's decision.
 
-**2. `road_access.py --check` (not in the test suite) still uses the old verification loop.** Fixing it requires regenerating the road-access manifest with `road.graphml`.
+**2. `road_access.py --check` (not in the test suite) still uses the old verification loop.** Fixing it requires regenerating the road-access manifest with `road.graphml`. Inspected in 13E (not changed): `artifacts()` checks the 520 entries of `road-access/protected_inputs.json` by direct hash, and 84 differ today (17 `.cache/worktrees/...` paths absent, application files, and Git EOL normalisation). The same snapshot passes through Source Lock v2. A separate task should:
+- delegate the loop to `data/source_lock.py` as the other builders do;
+- run `--check` with `road.graphml` available (external root) and the road-routing Python;
+- regenerate only the road-access `manifest.json` (input hashes of `road_access.py`, `research_routes.py`, `test_road_access.py`) and declare it in `supersedes.csv`.
+
+No route data, coordinate or verification status may change in that task.
 
 **3. The TV1 suites still FAIL (with the facade loaded from the f5-offline worktree):** data-contract, research-dataset, BASE export, tv1-scenario-inputs and signoff. The cause is TV1's F5 source lock v1 (`f5_source_lock.json`, pinned by layer A), which pins `.cache/worktrees/f5-offline/...`. The result is identical before and after this change. Owner: TV1.

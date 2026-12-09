@@ -75,7 +75,9 @@ def json_bytes(value):
 
 def csv_bytes(rows, fields=None):
     stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=fields or list(rows[0]))
+    # LF explicit: Git stores current CSVs with LF (.gitattributes eol=lf);
+    # csv's default "\r\n" made Windows/Linux builds disagree with Git blobs.
+    writer = csv.DictWriter(stream, fieldnames=fields or list(rows[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
     return stream.getvalue().encode("utf-8")
