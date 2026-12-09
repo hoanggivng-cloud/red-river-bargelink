@@ -274,3 +274,16 @@ The owner approved the LF policy for current CSVs. `schedule_time.csv_bytes` wri
 Still open:
 - `road_access.py --check` needs its own task;
 - the TV1 suites (f5 source lock v1, owner TV1).
+
+## Update TV2-DATA-18A (10/12/2026)
+
+`road_access.py --check` verifies its inputs through Source Lock v2, and reads the original `road.graphml` (SHA-256 `63115a4f…7c16`, matching `SHA256SUMS.external`) from `--external-root`.
+
+Results with `--external-root E:/DATTSM` and the road-routing Python: exit 0.
+- 45 artifacts, 44 of them byte-identical.
+- 16/16 OD; route classifications unchanged; 0 VERIFIED.
+- The manifest is kept, because TV1 anchors it; 5 input hashes are explained.
+
+Without the graph the run exits 2 (NOT_VERIFIED).
+
+Test set: 214 passed / 0 failed / 3 skipped. That is the 202 earlier tests plus 12 new road-access/source-lock tests.

@@ -104,11 +104,34 @@ Conclusion: **the graph content is reproducible, but the bytes are not**. The on
 
 Not changed: historical `protected_inputs.json` (capacity's still pins the CRLF hashes of the schedule-time CSVs and passes through recorded transitions), TV1 evidence and TV1 locks. The TV1 locks (`data-contract`, `research-dataset` and its BASE run, `tv1-scenario-inputs`, `tv1-scenario-signoff`) pin the CRLF hashes of `scenario_times.csv` and `capacity_scenarios.csv`. TV1 reads those two files from `recovered_originals.zip`, and the bytes in Git were already LF before 13E, so nothing changes for TV1. If TV1 later wants to read the LF files from Git, that is TV1's decision.
 
-**2. `road_access.py --check` (not in the test suite) still uses the old verification loop.** Fixing it requires regenerating the road-access manifest with `road.graphml`. Inspected in 13E (not changed): `artifacts()` checks the 520 entries of `road-access/protected_inputs.json` by direct hash, and 84 differ today (17 `.cache/worktrees/...` paths absent, application files, and Git EOL normalisation). The same snapshot passes through Source Lock v2. A separate task should:
-- delegate the loop to `data/source_lock.py` as the other builders do;
-- run `--check` with `road.graphml` available (external root) and the road-routing Python;
-- regenerate only the road-access `manifest.json` (input hashes of `road_access.py`, `research_routes.py`, `test_road_access.py`) and declare it in `supersedes.csv`.
+**2. RESOLVED in TV2-DATA-18A: `road_access.py --check` uses Source Lock v2.**
 
-No route data, coordinate or verification status may change in that task.
+`artifacts()` no longer compares the 520 hashes of `road-access/protected_inputs.json` directly. Before this change, 84 of them differed, and all 84 are explained by the lock:
+
+| Mismatches | Explanation |
+|---|---|
+| 39 | APPLICATION_SOURCE: app/docs drift, reported |
+| 18 | HISTORICAL_ONLY: `.cache/worktrees` and build-artefact paths, never looked up |
+| 1 | SECRET_EXCLUDED `.env`, never read |
+| 1 | EXTERNAL_REQUIRED `road.graphml`, outside Git |
+| 25 | REPO_MANAGED with a recorded transition: 20 supersedes and 5 restored evidence HTML |
+
+None of them was a real data change.
+
+How it works now:
+- `verify_inputs()` calls `verify_historical_lock` and reads the graph only from a copy whose hash equals `external_required` (`--external-root` or `BARGELINK_EXTERNAL_DATA_ROOT`).
+- Graph absent: exit 2, NOT_VERIFIED. Wrong hash: FAIL.
+
+**Manifest.** The road-access `manifest.json` is **not regenerated**. `tv2-pre-contract-audit` anchors its bytes (`31a7a677…`), and TV1's `data_contract.py` checks that anchor.
+
+`--check` still compares the 44 data outputs byte for byte, and every manifest field (outputs, graph, flags) exactly. The only exception is `input_sha256`, where each difference must be explained, otherwise FAIL:
+
+| Kind | Files |
+|---|---|
+| `CHECKOUT_EOL_ONLY` | `protected_inputs.json`, `historical_hash_drift.json` |
+| `SOURCE_LOCK_TRANSITION` | `research_routes.py` (supersede) |
+| `BUILD_CODE_DRIFT` | `road_access.py`, `test_road_access.py` (code outside the data lock, reported) |
+
+Regenerating this manifest requires TV1 to update the anchor first.
 
 **3. The TV1 suites still FAIL (with the facade loaded from the f5-offline worktree):** data-contract, research-dataset, BASE export, tv1-scenario-inputs and signoff. The cause is TV1's F5 source lock v1 (`f5_source_lock.json`, pinned by layer A), which pins `.cache/worktrees/f5-offline/...`. The result is identical before and after this change. Owner: TV1.

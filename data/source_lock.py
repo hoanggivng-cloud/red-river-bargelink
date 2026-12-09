@@ -79,14 +79,22 @@ def transition_documented(lock: dict, path: str, historical: str, current: str) 
     return historical in record.get("historical_sha256", []) and record.get("sha256") == current
 
 
-def check_external(path: str, expected: str, root: Path, extra_roots=()) -> tuple[str, str]:
-    """-> (status, location). status: PASS | FAIL | NOT_VERIFIED."""
-    for base in [root, *external_roots(extra_roots)]:
+def locate_external(path: str, root: Path, extra_roots=()) -> Path | None:
+    """First copy of an external artefact under the repo root, then each external root; None when absent."""
+    for base in [Path(root), *external_roots(extra_roots)]:
         candidate = base / path
         if candidate.is_file():
-            got = sha256_file(candidate)
-            return ("PASS" if got == expected else "FAIL"), f"{candidate} sha256={got}"
-    return "NOT_VERIFIED", "absent under the repo root and every external root"
+            return candidate
+    return None
+
+
+def check_external(path: str, expected: str, root: Path, extra_roots=()) -> tuple[str, str]:
+    """-> (status, location). status: PASS | FAIL | NOT_VERIFIED."""
+    candidate = locate_external(path, root, extra_roots)
+    if candidate is None:
+        return "NOT_VERIFIED", "absent under the repo root and every external root"
+    got = sha256_file(candidate)
+    return ("PASS" if got == expected else "FAIL"), f"{candidate} sha256={got}"
 
 
 def verify_entries(entries: dict, *, root: Path | None = None, lock: dict | None = None, extra_roots=(),
