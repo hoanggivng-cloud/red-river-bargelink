@@ -33,7 +33,7 @@ The service requires the expected attempt and hash to match the latest pending a
 
 Review drafts are intentionally not persisted in this milestone. `BanGhiEir.extractedFields` stores the immutable, versioned F3.5 OCR attempt envelope. `confirmedFields` is reserved for confirmed business data. Reusing either field for edited candidates would overwrite OCR evidence or assign draft data confirmed-data semantics. The current Prisma schema has no separate review-draft model, candidate JSON, validation-result snapshot, or revision token. No migration is added.
 
-Before persisting drafts, TV4/TV5 must agree on the draft lifecycle and contract. The schema decision must provide a distinct representation linked to the document, source attempt and page, with edited candidate, validation response, optimistic revision, and any retention/audit needs. Reviewer identity/authorization remains blocked on OQ-17 and is not invented here.
+Before persisting drafts, TV4/TV5 must agree on the draft lifecycle and contract. The schema decision must provide a distinct representation linked to the document, source attempt and page, with edited candidate, validation response, optimistic revision, and any retention/audit needs. At this milestone, reviewer identity/authorization was blocked on OQ-17 and was not invented; the 2026-12-10 baseline resolves OQ-17 only for local MVP, not production identity/authorization.
 
 ## Safety boundaries
 
@@ -52,4 +52,4 @@ Unit tests cover page selection, candidate patch validation, preservation of sou
 
 ## BA status and F3.6B decisions
 
-BA `FR-F3-06` remains `DRAFT; TBD_CONTRACT`. The BA describes edited-field revalidation before a user confirmation/rejection operation and preserving the distinction between extracted and confirmed values, but does not approve the public endpoint, draft lifecycle, reviewer identity, persistence, or authorization contract. OQ-17 remains `PENDING_APPROVAL`. Confirmation/rejection, production access, persistent review drafts, audit/retention, and shipment matching are outside this internal foundation.
+At this milestone BA `FR-F3-06` was `DRAFT; TBD_CONTRACT`; this document records that historical state. The 2026-12-10 TV5 baseline defines local MVP lifecycle semantics, but does not implement confirmation/rejection or approve a public endpoint, persistent review drafts, reviewer identity, production authorization, audit/retention, or shipment matching. OQ-17 is resolved only for local MVP; production access remains `PENDING_APPROVAL`.
