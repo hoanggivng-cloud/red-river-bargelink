@@ -72,7 +72,7 @@ function detectedMediaType(buffer: Buffer): SupportedMediaType {
   });
 }
 
-function validateUpload(file: Express.Multer.File): void {
+export function validateEirUpload(file: Express.Multer.File): void {
   if (!file.buffer || file.buffer.length === 0)
     throw new UnprocessableEntityException({
       code: 'EIR_DOCUMENT_MALFORMED',
@@ -139,7 +139,7 @@ export class EirUploadService {
   constructor(private readonly extraction: OcrExtractionClient) {}
 
   async extract(file: Express.Multer.File): Promise<OcrExtractResponse> {
-    validateUpload(file);
+    validateEirUpload(file);
     let result: OcrExtractResponse;
     try {
       result = await this.extraction.extract(file.buffer);

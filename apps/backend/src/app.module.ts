@@ -13,6 +13,7 @@ import { ShipmentsModule } from './shipments/shipments.module';
 import { ImportsModule } from './imports/imports.module';
 import { IntegrationsModule } from './integrations/integrations.module';
 import { EirUploadModule } from './eir-upload/eir-upload.module';
+import { EirPersistenceModule } from './eir-persistence/eir-persistence.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { EirUploadModule } from './eir-upload/eir-upload.module';
     ImportsModule,
     IntegrationsModule,
     EirUploadModule,
+    EirPersistenceModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: HttpExceptionFilter },
