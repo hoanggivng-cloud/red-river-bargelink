@@ -39,6 +39,15 @@ export function validateEnvironment(env: Record<string, unknown>) {
       throw new Error(`Invalid ${key}`);
     result[key] = value;
   }
+  const optimizerBreakevenTimeoutMs = Number(
+    env.OPTIMIZER_BREAKEVEN_TIMEOUT_MS ?? 10_000,
+  );
+  if (
+    !Number.isSafeInteger(optimizerBreakevenTimeoutMs) ||
+    optimizerBreakevenTimeoutMs < 1
+  )
+    throw new Error('Invalid OPTIMIZER_BREAKEVEN_TIMEOUT_MS');
+  result.OPTIMIZER_BREAKEVEN_TIMEOUT_MS = optimizerBreakevenTimeoutMs;
   const eirUploadEnabled = booleanSetting('EIR_UPLOAD_ENABLED', false);
   const eirReviewMutationsEnabled = booleanSetting(
     'EIR_REVIEW_MUTATIONS_ENABLED',

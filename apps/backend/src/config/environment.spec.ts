@@ -53,6 +53,17 @@ describe('validateEnvironment planning worker gates', () => {
     );
   });
 
+  it('uses the f4.1 break-even timeout separately from the planning optimizer timeout', () => {
+    expect(validateEnvironment({}).OPTIMIZER_BREAKEVEN_TIMEOUT_MS).toBe(10_000);
+    expect(
+      validateEnvironment({ OPTIMIZER_BREAKEVEN_TIMEOUT_MS: '12000' })
+        .OPTIMIZER_BREAKEVEN_TIMEOUT_MS,
+    ).toBe(12_000);
+    expect(() =>
+      validateEnvironment({ OPTIMIZER_BREAKEVEN_TIMEOUT_MS: '0' }),
+    ).toThrow(/OPTIMIZER_BREAKEVEN_TIMEOUT_MS/);
+  });
+
   it('keeps the worker disabled by default', () => {
     expect(validateEnvironment({}).PLANNING_WORKER_ENABLED).toBe(false);
     expect(validateEnvironment({}).OPTIMIZER_INTEGRATION_VERIFIED).toBe(false);
