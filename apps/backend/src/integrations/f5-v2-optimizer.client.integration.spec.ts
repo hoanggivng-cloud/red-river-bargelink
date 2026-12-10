@@ -76,5 +76,33 @@ const runMode = async (
     it('calls TV1 2197e02 with explicit green delta', async () => {
       await runMode('green', { delta_vnd: 500000 }, '152236000', '3180');
     });
+
+    it('maps a real BASE solve below the epsilon frontier to infeasible', async () => {
+      const timeoutMs = Number(
+        process.env.F5_V2_OPTIMIZER_TIMEOUT_MS ?? 60_000,
+      );
+      const client = new F5V2OptimizerClient(
+        new ConfigService({
+          OPTIMIZER_URL: process.env.OPTIMIZER_URL ?? 'http://127.0.0.1:8001',
+          OPTIMIZER_ALLOW_INSECURE_LOOPBACK: true,
+        }),
+        new NodeF5HttpTransport(),
+      );
+      const result = await client.solve({
+        plan_id: '33333333-3333-4333-8333-333333333333',
+        idempotency_key: 'f5-v2-real-http-infeasible',
+        optimization_mode: 'balanced',
+        objective_params: { epsilon_kgco2e: 0 },
+        time_budget_s: Math.floor((timeoutMs - 15_000) / 1000),
+        provenance,
+        f5_input: base,
+      });
+
+      expect(result.solve_status).toBe('INFEASIBLE');
+      expect(result.pipeline_status).toBe('NO_PLAN');
+      expect(result.total_cost_vnd).toBeNull();
+      expect(result.total_kgco2e).toBeNull();
+      expect(result.assignments).toEqual([]);
+    });
   },
 );
