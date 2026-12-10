@@ -1,6 +1,6 @@
 {
   "scope": "Read-only consistency audit; pytest and solver results are separate reports, not implied PASS.",
-  "integration_head": "5d2ec3eabfbf491969e6c8ec2a1e47c3dfc6b841",
+  "integration_head": "f5969c49041b4cdb0f7235f7a25b45eaddba63f2",
   "main_comparison_commit": "b35907d612c7fe80f6981cc167d2a1f3ae245847",
   "origin_main_cached": "b35907d612c7fe80f6981cc167d2a1f3ae245847",
   "remote_freshness": "NOT_VERIFIED: audit does not contact remote",

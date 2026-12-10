@@ -3,7 +3,6 @@
   "integration_head_before_uncommitted_additions": "5d2ec3eabfbf491969e6c8ec2a1e47c3dfc6b841",
   "baseline_main_cached": "b35907d612c7fe80f6981cc167d2a1f3ae245847",
   "overall": "DATA_INTEGRATION_READY_WITH_CONDITIONS",
-  "all_tests_passed": false,
   "operational_ready": false,
   "live_backend_http_v2_e2e": "NOT_VERIFIED",
   "runs": [
@@ -11,18 +10,13 @@
       "name": "TV2 data, collection and six package suites",
       "python": "3.13.5",
       "command": "python -m pytest -q -p no:cacheprovider --tb=short data/tests data/collection data/research/source-lock-v2-2026-12-10 data/research/pipeline-guard-v1-2026-12-06 data/research/node-coordinate-review-v1-2026-12-10 data/research/road-final-review-v1-2026-12-10 data/research/road-legal-review-v1-2026-12-10 data/research/time-parameters-v1-2026-12-08 data/research/emission-factors-v1-2026-12-08",
-      "exit_code": 1,
-      "status": "FAIL_PENDING_DOCS_COMMIT",
-      "passed": 385,
-      "failed": 1,
+      "exit_code": 0,
+      "status": "PASS",
+      "passed": 386,
+      "failed": 0,
       "skipped": 4,
-      "elapsed_s": "54.50",
-      "failures": [
-        {
-          "test": "test_emission_parameters.py::BoundariesAndF5::test_protected_paths_are_unchanged",
-          "reason": "Uncommitted required handoff under docs/data makes the historical docs-clean working-tree assertion fail. No commit/staging was used to hide it."
-        }
-      ],
+      "elapsed_s": "58.57",
+      "failures": [],
       "skip_note": "Optional TV1 MC probe not enabled in the combined process; three F5 readiness tests require the historical TV1 worktree path. Separate explicit TV1 MC probe ran successfully."
     },
     {
@@ -142,8 +136,14 @@
     },
     {
       "name": "Clean checkout",
-      "status": "NOT_VERIFIED",
-      "note": "Baseline guard was run on the existing detached b35907d worktree; no new clean checkout of additions was made."
+      "status": "PASS",
+      "commit": "f5969c49041b4cdb0f7235f7a25b45eaddba63f2",
+      "passed": 386,
+      "failed": 0,
+      "skipped": 4,
+      "elapsed_s": "81.47",
+      "checkout": ".cache/worktrees/tv2-integration-close-check",
+      "scope": "same full TV2 command, fresh detached checkout, no data or dependency installation"
     }
   ],
   "environment_retries": [
@@ -151,24 +151,40 @@
     "Existing Python 3.11 solver environment lacks some data-only packages, so full data suites used existing Python 3.13 routing dependencies. No dependencies were installed or changed."
   ],
   "git": {
-    "commit_created": false,
+    "commit_created": true,
     "push_performed": false,
     "pr_created": false,
     "main_changed": false,
-    "stash_changed": false
+    "stash_changed": false,
+    "implementation_commit": "f5969c49041b4cdb0f7235f7a25b45eaddba63f2"
   },
-  "phase": "TV2-DATA-INTEGRATION-CLOSE, before authorized commit",
+  "phase": "TV2-DATA-INTEGRATION-CLOSE, post-commit verification",
   "before_closure": {
     "passed": 375,
     "failed": 3,
     "skipped": 4
   },
   "closure": {
-    "node_snapshot_tests": "2 PASS after contract correction",
-    "docs_clean": "FAIL before commit; original assertion unchanged",
+    "node_snapshot_tests": "PASS with original data pin and inherited-main application boundary",
+    "docs_clean": "PASS after authorized commit; assertion unchanged",
     "original_suite_before_closure": "375 PASS / 3 FAIL / 4 SKIP",
     "precommit_suite": "385 PASS / 1 FAIL / 4 SKIP",
-    "expected_after_commit": "Not yet claimed; run required",
-    "no_runtime_data_or_owner_code_changes": true
+    "postcommit_suite": "386 PASS / 0 FAIL / 4 SKIP",
+    "three_original_failing_tests": {
+      "passed": 3,
+      "elapsed_s": "0.49"
+    },
+    "no_runtime_data_or_owner_code_changes": true,
+    "clean_checkout": "386 PASS / 0 FAIL / 4 SKIP at the same implementation commit",
+    "final_documentation_commit": "Results-only commit follows; docs-clean test is rerun after that commit"
+  },
+  "tv2_suite_all_passed": true,
+  "legacy_contract_suites_blocked": true,
+  "verified_implementation_commit": "f5969c49041b4cdb0f7235f7a25b45eaddba63f2",
+  "after_closure": {
+    "passed": 386,
+    "failed": 0,
+    "skipped": 4,
+    "new_mutation_tests": 8
   }
 }

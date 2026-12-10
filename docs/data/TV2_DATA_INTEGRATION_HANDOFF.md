@@ -5,7 +5,7 @@ Ngày kiểm tra: 10/12/2026. Verdict: **DATA_INTEGRATION_READY_WITH_CONDITIONS*
 
 ## 1. Phạm vi Git và phần đã có
 
-Tiếp tục worktree `.cache/worktrees/tv2-data-integration`, nhánh `feature/tv2-data-integration`, HEAD `5d2ec3eabfbf491969e6c8ec2a1e47c3dfc6b841`.
+Tiếp tục worktree `.cache/worktrees/tv2-data-integration`, nhánh `feature/tv2-data-integration`, HEAD ban đầu `5d2ec3eabfbf491969e6c8ec2a1e47c3dfc6b841`. Commit triển khai CLOSE: `f5969c49041b4cdb0f7235f7a25b45eaddba63f2`.
 Không tạo nhánh/worktree trùng, không merge lại sáu gói. HEAD đã chứa `origin/main` lưu tại máy `b35907d612c7fe80f6981cc167d2a1f3ae245847` và toàn bộ sáu commit nguồn dưới đây; kiểm bằng `git merge-base --is-ancestor`.
 `git ls-remote origin refs/heads/main` không kết nối được GitHub qua proxy trên máy, vì vậy **độ mới của remote là NOT_VERIFIED**. Không suy ra thông tin mới nhất trên GitHub từ cache.
 
@@ -44,7 +44,8 @@ Bằng chứng máy đọc được:
 | Network / B4 vận hành | BLOCKED_BY_DATA | `nodes.csv` allowlist VERIFIED rỗng trong khi có 16 routes; không thay bằng candidates |
 | DATA-19 builder `--check` | PASS | 35 dòng; không có thời lượng REAL_VERIFIED |
 | DATA-20A builder `--check` | PASS | 38 dòng; còn local-only và approvals pending |
-| Bộ test TV2 trước commit CLOSE | 385 PASS / 1 FAIL / 4 SKIP | 54,50 s; chỉ test docs-clean còn FAIL vì hồ sơ chưa commit; hậu commit chưa được ghi PASS |
+| Bộ test TV2 sau commit CLOSE | 386 PASS / 0 FAIL / 4 SKIP | 58,57 s; tăng tám mutation tests, không cộng trùng các suite khác |
+| Ba test từng FAIL, sau commit | PASS, 3 test | 0,49 s; test docs-clean giữ nguyên byte |
 | Guard mutation regression | PASS, 8 test | Bắt dữ liệu sửa/xóa/thêm/staged/committed và code ứng dụng riêng; thiếu ref không được skip |
 | Schema compatibility bổ sung | PASS, 10 test | BASE hợp lệ; chặn candidate label, thiếu provenance bắt buộc, null, số lẻ emission, timestamp sai kiểu, Mode B/factor thêm vào schema |
 | Road Access `--check` | PASS về tái lập, nguồn UNRESOLVED | 45 artifact, 32 đường gốc, 16 OD, 0 tuyến VERIFIED; manifest ghi nhận BUILD_CODE_DRIFT, không bị ghi lại |
@@ -55,8 +56,8 @@ Bằng chứng máy đọc được:
 | Legacy data-contract/research-dataset suites | BLOCKED_BY_DEPENDENCY | 2 collection errors do thiếu facade F5Input của TV1; không ghi PASS |
 | `guard.py --export-check` | BLOCKED_BY_DEPENDENCY | Exit 3: BLOCKED_BY_TV1_MERGE; không đổi khóa F5 v1 |
 | Backend HTTP v2 | BACKEND_V2_ADAPTER_NOT_IMPLEMENTED | Không tuyên bố HTTP v2 end-to-end |
-| Clean checkout sau commit CLOSE | NOT_VERIFIED | Chỉ cập nhật sau khi đã thực chạy |
-| Ruff check / format và whitespace | PASS | Ba file Python mới; JSON parse, 24 hàng compatibility, liên kết bàn giao và whitespace của cả 10 file đã kiểm |
+| Clean checkout sau commit CLOSE | 386 PASS / 0 FAIL / 4 SKIP | 81,47 s tại detached f5969c4; checkout sạch sau test |
+| Ruff check / format và whitespace | PASS | Năm file Python mới; JSON parse, 24 hàng compatibility, liên kết bàn giao và staged whitespace của cả 16 file đã kiểm |
 
 Lần chạy test đầu trong sandbox gặp WinError 5 khi test tạo/đọc/xóa tempfile; lần chạy lại ngoài sandbox đã loại trừ lỗi môi trường đó. Python 3.11 hiện có solver nhưng thiếu một số dependency data; bộ data đầy đủ dùng Python 3.13.5 với dependency routing hiện có. Không sửa/cài lại môi trường TV1. Chưa chạy Linux/hosted CI.
 
@@ -105,13 +106,13 @@ Không có migration, API công khai mới, seed DB hoặc kích hoạt Backend.
 | TV1 facade thiếu, D contract dependency | `python -m pytest data/research/data-contract-v1-2026-11-24/tests data/research/research-dataset-v1-2026-11-24/tests` → collection lỗi `bargelink_optimizer.f5_models` | TV1 merge facade repo-native và dependency chain qua review; file `data/data_contract.py` giống main, không sửa trong TV2 |
 | F5 Source Lock v1, A/D | `python data/research/pipeline-guard-v1-2026-12-06/guard.py --export-check` → exit 3 trước bước export | Sau facade vẫn phải thay khóa trỏ `.cache/worktrees/f5-offline` theo quyết định TV1/TV2; Source Lock v2 TV2 không tự giải quyết khóa F5 v1 |
 | Acquisition EOL, A đã có cơ chế kiểm | Guard A PASS qua reconstruction đúng hash | Không sửa byte/hash; thống nhất consumer TV1 nếu còn đọc raw bytes khác cơ chế này |
-| DATA-18P snapshot test, B test integration | Hai test cũ đòi toàn bộ apps/services không đổi từ 8b319a4; actual 26 file Backend kế thừa main | Đã sửa guard: data vẫn khóa 8b319a4; apps/services kiểm theo merge-base HEAD–origin/main. Route/FK/distance giữ nguyên; tám negative tests kiểm bảo vệ; manifest chỉ đổi checksum test |
-| DATA-20A working-tree guard, B test integration | `test_protected_paths_are_unchanged` ở dòng 369 yêu cầu docs sạch; trước commit báo `?? docs/data/` | Giữ nguyên test. Yêu cầu CLOSE cho phép commit rồi chạy lại; không dự báo PASS |
+| DATA-18P snapshot test, B đã đóng | Hai test cũ đòi toàn bộ apps/services không đổi từ 8b319a4; actual 26 file Backend kế thừa main | Guard sửa đúng scope và đã PASS: data vẫn khóa 8b319a4; apps/services kiểm theo merge-base HEAD–origin/main. Route/FK/distance giữ nguyên; tám negative tests kiểm bảo vệ; manifest chỉ đổi checksum test |
+| DATA-20A working-tree guard, B đã đóng | Dòng 369 yêu cầu docs sạch; trước commit báo `?? docs/data/` | Test giữ nguyên. Đã PASS sau commit f5969c4 cùng toàn bộ suite; không nới assertion |
 | Baseline main integrity, A | Guard trên worktree b35907d có sẵn: B FAIL, 14 evidence HTML lệch byte và lookup graph legacy chưa thỏa | Sáu gói hiện có đã khôi phục evidence / thêm lock v2; guard integration PASS. Đây là cải thiện của các gói đã merge, không phải công việc làm lại |
 | LOCAL_ONLY, C | 27 tham chiếu vắng → LOCAL_ONLY_ABSENT | Khai báo hợp lệ, chưa xác minh byte ở checkout này; không phân phối lại để ép PASS |
 | Backend v2, D | Expected adapter v2; actual chỉ v1 | TV5 triển khai sau khi contract và provenance được duyệt; không TV2 tự sửa |
 
-A: có trên baseline / lịch sử; B: phát sinh khi kết hợp nhánh; C: artifact/môi trường; D: dependency/contract chưa triển khai. Không xác định hồi quy số liệu. Hai assertion snapshot đã sửa đúng scope trong CLOSE; lỗi docs-clean chỉ được đóng sau kiểm tra commit thật.
+A: có trên baseline / lịch sử; B: phát sinh khi kết hợp nhánh; C: artifact/môi trường; D: dependency/contract chưa triển khai. Không xác định hồi quy số liệu. Cả ba lỗi B đã đóng bằng kiểm tra hậu commit thực tế. Blocker A/C/D vẫn được giữ riêng.
 
 ## 8. Trạng thái phải bảo toàn và điều kiện review main
 
@@ -119,7 +120,7 @@ A: có trên baseline / lịch sử; B: phát sinh khi kết hợp nhánh; C: ar
 - ROAD-FINAL: VERIFIED=0/16; UNVERIFIED=7; RESTRICTED=7; BLOCKED_ORIGIN_CONNECTOR=2. Không nhầm với các đếm nhiều profile/scenario của network checker cũ.
 - Có thể dùng ngay: audit offline, provenance/compatibility, giả định nghiên cứu có nhãn và BASE synthetic đã duyệt cho demo nghiên cứu.
 - Chưa được dùng vận hành: tọa độ/cổng mới, tuyến nghiên cứu, time model MC và emission factor candidates; chưa phê duyệt phân phối nguồn, GLEC version/boundary, rounding, mùa hay Mode B.
-- Trước review main: cập nhật ref GitHub khi mạng hoạt động; review bằng chứng sửa guard DATA-18P; chạy lại docs-clean sau commit; TV1 giải dependency source lock/facade; TV5 quyết định adapter v2. Các blocker runtime vẫn phải ghi rõ, không coi đã hoàn tất E2E.
+- Trước review main: cập nhật ref GitHub khi mạng hoạt động; reviewer kiểm bằng chứng sửa guard DATA-18P và checksum transition; TV1 giải dependency source lock/facade; TV5 quyết định adapter v2. Regression TV2 đã xanh; blocker runtime vẫn ghi rõ, không coi đã hoàn tất E2E.
 
 ## 9. Tái lập
 
@@ -159,7 +160,7 @@ npm test -- --runTestsByPath src/plans/f5-input-mapper.spec.ts src/plans/f5-inpu
 
 ## 10. Commit và bàn giao
 
-Yêu cầu TV2-DATA-INTEGRATION-CLOSE cho phép commit đúng phạm vi sau review, nhưng chưa push. HEAD bắt đầu CLOSE là `5d2ec3e`. Kết quả hậu commit chỉ ghi sau thực chạy. Không tạo PR, không merge/push main, không force-push, không thao tác stash. Chỉ stage các file cụ thể thuộc integration.
+Đã tạo commit `f5969c49041b4cdb0f7235f7a25b45eaddba63f2` sau rà soát đúng 16 file; chưa push. Bộ test hậu commit thực chạy đạt 386 PASS / 0 FAIL / 4 SKIP. Cập nhật kết quả kiểm chứng được tách vào commit tài liệu tiếp theo; sau đó phải chạy lại riêng test yêu cầu docs sạch. Không tạo PR, không merge/push main, không force-push, không thao tác stash.
 
 Commit message theo yêu cầu: `test(data): finalize TV2 integration verification and handoff`.
 
@@ -199,3 +200,15 @@ Với từng dòng dưới đây: thuộc TV2, cần commit; không đổi BASE,
 | docs/data/tv2-integration-compatibility.csv | Field mapping table |
 
 Bổ sung CLOSE: comparator, baseline comparison report, tám mutation tests và checksum revision report. Hai file tracked sửa trong gói node là test và manifest; chỉ checksum test thay đổi. Tổng tập review/commit: 16 file. Không có file phát sinh ngoài phạm vi.
+
+### Kết quả chốt sau commit triển khai
+
+- Trước CLOSE: 375 PASS / 3 FAIL / 4 SKIP.
+- Trước commit, sau sửa guard và thêm tám mutation tests: 385 PASS / 1 FAIL / 4 SKIP; docs-clean vẫn lỗi vì tài liệu chưa commit.
+- Sau commit f5969c4: ba test cũ 3/3 PASS; full TV2 386 PASS / 0 FAIL / 4 SKIP trong 58,57 s.
+- Checkout sạch `.cache/worktrees/tv2-integration-close-check`, detached cùng f5969c4: full TV2 386 PASS / 0 FAIL / 4 SKIP trong 81,47 s; Git sạch sau test. Không cài dependency hay chép external evidence vào checkout.
+- Integration 27/27, optimizer 48/48 và Backend 65/65 đã thực chạy lại trong CLOSE; đây là các suite chồng lặp một phần, không cộng thành tổng chung.
+
+Bốn SKIP gồm ba test readiness phụ thuộc checkout TV1 lịch sử và một probe MC tùy chọn không bật trong full suite. Probe MC được chạy riêng với source TV1 chỉ định, đã nằm trong 27 test integration đạt. Các suite legacy contract còn thiếu facade vẫn BLOCKED_BY_DEPENDENCY, không nằm trong tổng full TV2 nêu trên.
+
+Regression closure TV2 đã hoàn thành. Verdict vẫn **DATA_INTEGRATION_READY_WITH_CONDITIONS** cho phạm vi nghiên cứu: remote freshness chưa xác minh được, TV1 facade/khóa F5 v1 và Backend v2 vẫn cần owner xử lý. Không nâng dữ liệu thành operational-ready hoặc tự merge main.
