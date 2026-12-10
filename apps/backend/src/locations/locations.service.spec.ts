@@ -25,6 +25,7 @@ const record: LocationRecord = {
   sourceName: 'locations-unit-test',
   sourceUrl: null,
   sourceRetrievedAt: null,
+  tv2Provenance: null,
   createdAt: new Date('2026-11-21T00:00:00.000Z'),
   updatedAt: new Date('2026-11-21T00:00:00.000Z'),
 };

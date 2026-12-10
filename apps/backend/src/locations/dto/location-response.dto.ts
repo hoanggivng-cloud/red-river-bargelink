@@ -41,6 +41,12 @@ export class LocationResponseDto {
   @ApiProperty({ type: String, format: 'date-time', nullable: true })
   sourceRetrievedAt!: Date | null;
 
+  @ApiProperty({
+    nullable: true,
+    description: 'TV2 source record lineage and research verification state',
+  })
+  tv2Provenance!: Record<string, unknown> | null;
+
   @ApiProperty({ type: String, format: 'date-time' })
   createdAt!: Date;
 

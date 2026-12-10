@@ -22,6 +22,8 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "prisma db seed",
+    "tv2:import-coordinates": "tsx scripts/import-tv2-coordinates.ts",
+    "tv2:import-research-routes": "tsx scripts/import-tv2-research-routes.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
