@@ -1,0 +1,123 @@
+{
+  "contract_version": "f4.1",
+  "request_id": "f4f4f4f4-0000-4000-8000-000000000002",
+  "lot_id": "SYN-BASE",
+  "status": "OK",
+  "recommendation": "MULTIMODAL",
+  "data_status": "synthetic",
+  "containers": {
+    "20FT": 0,
+    "40FT": 20
+  },
+  "total_teu": 40,
+  "barge_trips": 1,
+  "road_cost_vnd": 160000000,
+  "multimodal_cost_vnd": 154000000,
+  "common_cost_vnd": 40000000,
+  "delta_vnd": 6000000,
+  "unit_margin_vnd_per_container": 1800000,
+  "fixed_difference_vnd": 0,
+  "trip_fixed_cost_vnd": 30000000,
+  "breakeven_containers_continuous": {
+    "ratio": "50/3",
+    "ratio_decimal": "16.666667"
+  },
+  "breakeven_min_containers": 17,
+  "max_miss_probability_for_breakeven": {
+    "ratio": "2/25",
+    "ratio_decimal": "0.08"
+  },
+  "multimodal_win_ranges": null,
+  "breakdown": [
+    {
+      "item_id": "R_TRUCK",
+      "scope": "ROAD",
+      "basis": "PER_CONTAINER",
+      "quantity": 20,
+      "unit_amount_vnd": 6000000,
+      "line_total_vnd": 120000000
+    },
+    {
+      "item_id": "R_EXPRESSWAY",
+      "scope": "ROAD",
+      "basis": "PER_CONTAINER",
+      "quantity": 20,
+      "unit_amount_vnd": null,
+      "line_total_vnd": 0
+    },
+    {
+      "item_id": "R_PORT_INFRA",
+      "scope": "ROAD",
+      "basis": "PER_CONTAINER",
+      "quantity": 20,
+      "unit_amount_vnd": null,
+      "line_total_vnd": 0
+    },
+    {
+      "item_id": "M_DRAYAGE",
+      "scope": "MULTIMODAL",
+      "basis": "PER_CONTAINER",
+      "quantity": 20,
+      "unit_amount_vnd": 1500000,
+      "line_total_vnd": 30000000
+    },
+    {
+      "item_id": "M_ICD_HANDLING",
+      "scope": "MULTIMODAL",
+      "basis": "PER_CONTAINER",
+      "quantity": 20,
+      "unit_amount_vnd": 1200000,
+      "line_total_vnd": 24000000
+    },
+    {
+      "item_id": "M_BARGE_FREIGHT",
+      "scope": "MULTIMODAL",
+      "basis": "PER_TEU",
+      "quantity": 40,
+      "unit_amount_vnd": 500000,
+      "line_total_vnd": 20000000
+    },
+    {
+      "item_id": "M_BARGE_TRIP",
+      "scope": "MULTIMODAL",
+      "basis": "PER_TRIP",
+      "quantity": 1,
+      "unit_amount_vnd": 30000000,
+      "line_total_vnd": 30000000
+    },
+    {
+      "item_id": "M_DISCHARGE",
+      "scope": "MULTIMODAL",
+      "basis": "PER_TEU",
+      "quantity": 40,
+      "unit_amount_vnd": null,
+      "line_total_vnd": 0
+    },
+    {
+      "item_id": "M_PORT_INFRA",
+      "scope": "MULTIMODAL",
+      "basis": "PER_CONTAINER",
+      "quantity": 20,
+      "unit_amount_vnd": null,
+      "line_total_vnd": 0
+    },
+    {
+      "item_id": "C_PORT_TERMINAL",
+      "scope": "COMMON",
+      "basis": "PER_CONTAINER",
+      "quantity": 20,
+      "unit_amount_vnd": 2000000,
+      "line_total_vnd": 40000000
+    },
+    {
+      "item_id": "risk_expected_penalty",
+      "scope": "MULTIMODAL",
+      "basis": "PER_CONTAINER",
+      "quantity": 20,
+      "unit_amount_vnd": 500000,
+      "line_total_vnd": 10000000
+    }
+  ],
+  "missing_inputs": [],
+  "notes": []
+}
