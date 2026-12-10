@@ -184,6 +184,10 @@ export class EirPersistenceService {
     }));
   }
 
+  listRecentSyntheticDocuments(limit: number) {
+    return this.repository.findRecentSyntheticDocuments(limit);
+  }
+
   readReviewRevision(documentId: string): Promise<number> {
     return this.repository.findReviewRevision(documentId);
   }

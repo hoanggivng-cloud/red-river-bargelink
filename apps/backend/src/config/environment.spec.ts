@@ -57,6 +57,22 @@ describe('validateEnvironment planning worker gates', () => {
     ).toBe(true);
   });
 
+  it('keeps browser EIR reads disabled by default and development-only', () => {
+    expect(validateEnvironment({}).EIR_BROWSER_READ_ENABLED).toBe(false);
+    expect(() =>
+      validateEnvironment({
+        NODE_ENV: 'production',
+        EIR_BROWSER_READ_ENABLED: true,
+      }),
+    ).toThrow(/development or test/);
+    expect(
+      validateEnvironment({
+        NODE_ENV: 'development',
+        EIR_BROWSER_READ_ENABLED: true,
+      }).EIR_BROWSER_READ_ENABLED,
+    ).toBe(true);
+  });
+
   it('uses a separate provisional OCR extraction timeout and validates its bounds', () => {
     expect(validateEnvironment({}).OCR_EXTRACT_TIMEOUT_MS).toBe(30_000);
     expect(
