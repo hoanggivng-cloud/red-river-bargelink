@@ -1,0 +1,485 @@
+{
+  "label": "SYNTHETIC - not operating data; not in the approved dataset catalog",
+  "contract_version": "mc-risk.v1",
+  "seed": 20261208,
+  "samples": {
+    "pre_optimization": 1000,
+    "post_optimization": 10000
+  },
+  "environment": {
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "machine": "Windows-10-10.0.26300-SP0"
+  },
+  "fixture_runs": [
+    {
+      "season": "dry",
+      "pre_pairs": [
+        {
+          "shipment": "LOT_GATE",
+          "trip": "TRIP_1",
+          "late_count": 244,
+          "p_bps": 2440,
+          "p_bps_ci95": [
+            2183,
+            2716
+          ]
+        },
+        {
+          "shipment": "LOT_GATE",
+          "trip": "TRIP_2",
+          "late_count": 0,
+          "p_bps": 0,
+          "p_bps_ci95": [
+            0,
+            39
+          ]
+        },
+        {
+          "shipment": "LOT_LATE",
+          "trip": "TRIP_1",
+          "late_count": 1000,
+          "p_bps": 10000,
+          "p_bps_ci95": [
+            9961,
+            10000
+          ]
+        },
+        {
+          "shipment": "LOT_LATE",
+          "trip": "TRIP_2",
+          "late_count": 0,
+          "p_bps": 0,
+          "p_bps_ci95": [
+            0,
+            39
+          ]
+        },
+        {
+          "shipment": "LOT_MODERATE",
+          "trip": "TRIP_1",
+          "late_count": 50,
+          "p_bps": 500,
+          "p_bps_ci95": [
+            381,
+            654
+          ]
+        },
+        {
+          "shipment": "LOT_MODERATE",
+          "trip": "TRIP_2",
+          "late_count": 1000,
+          "p_bps": 10000,
+          "p_bps_ci95": [
+            9961,
+            10000
+          ]
+        },
+        {
+          "shipment": "LOT_ONTIME",
+          "trip": "TRIP_1",
+          "late_count": 0,
+          "p_bps": 0,
+          "p_bps_ci95": [
+            0,
+            39
+          ]
+        },
+        {
+          "shipment": "LOT_ONTIME",
+          "trip": "TRIP_2",
+          "late_count": 0,
+          "p_bps": 0,
+          "p_bps_ci95": [
+            0,
+            39
+          ]
+        },
+        {
+          "shipment": "LOT_RISKY",
+          "trip": "TRIP_1",
+          "late_count": 503,
+          "p_bps": 5030,
+          "p_bps_ci95": [
+            4720,
+            5340
+          ]
+        },
+        {
+          "shipment": "LOT_RISKY",
+          "trip": "TRIP_2",
+          "late_count": 1000,
+          "p_bps": 10000,
+          "p_bps_ci95": [
+            9961,
+            10000
+          ]
+        }
+      ],
+      "f5_status": "OPTIMAL",
+      "f5_assignments": [
+        {
+          "shipment_id": "LOT_ONTIME",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_1",
+          "miss_probability": "0.0000"
+        },
+        {
+          "shipment_id": "LOT_RISKY",
+          "option": "ROAD",
+          "trip_id": null,
+          "miss_probability": null
+        },
+        {
+          "shipment_id": "LOT_MODERATE",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_1",
+          "miss_probability": "0.0500"
+        },
+        {
+          "shipment_id": "LOT_GATE",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_2",
+          "miss_probability": "0.0000"
+        },
+        {
+          "shipment_id": "LOT_LATE",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_2",
+          "miss_probability": "0.0000"
+        }
+      ],
+      "f5_total_cost_vnd": "28450000",
+      "f5_violations": [],
+      "post_lots": [
+        {
+          "shipment_id": "LOT_GATE",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_2",
+          "pre_p_bps": 0,
+          "post_p_bps": 0
+        },
+        {
+          "shipment_id": "LOT_LATE",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_2",
+          "pre_p_bps": 0,
+          "post_p_bps": 0
+        },
+        {
+          "shipment_id": "LOT_MODERATE",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_1",
+          "pre_p_bps": 500,
+          "post_p_bps": 519
+        },
+        {
+          "shipment_id": "LOT_ONTIME",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_1",
+          "pre_p_bps": 0,
+          "post_p_bps": 0
+        },
+        {
+          "shipment_id": "LOT_RISKY",
+          "option": "ROAD",
+          "trip_id": null,
+          "pre_p_bps": null,
+          "post_p_bps": null
+        }
+      ],
+      "post_plan": {
+        "base_cost_vnd": "28200000",
+        "f5_objective_cost_vnd": "28450000",
+        "expected_penalty_vnd": "259500",
+        "expected_cost_vnd": "28459500",
+        "p95_cost_vnd": "33200000",
+        "max_sampled_cost_vnd": "33200000",
+        "p_any_lot_late_bps": 519,
+        "expected_late_containers": "519/10000",
+        "quantile_definition": "smallest sampled x with F(x) >= 0.95; may be below the mean when P(any lot late) < 5%"
+      },
+      "post_lots_exceeding_beta": []
+    },
+    {
+      "season": "wet",
+      "pre_pairs": [
+        {
+          "shipment": "LOT_GATE",
+          "trip": "TRIP_1",
+          "late_count": 244,
+          "p_bps": 2440,
+          "p_bps_ci95": [
+            2183,
+            2716
+          ]
+        },
+        {
+          "shipment": "LOT_GATE",
+          "trip": "TRIP_2",
+          "late_count": 94,
+          "p_bps": 940,
+          "p_bps_ci95": [
+            774,
+            1137
+          ]
+        },
+        {
+          "shipment": "LOT_LATE",
+          "trip": "TRIP_1",
+          "late_count": 1000,
+          "p_bps": 10000,
+          "p_bps_ci95": [
+            9961,
+            10000
+          ]
+        },
+        {
+          "shipment": "LOT_LATE",
+          "trip": "TRIP_2",
+          "late_count": 94,
+          "p_bps": 940,
+          "p_bps_ci95": [
+            774,
+            1137
+          ]
+        },
+        {
+          "shipment": "LOT_MODERATE",
+          "trip": "TRIP_1",
+          "late_count": 924,
+          "p_bps": 9240,
+          "p_bps_ci95": [
+            9059,
+            9389
+          ]
+        },
+        {
+          "shipment": "LOT_MODERATE",
+          "trip": "TRIP_2",
+          "late_count": 1000,
+          "p_bps": 10000,
+          "p_bps_ci95": [
+            9961,
+            10000
+          ]
+        },
+        {
+          "shipment": "LOT_ONTIME",
+          "trip": "TRIP_1",
+          "late_count": 0,
+          "p_bps": 0,
+          "p_bps_ci95": [
+            0,
+            39
+          ]
+        },
+        {
+          "shipment": "LOT_ONTIME",
+          "trip": "TRIP_2",
+          "late_count": 94,
+          "p_bps": 940,
+          "p_bps_ci95": [
+            774,
+            1137
+          ]
+        },
+        {
+          "shipment": "LOT_RISKY",
+          "trip": "TRIP_1",
+          "late_count": 990,
+          "p_bps": 9900,
+          "p_bps_ci95": [
+            9816,
+            9946
+          ]
+        },
+        {
+          "shipment": "LOT_RISKY",
+          "trip": "TRIP_2",
+          "late_count": 1000,
+          "p_bps": 10000,
+          "p_bps_ci95": [
+            9961,
+            10000
+          ]
+        }
+      ],
+      "f5_status": "OPTIMAL",
+      "f5_assignments": [
+        {
+          "shipment_id": "LOT_ONTIME",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_1",
+          "miss_probability": "0.0000"
+        },
+        {
+          "shipment_id": "LOT_RISKY",
+          "option": "ROAD",
+          "trip_id": null,
+          "miss_probability": null
+        },
+        {
+          "shipment_id": "LOT_MODERATE",
+          "option": "ROAD",
+          "trip_id": null,
+          "miss_probability": null
+        },
+        {
+          "shipment_id": "LOT_GATE",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_2",
+          "miss_probability": "0.0940"
+        },
+        {
+          "shipment_id": "LOT_LATE",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_2",
+          "miss_probability": "0.0940"
+        }
+      ],
+      "f5_total_cost_vnd": "31140000",
+      "f5_violations": [],
+      "post_lots": [
+        {
+          "shipment_id": "LOT_GATE",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_2",
+          "pre_p_bps": 940,
+          "post_p_bps": 909
+        },
+        {
+          "shipment_id": "LOT_LATE",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_2",
+          "pre_p_bps": 940,
+          "post_p_bps": 909
+        },
+        {
+          "shipment_id": "LOT_MODERATE",
+          "option": "ROAD",
+          "trip_id": null,
+          "pre_p_bps": null,
+          "post_p_bps": null
+        },
+        {
+          "shipment_id": "LOT_ONTIME",
+          "option": "MULTIMODAL",
+          "trip_id": "TRIP_1",
+          "pre_p_bps": 0,
+          "post_p_bps": 0
+        },
+        {
+          "shipment_id": "LOT_RISKY",
+          "option": "ROAD",
+          "trip_id": null,
+          "pre_p_bps": null,
+          "post_p_bps": null
+        }
+      ],
+      "post_plan": {
+        "base_cost_vnd": "30200000",
+        "f5_objective_cost_vnd": "31140000",
+        "expected_penalty_vnd": "909000",
+        "expected_cost_vnd": "31109000",
+        "p95_cost_vnd": "40200000",
+        "max_sampled_cost_vnd": "40200000",
+        "p_any_lot_late_bps": 909,
+        "expected_late_containers": "909/5000",
+        "quantile_definition": "smallest sampled x with F(x) >= 0.95; may be below the mean when P(any lot late) < 5%"
+      },
+      "post_lots_exceeding_beta": []
+    }
+  ],
+  "timing_note": "local wall-clock; MC(1k) + F5 core + MC(10k); not an SLA",
+  "timing": [
+    {
+      "lots": 10,
+      "trips": 4,
+      "seed": 20270101,
+      "f5_status": "OPTIMAL",
+      "pre_monte_carlo": 0.018,
+      "post_monte_carlo": 0.025,
+      "f5_solve": 0.031,
+      "total": 0.096,
+      "budget_status": "WITHIN_BUDGET"
+    },
+    {
+      "lots": 10,
+      "trips": 4,
+      "seed": 20270102,
+      "f5_status": "OPTIMAL",
+      "pre_monte_carlo": 0.021,
+      "post_monte_carlo": 0.015,
+      "f5_solve": 0.023,
+      "total": 0.072,
+      "budget_status": "WITHIN_BUDGET"
+    },
+    {
+      "lots": 30,
+      "trips": 6,
+      "seed": 20270101,
+      "f5_status": "OPTIMAL",
+      "pre_monte_carlo": 0.071,
+      "post_monte_carlo": 0.071,
+      "f5_solve": 0.47,
+      "total": 0.694,
+      "budget_status": "WITHIN_BUDGET"
+    },
+    {
+      "lots": 30,
+      "trips": 6,
+      "seed": 20270102,
+      "f5_status": "OPTIMAL",
+      "pre_monte_carlo": 0.084,
+      "post_monte_carlo": 0.055,
+      "f5_solve": 0.077,
+      "total": 0.298,
+      "budget_status": "WITHIN_BUDGET"
+    },
+    {
+      "lots": 60,
+      "trips": 12,
+      "seed": 20270101,
+      "f5_status": "OPTIMAL",
+      "pre_monte_carlo": 0.258,
+      "post_monte_carlo": 0.206,
+      "f5_solve": 0.474,
+      "total": 1.172,
+      "budget_status": "WITHIN_BUDGET"
+    },
+    {
+      "lots": 60,
+      "trips": 12,
+      "seed": 20270102,
+      "f5_status": "OPTIMAL",
+      "pre_monte_carlo": 0.807,
+      "post_monte_carlo": 0.722,
+      "f5_solve": 1.917,
+      "total": 4.335,
+      "budget_status": "WITHIN_BUDGET"
+    },
+    {
+      "lots": 120,
+      "trips": 24,
+      "seed": 20270101,
+      "f5_status": "OPTIMAL",
+      "pre_monte_carlo": 3.709,
+      "post_monte_carlo": 3.367,
+      "f5_solve": 7.604,
+      "total": 18.271,
+      "budget_status": "WITHIN_BUDGET"
+    },
+    {
+      "lots": 120,
+      "trips": 24,
+      "seed": 20270102,
+      "f5_status": "OPTIMAL",
+      "pre_monte_carlo": 3.482,
+      "post_monte_carlo": 3.453,
+      "f5_solve": 5.83,
+      "total": 16.511,
+      "budget_status": "WITHIN_BUDGET"
+    }
+  ]
+}

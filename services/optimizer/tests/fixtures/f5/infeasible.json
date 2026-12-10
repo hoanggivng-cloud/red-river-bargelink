@@ -1,0 +1,384 @@
+{
+  "contract_version": "f5-offline.1",
+  "scenario_id": "infeasible",
+  "data_status": "synthetic",
+  "seed": 20261117,
+  "generation_method": "TV1 toy coefficients; seeded random split into disjoint cost components. No operational data.",
+  "model": {
+    "status": "synthetic",
+    "reason": "SYNTHETIC F5 arithmetic exercise; no real tariffs or operating data.",
+    "industrial_parks": [
+      "SYN-IP-A",
+      "SYN-IP-B"
+    ],
+    "icd": "SYN-ICD",
+    "terminal": "SYN-PORT",
+    "beta_bps": 1000,
+    "max_chartered_trips": 2,
+    "emission_cap_kgco2e": 250,
+    "shipments": [
+      {
+        "id": "S1",
+        "park": "SYN-IP-A",
+        "terminal": "SYN-PORT",
+        "n20": 2,
+        "n40": 0,
+        "ready_at": "2026-11-02T00:00:00Z",
+        "cutoff_at": "2026-11-04T00:00:00Z",
+        "truck_vnd_per_container": 10000000,
+        "penalty_vnd_per_container": 10000000,
+        "truck_kgco2e": 200
+      },
+      {
+        "id": "S2",
+        "park": "SYN-IP-B",
+        "terminal": "SYN-PORT",
+        "n20": 0,
+        "n40": 1,
+        "ready_at": "2026-11-02T00:00:00Z",
+        "cutoff_at": "2026-11-03T00:00:00Z",
+        "truck_vnd_per_container": 9000000,
+        "penalty_vnd_per_container": 10000000,
+        "truck_kgco2e": 100
+      },
+      {
+        "id": "S3",
+        "park": "SYN-IP-A",
+        "terminal": "SYN-PORT",
+        "n20": 1,
+        "n40": 0,
+        "ready_at": "2026-11-03T00:00:00Z",
+        "cutoff_at": "2026-11-05T00:00:00Z",
+        "truck_vnd_per_container": 8000000,
+        "penalty_vnd_per_container": 10000000,
+        "truck_kgco2e": 100
+      }
+    ],
+    "trips": [
+      {
+        "id": "J1",
+        "icd": "SYN-ICD",
+        "terminal": "SYN-PORT",
+        "departure_at": "2026-11-02T12:00:00Z",
+        "arrival_at": "2026-11-02T18:00:00Z",
+        "capacity_teu": 0,
+        "fixed_vnd": 4000000,
+        "chartered": true
+      },
+      {
+        "id": "J2",
+        "icd": "SYN-ICD",
+        "terminal": "SYN-PORT",
+        "departure_at": "2026-11-03T12:00:00Z",
+        "arrival_at": "2026-11-03T18:00:00Z",
+        "capacity_teu": 4,
+        "fixed_vnd": 5000000,
+        "chartered": true
+      }
+    ],
+    "pairs": [
+      {
+        "shipment": "S1",
+        "trip": "J1",
+        "multimodal_vnd_per_container": 3000000,
+        "p_bps": 1000,
+        "drayage_h": 2,
+        "terminal_buffer_h": 2,
+        "kgco2e": 80
+      },
+      {
+        "shipment": "S1",
+        "trip": "J2",
+        "multimodal_vnd_per_container": 3000000,
+        "p_bps": 1000,
+        "drayage_h": 2,
+        "terminal_buffer_h": 2,
+        "kgco2e": 80
+      },
+      {
+        "shipment": "S2",
+        "trip": "J1",
+        "multimodal_vnd_per_container": 3000000,
+        "p_bps": 500,
+        "drayage_h": 2,
+        "terminal_buffer_h": 2,
+        "kgco2e": 40
+      },
+      {
+        "shipment": "S2",
+        "trip": "J2",
+        "multimodal_vnd_per_container": 3000000,
+        "p_bps": 500,
+        "drayage_h": 2,
+        "terminal_buffer_h": 2,
+        "kgco2e": 40
+      },
+      {
+        "shipment": "S3",
+        "trip": "J1",
+        "multimodal_vnd_per_container": 3000000,
+        "p_bps": 1000,
+        "drayage_h": 2,
+        "terminal_buffer_h": 2,
+        "kgco2e": 40
+      },
+      {
+        "shipment": "S3",
+        "trip": "J2",
+        "multimodal_vnd_per_container": 3000000,
+        "p_bps": 1000,
+        "drayage_h": 2,
+        "terminal_buffer_h": 2,
+        "kgco2e": 40
+      }
+    ],
+    "locks": [
+      {
+        "shipment": "S1",
+        "option": "J1"
+      }
+    ]
+  },
+  "road_costs": [
+    {
+      "shipment": "S1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TRUCK_DIRECT",
+          "amount_vnd": 9900000
+        },
+        {
+          "code": "TOLL",
+          "amount_vnd": 50000
+        },
+        {
+          "code": "PORT_FEE",
+          "amount_vnd": 50000
+        }
+      ]
+    },
+    {
+      "shipment": "S2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TRUCK_DIRECT",
+          "amount_vnd": 8900000
+        },
+        {
+          "code": "TOLL",
+          "amount_vnd": 50000
+        },
+        {
+          "code": "PORT_FEE",
+          "amount_vnd": 50000
+        }
+      ]
+    },
+    {
+      "shipment": "S3",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TRUCK_DIRECT",
+          "amount_vnd": 7850000
+        },
+        {
+          "code": "TOLL",
+          "amount_vnd": 50000
+        },
+        {
+          "code": "PORT_FEE",
+          "amount_vnd": 100000
+        }
+      ]
+    }
+  ],
+  "multimodal_costs": [
+    {
+      "shipment": "S1",
+      "trip": "J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "DRAYAGE",
+          "amount_vnd": 1000000
+        },
+        {
+          "code": "ICD",
+          "amount_vnd": 500000
+        },
+        {
+          "code": "LIFTING",
+          "amount_vnd": 500000
+        },
+        {
+          "code": "BARGE_VARIABLE",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "PORT_FEE",
+          "amount_vnd": 100000
+        }
+      ]
+    },
+    {
+      "shipment": "S1",
+      "trip": "J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "DRAYAGE",
+          "amount_vnd": 1000000
+        },
+        {
+          "code": "ICD",
+          "amount_vnd": 400000
+        },
+        {
+          "code": "LIFTING",
+          "amount_vnd": 600000
+        },
+        {
+          "code": "BARGE_VARIABLE",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "PORT_FEE",
+          "amount_vnd": 100000
+        }
+      ]
+    },
+    {
+      "shipment": "S2",
+      "trip": "J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "DRAYAGE",
+          "amount_vnd": 1000000
+        },
+        {
+          "code": "ICD",
+          "amount_vnd": 500000
+        },
+        {
+          "code": "LIFTING",
+          "amount_vnd": 500000
+        },
+        {
+          "code": "BARGE_VARIABLE",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "PORT_FEE",
+          "amount_vnd": 100000
+        }
+      ]
+    },
+    {
+      "shipment": "S2",
+      "trip": "J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "DRAYAGE",
+          "amount_vnd": 1000000
+        },
+        {
+          "code": "ICD",
+          "amount_vnd": 600000
+        },
+        {
+          "code": "LIFTING",
+          "amount_vnd": 400000
+        },
+        {
+          "code": "BARGE_VARIABLE",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "PORT_FEE",
+          "amount_vnd": 100000
+        }
+      ]
+    },
+    {
+      "shipment": "S3",
+      "trip": "J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "DRAYAGE",
+          "amount_vnd": 1000000
+        },
+        {
+          "code": "ICD",
+          "amount_vnd": 300000
+        },
+        {
+          "code": "LIFTING",
+          "amount_vnd": 700000
+        },
+        {
+          "code": "BARGE_VARIABLE",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "PORT_FEE",
+          "amount_vnd": 100000
+        }
+      ]
+    },
+    {
+      "shipment": "S3",
+      "trip": "J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "DRAYAGE",
+          "amount_vnd": 1000000
+        },
+        {
+          "code": "ICD",
+          "amount_vnd": 300000
+        },
+        {
+          "code": "LIFTING",
+          "amount_vnd": 700000
+        },
+        {
+          "code": "BARGE_VARIABLE",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "PORT_FEE",
+          "amount_vnd": 100000
+        }
+      ]
+    }
+  ],
+  "trip_costs": [
+    {
+      "trip": "J1",
+      "basis": "VND/trip",
+      "components": [
+        {
+          "code": "BARGE_FIXED",
+          "amount_vnd": 4000000
+        }
+      ]
+    },
+    {
+      "trip": "J2",
+      "basis": "VND/trip",
+      "components": [
+        {
+          "code": "BARGE_FIXED",
+          "amount_vnd": 5000000
+        }
+      ]
+    }
+  ]
+}
