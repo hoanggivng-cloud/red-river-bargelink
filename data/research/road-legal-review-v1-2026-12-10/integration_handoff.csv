@@ -1,0 +1,7 @@
+item,action,condition
+routes.csv / data/processed,NO_CHANGE,no route is VERIFIED; alternatives stay research CANDIDATE
+vehicle_profiles.json,NEEDS_DATA,"axle count, kingpin distance, tare, payload, height, departure time (vehicle_profile_requirements.csv)"
+HICT route choice,OWNER_DECISION,choose between contract path (central-area boundary roads) and S1/S2/S3 candidates after legal scope is confirmed
+Cầu Hồ OSM tag,REPORT_TO_OSM_AFTER_FIELD_CHECK,hgv:conditional weight>=15 appears outdated (reopened 25/01/2025); do not edit locked graph
+data/source_registry.csv,APPEND_AFTER_APPROVAL,"HP_QD11_2026, VN_TT12_2025_TT19_2026, BN_CAU_HO_2025_REOPEN with official text"
+KCN006 connector,KEEP_BLOCKED_ORIGIN_CONNECTOR,operational routes unchanged; connector 3328106640 research-only
