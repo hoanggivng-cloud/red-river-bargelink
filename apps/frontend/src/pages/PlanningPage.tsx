@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BreakevenPanel } from '../components/planning/BreakevenPanel'
 import { WeeklyPlanningPanel } from '../components/planning/WeeklyPlanningPanel'
+import { ResearchOptimizerPanel } from '../components/planning/ResearchOptimizerPanel'
 import { PageHeader } from '../components/ui/PageHeader'
 import { getHashQueryParam, navigateToHash } from '../config/navigation'
 import { useDataMode } from '../context/useDataMode'
@@ -76,6 +77,7 @@ export function PlanningPage() {
       ) : (
         <WeeklyPlanningPanel key={`f5-${dataMode}-${mockVersion}`} />
       )}
+      <ResearchOptimizerPanel />
     </div>
   )
 }

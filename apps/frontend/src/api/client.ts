@@ -246,8 +246,9 @@ export async function apiPost<TResponse, TBody = unknown>(
   path: string,
   body: TBody,
   signal?: AbortSignal,
+  timeoutMs?: number,
 ): Promise<TResponse> {
-  return request<TResponse>('POST', path, { body, signal })
+  return request<TResponse>('POST', path, { body, signal, timeoutMs })
 }
 
 export async function apiPostFormData<TResponse>(
