@@ -13,9 +13,14 @@ async function bootstrap() {
   const reviewMutationsEnabled = config.getOrThrow<boolean>(
     'EIR_REVIEW_MUTATIONS_ENABLED',
   );
+  const researchDemoEnabled = config.getOrThrow<boolean>(
+    'OPTIMIZER_RESEARCH_DEMO_ENABLED',
+  );
   await app.listen(
     app.get(ConfigService).getOrThrow<number>('PORT'),
-    backendListenHost(uploadEnabled || reviewMutationsEnabled),
+    backendListenHost(
+      uploadEnabled || reviewMutationsEnabled || researchDemoEnabled,
+    ),
   );
 }
 void bootstrap();

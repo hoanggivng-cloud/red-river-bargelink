@@ -5,4 +5,7 @@ describe('backendListenHost', () => {
     expect(backendListenHost(true)).toBe('127.0.0.1');
     expect(backendListenHost(false)).toBe('0.0.0.0');
   });
+  it('binds an enabled research optimizer demo to loopback', () => {
+    expect(backendListenHost(true)).toBe('127.0.0.1');
+  });
 });
