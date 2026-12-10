@@ -1,0 +1,7 @@
+node_id,check,result,status
+KCN004,Q1 graph connection park <-> snap,"337/342 park road nodes reach snap 5741871685; 337/342 reached from it (contract blocked edges removed, 4 km box)",CONNECTED_IN_GRAPH
+KCN004,Q2 locked point vs park polygon,"Khu công nghiệp Yên Phong - Giai đoạn 1 (way/598146230): inside=true, distance 0.0 m",INSIDE
+KCN004,"Q3 access=no/private, hgv=no within 1.5 km or in park","20 directed edges BLOCKED: 605359122 {'access': 'no'} in_park=True; [605359112, 605359113, 605359122] {'access': 'no'} in_park=True; [605359121, 605359122] {'access': 'no'} in_park=True; [805410979, 458086637] {'access': 'no'} in_park=True",PRESENT
+KCN004,Q4 maxweight/maxheight/hgv:conditional within 1.5 km or in park,0 directed edges,NONE_IN_GRAPH_TAGS
+KCN004,Q5 official gate evidence,no official source on the truck gate found (DATA-18R/18C); *.bacninh.gov.vn needs manual collection,MISSING
+KCN004,Q6 alternative routes reduce restrictions,"ICD: original 13 BLOCKED access=no edges -> contract candidate 0 blocked, +18 m; PORT: same path, 3 UNKNOWN edges remain",ICD_IMPROVED_PORT_UNCHANGED
