@@ -1,0 +1,229 @@
+{
+  "contract_version": "planning-optimizer-http.v2",
+  "input_schema_version": "f5-offline.1",
+  "request_id": "7145624c-79cb-4add-907e-8b2dbdf30d0d",
+  "plan_id": "08ebfc10-c4ab-49fa-951c-831a43e9bd3d",
+  "idempotency_key": "test-only-19621359-0a2f-4f92-bb10-1b33b089c721",
+  "input_sha256": "090ff43bc98f7feb8903035f46f37ed62e48d37d41c53414bb1350c25721c036",
+  "request_sha256": "d5845bfb74309f8f1cd274df6bfd3779458a10c62d22f97ee03493cde8225492",
+  "effective_input_sha256": "090ff43bc98f7feb8903035f46f37ed62e48d37d41c53414bb1350c25721c036",
+  "optimization_mode": "balanced",
+  "objective_params": {
+    "epsilon_kgco2e": 3024
+  },
+  "risk_source": "precomputed",
+  "solve_status": "OPTIMAL",
+  "simulation_status": "NOT_APPLICABLE",
+  "pipeline_status": "COMPLETE",
+  "termination_reason": "OPTIMALITY_PROVEN",
+  "failed_stage": null,
+  "stages": [
+    {
+      "stage": "min_cost",
+      "role": "primary",
+      "minimize": "cost",
+      "emission_cap_kgco2e": 3024,
+      "cost_cap_vnd": null,
+      "solve_status": "OPTIMAL",
+      "solver_invoked": true,
+      "time_budget_s": 44
+    },
+    {
+      "stage": "tie_break_min_co2e",
+      "role": "tie_break",
+      "minimize": "emissions",
+      "emission_cap_kgco2e": 3024,
+      "cost_cap_vnd": "152556800",
+      "solve_status": "OPTIMAL",
+      "solver_invoked": true,
+      "time_budget_s": 44
+    }
+  ],
+  "constraints": {
+    "payload_emission_cap_kgco2e": 3024,
+    "payload_emission_cap_applied": false,
+    "emission_cap_applied_kgco2e": 3024,
+    "cost_cap_applied_vnd": null,
+    "c_min_vnd": null
+  },
+  "total_cost_vnd": "152556800",
+  "total_kgco2e": "3000",
+  "assignments": [
+    {
+      "shipment_id": "SYN_KCN001_20",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "4670800",
+      "co2e_kg": "60",
+      "miss_probability": "0.0200"
+    },
+    {
+      "shipment_id": "SYN_KCN001_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "6879200",
+      "co2e_kg": "180",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN002_20",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "9521600",
+      "co2e_kg": "120",
+      "miss_probability": "0.0800"
+    },
+    {
+      "shipment_id": "SYN_KCN002_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "13758400",
+      "co2e_kg": "360",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN003_20",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "5850000",
+      "co2e_kg": "120",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN003_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "13758400",
+      "co2e_kg": "360",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN004_20",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "11700000",
+      "co2e_kg": "240",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN004_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "6879200",
+      "co2e_kg": "180",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN005_20",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "4760800",
+      "co2e_kg": "60",
+      "miss_probability": "0.0800"
+    },
+    {
+      "shipment_id": "SYN_KCN005_40",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "14079200",
+      "co2e_kg": "180",
+      "miss_probability": "0.0200"
+    },
+    {
+      "shipment_id": "SYN_KCN006_20",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "4760800",
+      "co2e_kg": "60",
+      "miss_probability": "0.0800"
+    },
+    {
+      "shipment_id": "SYN_KCN006_40",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "14079200",
+      "co2e_kg": "180",
+      "miss_probability": "0.0200"
+    },
+    {
+      "shipment_id": "SYN_KCN007_20",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "9521600",
+      "co2e_kg": "120",
+      "miss_probability": "0.0800"
+    },
+    {
+      "shipment_id": "SYN_KCN007_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "6879200",
+      "co2e_kg": "180",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN008_20",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "11700000",
+      "co2e_kg": "240",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN008_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "13758400",
+      "co2e_kg": "360",
+      "miss_probability": null
+    }
+  ],
+  "opened_trips": [
+    {
+      "trip_id": "SYN_J1",
+      "cost_vnd": "0"
+    }
+  ],
+  "risk_summary": {
+    "risk_source": "precomputed",
+    "beta_bps": 1000,
+    "max_assigned_p_bps": 800,
+    "expected_penalty_vnd": "870000",
+    "pre_risk": null,
+    "post_evaluation": null
+  },
+  "emission_summary": {
+    "unit": "kgCO2e",
+    "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+    "road_kgco2e": 2220,
+    "barge_kgco2e": 780,
+    "road_teu": 23,
+    "barge_teu": 15,
+    "road_lots": 9,
+    "barge_lots": 7,
+    "kgco2e_per_teu": "1500/19",
+    "zero_truck_kgco2e_shipments": [],
+    "zero_pair_kgco2e": [],
+    "provenance": {
+      "data_status": "synthetic",
+      "model_status": "synthetic",
+      "reason": "Research stress proposal only; no real shipments, quotes, schedules or available bookings. Common equal fees excluded from both cost alternatives by study boundary."
+    },
+    "zero_rule_status": "PENDING_APPROVAL: a supplied 0 is accepted as the producer's value and listed; DATA-20A proposes 'a rounded 0 is BLOCKED_BY_DATA', not yet decided"
+  },
+  "data_status": "synthetic",
+  "solver_version": "ortools 9.15.6755; SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+  "diagnostics": [],
+  "budget": {
+    "total_s": 45,
+    "elapsed_s": 0.02758679201360792,
+    "status": "WITHIN_BUDGET",
+    "exhausted_at": null,
+    "timing_s": {
+      "validation": 0.01043816699529998,
+      "pre_monte_carlo": 0,
+      "solve": 0.01359975102241151,
+      "post_monte_carlo": 0
+    }
+  }
+}
