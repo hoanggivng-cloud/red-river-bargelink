@@ -35,7 +35,7 @@ export function EirPage() {
         featureCode="F3 · F10 · EIR"
         title={view.statistics ? 'Thống kê thời gian vận chuyển từ EIR' : 'Số hóa & đối soát phiếu EIR'}
         subtitle={view.statistics
-          ? 'Xem mẫu thời gian từ cặp EIR đã xác nhận theo cảng và mùa.'
+          ? 'Xem mẫu OCR 0.3-proposed, giữ riêng node, mode, season và data status trong luồng demo.'
           : 'Tải chứng từ PDF/JPEG/PNG, xem song song bản gốc và trường trích xuất OCR, kiểm tra lại lỗi ISO 6346 trước khi xác nhận.'}
         stageLabel={view.statistics
           ? dataMode === 'mock' ? 'F10 · Ví dụ TV3' : 'F10 API · BLOCKED'
