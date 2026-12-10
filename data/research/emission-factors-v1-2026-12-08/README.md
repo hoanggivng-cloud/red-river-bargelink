@@ -82,7 +82,8 @@ Xem `tv1_emission_contract.json` (`pending_approvals`, `missing_parameters`). N�
 - Dòng `EV20A_GLEC_V33_PUBLISHED` (phiên bản GLEC hiện hành) **giữ nguyên `REAL_VERIFIED`** như lúc truy cập, nhưng trên checkout không có tệp gốc được báo `REAL_VERIFIED_LOCAL_ONLY_NOT_VERIFIED_HERE`. Dòng này chỉ là thông tin phiên bản (`VERSION_CURRENCY`), không phải đầu vào số của bất kỳ tham số nào.
 - Quy tắc builder: evidence thường thiếu tệp hoặc sai hash → FAIL. LOCAL_ONLY thiếu metadata hoặc metadata sai → FAIL. LOCAL_ONLY vắng mặt → chấp nhận (`LOCAL_ONLY_ABSENT`). LOCAL_ONLY có mặt mà sai hash → FAIL.
 - 38 dòng tham số, `emission_boundaries.csv`, `f5_field_mapping.csv` và `tv1_emission_contract.json` **trùng byte** với 05455ef. Chỉ đổi `manifest.json`, builder, test, `.gitignore`, README, và dòng `EV20A_GLEC_V33_PUBLISHED` của register (ghi chú ở `limitations`, hash Crosswalk ở `supporting_files`).
-- Ghi nguồn: *GLEC Framework for Logistics Emissions Accounting and Reporting, version 3.3. © Smart Freight Centre, 2026.*
+- Ghi nguồn (theo "Suggested Citation", trang 6 của PDF v3.3 đã lưu, SHA-256 `1127a4db…83af`): *Smart Freight Centre. Global Logistics Emissions Council Framework for Logistics Emissions Accounting and Reporting; v3.3 edition, revised and updated (October 2026). ISBN 978-90-833629-0-8, SFC Document ID SFC-GUID-001 v3.3. © Smart Freight Centre. 2026.*
+- Điều khoản tái bản v3.3 (trang 6): cho phép tái bản toàn bộ hoặc một phần cho mục đích giáo dục hoặc phi lợi nhuận, không cần xin phép riêng, với điều kiện ghi nguồn; cấm bán lại và mọi mục đích thương mại nếu không có văn bản cho phép của SFC. Gói này dùng PDF trong repo đồ án sinh viên, không thương mại; không được tái sử dụng PDF này cho mục đích thương mại.
 
 ## Chạy lại
 
