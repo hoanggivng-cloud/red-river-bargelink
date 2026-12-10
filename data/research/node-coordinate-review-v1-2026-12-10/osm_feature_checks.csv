@@ -1,0 +1,25 @@
+node_id,version,nearest_named_area_osm,nearest_named_area_name,nearest_named_area_dist_m,nearest_highway_osm,nearest_highway_class,nearest_highway_dist_m,nearest_gate_osm,nearest_gate_dist_m,nearest_water_osm,nearest_water_dist_m
+KCN001,baseline,way/597872887,Khu công nghiệp Quế Võ,0.0,way/1409518168,service,1.7,node/13142022308,266.4,way/1503619211,141.6
+KCN001,2026-11-22,way/597872887,Khu công nghiệp Quế Võ,0.0,way/1063242879,service,0.2,node/13208819770,190.6,way/1476202994,447.0
+KCN002,baseline,way/597920929,Khu công nghiệp Quế Võ II,0.0,way/604412612,residential,22.2,,,way/1422607583,797.7
+KCN002,2026-11-22,way/597920929,Khu công nghiệp Quế Võ II,0.0,way/604412619,tertiary,2.2,,,way/1422607583,803.6
+KCN003,baseline,way/1184113104,Khu công nghiệp Quế Võ III,0.0,way/896550256,secondary,4.3,node/12803450927,6.7,way/1324630215,27.7
+KCN003,2026-11-22,way/1184113104,Khu công nghiệp Quế Võ III,0.0,way/896550256,secondary,0.6,node/12803450927,14.7,way/1324630215,34.1
+KCN004,baseline,way/598146230,Khu công nghiệp Yên Phong - Giai đoạn 1,0.0,way/458086642,tertiary,0.6,,,way/1446313219,473.2
+KCN004,2026-11-22,way/598146230,Khu công nghiệp Yên Phong - Giai đoạn 1,0.0,way/458086642,tertiary,0.6,,,way/1446313219,473.2
+KCN005,baseline,way/1257183934,Khu Công Nghiệp Yên Phong II C,0.0,way/1396021711,service,0.7,node/13195328769,17.8,way/1568672750,753.1
+KCN005,2026-11-22,way/1257183934,Khu Công Nghiệp Yên Phong II C,404.0,way/1257183911,tertiary,3.7,,,way/1326287174,658.1
+KCN006,baseline,way/28473576,Khu công nghiệp Tiên Sơn,0.0,way/1524792884,service,7.8,,,way/652818897,753.3
+KCN006,2026-11-22,way/28473576,Khu công nghiệp Tiên Sơn,17.8,way/326189311,motorway_link,1.7,,,way/1550059336,263.3
+KCN007,baseline,way/642268651,Khu công nghiệp Đại Đồng - Hoàn Sơn,0.0,way/1057791547,service,6.5,node/13142020369,81.2,way/1324633861,447.4
+KCN007,2026-11-22,way/642268651,Khu công nghiệp Đại Đồng - Hoàn Sơn,0.0,way/1057791547,service,6.5,node/13142020369,81.2,way/1324633861,447.4
+KCN008,baseline,way/1265422032,Khu công nghiệp Nam Sơn - Hạp Lĩnh,0.0,way/1427553242,service,6.9,node/12833842609,132.3,way/1384065719,128.5
+KCN008,2026-11-22,way/1265422032,Khu công nghiệp Nam Sơn - Hạp Lĩnh,0.0,way/1427553242,service,6.9,node/12833842609,132.3,way/1384065719,128.5
+ICD001_GATE,baseline,way/973597471,Công ty cổ phần Tân Cảng Quế Võ,0.4,way/897513964,service,5.3,,,relation/11926088,89.6
+ICD001_GATE,2026-11-22,way/973597471,Công ty cổ phần Tân Cảng Quế Võ,56.7,way/973597469,service,2.0,,,way/1414899364,159.5
+ICD001_BERTH,baseline,way/973597471,Công ty cổ phần Tân Cảng Quế Võ,0.0,way/897513964,service,57.4,,,relation/11926088,10.6
+ICD001_BERTH,2026-11-22,way/973597471,Công ty cổ phần Tân Cảng Quế Võ,0.0,way/897513964,service,57.4,,,relation/11926088,10.6
+PORT001_GATE,baseline,relation/12582730,Cảng Lạch Huyện,0.0,way/930811397,service,7.5,,,relation/17163704,1670.2
+PORT001_GATE,2026-11-22,relation/12582730,Cảng Lạch Huyện,0.0,way/930811397,service,15.5,,,relation/17163704,1740.6
+PORT001_BERTH,baseline,relation/12582730,Cảng Lạch Huyện,0.0,way/930811394,service,19.8,,,relation/17163704,1216.8
+PORT001_BERTH,2026-11-22,relation/17013564,"Bến cảng số 3,4,5,6",0.0,way/930811394,service,76.3,,,relation/17163704,1472.7

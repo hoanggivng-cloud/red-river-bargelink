@@ -1,0 +1,5 @@
+# DATA-18C: third-party evidence archived locally but not redistributed (reuse licence not verified).
+# Keep in step with LOCAL in build_decisions.py. URL, access time, publisher and SHA-256 stay in
+# evidence_register.csv; manifest.json -> local_only_evidence pins the hashes.
+/evidence/hict_700-TB-HICT_2025-05-15.pdf
+/evidence/hict_layout_map_vn.svg
