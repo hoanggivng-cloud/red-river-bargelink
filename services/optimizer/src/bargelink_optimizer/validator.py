@@ -4,8 +4,22 @@ from fractions import Fraction
 
 from .f5_input import F5Problem
 
+PAYLOAD_CAP = object()  # default: R7 uses the payload's emission_cap_kgco2e
 
-def validate_plan(problem: F5Problem, result: dict) -> dict:
+
+def validate_plan(
+    problem: F5Problem,
+    result: dict,
+    *,
+    emission_cap_kgco2e=PAYLOAD_CAP,
+    cost_cap_vnd=None,
+) -> dict:
+    """Check a result against the payload, independently of the MIP.
+
+    Defaults reproduce the f5-offline.1 checks. For epsilon-constraint solves the caller
+    passes the caps that solve actually imposed: ``emission_cap_kgco2e`` (int, or None
+    when R7 is not imposed) and ``cost_cap_vnd`` (exact, or None).
+    """
     m = problem.model
     shipments = {s["id"]: s for s in m["shipments"]}
     trips = {t["id"]: t for t in m["trips"]}
@@ -78,7 +92,12 @@ def validate_plan(problem: F5Problem, result: dict) -> dict:
     for lock in m.get("locks", []):
         if choices.get(lock["shipment"]) != lock["option"]:
             violations.append("R6: lock violated")
-    if total_co2 > m["emission_cap_kgco2e"]:
+    cap = (
+        m["emission_cap_kgco2e"]
+        if emission_cap_kgco2e is PAYLOAD_CAP
+        else emission_cap_kgco2e
+    )
+    if cap is not None and total_co2 > cap:
         violations.append("R7: emissions exceeded")
     opened = set()
     for row in result["opened_trip_costs"]:
@@ -97,6 +116,8 @@ def validate_plan(problem: F5Problem, result: dict) -> dict:
         or Fraction(result["metrics"]["total_co2e_kg"]) != total_co2
     ):
         violations.append("total metric mismatch")
+    if cost_cap_vnd is not None and total_cost > Fraction(cost_cap_vnd):
+        violations.append("epsilon cost cap exceeded")
     return {
         "violations": violations,
         "trip_loads": loads,

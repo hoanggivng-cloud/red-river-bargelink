@@ -19,3 +19,8 @@ line-length = 88
 select = ["E", "F", "I", "UP", "B"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-m 'not interop and not perf'"
+markers = [
+    "interop: runs the real NestJS/Backend adapter against the loopback Python service",
+    "perf: wall-clock performance checks run explicitly on a target machine",
+]

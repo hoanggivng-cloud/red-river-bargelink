@@ -12,11 +12,15 @@ import rfc8785
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from .breakeven_api import router as breakeven_router
 from .f5_input import prepare_problem
+from .http_v2 import router as v2_router
 from .milp import solve_plan
 from .research_base import load_base
 
 app = FastAPI(title="BargeLink optimizer (internal)")
+app.include_router(breakeven_router)
+app.include_router(v2_router)
 
 HTTP_CONTRACT = "planning-optimizer-http.v1"
 F5_SCHEMA = "f5-offline.1"
@@ -34,10 +38,40 @@ except Exception:
     # The service can start without research artifacts, but must reject solve.
     BASE_INPUT = BASE_EXTERNAL = BASE_LOADING = BASE_JCS = BASE_DIGEST = None
 
-MAX_CONCURRENT_SOLVES = int(os.environ.get("F5_MAX_CONCURRENT_SOLVES", "1"))
-if MAX_CONCURRENT_SOLVES < 1:
-    raise RuntimeError("F5_MAX_CONCURRENT_SOLVES must be positive")
+
+def _positive_env(name: str, default: int) -> int:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    if not raw.isdigit() or int(raw) < 1:
+        raise RuntimeError(f"{name} must be a positive integer")
+    return int(raw)
+
+
+MAX_CONCURRENT_SOLVES = _positive_env("F5_MAX_CONCURRENT_SOLVES", 1)
+MAX_BODY_BYTES = _positive_env("F5_MAX_BODY_BYTES", 4 * 1024 * 1024)
+MAX_SHIPMENTS = _positive_env("F5_MAX_SHIPMENTS", 120)
+MAX_TRIPS = _positive_env("F5_MAX_TRIPS", 50)
 _admission = threading.BoundedSemaphore(MAX_CONCURRENT_SOLVES)
+
+
+class _BodyTooLarge(Exception):
+    pass
+
+
+async def _read_bounded_body(request: Request, limit: int) -> bytes:
+    """Read a request body while stopping as soon as it exceeds ``limit``."""
+    declared = request.headers.get("content-length")
+    if declared is not None and declared.isdigit() and int(declared) > limit:
+        raise _BodyTooLarge
+    chunks: list[bytes] = []
+    total = 0
+    async for chunk in request.stream():
+        total += len(chunk)
+        if total > limit:
+            raise _BodyTooLarge
+        chunks.append(chunk)
+    return b"".join(chunks)
 
 
 def _error(status, code, message, *, retryable=False, request=None):
