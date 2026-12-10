@@ -1,0 +1,68 @@
+{
+  "road_times": {
+    "LOT_ONTIME": {
+      "planned_elapsed_h": 8,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://road/LOT_ONTIME"
+    },
+    "LOT_RISKY": {
+      "planned_elapsed_h": 8,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://road/LOT_RISKY"
+    },
+    "LOT_MODERATE": {
+      "planned_elapsed_h": 8,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://road/LOT_MODERATE"
+    },
+    "LOT_GATE": {
+      "planned_elapsed_h": 8,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://road/LOT_GATE"
+    },
+    "LOT_LATE": {
+      "planned_elapsed_h": 8,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://road/LOT_LATE"
+    }
+  },
+  "shipment_gross": {
+    "LOT_ONTIME": {
+      "kg_per_lot": 20000,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://gross/LOT_ONTIME"
+    },
+    "LOT_RISKY": {
+      "kg_per_lot": 10000,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://gross/LOT_RISKY"
+    },
+    "LOT_MODERATE": {
+      "kg_per_lot": 10000,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://gross/LOT_MODERATE"
+    },
+    "LOT_GATE": {
+      "kg_per_lot": 10000,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://gross/LOT_GATE"
+    },
+    "LOT_LATE": {
+      "kg_per_lot": 10000,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://gross/LOT_LATE"
+    }
+  },
+  "trip_weight_budgets": {
+    "TRIP_1": {
+      "available_container_gross_kg": 1000000,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://weight/TRIP_1"
+    },
+    "TRIP_2": {
+      "available_container_gross_kg": 1000000,
+      "reason": "SYNTHETIC fixture value",
+      "source_ref": "mc-fixture://weight/TRIP_2"
+    }
+  }
+}

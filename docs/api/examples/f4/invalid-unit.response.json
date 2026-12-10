@@ -1,0 +1,13 @@
+{
+  "contract_version": "f4.1",
+  "request_id": "f4f4f4f4-0000-4000-8000-000000000006",
+  "status": "ERROR",
+  "code": "COST_UNIT_MISMATCH",
+  "message": "Đơn vị không khớp basis.",
+  "missing_inputs": [],
+  "details": {
+    "field": "cost_items[0].unit",
+    "expected": "VND/container",
+    "received": "USD/container"
+  }
+}
