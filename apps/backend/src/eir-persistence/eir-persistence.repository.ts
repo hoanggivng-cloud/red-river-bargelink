@@ -119,6 +119,10 @@ export class EirPersistenceRepository {
     });
   }
 
+  findDocument(documentId: string): Promise<PhieuEir | null> {
+    return this.prisma.phieuEir.findUnique({ where: { id: documentId } });
+  }
+
   async findAttempts(documentId: string) {
     return this.prisma.banGhiEir.findMany({
       where: { eirId: documentId },

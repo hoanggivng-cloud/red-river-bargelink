@@ -11,5 +11,6 @@ import { EirUploadService } from './eir-upload.service';
   imports: [IntegrationsModule],
   controllers: [EirUploadController],
   providers: [EirUploadAdmission, EirUploadAccessGuard, EirUploadService],
+  exports: [EirUploadService],
 })
 export class EirUploadModule {}

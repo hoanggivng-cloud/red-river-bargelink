@@ -14,6 +14,7 @@ import { ImportsModule } from './imports/imports.module';
 import { IntegrationsModule } from './integrations/integrations.module';
 import { EirUploadModule } from './eir-upload/eir-upload.module';
 import { EirPersistenceModule } from './eir-persistence/eir-persistence.module';
+import { EirWorkflowModule } from './eir-workflow/eir-workflow.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { EirPersistenceModule } from './eir-persistence/eir-persistence.module';
     IntegrationsModule,
     EirUploadModule,
     EirPersistenceModule,
+    EirWorkflowModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: HttpExceptionFilter },
