@@ -1,0 +1,7 @@
+param_id,name,node_id,unit,data_type,priority,owner
+D18R.HICT_B3.latitude,latitude,PORT001_BERTH,degree,decimal,P1,TV2
+D18R.HICT_B3.longitude,longitude,PORT001_BERTH,degree,decimal,P1,TV2
+D18R.HICT_B4.latitude,latitude,PORT001_BERTH,degree,decimal,P1,TV2
+D18R.HICT_B4.longitude,longitude,PORT001_BERTH,degree,decimal,P1,TV2
+D18R.PORT001_BERTH.latitude,latitude,PORT001_BERTH,degree,decimal,P0,TV2
+D18R.PORT001_BERTH.longitude,longitude,PORT001_BERTH,degree,decimal,P0,TV2

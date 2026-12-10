@@ -1,0 +1,3165 @@
+{
+ "meta": {
+  "pbf": "corridor.osm.pbf",
+  "sha256": "a404a72828e014de439e3d7b2e9155ab4b89d68246fa1e1bc00abc94bee1a565",
+  "osmosis_replication_timestamp": "2026-10-23T00:00:00Z",
+  "generator": "https://download.BBBike.org"
+ },
+ "nodes": {
+  "KCN001": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "way/597872887",
+      "tags": {
+       "name": "Khu công nghiệp Quế Võ",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/18305124",
+      "tags": {
+       "name": "Phường Nam Sơn"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/597872887",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ",
+       "name:en": "Que Vo Industrial Zone"
+      }
+     },
+     {
+      "osm": "way/1327415909",
+      "dist_m": 1400.5,
+      "tags": {
+       "industrial": "adhesive_tape",
+       "landuse": "industrial",
+       "name": "Công ty Anyone Vina"
+      }
+     },
+     {
+      "osm": "way/1265422032",
+      "dist_m": 2597.9,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Nam Sơn - Hạp Lĩnh"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/1409518168",
+      "dist_m": 1.7,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/605019245",
+      "dist_m": 19.5,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/605019256",
+      "dist_m": 65.9,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/605019252",
+      "dist_m": 76.3,
+      "tags": {
+       "highway": "service"
+      }
+     }
+    ],
+    "nearest_gates": [
+     {
+      "osm": "node/13142022308",
+      "dist_m": 266.4,
+      "tags": {
+       "barrier": "gate"
+      }
+     },
+     {
+      "osm": "node/10679722725",
+      "dist_m": 332.7,
+      "tags": {
+       "access": "no",
+       "barrier": "gate",
+       "name": "A2"
+      }
+     },
+     {
+      "osm": "node/10672982243",
+      "dist_m": 347.2,
+      "tags": {
+       "access": "no",
+       "barrier": "gate"
+      }
+     }
+    ],
+    "nearest_water": [
+     {
+      "osm": "way/1503619211",
+      "dist_m": 141.6,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/1387021811",
+      "dist_m": 838.0,
+      "tags": {
+       "natural": "water",
+       "water": "basin"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/597872887",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ",
+       "name:en": "Que Vo Industrial Zone"
+      }
+     },
+     {
+      "osm": "relation/18305124",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Phường Nam Sơn",
+       "name:en": "Nam Son Ward"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "dist_m": 158.1,
+      "tags": {
+       "name": "Thị xã Quế Võ",
+       "name:en": "Que Vo Town"
+      }
+     },
+     {
+      "osm": "node/10679722725",
+      "dist_m": 332.7,
+      "tags": {
+       "access": "no",
+       "barrier": "gate",
+       "name": "A2"
+      }
+     },
+     {
+      "osm": "way/1496592273",
+      "dist_m": 490.1,
+      "tags": {
+       "landuse": "residential",
+       "name": "Quế Võ Hill View"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "way/597872887",
+      "tags": {
+       "name": "Khu công nghiệp Quế Võ",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "tags": {
+       "name": "Thị xã Quế Võ"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/597872887",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ",
+       "name:en": "Que Vo Industrial Zone"
+      }
+     },
+     {
+      "osm": "way/1327415909",
+      "dist_m": 1075.2,
+      "tags": {
+       "industrial": "adhesive_tape",
+       "landuse": "industrial",
+       "name": "Công ty Anyone Vina"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/1063242879",
+      "dist_m": 0.2,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1324659389",
+      "dist_m": 2.2,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/605010974",
+      "dist_m": 5.1,
+      "tags": {
+       "highway": "secondary",
+       "name": "Đường N3-1",
+       "name:en": "N3-1 Road"
+      }
+     },
+     {
+      "osm": "way/1324659386",
+      "dist_m": 12.4,
+      "tags": {
+       "highway": "footway"
+      }
+     }
+    ],
+    "nearest_gates": [
+     {
+      "osm": "node/13208819770",
+      "dist_m": 190.6,
+      "tags": {
+       "barrier": "gate"
+      }
+     },
+     {
+      "osm": "node/13208819769",
+      "dist_m": 195.4,
+      "tags": {
+       "barrier": "gate"
+      }
+     },
+     {
+      "osm": "node/13208819771",
+      "dist_m": 299.4,
+      "tags": {
+       "barrier": "gate"
+      }
+     }
+    ],
+    "nearest_water": [
+     {
+      "osm": "way/1476202994",
+      "dist_m": 447.0,
+      "tags": {
+       "waterway": "river"
+      }
+     },
+     {
+      "osm": "way/1476202995",
+      "dist_m": 453.0,
+      "tags": {
+       "waterway": "river"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/597872887",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ",
+       "name:en": "Que Vo Industrial Zone"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Thị xã Quế Võ",
+       "name:en": "Que Vo Town"
+      }
+     },
+     {
+      "osm": "way/1323884324",
+      "dist_m": 366.5,
+      "tags": {
+       "landuse": "commercial",
+       "name": "UBND phường Phương Liễu",
+       "name:en": "People's Committee of Phuong Lieu Ward"
+      }
+     },
+     {
+      "osm": "node/12797993013",
+      "dist_m": 446.7,
+      "tags": {
+       "name": "Hệ thống xe máy Sang Hiển Quế Võ"
+      }
+     }
+    ]
+   }
+  },
+  "KCN002": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "way/597920929",
+      "tags": {
+       "name": "Khu công nghiệp Quế Võ II",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "tags": {
+       "name": "Thị xã Quế Võ"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/597920929",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ II"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/604412612",
+      "dist_m": 22.2,
+      "tags": {
+       "highway": "residential"
+      }
+     },
+     {
+      "osm": "way/1061011440",
+      "dist_m": 36.2,
+      "tags": {
+       "highway": "residential"
+      }
+     },
+     {
+      "osm": "way/1061011441",
+      "dist_m": 71.2,
+      "tags": {
+       "highway": "track"
+      }
+     },
+     {
+      "osm": "way/604412620",
+      "dist_m": 84.6,
+      "tags": {
+       "highway": "tertiary"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "way/1422607583",
+      "dist_m": 797.7,
+      "tags": {
+       "waterway": "river"
+      }
+     },
+     {
+      "osm": "way/1422607582",
+      "dist_m": 888.3,
+      "tags": {
+       "waterway": "river"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/597920929",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ II"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Thị xã Quế Võ",
+       "name:en": "Que Vo Town"
+      }
+     },
+     {
+      "osm": "node/12487768221",
+      "dist_m": 84.6,
+      "tags": {
+       "highway": "bus_stop",
+       "name": "KCN Quế Võ 2"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "way/597920929",
+      "tags": {
+       "name": "Khu công nghiệp Quế Võ II",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "tags": {
+       "name": "Thị xã Quế Võ"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/597920929",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ II"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/604412619",
+      "dist_m": 2.2,
+      "tags": {
+       "highway": "tertiary"
+      }
+     },
+     {
+      "osm": "way/604412620",
+      "dist_m": 4.3,
+      "tags": {
+       "highway": "tertiary"
+      }
+     },
+     {
+      "osm": "way/604412612",
+      "dist_m": 14.7,
+      "tags": {
+       "highway": "residential"
+      }
+     },
+     {
+      "osm": "way/604412618",
+      "dist_m": 14.8,
+      "tags": {
+       "highway": "tertiary"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "way/1422607583",
+      "dist_m": 803.6,
+      "tags": {
+       "waterway": "river"
+      }
+     },
+     {
+      "osm": "way/1422607582",
+      "dist_m": 847.7,
+      "tags": {
+       "waterway": "river"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/597920929",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ II"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Thị xã Quế Võ",
+       "name:en": "Que Vo Town"
+      }
+     },
+     {
+      "osm": "node/12487768221",
+      "dist_m": 97.0,
+      "tags": {
+       "highway": "bus_stop",
+       "name": "KCN Quế Võ 2"
+      }
+     }
+    ]
+   }
+  },
+  "KCN003": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "way/1184113104",
+      "tags": {
+       "name": "Khu công nghiệp Quế Võ III",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/19377767",
+      "tags": {
+       "name": "Phường Quế Võ"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "tags": {
+       "name": "Thị xã Quế Võ"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/1184113104",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ III"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/896550256",
+      "dist_m": 4.3,
+      "tags": {
+       "highway": "secondary",
+       "name": "Tuyến 5",
+       "name:en": "5 Road"
+      }
+     },
+     {
+      "osm": "way/1335054201",
+      "dist_m": 13.7,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/896550257",
+      "dist_m": 15.0,
+      "tags": {
+       "highway": "secondary",
+       "name": "Tuyến 5",
+       "name:en": "5 Road"
+      }
+     },
+     {
+      "osm": "way/1335054213",
+      "dist_m": 21.2,
+      "tags": {
+       "highway": "footway"
+      }
+     }
+    ],
+    "nearest_gates": [
+     {
+      "osm": "node/12803450927",
+      "dist_m": 6.7,
+      "tags": {
+       "barrier": "gate"
+      }
+     },
+     {
+      "osm": "node/12803450926",
+      "dist_m": 16.7,
+      "tags": {
+       "barrier": "gate"
+      }
+     }
+    ],
+    "nearest_water": [
+     {
+      "osm": "way/1324630215",
+      "dist_m": 27.7,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/1324630212",
+      "dist_m": 97.6,
+      "tags": {
+       "natural": "water",
+       "water": "pond"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/1184113104",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ III"
+      }
+     },
+     {
+      "osm": "relation/19377767",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Phường Quế Võ",
+       "name:en": "Que Vo Ward"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Thị xã Quế Võ",
+       "name:en": "Que Vo Town"
+      }
+     },
+     {
+      "osm": "node/12297020578",
+      "dist_m": 102.0,
+      "tags": {
+       "highway": "bus_stop",
+       "name": "KCN Quế Võ 3"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "way/1184113104",
+      "tags": {
+       "name": "Khu công nghiệp Quế Võ III",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/19377767",
+      "tags": {
+       "name": "Phường Quế Võ"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "tags": {
+       "name": "Thị xã Quế Võ"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/1184113104",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ III"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/896550256",
+      "dist_m": 0.6,
+      "tags": {
+       "highway": "secondary",
+       "name": "Tuyến 5",
+       "name:en": "5 Road"
+      }
+     },
+     {
+      "osm": "way/1335054201",
+      "dist_m": 10.5,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/896550257",
+      "dist_m": 21.0,
+      "tags": {
+       "highway": "secondary",
+       "name": "Tuyến 5",
+       "name:en": "5 Road"
+      }
+     },
+     {
+      "osm": "way/1335054213",
+      "dist_m": 26.7,
+      "tags": {
+       "highway": "footway"
+      }
+     }
+    ],
+    "nearest_gates": [
+     {
+      "osm": "node/12803450927",
+      "dist_m": 14.7,
+      "tags": {
+       "barrier": "gate"
+      }
+     },
+     {
+      "osm": "node/12803450926",
+      "dist_m": 23.7,
+      "tags": {
+       "barrier": "gate"
+      }
+     }
+    ],
+    "nearest_water": [
+     {
+      "osm": "way/1324630215",
+      "dist_m": 34.1,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/1324630212",
+      "dist_m": 114.4,
+      "tags": {
+       "natural": "water",
+       "water": "pond"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/1184113104",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ III"
+      }
+     },
+     {
+      "osm": "relation/19377767",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Phường Quế Võ",
+       "name:en": "Que Vo Ward"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Thị xã Quế Võ",
+       "name:en": "Que Vo Town"
+      }
+     },
+     {
+      "osm": "node/12297020578",
+      "dist_m": 95.9,
+      "tags": {
+       "highway": "bus_stop",
+       "name": "KCN Quế Võ 3"
+      }
+     }
+    ]
+   }
+  },
+  "KCN004": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "way/598146230",
+      "tags": {
+       "name": "Khu công nghiệp Yên Phong - Giai đoạn 1",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/7130794",
+      "tags": {
+       "name": "Huyện Yên Phong"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/598146230",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Yên Phong - Giai đoạn 1",
+       "name:en": "Yen Phong Industrial Zone - Phase 1"
+      }
+     },
+     {
+      "osm": "way/1558157813",
+      "dist_m": 1842.9,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Yên Trung - Đông Tiến"
+      }
+     },
+     {
+      "osm": "way/805410975",
+      "dist_m": 2026.2,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Yên Phong mở rộng"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/458086642",
+      "dist_m": 0.6,
+      "tags": {
+       "highway": "tertiary",
+       "name": "Đường YP2-1",
+       "name:en": "YP2-1 Road"
+      }
+     },
+     {
+      "osm": "way/1550497787",
+      "dist_m": 8.7,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/1475182470",
+      "dist_m": 9.0,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/605359126",
+      "dist_m": 10.6,
+      "tags": {
+       "highway": "service"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "way/1446313219",
+      "dist_m": 473.2,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/1558160786",
+      "dist_m": 517.7,
+      "tags": {
+       "natural": "water"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/598146230",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Yên Phong - Giai đoạn 1",
+       "name:en": "Yen Phong Industrial Zone - Phase 1"
+      }
+     },
+     {
+      "osm": "relation/7130794",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Huyện Yên Phong",
+       "name:en": "Yen Phong District"
+      }
+     },
+     {
+      "osm": "relation/19425634",
+      "dist_m": 199.5,
+      "tags": {
+       "name": "Phường Yên Phong",
+       "name:en": "Yen Phong Ward"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "way/598146230",
+      "tags": {
+       "name": "Khu công nghiệp Yên Phong - Giai đoạn 1",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/7130794",
+      "tags": {
+       "name": "Huyện Yên Phong"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/598146230",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Yên Phong - Giai đoạn 1",
+       "name:en": "Yen Phong Industrial Zone - Phase 1"
+      }
+     },
+     {
+      "osm": "way/1558157813",
+      "dist_m": 1842.9,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Yên Trung - Đông Tiến"
+      }
+     },
+     {
+      "osm": "way/805410975",
+      "dist_m": 2026.2,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Yên Phong mở rộng"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/458086642",
+      "dist_m": 0.6,
+      "tags": {
+       "highway": "tertiary",
+       "name": "Đường YP2-1",
+       "name:en": "YP2-1 Road"
+      }
+     },
+     {
+      "osm": "way/1550497787",
+      "dist_m": 8.7,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/1475182470",
+      "dist_m": 9.0,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/605359126",
+      "dist_m": 10.6,
+      "tags": {
+       "highway": "service"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "way/1446313219",
+      "dist_m": 473.2,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/1558160786",
+      "dist_m": 517.7,
+      "tags": {
+       "natural": "water"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/598146230",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Yên Phong - Giai đoạn 1",
+       "name:en": "Yen Phong Industrial Zone - Phase 1"
+      }
+     },
+     {
+      "osm": "relation/7130794",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Huyện Yên Phong",
+       "name:en": "Yen Phong District"
+      }
+     },
+     {
+      "osm": "relation/19425634",
+      "dist_m": 199.5,
+      "tags": {
+       "name": "Phường Yên Phong",
+       "name:en": "Yen Phong Ward"
+      }
+     }
+    ]
+   }
+  },
+  "KCN005": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "way/1257183934",
+      "tags": {
+       "name": "Khu Công Nghiệp Yên Phong II C",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/19425634",
+      "tags": {
+       "name": "Phường Yên Phong"
+      }
+     },
+     {
+      "osm": "relation/7130794",
+      "tags": {
+       "name": "Huyện Yên Phong"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/1257183934",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu Công Nghiệp Yên Phong II C",
+       "name:en": "Yen Phong II C Industrial Park"
+      }
+     },
+     {
+      "osm": "way/1257183941",
+      "dist_m": 1404.6,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu Công Nghiệp Yên Phong II",
+       "name:en": "VSIP Yen Phong II Industrial Park"
+      }
+     },
+     {
+      "osm": "way/1558157813",
+      "dist_m": 1777.6,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Yên Trung - Đông Tiến"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/1396021711",
+      "dist_m": 0.7,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1396021709",
+      "dist_m": 2.3,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/1257183911",
+      "dist_m": 7.8,
+      "tags": {
+       "highway": "tertiary"
+      }
+     },
+     {
+      "osm": "way/1396021712",
+      "dist_m": 7.8,
+      "tags": {
+       "highway": "tertiary_link"
+      }
+     }
+    ],
+    "nearest_gates": [
+     {
+      "osm": "node/13195328769",
+      "dist_m": 17.8,
+      "tags": {
+       "barrier": "gate"
+      }
+     },
+     {
+      "osm": "node/13195328768",
+      "dist_m": 138.8,
+      "tags": {
+       "barrier": "gate"
+      }
+     },
+     {
+      "osm": "node/13195328770",
+      "dist_m": 147.4,
+      "tags": {
+       "barrier": "gate"
+      }
+     }
+    ],
+    "nearest_water": [
+     {
+      "osm": "way/1568672750",
+      "dist_m": 753.1,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/1568672749",
+      "dist_m": 761.2,
+      "tags": {
+       "natural": "water"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/1257183934",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu Công Nghiệp Yên Phong II C",
+       "name:en": "Yen Phong II C Industrial Park"
+      }
+     },
+     {
+      "osm": "relation/19425634",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Phường Yên Phong",
+       "name:en": "Yen Phong Ward"
+      }
+     },
+     {
+      "osm": "relation/7130794",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Huyện Yên Phong",
+       "name:en": "Yen Phong District"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "relation/19425634",
+      "tags": {
+       "name": "Phường Yên Phong"
+      }
+     },
+     {
+      "osm": "relation/7130794",
+      "tags": {
+       "name": "Huyện Yên Phong"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/1257183934",
+      "dist_m": 404.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu Công Nghiệp Yên Phong II C",
+       "name:en": "Yen Phong II C Industrial Park"
+      }
+     },
+     {
+      "osm": "way/1558157813",
+      "dist_m": 1209.1,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Yên Trung - Đông Tiến"
+      }
+     },
+     {
+      "osm": "way/598146230",
+      "dist_m": 1921.9,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Yên Phong - Giai đoạn 1",
+       "name:en": "Yen Phong Industrial Zone - Phase 1"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/1257183911",
+      "dist_m": 3.7,
+      "tags": {
+       "highway": "tertiary"
+      }
+     },
+     {
+      "osm": "way/1390478968",
+      "dist_m": 9.2,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/1257183912",
+      "dist_m": 15.3,
+      "tags": {
+       "highway": "tertiary"
+      }
+     },
+     {
+      "osm": "way/1390478967",
+      "dist_m": 21.2,
+      "tags": {
+       "highway": "footway"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "way/1326287174",
+      "dist_m": 658.1,
+      "tags": {
+       "natural": "water",
+       "water": "lake"
+      }
+     },
+     {
+      "osm": "way/1326287173",
+      "dist_m": 938.7,
+      "tags": {
+       "natural": "water",
+       "water": "lake"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "relation/19425634",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Phường Yên Phong",
+       "name:en": "Yen Phong Ward"
+      }
+     },
+     {
+      "osm": "relation/7130794",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Huyện Yên Phong",
+       "name:en": "Yen Phong District"
+      }
+     },
+     {
+      "osm": "way/1257183934",
+      "dist_m": 404.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu Công Nghiệp Yên Phong II C",
+       "name:en": "Yen Phong II C Industrial Park"
+      }
+     }
+    ]
+   }
+  },
+  "KCN006": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "way/28473576",
+      "tags": {
+       "name": "Khu công nghiệp Tiên Sơn",
+       "landuse": "industrial"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/28473576",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Tiên Sơn",
+       "name:en": "Tien Son Industrial Park"
+      }
+     },
+     {
+      "osm": "way/1524792862",
+      "dist_m": 191.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Công ty đầu tư phát triển hạ tầng Viglacera"
+      }
+     },
+     {
+      "osm": "way/642268651",
+      "dist_m": 1835.3,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Đại Đồng - Hoàn Sơn",
+       "name:en": "Dai Dong - Hoan Son Industrial Park"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/1524792884",
+      "dist_m": 7.8,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1533957905",
+      "dist_m": 8.8,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/897372486",
+      "dist_m": 11.3,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/326188265",
+      "dist_m": 16.4,
+      "tags": {
+       "highway": "secondary",
+       "name": "Đường KCN Tiên Sơn",
+       "name:en": "Tien Son Industrial Park Road"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "way/652818897",
+      "dist_m": 753.3,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/1550059336",
+      "dist_m": 821.4,
+      "tags": {
+       "natural": "water"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/28473576",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Tiên Sơn",
+       "name:en": "Tien Son Industrial Park"
+      }
+     },
+     {
+      "osm": "relation/18316811",
+      "dist_m": 23.8,
+      "tags": {
+       "name": "Xã Đại Đồng",
+       "name:en": "Dai Dong Commune"
+      }
+     },
+     {
+      "osm": "way/1524792876",
+      "dist_m": 36.1,
+      "tags": {
+       "name": "VietinBank - Chi nhánh KCN Tiên Sơn"
+      }
+     },
+     {
+      "osm": "node/13039476487",
+      "dist_m": 36.6,
+      "tags": {
+       "highway": "bus_stop",
+       "name": "Điểm dừng đón trả Công nhân - KCN Tiên Sơn"
+      }
+     },
+     {
+      "osm": "way/416500571",
+      "dist_m": 61.6,
+      "tags": {
+       "name": "BD Bưu cục KCN Tiên Sơn"
+      }
+     },
+     {
+      "osm": "way/1524792867",
+      "dist_m": 86.6,
+      "tags": {
+       "name": "Agribank - Chi nhánh KCN Tiên Sơn - Bắc Ninh II"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "way/1327282221",
+      "tags": {
+       "name": "Nút giao Tiên Sơn"
+      }
+     },
+     {
+      "osm": "relation/18316811",
+      "tags": {
+       "name": "Xã Đại Đồng"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/28473576",
+      "dist_m": 17.8,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Tiên Sơn",
+       "name:en": "Tien Son Industrial Park"
+      }
+     },
+     {
+      "osm": "way/1524792862",
+      "dist_m": 316.1,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Công ty đầu tư phát triển hạ tầng Viglacera"
+      }
+     },
+     {
+      "osm": "way/642268651",
+      "dist_m": 1421.6,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Đại Đồng - Hoàn Sơn",
+       "name:en": "Dai Dong - Hoan Son Industrial Park"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/326189311",
+      "dist_m": 1.7,
+      "tags": {
+       "highway": "motorway_link"
+      }
+     },
+     {
+      "osm": "way/326189312",
+      "dist_m": 7.7,
+      "tags": {
+       "highway": "secondary",
+       "name": "Cầu vượt Tiên Sơn",
+       "name:en": "Tien Son Overpass"
+      }
+     },
+     {
+      "osm": "way/1524792843",
+      "dist_m": 8.9,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/1075634569",
+      "dist_m": 10.9,
+      "tags": {
+       "highway": "secondary"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "way/1550059336",
+      "dist_m": 263.3,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/1550059335",
+      "dist_m": 265.8,
+      "tags": {
+       "natural": "water"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/1327282221",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Nút giao Tiên Sơn",
+       "name:en": "Tien Son Interchange"
+      }
+     },
+     {
+      "osm": "relation/18316811",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Xã Đại Đồng",
+       "name:en": "Dai Dong Commune"
+      }
+     },
+     {
+      "osm": "way/1547176146",
+      "dist_m": 3.7,
+      "tags": {
+       "man_made": "bridge",
+       "name": "Cầu vượt Tiên Sơn",
+       "name:en": "Tien Son Overpass"
+      }
+     },
+     {
+      "osm": "way/28473576",
+      "dist_m": 17.8,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Tiên Sơn",
+       "name:en": "Tien Son Industrial Park"
+      }
+     },
+     {
+      "osm": "way/1256790912",
+      "dist_m": 72.8,
+      "tags": {
+       "name": "Đồn Công an Khu công nghiệp Tiên Sơn"
+      }
+     },
+     {
+      "osm": "node/13039476453",
+      "dist_m": 80.3,
+      "tags": {
+       "highway": "bus_stop",
+       "name": "Điểm dừng đón trả Công nhân - KCN Tiên Sơn"
+      }
+     }
+    ]
+   }
+  },
+  "KCN007": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "way/642268651",
+      "tags": {
+       "name": "Khu công nghiệp Đại Đồng - Hoàn Sơn",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/18316811",
+      "tags": {
+       "name": "Xã Đại Đồng"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/642268651",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Đại Đồng - Hoàn Sơn",
+       "name:en": "Dai Dong - Hoan Son Industrial Park"
+      }
+     },
+     {
+      "osm": "way/28473576",
+      "dist_m": 1062.8,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Tiên Sơn",
+       "name:en": "Tien Son Industrial Park"
+      }
+     },
+     {
+      "osm": "way/642274405",
+      "dist_m": 1341.4,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp VSIP Bắc Ninh",
+       "name:en": "Vietnam-Singapore Industrial Park (VSIP Bac Ninh)"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/1057791547",
+      "dist_m": 6.5,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1409770306",
+      "dist_m": 12.0,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/961695717",
+      "dist_m": 16.6,
+      "tags": {
+       "highway": "residential",
+       "name": "Đường N4-1",
+       "name:en": "N4-1 Road"
+      }
+     },
+     {
+      "osm": "way/1409770305",
+      "dist_m": 18.0,
+      "tags": {
+       "highway": "footway"
+      }
+     }
+    ],
+    "nearest_gates": [
+     {
+      "osm": "node/13142020369",
+      "dist_m": 81.2,
+      "tags": {
+       "barrier": "gate"
+      }
+     }
+    ],
+    "nearest_water": [
+     {
+      "osm": "way/1324633861",
+      "dist_m": 447.4,
+      "tags": {
+       "natural": "water",
+       "water": "canal"
+      }
+     },
+     {
+      "osm": "way/661451823",
+      "dist_m": 525.6,
+      "tags": {
+       "natural": "water"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/642268651",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Đại Đồng - Hoàn Sơn",
+       "name:en": "Dai Dong - Hoan Son Industrial Park"
+      }
+     },
+     {
+      "osm": "relation/18316811",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Xã Đại Đồng",
+       "name:en": "Dai Dong Commune"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "way/642268651",
+      "tags": {
+       "name": "Khu công nghiệp Đại Đồng - Hoàn Sơn",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/18316811",
+      "tags": {
+       "name": "Xã Đại Đồng"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/642268651",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Đại Đồng - Hoàn Sơn",
+       "name:en": "Dai Dong - Hoan Son Industrial Park"
+      }
+     },
+     {
+      "osm": "way/28473576",
+      "dist_m": 1062.8,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Tiên Sơn",
+       "name:en": "Tien Son Industrial Park"
+      }
+     },
+     {
+      "osm": "way/642274405",
+      "dist_m": 1341.4,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp VSIP Bắc Ninh",
+       "name:en": "Vietnam-Singapore Industrial Park (VSIP Bac Ninh)"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/1057791547",
+      "dist_m": 6.5,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1409770306",
+      "dist_m": 12.0,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/961695717",
+      "dist_m": 16.6,
+      "tags": {
+       "highway": "residential",
+       "name": "Đường N4-1",
+       "name:en": "N4-1 Road"
+      }
+     },
+     {
+      "osm": "way/1409770305",
+      "dist_m": 18.0,
+      "tags": {
+       "highway": "footway"
+      }
+     }
+    ],
+    "nearest_gates": [
+     {
+      "osm": "node/13142020369",
+      "dist_m": 81.2,
+      "tags": {
+       "barrier": "gate"
+      }
+     }
+    ],
+    "nearest_water": [
+     {
+      "osm": "way/1324633861",
+      "dist_m": 447.4,
+      "tags": {
+       "natural": "water",
+       "water": "canal"
+      }
+     },
+     {
+      "osm": "way/661451823",
+      "dist_m": 525.6,
+      "tags": {
+       "natural": "water"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/642268651",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Đại Đồng - Hoàn Sơn",
+       "name:en": "Dai Dong - Hoan Son Industrial Park"
+      }
+     },
+     {
+      "osm": "relation/18316811",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Xã Đại Đồng",
+       "name:en": "Dai Dong Commune"
+      }
+     }
+    ]
+   }
+  },
+  "KCN008": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "way/1265422032",
+      "tags": {
+       "name": "Khu công nghiệp Nam Sơn - Hạp Lĩnh",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/18305124",
+      "tags": {
+       "name": "Phường Nam Sơn"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/1265422032",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Nam Sơn - Hạp Lĩnh"
+      }
+     },
+     {
+      "osm": "way/597872887",
+      "dist_m": 2464.7,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ",
+       "name:en": "Que Vo Industrial Zone"
+      }
+     },
+     {
+      "osm": "way/875632670",
+      "dist_m": 2616.4,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Khắc Niệm"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/1427553242",
+      "dist_m": 6.9,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1434059051",
+      "dist_m": 90.8,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/1427553243",
+      "dist_m": 97.9,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1424915735",
+      "dist_m": 108.6,
+      "tags": {
+       "highway": "footway"
+      }
+     }
+    ],
+    "nearest_gates": [
+     {
+      "osm": "node/12833842609",
+      "dist_m": 132.3,
+      "tags": {
+       "barrier": "gate"
+      }
+     },
+     {
+      "osm": "node/13124347041",
+      "dist_m": 137.9,
+      "tags": {
+       "barrier": "gate"
+      }
+     },
+     {
+      "osm": "node/12833842611",
+      "dist_m": 149.5,
+      "tags": {
+       "barrier": "gate"
+      }
+     }
+    ],
+    "nearest_water": [
+     {
+      "osm": "way/1384065719",
+      "dist_m": 128.5,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/1569044417",
+      "dist_m": 180.5,
+      "tags": {
+       "natural": "water"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/1265422032",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Nam Sơn - Hạp Lĩnh"
+      }
+     },
+     {
+      "osm": "relation/18305124",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Phường Nam Sơn",
+       "name:en": "Nam Son Ward"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "way/1265422032",
+      "tags": {
+       "name": "Khu công nghiệp Nam Sơn - Hạp Lĩnh",
+       "landuse": "industrial"
+      }
+     },
+     {
+      "osm": "relation/18305124",
+      "tags": {
+       "name": "Phường Nam Sơn"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/1265422032",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Nam Sơn - Hạp Lĩnh"
+      }
+     },
+     {
+      "osm": "way/597872887",
+      "dist_m": 2464.7,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Quế Võ",
+       "name:en": "Que Vo Industrial Zone"
+      }
+     },
+     {
+      "osm": "way/875632670",
+      "dist_m": 2616.4,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Khắc Niệm"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/1427553242",
+      "dist_m": 6.9,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1434059051",
+      "dist_m": 90.8,
+      "tags": {
+       "highway": "footway"
+      }
+     },
+     {
+      "osm": "way/1427553243",
+      "dist_m": 97.9,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1424915735",
+      "dist_m": 108.6,
+      "tags": {
+       "highway": "footway"
+      }
+     }
+    ],
+    "nearest_gates": [
+     {
+      "osm": "node/12833842609",
+      "dist_m": 132.3,
+      "tags": {
+       "barrier": "gate"
+      }
+     },
+     {
+      "osm": "node/13124347041",
+      "dist_m": 137.9,
+      "tags": {
+       "barrier": "gate"
+      }
+     },
+     {
+      "osm": "node/12833842611",
+      "dist_m": 149.5,
+      "tags": {
+       "barrier": "gate"
+      }
+     }
+    ],
+    "nearest_water": [
+     {
+      "osm": "way/1384065719",
+      "dist_m": 128.5,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/1569044417",
+      "dist_m": 180.5,
+      "tags": {
+       "natural": "water"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/1265422032",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Nam Sơn - Hạp Lĩnh"
+      }
+     },
+     {
+      "osm": "relation/18305124",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Phường Nam Sơn",
+       "name:en": "Nam Son Ward"
+      }
+     }
+    ]
+   }
+  },
+  "ICD001_GATE": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "relation/7130779",
+      "tags": {
+       "name": "Thị xã Quế Võ"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/973597471",
+      "dist_m": 0.4,
+      "tags": {
+       "industrial": "port",
+       "landuse": "industrial",
+       "name": "Công ty cổ phần Tân Cảng Quế Võ"
+      }
+     },
+     {
+      "osm": "way/875632633",
+      "dist_m": 201.6,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Châu Phong"
+      }
+     },
+     {
+      "osm": "way/1346104850",
+      "dist_m": 2255.5,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Gia Bình II",
+       "name:en": "Gia Binh II Industrial Zone"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/897513964",
+      "dist_m": 5.3,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/419370325",
+      "dist_m": 14.6,
+      "tags": {
+       "highway": "residential"
+      }
+     },
+     {
+      "osm": "way/1468139325",
+      "dist_m": 43.2,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/897513963",
+      "dist_m": 66.5,
+      "tags": {
+       "highway": "residential"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "relation/11926088",
+      "dist_m": 89.6,
+      "tags": {
+       "name": "Sông Đuống",
+       "name:en": "Duong River",
+       "natural": "water",
+       "water": "river"
+      }
+     },
+     {
+      "osm": "way/50485676",
+      "dist_m": 250.5,
+      "tags": {
+       "name": "Sông Đuống",
+       "name:en": "Duong River",
+       "waterway": "river"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "relation/7130779",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Thị xã Quế Võ",
+       "name:en": "Que Vo Town"
+      }
+     },
+     {
+      "osm": "way/973597471",
+      "dist_m": 0.4,
+      "tags": {
+       "industrial": "port",
+       "landuse": "industrial",
+       "name": "Công ty cổ phần Tân Cảng Quế Võ"
+      }
+     },
+     {
+      "osm": "relation/11926088",
+      "dist_m": 89.6,
+      "tags": {
+       "name": "Sông Đuống",
+       "name:en": "Duong River",
+       "natural": "water",
+       "water": "river"
+      }
+     },
+     {
+      "osm": "way/1459341105",
+      "dist_m": 201.5,
+      "tags": {
+       "landuse": "construction",
+       "name": "KCN Quế Võ II - giai đoạn 2"
+      }
+     },
+     {
+      "osm": "way/875632633",
+      "dist_m": 201.6,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Châu Phong"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "relation/7130779",
+      "tags": {
+       "name": "Thị xã Quế Võ"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/973597471",
+      "dist_m": 56.7,
+      "tags": {
+       "industrial": "port",
+       "landuse": "industrial",
+       "name": "Công ty cổ phần Tân Cảng Quế Võ"
+      }
+     },
+     {
+      "osm": "way/875632633",
+      "dist_m": 78.3,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Châu Phong"
+      }
+     },
+     {
+      "osm": "way/1346104850",
+      "dist_m": 2287.7,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Gia Bình II",
+       "name:en": "Gia Binh II Industrial Zone"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/973597469",
+      "dist_m": 2.0,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/973597468",
+      "dist_m": 12.4,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/953233177",
+      "dist_m": 28.9,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/952601211",
+      "dist_m": 29.1,
+      "tags": {
+       "highway": "service"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "way/1414899364",
+      "dist_m": 159.5,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "relation/11926088",
+      "dist_m": 181.2,
+      "tags": {
+       "name": "Sông Đuống",
+       "name:en": "Duong River",
+       "natural": "water",
+       "water": "river"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "relation/7130779",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Thị xã Quế Võ",
+       "name:en": "Que Vo Town"
+      }
+     },
+     {
+      "osm": "way/973597471",
+      "dist_m": 56.7,
+      "tags": {
+       "industrial": "port",
+       "landuse": "industrial",
+       "name": "Công ty cổ phần Tân Cảng Quế Võ"
+      }
+     },
+     {
+      "osm": "way/875632633",
+      "dist_m": 78.3,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Châu Phong"
+      }
+     },
+     {
+      "osm": "relation/11926088",
+      "dist_m": 181.2,
+      "tags": {
+       "name": "Sông Đuống",
+       "name:en": "Duong River",
+       "natural": "water",
+       "water": "river"
+      }
+     },
+     {
+      "osm": "way/1459341105",
+      "dist_m": 351.5,
+      "tags": {
+       "landuse": "construction",
+       "name": "KCN Quế Võ II - giai đoạn 2"
+      }
+     }
+    ]
+   }
+  },
+  "ICD001_BERTH": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "way/973597471",
+      "tags": {
+       "name": "Công ty cổ phần Tân Cảng Quế Võ",
+       "landuse": "industrial",
+       "industrial": "port"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "tags": {
+       "name": "Thị xã Quế Võ"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/973597471",
+      "dist_m": 0.0,
+      "tags": {
+       "industrial": "port",
+       "landuse": "industrial",
+       "name": "Công ty cổ phần Tân Cảng Quế Võ"
+      }
+     },
+     {
+      "osm": "way/875632633",
+      "dist_m": 264.4,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Châu Phong"
+      }
+     },
+     {
+      "osm": "way/1346104850",
+      "dist_m": 2143.8,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Gia Bình II",
+       "name:en": "Gia Binh II Industrial Zone"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/897513964",
+      "dist_m": 57.4,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1468139325",
+      "dist_m": 97.2,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/952601211",
+      "dist_m": 161.1,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/419370325",
+      "dist_m": 183.9,
+      "tags": {
+       "highway": "residential"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "relation/11926088",
+      "dist_m": 10.6,
+      "tags": {
+       "name": "Sông Đuống",
+       "name:en": "Duong River",
+       "natural": "water",
+       "water": "river"
+      }
+     },
+     {
+      "osm": "way/50485676",
+      "dist_m": 159.7,
+      "tags": {
+       "name": "Sông Đuống",
+       "name:en": "Duong River",
+       "waterway": "river"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/973597471",
+      "dist_m": 0.0,
+      "tags": {
+       "industrial": "port",
+       "landuse": "industrial",
+       "name": "Công ty cổ phần Tân Cảng Quế Võ"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Thị xã Quế Võ",
+       "name:en": "Que Vo Town"
+      }
+     },
+     {
+      "osm": "relation/11926088",
+      "dist_m": 10.6,
+      "tags": {
+       "name": "Sông Đuống",
+       "name:en": "Duong River",
+       "natural": "water",
+       "water": "river"
+      }
+     },
+     {
+      "osm": "way/875632633",
+      "dist_m": 264.4,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Châu Phong"
+      }
+     },
+     {
+      "osm": "way/1459341105",
+      "dist_m": 314.5,
+      "tags": {
+       "landuse": "construction",
+       "name": "KCN Quế Võ II - giai đoạn 2"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "way/973597471",
+      "tags": {
+       "name": "Công ty cổ phần Tân Cảng Quế Võ",
+       "landuse": "industrial",
+       "industrial": "port"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "tags": {
+       "name": "Thị xã Quế Võ"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "way/973597471",
+      "dist_m": 0.0,
+      "tags": {
+       "industrial": "port",
+       "landuse": "industrial",
+       "name": "Công ty cổ phần Tân Cảng Quế Võ"
+      }
+     },
+     {
+      "osm": "way/875632633",
+      "dist_m": 264.4,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Châu Phong"
+      }
+     },
+     {
+      "osm": "way/1346104850",
+      "dist_m": 2143.8,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Khu công nghiệp Gia Bình II",
+       "name:en": "Gia Binh II Industrial Zone"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/897513964",
+      "dist_m": 57.4,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1468139325",
+      "dist_m": 97.2,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/952601211",
+      "dist_m": 161.1,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/419370325",
+      "dist_m": 183.9,
+      "tags": {
+       "highway": "residential"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "relation/11926088",
+      "dist_m": 10.6,
+      "tags": {
+       "name": "Sông Đuống",
+       "name:en": "Duong River",
+       "natural": "water",
+       "water": "river"
+      }
+     },
+     {
+      "osm": "way/50485676",
+      "dist_m": 159.7,
+      "tags": {
+       "name": "Sông Đuống",
+       "name:en": "Duong River",
+       "waterway": "river"
+      }
+     }
+    ],
+    "nearest_quay_pier": [],
+    "named_features_500m": [
+     {
+      "osm": "way/973597471",
+      "dist_m": 0.0,
+      "tags": {
+       "industrial": "port",
+       "landuse": "industrial",
+       "name": "Công ty cổ phần Tân Cảng Quế Võ"
+      }
+     },
+     {
+      "osm": "relation/7130779",
+      "dist_m": 0.0,
+      "tags": {
+       "name": "Thị xã Quế Võ",
+       "name:en": "Que Vo Town"
+      }
+     },
+     {
+      "osm": "relation/11926088",
+      "dist_m": 10.6,
+      "tags": {
+       "name": "Sông Đuống",
+       "name:en": "Duong River",
+       "natural": "water",
+       "water": "river"
+      }
+     },
+     {
+      "osm": "way/875632633",
+      "dist_m": 264.4,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cụm công nghiệp Châu Phong"
+      }
+     },
+     {
+      "osm": "way/1459341105",
+      "dist_m": 314.5,
+      "tags": {
+       "landuse": "construction",
+       "name": "KCN Quế Võ II - giai đoạn 2"
+      }
+     }
+    ]
+   }
+  },
+  "PORT001_GATE": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "relation/12582730",
+      "tags": {
+       "name": "Cảng Lạch Huyện",
+       "landuse": "industrial"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "relation/12582730",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cảng Lạch Huyện",
+       "name:en": "Lach Huyen Port"
+      }
+     },
+     {
+      "osm": "relation/17013564",
+      "dist_m": 338.5,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Bến cảng số 3,4,5,6"
+      }
+     },
+     {
+      "osm": "relation/19312632",
+      "dist_m": 2777.6,
+      "tags": {
+       "landuse": "industrial",
+       "man_made": "works",
+       "name": "Công ty Cổ phần Sản xuất và Kinh doanh VinFast"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/930811397",
+      "dist_m": 7.5,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/930811396",
+      "dist_m": 40.8,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/630945617",
+      "dist_m": 84.9,
+      "tags": {
+       "highway": "secondary"
+      }
+     },
+     {
+      "osm": "way/930811399",
+      "dist_m": 117.2,
+      "tags": {
+       "highway": "service"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "relation/17163704",
+      "dist_m": 1670.2,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/259496731",
+      "dist_m": 1739.9,
+      "tags": {
+       "name": "Sông Phù Long",
+       "waterway": "river"
+      }
+     }
+    ],
+    "nearest_quay_pier": [
+     {
+      "osm": "way/1274544308",
+      "dist_m": 981.3,
+      "tags": {
+       "man_made": "pier"
+      }
+     },
+     {
+      "osm": "way/1274544308",
+      "dist_m": 981.3,
+      "tags": {
+       "man_made": "pier"
+      }
+     },
+     {
+      "osm": "way/758196213",
+      "dist_m": 986.2,
+      "tags": {
+       "man_made": "pier"
+      }
+     }
+    ],
+    "named_features_500m": [
+     {
+      "osm": "relation/12582730",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cảng Lạch Huyện",
+       "name:en": "Lach Huyen Port"
+      }
+     },
+     {
+      "osm": "relation/17013564",
+      "dist_m": 338.5,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Bến cảng số 3,4,5,6"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "relation/12582730",
+      "tags": {
+       "name": "Cảng Lạch Huyện",
+       "landuse": "industrial"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "relation/12582730",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cảng Lạch Huyện",
+       "name:en": "Lach Huyen Port"
+      }
+     },
+     {
+      "osm": "relation/17013564",
+      "dist_m": 360.9,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Bến cảng số 3,4,5,6"
+      }
+     },
+     {
+      "osm": "relation/19312632",
+      "dist_m": 2705.8,
+      "tags": {
+       "landuse": "industrial",
+       "man_made": "works",
+       "name": "Công ty Cổ phần Sản xuất và Kinh doanh VinFast"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/930811397",
+      "dist_m": 15.5,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/630945617",
+      "dist_m": 16.4,
+      "tags": {
+       "highway": "secondary"
+      }
+     },
+     {
+      "osm": "way/930811396",
+      "dist_m": 17.2,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/668060284",
+      "dist_m": 48.9,
+      "tags": {
+       "highway": "secondary"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "relation/17163704",
+      "dist_m": 1740.6,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/259496731",
+      "dist_m": 1810.2,
+      "tags": {
+       "name": "Sông Phù Long",
+       "waterway": "river"
+      }
+     }
+    ],
+    "nearest_quay_pier": [
+     {
+      "osm": "way/1274544308",
+      "dist_m": 997.7,
+      "tags": {
+       "man_made": "pier"
+      }
+     },
+     {
+      "osm": "way/1274544308",
+      "dist_m": 997.7,
+      "tags": {
+       "man_made": "pier"
+      }
+     },
+     {
+      "osm": "way/758196213",
+      "dist_m": 999.4,
+      "tags": {
+       "man_made": "pier"
+      }
+     }
+    ],
+    "named_features_500m": [
+     {
+      "osm": "relation/12582730",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cảng Lạch Huyện",
+       "name:en": "Lach Huyen Port"
+      }
+     },
+     {
+      "osm": "relation/17013564",
+      "dist_m": 360.9,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Bến cảng số 3,4,5,6"
+      }
+     }
+    ]
+   }
+  },
+  "PORT001_BERTH": {
+   "baseline": {
+    "inside_areas": [
+     {
+      "osm": "relation/12582730",
+      "tags": {
+       "name": "Cảng Lạch Huyện",
+       "landuse": "industrial"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "relation/12582730",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cảng Lạch Huyện",
+       "name:en": "Lach Huyen Port"
+      }
+     },
+     {
+      "osm": "relation/17013564",
+      "dist_m": 182.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Bến cảng số 3,4,5,6"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/930811394",
+      "dist_m": 19.8,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/930811395",
+      "dist_m": 166.5,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/930811397",
+      "dist_m": 172.2,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/930811396",
+      "dist_m": 190.2,
+      "tags": {
+       "highway": "service"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "relation/17163704",
+      "dist_m": 1216.8,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/259496731",
+      "dist_m": 1287.6,
+      "tags": {
+       "name": "Sông Phù Long",
+       "waterway": "river"
+      }
+     }
+    ],
+    "nearest_quay_pier": [
+     {
+      "osm": "way/1274544308",
+      "dist_m": 1014.1,
+      "tags": {
+       "man_made": "pier"
+      }
+     },
+     {
+      "osm": "way/1274544308",
+      "dist_m": 1014.1,
+      "tags": {
+       "man_made": "pier"
+      }
+     },
+     {
+      "osm": "way/758196213",
+      "dist_m": 1039.2,
+      "tags": {
+       "man_made": "pier"
+      }
+     }
+    ],
+    "named_features_500m": [
+     {
+      "osm": "relation/12582730",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cảng Lạch Huyện",
+       "name:en": "Lach Huyen Port"
+      }
+     },
+     {
+      "osm": "relation/17013564",
+      "dist_m": 182.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Bến cảng số 3,4,5,6"
+      }
+     }
+    ]
+   },
+   "2026-11-22": {
+    "inside_areas": [
+     {
+      "osm": "relation/17013564",
+      "tags": {
+       "name": "Bến cảng số 3,4,5,6",
+       "landuse": "industrial"
+      }
+     }
+    ],
+    "named_industrial_or_port_areas": [
+     {
+      "osm": "relation/17013564",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Bến cảng số 3,4,5,6"
+      }
+     },
+     {
+      "osm": "relation/12582730",
+      "dist_m": 728.6,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Cảng Lạch Huyện",
+       "name:en": "Lach Huyen Port"
+      }
+     }
+    ],
+    "nearest_highways": [
+     {
+      "osm": "way/930811394",
+      "dist_m": 76.3,
+      "tags": {
+       "highway": "service"
+      }
+     },
+     {
+      "osm": "way/1459273085",
+      "dist_m": 211.6,
+      "tags": {
+       "highway": "construction"
+      }
+     },
+     {
+      "osm": "way/1234072942",
+      "dist_m": 473.8,
+      "tags": {
+       "highway": "construction"
+      }
+     },
+     {
+      "osm": "way/1234072943",
+      "dist_m": 491.6,
+      "tags": {
+       "highway": "secondary"
+      }
+     }
+    ],
+    "nearest_gates": [],
+    "nearest_water": [
+     {
+      "osm": "relation/17163704",
+      "dist_m": 1472.7,
+      "tags": {
+       "natural": "water"
+      }
+     },
+     {
+      "osm": "way/259496731",
+      "dist_m": 1521.6,
+      "tags": {
+       "name": "Sông Phù Long",
+       "waterway": "river"
+      }
+     }
+    ],
+    "nearest_quay_pier": [
+     {
+      "osm": "way/1274544308",
+      "dist_m": 1925.9,
+      "tags": {
+       "man_made": "pier"
+      }
+     },
+     {
+      "osm": "way/1274544308",
+      "dist_m": 1925.9,
+      "tags": {
+       "man_made": "pier"
+      }
+     },
+     {
+      "osm": "way/758196213",
+      "dist_m": 1950.3,
+      "tags": {
+       "man_made": "pier"
+      }
+     }
+    ],
+    "named_features_500m": [
+     {
+      "osm": "relation/17013564",
+      "dist_m": 0.0,
+      "tags": {
+       "landuse": "industrial",
+       "name": "Bến cảng số 3,4,5,6"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
