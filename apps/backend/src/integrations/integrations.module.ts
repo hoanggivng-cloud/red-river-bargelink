@@ -19,6 +19,7 @@ import {
   F4_HTTP_TRANSPORT,
   NodeF4HttpTransport,
 } from './breakeven-optimizer.client';
+import { F5V2OptimizerClient } from './f5-v2-optimizer.client';
 
 @Module({
   providers: [
@@ -26,6 +27,7 @@ import {
     NodeF5HttpTransport,
     { provide: F5_HTTP_TRANSPORT, useExisting: NodeF5HttpTransport },
     BreakEvenOptimizerClient,
+    F5V2OptimizerClient,
     NodeF4HttpTransport,
     { provide: F4_HTTP_TRANSPORT, useExisting: NodeF4HttpTransport },
     OcrExtractionClient,
@@ -44,6 +46,7 @@ import {
   exports: [
     F5HttpAdapter,
     BreakEvenOptimizerClient,
+    F5V2OptimizerClient,
     OcrExtractionClient,
     OcrValidationClient,
   ],
