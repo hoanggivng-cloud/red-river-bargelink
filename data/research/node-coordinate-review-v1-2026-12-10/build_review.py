@@ -133,12 +133,12 @@ for nid in ORDER:
 
     if nid == "PORT001_BERTH":
         prov = dict(source_url="https://hict.net.vn/thong-bao/ThongBaoFile/c4d29be4-e36e-4da0-bbd0-73209f8cc678.pdf",
-                    publisher="Công ty TNHH Cảng Container Quốc tế Tân Cảng Hải Phòng (HICT)",
+                    publisher="Công ty TNHH Cảng Công-ten-nơ Quốc tế Hải Phòng (HICT)",
                     accessed_at="2026-12-09T20:40:33Z", source_type="official",
                     evidence_ref="data/research/node-coordinate-review-v1-2026-12-10/evidence/hict_700-TB-HICT_2025-05-15.pdf#page=3;data/research/node-coordinate-review-v1-2026-12-10/evidence/hict_berth_coordinates_wgs84.csv",
                     data_status="OFFICIAL_SOURCE_DERIVED",
                     verification_method="OFFICIAL_TABLE_TRANSCRIPTION+MIDPOINT_B3_B4+IMAGERY_FIT+OSM_CROSSCHECK",
-                    limitations="midpoint of berth line B3-B4 derived by reviewer; scanned PDF transcribed manually; not field-verified; production verification_status stays PENDING until owner approval")
+                    limitations="midpoint of berth line B3-B4 derived by reviewer; not a barge mooring point confirmed by HICT; scanned PDF transcribed manually; PDF kept LOCAL_ONLY; not field-verified; production verification_status stays PENDING")
     else:
         prov = dict(source_url="",
                     publisher="User decision 2026-11-22 (TV1/TV2); cross-checked with OpenStreetMap contributors (ODbL) BBBike extract 2026-10-23",

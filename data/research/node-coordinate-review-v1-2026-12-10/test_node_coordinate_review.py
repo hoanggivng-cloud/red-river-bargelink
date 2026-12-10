@@ -1,6 +1,7 @@
-"""DATA-18R node coordinate review package checks (tests 1-10). Read-only."""
+"""DATA-18R/18C node coordinate review package checks (tests 1-16). Read-only."""
 import csv
 import hashlib
+import json
 import math
 import re
 import subprocess
@@ -21,6 +22,11 @@ PROTECTED = [
     "data/source_registry.csv",
     "data/param_catalog.csv",
     "data/research/source-lock-v2-2026-12-10/",
+    "data/research/road-access-v1-2026-11-23/",
+    "data/research/tv2-pre-contract-audit-v1-2026-11-24/",
+    "data/research/data-contract-v1-2026-11-24/",
+    "data/research/research-dataset-v1-2026-11-24/",
+    "data/collection/", "data/geospatial/", "data/data_gaps.csv", "data/source_lock.py", "data/data_contract.py",
     "services/", "apps/",
 ]
 
@@ -125,16 +131,26 @@ def test_06_provenance_fields_and_statuses():
         assert r["review_status"] in {"PENDING", "UNVERIFIED", "OFFICIAL_SOURCE_DERIVED"}
 
 
-# 7. every evidence reference exists; hashes match SHA256SUMS
+MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
+LOCAL_ONLY = MANIFEST["local_only_evidence"]["files"]
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+# 7. every evidence reference exists or is a declared LOCAL_ONLY file; hashes match the manifest
 def test_07_evidence_exists_and_hashes():
-    for r in PROV:
-        for ref in r["evidence_ref"].split(";"):
-            assert (ROOT / ref.split("#")[0]).is_file(), ref
-    for r in REG:
-        assert (ROOT / r["evidence_file"]).is_file()
-    for line in (EV / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
-        digest, name = line.split("  ", 1)
-        assert hashlib.sha256((EV / name).read_bytes()).hexdigest() == digest, name
+    refs = [ref.split("#")[0] for r in PROV for ref in r["evidence_ref"].split(";")]
+    refs += [r["evidence_file"] for r in REG]
+    for ref in refs:
+        if ref in LOCAL_ONLY:
+            if (ROOT / ref).is_file():
+                assert sha(ROOT / ref) == LOCAL_ONLY[ref]["sha256"], ref
+        else:
+            assert (ROOT / ref).is_file(), ref
+    for path, digest in MANIFEST["inputs_sha256"].items():
+        assert sha(ROOT / path) == digest, path
 
 
 # 8. registry rows: catalog link, quote present in evidence, status vs source_type
@@ -184,3 +200,108 @@ def test_10_routes_and_protected_files():
         pytest.skip("git not available")
     bad = [f for f in out if any(f.startswith(p) for p in PROTECTED)]
     assert bad == []
+
+
+DEC = rows(PKG / "coordinate_decisions.csv")
+ROUTE_COND = rows(PKG / "route_conditions.csv")
+EVREG = rows(PKG / "evidence_register.csv")
+
+
+# 11. DATA-18C decision table: 12 nodes, owner decision applied, nothing promoted
+def test_11_decision_table_locked():
+    assert [r["node_id"] for r in DEC] == IDS
+    for r in DEC:
+        n = r["node_id"]
+        assert r["verification_status"] == "PENDING"
+        assert r["field_verified"] == "false" and r["logistics_ready"] == "false"
+        assert r["operational_update"] == "NOT_APPLIED"
+        assert r["research_approval_status"] == "RESEARCH_APPROVED"
+        assert r["owner_decision_date"] == "2026-12-10"
+        for k in ("source_coordinate", "source_reference", "derivation_method", "verification_method",
+                  "source_status", "use_conditions", "limitations"):
+            assert r[k].strip(), (n, k)
+        if n == "PORT001_BERTH":
+            assert (r["decided_lat"], r["decided_lon"]) == ("20.802075", "106.905131")
+            assert r["source_status"] == "OFFICIAL_DOCUMENT_DERIVED"
+            assert "MIDPOINT_B3_B4_WGS84" in r["derivation_method"]
+            assert "not a mooring point confirmed by HICT" in r["use_conditions"]
+        else:
+            assert (float(r["decided_lat"]), float(r["decided_lon"])) == (
+                float(RES[n]["latitude"]), float(RES[n]["longitude"]))
+            assert r["source_status"] == "USER_SELECTED_NO_PRIMARY_SOURCE"
+        assert bool(r["condition_code"]) == (n in ("KCN005", "KCN006"))
+
+
+# 12. no file in the package promotes anything to REAL_VERIFIED / VERIFIED
+def test_12_no_verified_promotion():
+    for p in list(PKG.glob("*.csv")) + list(EV.glob("*.csv")):
+        for r in rows(p):
+            for k, v in r.items():
+                if k and ("status" in k or k == "verification_status"):
+                    assert v not in ("REAL_VERIFIED", "VERIFIED"), (p.name, k, v)
+    assert all(r["verification_status"] == "PENDING" for r in EVREG)
+
+
+# 13. LOCAL_ONLY declarations are complete and the files are not tracked by git
+def test_13_local_only_evidence():
+    assert set(LOCAL_ONLY) == {
+        "data/research/node-coordinate-review-v1-2026-12-10/evidence/hict_700-TB-HICT_2025-05-15.pdf",
+        "data/research/node-coordinate-review-v1-2026-12-10/evidence/hict_layout_map_vn.svg"}
+    reg = {r["evidence_id"]: r for r in EVREG}
+    ignore = (PKG / ".gitignore").read_text(encoding="utf-8")
+    for path, meta in LOCAL_ONLY.items():
+        assert re.fullmatch(r"[0-9a-f]{64}", meta["sha256"])
+        assert meta["source_url"].startswith("https://") and meta["reason"] and meta["publisher"]
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", meta["accessed_at"])
+        row = reg[meta["evidence_id"]]
+        assert row["evidence_file"] == path and row["evidence_sha256"] == meta["sha256"]
+        assert row["distribution"] == "LOCAL_ONLY"
+        assert path not in MANIFEST["inputs_sha256"]
+        assert "/" + path.split("/", 4)[-1] in ignore
+    try:
+        tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--", *LOCAL_ONLY],
+                                 capture_output=True, text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip("git not available")
+    assert tracked == []
+
+
+# 14. C13 evidence check (pipeline guard) accepts the package
+def test_14_c13_evidence_check():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "evidence_check", ROOT / "data/research/pipeline-guard-v1-2026-12-06/evidence_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    rep = mod.run(ROOT)
+    mine = "data/research/node-coordinate-review-v1-2026-12-10/"
+    assert not [p for p in rep["local_only_problems"] if mine in p]
+    assert not [f for f in rep["failures"] if f["csv"].startswith(mine)]
+    assert set(LOCAL_ONLY) <= set(rep["local_only_declared"])
+
+
+# 15. KCN005/KCN006 route conditions: no oneway used against its direction; KCN006 blocked on connector
+def test_15_route_conditions():
+    rc = {r["route_id"]: r for r in ROUTE_COND}
+    for rid in ("ROAD_KCN005_ICD001_GATE", "ROAD_KCN005_PORT001_GATE",
+                "ROAD_KCN006_ICD001_GATE", "ROAD_KCN006_PORT001_GATE"):
+        assert rc[rid]["oneway_edges_against_direction"] == "0"
+        assert rc[rid]["edges_unchecked"] == "0"
+    assert rc["ROAD_KCN006_ICD001_GATE"]["road_review_status"] == "BLOCKED_ORIGIN_CONNECTOR"
+    assert rc["ROAD_KCN006_PORT001_GATE"]["road_review_status"] == "BLOCKED_ORIGIN_CONNECTOR"
+    acc = json.loads((EV / "access_check_2026-10-23.json").read_text(encoding="utf-8"))
+    k6 = acc["cases"]["KCN006"]
+    assert any(w["way"] == "way/326189311" and w["highway"] == "motorway_link" for w in k6["snap_incident_ways"])
+    k5 = acc["cases"]["KCN005"]
+    assert k5["point_inside_park_polygon"] is False and k5["park_nodes_that_can_reach_snap"] > 0
+
+
+# 16. integration plan lists the operational files but none of them changed here
+def test_16_integration_plan_only():
+    plan = rows(PKG / "integration_plan.csv")
+    paths = {r["path"] for r in plan}
+    for p in ("data/processed/nodes_candidates.csv", "data/processed/routes.csv",
+              "data/research/road-access-v1-2026-11-23/manifest.json", "data/source_registry.csv"):
+        assert p in paths
+        assert (ROOT / p).is_file()
+    test_10_routes_and_protected_files()
