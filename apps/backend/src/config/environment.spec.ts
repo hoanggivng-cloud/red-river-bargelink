@@ -1,6 +1,21 @@
 import { validateEnvironment } from './environment';
 
 describe('validateEnvironment planning worker gates', () => {
+  it('keeps the research optimizer interface disabled and development-only', () => {
+    expect(validateEnvironment({}).OPTIMIZER_RESEARCH_DEMO_ENABLED).toBe(false);
+    expect(() =>
+      validateEnvironment({
+        NODE_ENV: 'production',
+        OPTIMIZER_RESEARCH_DEMO_ENABLED: true,
+      }),
+    ).toThrow(/development or test/);
+    expect(
+      validateEnvironment({
+        NODE_ENV: 'development',
+        OPTIMIZER_RESEARCH_DEMO_ENABLED: true,
+      }).OPTIMIZER_RESEARCH_DEMO_ENABLED,
+    ).toBe(true);
+  });
   it('disables EIR upload by default and requires a dev/test boundary and token to enable it', () => {
     expect(validateEnvironment({}).EIR_UPLOAD_ENABLED).toBe(false);
     expect(() =>

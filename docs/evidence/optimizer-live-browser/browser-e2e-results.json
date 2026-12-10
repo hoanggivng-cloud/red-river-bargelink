@@ -1,0 +1,153 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "url": "http://127.0.0.1:5173/#/planning?tab=f5",
+  "outcomes": [
+    {
+      "name": "panel-enabled",
+      "visible": true,
+      "route": "Planning?tab=f5"
+    },
+    {
+      "name": "cheapest",
+      "loading": true,
+      "cost": 151915200,
+      "co2": 3360,
+      "assignmentsVisible": true,
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/optimizer-research/f5/solve"
+      },
+      "response": {
+        "path": "/api/v1/optimizer-research/f5/solve",
+        "status": 200,
+        "allowOrigin": "http://127.0.0.1:5173"
+      }
+    },
+    {
+      "name": "balanced",
+      "loading": true,
+      "cost": 152556800,
+      "co2": 3000,
+      "assignmentsVisible": true,
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/optimizer-research/f5/solve"
+      },
+      "response": {
+        "path": "/api/v1/optimizer-research/f5/solve",
+        "status": 200,
+        "allowOrigin": "http://127.0.0.1:5173"
+      }
+    },
+    {
+      "name": "green",
+      "loading": true,
+      "cost": 152236000,
+      "co2": 3180,
+      "assignmentsVisible": true,
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/optimizer-research/f5/solve"
+      },
+      "response": {
+        "path": "/api/v1/optimizer-research/f5/solve",
+        "status": 200,
+        "allowOrigin": "http://127.0.0.1:5173"
+      }
+    },
+    {
+      "name": "f4",
+      "roadCost": 160000000,
+      "multimodalCost": 154000000,
+      "breakEvenRatio": "50/3",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/optimizer-research/f4/breakeven"
+      },
+      "response": {
+        "path": "/api/v1/optimizer-research/f4/breakeven",
+        "status": 200,
+        "allowOrigin": "http://127.0.0.1:5173"
+      }
+    },
+    {
+      "name": "missing-epsilon",
+      "browserRejected": true,
+      "httpSent": false
+    },
+    {
+      "name": "panel-disabled",
+      "visible": false,
+      "flag": "VITE_OPTIMIZER_RESEARCH_DEMO_ENABLED=false"
+    },
+    {
+      "name": "backend-unavailable",
+      "errorState": "Backend chưa kết nối",
+      "browserRendered": true
+    },
+    {
+      "name": "python-unavailable",
+      "errorState": "Không chạy được optimizer",
+      "backendHttpStatus": 500,
+      "browserRendered": true
+    }
+  ],
+  "requests": [
+    {
+      "method": "OPTIONS",
+      "path": "/api/v1/optimizer-research/f5/solve"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/optimizer-research/f5/solve"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/optimizer-research/f5/solve"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/optimizer-research/f5/solve"
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/api/v1/optimizer-research/f4/breakeven"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/optimizer-research/f4/breakeven"
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/v1/optimizer-research/f5/solve",
+      "status": 204,
+      "allowOrigin": "http://127.0.0.1:5173"
+    },
+    {
+      "path": "/api/v1/optimizer-research/f5/solve",
+      "status": 200,
+      "allowOrigin": "http://127.0.0.1:5173"
+    },
+    {
+      "path": "/api/v1/optimizer-research/f5/solve",
+      "status": 200,
+      "allowOrigin": "http://127.0.0.1:5173"
+    },
+    {
+      "path": "/api/v1/optimizer-research/f5/solve",
+      "status": 200,
+      "allowOrigin": "http://127.0.0.1:5173"
+    },
+    {
+      "path": "/api/v1/optimizer-research/f4/breakeven",
+      "status": 204,
+      "allowOrigin": "http://127.0.0.1:5173"
+    },
+    {
+      "path": "/api/v1/optimizer-research/f4/breakeven",
+      "status": 200,
+      "allowOrigin": "http://127.0.0.1:5173"
+    }
+  ]
+}
