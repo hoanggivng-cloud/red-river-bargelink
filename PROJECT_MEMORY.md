@@ -1,5 +1,14 @@
 # Bộ nhớ dự án — Red River BargeLink
 
+## TV5 F4 Break-even Integration — 10/12/2026
+
+- Review trên nhánh `feature/backend-f4-break-even-api`, bắt đầu từ `origin/main` `b35907d`; đã fetch `origin --prune`. Untracked `extract`, `persist` tồn tại trước task và được giữ nguyên.
+- TV1 F4 core/API/test có trên `origin/feature/optimizer-f4` (f4.1, Python exact `Fraction`, `POST /v1/breakeven`; 20 domain + 7 HTTP test functions được tìm thấy, chưa chạy trong lượt này), chưa có trong `origin/main`. TV1 contract tự ghi approved; BA OQ-06/FR-F4 vẫn pending, cần ghi nhận TV5/TV4 quyết định.
+- F4A triển khai internal `BreakEvenOptimizerClient` theo f4.1; không public controller, Prisma, migration hoặc mapping. 24/24 focused unit/config tests PASS; real NestJS→Python HTTP 1/1 PASS trên detached temp worktree `d2ad5bf` với synthetic fixture; TV1 pytest chưa chạy.
+- Full Backend Jest: 355 PASS, 63 SKIP (45/52 suites); ESLint, typecheck, build PASS. Không chạy Prisma validate vì schema không đổi. `git diff --check` kiểm cuối lượt.
+- F4B public API còn blocked: BA OQ-06/FR-F4 pending; `BieuPhi` chưa map tin cậy sang F4 cost codes/applicability; nguồn nghiên cứu `logistics_ready=false`; risk/penalty source pending; Frontend API mode chưa gọi endpoint và types khác f4.1. Không nhận cost/provenance client làm operational truth.
+- Chi tiết evidence, wire mapping, tests và F4B unblock actions: `docs/api/tv5-f4-break-even-api-v1.md`. Không sửa Planning, không commit/push.
+
 > Cập nhật 23/11/2026. Đọc cùng AGENTS.md; kiểm tra nhánh/status trước khi dùng lại kết quả.
 > Người dùng phụ trách TV1 + TV2; thư mục chính đang ở nhánh TV2, công việc TV1 F5 mới nằm trong worktree riêng.
 > Cập nhật TV1 mới: F5 offline được triển khai tại worktree riêng; xem mục cuối file để không nhầm với nhánh TV2 đang mở.
