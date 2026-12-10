@@ -1,0 +1,85 @@
+{
+  "package": "road-legal-review-v1-2026-12-10",
+  "base_commit": "6523906",
+  "as_of": "2026-12-10",
+  "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+  "pbf_sha256": "a404a72828e014de439e3d7b2e9155ab4b89d68246fa1e1bc00abc94bee1a565",
+  "osm_data_timestamp": "2026-10-23T00:00:00Z",
+  "inputs_sha256": {
+    "data/research/road-legal-review-v1-2026-12-10/.gitignore": "bf3923927213f153ea1e8ae5e6876f725b0caea8b45511a0d7d7a1b18e268c26",
+    "data/research/road-legal-review-v1-2026-12-10/build_tables.py": "48a1d8f6dde46fd452bcacefc2a2077200011d1c51e10a9948c0ea10806874ff",
+    "data/research/road-legal-review-v1-2026-12-10/diagnose_s3.py": "2276fd2ac69bf92c2822dcc7c5252351bb26c3b84b820bcaa6560390bdef744b",
+    "data/research/road-legal-review-v1-2026-12-10/edge_legal_mapping.csv": "c88536f9404777cf292709049ca76bf5bfd5fef3c7a99d960db8a2d58d3aa3ab",
+    "data/research/road-legal-review-v1-2026-12-10/evidence/external/legal_excerpts.md": "d3f80c8ef37a726caed3100c5cac3bbe4ff9bc8e7a2e63fd7dedd221e40017c0",
+    "data/research/road-legal-review-v1-2026-12-10/evidence/road_legal_analysis.json": "33ed3ee7ce079a11bd79c3e5132a42e94c9a6c58e7fda1dbad3decb38d76a8fd",
+    "data/research/road-legal-review-v1-2026-12-10/evidence/s3_diagnosis.json": "52ab477e26c4168a97c4e6c563b4d6a1ef2627648b0011b290bf24bb694322ac",
+    "data/research/road-legal-review-v1-2026-12-10/evidence_register.csv": "6424f43876aac820757090ceba8f4ea5af286add14e79ee7ee55eadfeea34014",
+    "data/research/road-legal-review-v1-2026-12-10/hict_alternatives.csv": "dc9f1d6c41744e74634372767654a1b245c0a949a6e5adb86bbaef650ac622ec",
+    "data/research/road-legal-review-v1-2026-12-10/hict_routes.csv": "5944fcabf3f9b2a2807be19de3b8723c9ef3d14df6edf1f4eaaf978e78b73cc8",
+    "data/research/road-legal-review-v1-2026-12-10/integration_handoff.csv": "a60a0a9635daaf9929838272d68d9df0026ae1ce813f74ea6b47aa2bf1725394",
+    "data/research/road-legal-review-v1-2026-12-10/kcn_checks.csv": "303395a62fc2ba2aca26ba1352e1276844b50a8f4d7911bdacbdb6e29c514b08",
+    "data/research/road-legal-review-v1-2026-12-10/legal_sources.csv": "061793c9e646e59e39582c52a57b9be0469ea54ded660cf9c867c91da73d36a9",
+    "data/research/road-legal-review-v1-2026-12-10/legal_validity.csv": "58819541efc3ecbee1b88db31fef803a9f60bd3e14b6eea838ea4056315b6450",
+    "data/research/road-legal-review-v1-2026-12-10/provenance.csv": "ea5aab5b2bbc63cb7962d4037c366b4c1a2fd73cac0a6d0d29e54c3781497534",
+    "data/research/road-legal-review-v1-2026-12-10/restrictions_conditions.csv": "7059f355c6fd999a01d31244f6f17f5d116cddd227fcb8022cd065cbe762b43a",
+    "data/research/road-legal-review-v1-2026-12-10/road_legal_review.py": "22c3c94d0e6407fdf4eae065bcc45fbb5000c1b50f4aab48100c8ffa0b20dac9",
+    "data/research/road-legal-review-v1-2026-12-10/test_road_legal_review.py": "f8acef190b4bb32cbb6229582b399c1fce3777d3f67a40f8adae9ef720698a37",
+    "data/research/road-legal-review-v1-2026-12-10/time_windows.csv": "1c18e5f1cc0c2f47a52d39d34bdd4d39be2d2a4077d6c7d059a9ae77565a8aa1",
+    "data/research/road-legal-review-v1-2026-12-10/unverified_sources.csv": "27cf79981f52d64bcfb23d177774e919e7e3eab48c85da7e53dc9fbb4c9a871a",
+    "data/research/road-legal-review-v1-2026-12-10/vehicle_profile_requirements.csv": "dec458bd2e910bdcce46579012fa40b48b523bdeb72c877364434ee5494c58b8",
+    "data/research/road-legal-review-v1-2026-12-10/vehicle_scenarios.csv": "01d36e00916f1295bd29c5720c278cfbf8097b41eddd3554bb50efd85624977d"
+  },
+  "local_only_evidence": {
+    "note": "Archived by the author, not redistributed (reuse terms of hosting sites not verified).",
+    "files": {
+      "data/research/road-legal-review-v1-2026-12-10/evidence/external/tvpl_qd11-2026-qd-ubnd-hai-phong_scrape.md": {
+        "sha256": "3b40c29c9535e2232d0916f169e20ba68fe8ed843a8e0cabae08158fc5825a24",
+        "evidence_id": "EVRL_HP_QD11_2026",
+        "source_url": "https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Quyet-dinh-11-2026-QD-UBND-huong-dan-Luat-trat-tu-an-toan-giao-thong-duong-bo-Hai-Phong-694647.aspx",
+        "accessed_at": "2026-12-10",
+        "publisher": "THƯ VIỆN PHÁP LUẬT (legal database, commercial); official mirror phapluat.gov.vn/legal-documents/186880 (HTTP 403)",
+        "reason": "NOT_REDISTRIBUTED_LICENCE_NOT_VERIFIED: Firecrawl markdown rendering of a third-party page; short quotes in legal_excerpts.md"
+      },
+      "data/research/road-legal-review-v1-2026-12-10/evidence/external/luatvietnam_qd28-2017-qd-ubnd-hai-phong_scrape.md": {
+        "sha256": "b1d344e68870f7c65e9dbdb7b6c04aba2b20d3587952b7b5cacb0cb775756cc5",
+        "evidence_id": "EVRL_HP_QD28_2017_SUPERSEDED",
+        "source_url": "https://luatvietnam.vn/giao-thong/quyet-dinh-28-2017-qd-ubnd-uy-ban-nhan-dan-tp-hai-phong-118924-d2.html",
+        "accessed_at": "2026-12-10",
+        "publisher": "LuatVietnam (legal database, commercial)",
+        "reason": "NOT_REDISTRIBUTED_LICENCE_NOT_VERIFIED: Firecrawl markdown rendering of a third-party page; short quotes in legal_excerpts.md"
+      },
+      "data/research/road-legal-review-v1-2026-12-10/evidence/external/luatvietnam_qd18-2020-qd-ubnd-hai-phong_scrape.md": {
+        "sha256": "ccb22a5175acf7303046982f878908ca725eab0d002aee3b6e58025568c6b79a",
+        "evidence_id": "EVRL_HP_QD18_2020_STATUS_PAGE",
+        "source_url": "https://luatvietnam.vn/giao-thong/quyet-dinh-18-2020-qd-ubnd-hai-phong-quy-dinh-to-chuc-giao-thong-254380-d2.html",
+        "accessed_at": "2026-12-10",
+        "publisher": "LuatVietnam (legal database, commercial)",
+        "reason": "NOT_REDISTRIBUTED_LICENCE_NOT_VERIFIED: Firecrawl markdown rendering of a third-party page; short quotes in legal_excerpts.md"
+      },
+      "data/research/road-legal-review-v1-2026-12-10/evidence/external/luatvietnam_qd428-qd-ubnd-2026-hai-phong_scrape.md": {
+        "sha256": "28d2cc5c9b61b41c189724299f3ebe8932fe941ba4bc3537237cda58b40d1585",
+        "evidence_id": "EVRL_HP_QD428_2026",
+        "source_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-428-qd-ubnd-2026-cong-bo-danh-muc-van-ban-quy-pham-phap-luat-het-hieu-luc-2025-425572-d1.html",
+        "accessed_at": "2026-12-10",
+        "publisher": "LuatVietnam (legal database, commercial)",
+        "reason": "NOT_REDISTRIBUTED_LICENCE_NOT_VERIFIED: Firecrawl markdown rendering of a third-party page; short quotes in legal_excerpts.md"
+      },
+      "data/research/road-legal-review-v1-2026-12-10/evidence/external/baohaiphong_cau-ho-luu-thong-tro-lai_2025-01-27_scrape.md": {
+        "sha256": "ecbeb1f0e6f4c04038d46e252de3c009991694f498e4296bd24968a1f287ff17",
+        "evidence_id": "EVRL_BN_CAU_HO_2025_REOPEN",
+        "source_url": "https://baohaiphong.vn/sua-chua-xong-cac-phuong-tien-duoc-luu-thong-tro-lai-tren-cau-ho-403972.html",
+        "accessed_at": "2026-12-10",
+        "publisher": "Báo Hải Phòng",
+        "reason": "NOT_REDISTRIBUTED_LICENCE_NOT_VERIFIED: Firecrawl markdown rendering of a third-party page; short quotes in legal_excerpts.md"
+      },
+      "data/research/road-legal-review-v1-2026-12-10/evidence/external/chinhphu_tt12-2025-tt19-2026-hop-nhat_scrape.md": {
+        "sha256": "9852fc0f1e2255cdd84af716dbbac3afe7c8f2b914e6acf7144a1b61b19918af",
+        "evidence_id": "EVRL_VN_TT12_2025_TT19_2026",
+        "source_url": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/6/5/thong-tu-hop-nhat-thong-tu-12-2025-va-thong-tu-19-2026-cua-bo-xay-dung-17806537900681876326309.pdf",
+        "accessed_at": "2026-12-10",
+        "publisher": "Bộ Xây dựng (Cổng TTĐT Chính phủ CDN)",
+        "reason": "NOT_REDISTRIBUTED_LICENCE_NOT_VERIFIED: Firecrawl markdown rendering of a third-party page; short quotes in legal_excerpts.md"
+      }
+    }
+  }
+}
