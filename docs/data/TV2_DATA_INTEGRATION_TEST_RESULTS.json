@@ -1,0 +1,174 @@
+{
+  "checked_on": "2026-12-10",
+  "integration_head_before_uncommitted_additions": "5d2ec3eabfbf491969e6c8ec2a1e47c3dfc6b841",
+  "baseline_main_cached": "b35907d612c7fe80f6981cc167d2a1f3ae245847",
+  "overall": "DATA_INTEGRATION_READY_WITH_CONDITIONS",
+  "all_tests_passed": false,
+  "operational_ready": false,
+  "live_backend_http_v2_e2e": "NOT_VERIFIED",
+  "runs": [
+    {
+      "name": "TV2 data, collection and six package suites",
+      "python": "3.13.5",
+      "command": "python -m pytest -q -p no:cacheprovider --tb=short data/tests data/collection data/research/source-lock-v2-2026-12-10 data/research/pipeline-guard-v1-2026-12-06 data/research/node-coordinate-review-v1-2026-12-10 data/research/road-final-review-v1-2026-12-10 data/research/road-legal-review-v1-2026-12-10 data/research/time-parameters-v1-2026-12-08 data/research/emission-factors-v1-2026-12-08",
+      "exit_code": 1,
+      "status": "FAIL_PENDING_DOCS_COMMIT",
+      "passed": 385,
+      "failed": 1,
+      "skipped": 4,
+      "elapsed_s": "54.50",
+      "failures": [
+        {
+          "test": "test_emission_parameters.py::BoundariesAndF5::test_protected_paths_are_unchanged",
+          "reason": "Uncommitted required handoff under docs/data makes the historical docs-clean working-tree assertion fail. No commit/staging was used to hide it."
+        }
+      ],
+      "skip_note": "Optional TV1 MC probe not enabled in the combined process; three F5 readiness tests require the historical TV1 worktree path. Separate explicit TV1 MC probe ran successfully."
+    },
+    {
+      "name": "Protected invariant mutation regression",
+      "command": "python -m pytest -q -p no:cacheprovider data/tests/test_tv2_protected_integration.py",
+      "status": "PASS",
+      "passed": 8,
+      "included_in_full_suite": true
+    },
+    {
+      "name": "New actual-schema compatibility tests",
+      "command": "python -m pytest -q -p no:cacheprovider data/tests/test_tv2_integration_contracts.py",
+      "status": "PASS",
+      "passed": 10,
+      "included_in_full_suite": true
+    },
+    {
+      "name": "Explicit DATA-19 MC library probe",
+      "python": "3.11.17",
+      "optimizer_commit": "2197e028d7485199928ed6f056f6aba7c6c03b9e",
+      "command": "TV2_TV1_OPTIMIZER_SRC=<TV1-checkout>/services/optimizer/src python -m pytest -q -p no:cacheprovider data/tests/test_tv2_integration.py",
+      "status": "PASS",
+      "passed": 17,
+      "scope": "Library structural mapping and expected rejection, no HTTP activation"
+    },
+    {
+      "name": "Final focused integration tests",
+      "python": "3.11.17",
+      "command": "TV2_TV1_OPTIMIZER_SRC=<TV1-checkout>/services/optimizer/src python -m pytest -q -p no:cacheprovider data/tests/test_tv2_integration.py data/tests/test_tv2_integration_contracts.py",
+      "status": "PASS",
+      "passed": 27,
+      "note": "Includes the 17 and 10 tests listed separately, not an additional disjoint count."
+    },
+    {
+      "name": "Repo-native optimizer",
+      "python": "3.11.17",
+      "command": "python -m pytest -q -p no:cacheprovider services/optimizer/tests",
+      "status": "PASS",
+      "passed": 48
+    },
+    {
+      "name": "Backend compatibility",
+      "cwd": "apps/backend",
+      "command": "npm test -- --runTestsByPath src/plans/f5-input-mapper.spec.ts src/plans/f5-input-boundary.spec.ts src/plans/planning-source-authority.spec.ts src/plans/planning-research-base.spec.ts src/integrations/f5-http.adapter.spec.ts",
+      "status": "PASS",
+      "suites": 5,
+      "passed": 65,
+      "scope": "Unit and mocked transport, no live HTTP or database"
+    },
+    {
+      "name": "Source Lock v2 builder",
+      "command": "python data/research/source-lock-v2-2026-12-10/build_source_lock_v2.py --check",
+      "status": "PASS"
+    },
+    {
+      "name": "Pipeline",
+      "command": "python data/pipeline.py --check",
+      "status": "PASS",
+      "reproduced_outputs": 17,
+      "created_files": 0
+    },
+    {
+      "name": "Road Access",
+      "command": "python data/road_routing/road_access.py --check --external-root <external-root>",
+      "exit_code": 0,
+      "status": "PASS_REPRODUCTION_ONLY_SOURCE_PROVENANCE_UNRESOLVED",
+      "artifacts": 45,
+      "original_paths_checked": 32,
+      "current_container_routes_verified": 0,
+      "manifest_input_drift": [
+        "CHECKOUT_EOL_ONLY",
+        "SOURCE_LOCK_TRANSITION",
+        "BUILD_CODE_DRIFT"
+      ]
+    },
+    {
+      "name": "DATA-19 builder",
+      "command": "python data/research/time-parameters-v1-2026-12-08/build_time_parameters.py --check",
+      "status": "PASS",
+      "rows": 35
+    },
+    {
+      "name": "DATA-20A builder",
+      "command": "python data/research/emission-factors-v1-2026-12-08/build_emission_parameters.py --check",
+      "status": "PASS",
+      "rows": 38
+    },
+    {
+      "name": "C13",
+      "command": "python data/research/pipeline-guard-v1-2026-12-06/evidence_check.py",
+      "status": "PASS_WITH_LOCAL_ONLY_NOT_VERIFIED",
+      "counts": {
+        "PASS": 17317,
+        "LOCAL_ONLY_ABSENT": 27
+      },
+      "note": "Counts are evidence references, not distinct files. Absent local-only references are not PASS."
+    },
+    {
+      "name": "Network operational gate",
+      "command": "python data/research/pipeline-guard-v1-2026-12-06/network_check.py",
+      "status": "BLOCKED_BY_DATA",
+      "reason": "Verified nodes allowlist empty; candidate rows cannot replace it."
+    },
+    {
+      "name": "Legacy contract suites",
+      "command": "python -m pytest -q -p no:cacheprovider data/research/data-contract-v1-2026-11-24/tests data/research/research-dataset-v1-2026-11-24/tests",
+      "status": "BLOCKED_BY_DEPENDENCY",
+      "collection_errors": 2,
+      "reason": "Repo-native bargelink_optimizer.f5_models facade is not merged."
+    },
+    {
+      "name": "Legacy BASE export",
+      "command": "python data/research/pipeline-guard-v1-2026-12-06/guard.py --export-check --external-root <external-root>",
+      "exit_code": 3,
+      "status": "BLOCKED_BY_DEPENDENCY",
+      "reason": "BLOCKED_BY_TV1_MERGE; legacy F5 v1 worktree source lock also remains unresolved."
+    },
+    {
+      "name": "Clean checkout",
+      "status": "NOT_VERIFIED",
+      "note": "Baseline guard was run on the existing detached b35907d worktree; no new clean checkout of additions was made."
+    }
+  ],
+  "environment_retries": [
+    "Sandbox tempfile attempts failed with WinError 5; authorized reruns outside sandbox completed. These failures were not treated as product defects.",
+    "Existing Python 3.11 solver environment lacks some data-only packages, so full data suites used existing Python 3.13 routing dependencies. No dependencies were installed or changed."
+  ],
+  "git": {
+    "commit_created": false,
+    "push_performed": false,
+    "pr_created": false,
+    "main_changed": false,
+    "stash_changed": false
+  },
+  "phase": "TV2-DATA-INTEGRATION-CLOSE, before authorized commit",
+  "before_closure": {
+    "passed": 375,
+    "failed": 3,
+    "skipped": 4
+  },
+  "closure": {
+    "node_snapshot_tests": "2 PASS after contract correction",
+    "docs_clean": "FAIL before commit; original assertion unchanged",
+    "original_suite_before_closure": "375 PASS / 3 FAIL / 4 SKIP",
+    "precommit_suite": "385 PASS / 1 FAIL / 4 SKIP",
+    "expected_after_commit": "Not yet claimed; run required",
+    "no_runtime_data_or_owner_code_changes": true
+  }
+}

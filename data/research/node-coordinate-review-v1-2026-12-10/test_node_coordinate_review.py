@@ -183,7 +183,34 @@ def test_09_hict_conversion_and_midpoint():
     assert reg == {"latitude": pb["proposed_lat"], "longitude": pb["proposed_lon"]}
 
 
-# 10. route relations covered; review commit leaves protected data untouched
+def protected_drift(root, data_ref, protected_paths, upstream_ref="origin/main"):
+    """Pin data to the reviewed snapshot; admit only application history inherited from main.
+
+    Both diffs include committed, staged and unstaged changes. Untracked files
+    under either protected scope are still forbidden. Missing Git refs fail.
+    """
+    def output(*args):
+        return subprocess.check_output(
+            ["git", "--no-optional-locks", "-C", str(root), *args],
+            stderr=subprocess.PIPE,
+        ).decode("utf-8")
+
+    def names(reference):
+        return [p for p in output("diff", "--no-ext-diff", "--no-renames", "--name-only", "-z",
+                                  reference, "--").split("\0") if p]
+
+    data_paths = [p for p in protected_paths if not p.startswith(("apps/", "services/"))]
+    app_paths = [p for p in protected_paths if p.startswith(("apps/", "services/"))]
+    app_base = output("merge-base", "HEAD", upstream_ref).strip()
+    untracked = [p for p in output("ls-files", "--others", "--exclude-standard", "-z").split("\0") if p]
+    return {
+        "data": sorted({p for p in names(data_ref) + untracked if any(p.startswith(s) for s in data_paths)}),
+        "application": sorted({p for p in names(app_base) + untracked if any(p.startswith(s) for s in app_paths)}),
+        "application_base": app_base,
+    }
+
+
+# 10. route relations and frozen data remain pinned; unrelated main app history is inherited
 def test_10_routes_and_protected_files():
     routes = rows(ROOT / "data/processed/routes.csv")
     aff = {r["route_id"]: r for r in rows(PKG / "affected_routes.csv")}
@@ -191,15 +218,9 @@ def test_10_routes_and_protected_files():
         assert rt["origin_id"] in IDS and rt["dest_id"] in IDS
         assert rt["route_id"] in aff
         assert aff[rt["route_id"]]["baseline_distance_km"] == rt["distance_km"]
-    try:
-        out = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", BASE_COMMIT, "--"],
-                             capture_output=True, text=True, check=True).stdout.split()
-        out += subprocess.run(["git", "-C", str(ROOT), "ls-files", "--others", "--exclude-standard"],
-                              capture_output=True, text=True, check=True).stdout.split()
-    except (OSError, subprocess.CalledProcessError):
-        pytest.skip("git not available")
-    bad = [f for f in out if any(f.startswith(p) for p in PROTECTED)]
-    assert bad == []
+    drift = protected_drift(ROOT, BASE_COMMIT, PROTECTED)
+    assert drift["data"] == [], drift
+    assert drift["application"] == [], drift
 
 
 DEC = rows(PKG / "coordinate_decisions.csv")
