@@ -29,6 +29,29 @@ export type FeeBasis = (typeof FEE_BASES)[number]
 export const DATA_LABELS = ['real', 'estimated', 'synthetic'] as const
 export type DataLabel = (typeof DATA_LABELS)[number]
 
+export type Tv2CoordinateProvenance = {
+  sourceRecordId: string
+  sourceArtifact: string
+  sourceArtifactSha256: string
+  sourceBranch: string
+  sourceCommit: string
+  sourceStatus: string
+  coordinateRole: string
+  sourceCoordinate: string
+  sourceReference: string
+  derivationMethod: string
+  verificationMethod: string
+  researchApprovalStatus: string
+  researchApprovalDate: string
+  ownerDecisionDate: string
+  verificationStatus: string
+  fieldVerified: boolean
+  logisticsReady: boolean
+  conditionCode: string | null
+  useConditions: string
+  limitations: string
+}
+
 export const NODE_TYPE_LABELS: Record<NodeType, string> = {
   industrial_cluster: 'Cụm KCN',
   icd: 'ICD (Cảng cạn)',
@@ -81,6 +104,7 @@ export type LocationRecord = {
   sourceName: string
   sourceUrl: string | null
   sourceRetrievedAt: string | null
+  tv2Provenance?: Tv2CoordinateProvenance | null
   createdAt: string
   updatedAt: string
 }
