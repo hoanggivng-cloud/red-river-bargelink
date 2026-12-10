@@ -1,0 +1,5 @@
+source_id,window,start_ict,end_ict,start_utc,end_utc,applies_to,interpretation,route_time_known
+HP_QD11_2026,peak_morning,06:00,08:00,23:00 (prev day),01:00,"goods vehicles on restricted (signed) urban roads, Đ6.1a",UNRESOLVED_WHICH_STREETS,false (traversal time MISSING)
+HP_QD11_2026,peak_noon,11:30,12:30,04:30,05:30,"goods vehicles on restricted (signed) urban roads, Đ6.1a",UNRESOLVED_WHICH_STREETS,false (traversal time MISSING)
+HP_QD11_2026,peak_evening,16:30,18:30,09:30,11:30,"goods vehicles on restricted (signed) urban roads, Đ6.1a",UNRESOLVED_WHICH_STREETS,false (traversal time MISSING)
+HP_QD11_2026,night,22:00,06:00 (next day),15:00,23:00,"goods vehicles on restricted (signed) urban roads, Đ6.1a",UNRESOLVED_WHICH_STREETS,false (traversal time MISSING)
