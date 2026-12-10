@@ -212,3 +212,13 @@ Bổ sung CLOSE: comparator, baseline comparison report, tám mutation tests và
 Bốn SKIP gồm ba test readiness phụ thuộc checkout TV1 lịch sử và một probe MC tùy chọn không bật trong full suite. Probe MC được chạy riêng với source TV1 chỉ định, đã nằm trong 27 test integration đạt. Các suite legacy contract còn thiếu facade vẫn BLOCKED_BY_DEPENDENCY, không nằm trong tổng full TV2 nêu trên.
 
 Regression closure TV2 đã hoàn thành. Verdict vẫn **DATA_INTEGRATION_READY_WITH_CONDITIONS** cho phạm vi nghiên cứu: remote freshness chưa xác minh được, TV1 facade/khóa F5 v1 và Backend v2 vẫn cần owner xử lý. Không nâng dữ liệu thành operational-ready hoặc tự merge main.
+
+## 12. DATA-FINAL — xác nhận bàn giao
+
+[Báo cáo cuối TV2](TV2_DATA_FINAL_REPORT.md) chốt phạm vi với verdict **TV2_SCOPE_COMPLETE_WITH_EXTERNAL_BLOCKERS**. DATA-FINAL chỉ hoàn thiện tài liệu; không sửa các gói đã đạt, mở nguồn nghiên cứu mới, đổi BASE hoặc nâng nhãn dữ liệu. Hai commit CLOSE là `f5969c4` và `38b9b09`; số kiểm thử full/clean checkout vẫn dẫn từ lần chạy thực tế trong CLOSE, không tự ghi là đã chạy lại trong DATA-FINAL.
+
+TV1 tiếp nhận mapping F5, dữ liệu thời gian/phát thải nghiên cứu, hash/lock và các blocker facade/khóa F5 v1/EOL ở mục 4–7. Road-access manifest chỉ chạy `--check` cho tới khi owner quyết định thay đổi và đồng bộ contract/manifest/Source Lock; không thay điểm hoặc connector vận hành bằng candidate.
+
+TV5 tiếp nhận mapping schema, mã node/route→UUID, nhãn synthetic/research và approval ở mục 6. `BACKEND_V2_ADAPTER_NOT_IMPLEMENTED` vẫn còn; không đưa DATA-19/20A vào runtime hoặc coi enum objective là adapter v2. Cả hai owner có lệnh tái hiện, expected/actual và điều kiện kích hoạt ở mục 7–9.
+
+Theo chỉ thị trực tiếp của người dùng, không tự push. Commit cuối và SHA được trả trong báo cáo hội thoại; lệnh push thông thường và cách kiểm tra remote nằm ở mục 15 của báo cáo cuối. Chưa xác nhận GitHub nhận commit cuối, không tạo PR hoặc merge main. Bàn giao không đồng nghĩa owner đã phê duyệt dữ liệu hay nghiệm thu toàn hệ thống.
