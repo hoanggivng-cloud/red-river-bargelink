@@ -15,6 +15,7 @@ import { IntegrationsModule } from './integrations/integrations.module';
 import { EirUploadModule } from './eir-upload/eir-upload.module';
 import { EirPersistenceModule } from './eir-persistence/eir-persistence.module';
 import { EirWorkflowModule } from './eir-workflow/eir-workflow.module';
+import { Tv2ResearchModule } from './tv2-research/tv2-research.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { EirWorkflowModule } from './eir-workflow/eir-workflow.module';
     EirUploadModule,
     EirPersistenceModule,
     EirWorkflowModule,
+    Tv2ResearchModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: HttpExceptionFilter },

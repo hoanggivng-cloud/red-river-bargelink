@@ -1,0 +1,16 @@
+{
+  "package_id": "TV2_SOURCE_INVENTORY_V1",
+  "snapshot_date": "2026-12-11",
+  "source_inventory_sha256": "81cf7c00a19ba70a91d3594e0cfd8042204feacec2ab33363b82b7af0724e1be",
+  "source_entry_count": 8,
+  "source_packages": [
+    "TIME_PARAMETERS_V1 / DATA-19A-19F / 2026-12-08",
+    "barge-price-v1-2026-11-23",
+    "emission-factors-v1-2026-12-08 / DATA-20A",
+    "handling-price-v1-2026-11-22",
+    "node-coordinate-review-v1-2026-12-10 / DATA-18C",
+    "road-final-review-v1-2026-12-10",
+    "road-legal-review-v1-2026-12-10",
+    "road-price-v1-2026-11-23"
+  ]
+}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { LocationsTab } from '../components/catalog/LocationsTab'
 import { RoutesTab } from '../components/catalog/RoutesTab'
 import { TariffsTab } from '../components/catalog/TariffsTab'
+import { Tv2ResearchTab } from '../components/catalog/Tv2ResearchTab'
 import { InfoIcon } from '../components/icons/AppIcons'
 import { FeedbackBanner, type FeedbackMessage } from '../components/ui/FeedbackBanner'
 import { PageHeader } from '../components/ui/PageHeader'
@@ -9,7 +10,7 @@ import { SectionCard } from '../components/ui/SectionCard'
 import { StatusBadge } from '../components/ui/StatusBadge'
 import { useDataMode } from '../context/useDataMode'
 
-type CatalogTabId = 'locations' | 'routes' | 'tariffs'
+type CatalogTabId = 'locations' | 'routes' | 'tariffs' | 'tv2'
 
 const CATALOG_TABS: ReadonlyArray<{
   id: CatalogTabId
@@ -30,6 +31,11 @@ const CATALOG_TABS: ReadonlyArray<{
     id: 'tariffs',
     label: '3. Biểu phí',
     endpoint: '/api/v1/tariffs',
+  },
+  {
+    id: 'tv2',
+    label: '4. TV2 nguồn',
+    endpoint: '/api/v1/tv2/source-inventory',
   },
 ]
 
@@ -118,6 +124,7 @@ export function CatalogPage() {
               onFeedback={setFeedback}
             />
           )}
+          {activeTab === 'tv2' && <Tv2ResearchTab key={`tv2-${modeKey}`} />}
         </div>
       </SectionCard>
 
@@ -132,7 +139,8 @@ export function CatalogPage() {
           REST trên Backend nên chưa mở tab tương tác. Dữ liệu tọa độ/tuyến
           trong <code>data/processed/</code> hiện vẫn đang ở trạng thái nghiên
           cứu (<code>logistics_ready=false</code>), không tự động nạp vào cơ sở
-          dữ liệu.
+          dữ liệu. Tab TV2 nguồn chỉ đọc inventory và route candidate nghiên
+          cứu từ API; không ghi các candidate này vào danh mục tuyến vận hành.
         </div>
       </div>
     </div>

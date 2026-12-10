@@ -29,6 +29,7 @@ import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
 import { LocationFormModal } from './LocationFormModal'
 import { ProvenanceBlock } from './ProvenanceBlock'
+import { Tv2CoordinateProvenanceBlock } from './Tv2CoordinateProvenanceBlock'
 
 type LocationsTabProps = {
   onFeedback: (feedback: FeedbackMessage) => void
@@ -366,6 +367,11 @@ export function LocationsTab({
                           {loc.dataLabel}
                         </StatusBadge>
                         <div className="cell-secondary">{loc.sourceName}</div>
+                        {loc.tv2Provenance && (
+                          <div className="cell-secondary">
+                            TV2 {loc.tv2Provenance.researchApprovalStatus} · {loc.tv2Provenance.verificationStatus}
+                          </div>
+                        )}
                       </td>
                       <td className="col-actions">
                         <div className="row-actions">
@@ -545,6 +551,9 @@ export function LocationsTab({
               createdAt={detailItem.createdAt}
               updatedAt={detailItem.updatedAt}
             />
+            {detailItem.tv2Provenance && (
+              <Tv2CoordinateProvenanceBlock provenance={detailItem.tv2Provenance} />
+            )}
           </div>
         )}
       </ModalDialog>

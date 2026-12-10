@@ -26,6 +26,7 @@ export interface LocationRecord {
   sourceName: string;
   sourceUrl: string | null;
   sourceRetrievedAt: Date | null;
+  tv2Provenance: Prisma.JsonValue | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -44,6 +45,7 @@ const LOCATION_FIELDS = Prisma.sql`
   "ten_nguon" AS "sourceName",
   "url_nguon" AS "sourceUrl",
   "lay_nguon_luc" AS "sourceRetrievedAt",
+  "tv2_provenance" AS "tv2Provenance",
   "tao_luc" AS "createdAt",
   "cap_nhat_luc" AS "updatedAt"
 `;
