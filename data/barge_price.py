@@ -7,6 +7,7 @@ No VND conversion, vessel schedule, capacity, charter cost or bundle assumption.
 import argparse
 import csv
 import hashlib
+import importlib.util
 import io
 import json
 import re
@@ -74,10 +75,11 @@ def temporal_status(as_of, effective_at, effective_until):
 
 
 def verify_protected():
-    inputs = read_json(OUT / "protected_inputs.json")
-    for name, expected in inputs.items():
-        require(digest(ROOT / name) == expected, "Protected input changed: " + name)
-    return len(inputs)
+    """Source Lock v2 (TV2-DATA-13L): the historical snapshot is verified by data/source_lock.py."""
+    spec = importlib.util.spec_from_file_location("source_lock", ROOT / "data/source_lock.py")
+    lock = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lock)
+    return len(lock.verify_historical_lock(OUT / "protected_inputs.json", ROOT))
 
 
 def sources(facts):

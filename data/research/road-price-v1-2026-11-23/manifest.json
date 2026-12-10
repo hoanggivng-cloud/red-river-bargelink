@@ -1,9 +1,9 @@
 {
   "as_of_local": "2026-11-23",
   "f5_ready": false,
-  "handling_manifest_sha256": "71b19e4ba00dce3762006f7d58395189d37e4886eb130db2e5b2a718a0fe9d09",
+  "handling_manifest_sha256": "b618e02dcf34fcedbb297c51252ed541495154056f939361db723e3227e05819",
   "input_sha256": {
-    "data/research/road-price-v1-2026-11-23/acquisition.json": "94bf268ea1516dafc9ba0823d795a05c265853e5c59bb13d59f118f8841cca32",
+    "data/research/road-price-v1-2026-11-23/acquisition.json": "6b13fea2b81f975ec8898d68c532b7e60bcc736d8b686b6a053a660323a3725a",
     "data/research/road-price-v1-2026-11-23/evidence/antvina.com-robots.txt": "cd321f045a1d84b2b305e3f6a001f8f506453101f19f33d08ceed8f193ae4993",
     "data/research/road-price-v1-2026-11-23/evidence/antvina.html": "8fc0501bb68587863f35dacf850adec5c22cf27f26e4dd3de57b6b4126610e1b",
     "data/research/road-price-v1-2026-11-23/evidence/hlshipping.com-robots.txt": "46f5fc1db7d7fdc8361bce6a3ac644866d5baf0081c9672da85cb9c546dded44",
@@ -23,7 +23,7 @@
     "data/research/road-price-v1-2026-11-23/questions_for_carrier.md": "7ecf7a64fba9b35c64e28782c0894f856ba518fa23e70be19290b00c891600d3",
     "data/research/road-price-v1-2026-11-23/report.md": "0fe9aa06eaad3338fee8206d9bef3cdd0076b2008882c71f8241d7b9ccfc333a",
     "data/research/road-price-v1-2026-11-23/search_log.md": "baea3ffaff03873cecb648462ce0971406b7c2f270a79c1dcc682ea5f2fd8478",
-    "data/road_price.py": "ead816457a5304b87567f9c4db7d4f2ee8e758bb6881972f5a8740d8a62cfca6",
+    "data/road_price.py": "5d50686d2764191145e01eee0f83158ec7542400a182fcfa892dce317b60b8e5",
     "data/tests/test_road_price.py": "9aea4cc30ad8ebc8f674a1f1db835af52834da21487650a5cca95e4d2d930829"
   },
   "logistics_ready": false,

@@ -1,9 +1,15 @@
 """Three-valued OSM rules, directed parallel edges and turn-aware routing."""
 
+import hashlib
 import importlib.util
+import json
+import os
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import networkx as nx
 
@@ -235,6 +241,153 @@ class RoadAccessTests(unittest.TestCase):
                 if row["routing_status"] == "CANDIDATE_FOUND"
             )
         )
+
+
+class SourceLockIntegrationTests(unittest.TestCase):
+    """TV2-DATA-18A: road_access verifies protected_inputs.json and road.graphml only through data/source_lock.py."""
+
+    GRAPH_REL = "data/road_routing/evidence/road.graphml"
+    DATA_REL = "data/research/demo/table.csv"
+    GRAPH_BYTES, DATA_BYTES = b"<graphml/>", b"a,b\n1,2\n"
+
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.root = Path(self.td.name)
+        self.out = self.root / "data/research/road-access-v1-2026-11-23"
+        self.out.mkdir(parents=True)
+        shutil.copyfile(ra.ROOT / "data/source_lock.py", self.root / "data/source_lock.py")
+        sha = lambda b: hashlib.sha256(b).hexdigest()
+        (self.root / self.DATA_REL).parent.mkdir(parents=True)
+        (self.root / self.DATA_REL).write_bytes(self.DATA_BYTES)
+        snapshot = {self.DATA_REL: sha(self.DATA_BYTES), self.GRAPH_REL: sha(self.GRAPH_BYTES),
+                    "apps/backend/.env": sha(b"secret")}
+        (self.out / "protected_inputs.json").write_text(json.dumps(snapshot), encoding="utf-8")
+        self.lock = {
+            "repo_managed": {self.DATA_REL: sha(self.DATA_BYTES)},
+            "external_required": {self.GRAPH_REL: {"sha256": sha(self.GRAPH_BYTES)}},
+            "supersedes": {},
+            "historical_transitions": {},
+            "historical_locks": {"data/research/road-access-v1-2026-11-23/protected_inputs.json":
+                                 {"sha256": sha((self.out / "protected_inputs.json").read_bytes())}},
+            "historical_entry_classes": {"APPLICATION_SOURCE": {}, "HISTORICAL_ONLY": {},
+                                         "SECRET_EXCLUDED": {"apps/backend/.env": "secret"}},
+        }
+        self.write_lock()
+        self.ext = self.root / "external"
+        env = mock.patch.dict(os.environ, {"BARGELINK_EXTERNAL_DATA_ROOT": ""})
+        env.start()
+        self.addCleanup(env.stop)
+        for name, value in (("ROOT", self.root), ("OUT", self.out)):
+            patch = mock.patch.object(ra, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.addCleanup(self.td.cleanup)
+
+    def write_lock(self):
+        path = self.root / "data/research/source-lock-v2-2026-12-10/source_lock_v2.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(self.lock), encoding="utf-8")
+
+    def put_graph(self, data):
+        (self.ext / self.GRAPH_REL).parent.mkdir(parents=True, exist_ok=True)
+        (self.ext / self.GRAPH_REL).write_bytes(data)
+
+    def test_graph_absent_is_not_verified(self):
+        with self.assertRaises(ra.NotVerified):
+            ra.verify_inputs([str(self.ext)])
+
+    def test_graph_wrong_hash_fails(self):
+        self.put_graph(b"<graphml>rebuilt</graphml>")
+        with self.assertRaisesRegex(ValueError, "EXTERNAL_HASH_MISMATCH"):
+            ra.verify_inputs([str(self.ext)])
+
+    def test_locked_graph_is_located_under_external_root(self):
+        self.put_graph(self.GRAPH_BYTES)
+        protected, graph = ra.verify_inputs([str(self.ext)])
+        self.assertEqual(graph, self.ext / self.GRAPH_REL)
+        self.assertEqual(len(protected), 3)
+
+    def test_external_root_from_environment(self):
+        self.put_graph(self.GRAPH_BYTES)
+        with mock.patch.dict(os.environ, {"BARGELINK_EXTERNAL_DATA_ROOT": str(self.ext)}):
+            self.assertEqual(ra.verify_inputs()[1], self.ext / self.GRAPH_REL)
+
+    def test_modified_repo_managed_file_fails(self):
+        self.put_graph(self.GRAPH_BYTES)
+        (self.root / self.DATA_REL).write_bytes(b"a,b\n1,3\n")
+        with self.assertRaisesRegex(ValueError, "HASH_MISMATCH"):
+            ra.verify_inputs([str(self.ext)])
+
+    def test_missing_repo_managed_file_fails_even_without_graph(self):
+        (self.root / self.DATA_REL).unlink()
+        with self.assertRaisesRegex(ValueError, "MISSING"):
+            ra.verify_inputs([str(self.ext)])
+
+    def test_modified_historical_snapshot_fails(self):
+        self.put_graph(self.GRAPH_BYTES)
+        snap = self.out / "protected_inputs.json"
+        snap.write_bytes(snap.read_bytes() + b" ")
+        with self.assertRaisesRegex(ValueError, "snapshots are immutable"):
+            ra.verify_inputs([str(self.ext)])
+
+    def test_undeclared_lock_change_fails(self):
+        """A lock hash that differs from the snapshot without a recorded transition (invalid supersede) is a FAIL."""
+        self.put_graph(self.GRAPH_BYTES)
+        (self.root / self.DATA_REL).write_bytes(b"a,b\n9,9\n")
+        self.lock["repo_managed"][self.DATA_REL] = hashlib.sha256(b"a,b\n9,9\n").hexdigest()
+        self.write_lock()
+        with self.assertRaisesRegex(ValueError, "UNDOCUMENTED_CHANGE"):
+            ra.verify_inputs([str(self.ext)])
+
+    def manifest(self, inputs, outputs=None):
+        body = {"graph_sha256": "g", "input_sha256": inputs, "output_sha256": outputs or {"routes.csv": "r"}}
+        return json.dumps(body).encode()
+
+    def check(self, recorded, rebuilt):
+        path = self.out / "manifest.json"
+        path.write_bytes(recorded)
+        return ra.check_manifest(path, rebuilt)
+
+    def test_manifest_check_classifies_explained_input_drift(self):
+        sha = lambda b: hashlib.sha256(b).hexdigest()
+        doc = "data/research/road-access-v1-2026-11-23/doc.json"
+        (self.root / doc).write_bytes(b"{}\n")
+        (self.root / "data/road_routing").mkdir(parents=True)
+        (self.root / "data/road_routing/road_access.py").write_bytes(b"new = 1\n")
+        new_data = b"a,b\n7,7\n"
+        (self.root / self.DATA_REL).write_bytes(new_data)
+        self.lock["repo_managed"][self.DATA_REL] = sha(new_data)
+        self.lock["historical_transitions"][self.DATA_REL] = {"sha256": sha(new_data),
+                                                              "historical_sha256": [sha(self.DATA_BYTES)]}
+        self.write_lock()
+        recorded = {doc: sha(b"{}\r\n"), "data/road_routing/road_access.py": sha(b"old = 1\n"),
+                    self.DATA_REL: sha(self.DATA_BYTES)}
+        rebuilt = {doc: sha(b"{}\n"), "data/road_routing/road_access.py": sha(b"new = 1\n"), self.DATA_REL: sha(new_data)}
+        drift = self.check(self.manifest(recorded), self.manifest(rebuilt))
+        self.assertEqual(drift, {doc: "CHECKOUT_EOL_ONLY", "data/road_routing/road_access.py": "BUILD_CODE_DRIFT",
+                                 self.DATA_REL: "SOURCE_LOCK_TRANSITION"})
+
+    def test_manifest_check_fails_on_unrecorded_data_change(self):
+        sha = lambda b: hashlib.sha256(b).hexdigest()
+        doc = "data/research/road-access-v1-2026-11-23/doc.json"
+        (self.root / doc).write_bytes(b'{"x": 2}\n')
+        with self.assertRaisesRegex(ValueError, "without explanation"):
+            self.check(self.manifest({doc: sha(b'{"x": 1}\n')}), self.manifest({doc: sha(b'{"x": 2}\n')}))
+        (self.root / self.DATA_REL).write_bytes(b"a,b\n8,8\n")
+        with self.assertRaisesRegex(ValueError, "without a Source Lock v2 record"):
+            self.check(self.manifest({self.DATA_REL: sha(self.DATA_BYTES)}),
+                       self.manifest({self.DATA_REL: sha(b"a,b\n8,8\n")}))
+
+    def test_manifest_check_fails_when_outputs_or_keys_differ(self):
+        with self.assertRaisesRegex(ValueError, "other than input_sha256"):
+            self.check(self.manifest({}, {"routes.csv": "r"}), self.manifest({}, {"routes.csv": "changed"}))
+        with self.assertRaisesRegex(ValueError, "other than input_sha256"):
+            self.check(self.manifest({"a.py": "1"}), self.manifest({}))
+
+    def test_secret_is_never_read(self):
+        (self.root / "apps/backend/.env").mkdir(parents=True)  # a directory: reading it would raise
+        self.put_graph(self.GRAPH_BYTES)
+        self.assertEqual(len(ra.verify_inputs([str(self.ext)])[0]), 3)
 
 
 if __name__ == "__main__":

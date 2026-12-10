@@ -27,7 +27,13 @@ Thực hiện lần lượt, ghi rõ PASS / FAIL / WARN cho từng mục:
 10. Dòng có giá trị số nhưng thiếu `source_url`, `accessed_at` hoặc `quote` → FAIL (nghi bịa số).
 11. Nếu `evidence_file` tồn tại: tìm chuỗi `quote` trong file đó (bỏ qua khoảng trắng/HTML tag). Không tìm thấy → FAIL.
 12. Con số trong cột value/min/mode/max phải xuất hiện (hoặc suy ra trực tiếp, ví dụ "98%" → 0.98) trong `quote`. Không khớp → FAIL.
-13. `evidence_file` khai báo nhưng không tồn tại → FAIL.
+13. `evidence_file` khai báo nhưng không tồn tại → FAIL. Có file nhưng SHA-256 khác giá trị đã ghi → FAIL.
+    Ngoại lệ duy nhất là **LOCAL_ONLY hợp lệ**: file toàn văn chưa xác minh quyền phân phối, được khai báo trong `manifest.json` → `local_only_evidence.files` của gói research (cạnh `evidence_register.csv`). Khai báo hợp lệ khi đủ: đường dẫn nằm trong gói, SHA-256 64 hex, lý do không phân phối, publisher, URL `https://`, ngày truy cập ISO/UTC, `evidence_id` có trong register và dòng register đó trỏ tới đúng file với cùng SHA-256, file không đồng thời nằm trong `inputs_sha256`.
+    - LOCAL_ONLY hợp lệ và vắng mặt → `LOCAL_ONLY_ABSENT`: chấp nhận nhưng **không ghi PASS**, ghi rõ "chưa kiểm được trên checkout này".
+    - LOCAL_ONLY có mặt trên máy → phải kiểm SHA-256; sai → FAIL.
+    - Khai báo LOCAL_ONLY thiếu/không nhất quán → FAIL và không miễn trừ file nào; file thiếu không được khai báo vẫn FAIL.
+    - Dòng `REAL_VERIFIED` chỉ dựa trên evidence LOCAL_ONLY vắng mặt → WARN.
+    Kiểm bằng máy: `python data/research/pipeline-guard-v1-2026-12-06/evidence_check.py` (thoát 1 khi có FAIL); báo đủ số `PASS`, `LOCAL_ONLY_ABSENT`, `FAIL_*`.
 14. `published_at` trước 2025 → WARN "số liệu cũ, ghi năm khi trình bày".
 15. Dòng `synthetic` phải có phương pháp sinh/seed ở note.
 
