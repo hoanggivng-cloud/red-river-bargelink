@@ -11,6 +11,7 @@ import { EirPersistenceRepository } from './eir-persistence.repository';
 import { EirPersistenceService } from './eir-persistence.service';
 import { EirLifecycleService } from './eir-lifecycle.service';
 import type { OcrValidationResponse } from '../integrations/ocr-validation.client';
+import { EirWorkflowService } from '../eir-workflow/eir-workflow.service';
 
 const databaseUrl = process.env.EIR_PERSISTENCE_TEST_DATABASE_URL;
 const enabled = databaseUrl !== undefined;
@@ -326,6 +327,44 @@ describePostgres('EIR persistence PostgreSQL integration', () => {
     const missingId = randomUUID();
     await expect(service.readPending(missingId)).resolves.toBeNull();
     await expect(service.readHistory(missingId)).resolves.toEqual([]);
+  });
+
+  it('runs controlled extract-to-persist orchestration and reads pending multi-page history from PostgreSQL', async () => {
+    const bytes = syntheticPng();
+    const ocrResult = extraction(bytes);
+    const workflow = new EirWorkflowService(
+      { extract: jest.fn().mockResolvedValue(ocrResult) } as never,
+      service,
+      reviewService,
+      lifecycleService,
+    );
+    const created = await workflow.uploadAndPersist({
+      file: {
+        buffer: bytes,
+        originalname: 'workflow-synthetic.png',
+        mimetype: 'image/png',
+      } as Express.Multer.File,
+      dataLabel: DataLabel.synthetic,
+    });
+    ownedDocumentIds.push(created.document.id);
+
+    const readback = await workflow.readDocument(created.document.id);
+    expect(created.document.status).toBe('pending');
+    expect(created.document.storageKey).toBeNull();
+    expect(created.snapshot.latestAttemptNumber).toBe(1);
+    expect(readback.document.id).toBe(created.document.id);
+    expect(readback.document.status).toBe('pending');
+    expect(readback.attempts.map((attempt) => attempt.attemptNumber)).toEqual([
+      1,
+    ]);
+    expect(
+      readback.attempts[0].ocrResult.records.map((record) => record.page),
+    ).toEqual([1, 2]);
+    expect(readback.attempts[0].ocrResult.records[1].suggestions).toEqual(
+      ocrResult.records[1].suggestions,
+    );
+    expect(readback.audit).toEqual([]);
+    expect(readback.document.confirmedFields).toBeNull();
   });
 
   it('validates a page candidate from pending history without writing review data', async () => {

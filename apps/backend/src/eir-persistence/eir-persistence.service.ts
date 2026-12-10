@@ -166,6 +166,24 @@ export class EirPersistenceService {
     }));
   }
 
+  async readDocumentHistory(documentId: string): Promise<PendingEirReadback[]> {
+    const document = await this.repository.findDocument(documentId);
+    if (!document) return [];
+    const attempts = await this.repository.findAttempts(documentId);
+    if (!attempts.length)
+      throw new Error('EIR document has no extraction attempt.');
+    return attempts.map((attempt) => ({
+      document,
+      attemptNumber: attempt.attemptNumber,
+      ocrResult: validateEnvelope(
+        attempt.extractedFields,
+        document.id,
+        attempt.attemptNumber,
+        document.sha256,
+      ),
+    }));
+  }
+
   readReviewRevision(documentId: string): Promise<number> {
     return this.repository.findReviewRevision(documentId);
   }
