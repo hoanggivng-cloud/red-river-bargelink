@@ -10,6 +10,7 @@ import csv
 import hashlib
 import heapq
 import importlib.metadata
+import importlib.util
 import io
 import json
 import math
@@ -97,13 +98,11 @@ def decimals(value, places):
 
 
 def verify_protected():
-    snapshot = json.loads(
-        (OUT / "protected_inputs.json").read_text(encoding="utf-8-sig")
-    )
-    for name, expected in snapshot.items():
-        if digest(ROOT / name) != expected:
-            raise ValueError(f"Protected baseline/code changed: {name}")
-    return snapshot
+    """Source Lock v2 (TV2-DATA-13L): the historical snapshot is verified by data/source_lock.py."""
+    spec = importlib.util.spec_from_file_location("source_lock", ROOT / "data/source_lock.py")
+    lock = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lock)
+    return lock.verify_historical_lock(OUT / "protected_inputs.json", ROOT)
 
 
 def relative(path):

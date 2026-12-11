@@ -8,6 +8,7 @@ import argparse
 import csv
 import gzip
 import hashlib
+import importlib.util
 import io
 import json
 import re
@@ -134,10 +135,11 @@ def source_row(parsed, label, column):
 
 
 def verify_protected():
-    inputs = read_json(OUT / "protected_inputs.json")
-    for path, expected in inputs.items():
-        require(digest(ROOT / path) == expected, "Protected input changed: " + path)
-    return len(inputs)
+    """Source Lock v2 (TV2-DATA-13L): the historical snapshot is verified by data/source_lock.py."""
+    spec = importlib.util.spec_from_file_location("source_lock", ROOT / "data/source_lock.py")
+    lock = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lock)
+    return len(lock.verify_historical_lock(OUT / "protected_inputs.json", ROOT))
 
 
 def read_sources(observations):

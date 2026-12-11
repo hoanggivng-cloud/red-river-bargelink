@@ -1,0 +1,688 @@
+{
+ "pbf": "E:/BargeLink_OSM/corridor.osm.pbf",
+ "method": "DATA-18C local access check for KCN005 / KCN006 on the locked OSM extract. Read-only.",
+ "cases": {
+  "KCN005": {
+   "point_2026_11_22": [
+    21.209353,
+    105.963097
+   ],
+   "park_polygon": "way/1257183934",
+   "park_name": "Khu Công Nghiệp Yên Phong II C",
+   "point_to_park_polygon_m": 404.0,
+   "point_inside_park_polygon": false,
+   "snap_osm_node": 11688125505,
+   "snap_incident_ways": [
+    {
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "ref": "ĐT.295",
+     "oneway": "",
+     "position_in_way": "9/85",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/1257183911",
+     "highway": "tertiary",
+     "name": "",
+     "ref": "",
+     "oneway": "yes",
+     "position_in_way": "11/11",
+     "truck_tags": {}
+    }
+   ],
+   "snap_out_degree": 2,
+   "snap_in_degree": 3,
+   "drivable_ways_within_150m": [
+    {
+     "way": "way/1257183911",
+     "dist_m": 3.7,
+     "highway": "tertiary",
+     "name": "",
+     "ref": "",
+     "oneway": "yes",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/1257183912",
+     "dist_m": 15.3,
+     "highway": "tertiary",
+     "name": "",
+     "ref": "",
+     "oneway": "yes",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/180131841",
+     "dist_m": 27.5,
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "ref": "ĐT.295",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/953004155",
+     "dist_m": 60.3,
+     "highway": "service",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/1433950326",
+     "dist_m": 82.9,
+     "highway": "tertiary_link",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/953004154",
+     "dist_m": 110.5,
+     "highway": "service",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    }
+   ],
+   "truck_restriction_tags_within_500m": [],
+   "barriers_within_500m": [],
+   "park_internal_road_nodes": 485,
+   "park_nodes_that_can_reach_snap": 479,
+   "park_nodes_reachable_from_snap": 479,
+   "box_deg": 0.03
+  },
+  "KCN006": {
+   "point_2026_11_22": [
+    21.119255,
+    105.999263
+   ],
+   "park_polygon": "way/28473576",
+   "park_name": "Khu công nghiệp Tiên Sơn",
+   "point_to_park_polygon_m": 17.8,
+   "point_inside_park_polygon": false,
+   "snap_osm_node": 8831708687,
+   "snap_incident_ways": [
+    {
+     "way": "way/326189311",
+     "highway": "motorway_link",
+     "name": "",
+     "ref": "",
+     "oneway": "yes",
+     "position_in_way": "1/16",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/954217919",
+     "highway": "service",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "position_in_way": "13/13",
+     "truck_tags": {}
+    }
+   ],
+   "snap_out_degree": 2,
+   "snap_in_degree": 2,
+   "drivable_ways_within_150m": [
+    {
+     "way": "way/326189311",
+     "dist_m": 1.7,
+     "highway": "motorway_link",
+     "name": "",
+     "ref": "",
+     "oneway": "yes",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/326189312",
+     "dist_m": 7.7,
+     "highway": "secondary",
+     "name": "Cầu vượt Tiên Sơn",
+     "ref": "",
+     "oneway": "no",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/1075634569",
+     "dist_m": 10.9,
+     "highway": "secondary",
+     "name": "",
+     "ref": "",
+     "oneway": "no",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/326189313",
+     "dist_m": 16.4,
+     "highway": "motorway_link",
+     "name": "",
+     "ref": "",
+     "oneway": "yes",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/954217919",
+     "dist_m": 39.7,
+     "highway": "service",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/326189314",
+     "dist_m": 51.5,
+     "highway": "residential",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/1550288412",
+     "dist_m": 52.3,
+     "highway": "service",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/1418941401",
+     "dist_m": 66.8,
+     "highway": "service",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/180131819",
+     "dist_m": 93.5,
+     "highway": "motorway",
+     "name": "Đường cao tốc Hà Nội - Bắc Giang",
+     "ref": "CT.01;QL.1",
+     "oneway": "yes",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/1524793429",
+     "dist_m": 95.7,
+     "highway": "service",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/954217920",
+     "dist_m": 96.1,
+     "highway": "service",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/1362810636",
+     "dist_m": 101.8,
+     "highway": "secondary",
+     "name": "Đường Trục chính KCN Tiên Sơn",
+     "ref": "",
+     "oneway": "yes",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/1362810637",
+     "dist_m": 101.8,
+     "highway": "secondary",
+     "name": "Đường Trục chính KCN Tiên Sơn",
+     "ref": "",
+     "oneway": "yes",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/28379483",
+     "dist_m": 118.3,
+     "highway": "motorway",
+     "name": "Đường cao tốc Hà Nội - Bắc Giang",
+     "ref": "CT.01;QL.1",
+     "oneway": "yes",
+     "truck_tags": {
+      "maxheight": "4.75"
+     }
+    },
+    {
+     "way": "way/1362810638",
+     "dist_m": 120.1,
+     "highway": "motorway_link",
+     "name": "",
+     "ref": "",
+     "oneway": "yes",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/1550288411",
+     "dist_m": 128.0,
+     "highway": "service",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/326190402",
+     "dist_m": 128.5,
+     "highway": "residential",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/954229233",
+     "dist_m": 129.1,
+     "highway": "service",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/326188265",
+     "dist_m": 131.1,
+     "highway": "secondary",
+     "name": "Đường KCN Tiên Sơn",
+     "ref": "",
+     "oneway": "yes",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/326189310",
+     "dist_m": 132.1,
+     "highway": "secondary",
+     "name": "Đường KCN Tiên Sơn",
+     "ref": "",
+     "oneway": "yes",
+     "truck_tags": {}
+    },
+    {
+     "way": "way/358300327",
+     "dist_m": 135.2,
+     "highway": "residential",
+     "name": "",
+     "ref": "",
+     "oneway": "",
+     "truck_tags": {}
+    }
+   ],
+   "truck_restriction_tags_within_500m": [
+    {
+     "way": "way/28379483",
+     "dist_m": 118.3,
+     "highway": "motorway",
+     "truck_tags": {
+      "maxheight": "4.75"
+     }
+    }
+   ],
+   "barriers_within_500m": [],
+   "park_internal_road_nodes": 1299,
+   "park_nodes_that_can_reach_snap": 1292,
+   "park_nodes_reachable_from_snap": 1292,
+   "box_deg": 0.03
+  }
+ },
+ "route_direction_checks": {
+  "ROAD_KCN005_ICD001_GATE": {
+   "edges": 342,
+   "edges_unchecked": 0,
+   "oneway_against_direction": [],
+   "first_edges": [
+    {
+     "edge_index": 0,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 9,
+     "v_index": 10,
+     "length_m": 19.0,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 1,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 10,
+     "v_index": 11,
+     "length_m": 204.5,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 2,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 11,
+     "v_index": 13,
+     "length_m": 56.6,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 3,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 13,
+     "v_index": 14,
+     "length_m": 254.9,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 4,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 14,
+     "v_index": 16,
+     "length_m": 85.1,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 5,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 16,
+     "v_index": 17,
+     "length_m": 2.0,
+     "legal_direction": true
+    }
+   ],
+   "distance_km": "34.692255566"
+  },
+  "ROAD_KCN005_PORT001_GATE": {
+   "edges": 654,
+   "edges_unchecked": 0,
+   "oneway_against_direction": [],
+   "first_edges": [
+    {
+     "edge_index": 0,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 9,
+     "v_index": 10,
+     "length_m": 19.0,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 1,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 10,
+     "v_index": 11,
+     "length_m": 204.5,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 2,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 11,
+     "v_index": 13,
+     "length_m": 56.6,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 3,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 13,
+     "v_index": 14,
+     "length_m": 254.9,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 4,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 14,
+     "v_index": 16,
+     "length_m": 85.1,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 5,
+     "way": "way/180131841",
+     "highway": "primary",
+     "name": "Đường tỉnh 295",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 16,
+     "v_index": 17,
+     "length_m": 2.0,
+     "legal_direction": true
+    }
+   ],
+   "distance_km": "127.912564493"
+  },
+  "ROAD_KCN006_ICD001_GATE": {
+   "edges": 201,
+   "edges_unchecked": 0,
+   "oneway_against_direction": [],
+   "first_edges": [
+    {
+     "edge_index": 0,
+     "way": "way/326189311",
+     "highway": "motorway_link",
+     "name": "",
+     "destination": "",
+     "destination:ref": "CT.03",
+     "oneway": "forward",
+     "u_index": 1,
+     "v_index": 5,
+     "length_m": 95.8,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 1,
+     "way": "way/326189314",
+     "highway": "residential",
+     "name": "",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 4,
+     "v_index": 0,
+     "length_m": 36.9,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 2,
+     "way": "way/326189313",
+     "highway": "motorway_link",
+     "name": "",
+     "destination": "Khu Công Nghiệp Tiên Sơn",
+     "destination:ref": "",
+     "oneway": "forward",
+     "u_index": 11,
+     "v_index": 16,
+     "length_m": 177.6,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 3,
+     "way": "way/326189310",
+     "highway": "secondary",
+     "name": "Đường KCN Tiên Sơn",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "forward",
+     "u_index": 0,
+     "v_index": 1,
+     "length_m": 156.8,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 4,
+     "way": "way/358300342",
+     "highway": "residential",
+     "name": "",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 0,
+     "v_index": 1,
+     "length_m": 94.9,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 5,
+     "way": "way/326190402",
+     "highway": "residential",
+     "name": "",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 3,
+     "v_index": 4,
+     "length_m": 39.8,
+     "legal_direction": true
+    }
+   ],
+   "distance_km": "30.804727893"
+  },
+  "ROAD_KCN006_PORT001_GATE": {
+   "edges": 686,
+   "edges_unchecked": 0,
+   "oneway_against_direction": [],
+   "first_edges": [
+    {
+     "edge_index": 0,
+     "way": "way/326189311",
+     "highway": "motorway_link",
+     "name": "",
+     "destination": "",
+     "destination:ref": "CT.03",
+     "oneway": "forward",
+     "u_index": 1,
+     "v_index": 5,
+     "length_m": 95.8,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 1,
+     "way": "way/326189314",
+     "highway": "residential",
+     "name": "",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 4,
+     "v_index": 0,
+     "length_m": 36.9,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 2,
+     "way": "way/326189313",
+     "highway": "motorway_link",
+     "name": "",
+     "destination": "Khu Công Nghiệp Tiên Sơn",
+     "destination:ref": "",
+     "oneway": "forward",
+     "u_index": 11,
+     "v_index": 16,
+     "length_m": 177.6,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 3,
+     "way": "way/326189310",
+     "highway": "secondary",
+     "name": "Đường KCN Tiên Sơn",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "forward",
+     "u_index": 0,
+     "v_index": 1,
+     "length_m": 156.8,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 4,
+     "way": "way/358300342",
+     "highway": "residential",
+     "name": "",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 0,
+     "v_index": 1,
+     "length_m": 94.9,
+     "legal_direction": true
+    },
+    {
+     "edge_index": 5,
+     "way": "way/326190402",
+     "highway": "residential",
+     "name": "",
+     "destination": "",
+     "destination:ref": "",
+     "oneway": "both",
+     "u_index": 3,
+     "v_index": 4,
+     "length_m": 39.8,
+     "legal_direction": true
+    }
+   ],
+   "distance_km": "117.569175869"
+  }
+ }
+}

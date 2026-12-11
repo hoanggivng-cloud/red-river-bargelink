@@ -28,3 +28,29 @@ data/research/road-price-v1-2026-11-23/evidence/ttl-bacninh.html -text
 data/research/road-price-v1-2026-11-23/evidence/antvina.html -text
 data/research/road-price-v1-2026-11-23/evidence/hlshipping.html -text
 data/research/handling-price-v1-2026-11-22/evidence/hict-price-index.html -text
+
+# TV2-DATA-18: three acquired collection files whose locked digests are CRLF; git had stored them LF-normalized.
+data/collection/kcn_bac_ninh_cu_osm_queue.csv -text
+data/collection/kcn_bac_ninh_cu_raw.csv -text
+data/collection/kcn_bac_ninh_cu_report.json -text
+
+# TV2-DATA-13L Source Lock v2: historical protected_inputs.json snapshots kept as their original bytes (CRLF; identity-routing
+# UTF-8 BOM + final CRLF), restored hash-exact from provenance-recovery recovered_originals.zip by restore_snapshots.py.
+data/research/barge-price-v1-2026-11-23/protected_inputs.json -text whitespace=cr-at-eol
+data/research/capacity-v1-2026-11-23/protected_inputs.json -text whitespace=cr-at-eol
+data/research/cost-model-v1-2026-11-23/protected_inputs.json -text whitespace=cr-at-eol
+data/research/identity-routing-v1-2026-11-22/protected_inputs.json -text whitespace=cr-at-eol
+data/research/road-price-v1-2026-11-23/protected_inputs.json -text whitespace=cr-at-eol
+data/research/schedule-time-v1-2026-11-23/protected_inputs.json -text whitespace=cr-at-eol
+
+# TV2-DATA-13L: acquired evidence bytes contain trailing spaces/tabs of the source pages. Bytes must not change, so whitespace
+# diagnostics (git diff --check) are disabled for exactly these acquired files; content is never cleaned.
+data/collection/kcn_bac_ninh_cu_evidence/** -whitespace
+data/collection/kcn_bac_ninh_cu_osm_queue.csv -whitespace
+data/collection/kcn_bac_ninh_cu_raw.csv -whitespace
+data/collection/kcn_bac_ninh_cu_report.json -whitespace
+data/research/handling-price-v1-2026-11-22/evidence/hict-price-index.html -whitespace
+data/research/road-price-v1-2026-11-23/evidence/antvina.html -whitespace
+data/research/road-price-v1-2026-11-23/evidence/hlshipping.html -whitespace
+data/research/road-price-v1-2026-11-23/evidence/ttl-bacninh.html -whitespace
+data/research/road-price-v1-2026-11-23/evidence/ttl-regional.html -whitespace

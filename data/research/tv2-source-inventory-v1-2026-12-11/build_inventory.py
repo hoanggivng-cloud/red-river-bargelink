@@ -25,7 +25,7 @@ DATASETS = [
         "import_readiness": "Live locations API/React; estimated and inactive; not operational",
         "in_consolidated_branch": True,
         "current_live_status": "DATA-18C live path implemented and verified",
-        "notes": "11 user-selected without primary coordinate source; PORT001_BERTH midpoint derived from HICT notice",
+        "notes": "11 user-selected without primary coordinate source; PORT001_BERTH midpoint derived from HICT notice; coordinate CSV remains the eeab7c3 snapshot; package manifest test checksum finalized at f5969c49041b4cdb0f7235f7a25b45eaddba63f2 (no source-data change)",
     },
     {
         "dataset_key": "routes.road-final",
@@ -73,7 +73,7 @@ DATASETS = [
         "import_readiness": "Blocked for operational tariff API: USD basis and applicability/FX unresolved",
         "in_consolidated_branch": True,
         "current_live_status": "Inventory only; no operational tariff rows imported",
-        "notes": "Published validity does not establish current booking applicability or VND conversion",
+        "notes": "Published validity does not establish current booking applicability or VND conversion; package manifest Source Lock v2 revision 4bc98f1b0893005bb56a4642d5c27c9b0e08f8eb; source CSV unchanged",
     },
     {
         "dataset_key": "tariffs.road-price",
@@ -89,7 +89,7 @@ DATASETS = [
         "import_readiness": "Blocked: no road price values to map into BieuPhi",
         "in_consolidated_branch": True,
         "current_live_status": "Inventory only; no tariff rows imported",
-        "notes": "No prices inferred from distance or route candidates",
+        "notes": "No prices inferred from distance or route candidates; package manifest Source Lock v2 revision 4bc98f1b0893005bb56a4642d5c27c9b0e08f8eb; source CSV unchanged",
     },
     {
         "dataset_key": "tariffs.handling-price",
@@ -105,7 +105,7 @@ DATASETS = [
         "import_readiness": "Research only: applicability, inclusion boundary, and VAT treatment unresolved",
         "in_consolidated_branch": True,
         "current_live_status": "Inventory only; no operational tariff rows imported",
-        "notes": "Published amount does not mean applicable to this shipment or outside bundled tariffs",
+        "notes": "Published amount does not mean applicable to this shipment or outside bundled tariffs; package manifest Source Lock v2 revision 4bc98f1b0893005bb56a4642d5c27c9b0e08f8eb; source CSV unchanged",
     },
     {
         "dataset_key": "time.data19",
@@ -205,7 +205,7 @@ def main() -> None:
         "source_entry_count": len(rows),
         "source_packages": sorted({str(row["version"]) for row in rows}),
     }
-    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote {len(rows)} entries to {OUT.relative_to(ROOT)}")
 
 

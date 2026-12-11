@@ -1,0 +1,9 @@
+source_id,validity_2026_12,what_is_missing,next_step
+HP_QD11_2026,IN_FORCE_STATUS_UNCONFIRMED,text retrieved; effective 23/02/2026; no later amendment found by search; official database refused automated access,obtain official text from congbao.haiphong.gov.vn or vbpl.vn manually
+HP_QD18_2020,IN_FORCE_STATUS_UNCONFIRMED,caselaw.vn lists 'Đang có hiệu lực' (date of status not stated); luatvietnam shows an end date behind login; QĐ 428/QĐ-UBND (2026) list of expired documents not readable,confirm validity via official database / Sở Tư pháp list QĐ 428/QĐ-UBND
+BN_CAU_HO_2024_BAN,NOT_IN_FORCE_SECONDARY_SOURCE,temporary storm measure; bridge closed for repair 24/11/2024 and reopened to all vehicles 25/01/2025 (BN_CAU_HO_2025_REOPEN),manual confirmation
+BN_CAU_HO_2025_REOPEN,IN_FORCE_STATUS_UNCONFIRMED,'cho đến khi có thông báo mới'; no newer restriction found by search on 2026-12-10; official notice text not retrieved,obtain the Ban QLDA 3 / Cục Đường bộ notice; check current signage
+VN_DRVN_HP_BRIDGES_2025,IN_FORCE_STATUS_UNCONFIRMED,2026 update page (02/03/2026) attachment not retrieved,open 2026 update attachment manually
+HP_QD356_2026,NOT_FOUND,no document numbered 356 on road load/clearance in Hải Phòng found by search on 2026-12-10,ask the requester for the exact document reference
+HP_QD428_2026,NOT_RETRIEVED,list of documents expired in 2025 behind login,read the list manually (login)
+VN_DRVN_2026_UPDATES,NOT_RETRIEVED,attachments not rendered in retrieved pages,download attachments manually
