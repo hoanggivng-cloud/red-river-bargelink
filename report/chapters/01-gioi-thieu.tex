@@ -50,16 +50,20 @@ Từ các phân tích trên, vấn đề nghiên cứu của đề tài là: tro
 \subsection{Mục tiêu cụ thể}
 \label{subsec:muc-tieu-cu-the}
 
-\begin{enumerate}[label=MT\arabic*., ref=\arabic*]
-  \item Xây dựng bộ dữ liệu nghiên cứu cho tuyến Bắc Ninh – Hải Phòng, gồm tuyến, biểu phí, lịch và sức chở sà lan, phân phối thời gian vận chuyển và hệ số phát thải, trong đó mỗi giá trị giữ nhãn nguồn hoặc nhãn giả lập.
-  \label{mt:du-lieu}
-  \item Ước lượng xác suất lỡ cut-off $p$ của từng cặp lô – chuyến sà lan bằng mô phỏng Monte Carlo, và đưa rủi ro này vào mô hình dưới hai dạng: chi phí phạt kỳ vọng trong hàm mục tiêu và ngưỡng loại bỏ các ghép lô – chuyến có $p > \beta$.
-  \label{mt:rui-ro}
-  \item Xây dựng mô hình quy hoạch tuyến tính nguyên hỗn hợp (MILP) gán mỗi lô cho xe tải hoặc đúng một chuyến sà lan, có quyết định mở chuyến, giới hạn số chuyến thuê nguyên, lô khóa và giới hạn tổng phát thải $E \le \varepsilon$ khi chế độ lập kế hoạch yêu cầu; kết quả được kiểm tra bằng một bộ kiểm tra ràng buộc độc lập (R1--R7) trước khi trình bày.
-  \label{mt:mo-hinh}
-  \item Đánh giá kế hoạch đề xuất so với các phương án tham chiếu trên cùng bộ dữ liệu, trước hết là phương án toàn bộ xe tải, theo chi phí kỳ vọng, xác suất lỡ cut-off và phát thải \COe{}.
-  \label{mt:danh-gia}
-\end{enumerate}
+Để đạt được mục tiêu tổng quát, đề tài đặt ra bốn mục tiêu cụ thể. Thứ nhất, (1) xây dựng bộ
+dữ liệu nghiên cứu cho tuyến Bắc Ninh -- Hải Phòng, bao gồm mạng lưới tuyến, biểu phí, lịch và
+sức chở sà lan, phân phối thời gian vận chuyển và hệ số phát thải, trong đó mỗi giá trị đều được
+gắn nhãn cho biết có nguồn hay là giả lập. Trên cơ sở dữ liệu này, đề tài (2) ước lượng xác suất
+lỡ cut-off của từng lô hàng khi đi trên từng chuyến sà lan bằng mô phỏng Monte Carlo, đồng thời
+đưa rủi ro đó vào quá trình ra quyết định, vừa dưới dạng chi phí phạt kỳ vọng, vừa như một ngưỡng
+để loại bỏ những cách ghép lô -- chuyến có rủi ro quá cao. Tiếp theo, đề tài (3) xây dựng mô hình
+quy hoạch tuyến tính nguyên hỗn hợp (MILP) để phân bổ mỗi lô cho xe tải hoặc cho đúng một chuyến
+sà lan, có xét quyết định mở chuyến, giới hạn số chuyến thuê nguyên, các lô đã được chốt trước và
+giới hạn tổng phát thải khi người điều phối yêu cầu; mọi kết quả của mô hình đều được rà soát bởi
+một bộ kiểm tra ràng buộc độc lập trước khi trình bày. Cuối cùng, đề tài (4) đánh giá kế hoạch đề
+xuất so với các phương án tham chiếu trên cùng bộ dữ liệu, trước hết là phương án vận chuyển toàn
+bộ bằng xe tải, theo ba tiêu chí: tổng chi phí kỳ vọng, xác suất lỡ cut-off và tổng phát thải
+CO\textsubscript{2}e.
 
 \section{Câu hỏi nghiên cứu}
 \label{sec:cau-hoi}
@@ -70,17 +74,20 @@ Từ các phân tích trên, vấn đề nghiên cứu của đề tài là: tro
   \item[RQ3] So với phương án toàn bộ xe tải, kế hoạch đề xuất khác biệt thế nào về chi phí và phát thải \COe{}?
 \end{description}
 
-RQ1 được trả lời thông qua mục tiêu MT\ref{mt:mo-hinh}; RQ2 gắn với MT\ref{mt:rui-ro} và cách đưa xác suất lỡ cut-off vào MT\ref{mt:mo-hinh}; RQ3 gắn với MT\ref{mt:danh-gia}. Mục tiêu MT\ref{mt:du-lieu} cung cấp đầu vào chung cho cả ba câu hỏi.
-
 \section{Đối tượng và phạm vi}
 \label{sec:pham-vi}
 
-Đối tượng nghiên cứu của đề tài là quyết định phân bổ các lô container xuất khẩu theo tuần giữa xe tải và sà lan, nhìn từ góc độ điều phối viên của doanh nghiệp giao nhận (forwarder/3PL) gom hàng cho nhiều chủ hàng tại các khu công nghiệp. Trong phiên bản tối thiểu (MVP), phương án sà lan mặc định là mua chỗ trên chuyến định kỳ với giá theo TEU; thuê nguyên chuyến được xem như một kịch bản để so sánh. Tọa độ các khu công nghiệp trong dữ liệu là điểm tham chiếu phục vụ nghiên cứu, chưa phải cổng ra vào được xác nhận. Phạm vi cụ thể được tóm tắt trong Bảng~\ref{tab:pham-vi-mvp}.
+Đối tượng nghiên cứu của đề tài là quyết định phân bổ các lô container xuất khẩu theo tuần giữa xe tải và sà lan, nhìn từ góc độ điều phối viên của doanh nghiệp giao nhận (forwarder/3PL) gom hàng cho nhiều chủ hàng tại các khu công nghiệp. Trong phiên bản tối thiểu (MVP), phương án sà lan mặc định là mua chỗ trên chuyến định kỳ với giá theo TEU; thuê nguyên chuyến được xem như một kịch bản để so sánh. Tọa độ các khu công nghiệp trong dữ liệu là điểm tham chiếu phục vụ nghiên cứu, chưa phải cổng ra vào được xác nhận.
+
+Hình~\ref{fig:pham-vi} mô tả phạm vi không gian của đề tài: các lô container xuất phát từ 8 khu công nghiệp và được đưa tới cảng Hải Phòng theo một trong hai phương án. Các giới hạn cụ thể về hàng hóa, kỳ kế hoạch và những nội dung nằm ngoài phạm vi được tóm tắt trong Bảng~\ref{tab:pham-vi-mvp}.
+
+\input{figures/hinh-1-1}
 
 \begin{table}[htbp]
   \centering
-  \caption{Phạm vi MVP}
+  \caption{Phạm vi nghiên cứu}
   \label{tab:pham-vi-mvp}
+  \renewcommand{\arraystretch}{1.25}
   \begin{tabularx}{\textwidth}{@{}lX@{}}
     \toprule
     \textbf{Khía cạnh} & \textbf{Phạm vi} \\
@@ -89,11 +96,12 @@ RQ1 được trả lời thông qua mục tiêu MT\ref{mt:mo-hinh}; RQ2 gắn v�
     Điểm xuất phát     & 8 KCN thuộc Bắc Ninh cũ, mã KCN001–KCN008 \\
     Điểm trung chuyển  & ICD Tân Cảng Quế Võ \\
     Cảng đích          & Hải Phòng/Lạch Huyện; dữ liệu nghiên cứu dùng điểm đại diện TC-HICT (Lạch Huyện) \\
-    Phương án          & Xe tải trực tiếp KCN $\rightarrow$ cảng; xe tải KCN $\rightarrow$ ICD $\rightarrow$ sà lan $\rightarrow$ cảng (mua chỗ hoặc thuê nguyên chuyến) \\
+    Phương án          & A: xe tải trực tiếp; B: xe tải $\rightarrow$ ICD $\rightarrow$ sà lan (mua chỗ hoặc thuê nguyên chuyến) \\
     Kỳ kế hoạch        & 1 tuần; kịch bản mùa khô và mùa lũ \\
     Ngoài phạm vi      & GPS/IoT và tối ưu lại theo thời gian thực; dự báo bằng AI/học máy; đặt chỗ tự động; kết nối ePort; đường sắt; hàng lạnh/rời \\
     \bottomrule
   \end{tabularx}
+  \par\smallskip{\footnotesize Nguồn: Nhóm thực hiện đề tài xây dựng.}
 \end{table}
 
 \section{Phương pháp tiếp cận}
@@ -111,8 +119,3 @@ Về thực tiễn, đề tài hướng tới một công cụ giúp điều ph�
 Về dữ liệu, đề tài tạo một bộ dữ liệu nghiên cứu cho tuyến Bắc Ninh – Hải Phòng trong đó mỗi giá trị được gắn nhãn là có nguồn, suy ra hay giả lập. Cách gắn nhãn này giúp người sử dụng phân biệt rõ phần nào có căn cứ và phần nào cần thay bằng dữ liệu doanh nghiệp khi áp dụng thực tế.
 
 Về học thuật, trong phạm vi tài liệu đã khảo sát (Mục~\ref{subsec:khoang-trong}), chưa thấy nghiên cứu nào xây dựng mô hình phân bổ theo từng lô cho hành lang Bắc Ninh – Hải Phòng có xét đồng thời chi phí mở chuyến sà lan, rủi ro lỡ cut-off và phát thải \COe{}. Đề tài hướng tới việc kết hợp ba yếu tố này trong cùng một mô hình, áp dụng cho một hành lang cụ thể tại Việt Nam.
-
-\section{Cấu trúc báo cáo}
-\label{sec:cau-truc}
-
-Chương~\ref{ch:gioi-thieu} trình bày bối cảnh, vấn đề thực tiễn, mục tiêu, câu hỏi, phạm vi, phương pháp tiếp cận và đóng góp của đề tài. Chương~\ref{ch:tong-quan} trình bày cơ sở lý thuyết được sử dụng, tổng quan các nghiên cứu liên quan, khoảng trống nghiên cứu và khung nghiên cứu của đề tài.

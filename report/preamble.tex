@@ -53,7 +53,7 @@
 \usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,fit}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
 \graphicspath{{figures/}}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -65,6 +65,8 @@
 \setlist[description]{labelindent=\parindent, leftmargin=*, style=sameline}
 \usepackage[table]{xcolor}
 \usepackage[labelsep=period]{caption}
+% Chữ thẳng toàn bộ: \emph không in nghiêng.
+\renewcommand{\emph}[1]{#1}
 \usepackage{siunitx}
 \sisetup{
   output-decimal-marker = {,},
@@ -91,6 +93,11 @@
 \appto{\bibsetup}{\sloppy}
 \setlength{\emergencystretch}{3em}
 % Ấn bản kiểu Việt: "ấn bản 2" (mặc định tiếng Anh in "2 ấn bản"); chuỗi như "Phiên bản 3.0" in nguyên văn.
+% Toàn bộ báo cáo dùng chữ thẳng: tên tài liệu trong danh mục không in nghiêng.
+\DeclareFieldFormat*{title}{#1}
+\DeclareFieldFormat{journaltitle}{#1}
+\DeclareFieldFormat{booktitle}{#1}
+\DeclareFieldFormat{maintitle}{#1}
 \DeclareFieldFormat{edition}{\ifinteger{#1}{\bibstring{edition}\addnbspace #1}{#1}}
 % Chuỗi tiếng Việt (và, và cộng sự, truy cập, tr., ngày tháng): xem vietnamese.lbx.
 

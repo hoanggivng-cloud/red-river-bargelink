@@ -1,17 +1,13 @@
 % Trang bìa – theo mẫu Trường ĐH Giao thông vận tải TP. Hồ Chí Minh (UTH).
 % Logo: đặt file figures/logo-uth.png (không tự tải từ internet). Chưa có file thì hiện khung xám "Logo UTH".
-% Lề đối xứng riêng cho trang bìa (\newgeometry), khung viền đôi xanh navy chỉ vẽ trên trang này.
-\definecolor{navyuth}{RGB}{0,32,96}
+% Lề đối xứng riêng cho trang bìa (\newgeometry), một khung viền mảnh màu đen chỉ vẽ trên trang này.
 \newgeometry{left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.6cm}
 \begin{titlepage}
-  % ---- Khung viền đôi (cách mép giấy 1,5 cm) ----
+  % ---- Khung viền đơn (cách mép giấy 1,5 cm) ----
   \begin{tikzpicture}[remember picture, overlay]
-    \draw[navyuth, line width=2pt]
+    \draw[line width=0.6pt]
       ([xshift=1.5cm, yshift=-1.5cm]current page.north west) rectangle
       ([xshift=-1.5cm, yshift=1.5cm]current page.south east);
-    \draw[navyuth, line width=0.6pt]
-      ([xshift=1.75cm, yshift=-1.75cm]current page.north west) rectangle
-      ([xshift=-1.75cm, yshift=1.75cm]current page.south east);
   \end{tikzpicture}%
   \centering
   {\bfseries BỘ XÂY DỰNG\par}
@@ -20,7 +16,7 @@
   \vspace{1.2cm}
 
   \IfFileExists{figures/logo-uth.png}{%
-    \includegraphics[width=0.5\linewidth]{logo-uth}%
+    \includegraphics[width=0.75\linewidth]{logo-uth}%
   }{%
     \begin{tikzpicture}
       \node[draw=gray, text=gray, line width=0.6pt,
@@ -37,8 +33,6 @@
   {\Large\bfseries HỆ THỐNG TỐI ƯU PHÂN BỔ CONTAINER\\[2pt]
    XUẤT KHẨU GIỮA XE TẢI VÀ SÀ LAN\\[2pt]
    TRÊN TUYẾN BẮC NINH – HẢI PHÒNG\par}
-  \vspace{0.4cm}
-  {\large Red River BargeLink\par}
   \vspace{1.4cm}
 
   % ---- Khối thông tin: căn trái, thụt 1,5 cm ----

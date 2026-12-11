@@ -31,16 +31,16 @@ Vận tải đồng bộ (synchromodal) bổ sung thêm tính linh hoạt trong 
 
 Trong chuỗi vận tải đa phương thức nối cảng biển với vùng sản xuất, cảng cạn đóng vai trò điểm chuyển tiếp. Khái niệm \chuaxacminh{cảng cạn (dry port)} được dùng để chỉ đầu mối nội địa kết nối cảng biển với vùng hậu phương \parencite{roso2009dryport}. Ở Việt Nam, đầu mối loại này thường được gọi là ICD (Inland Container Depot). Trên hành lang phía Bắc, tuyến sà lan từ cảng biển Hải Phòng tới ICD Quế Võ dài khoảng 120~km, đi qua các sông Cấm, Kinh Thầy, Thái Bình và Đuống; ICD Quế Võ tiếp nhận được sà lan tới 160~TEU, còn bến sà lan của TC-HICT dài 150~m với 2 cẩu, có thể làm hàng đồng thời cho 2 sà lan 160~TEU \parencite{hung2025lachhuyen}.
 
-Trong đề tài, các thuật ngữ vận hành sau được hiểu như sau. \emph{TEU} (twenty-foot equivalent unit) là đơn vị quy đổi container, với container 20~ft tính là 1~TEU và container 40~ft tính là 2~TEU. \emph{Cut-off} là thời hạn cuối cùng để container xuất khẩu được hạ bãi tại cảng và kịp xếp lên chuyến tàu biển đã định; lô hàng tới sau thời điểm này được coi là lỡ cut-off. \emph{EIR} (Equipment Interchange Receipt) là phiếu giao nhận container lập khi container ra vào cảng hoặc bãi; đề tài chỉ dùng các thời điểm ghi trên phiếu EIR đã được người dùng xác nhận làm dữ liệu thời gian vận chuyển thực tế.
+Trong đề tài, các thuật ngữ vận hành sau được hiểu như sau. TEU (twenty-foot equivalent unit) là đơn vị quy đổi container, với container 20~ft tính là 1~TEU và container 40~ft tính là 2~TEU. Cut-off là thời hạn cuối cùng để container xuất khẩu được hạ bãi tại cảng và kịp xếp lên chuyến tàu biển đã định; lô hàng tới sau thời điểm này được coi là lỡ cut-off. EIR (Equipment Interchange Receipt) là phiếu giao nhận container lập khi container ra vào cảng hoặc bãi; đề tài chỉ dùng các thời điểm ghi trên phiếu EIR đã được người dùng xác nhận làm dữ liệu thời gian vận chuyển thực tế.
 
 Liên hệ với đề tài: phương án sà lan của đề tài là một chuỗi vận tải đa phương thức có điểm chuyển tại ICD Quế Võ; các thông số hạ tầng của tuyến và giới hạn cut-off là những yếu tố mà mô hình phải tôn trọng khi ghép lô với chuyến.
 
 \subsection{Chi phí và điểm hòa vốn sà lan}
 \label{subsec:hoa-von}
 
-Trong đề tài, chi phí của một phương án vận chuyển được phân thành ba loại theo cơ sở tính. \emph{Chi phí cố định theo chuyến} phát sinh khi một chuyến sà lan được mở, không phụ thuộc vào số container trên chuyến, ví dụ phí thuê nguyên chuyến. \emph{Chi phí theo lô} phát sinh một lần cho mỗi lô hàng, ví dụ phí chứng từ. \emph{Chi phí biến đổi} tăng theo số container hoặc số TEU, ví dụ cước, phí nâng hạ và phí trung chuyển. Mọi khoản phí được quy về đúng cơ sở tính của nó (theo container, theo TEU, theo lô hoặc theo chuyến) trước khi so sánh; đơn giá theo container không được thay bằng đơn giá theo TEU.
+Trong đề tài, chi phí của một phương án vận chuyển được phân thành ba loại theo cơ sở tính. Chi phí cố định theo chuyến phát sinh khi một chuyến sà lan được mở, không phụ thuộc vào số container trên chuyến, ví dụ phí thuê nguyên chuyến. Chi phí theo lô phát sinh một lần cho mỗi lô hàng, ví dụ phí chứng từ. Chi phí biến đổi tăng theo số container hoặc số TEU, ví dụ cước, phí nâng hạ và phí trung chuyển. Mọi khoản phí được quy về đúng cơ sở tính của nó (theo container, theo TEU, theo lô hoặc theo chuyến) trước khi so sánh; đơn giá theo container không được thay bằng đơn giá theo TEU.
 
-Hai hình thức sử dụng sà lan khác nhau chủ yếu ở chi phí cố định. Khi \emph{thuê nguyên chuyến}, người thuê chịu chi phí cố định $F > 0$ và chỉ có lợi nếu khoản tiết kiệm cộng dồn trên các container của chuyến đủ bù $F$. Khi \emph{mua chỗ} trên chuyến định kỳ, biểu phí thường không có phần cố định ($F = 0$); khi đó không còn phí mở chuyến cần bù, nhưng hai phương án vẫn có thể chênh nhau về phí theo lô, chi phí biến đổi và rủi ro. Việc một chuyến có $F = 0$ hay không do biểu phí đầu vào quyết định, không được mặc định theo hình thức dịch vụ.
+Hai hình thức sử dụng sà lan khác nhau chủ yếu ở chi phí cố định. Khi thuê nguyên chuyến, người thuê chịu chi phí cố định $F > 0$ và chỉ có lợi nếu khoản tiết kiệm cộng dồn trên các container của chuyến đủ bù $F$. Khi mua chỗ trên chuyến định kỳ, biểu phí thường không có phần cố định ($F = 0$); khi đó không còn phí mở chuyến cần bù, nhưng hai phương án vẫn có thể chênh nhau về phí theo lô, chi phí biến đổi và rủi ro. Việc một chuyến có $F = 0$ hay không do biểu phí đầu vào quyết định, không được mặc định theo hình thức dịch vụ.
 
 Xét một lô gồm $n$ container cùng một loại. Gọi $L_R$, $L_M$ là phí theo lô của phương án xe tải trực tiếp và phương án đa phương thức; $c_R$, $c_M$ là chi phí biến đổi quy về mỗi container của hai phương án; $\pi$ là chi phí phạt mỗi container khi lỡ cut-off và $p$ là xác suất lỡ cut-off của phương án đa phương thức. Bỏ qua các khoản như nhau ở hai phương án, tổng chi phí là
 \begin{equation}
@@ -54,9 +54,9 @@ trong đó $k(n)$ là số chuyến cần dùng theo sức chở. Với một ch
   \label{eq:hoa-von}
 \end{equation}
 
-Đại lượng $n^{*}$ là \emph{số container của loại đang xét}, không mặc nhiên là số TEU. Dạng giản lược $F/\Delta c$ chỉ đúng khi phí theo lô của hai phương án triệt tiêu nhau và $\Delta c$ được tính cùng đơn vị, cùng phạm vi rủi ro. Khi $a \le 0$, phép chia trên không dùng để kết luận. Vì số chuyến tăng theo bậc khi $n$ vượt sức chở của một chuyến, ngưỡng nguyên phải được tìm trực tiếp từ điều kiện $C_R(n) \ge C_M(n)$ chứ không chỉ làm tròn $n^{*}$. Lô trộn container 20~ft và 40~ft được so sánh bằng tổng chi phí theo cơ cấu, không quy về một ngưỡng số container duy nhất.
+Đại lượng $n^{*}$ là số container của loại đang xét, không mặc nhiên là số TEU. Dạng giản lược $F/\Delta c$ chỉ đúng khi phí theo lô của hai phương án triệt tiêu nhau và $\Delta c$ được tính cùng đơn vị, cùng phạm vi rủi ro. Khi $a \le 0$, phép chia trên không dùng để kết luận. Vì số chuyến tăng theo bậc khi $n$ vượt sức chở của một chuyến, ngưỡng nguyên phải được tìm trực tiếp từ điều kiện $C_R(n) \ge C_M(n)$ chứ không chỉ làm tròn $n^{*}$. Lô trộn container 20~ft và 40~ft được so sánh bằng tổng chi phí theo cơ cấu, không quy về một ngưỡng số container duy nhất.
 
-Điểm cần nhấn mạnh là $n^{*}$ là một \emph{kết quả phân tích} cho từng lô và từng bộ giá, không phải một ngưỡng cứng để chặn hay ép mở chuyến. Trong bài toán lập kế hoạch tuần, quyết định mở chuyến được biểu diễn bằng biến nhị phân (Mục~\ref{subsec:milp}); mô hình chỉ mở chuyến khi tổng chi phí của cả kế hoạch giảm, và tự chọn xe tải khi chuyến không kinh tế.
+Điểm cần nhấn mạnh là $n^{*}$ là một kết quả phân tích cho từng lô và từng bộ giá, không phải một ngưỡng cứng để chặn hay ép mở chuyến. Trong bài toán lập kế hoạch tuần, quyết định mở chuyến được biểu diễn bằng biến nhị phân (Mục~\ref{subsec:milp}); mô hình chỉ mở chuyến khi tổng chi phí của cả kế hoạch giảm, và tự chọn xe tải khi chuyến không kinh tế.
 
 Liên hệ với đề tài: điểm hòa vốn được dùng như một công cụ giải thích cho điều phối viên khi xem xét một lô, còn quyết định phân bổ dựa trên tổng chi phí của cả kế hoạch tuần.
 
@@ -184,7 +184,7 @@ Khung nghiên cứu của đề tài được thể hiện ở Hình~\ref{fig:kh
   \caption{Khung nghiên cứu của đề tài}
   \label{fig:khung-nghien-cuu}
   \par\smallskip
-  {\small\textit{Nguồn: Nhóm thực hiện đề tài xây dựng.}}
+  {\small Nguồn: Nhóm thực hiện đề tài xây dựng.}
 \end{figure}
 
 \section{Tóm tắt chương}
