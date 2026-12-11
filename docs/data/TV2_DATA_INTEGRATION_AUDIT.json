@@ -1,0 +1,879 @@
+{
+  "scope": "Read-only consistency audit; pytest and solver results are separate reports, not implied PASS.",
+  "integration_head": "f5969c49041b4cdb0f7235f7a25b45eaddba63f2",
+  "main_comparison_commit": "b35907d612c7fe80f6981cc167d2a1f3ae245847",
+  "origin_main_cached": "b35907d612c7fe80f6981cc167d2a1f3ae245847",
+  "remote_freshness": "NOT_VERIFIED: audit does not contact remote",
+  "packages": {
+    "DATA-13/18": {
+      "branch": "feature/tv2-data13-18-final",
+      "source_commit": "8b319a4cd81a2640b16bb36477d5e385625f294a",
+      "current_branch_head": "8b319a4cd81a2640b16bb36477d5e385625f294a",
+      "integrated": true
+    },
+    "DATA-18P": {
+      "branch": "docs/tv2-data18-clean-coordinate-review",
+      "source_commit": "eeab7c339e0651dda556540d9859f74413965ed7",
+      "current_branch_head": "eeab7c339e0651dda556540d9859f74413965ed7",
+      "integrated": true
+    },
+    "ROAD-FINAL": {
+      "branch": "feature/tv2-road-final",
+      "source_commit": "6523906f195460422f27852097978d3388cd6301",
+      "current_branch_head": "6523906f195460422f27852097978d3388cd6301",
+      "integrated": true
+    },
+    "ROAD-LEGAL": {
+      "branch": "feature/tv2-road-legal",
+      "source_commit": "c99c788a7d2d9e3eb4b5406c9bdc9570b987bca9",
+      "current_branch_head": "c99c788a7d2d9e3eb4b5406c9bdc9570b987bca9",
+      "integrated": true
+    },
+    "DATA-19": {
+      "branch": "feature/tv2-data19-clean-handoff",
+      "source_commit": "8d3b09826e761bd28c2ea5da85ce2080831c7efb",
+      "current_branch_head": "8d3b09826e761bd28c2ea5da85ce2080831c7efb",
+      "integrated": true
+    },
+    "DATA-20A": {
+      "branch": "feature/tv2-data20a-clean-handoff",
+      "source_commit": "98435a6a4cd48a413383ea4d138655632009c584",
+      "current_branch_head": "98435a6a4cd48a413383ea4d138655632009c584",
+      "integrated": true
+    }
+  },
+  "source_lock": {
+    "status": "PASS",
+    "layer_a": {
+      "status": "PASS",
+      "problems": []
+    },
+    "layer_b": {
+      "status": "PASS",
+      "entries": 397,
+      "superseded": 25,
+      "changed": [],
+      "missing": [],
+      "external_missing": [],
+      "external_mismatch": [],
+      "manifest_problems": [],
+      "lock": "source_lock_v2",
+      "historical_snapshots": {
+        "data/research/barge-price-v1-2026-11-23/protected_inputs.json": {
+          "status": "PASS",
+          "entries": 272,
+          "counts": {
+            "HISTORICAL_ONLY": 18,
+            "APPLICATION_SOURCE": 51,
+            "SECRET_EXCLUDED": 1,
+            "REPO_MANAGED": 201,
+            "EXTERNAL_REQUIRED": 1
+          }
+        },
+        "data/research/capacity-v1-2026-11-23/protected_inputs.json": {
+          "status": "PASS",
+          "entries": 364,
+          "counts": {
+            "HISTORICAL_ONLY": 18,
+            "APPLICATION_SOURCE": 53,
+            "SECRET_EXCLUDED": 1,
+            "REPO_MANAGED": 291,
+            "EXTERNAL_REQUIRED": 1
+          }
+        },
+        "data/research/cost-model-v1-2026-11-23/protected_inputs.json": {
+          "status": "PASS",
+          "entries": 301,
+          "counts": {
+            "HISTORICAL_ONLY": 18,
+            "APPLICATION_SOURCE": 51,
+            "SECRET_EXCLUDED": 1,
+            "REPO_MANAGED": 230,
+            "EXTERNAL_REQUIRED": 1
+          }
+        },
+        "data/research/identity-routing-v1-2026-11-22/protected_inputs.json": {
+          "status": "PASS",
+          "entries": 142,
+          "counts": {
+            "HISTORICAL_ONLY": 18,
+            "APPLICATION_SOURCE": 51,
+            "SECRET_EXCLUDED": 1,
+            "REPO_MANAGED": 71,
+            "EXTERNAL_REQUIRED": 1
+          }
+        },
+        "data/research/road-access-v1-2026-11-23/protected_inputs.json": {
+          "status": "PASS",
+          "entries": 520,
+          "counts": {
+            "HISTORICAL_ONLY": 18,
+            "APPLICATION_SOURCE": 104,
+            "SECRET_EXCLUDED": 1,
+            "REPO_MANAGED": 396,
+            "EXTERNAL_REQUIRED": 1
+          }
+        },
+        "data/research/road-price-v1-2026-11-23/protected_inputs.json": {
+          "status": "PASS",
+          "entries": 239,
+          "counts": {
+            "HISTORICAL_ONLY": 18,
+            "APPLICATION_SOURCE": 51,
+            "SECRET_EXCLUDED": 1,
+            "REPO_MANAGED": 168,
+            "EXTERNAL_REQUIRED": 1
+          }
+        },
+        "data/research/schedule-time-v1-2026-11-23/protected_inputs.json": {
+          "status": "PASS",
+          "entries": 323,
+          "counts": {
+            "HISTORICAL_ONLY": 18,
+            "APPLICATION_SOURCE": 51,
+            "SECRET_EXCLUDED": 1,
+            "REPO_MANAGED": 252,
+            "EXTERNAL_REQUIRED": 1
+          }
+        }
+      }
+    },
+    "layer_c": {
+      "status": "INFORMATIONAL",
+      "drift": [
+        ".claude/commands/check-data.md",
+        ".gitattributes",
+        ".github/workflows/ci.yml",
+        ".gitignore",
+        "README.md",
+        "apps/backend/.env.example",
+        "apps/backend/.prettierrc",
+        "apps/backend/eslint.config.mjs",
+        "apps/backend/nest-cli.json",
+        "apps/backend/package-lock.json",
+        "apps/backend/package.json",
+        "apps/backend/prisma/schema.prisma",
+        "apps/backend/src/app.module.ts",
+        "apps/backend/src/common/http-exception.filter.ts",
+        "apps/backend/src/config/environment.ts",
+        "apps/backend/src/health/health.module.ts",
+        "apps/backend/src/main.ts",
+        "apps/backend/tsconfig.build.tsbuildinfo (missing)",
+        "apps/frontend/index.html",
+        "apps/frontend/package-lock.json",
+        "apps/frontend/package.json",
+        "apps/frontend/src/App.css",
+        "apps/frontend/src/App.tsx",
+        "apps/frontend/src/api/client.ts",
+        "apps/frontend/src/index.css",
+        "apps/frontend/vite.config.ts",
+        "docker-compose.yml",
+        "docs/api/ocr-contract.md",
+        "docs/architecture.md",
+        "docs/uat/README.md",
+        "services/ocr/.dockerignore",
+        "services/ocr/Dockerfile",
+        "services/ocr/README.md",
+        "services/ocr/pyproject.toml",
+        "services/ocr/src/bargelink_ocr/app.py",
+        "services/optimizer/README.md",
+        "services/optimizer/pyproject.toml",
+        "services/optimizer/src/bargelink_optimizer/app.py",
+        "services/optimizer/src/bargelink_optimizer/milp.py",
+        "services/optimizer/src/bargelink_optimizer/validator.py"
+      ],
+      "worktree_local_not_applicable": [
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/__init__.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/app.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/breakeven.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/breakeven_api.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/emissions.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f5_cli.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f5_models.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f5_offline.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f7_baselines.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f7_benchmark.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f7_charts.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/milp.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/simulation.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/toy_milp.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/toy_validator.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/units.py (missing)",
+        ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/validator.py (missing)"
+      ]
+    }
+  },
+  "evidence": {
+    "result": "PASS_WITH_LOCAL_ONLY_NOT_VERIFIED",
+    "counts": {
+      "LOCAL_ONLY_ABSENT": 27,
+      "PASS": 17317
+    },
+    "warnings": [
+      "data/research/emission-factors-v1-2026-12-08/evidence_register.csv:2 EV20A_GLEC_V33_PUBLISHED: REAL_VERIFIED relies on LOCAL_ONLY evidence absent here",
+      "data/research/emission-factors-v1-2026-12-08/evidence_register.csv:2 EV20A_GLEC_V33_PUBLISHED: REAL_VERIFIED relies on LOCAL_ONLY evidence absent here",
+      "data/research/emission-factors-v1-2026-12-08/evidence_register.csv:2 EV20A_GLEC_V33_PUBLISHED: REAL_VERIFIED relies on LOCAL_ONLY evidence absent here",
+      "data/research/time-parameters-v1-2026-12-08/evidence_register.csv:8 EV19B_HICT_RECEIVING_2023: REAL_VERIFIED relies on LOCAL_ONLY evidence absent here",
+      "data/research/time-parameters-v1-2026-12-08/evidence_register.csv:8 EV19B_HICT_RECEIVING_2023: REAL_VERIFIED relies on LOCAL_ONLY evidence absent here"
+    ],
+    "failures": [],
+    "local_only_absent": [
+      {
+        "csv": "data/research/emission-factors-v1-2026-12-08/evidence_register.csv",
+        "line": 2,
+        "key": "EV20A_GLEC_V33_PUBLISHED",
+        "file": "data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-v3.3-news-13311209.html.gz",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/emission-factors-v1-2026-12-08/evidence_register.csv",
+        "line": 2,
+        "key": "EV20A_GLEC_V33_PUBLISHED",
+        "file": "data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-crosswalk-v3.3-vs-v3.2.pdf",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/emission-factors-v1-2026-12-08/evidence_register.csv",
+        "line": 2,
+        "key": "EV20A_GLEC_V33_PUBLISHED",
+        "file": "data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-crosswalk-v3.3-vs-v3.2.pdftotext.txt",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/emission-factors-v1-2026-12-08/evidence_register.csv",
+        "line": 33,
+        "key": "EV20A_WB_VN_ROAD_143",
+        "file": "data/research/emission-factors-v1-2026-12-08/evidence/worldbank-vn-road-freight-2019.pdf",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/emission-factors-v1-2026-12-08/evidence_register.csv",
+        "line": 33,
+        "key": "EV20A_WB_VN_ROAD_143",
+        "file": "data/research/emission-factors-v1-2026-12-08/evidence/worldbank-vn-road-freight-2019.pdftotext.txt",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/node-coordinate-review-v1-2026-12-10/evidence_register.csv",
+        "line": 2,
+        "key": "EV18R_HICT_700TB_2025",
+        "file": "data/research/node-coordinate-review-v1-2026-12-10/evidence/hict_700-TB-HICT_2025-05-15.pdf",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/node-coordinate-review-v1-2026-12-10/evidence_register.csv",
+        "line": 4,
+        "key": "EV18R_HICT_LAYOUT_SVG",
+        "file": "data/research/node-coordinate-review-v1-2026-12-10/evidence/hict_layout_map_vn.svg",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-final-review-v1-2026-12-10/evidence_register.csv",
+        "line": 2,
+        "key": "EVRF_HP_TRUCK_2017",
+        "file": "data/research/road-final-review-v1-2026-12-10/evidence/external/logistics-gov-vn_hai-phong-phan-luong-xe-tai_2017-12-21.html",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-legal-review-v1-2026-12-10/evidence_register.csv",
+        "line": 2,
+        "key": "EVRL_HP_QD11_2026",
+        "file": "data/research/road-legal-review-v1-2026-12-10/evidence/external/tvpl_qd11-2026-qd-ubnd-hai-phong_scrape.md",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-legal-review-v1-2026-12-10/evidence_register.csv",
+        "line": 4,
+        "key": "EVRL_HP_QD28_2017_SUPERSEDED",
+        "file": "data/research/road-legal-review-v1-2026-12-10/evidence/external/luatvietnam_qd28-2017-qd-ubnd-hai-phong_scrape.md",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-legal-review-v1-2026-12-10/evidence_register.csv",
+        "line": 7,
+        "key": "EVRL_BN_CAU_HO_2025_REOPEN",
+        "file": "data/research/road-legal-review-v1-2026-12-10/evidence/external/baohaiphong_cau-ho-luu-thong-tro-lai_2025-01-27_scrape.md",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-legal-review-v1-2026-12-10/evidence_register.csv",
+        "line": 8,
+        "key": "EVRL_VN_TT12_2025_TT19_2026",
+        "file": "data/research/road-legal-review-v1-2026-12-10/evidence/external/chinhphu_tt12-2025-tt19-2026-hop-nhat_scrape.md",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-legal-review-v1-2026-12-10/evidence_register.csv",
+        "line": 11,
+        "key": "EVRL_HP_QD428_2026",
+        "file": "data/research/road-legal-review-v1-2026-12-10/evidence/external/luatvietnam_qd428-qd-ubnd-2026-hai-phong_scrape.md",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-legal-review-v1-2026-12-10/evidence_register.csv",
+        "line": 15,
+        "key": "EVRL_HP_QD18_2020_STATUS_PAGE",
+        "file": "data/research/road-legal-review-v1-2026-12-10/evidence/external/luatvietnam_qd18-2020-qd-ubnd-hai-phong_scrape.md",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-legal-review-v1-2026-12-10/legal_sources.csv",
+        "line": 2,
+        "key": "HP_QD11_2026",
+        "file": "data/research/road-legal-review-v1-2026-12-10/evidence/external/tvpl_qd11-2026-qd-ubnd-hai-phong_scrape.md",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-legal-review-v1-2026-12-10/legal_sources.csv",
+        "line": 4,
+        "key": "HP_QD28_2017_SUPERSEDED",
+        "file": "data/research/road-legal-review-v1-2026-12-10/evidence/external/luatvietnam_qd28-2017-qd-ubnd-hai-phong_scrape.md",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-legal-review-v1-2026-12-10/legal_sources.csv",
+        "line": 7,
+        "key": "BN_CAU_HO_2025_REOPEN",
+        "file": "data/research/road-legal-review-v1-2026-12-10/evidence/external/baohaiphong_cau-ho-luu-thong-tro-lai_2025-01-27_scrape.md",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-legal-review-v1-2026-12-10/legal_sources.csv",
+        "line": 8,
+        "key": "VN_TT12_2025_TT19_2026",
+        "file": "data/research/road-legal-review-v1-2026-12-10/evidence/external/chinhphu_tt12-2025-tt19-2026-hop-nhat_scrape.md",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/road-legal-review-v1-2026-12-10/legal_sources.csv",
+        "line": 12,
+        "key": "HP_QD428_2026",
+        "file": "data/research/road-legal-review-v1-2026-12-10/evidence/external/luatvietnam_qd428-qd-ubnd-2026-hai-phong_scrape.md",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/time-parameters-v1-2026-12-08/evidence_register.csv",
+        "line": 6,
+        "key": "EV19B_BCP_SEASON_NEWS",
+        "file": "data/research/time-parameters-v1-2026-12-08/evidence/baochinhphu-qd1936-season-news-2026-10-15.html.gz",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/time-parameters-v1-2026-12-08/evidence_register.csv",
+        "line": 8,
+        "key": "EV19B_HICT_RECEIVING_2023",
+        "file": "data/research/time-parameters-v1-2026-12-08/evidence/hict-notice-export-receiving-2023-12-11.html.gz",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/time-parameters-v1-2026-12-08/evidence_register.csv",
+        "line": 8,
+        "key": "EV19B_HICT_RECEIVING_2023",
+        "file": "data/research/time-parameters-v1-2026-12-08/evidence/hict-notice-export-receiving-2023-12-08.pdf",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/time-parameters-v1-2026-12-08/evidence_register.csv",
+        "line": 11,
+        "key": "EV19B_TCCT_HP_INLAND_WAIT_UP_TO_15H",
+        "file": "data/research/time-parameters-v1-2026-12-08/evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdf",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/time-parameters-v1-2026-12-08/evidence_register.csv",
+        "line": 11,
+        "key": "EV19B_TCCT_HP_INLAND_WAIT_UP_TO_15H",
+        "file": "data/research/time-parameters-v1-2026-12-08/evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdftotext.txt",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/time-parameters-v1-2026-12-08/evidence_register.csv",
+        "line": 13,
+        "key": "EV19B_TCCT_FLOOD_CURRENT_BINH_BRIDGE",
+        "file": "data/research/time-parameters-v1-2026-12-08/evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdf",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/time-parameters-v1-2026-12-08/evidence_register.csv",
+        "line": 13,
+        "key": "EV19B_TCCT_FLOOD_CURRENT_BINH_BRIDGE",
+        "file": "data/research/time-parameters-v1-2026-12-08/evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdftotext.txt",
+        "status": "LOCAL_ONLY_ABSENT"
+      },
+      {
+        "csv": "data/research/time-parameters-v1-2026-12-08/time_parameters.csv",
+        "line": 28,
+        "key": "DATA19-T05.ref.hp_inland_wait_occasional_max_h",
+        "file": "data/research/time-parameters-v1-2026-12-08/evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdf",
+        "status": "LOCAL_ONLY_ABSENT"
+      }
+    ]
+  },
+  "network": {
+    "result": "BLOCKED_BY_DATA",
+    "fails": [],
+    "blocked_by_data": [
+      "B4: data/processed/nodes.csv (VERIFIED allowlist) is empty while routes.csv has 16 routes; no node is verified"
+    ],
+    "warnings": [
+      "SOURCE: nodes_candidates rows without source_url/accessed_at (coordinates not source-traceable): ['KCN001', 'KCN002', 'KCN003', 'KCN004', 'KCN005', 'KCN006', 'KCN007', 'KCN008', 'ICD001_GATE', 'ICD001_BERTH', 'PORT001_GATE', 'PORT001_BERTH']",
+      "DRIFT: processed nodes_candidates differ from identity-routing-v1 research points (m): {'KCN001': 1645.2, 'KCN002': 92.1, 'KCN003': 20.2, 'KCN005': 622.4, 'KCN006': 561.1, 'ICD001_GATE': 367.0, 'PORT001_GATE': 72.1, 'PORT001_BERTH': 914.9}"
+    ],
+    "coordinate_drift_m": {
+      "KCN001": 1645.2,
+      "KCN002": 92.1,
+      "KCN003": 20.2,
+      "KCN004": 0.0,
+      "KCN005": 622.4,
+      "KCN006": 561.1,
+      "KCN007": 0.0,
+      "KCN008": 0.0,
+      "ICD001_GATE": 367.0,
+      "ICD001_BERTH": 0.0,
+      "PORT001_GATE": 72.1,
+      "PORT001_BERTH": 914.9
+    },
+    "access_label_counts": {
+      "raw_label": {
+        "UNVERIFIED": 12,
+        "RESTRICTED": 20
+      },
+      "candidate_label": {
+        "UNVERIFIED": 16,
+        "RESTRICTED": 16
+      }
+    },
+    "access": [
+      {
+        "route_id": "ROAD_KCN001_ICD001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "14.496022800",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "14.496022800",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN001_PORT001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "108.110007067",
+        "raw_osm_classification": "OSM_RESTRICTED",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "108.186392204",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN002_ICD001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "3.832351169",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "3.832351169",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN002_PORT001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "97.446335436",
+        "raw_osm_classification": "OSM_RESTRICTED",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "97.522720573",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN003_ICD001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "8.617512357",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "8.617512357",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN003_PORT001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "102.231496624",
+        "raw_osm_classification": "OSM_RESTRICTED",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "102.307881761",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN004_ICD001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "30.409613490",
+        "raw_osm_classification": "OSM_RESTRICTED",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "30.427903141",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN004_PORT001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "123.849436907",
+        "raw_osm_classification": "NEEDS_VERIFICATION",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "123.849436907",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN005_ICD001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "34.692255566",
+        "raw_osm_classification": "OSM_RESTRICTED",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "34.717318116",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN005_PORT001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "127.912564493",
+        "raw_osm_classification": "NEEDS_VERIFICATION",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "127.912564493",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN006_ICD001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "30.804727893",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "30.804727893",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN006_PORT001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "117.569175869",
+        "raw_osm_classification": "NEEDS_VERIFICATION",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "117.569175869",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN007_ICD001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "31.319360163",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "31.319360163",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN007_PORT001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "116.554862423",
+        "raw_osm_classification": "NEEDS_VERIFICATION",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "116.554862423",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN008_ICD001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "19.318059270",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "19.318059270",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN008_PORT001_GATE",
+        "profile_id": "CONTAINER_20FT_UNKNOWN",
+        "raw_distance_km": "112.721461756",
+        "raw_osm_classification": "NEEDS_VERIFICATION",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "112.721461756",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN001_ICD001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "14.496022800",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "14.496022800",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN001_PORT001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "108.110007067",
+        "raw_osm_classification": "OSM_RESTRICTED",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "108.186392204",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN002_ICD001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "3.832351169",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "3.832351169",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN002_PORT001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "97.446335436",
+        "raw_osm_classification": "OSM_RESTRICTED",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "97.522720573",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN003_ICD001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "8.617512357",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "8.617512357",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN003_PORT001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "102.231496624",
+        "raw_osm_classification": "OSM_RESTRICTED",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "102.307881761",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN004_ICD001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "30.409613490",
+        "raw_osm_classification": "OSM_RESTRICTED",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "30.427903141",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN004_PORT001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "123.849436907",
+        "raw_osm_classification": "NEEDS_VERIFICATION",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "123.849436907",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN005_ICD001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "34.692255566",
+        "raw_osm_classification": "OSM_RESTRICTED",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "34.717318116",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN005_PORT001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "127.912564493",
+        "raw_osm_classification": "NEEDS_VERIFICATION",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "127.912564493",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN006_ICD001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "30.804727893",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "30.804727893",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN006_PORT001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "117.569175869",
+        "raw_osm_classification": "NEEDS_VERIFICATION",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "117.569175869",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN007_ICD001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "31.319360163",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "31.319360163",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN007_PORT001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "116.554862423",
+        "raw_osm_classification": "NEEDS_VERIFICATION",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "116.554862423",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN008_ICD001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "19.318059270",
+        "raw_osm_classification": "OSM_NO_RESTRICTION_FOUND",
+        "raw_label": "UNVERIFIED",
+        "candidate_distance_km": "19.318059270",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "NO_STORED_OSM_RESTRICTION_FOUND_NOT_ACCESS_APPROVAL",
+        "candidate_label": "UNVERIFIED",
+        "verified": false
+      },
+      {
+        "route_id": "ROAD_KCN008_PORT001_GATE",
+        "profile_id": "CONTAINER_40FT_UNKNOWN",
+        "raw_distance_km": "112.721461756",
+        "raw_osm_classification": "NEEDS_VERIFICATION",
+        "raw_label": "RESTRICTED",
+        "candidate_distance_km": "112.721461756",
+        "candidate_routing_status": "CANDIDATE_FOUND",
+        "candidate_admissibility": "UNDETERMINED_RESTRICTIONS",
+        "candidate_label": "RESTRICTED",
+        "verified": false
+      }
+    ]
+  },
+  "external_artifacts": [
+    {
+      "path": "data/road_routing/evidence/road.graphml",
+      "expected_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "actual_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+      "status": "PASS"
+    },
+    {
+      "path": "osm/corridor.osm.pbf",
+      "expected_sha256": "a404a72828e014de439e3d7b2e9155ab4b89d68246fa1e1bc00abc94bee1a565",
+      "actual_sha256": "a404a72828e014de439e3d7b2e9155ab4b89d68246fa1e1bc00abc94bee1a565",
+      "status": "PASS"
+    }
+  ],
+  "application_changes_from_main": [],
+  "historical_node_review_app_drift": [
+    "apps/backend/.env.example",
+    "apps/backend/prisma/migrations/20261210000000_eir_review_confirmation_audit/migration.sql",
+    "apps/backend/prisma/schema.prisma",
+    "apps/backend/src/app.module.ts",
+    "apps/backend/src/config/environment.spec.ts",
+    "apps/backend/src/config/environment.ts",
+    "apps/backend/src/eir-persistence/eir-lifecycle.errors.ts",
+    "apps/backend/src/eir-persistence/eir-lifecycle.service.spec.ts",
+    "apps/backend/src/eir-persistence/eir-lifecycle.service.ts",
+    "apps/backend/src/eir-persistence/eir-persistence.integration.spec.ts",
+    "apps/backend/src/eir-persistence/eir-persistence.module.ts",
+    "apps/backend/src/eir-persistence/eir-persistence.repository.ts",
+    "apps/backend/src/eir-persistence/eir-persistence.service.ts",
+    "apps/backend/src/eir-persistence/eir-persistence.types.ts",
+    "apps/backend/src/eir-persistence/eir-review-snapshot.ts",
+    "apps/backend/src/eir-persistence/eir-review-validation.service.spec.ts",
+    "apps/backend/src/eir-persistence/eir-review-validation.service.ts",
+    "apps/backend/src/eir-upload/eir-upload.module.ts",
+    "apps/backend/src/eir-workflow/eir-workflow.admission.spec.ts",
+    "apps/backend/src/eir-workflow/eir-workflow.admission.ts",
+    "apps/backend/src/eir-workflow/eir-workflow.controller.spec.ts",
+    "apps/backend/src/eir-workflow/eir-workflow.controller.ts",
+    "apps/backend/src/eir-workflow/eir-workflow.module.ts",
+    "apps/backend/src/eir-workflow/eir-workflow.service.spec.ts",
+    "apps/backend/src/eir-workflow/eir-workflow.service.ts",
+    "apps/backend/src/main.ts"
+  ],
+  "backend_v2": "BACKEND_V2_ADAPTER_NOT_IMPLEMENTED",
+  "operational_activation": "BLOCKED_BY_DATA",
+  "verdict": "DATA_INTEGRATION_READY_WITH_CONDITIONS"
+}

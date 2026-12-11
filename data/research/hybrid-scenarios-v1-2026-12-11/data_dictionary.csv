@@ -1,0 +1,50 @@
+file,field,unit,label,basis
+f5_input.json,scenario_id,,SYNTHETIC,HYB_<LEVEL>_<SEASON>_R<n>
+f5_input.json,seed,,SYNTHETIC,hybrid_config seed_rule
+f5_input.json,data_status,,SYNTHETIC,contract const 'synthetic'; detailed labels live in this dictionary
+f5_input.json,model.shipments[].id,,SYNTHETIC,generator
+f5_input.json,model.shipments[].park,node_id,SYNTHETIC,drawn by Dirichlet shares; node identity SOURCE_BASED identity-routing nodes.csv (PENDING)
+f5_input.json,model.shipments[].terminal,node_id,SOURCE_BASED,PORT001 identity-routing (PENDING)
+f5_input.json,model.shipments[].n20|n40,container,SYNTHETIC,"DEMAND_BOXES_PER_LOT, DEMAND_SHARE_40FT_BOXES"
+f5_input.json,model.shipments[].ready_at,UTC,SYNTHETIC,DEMAND_READY_WINDOW (ASSUMED window)
+f5_input.json,model.shipments[].cutoff_at,UTC,SYNTHETIC,DEMAND_CUTOFF_OFFSET_H (ASSUMED triangular)
+f5_input.json,model.shipments[].truck_vnd_per_container,VND/container,DERIVED,sum of road_costs components
+f5_input.json,road_costs[].TTL_LINEHAUL_REFERENCE,VND/container,SOURCE_BASED,"road-price reference_prices TTL_<KCN>_<ft> (company web 2026-11-13, REFERENCE_ONLY, auto_include=false)"
+f5_input.json,road_costs[].HICT_TRUCK_RECEIPT,VND/container,SOURCE_BASED,"research-semi-synthetic provenance_components (H_TRUCK.*.8, VAT 8%)"
+f5_input.json,road_costs[].HICT_YARD_TRUCK_FUEL,VND/container,DERIVED,research-semi-synthetic provenance_components (HF2 x 1.08)
+f5_input.json,model.shipments[].penalty_vnd_per_container,VND/container,ASSUMED,PENALTY_VND_PER_CONTAINER
+f5_input.json,model.shipments[].truck_kgco2e,kgCO2e/lot,DERIVED,net t x d_PORT x 123.22 g/t-km + boxes x 18.2; ceil
+f5_input.json,model.trips[].id,,SYNTHETIC,generator
+f5_input.json,model.trips[].departure_at,UTC,ASSUMED,SCHEDULE_SCHEDULED_DEPARTURES / SCHEDULE_CHARTER_DEPARTURE
+f5_input.json,model.trips[].arrival_at,UTC,DERIVED,departure + PLANNED_TRANSIT_H (DATA-19 T04 mode; wet x1.15 ASSUMED)
+f5_input.json,model.trips[].capacity_teu,TEU,ASSUMED,48 bookable (scheduled) / 72 SOURCE_BASED (charter) x ASSUMED season factor
+f5_input.json,model.trips[].fixed_vnd,VND/trip,ASSUMED,0 for slot purchase; charter = CHARTER_FIXED_VND_PER_TRIP placeholder (real price MISSING)
+f5_input.json,model.trips[].chartered,,ASSUMED,"J* false, C1 true"
+f5_input.json,multimodal_costs[].FEEDER_DERIVED,VND/container,DERIVED,"max(min charge, TTL x d_ICD/d_PORT x 1.5); KCN->ICD price MISSING"
+f5_input.json,multimodal_costs[].ICD_TRUCK_RECEIPT,VND/container,SOURCE_BASED,research-semi-synthetic provenance_components (QV yard x 1.08)
+f5_input.json,multimodal_costs[].MSC_BARGE_SLOT,VND/container,DERIVED,"MSC USD 70/100 (SOURCE_BASED) x FX 26,000 (ASSUMED)"
+f5_input.json,multimodal_costs[].ICD_BARGE_LIFT_QV,VND/container,SOURCE_BASED,handling fees QV_BARGE.*.UNVERIFIED (VAT basis unverified)
+f5_input.json,multimodal_costs[].HICT_BARGE_LIFT,VND/container,SOURCE_BASED,handling fees H_BARGE.*.8
+f5_input.json,model.pairs[].multimodal_vnd_per_container,VND/container,DERIVED,sum of multimodal_costs components
+f5_input.json,model.pairs[].p_bps,bps,DERIVED,TV1 mc-risk.v1 PRE (n=1000) over time_model.mc.json (SYNTHETIC/ASSUMED distributions)
+f5_input.json,model.pairs[].drayage_h,h,DERIVED,PAIR_DRAYAGE_H
+f5_input.json,model.pairs[].terminal_buffer_h,h,DERIVED,PAIR_TERMINAL_BUFFER_H
+f5_input.json,model.pairs[].kgco2e,kgCO2e/lot,DERIVED,net t x d_ICD x 123.22 + net t x 115 km (ASSUMED) x 29.3 + 2 x boxes x 18.2 g; ceil
+f5_input.json,model.beta_bps,bps,ASSUMED,BETA_BPS
+f5_input.json,model.max_chartered_trips,trip,ASSUMED,MAX_CHARTERED_TRIPS
+f5_input.json,model.emission_cap_kgco2e,kgCO2e,ASSUMED,"EMISSION_CAP_RULE (all-road, non-binding)"
+tv1_prechecks.json,external_checks.road_times[].planned_elapsed_h,h,ASSUMED,ROAD_PLANNED_ELAPSED_H
+tv1_prechecks.json,external_checks.shipment_gross[].kg_per_lot,kg/lot,SYNTHETIC,seeded net + ASSUMED tare
+tv1_prechecks.json,external_checks.trip_weight_budgets[].available_container_gross_kg,kg/trip,DERIVED,DWT (SOURCE_BASED) x bookable share x season factor (ASSUMED)
+tv1_prechecks.json,icd_loading_checks[],UTC,DERIVED,"ICD_ACCEPT_LEAD_H, ICD_LOADING_H, ICD_CUTOFF_LEAD_H; basis says NOT_REAL_CUTOFF"
+tv1_prechecks.json,solver_mode_parameters,,ASSUMED,"EPSILON_RULE, DELTA_RULE (PENDING_APPROVAL)"
+time_model.mc.json,road_transit_h|icd_processing_h|terminal_wait_h,h,SYNTHETIC,DATA-19 T01/T02/T05 (SYNTHETIC_ONLY)
+time_model.mc.json,barge_transit_h,h,SYNTHETIC,DATA-19 T04; wet x1.15 ASSUMED
+time_model.mc.json,barge_departure_delay_h,h,ASSUMED,BARGE_DEPARTURE_DELAY_H.<season>; DATA-19 T03 stays MISSING
+scenario.json,shipments[].net_kg_per_container,kg,SYNTHETIC,DEMAND_NET_CARGO_T.<ft>
+scenario.json,shipments[].gross_kg_total,kg/lot,DERIVED,net + ASSUMED tare
+scenario.json,barge_schedules[].capacity_weight_kg,kg/trip,DERIVED,same as trip_weight_budgets
+scenario.json,barge_schedules[].departure_delay_h,h,ASSUMED,BARGE_DEPARTURE_DELAY_H.<season>
+scenario.json,barge_schedules[].slot_cost_vnd_per_container,VND/container,DERIVED,MSC x FX (scheduled) / QV_BARGE + H_BARGE (charter)
+scenario.json,route_status,,SOURCE_BASED,road-final-review route_review.csv review_label (UNVERIFIED / RESTRICTED / BLOCKED_ORIGIN_CONNECTOR)
+scenario.json,diagnostics,,DERIVED,TV2 pre-solver classification

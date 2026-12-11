@@ -1,0 +1,8 @@
+# LOCAL_ONLY evidence archives (third-party pages, reuse terms not verified) – declared in manifest.json local_only_evidence
+evidence/external/tvpl_qd11-2026-qd-ubnd-hai-phong_scrape.md
+evidence/external/baohaiphong_cau-ho-luu-thong-tro-lai_2025-01-27_scrape.md
+evidence/external/luatvietnam_qd28-2017-qd-ubnd-hai-phong_scrape.md
+evidence/external/luatvietnam_qd18-2020-qd-ubnd-hai-phong_scrape.md
+evidence/external/luatvietnam_qd428-qd-ubnd-2026-hai-phong_scrape.md
+evidence/external/chinhphu_tt12-2025-tt19-2026-hop-nhat_scrape.md
+__pycache__/

@@ -1,0 +1,62 @@
+{
+  "optimizer_head": "2197e028d7485199928ed6f056f6aba7c6c03b9e",
+  "implementation_sha256": {
+    "milp.py": "7fac2725919fac7821193ce9baf13e51a8ea79ffa90afdb1fadc68086e9467cb",
+    "f5_input.py": "18e992fb79a8cfd4a725f8a8ae7fdcfa4640c02ed090855d46e934e0f4a90085",
+    "simulation.py": "7821a995dc777c27fb891732c88747b52d66d6118c53746353527debd47df92c"
+  },
+  "base_input_sha256": {
+    "manifest.json": "fc3e23a7981204816446db86a5fdba9edbfab9cc157a3c24616e2ccaa5a8f15a",
+    "decision.json": "7221544550dd844214fb1ac2116d47e487648a336eacbafc32c18b950be44721",
+    "f5_input.json": "0afcf30a84cb44aabe048ed3e40180d52b29c654d2640e6e280c0433c364a524",
+    "tv1_input.approved.json": "aee8c83aab74cfb390d21a6d74b924d664900a9a93ac9aace53768bddf3abf04",
+    "validation.json": "04cb860cc43e970ac663de1a8cb6edb13f45493724430e8cb9e9687d82ace98b",
+    "verification.json": "aef0be3c62f8bd296756f9b1fa43a65fc7e372abef5baef83612360723bed7b8",
+    "run_manifest.json": "c6f9ed8b28328825a7ff6101797caab590f017b4da6d0fae49ac1b87a85c5762",
+    "preparation.json": "9cfa228dfeef0901e67e8329a3a941a28066ce5427298b8f685f9f0d9927e1cf"
+  },
+  "legacy_base": {
+    "status": "PASS",
+    "metrics": {
+      "total_cost_vnd": "152556800",
+      "total_co2e_kg": "3000"
+    },
+    "violations": [],
+    "solver_version": "ortools 9.15.6755; SCIP 10.0.0 [LP solver: SoPlex 8.0.0]"
+  },
+  "invalid_inputs_rejected": [
+    "missing_emission",
+    "unknown_trip",
+    "mode_b_trip_emission",
+    "not_synthetic",
+    "local_timestamp"
+  ],
+  "multiobjective": {
+    "status": "PASS",
+    "modes": {
+      "cheapest": {
+        "status": "PASS",
+        "policy": {},
+        "total_cost_vnd": "151915200",
+        "total_co2e_kg": "3360"
+      },
+      "balanced": {
+        "status": "PASS",
+        "policy": {
+          "epsilon_kgco2e": 3024
+        },
+        "total_cost_vnd": "152556800",
+        "total_co2e_kg": "3000"
+      },
+      "green": {
+        "status": "PASS",
+        "policy": {
+          "delta_vnd": 500000
+        },
+        "total_cost_vnd": "152236000",
+        "total_co2e_kg": "3180"
+      }
+    },
+    "scope": "offline library, not Backend HTTP v2 E2E"
+  }
+}

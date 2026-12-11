@@ -1,0 +1,9 @@
+{
+  "scope": "Test implementation checksum only; every data/evidence/BASE hash remains unchanged.",
+  "manifest": "data/research/node-coordinate-review-v1-2026-12-10/manifest.json",
+  "old_manifest_sha256": "7a6fd168eb9c8890902f53e638008a2f8a55176cf8d359407522e01382c30dbf",
+  "new_manifest_sha256": "dd3064446e0c0c37bccc41dd4feb5492938dac9869669ce3061886c2e1b06953",
+  "changed_input": "data/research/node-coordinate-review-v1-2026-12-10/test_node_coordinate_review.py",
+  "old_test_sha256": "10d41eb94f5240a859461d36e7b3e2108a75daa2e5af5e40c32ef9650c2d5175",
+  "new_test_sha256": "c81752cb63a1fc4069782bc60e2b7e4ecd456768b66714971ffc90e3e4a60c6f"
+}

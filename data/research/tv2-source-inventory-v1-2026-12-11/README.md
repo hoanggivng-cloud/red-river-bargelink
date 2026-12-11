@@ -35,6 +35,17 @@ The remote refs were refreshed with `git fetch origin --prune` on 2026-12-11; no
 
 The DATA-18R, raw DATA-19A, and raw DATA-20A refs are not ancestors of the consolidated branch, but their selected dataset files match the consolidated artifacts byte-for-byte. ROAD-FINAL, ROAD-LEGAL, and clean DATA-19/DATA-20A handoff commits are ancestors of the consolidated branch. The selected logistics tariff artifacts also match by blob.
 
+## Package manifest revisions after PR #59 conflict resolution
+
+The coordinate CSV and its source revision remain the selected `eeab7c3` snapshot.
+The complete coordinate package manifest is retained byte-for-byte from `f5969c49041b4cdb0f7235f7a25b45eaddba63f2`,
+which changed only the checksum of the protected-scope regression test; it did not change coordinates or approval flags.
+The three tariff package manifests retain the Source Lock v2 revisions already on the feature branch at
+`4bc98f1b0893005bb56a4642d5c27c9b0e08f8eb`. Their primary CSVs also remain byte-identical.
+The inventory builder records these manifest revisions in `notes` and computes their actual current hashes.
+Regenerated `source_inventory.csv` and the inventory's own manifest describe this combined checkout;
+they do not replace historical source commits, modify package manifests, or confer operational approval.
+
 ## Import decisions
 
 - Locations stay on the existing F1 path, with `estimated`, inactive, and pending status.

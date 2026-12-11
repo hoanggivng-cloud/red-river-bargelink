@@ -1,0 +1,38 @@
+{
+  "optimizer_head": "5d2ec3eabfbf491969e6c8ec2a1e47c3dfc6b841",
+  "implementation_sha256": {
+    "milp.py": "2338647c077b2940ee40bef1008affbd9ade4b81c895e5b99fff26f02d009c24",
+    "f5_input.py": "fd57789c5999fbf33ec5fbd5b01e9df29e25f4e5e159f3d6f05f782ef9f61979",
+    "simulation.py": "725e1ac4a6056a6a6edc8a4c30d0096659a0165cefec117f4befbdb7741fff14"
+  },
+  "base_input_sha256": {
+    "manifest.json": "fc3e23a7981204816446db86a5fdba9edbfab9cc157a3c24616e2ccaa5a8f15a",
+    "decision.json": "7221544550dd844214fb1ac2116d47e487648a336eacbafc32c18b950be44721",
+    "f5_input.json": "0afcf30a84cb44aabe048ed3e40180d52b29c654d2640e6e280c0433c364a524",
+    "tv1_input.approved.json": "aee8c83aab74cfb390d21a6d74b924d664900a9a93ac9aace53768bddf3abf04",
+    "validation.json": "04cb860cc43e970ac663de1a8cb6edb13f45493724430e8cb9e9687d82ace98b",
+    "verification.json": "aef0be3c62f8bd296756f9b1fa43a65fc7e372abef5baef83612360723bed7b8",
+    "run_manifest.json": "c6f9ed8b28328825a7ff6101797caab590f017b4da6d0fae49ac1b87a85c5762",
+    "preparation.json": "9cfa228dfeef0901e67e8329a3a941a28066ce5427298b8f685f9f0d9927e1cf"
+  },
+  "legacy_base": {
+    "status": "PASS",
+    "metrics": {
+      "total_cost_vnd": "152556800",
+      "total_co2e_kg": "3000"
+    },
+    "violations": [],
+    "solver_version": "ortools 9.15.6755; SCIP 10.0.0 [LP solver: SoPlex 8.0.0]"
+  },
+  "invalid_inputs_rejected": [
+    "missing_emission",
+    "unknown_trip",
+    "mode_b_trip_emission",
+    "not_synthetic",
+    "local_timestamp"
+  ],
+  "multiobjective": {
+    "status": "BLOCKED_BY_DEPENDENCY",
+    "reason": "TV1 multiobjective implementation absent in this checkout"
+  }
+}

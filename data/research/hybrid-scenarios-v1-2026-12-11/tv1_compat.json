@@ -1,0 +1,4225 @@
+{
+  "tv1_ref": "12932aaa2c3f",
+  "runs": {
+    "HYB_LOW_DRY_R1/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "125034200"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "125034200",
+          "solve_status": "OPTIMAL",
+          "value": "3248"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "125034200",
+        "total_co2e_kg": "3248",
+        "expected_penalty_vnd": "342000",
+        "max_assigned_p_bps": 760,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R1_J1",
+          "HYB_LOW_DRY_R1_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3248,
+          "total_kgco2e": 3248,
+          "road_teu": 0,
+          "barge_teu": 39,
+          "road_lots": 0,
+          "barge_lots": 11,
+          "kgco2e_per_teu": "3248/39",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "3248/39",
+          "barge_trips": {
+            "HYB_LOW_DRY_R1_J1": {
+              "kgco2e": 2542,
+              "teu": 30,
+              "kgco2e_per_teu": "1271/15"
+            },
+            "HYB_LOW_DRY_R1_J2": {
+              "kgco2e": 706,
+              "teu": 9,
+              "kgco2e_per_teu": "706/9"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_LOW_DRY_R1/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 4797,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "125034200"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 4797,
+          "cost_cap_vnd": "125034200",
+          "solve_status": "OPTIMAL",
+          "value": "3248"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "125034200",
+        "total_co2e_kg": "3248",
+        "expected_penalty_vnd": "342000",
+        "max_assigned_p_bps": 760,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R1_J1",
+          "HYB_LOW_DRY_R1_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3248,
+          "total_kgco2e": 3248,
+          "road_teu": 0,
+          "barge_teu": 39,
+          "road_lots": 0,
+          "barge_lots": 11,
+          "kgco2e_per_teu": "3248/39",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "3248/39",
+          "barge_trips": {
+            "HYB_LOW_DRY_R1_J1": {
+              "kgco2e": 2940,
+              "teu": 36,
+              "kgco2e_per_teu": "245/3"
+            },
+            "HYB_LOW_DRY_R1_J2": {
+              "kgco2e": 308,
+              "teu": 3,
+              "kgco2e_per_teu": "308/3"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 4797,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_DRY_R1/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "128432192",
+          "solve_status": "OPTIMAL",
+          "value": "3248"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "125034200"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 3248,
+          "cost_cap_vnd": "128432192",
+          "solve_status": "OPTIMAL",
+          "value": "125034200"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "125034200",
+        "total_co2e_kg": "3248",
+        "expected_penalty_vnd": "342000",
+        "max_assigned_p_bps": 760,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R1_J1",
+          "HYB_LOW_DRY_R1_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3248,
+          "total_kgco2e": 3248,
+          "road_teu": 0,
+          "barge_teu": 39,
+          "road_lots": 0,
+          "barge_lots": 11,
+          "kgco2e_per_teu": "3248/39",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "3248/39",
+          "barge_trips": {
+            "HYB_LOW_DRY_R1_J1": {
+              "kgco2e": 2269,
+              "teu": 26,
+              "kgco2e_per_teu": "2269/26"
+            },
+            "HYB_LOW_DRY_R1_J2": {
+              "kgco2e": 979,
+              "teu": 13,
+              "kgco2e_per_teu": "979/13"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "3397992",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_DRY_R2/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "140136700"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "140136700",
+          "solve_status": "OPTIMAL",
+          "value": "3769"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "140136700",
+        "total_co2e_kg": "3769",
+        "expected_penalty_vnd": "49500",
+        "max_assigned_p_bps": 330,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R2_J1",
+          "HYB_LOW_DRY_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3769,
+          "total_kgco2e": 3769,
+          "road_teu": 0,
+          "barge_teu": 44,
+          "road_lots": 0,
+          "barge_lots": 15,
+          "kgco2e_per_teu": "3769/44",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "3769/44",
+          "barge_trips": {
+            "HYB_LOW_DRY_R2_J1": {
+              "kgco2e": 3360,
+              "teu": 36,
+              "kgco2e_per_teu": "280/3"
+            },
+            "HYB_LOW_DRY_R2_J2": {
+              "kgco2e": 409,
+              "teu": 8,
+              "kgco2e_per_teu": "409/8"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_LOW_DRY_R2/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 5519,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "140136700"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 5519,
+          "cost_cap_vnd": "140136700",
+          "solve_status": "OPTIMAL",
+          "value": "3769"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "140136700",
+        "total_co2e_kg": "3769",
+        "expected_penalty_vnd": "49500",
+        "max_assigned_p_bps": 330,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R2_J1",
+          "HYB_LOW_DRY_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3769,
+          "total_kgco2e": 3769,
+          "road_teu": 0,
+          "barge_teu": 44,
+          "road_lots": 0,
+          "barge_lots": 15,
+          "kgco2e_per_teu": "3769/44",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "3769/44",
+          "barge_trips": {
+            "HYB_LOW_DRY_R2_J1": {
+              "kgco2e": 3360,
+              "teu": 36,
+              "kgco2e_per_teu": "280/3"
+            },
+            "HYB_LOW_DRY_R2_J2": {
+              "kgco2e": 409,
+              "teu": 8,
+              "kgco2e_per_teu": "409/8"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 5519,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_DRY_R2/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "143949280",
+          "solve_status": "OPTIMAL",
+          "value": "3769"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "140136700"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 3769,
+          "cost_cap_vnd": "143949280",
+          "solve_status": "OPTIMAL",
+          "value": "140136700"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "140136700",
+        "total_co2e_kg": "3769",
+        "expected_penalty_vnd": "49500",
+        "max_assigned_p_bps": 330,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R2_J1",
+          "HYB_LOW_DRY_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3769,
+          "total_kgco2e": 3769,
+          "road_teu": 0,
+          "barge_teu": 44,
+          "road_lots": 0,
+          "barge_lots": 15,
+          "kgco2e_per_teu": "3769/44",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "3769/44",
+          "barge_trips": {
+            "HYB_LOW_DRY_R2_J1": {
+              "kgco2e": 3360,
+              "teu": 36,
+              "kgco2e_per_teu": "280/3"
+            },
+            "HYB_LOW_DRY_R2_J2": {
+              "kgco2e": 409,
+              "teu": 8,
+              "kgco2e_per_teu": "409/8"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "3812580",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_DRY_R3/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "135930200"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "135930200",
+          "solve_status": "OPTIMAL",
+          "value": "3436"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "135930200",
+        "total_co2e_kg": "3436",
+        "expected_penalty_vnd": "261000",
+        "max_assigned_p_bps": 870,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R3_J1",
+          "HYB_LOW_DRY_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3436,
+          "total_kgco2e": 3436,
+          "road_teu": 0,
+          "barge_teu": 44,
+          "road_lots": 0,
+          "barge_lots": 10,
+          "kgco2e_per_teu": "859/11",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "859/11",
+          "barge_trips": {
+            "HYB_LOW_DRY_R3_J1": {
+              "kgco2e": 2762,
+              "teu": 36,
+              "kgco2e_per_teu": "1381/18"
+            },
+            "HYB_LOW_DRY_R3_J2": {
+              "kgco2e": 674,
+              "teu": 8,
+              "kgco2e_per_teu": "337/4"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_LOW_DRY_R3/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 5242,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "135930200"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 5242,
+          "cost_cap_vnd": "135930200",
+          "solve_status": "OPTIMAL",
+          "value": "3436"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "135930200",
+        "total_co2e_kg": "3436",
+        "expected_penalty_vnd": "261000",
+        "max_assigned_p_bps": 870,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R3_J1",
+          "HYB_LOW_DRY_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3436,
+          "total_kgco2e": 3436,
+          "road_teu": 0,
+          "barge_teu": 44,
+          "road_lots": 0,
+          "barge_lots": 10,
+          "kgco2e_per_teu": "859/11",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "859/11",
+          "barge_trips": {
+            "HYB_LOW_DRY_R3_J1": {
+              "kgco2e": 2762,
+              "teu": 36,
+              "kgco2e_per_teu": "1381/18"
+            },
+            "HYB_LOW_DRY_R3_J2": {
+              "kgco2e": 674,
+              "teu": 8,
+              "kgco2e_per_teu": "337/4"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 5242,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_DRY_R3/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "139618124",
+          "solve_status": "OPTIMAL",
+          "value": "3436"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "135930200"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 3436,
+          "cost_cap_vnd": "139618124",
+          "solve_status": "OPTIMAL",
+          "value": "135930200"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "135930200",
+        "total_co2e_kg": "3436",
+        "expected_penalty_vnd": "261000",
+        "max_assigned_p_bps": 870,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R3_J1",
+          "HYB_LOW_DRY_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3436,
+          "total_kgco2e": 3436,
+          "road_teu": 0,
+          "barge_teu": 44,
+          "road_lots": 0,
+          "barge_lots": 10,
+          "kgco2e_per_teu": "859/11",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "859/11",
+          "barge_trips": {
+            "HYB_LOW_DRY_R3_J1": {
+              "kgco2e": 2762,
+              "teu": 36,
+              "kgco2e_per_teu": "1381/18"
+            },
+            "HYB_LOW_DRY_R3_J2": {
+              "kgco2e": 674,
+              "teu": 8,
+              "kgco2e_per_teu": "337/4"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "3687924",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_DRY_R4/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "135058100"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "135058100",
+          "solve_status": "OPTIMAL",
+          "value": "3332"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "135058100",
+        "total_co2e_kg": "3332",
+        "expected_penalty_vnd": "364500",
+        "max_assigned_p_bps": 810,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R4_J1",
+          "HYB_LOW_DRY_R4_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3332,
+          "total_kgco2e": 3332,
+          "road_teu": 0,
+          "barge_teu": 42,
+          "road_lots": 0,
+          "barge_lots": 13,
+          "kgco2e_per_teu": "238/3",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "238/3",
+          "barge_trips": {
+            "HYB_LOW_DRY_R4_J1": {
+              "kgco2e": 2196,
+              "teu": 26,
+              "kgco2e_per_teu": "1098/13"
+            },
+            "HYB_LOW_DRY_R4_J2": {
+              "kgco2e": 1136,
+              "teu": 16,
+              "kgco2e_per_teu": "71"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_LOW_DRY_R4/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 4968,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "135058100"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 4968,
+          "cost_cap_vnd": "135058100",
+          "solve_status": "OPTIMAL",
+          "value": "3332"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "135058100",
+        "total_co2e_kg": "3332",
+        "expected_penalty_vnd": "364500",
+        "max_assigned_p_bps": 810,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R4_J1",
+          "HYB_LOW_DRY_R4_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3332,
+          "total_kgco2e": 3332,
+          "road_teu": 0,
+          "barge_teu": 42,
+          "road_lots": 0,
+          "barge_lots": 13,
+          "kgco2e_per_teu": "238/3",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "238/3",
+          "barge_trips": {
+            "HYB_LOW_DRY_R4_J1": {
+              "kgco2e": 2196,
+              "teu": 26,
+              "kgco2e_per_teu": "1098/13"
+            },
+            "HYB_LOW_DRY_R4_J2": {
+              "kgco2e": 1136,
+              "teu": 16,
+              "kgco2e_per_teu": "71"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 4968,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_DRY_R4/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "138928658",
+          "solve_status": "OPTIMAL",
+          "value": "3332"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "135058100"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 3332,
+          "cost_cap_vnd": "138928658",
+          "solve_status": "OPTIMAL",
+          "value": "135058100"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "135058100",
+        "total_co2e_kg": "3332",
+        "expected_penalty_vnd": "364500",
+        "max_assigned_p_bps": 810,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R4_J1",
+          "HYB_LOW_DRY_R4_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3332,
+          "total_kgco2e": 3332,
+          "road_teu": 0,
+          "barge_teu": 42,
+          "road_lots": 0,
+          "barge_lots": 13,
+          "kgco2e_per_teu": "238/3",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "238/3",
+          "barge_trips": {
+            "HYB_LOW_DRY_R4_J1": {
+              "kgco2e": 2539,
+              "teu": 30,
+              "kgco2e_per_teu": "2539/30"
+            },
+            "HYB_LOW_DRY_R4_J2": {
+              "kgco2e": 793,
+              "teu": 12,
+              "kgco2e_per_teu": "793/12"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "3870558",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_DRY_R5/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "128616800"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "128616800",
+          "solve_status": "OPTIMAL",
+          "value": "3369"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "128616800",
+        "total_co2e_kg": "3369",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R5_J1",
+          "HYB_LOW_DRY_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3369,
+          "total_kgco2e": 3369,
+          "road_teu": 0,
+          "barge_teu": 41,
+          "road_lots": 0,
+          "barge_lots": 8,
+          "kgco2e_per_teu": "3369/41",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "3369/41",
+          "barge_trips": {
+            "HYB_LOW_DRY_R5_J1": {
+              "kgco2e": 2386,
+              "teu": 27,
+              "kgco2e_per_teu": "2386/27"
+            },
+            "HYB_LOW_DRY_R5_J2": {
+              "kgco2e": 983,
+              "teu": 14,
+              "kgco2e_per_teu": "983/14"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_LOW_DRY_R5/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 4811,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "128616800"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 4811,
+          "cost_cap_vnd": "128616800",
+          "solve_status": "OPTIMAL",
+          "value": "3369"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "128616800",
+        "total_co2e_kg": "3369",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R5_J1",
+          "HYB_LOW_DRY_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3369,
+          "total_kgco2e": 3369,
+          "road_teu": 0,
+          "barge_teu": 41,
+          "road_lots": 0,
+          "barge_lots": 8,
+          "kgco2e_per_teu": "3369/41",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "3369/41",
+          "barge_trips": {
+            "HYB_LOW_DRY_R5_J1": {
+              "kgco2e": 2386,
+              "teu": 27,
+              "kgco2e_per_teu": "2386/27"
+            },
+            "HYB_LOW_DRY_R5_J2": {
+              "kgco2e": 983,
+              "teu": 14,
+              "kgco2e_per_teu": "983/14"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 4811,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_DRY_R5/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "131865368",
+          "solve_status": "OPTIMAL",
+          "value": "3369"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "128616800"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 3369,
+          "cost_cap_vnd": "131865368",
+          "solve_status": "OPTIMAL",
+          "value": "128616800"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "128616800",
+        "total_co2e_kg": "3369",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_DRY_R5_J1",
+          "HYB_LOW_DRY_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 3369,
+          "total_kgco2e": 3369,
+          "road_teu": 0,
+          "barge_teu": 41,
+          "road_lots": 0,
+          "barge_lots": 8,
+          "kgco2e_per_teu": "3369/41",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "3369/41",
+          "barge_trips": {
+            "HYB_LOW_DRY_R5_J1": {
+              "kgco2e": 2386,
+              "teu": 27,
+              "kgco2e_per_teu": "2386/27"
+            },
+            "HYB_LOW_DRY_R5_J2": {
+              "kgco2e": 983,
+              "teu": 14,
+              "kgco2e_per_teu": "983/14"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "3248568",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_WET_R1/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "109821000"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "109821000",
+          "solve_status": "OPTIMAL",
+          "value": "2975"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "109821000",
+        "total_co2e_kg": "2975",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R1_J1"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2975,
+          "total_kgco2e": 2975,
+          "road_teu": 0,
+          "barge_teu": 35,
+          "road_lots": 0,
+          "barge_lots": 10,
+          "kgco2e_per_teu": "85",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "85",
+          "barge_trips": {
+            "HYB_LOW_WET_R1_J1": {
+              "kgco2e": 2975,
+              "teu": 35,
+              "kgco2e_per_teu": "85"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_LOW_WET_R1/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 4562,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "109821000"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 4562,
+          "cost_cap_vnd": "109821000",
+          "solve_status": "OPTIMAL",
+          "value": "2975"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "109821000",
+        "total_co2e_kg": "2975",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R1_J1"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2975,
+          "total_kgco2e": 2975,
+          "road_teu": 0,
+          "barge_teu": 35,
+          "road_lots": 0,
+          "barge_lots": 10,
+          "kgco2e_per_teu": "85",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "85",
+          "barge_trips": {
+            "HYB_LOW_WET_R1_J1": {
+              "kgco2e": 2975,
+              "teu": 35,
+              "kgco2e_per_teu": "85"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 4562,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_WET_R1/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "112932264",
+          "solve_status": "OPTIMAL",
+          "value": "2975"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "109821000"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 2975,
+          "cost_cap_vnd": "112932264",
+          "solve_status": "OPTIMAL",
+          "value": "109821000"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "109821000",
+        "total_co2e_kg": "2975",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R1_J1"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2975,
+          "total_kgco2e": 2975,
+          "road_teu": 0,
+          "barge_teu": 35,
+          "road_lots": 0,
+          "barge_lots": 10,
+          "kgco2e_per_teu": "85",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "85",
+          "barge_trips": {
+            "HYB_LOW_WET_R1_J1": {
+              "kgco2e": 2975,
+              "teu": 35,
+              "kgco2e_per_teu": "85"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "3111264",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_WET_R2/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "104544800"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "104544800",
+          "solve_status": "OPTIMAL",
+          "value": "2490"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "104544800",
+        "total_co2e_kg": "2490",
+        "expected_penalty_vnd": "246000",
+        "max_assigned_p_bps": 410,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R2_J1",
+          "HYB_LOW_WET_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2490,
+          "total_kgco2e": 2490,
+          "road_teu": 0,
+          "barge_teu": 36,
+          "road_lots": 0,
+          "barge_lots": 9,
+          "kgco2e_per_teu": "415/6",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "415/6",
+          "barge_trips": {
+            "HYB_LOW_WET_R2_J1": {
+              "kgco2e": 2381,
+              "teu": 34,
+              "kgco2e_per_teu": "2381/34"
+            },
+            "HYB_LOW_WET_R2_J2": {
+              "kgco2e": 109,
+              "teu": 2,
+              "kgco2e_per_teu": "109/2"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_LOW_WET_R2/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 3672,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "104544800"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 3672,
+          "cost_cap_vnd": "104544800",
+          "solve_status": "OPTIMAL",
+          "value": "2490"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "104544800",
+        "total_co2e_kg": "2490",
+        "expected_penalty_vnd": "246000",
+        "max_assigned_p_bps": 410,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R2_J1",
+          "HYB_LOW_WET_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2490,
+          "total_kgco2e": 2490,
+          "road_teu": 0,
+          "barge_teu": 36,
+          "road_lots": 0,
+          "barge_lots": 9,
+          "kgco2e_per_teu": "415/6",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "415/6",
+          "barge_trips": {
+            "HYB_LOW_WET_R2_J1": {
+              "kgco2e": 2381,
+              "teu": 34,
+              "kgco2e_per_teu": "2381/34"
+            },
+            "HYB_LOW_WET_R2_J2": {
+              "kgco2e": 109,
+              "teu": 2,
+              "kgco2e_per_teu": "109/2"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 3672,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_WET_R2/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "107275034",
+          "solve_status": "OPTIMAL",
+          "value": "2490"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "104544800"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 2490,
+          "cost_cap_vnd": "107275034",
+          "solve_status": "OPTIMAL",
+          "value": "104544800"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "104544800",
+        "total_co2e_kg": "2490",
+        "expected_penalty_vnd": "246000",
+        "max_assigned_p_bps": 410,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R2_J1",
+          "HYB_LOW_WET_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2490,
+          "total_kgco2e": 2490,
+          "road_teu": 0,
+          "barge_teu": 36,
+          "road_lots": 0,
+          "barge_lots": 9,
+          "kgco2e_per_teu": "415/6",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "415/6",
+          "barge_trips": {
+            "HYB_LOW_WET_R2_J1": {
+              "kgco2e": 2381,
+              "teu": 34,
+              "kgco2e_per_teu": "2381/34"
+            },
+            "HYB_LOW_WET_R2_J2": {
+              "kgco2e": 109,
+              "teu": 2,
+              "kgco2e_per_teu": "109/2"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "2730234",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_WET_R3/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "115927200"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "115927200",
+          "solve_status": "OPTIMAL",
+          "value": "2590"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "115927200",
+        "total_co2e_kg": "2590",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R3_J1",
+          "HYB_LOW_WET_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2590,
+          "total_kgco2e": 2590,
+          "road_teu": 0,
+          "barge_teu": 44,
+          "road_lots": 0,
+          "barge_lots": 9,
+          "kgco2e_per_teu": "1295/22",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "1295/22",
+          "barge_trips": {
+            "HYB_LOW_WET_R3_J1": {
+              "kgco2e": 2096,
+              "teu": 36,
+              "kgco2e_per_teu": "524/9"
+            },
+            "HYB_LOW_WET_R3_J2": {
+              "kgco2e": 494,
+              "teu": 8,
+              "kgco2e_per_teu": "247/4"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_LOW_WET_R3/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 4344,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "115927200"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 4344,
+          "cost_cap_vnd": "115927200",
+          "solve_status": "OPTIMAL",
+          "value": "2590"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "115927200",
+        "total_co2e_kg": "2590",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R3_J1",
+          "HYB_LOW_WET_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2590,
+          "total_kgco2e": 2590,
+          "road_teu": 0,
+          "barge_teu": 44,
+          "road_lots": 0,
+          "barge_lots": 9,
+          "kgco2e_per_teu": "1295/22",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "1295/22",
+          "barge_trips": {
+            "HYB_LOW_WET_R3_J1": {
+              "kgco2e": 2096,
+              "teu": 36,
+              "kgco2e_per_teu": "524/9"
+            },
+            "HYB_LOW_WET_R3_J2": {
+              "kgco2e": 494,
+              "teu": 8,
+              "kgco2e_per_teu": "247/4"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 4344,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_WET_R3/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "119159550",
+          "solve_status": "OPTIMAL",
+          "value": "2590"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "115927200"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 2590,
+          "cost_cap_vnd": "119159550",
+          "solve_status": "OPTIMAL",
+          "value": "115927200"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "115927200",
+        "total_co2e_kg": "2590",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R3_J1",
+          "HYB_LOW_WET_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2590,
+          "total_kgco2e": 2590,
+          "road_teu": 0,
+          "barge_teu": 44,
+          "road_lots": 0,
+          "barge_lots": 9,
+          "kgco2e_per_teu": "1295/22",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "1295/22",
+          "barge_trips": {
+            "HYB_LOW_WET_R3_J1": {
+              "kgco2e": 2096,
+              "teu": 36,
+              "kgco2e_per_teu": "524/9"
+            },
+            "HYB_LOW_WET_R3_J2": {
+              "kgco2e": 494,
+              "teu": 8,
+              "kgco2e_per_teu": "247/4"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "3232350",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_WET_R4/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "154392200"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "154392200",
+          "solve_status": "OPTIMAL",
+          "value": "3933"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "154392200",
+        "total_co2e_kg": "3933",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R4_J1"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 515,
+          "barge_kgco2e": 3418,
+          "total_kgco2e": 3933,
+          "road_teu": 3,
+          "barge_teu": 44,
+          "road_lots": 2,
+          "barge_lots": 8,
+          "kgco2e_per_teu": "3933/47",
+          "road_kgco2e_per_teu": "515/3",
+          "barge_kgco2e_per_teu": "1709/22",
+          "barge_trips": {
+            "HYB_LOW_WET_R4_J1": {
+              "kgco2e": 3418,
+              "teu": 44,
+              "kgco2e_per_teu": "1709/22"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_LOW_WET_R4/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 5459,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "154392200"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 5459,
+          "cost_cap_vnd": "154392200",
+          "solve_status": "OPTIMAL",
+          "value": "3933"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "154392200",
+        "total_co2e_kg": "3933",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R4_J1"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 515,
+          "barge_kgco2e": 3418,
+          "total_kgco2e": 3933,
+          "road_teu": 3,
+          "barge_teu": 44,
+          "road_lots": 2,
+          "barge_lots": 8,
+          "kgco2e_per_teu": "3933/47",
+          "road_kgco2e_per_teu": "515/3",
+          "barge_kgco2e_per_teu": "1709/22",
+          "barge_trips": {
+            "HYB_LOW_WET_R4_J1": {
+              "kgco2e": 3418,
+              "teu": 44,
+              "kgco2e_per_teu": "1709/22"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 5459,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_WET_R4/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "158366108",
+          "solve_status": "OPTIMAL",
+          "value": "3933"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "154392200"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 3933,
+          "cost_cap_vnd": "158366108",
+          "solve_status": "OPTIMAL",
+          "value": "154392200"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "154392200",
+        "total_co2e_kg": "3933",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R4_J1"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 515,
+          "barge_kgco2e": 3418,
+          "total_kgco2e": 3933,
+          "road_teu": 3,
+          "barge_teu": 44,
+          "road_lots": 2,
+          "barge_lots": 8,
+          "kgco2e_per_teu": "3933/47",
+          "road_kgco2e_per_teu": "515/3",
+          "barge_kgco2e_per_teu": "1709/22",
+          "barge_trips": {
+            "HYB_LOW_WET_R4_J1": {
+              "kgco2e": 3418,
+              "teu": 44,
+              "kgco2e_per_teu": "1709/22"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "3973908",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_WET_R5/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "109973400"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "109973400",
+          "solve_status": "OPTIMAL",
+          "value": "2915"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "109973400",
+        "total_co2e_kg": "2915",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R5_J1",
+          "HYB_LOW_WET_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2915,
+          "total_kgco2e": 2915,
+          "road_teu": 0,
+          "barge_teu": 38,
+          "road_lots": 0,
+          "barge_lots": 9,
+          "kgco2e_per_teu": "2915/38",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "2915/38",
+          "barge_trips": {
+            "HYB_LOW_WET_R5_J1": {
+              "kgco2e": 2776,
+              "teu": 37,
+              "kgco2e_per_teu": "2776/37"
+            },
+            "HYB_LOW_WET_R5_J2": {
+              "kgco2e": 139,
+              "teu": 1,
+              "kgco2e_per_teu": "139"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_LOW_WET_R5/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 4411,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "109973400"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 4411,
+          "cost_cap_vnd": "109973400",
+          "solve_status": "OPTIMAL",
+          "value": "2915"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "109973400",
+        "total_co2e_kg": "2915",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R5_J1",
+          "HYB_LOW_WET_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2915,
+          "total_kgco2e": 2915,
+          "road_teu": 0,
+          "barge_teu": 38,
+          "road_lots": 0,
+          "barge_lots": 9,
+          "kgco2e_per_teu": "2915/38",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "2915/38",
+          "barge_trips": {
+            "HYB_LOW_WET_R5_J1": {
+              "kgco2e": 2776,
+              "teu": 37,
+              "kgco2e_per_teu": "2776/37"
+            },
+            "HYB_LOW_WET_R5_J2": {
+              "kgco2e": 139,
+              "teu": 1,
+              "kgco2e_per_teu": "139"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 4411,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_LOW_WET_R5/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "112832238",
+          "solve_status": "OPTIMAL",
+          "value": "2915"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "109973400"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 2915,
+          "cost_cap_vnd": "112832238",
+          "solve_status": "OPTIMAL",
+          "value": "109973400"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "109973400",
+        "total_co2e_kg": "2915",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_LOW_WET_R5_J1",
+          "HYB_LOW_WET_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 0,
+          "barge_kgco2e": 2915,
+          "total_kgco2e": 2915,
+          "road_teu": 0,
+          "barge_teu": 38,
+          "road_lots": 0,
+          "barge_lots": 9,
+          "kgco2e_per_teu": "2915/38",
+          "road_kgco2e_per_teu": null,
+          "barge_kgco2e_per_teu": "2915/38",
+          "barge_trips": {
+            "HYB_LOW_WET_R5_J1": {
+              "kgco2e": 2776,
+              "teu": 37,
+              "kgco2e_per_teu": "2776/37"
+            },
+            "HYB_LOW_WET_R5_J2": {
+              "kgco2e": 139,
+              "teu": 1,
+              "kgco2e_per_teu": "139"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "2858838",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_DRY_R1/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "232298600"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "232298600",
+          "solve_status": "OPTIMAL",
+          "value": "6172"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "232298600",
+        "total_co2e_kg": "6172",
+        "expected_penalty_vnd": "447000",
+        "max_assigned_p_bps": 910,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R1_J1",
+          "HYB_MEDIUM_DRY_R1_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 1594,
+          "barge_kgco2e": 4578,
+          "total_kgco2e": 6172,
+          "road_teu": 12,
+          "barge_teu": 63,
+          "road_lots": 2,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "6172/75",
+          "road_kgco2e_per_teu": "797/6",
+          "barge_kgco2e_per_teu": "218/3",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R1_J1": {
+              "kgco2e": 2452,
+              "teu": 36,
+              "kgco2e_per_teu": "613/9"
+            },
+            "HYB_MEDIUM_DRY_R1_J2": {
+              "kgco2e": 2126,
+              "teu": 27,
+              "kgco2e_per_teu": "2126/27"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_MEDIUM_DRY_R1/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 8144,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "232298600"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 8144,
+          "cost_cap_vnd": "232298600",
+          "solve_status": "OPTIMAL",
+          "value": "6172"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "232298600",
+        "total_co2e_kg": "6172",
+        "expected_penalty_vnd": "447000",
+        "max_assigned_p_bps": 910,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R1_J1",
+          "HYB_MEDIUM_DRY_R1_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 1594,
+          "barge_kgco2e": 4578,
+          "total_kgco2e": 6172,
+          "road_teu": 12,
+          "barge_teu": 63,
+          "road_lots": 2,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "6172/75",
+          "road_kgco2e_per_teu": "797/6",
+          "barge_kgco2e_per_teu": "218/3",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R1_J1": {
+              "kgco2e": 2452,
+              "teu": 36,
+              "kgco2e_per_teu": "613/9"
+            },
+            "HYB_MEDIUM_DRY_R1_J2": {
+              "kgco2e": 2126,
+              "teu": 27,
+              "kgco2e_per_teu": "2126/27"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 8144,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_DRY_R1/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "238208264",
+          "solve_status": "OPTIMAL",
+          "value": "6125"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "232298600"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 6125,
+          "cost_cap_vnd": "238208264",
+          "solve_status": "OPTIMAL",
+          "value": "237699000"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "237699000",
+        "total_co2e_kg": "6125",
+        "expected_penalty_vnd": "459000",
+        "max_assigned_p_bps": 910,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R1_J1",
+          "HYB_MEDIUM_DRY_R1_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 1382,
+          "barge_kgco2e": 4743,
+          "total_kgco2e": 6125,
+          "road_teu": 11,
+          "barge_teu": 64,
+          "road_lots": 2,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "245/3",
+          "road_kgco2e_per_teu": "1382/11",
+          "barge_kgco2e_per_teu": "4743/64",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R1_J1": {
+              "kgco2e": 2528,
+              "teu": 36,
+              "kgco2e_per_teu": "632/9"
+            },
+            "HYB_MEDIUM_DRY_R1_J2": {
+              "kgco2e": 2215,
+              "teu": 28,
+              "kgco2e_per_teu": "2215/28"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "5909664",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_DRY_R2/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "223506000"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "223506000",
+          "solve_status": "OPTIMAL",
+          "value": "5795"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "223506000",
+        "total_co2e_kg": "5795",
+        "expected_penalty_vnd": "90000",
+        "max_assigned_p_bps": 140,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R2_J1",
+          "HYB_MEDIUM_DRY_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 580,
+          "barge_kgco2e": 5215,
+          "total_kgco2e": 5795,
+          "road_teu": 6,
+          "barge_teu": 68,
+          "road_lots": 1,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "5795/74",
+          "road_kgco2e_per_teu": "290/3",
+          "barge_kgco2e_per_teu": "5215/68",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R2_J1": {
+              "kgco2e": 2834,
+              "teu": 35,
+              "kgco2e_per_teu": "2834/35"
+            },
+            "HYB_MEDIUM_DRY_R2_J2": {
+              "kgco2e": 2381,
+              "teu": 33,
+              "kgco2e_per_teu": "2381/33"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_MEDIUM_DRY_R2/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 8466,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "223506000"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 8466,
+          "cost_cap_vnd": "223506000",
+          "solve_status": "OPTIMAL",
+          "value": "5795"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "223506000",
+        "total_co2e_kg": "5795",
+        "expected_penalty_vnd": "90000",
+        "max_assigned_p_bps": 140,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R2_J1",
+          "HYB_MEDIUM_DRY_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 580,
+          "barge_kgco2e": 5215,
+          "total_kgco2e": 5795,
+          "road_teu": 6,
+          "barge_teu": 68,
+          "road_lots": 1,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "5795/74",
+          "road_kgco2e_per_teu": "290/3",
+          "barge_kgco2e_per_teu": "5215/68",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R2_J1": {
+              "kgco2e": 2834,
+              "teu": 35,
+              "kgco2e_per_teu": "2834/35"
+            },
+            "HYB_MEDIUM_DRY_R2_J2": {
+              "kgco2e": 2381,
+              "teu": 33,
+              "kgco2e_per_teu": "2381/33"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 8466,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_DRY_R2/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "229500216",
+          "solve_status": "OPTIMAL",
+          "value": "5791"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "223506000"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 5791,
+          "cost_cap_vnd": "229500216",
+          "solve_status": "OPTIMAL",
+          "value": "225696600"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "225696600",
+        "total_co2e_kg": "5791",
+        "expected_penalty_vnd": "90000",
+        "max_assigned_p_bps": 140,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R2_J1",
+          "HYB_MEDIUM_DRY_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 492,
+          "barge_kgco2e": 5299,
+          "total_kgco2e": 5791,
+          "road_teu": 5,
+          "barge_teu": 69,
+          "road_lots": 2,
+          "barge_lots": 15,
+          "kgco2e_per_teu": "5791/74",
+          "road_kgco2e_per_teu": "492/5",
+          "barge_kgco2e_per_teu": "5299/69",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R2_J1": {
+              "kgco2e": 2918,
+              "teu": 36,
+              "kgco2e_per_teu": "1459/18"
+            },
+            "HYB_MEDIUM_DRY_R2_J2": {
+              "kgco2e": 2381,
+              "teu": 33,
+              "kgco2e_per_teu": "2381/33"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "5994216",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_DRY_R3/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "284830700"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "284830700",
+          "solve_status": "OPTIMAL",
+          "value": "8255"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "284830700",
+        "total_co2e_kg": "8255",
+        "expected_penalty_vnd": "145500",
+        "max_assigned_p_bps": 410,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R3_J1",
+          "HYB_MEDIUM_DRY_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 2194,
+          "barge_kgco2e": 6061,
+          "total_kgco2e": 8255,
+          "road_teu": 16,
+          "barge_teu": 72,
+          "road_lots": 5,
+          "barge_lots": 23,
+          "kgco2e_per_teu": "8255/88",
+          "road_kgco2e_per_teu": "1097/8",
+          "barge_kgco2e_per_teu": "6061/72",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R3_J1": {
+              "kgco2e": 3353,
+              "teu": 36,
+              "kgco2e_per_teu": "3353/36"
+            },
+            "HYB_MEDIUM_DRY_R3_J2": {
+              "kgco2e": 2708,
+              "teu": 36,
+              "kgco2e_per_teu": "677/9"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_MEDIUM_DRY_R3/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 11005,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "284830700"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 11005,
+          "cost_cap_vnd": "284830700",
+          "solve_status": "OPTIMAL",
+          "value": "8255"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "284830700",
+        "total_co2e_kg": "8255",
+        "expected_penalty_vnd": "145500",
+        "max_assigned_p_bps": 410,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R3_J1",
+          "HYB_MEDIUM_DRY_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 2194,
+          "barge_kgco2e": 6061,
+          "total_kgco2e": 8255,
+          "road_teu": 16,
+          "barge_teu": 72,
+          "road_lots": 5,
+          "barge_lots": 23,
+          "kgco2e_per_teu": "8255/88",
+          "road_kgco2e_per_teu": "1097/8",
+          "barge_kgco2e_per_teu": "6061/72",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R3_J1": {
+              "kgco2e": 3353,
+              "teu": 36,
+              "kgco2e_per_teu": "3353/36"
+            },
+            "HYB_MEDIUM_DRY_R3_J2": {
+              "kgco2e": 2708,
+              "teu": 36,
+              "kgco2e_per_teu": "677/9"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 11005,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_DRY_R3/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "292586666",
+          "solve_status": "OPTIMAL",
+          "value": "8094"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "284830700"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 8094,
+          "cost_cap_vnd": "292586666",
+          "solve_status": "OPTIMAL",
+          "value": "287742700"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "287742700",
+        "total_co2e_kg": "8094",
+        "expected_penalty_vnd": "145500",
+        "max_assigned_p_bps": 410,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R3_J1",
+          "HYB_MEDIUM_DRY_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 1761,
+          "barge_kgco2e": 6333,
+          "total_kgco2e": 8094,
+          "road_teu": 16,
+          "barge_teu": 72,
+          "road_lots": 6,
+          "barge_lots": 22,
+          "kgco2e_per_teu": "4047/44",
+          "road_kgco2e_per_teu": "1761/16",
+          "barge_kgco2e_per_teu": "2111/24",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R3_J1": {
+              "kgco2e": 3687,
+              "teu": 36,
+              "kgco2e_per_teu": "1229/12"
+            },
+            "HYB_MEDIUM_DRY_R3_J2": {
+              "kgco2e": 2646,
+              "teu": 36,
+              "kgco2e_per_teu": "147/2"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "7755966",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_DRY_R5/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "258942000"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "258942000",
+          "solve_status": "OPTIMAL",
+          "value": "7015"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "258942000",
+        "total_co2e_kg": "7015",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R5_J1",
+          "HYB_MEDIUM_DRY_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 3108,
+          "barge_kgco2e": 3907,
+          "total_kgco2e": 7015,
+          "road_teu": 25,
+          "barge_teu": 62,
+          "road_lots": 5,
+          "barge_lots": 12,
+          "kgco2e_per_teu": "7015/87",
+          "road_kgco2e_per_teu": "3108/25",
+          "barge_kgco2e_per_teu": "3907/62",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R5_J1": {
+              "kgco2e": 2428,
+              "teu": 36,
+              "kgco2e_per_teu": "607/9"
+            },
+            "HYB_MEDIUM_DRY_R5_J2": {
+              "kgco2e": 1479,
+              "teu": 26,
+              "kgco2e_per_teu": "1479/26"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_MEDIUM_DRY_R5/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 9248,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "258942000"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 9248,
+          "cost_cap_vnd": "258942000",
+          "solve_status": "OPTIMAL",
+          "value": "7015"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "258942000",
+        "total_co2e_kg": "7015",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R5_J1",
+          "HYB_MEDIUM_DRY_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 3108,
+          "barge_kgco2e": 3907,
+          "total_kgco2e": 7015,
+          "road_teu": 25,
+          "barge_teu": 62,
+          "road_lots": 5,
+          "barge_lots": 12,
+          "kgco2e_per_teu": "7015/87",
+          "road_kgco2e_per_teu": "3108/25",
+          "barge_kgco2e_per_teu": "3907/62",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R5_J1": {
+              "kgco2e": 2428,
+              "teu": 36,
+              "kgco2e_per_teu": "607/9"
+            },
+            "HYB_MEDIUM_DRY_R5_J2": {
+              "kgco2e": 1479,
+              "teu": 26,
+              "kgco2e_per_teu": "1479/26"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 9248,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_DRY_R5/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "265540452",
+          "solve_status": "OPTIMAL",
+          "value": "7015"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "258942000"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 7015,
+          "cost_cap_vnd": "265540452",
+          "solve_status": "OPTIMAL",
+          "value": "258942000"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "258942000",
+        "total_co2e_kg": "7015",
+        "expected_penalty_vnd": "0",
+        "max_assigned_p_bps": 0,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_DRY_R5_J1",
+          "HYB_MEDIUM_DRY_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 3108,
+          "barge_kgco2e": 3907,
+          "total_kgco2e": 7015,
+          "road_teu": 25,
+          "barge_teu": 62,
+          "road_lots": 5,
+          "barge_lots": 12,
+          "kgco2e_per_teu": "7015/87",
+          "road_kgco2e_per_teu": "3108/25",
+          "barge_kgco2e_per_teu": "3907/62",
+          "barge_trips": {
+            "HYB_MEDIUM_DRY_R5_J1": {
+              "kgco2e": 2428,
+              "teu": 36,
+              "kgco2e_per_teu": "607/9"
+            },
+            "HYB_MEDIUM_DRY_R5_J2": {
+              "kgco2e": 1479,
+              "teu": 26,
+              "kgco2e_per_teu": "1479/26"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "6598452",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_WET_R1/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "262637500"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "262637500",
+          "solve_status": "OPTIMAL",
+          "value": "7514"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "262637500",
+        "total_co2e_kg": "7514",
+        "expected_penalty_vnd": "436500",
+        "max_assigned_p_bps": 660,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R1_J1",
+          "HYB_MEDIUM_WET_R1_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 1840,
+          "barge_kgco2e": 5674,
+          "total_kgco2e": 7514,
+          "road_teu": 14,
+          "barge_teu": 67,
+          "road_lots": 3,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "7514/81",
+          "road_kgco2e_per_teu": "920/7",
+          "barge_kgco2e_per_teu": "5674/67",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R1_J1": {
+              "kgco2e": 4305,
+              "teu": 47,
+              "kgco2e_per_teu": "4305/47"
+            },
+            "HYB_MEDIUM_WET_R1_J2": {
+              "kgco2e": 1369,
+              "teu": 20,
+              "kgco2e_per_teu": "1369/20"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_MEDIUM_WET_R1/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 9774,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "262637500"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 9774,
+          "cost_cap_vnd": "262637500",
+          "solve_status": "OPTIMAL",
+          "value": "7514"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "262637500",
+        "total_co2e_kg": "7514",
+        "expected_penalty_vnd": "436500",
+        "max_assigned_p_bps": 660,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R1_J1",
+          "HYB_MEDIUM_WET_R1_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 1840,
+          "barge_kgco2e": 5674,
+          "total_kgco2e": 7514,
+          "road_teu": 14,
+          "barge_teu": 67,
+          "road_lots": 3,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "7514/81",
+          "road_kgco2e_per_teu": "920/7",
+          "barge_kgco2e_per_teu": "5674/67",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R1_J1": {
+              "kgco2e": 4305,
+              "teu": 47,
+              "kgco2e_per_teu": "4305/47"
+            },
+            "HYB_MEDIUM_WET_R1_J2": {
+              "kgco2e": 1369,
+              "teu": 20,
+              "kgco2e_per_teu": "1369/20"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 9774,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_WET_R1/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "269111752",
+          "solve_status": "OPTIMAL",
+          "value": "7415"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "262637500"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 7415,
+          "cost_cap_vnd": "269111752",
+          "solve_status": "OPTIMAL",
+          "value": "265381900"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "265381900",
+        "total_co2e_kg": "7415",
+        "expected_penalty_vnd": "436500",
+        "max_assigned_p_bps": 660,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R1_J1",
+          "HYB_MEDIUM_WET_R1_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 1717,
+          "barge_kgco2e": 5698,
+          "total_kgco2e": 7415,
+          "road_teu": 13,
+          "barge_teu": 68,
+          "road_lots": 4,
+          "barge_lots": 15,
+          "kgco2e_per_teu": "7415/81",
+          "road_kgco2e_per_teu": "1717/13",
+          "barge_kgco2e_per_teu": "2849/34",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R1_J1": {
+              "kgco2e": 4329,
+              "teu": 48,
+              "kgco2e_per_teu": "1443/16"
+            },
+            "HYB_MEDIUM_WET_R1_J2": {
+              "kgco2e": 1369,
+              "teu": 20,
+              "kgco2e_per_teu": "1369/20"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "6474252",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_WET_R2/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "281728700"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "281728700",
+          "solve_status": "OPTIMAL",
+          "value": "8078"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "281728700",
+        "total_co2e_kg": "8078",
+        "expected_penalty_vnd": "9000",
+        "max_assigned_p_bps": 30,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R2_J1",
+          "HYB_MEDIUM_WET_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 3649,
+          "barge_kgco2e": 4429,
+          "total_kgco2e": 8078,
+          "road_teu": 25,
+          "barge_teu": 58,
+          "road_lots": 6,
+          "barge_lots": 15,
+          "kgco2e_per_teu": "8078/83",
+          "road_kgco2e_per_teu": "3649/25",
+          "barge_kgco2e_per_teu": "4429/58",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R2_J1": {
+              "kgco2e": 3561,
+              "teu": 47,
+              "kgco2e_per_teu": "3561/47"
+            },
+            "HYB_MEDIUM_WET_R2_J2": {
+              "kgco2e": 868,
+              "teu": 11,
+              "kgco2e_per_teu": "868/11"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_MEDIUM_WET_R2/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 10059,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "281728700"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 10059,
+          "cost_cap_vnd": "281728700",
+          "solve_status": "OPTIMAL",
+          "value": "8078"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "281728700",
+        "total_co2e_kg": "8078",
+        "expected_penalty_vnd": "9000",
+        "max_assigned_p_bps": 30,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R2_J1",
+          "HYB_MEDIUM_WET_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 3649,
+          "barge_kgco2e": 4429,
+          "total_kgco2e": 8078,
+          "road_teu": 25,
+          "barge_teu": 58,
+          "road_lots": 6,
+          "barge_lots": 15,
+          "kgco2e_per_teu": "8078/83",
+          "road_kgco2e_per_teu": "3649/25",
+          "barge_kgco2e_per_teu": "4429/58",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R2_J1": {
+              "kgco2e": 3561,
+              "teu": 47,
+              "kgco2e_per_teu": "3561/47"
+            },
+            "HYB_MEDIUM_WET_R2_J2": {
+              "kgco2e": 868,
+              "teu": 11,
+              "kgco2e_per_teu": "868/11"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 10059,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_WET_R2/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "288804776",
+          "solve_status": "OPTIMAL",
+          "value": "8038"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "281728700"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 8038,
+          "cost_cap_vnd": "288804776",
+          "solve_status": "OPTIMAL",
+          "value": "283404600"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "283404600",
+        "total_co2e_kg": "8038",
+        "expected_penalty_vnd": "9000",
+        "max_assigned_p_bps": 30,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R2_J1",
+          "HYB_MEDIUM_WET_R2_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 3685,
+          "barge_kgco2e": 4353,
+          "total_kgco2e": 8038,
+          "road_teu": 24,
+          "barge_teu": 59,
+          "road_lots": 5,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "8038/83",
+          "road_kgco2e_per_teu": "3685/24",
+          "barge_kgco2e_per_teu": "4353/59",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R2_J1": {
+              "kgco2e": 3485,
+              "teu": 48,
+              "kgco2e_per_teu": "3485/48"
+            },
+            "HYB_MEDIUM_WET_R2_J2": {
+              "kgco2e": 868,
+              "teu": 11,
+              "kgco2e_per_teu": "868/11"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "7076076",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_WET_R3/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "287041000"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "287041000",
+          "solve_status": "OPTIMAL",
+          "value": "8184"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "287041000",
+        "total_co2e_kg": "8184",
+        "expected_penalty_vnd": "93000",
+        "max_assigned_p_bps": 120,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R3_J1",
+          "HYB_MEDIUM_WET_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 4546,
+          "barge_kgco2e": 3638,
+          "total_kgco2e": 8184,
+          "road_teu": 38,
+          "barge_teu": 49,
+          "road_lots": 8,
+          "barge_lots": 18,
+          "kgco2e_per_teu": "2728/29",
+          "road_kgco2e_per_teu": "2273/19",
+          "barge_kgco2e_per_teu": "3638/49",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R3_J1": {
+              "kgco2e": 3528,
+              "teu": 48,
+              "kgco2e_per_teu": "147/2"
+            },
+            "HYB_MEDIUM_WET_R3_J2": {
+              "kgco2e": 110,
+              "teu": 1,
+              "kgco2e_per_teu": "110"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_MEDIUM_WET_R3/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 9525,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "287041000"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 9525,
+          "cost_cap_vnd": "287041000",
+          "solve_status": "OPTIMAL",
+          "value": "8184"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "287041000",
+        "total_co2e_kg": "8184",
+        "expected_penalty_vnd": "93000",
+        "max_assigned_p_bps": 120,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R3_J1",
+          "HYB_MEDIUM_WET_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 4546,
+          "barge_kgco2e": 3638,
+          "total_kgco2e": 8184,
+          "road_teu": 38,
+          "barge_teu": 49,
+          "road_lots": 8,
+          "barge_lots": 18,
+          "kgco2e_per_teu": "2728/29",
+          "road_kgco2e_per_teu": "2273/19",
+          "barge_kgco2e_per_teu": "3638/49",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R3_J1": {
+              "kgco2e": 3528,
+              "teu": 48,
+              "kgco2e_per_teu": "147/2"
+            },
+            "HYB_MEDIUM_WET_R3_J2": {
+              "kgco2e": 110,
+              "teu": 1,
+              "kgco2e_per_teu": "110"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 9525,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_WET_R3/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "294081496",
+          "solve_status": "OPTIMAL",
+          "value": "8031"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "287041000"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 8031,
+          "cost_cap_vnd": "294081496",
+          "solve_status": "OPTIMAL",
+          "value": "290093500"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "290093500",
+        "total_co2e_kg": "8031",
+        "expected_penalty_vnd": "186000",
+        "max_assigned_p_bps": 360,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R3_J1",
+          "HYB_MEDIUM_WET_R3_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 4087,
+          "barge_kgco2e": 3944,
+          "total_kgco2e": 8031,
+          "road_teu": 38,
+          "barge_teu": 49,
+          "road_lots": 7,
+          "barge_lots": 19,
+          "kgco2e_per_teu": "2677/29",
+          "road_kgco2e_per_teu": "4087/38",
+          "barge_kgco2e_per_teu": "3944/49",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R3_J1": {
+              "kgco2e": 3834,
+              "teu": 48,
+              "kgco2e_per_teu": "639/8"
+            },
+            "HYB_MEDIUM_WET_R3_J2": {
+              "kgco2e": 110,
+              "teu": 1,
+              "kgco2e_per_teu": "110"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "7040496",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_WET_R4/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "293097600"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "293097600",
+          "solve_status": "OPTIMAL",
+          "value": "8722"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "293097600",
+        "total_co2e_kg": "8722",
+        "expected_penalty_vnd": "480000",
+        "max_assigned_p_bps": 960,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R4_J1",
+          "HYB_MEDIUM_WET_R4_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 2853,
+          "barge_kgco2e": 5869,
+          "total_kgco2e": 8722,
+          "road_teu": 22,
+          "barge_teu": 58,
+          "road_lots": 4,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "4361/40",
+          "road_kgco2e_per_teu": "2853/22",
+          "barge_kgco2e_per_teu": "5869/58",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R4_J1": {
+              "kgco2e": 4945,
+              "teu": 47,
+              "kgco2e_per_teu": "4945/47"
+            },
+            "HYB_MEDIUM_WET_R4_J2": {
+              "kgco2e": 924,
+              "teu": 11,
+              "kgco2e_per_teu": "84"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_MEDIUM_WET_R4/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 10897,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "293097600"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 10897,
+          "cost_cap_vnd": "293097600",
+          "solve_status": "OPTIMAL",
+          "value": "8722"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "293097600",
+        "total_co2e_kg": "8722",
+        "expected_penalty_vnd": "480000",
+        "max_assigned_p_bps": 960,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R4_J1",
+          "HYB_MEDIUM_WET_R4_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 2853,
+          "barge_kgco2e": 5869,
+          "total_kgco2e": 8722,
+          "road_teu": 22,
+          "barge_teu": 58,
+          "road_lots": 4,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "4361/40",
+          "road_kgco2e_per_teu": "2853/22",
+          "barge_kgco2e_per_teu": "5869/58",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R4_J1": {
+              "kgco2e": 4945,
+              "teu": 47,
+              "kgco2e_per_teu": "4945/47"
+            },
+            "HYB_MEDIUM_WET_R4_J2": {
+              "kgco2e": 924,
+              "teu": 11,
+              "kgco2e_per_teu": "84"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 10897,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_WET_R4/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "300590118",
+          "solve_status": "OPTIMAL",
+          "value": "8622"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "293097600"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 8622,
+          "cost_cap_vnd": "300590118",
+          "solve_status": "OPTIMAL",
+          "value": "299345300"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "299345300",
+        "total_co2e_kg": "8622",
+        "expected_penalty_vnd": "553500",
+        "max_assigned_p_bps": 960,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R4_J1",
+          "HYB_MEDIUM_WET_R4_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 2715,
+          "barge_kgco2e": 5907,
+          "total_kgco2e": 8622,
+          "road_teu": 21,
+          "barge_teu": 59,
+          "road_lots": 5,
+          "barge_lots": 15,
+          "kgco2e_per_teu": "4311/40",
+          "road_kgco2e_per_teu": "905/7",
+          "barge_kgco2e_per_teu": "5907/59",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R4_J1": {
+              "kgco2e": 4983,
+              "teu": 48,
+              "kgco2e_per_teu": "1661/16"
+            },
+            "HYB_MEDIUM_WET_R4_J2": {
+              "kgco2e": 924,
+              "teu": 11,
+              "kgco2e_per_teu": "84"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "7492518",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_WET_R5/cheapest": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "312216900"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "312216900",
+          "solve_status": "OPTIMAL",
+          "value": "9474"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "312216900",
+        "total_co2e_kg": "9474",
+        "expected_penalty_vnd": "72000",
+        "max_assigned_p_bps": 120,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R5_J1",
+          "HYB_MEDIUM_WET_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 3496,
+          "barge_kgco2e": 5978,
+          "total_kgco2e": 9474,
+          "road_teu": 26,
+          "barge_teu": 66,
+          "road_lots": 6,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "4737/46",
+          "road_kgco2e_per_teu": "1748/13",
+          "barge_kgco2e_per_teu": "2989/33",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R5_J1": {
+              "kgco2e": 4439,
+              "teu": 48,
+              "kgco2e_per_teu": "4439/48"
+            },
+            "HYB_MEDIUM_WET_R5_J2": {
+              "kgco2e": 1539,
+              "teu": 18,
+              "kgco2e_per_teu": "171/2"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      }
+    },
+    "HYB_MEDIUM_WET_R5/balanced": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 11718,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "312216900"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 11718,
+          "cost_cap_vnd": "312216900",
+          "solve_status": "OPTIMAL",
+          "value": "9474"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "312216900",
+        "total_co2e_kg": "9474",
+        "expected_penalty_vnd": "72000",
+        "max_assigned_p_bps": 120,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R5_J1",
+          "HYB_MEDIUM_WET_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 3496,
+          "barge_kgco2e": 5978,
+          "total_kgco2e": 9474,
+          "road_teu": 26,
+          "barge_teu": 66,
+          "road_lots": 6,
+          "barge_lots": 16,
+          "kgco2e_per_teu": "4737/46",
+          "road_kgco2e_per_teu": "1748/13",
+          "barge_kgco2e_per_teu": "2989/33",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R5_J1": {
+              "kgco2e": 4439,
+              "teu": 48,
+              "kgco2e_per_teu": "4439/48"
+            },
+            "HYB_MEDIUM_WET_R5_J2": {
+              "kgco2e": 1539,
+              "teu": 18,
+              "kgco2e_per_teu": "171/2"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 11718,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    },
+    "HYB_MEDIUM_WET_R5/green": {
+      "status": "OPTIMAL",
+      "failed_stage": null,
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "319928676",
+          "solve_status": "OPTIMAL",
+          "value": "9326"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "312216900"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 9326,
+          "cost_cap_vnd": "319928676",
+          "solve_status": "OPTIMAL",
+          "value": "313532900"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "summary": {
+        "total_cost_vnd": "313532900",
+        "total_co2e_kg": "9326",
+        "expected_penalty_vnd": "427500",
+        "max_assigned_p_bps": 790,
+        "beta_bps": 1000,
+        "opened_trips": [
+          "HYB_MEDIUM_WET_R5_J1",
+          "HYB_MEDIUM_WET_R5_J2"
+        ],
+        "emissions": {
+          "unit": "kgCO2e",
+          "scope": "f5-offline.1 pre-allocated per-lot coefficients: truck_kgco2e (ROAD) and pairs[].kgco2e (MULTIMODAL); no trip-level, handling or factor-based term",
+          "data_status": "synthetic",
+          "road_kgco2e": 3165,
+          "barge_kgco2e": 6161,
+          "total_kgco2e": 9326,
+          "road_teu": 26,
+          "barge_teu": 66,
+          "road_lots": 7,
+          "barge_lots": 15,
+          "kgco2e_per_teu": "4663/46",
+          "road_kgco2e_per_teu": "3165/26",
+          "barge_kgco2e_per_teu": "6161/66",
+          "barge_trips": {
+            "HYB_MEDIUM_WET_R5_J1": {
+              "kgco2e": 4622,
+              "teu": 48,
+              "kgco2e_per_teu": "2311/24"
+            },
+            "HYB_MEDIUM_WET_R5_J2": {
+              "kgco2e": 1539,
+              "teu": 18,
+              "kgco2e_per_teu": "171/2"
+            }
+          }
+        }
+      },
+      "parameters": {
+        "delta_vnd": "7711776",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      }
+    }
+  }
+}

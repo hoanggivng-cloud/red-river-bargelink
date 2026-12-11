@@ -10,6 +10,7 @@ import argparse
 import csv
 import gzip
 import hashlib
+import importlib.util
 import io
 import json
 import re
@@ -74,7 +75,9 @@ def json_bytes(value):
 
 def csv_bytes(rows, fields=None):
     stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=fields or list(rows[0]))
+    # LF explicit: Git stores current CSVs with LF (.gitattributes eol=lf);
+    # csv's default "\r\n" made Windows/Linux builds disagree with Git blobs.
+    writer = csv.DictWriter(stream, fieldnames=fields or list(rows[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
     return stream.getvalue().encode("utf-8")
@@ -349,11 +352,11 @@ def source_records():
 
 
 def generate():
-    protected = read_json(OUT / "protected_inputs.json")
-    for filename, expected in protected.items():
-        require(
-            sha(ROOT / filename) == expected, "Protected input modified: " + filename
-        )
+    # Source Lock v2 (TV2-DATA-13L): the historical snapshot is verified by data/source_lock.py.
+    spec = importlib.util.spec_from_file_location("source_lock", ROOT / "data/source_lock.py")
+    lock = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lock)
+    protected = lock.verify_historical_lock(OUT / "protected_inputs.json", ROOT)
     config = read_json(OUT / "model_config.json")
     sources, evidence = source_records()
     audit = []

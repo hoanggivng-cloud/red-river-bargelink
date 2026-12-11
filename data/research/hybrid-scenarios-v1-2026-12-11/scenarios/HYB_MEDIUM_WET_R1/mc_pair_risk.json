@@ -1,0 +1,465 @@
+{
+  "contract_version": "mc-risk.v1 (reproduced by TV2)",
+  "phase": "PRE_OPTIMIZATION",
+  "seed": 2026121116,
+  "n_samples": 1000,
+  "season": "wet",
+  "pairs": [
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L001",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L001",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L001",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 497,
+      "p_bps": 4970,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 497
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L002",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 465,
+      "p_bps": 4650,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 465
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L002",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L002",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 1000,
+      "p_bps": 10000,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 1000
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L003",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L003",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L003",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 1000,
+      "p_bps": 10000,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 1000
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L004",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 625,
+      "p_bps": 6250,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 625
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L004",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L004",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 1000,
+      "p_bps": 10000,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 1000
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L005",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L005",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L005",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L006",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L006",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L006",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L007",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L007",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L007",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 66,
+      "p_bps": 660,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 66
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L008",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 398,
+      "p_bps": 3980,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 398
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L008",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L008",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 1000,
+      "p_bps": 10000,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 1000
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L009",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L009",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L009",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 982,
+      "p_bps": 9820,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 982
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L010",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L010",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L010",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L011",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L011",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L011",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 832,
+      "p_bps": 8320,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 832
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L012",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 1000,
+      "p_bps": 10000,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 1000
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L012",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L012",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 1000,
+      "p_bps": 10000,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 1000
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L013",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L013",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L013",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 982,
+      "p_bps": 9820,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 982
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L014",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 1000,
+      "p_bps": 10000,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 1000
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L014",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L014",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 1000,
+      "p_bps": 10000,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 1000
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L015",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 1000,
+      "p_bps": 10000,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 1000
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L015",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L015",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 1000,
+      "p_bps": 10000,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 1000
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L016",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 963,
+      "p_bps": 9630,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 963
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L016",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L016",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 1000,
+      "p_bps": 10000,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 1000
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L017",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L017",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L017",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 954,
+      "p_bps": 9540,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 954
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L018",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L018",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L018",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 31,
+      "p_bps": 310,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 31
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L019",
+      "trip": "HYB_MEDIUM_WET_R1_C1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L019",
+      "trip": "HYB_MEDIUM_WET_R1_J1",
+      "late_count": 0,
+      "p_bps": 0,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 0
+    },
+    {
+      "shipment": "HYB_MEDIUM_WET_R1_L019",
+      "trip": "HYB_MEDIUM_WET_R1_J2",
+      "late_count": 714,
+      "p_bps": 7140,
+      "missed_barge_count": 0,
+      "missed_vessel_cutoff_count": 714
+    }
+  ]
+}
