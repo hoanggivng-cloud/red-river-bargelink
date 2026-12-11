@@ -16,6 +16,8 @@ test('dashboard reads shipment and saved-plan totals from every live NestJS page
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   })
   try {
+    // The API client schedules request timeouts through window.setTimeout (same shim as the other live tests).
+    globalThis.window = { setTimeout, clearTimeout }
     const [shipmentsApi, plansApi, dashboard] = await Promise.all([
       vite.ssrLoadModule('/src/api/shipments.ts'),
       vite.ssrLoadModule('/src/api/plans.ts'),
@@ -50,6 +52,7 @@ test('dashboard reads shipment and saved-plan totals from every live NestJS page
       savedPlans: planResult.total,
     }))
   } finally {
+    delete globalThis.window
     await vite.close()
   }
 })
