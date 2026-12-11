@@ -1,0 +1,129 @@
+{
+  "schema": "mc-time-model.v1",
+  "data_status": "synthetic",
+  "label": "HYB_HIGH_DRY_R2 hybrid time model",
+  "origin": "TV2 hybrid-scenarios-v1-2026-12-11 from DATA-19 time-parameters-v1-2026-12-08 + hybrid_config (dry)",
+  "reason": "Research-only. DATA-19 rows are SYNTHETIC_ONLY; barge_departure_delay_h is a hybrid ASSUMED value (DATA-19 T03 stays MISSING); season mapping PENDING TV5.",
+  "seasons": {
+    "dry": {
+      "road_transit_h": {
+        "KCN001": {
+          "family": "triangular",
+          "low_h": 1.5,
+          "mode_h": 2.5,
+          "high_h": 6,
+          "status": "synthetic",
+          "source_ref": "DATA19-T01.road_transit_h.KCN001",
+          "reason": "DATA-19 synthetic distribution (SYNTHETIC_ONLY); research-only."
+        },
+        "KCN002": {
+          "family": "triangular",
+          "low_h": 1.5,
+          "mode_h": 2.5,
+          "high_h": 6,
+          "status": "synthetic",
+          "source_ref": "DATA19-T01.road_transit_h.KCN002",
+          "reason": "DATA-19 synthetic distribution (SYNTHETIC_ONLY); research-only."
+        },
+        "KCN003": {
+          "family": "triangular",
+          "low_h": 1.5,
+          "mode_h": 2.5,
+          "high_h": 6,
+          "status": "synthetic",
+          "source_ref": "DATA19-T01.road_transit_h.KCN003",
+          "reason": "DATA-19 synthetic distribution (SYNTHETIC_ONLY); research-only."
+        },
+        "KCN004": {
+          "family": "triangular",
+          "low_h": 1.5,
+          "mode_h": 2.5,
+          "high_h": 6,
+          "status": "synthetic",
+          "source_ref": "DATA19-T01.road_transit_h.KCN004",
+          "reason": "DATA-19 synthetic distribution (SYNTHETIC_ONLY); research-only."
+        },
+        "KCN005": {
+          "family": "triangular",
+          "low_h": 1.5,
+          "mode_h": 2.5,
+          "high_h": 6,
+          "status": "synthetic",
+          "source_ref": "DATA19-T01.road_transit_h.KCN005",
+          "reason": "DATA-19 synthetic distribution (SYNTHETIC_ONLY); research-only."
+        },
+        "KCN006": {
+          "family": "triangular",
+          "low_h": 1.5,
+          "mode_h": 2.5,
+          "high_h": 6,
+          "status": "synthetic",
+          "source_ref": "DATA19-T01.road_transit_h.KCN006",
+          "reason": "DATA-19 synthetic distribution (SYNTHETIC_ONLY); research-only."
+        },
+        "KCN007": {
+          "family": "triangular",
+          "low_h": 1.5,
+          "mode_h": 2.5,
+          "high_h": 6,
+          "status": "synthetic",
+          "source_ref": "DATA19-T01.road_transit_h.KCN007",
+          "reason": "DATA-19 synthetic distribution (SYNTHETIC_ONLY); research-only."
+        },
+        "KCN008": {
+          "family": "triangular",
+          "low_h": 1.5,
+          "mode_h": 2.5,
+          "high_h": 6,
+          "status": "synthetic",
+          "source_ref": "DATA19-T01.road_transit_h.KCN008",
+          "reason": "DATA-19 synthetic distribution (SYNTHETIC_ONLY); research-only."
+        }
+      },
+      "icd_processing_h": {
+        "ICD001": {
+          "family": "triangular",
+          "low_h": 0.5,
+          "mode_h": 1,
+          "high_h": 2,
+          "status": "synthetic",
+          "source_ref": "DATA19-T02.icd_processing_h.ICD001",
+          "reason": "DATA-19 synthetic distribution (SYNTHETIC_ONLY); research-only."
+        }
+      },
+      "barge_departure_delay_h": {
+        "*": {
+          "family": "triangular",
+          "low_h": 0,
+          "mode_h": 1,
+          "high_h": 6,
+          "status": "synthetic",
+          "source_ref": "hybrid_config BARGE_DEPARTURE_DELAY_H.dry (ASSUMED)",
+          "reason": "Hybrid ASSUMED; no source. DATA-19 T03 MISSING and unchanged."
+        }
+      },
+      "barge_transit_h": {
+        "*": {
+          "family": "triangular",
+          "low_h": 10,
+          "mode_h": 14,
+          "high_h": 20,
+          "status": "synthetic",
+          "source_ref": "DATA19-T04.barge_transit_h.*",
+          "reason": "DATA-19 synthetic distribution (SYNTHETIC_ONLY); research-only."
+        }
+      },
+      "terminal_wait_h": {
+        "PORT001": {
+          "family": "triangular",
+          "low_h": 2,
+          "mode_h": 5,
+          "high_h": 12,
+          "status": "synthetic",
+          "source_ref": "DATA19-T05.terminal_wait_h.PORT001",
+          "reason": "DATA-19 synthetic distribution (SYNTHETIC_ONLY); research-only."
+        }
+      }
+    }
+  }
+}
