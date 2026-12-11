@@ -1,186 +1,84 @@
 # Red River BargeLink
 
-Hệ thống tối ưu phân bổ container xuất khẩu giữa xe tải và sà lan trên tuyến Bắc Ninh – Hải Phòng, đồ án Smart Logistics của nhóm 6 thành viên trong 8 tuần.
+Đồ án Smart Logistics hỗ trợ điều phối viên forwarder lập kế hoạch tuần cho container xuất khẩu từ KCN Bắc Ninh đến cảng Hải Phòng/Lạch Huyện: lô nào đi xe tải trực tiếp, lô nào đi xe tải đến ICD Quế Võ rồi ghép chuyến sà lan.
 
-**🚧 Tuần 1 – đang dựng nền tảng (Foundation)**
+Kế hoạch cân đối chi phí cửa-đến-cửa, nguy cơ không kịp cut-off tàu biển và phát thải CO₂e, trong giới hạn lịch chuyến và sức chở. Không áp ngưỡng container cố định: F4 tính hòa vốn để tham khảo; F5 tự phân bổ cả tuần từ chi phí và ràng buộc, không yêu cầu đạt n* trước khi giải. Không cam kết trước mức tiết kiệm.
 
-## Bài toán
+## Bài toán và phạm vi
 
-- Khoảng 98% container qua cảng Hải Phòng đi xe tải.
-- Cước sà lan rẻ hơn 25–35%, nhưng cửa-đến-cửa chỉ tiết kiệm 15–18% do thêm hai lần nâng hạ và xe hai đầu.
-- Sà lan có thể chờ 12–20 giờ tại cảng.
-- Cần gom đủ hàng nhiều doanh nghiệp và vẫn kịp cut-off tàu biển.
+- **F4 — hòa vốn:** so kinh tế một lô giữa xe tải trực tiếp và phương án kết hợp sà lan. Ngưỡng phụ thuộc phí, cơ cấu container, sức chở và số chuyến; không mặc định 20 container.
+- **F5 — phân bổ:** tối ưu đồng thời các lô và chuyến trong tuần bằng MILP. Gom hàng phải đáp ứng lịch, cảng đích và cut-off; có thể chọn xe tải khi phù hợp.
+- **F6–F7:** trình bày phương án và so sánh với toàn bộ xe tải/luật kinh nghiệm trên cùng dữ liệu.
+- **F3/F10:** OCR đề xuất trường EIR, người dùng xác nhận; timestamp hợp lệ phục vụ thống kê thời gian. Phiếu synthetic không phải quan trắc thực tế.
 
-Các số liệu trên lấy từ bối cảnh đề bài, được mô tả là nguồn công bố/thứ cấp; TV2 cần tìm nguồn và kiểm chứng trước khi dùng làm bằng chứng. Đây không phải kết quả đo của dự án.
+Chỉ xét container khô 20/40 ft, chiều xuất khẩu và kịch bản mùa khô/mùa lũ. Không gồm GPS/IoT trực tiếp, hàng lạnh/rời, đường sắt, ePort hoặc tự huấn luyện OCR. F1–F7 là P0; F8–F13 là P1 sau P0; F14 tùy chọn, F15 ngoài phạm vi. Đặc tả đầy đủ ở [BA](docs/ba/BA-TV4.md).
 
-## Hệ thống làm gì
+## Hiện trạng
 
-1. Điều phối viên forwarder nhập danh sách lô hàng theo tuần; số hóa EIR và xác nhận trường OCR.
-2. Tính chi phí cửa-đến-cửa, xác suất lỡ tàu và CO₂e.
-3. Chọn xe tải hoặc ghép lô vào chuyến sà lan.
-4. Validator độc lập kiểm tra ràng buộc trước khi hiển thị bản đồ, bảng, Gantt và so sánh.
-5. Xuất kế hoạch/báo cáo; EIR đã xác nhận bổ sung dữ liệu thời gian cho mô phỏng.
+Đối chiếu mã nguồn tại `60902e9`, ngày 11/12/2026; có code hoặc test không đồng nghĩa đã nghiệm thu.
 
-Đây là luồng mục tiêu. Foundation hiện chỉ triển khai health, TEU và kiểm tra check digit ISO 6346. Người dùng chính là điều phối viên forwarder; các vai trò khác gồm ICD/sà lan, quản trị và cán bộ quản lý what-if.
-
-## Phạm vi
-
-Container khô 20/40 ft, chiều xuất khẩu KCN → cảng; 5–8 cụm KCN Bắc Ninh, ICD Quế Võ, cảng Hải Phòng và Lạch Huyện; kế hoạch tuần, mùa khô/mùa lũ.
-Ngoài phạm vi: GPS/IoT/theo dõi trực tiếp, đường sắt, hàng lạnh/rời, ePort, tự huấn luyện OCR.
-
-## Chức năng dự kiến
-
-| Mã | Chức năng | Mức |
+| Phần | Đã có | Giới hạn |
 |---|---|---|
-| F1 | Quản lý danh mục: KCN, ICD, cảng, tuyến, nhà xe, chuyến sà lan, biểu phí, tham số (có nguồn, ngày hiệu lực) | P0 – Bắt buộc |
-| F2 | Nhập lô hàng tuần bằng form hoặc Excel mẫu | P0 |
-| F3 | Số hóa phiếu EIR: upload ảnh/PDF → OCR → hiển thị song song → người dùng xác nhận/sửa → lưu | P0 |
-| F4 | Tính hòa vốn nhanh một lô (xe thẳng vs sà lan) | P0 |
-| F5 | Lập kế hoạch tuần: ưu tiên rẻ nhất / cân bằng / xanh nhất + mức rủi ro β | P0 |
-| F6 | Kết quả: bản đồ tuyến, bảng phân bổ, Gantt sà lan, xác suất lỡ tàu từng lô | P0 |
-| F7 | So sánh với "toàn bộ đi xe tải" và "luật kinh nghiệm" | P0 |
-| F8 | Khóa lô và chạy lại | P1 – Nên có |
-| F9 | Chia chi phí chuyến sà lan theo TEU | P1 |
-| F10 | Thống kê thời gian vận chuyển từ EIR | P1 |
-| F11 | Dashboard CO₂e, kgCO₂e/TEU, đường chi phí – CO₂e | P1 |
-| F12 | What-if (giá dầu, cước, phí, tần suất sà lan) | P1 |
-| F13 | Xuất kế hoạch/báo cáo Excel, PDF | P1 |
-| F14 | Phân quyền | Có thể có |
-| F15 | Kết nối ePort | Ngoài phạm vi |
+| Backend/Frontend | CRUD danh mục/lô, import Excel, đọc kế hoạch và phân bổ | Chưa có `POST /api/v1/plans` cho workflow tạo kế hoạch vận hành |
+| F4/F5 | Python core/API, NestJS adapters và panel demo local; F5 v2 có ba mode | F4 demo dùng fixture; F5 HTTP chỉ nhận BASE đã ghim hash; demo không lưu kế hoạch |
+| OCR/EIR | Python extract/validate/travel-times; workflow NestJS local lưu và confirm/reject | Chưa là workflow browser/production hoàn chỉnh; dữ liệu đánh giá là synthetic |
+| F7/P1 | Có yêu cầu, UI và một số phần tính toán | Chưa có F7 baseline/API đầy đủ trên main; what-if chưa chạy; chưa nghiệm thu toàn bộ P0/P1 |
+| Dữ liệu | Nguồn nghiên cứu, provenance, Source Lock và Hybrid | Chưa logistics-ready; Hybrid chưa được API F5 tiếp nhận |
+
+Đã có [bằng chứng HTTP](services/optimizer/TV1_LIVE_INTEGRATION.md) và [browser demo](docs/evidence/optimizer-live-browser/README.md) trên dữ liệu nghiên cứu. Đây là kết quả theo phạm vi được ghi trong từng báo cáo, không phải UAT toàn hệ thống.
 
 ## Kiến trúc
 
 ```mermaid
 flowchart LR
   UI[React / Vite] -->|REST /api/v1| API[NestJS]
-  API -->|Prisma / SQL tham số| DB[(PostgreSQL 16 / PostGIS)]
-  API -->|HTTP nội bộ| OPT[Python Optimizer / FastAPI]
-  API -->|HTTP nội bộ| OCR[Python OCR / FastAPI]
+  API --> DB[(PostgreSQL 16 / PostGIS / Prisma)]
+  API -->|HTTP nội bộ| OPT[Python Optimizer]
+  API -->|HTTP nội bộ| OCR[Python OCR]
 ```
 
-| Thành phần | Công nghệ |
-|---|---|
-| Backend chính | Node 24 LTS, NestJS 11, TypeScript strict, Swagger, Jest |
-| Dữ liệu | PostgreSQL 16, PostGIS 3.4, Prisma 7.10.0 |
-| Frontend | React, TypeScript, Vite, ESLint |
-| Optimizer | Python 3.11, OR-Tools, PuLP, NumPy, pandas |
-| OCR | Python 3.11, pdfplumber; extra OCR: PaddleOCR/PaddlePaddle/VietOCR/OpenCV |
-| Hạ tầng | Docker Compose, GitHub Actions |
+Frontend chỉ gọi NestJS. Python không truy cập DB; FastAPI chỉ là adapter nội bộ. Không thêm broker hoặc Kubernetes.
 
-Frontend chỉ gọi NestJS. FastAPI là adapter nội bộ cho Python. Không message broker/Kubernetes.
+## Bắt đầu
 
-## Cấu trúc repo
+Node theo [.nvmrc](.nvmrc), npm, Python 3.11 cho optimizer, Docker cho PostgreSQL/PostGIS. Mỗi app có lockfile riêng.
 
-```text
-red-river-bargelink/             # repo tại E:\DATTSM, không thêm thư mục lồng
-├── apps/
-│   ├── backend/                # TV5
-│   │   ├── src/  prisma/  test/
-│   │   └── Dockerfile
-│   └── frontend/               # TV6
-│       ├── src/api/
-│       └── Dockerfile
-├── services/
-│   ├── optimizer/              # TV1: src/, tests/, pyproject.toml
-│   └── ocr/                    # TV3: src/, tests/, pyproject.toml
-├── data/                       # TV2
-│   ├── raw/
-│   ├── processed/
-│   ├── scenarios/
-│   └── samples/
-├── docs/                       # TV1 kiến trúc; TV4 requirements/UAT
-│   ├── api/
-│   ├── model/
-│   ├── requirements/
-│   ├── uat/
-│   └── adr/
-├── infra/db/init/              # TV5
-├── tests/                      # TV4 + TV5
-├── .github/                    # TV1
-│   ├── workflows/
-│   └── ISSUE_TEMPLATE/
-├── docker-compose.yml          # TV5
-├── .env.example
-├── CONTRIBUTING.md
-└── README.md
-```
-
-## Yêu cầu môi trường
-
-Node 24 LTS (`.nvmrc`: 24.15.0), npm, Python 3.11, Docker Desktop chạy Linux containers, Git. Mỗi app có lockfile riêng; không npm workspace.
-
-## Cài đặt nhanh
-
-Quy trình dưới đây đã chạy thành công trên Windows PowerShell với Docker Desktop Linux engine. Từ repo root:
+Chạy stack phát triển bằng PowerShell từ repo root; chỉ copy `.env` khi chưa có để giữ cấu hình hiện tại:
 
 ```powershell
-Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 docker compose up -d db
 Push-Location apps/backend
-Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 npm ci
-npm run prisma:migrate -- --name enable_postgis
+npx prisma migrate deploy
 Pop-Location
 docker compose up --build -d
 Invoke-RestMethod http://localhost:3000/api/v1/health
 ```
 
-Kết quả kiểm chứng: `{"status":"ok","db":"up","optimizer":"up","ocr":"up"}`; xem [bảng kiểm tra và giới hạn](docs/verification.md).
-TODO kiểm chứng trên macOS/Linux: thay `Copy-Item` bằng `cp`, `Push-Location`/`Pop-Location` bằng `cd apps/backend`/`cd ../..`, `Invoke-RestMethod` bằng `curl`. Giá trị `change_me` chỉ dùng phát triển cục bộ; không commit `.env`. Các lệnh chạy từng phần và venv có trong [CONTRIBUTING](CONTRIBUTING.md).
+Migration áp dụng các file đã có; container không tự migrate. Compose mặc định không bật demo optimizer hoặc workflow EIR local. Health dependency `up` không chứng minh tính năng nghiệp vụ đã chạy.
 
-## URL và port khi chạy
+| Thành phần | Địa chỉ mặc định |
+|---|---|
+| Frontend | `http://localhost:5173` |
+| API / Swagger | `http://localhost:3000/api/v1` / `http://localhost:3000/api/docs` |
+| PostgreSQL host | `localhost:5433` |
+| Python services | Không publish trong Compose; local dev dùng loopback |
 
-| Thành phần | URL / port host | Ghi chú |
-|---|---|---|
-| Frontend | http://localhost:5173 | Compose nginx; local Vite cùng port |
-| Health API | http://localhost:3000/api/v1/health | HTTP 200 kể cả `degraded` |
-| Swagger | http://localhost:3000/api/docs | OpenAPI |
-| PostgreSQL | localhost:5433 | Container 5432 |
-| Optimizer / OCR | Không publish | Container 8000; local dev 8001 / 8002 |
+## Dữ liệu nghiên cứu
 
-`status=ok` khi cả ba dependency up, còn lại `degraded`; `db`, `optimizer`, `ocr` là `up|down`. Vite nhận API URL lúc build. Port trên là mặc định, chỉnh bằng env.
+BASE synthetic dùng kiểm thử; Hybrid là dataset bán giả lập; ALL_ROAD/GREEDY là phương án baseline thuật toán. Ba khái niệm này khác nhau. Nguồn công bố, giá trị suy ra, giả định và dữ liệu sinh phải có nhãn riêng; không coi Hybrid là đơn hàng/lịch/giá vận hành đã xác minh. TEU khác số container; thời gian lưu UTC, hiển thị Asia/Ho_Chi_Minh.
 
-## Đóng góp
+Xem [mục lục dữ liệu hiện hành](docs/data/README.md) và [quy tắc dữ liệu](data/README.md). Không sửa dữ liệu thiếu, hash hoặc cờ phê duyệt để ép hệ thống nhận input.
 
-Branch riêng → PR → ít nhất một reviewer khác tác giả → CI xanh → squash merge. Không push trực tiếp main sau bootstrap. Xem [CONTRIBUTING](CONTRIBUTING.md).
+## Tài liệu và trách nhiệm
 
-## Lộ trình
+- [Backend TV5](apps/backend/README.md), [Frontend TV6](apps/frontend/README.md).
+- [Optimizer TV1](services/optimizer/README.md), [OCR TV3](services/ocr/README.md).
+- [BA/Requirements TV4](docs/requirements/README.md), [UAT](docs/uat/README.md), [kiểm thử](tests/README.md), [notebook nghiên cứu](notebooks/README.md).
+- [Demo local F4/F5](docs/optimizer-research-demo.md), [kiến trúc](docs/architecture.md), [đóng góp](CONTRIBUTING.md), [quy định repo](AGENTS.md).
 
-| Tuần | Gate | Trạng thái |
-|---|---|---|
-| W1 | Data feasibility | Đang dựng nền tảng; feasibility chờ TV2 xác nhận |
-| W2 | Foundation | TODO |
-| W3 | Core validity | TODO |
-| W4 | End-to-end MVP | TODO |
-| W5 | Core freeze, engine v1.0 tag | TODO |
-| W6 | Experiments: 30 tuần kịch bản | TODO |
-| W7 | Quality | TODO |
-| W8 | Handover | TODO |
+TV1 phụ trách optimizer/kiến trúc; TV2 dữ liệu; TV3 OCR; TV4 BA/UAT; TV5 Backend/DB; TV6 Frontend. Một người đảm nhận TV1 và TV2. Làm trên nhánh riêng, PR có reviewer và CI; không push thẳng main.
 
-## Nhóm
-
-| TV | Vai trò | Sở hữu |
-|---|---|---|
-| TV1 | Trưởng nhóm, Repo Owner, Technical Lead | Kiến trúc, repo, CI, `services/optimizer` |
-| TV2 | Data & Logistics Research | `data/` |
-| TV3 | OCR / Document AI | `services/ocr` |
-| TV4 | BA / Project Coordinator / QA-UAT | `docs/requirements`, `docs/uat`, backlog |
-| TV5 | NestJS Backend / Prisma-PostGIS / DevOps | `apps/backend`, `docker-compose.yml` |
-| TV6 | Frontend / UI-UX | `apps/frontend` |
-
-## Dữ liệu và giới hạn
-
-Mỗi tham số có nguồn, ngày lấy/ngày hiệu lực, đơn vị, nhãn `real|estimated|synthetic`. EIR mô phỏng phải ghi `synthetic`; không commit dữ liệu cá nhân/biển số xe. TEU, VND, giờ, km, kgCO₂e; lưu thời gian UTC, hiển thị Asia/Ho_Chi_Minh.
-Kết quả chỉ có giá trị trong bộ giả định công bố. CO₂e dự kiến ước tính theo GLEC v3.0 / ISO 14083, không phải số đo và chưa được triển khai. Không cam kết trước mức tiết kiệm. Xem [quy tắc dữ liệu](data/README.md).
-
-## Tài liệu
-
-- [BA TV4 hợp nhất — SRS, Use Case, workflow, UI, UAT và RTM](docs/ba/BA-TV4.md) · [Sơ đồ UML chỉnh sửa được (4 trang)](docs/ba/diagrams/use-cases.drawio)
-- [Kiến trúc](docs/architecture.md), [Database Design v1](docs/database/database-design.md), [ADR 0001](docs/adr/0001-nestjs-backend.md)
-- [Optimizer contract](docs/api/optimizer-contract.md), [OCR contract](docs/api/ocr-contract.md)
-- [MILP draft](docs/model/milp-spec.md), [tiêu chí nghiệm thu](docs/uat/README.md)
-- [Labels](docs/labels.md), [kiểm tra thực tế](docs/verification.md)
-
-## Giấy phép
-
-Private – phục vụ mục đích học tập, chưa cấp phép sử dụng lại.
+Repo private, phục vụ học tập; chưa cấp phép sử dụng lại.

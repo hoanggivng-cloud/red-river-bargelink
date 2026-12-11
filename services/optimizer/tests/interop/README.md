@@ -12,16 +12,16 @@ contract `planning-optimizer-http.v1`.
 | Thành phần | Cách có |
 |---|---|
 | Python 3.11 + gói optimizer | `cd services/optimizer && python -m pip install -e ".[dev]"` |
-| Node.js ≥ 20 (`.nvmrc`) | cài Node |
+| Node theo `.nvmrc` ở repo root | cài đúng phiên bản dự án |
 | Phụ thuộc Backend (cung cấp `tsx`) | `cd apps/backend && npm ci --ignore-scripts` |
 
 ## Chạy
 
 ```bash
 cd services/optimizer
-pytest                                   # mặc định: interop bị DESELECT (addopts -m "not interop")
-pytest -m interop -v                     # chạy bộ interop; thiếu Node/deps => SKIP có lý do
-F5_INTEROP_REQUIRED=1 pytest -m interop  # thiếu Node/deps => FAIL (CI dùng chế độ này)
+pytest                                                # mặc định bỏ interop/perf
+pytest -o addopts='' -m interop -v                     # thiếu Node/deps => SKIP có lý do
+F5_INTEROP_REQUIRED=1 pytest -o addopts='' -m interop  # thiếu Node/deps => FAIL
 ```
 
 `.github/workflows/optimizer-interop.yml` là workflow riêng (không sửa `ci.yml`) chạy
@@ -50,5 +50,7 @@ node_modules/.bin/tsx --tsconfig tsconfig.json ../../services/optimizer/tests/in
 | 10 | Thiếu gói research (image sai) | 503 một lần, không retry, solver không chạy (fail closed) |
 
 Giả lập chỉ dùng cho 04, 05, 06, 10 (thay `solve_plan`); 01–03, 07–09 dùng SCIP thật.
-**Giới hạn:** INFEASIBLE thật qua HTTP chưa chứng minh được vì service pin BASE; mục 04
-chỉ chứng minh ánh xạ trạng thái. Mỗi test overload ~2–5 s.
+**Giới hạn của suite v1:** mục 04 chỉ chứng minh ánh xạ INFEASIBLE giả lập. Không suy ra
+suite này đã chứng minh vô nghiệm thật. F5 v2 có bằng chứng riêng về balanced ε=0
+trong [báo cáo tích hợp](../../TV1_LIVE_INTEGRATION.md). Các kết quả quan sát ở bảng là
+bằng chứng của phiên chạy được ghi trong tài liệu, không phải lần chạy README hiện tại.

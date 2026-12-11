@@ -81,6 +81,7 @@ Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm rà
 | 22/11/2026 | KCN005 chọn 21.209353, 105.963097 làm REFERENCE_ACCESS_POINT chỉ cho Yên Phong II-C (Viglacera), không đại diện mọi phân khu; giữ PENDING/logistics_ready=false, chỉ ghi hồ sơ/registry đề xuất, baseline và routing giữ nguyên |
 | 22/11/2026 | KCN006 chọn 21.119255, 105.999263 làm REFERENCE_ACCESS_POINT nghiên cứu gần đường lớn; giữ PENDING/logistics_ready=false, không xác nhận quyền xe container; chỉ ghi hồ sơ/registry đề xuất, baseline và routing giữ nguyên |
 | 22/11/2026 | Chốt KCN007 21.101399/105.988489 và KCN008 21.130999/106.098371; duyệt 12 điểm cho nghiên cứu trong identity-routing-v1-2026-11-22, dùng RESEARCH_APPROVED riêng và giữ PENDING/logistics_ready=false; cho phép tính 16 tuyến mới bằng graph OSM hiện có, giữ baseline/F4/F5/stash |
+| 11/12/2026 | Người dùng thống nhất không áp ngưỡng container cứng: F4 tính hòa vốn theo chi phí/đơn vị/số chuyến; F5 phân bổ theo mục tiêu và ràng buộc hiện có, không dùng n* để chặn chuyến. Chỉ đồng bộ BA/README, không đổi core/contract/dữ liệu hoặc phê duyệt vận hành |
 | (chờ chốt) | Phạm vi KCN: Bắc Ninh cũ (trước sáp nhập Bắc Giang), đề xuất 7 cụm: Quế Võ, Yên Phong, VSIP Bắc Ninh, Tiên Sơn, Đại Đồng–Hoàn Sơn, Thuận Thành, Gia Bình |
 
 ## 9. Câu hỏi còn mở
