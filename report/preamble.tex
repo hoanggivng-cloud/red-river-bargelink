@@ -1,0 +1,105 @@
+% preamble.tex – cấu hình chung cho báo cáo (biên dịch bằng XeLaTeX + biber)
+% Được nạp bởi main.tex ngay sau \documentclass.
+
+% ===================== Cờ bản nháp =====================
+\newif\ifdraft
+\draftfalse % main.tex đặt \drafttrue khi cần
+
+% ===================== Cỡ chữ 13pt =====================
+% extreport không hỗ trợ 13pt; scrextend tính lại toàn bộ thang cỡ chữ từ 13pt.
+\usepackage{scrextend}
+\changefontsizes{13pt}
+
+% ===================== Font & ngôn ngữ =====================
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+% Muốn dùng Times New Roman (đã cài trên máy) thì thay dòng trên bằng:
+% \setmainfont{Times New Roman}
+
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\usepackage{csquotes}
+\DeclareQuoteAlias{english}{vietnamese} % csquotes không có kiểu tiếng Việt; dùng ngoặc “ ” như tiếng Anh
+
+% ===================== Trang & đoạn =====================
+\usepackage[a4paper,left=3cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing % giãn dòng 1,5
+\usepackage{indentfirst}
+\setlength{\parindent}{1cm}
+
+% ===================== Tiêu đề chương =====================
+\usepackage{titlesec}
+% Chương có số: "CHƯƠNG n" rồi tên chương viết hoa, căn giữa, in đậm.
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\large\centering}
+  {CHƯƠNG \thechapter}
+  {0.5em}
+  {\MakeUppercase}
+% Chương không số (Mục lục, Tóm tắt, Tài liệu tham khảo...): căn giữa, in đậm, viết hoa.
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont\bfseries\large\centering}
+  {}
+  {0pt}
+  {\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{1.5em}
+
+% ===================== Toán, hình, bảng =====================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{enumitem} % nhãn danh sách tùy chỉnh (MT1., MT2. ở Chương 1)
+\usepackage[table]{xcolor}
+\usepackage[labelsep=period]{caption}
+\usepackage{siunitx}
+\sisetup{
+  output-decimal-marker = {,},
+  group-separator = {.},
+  group-minimum-digits = 4
+}
+
+% ===================== Tài liệu tham khảo =====================
+% Trích dẫn dạng số [1], [2–4] theo thứ tự xuất hiện (numeric-comp, sorting=none).
+% defernumbers=true: số được gán khi in danh mục, nên danh mục lọc (nguồn chưa xác minh) giữ đúng số.
+\usepackage[
+  backend=biber,
+  style=numeric-comp,
+  sorting=none,
+  defernumbers=true,
+  maxbibnames=6,
+  minbibnames=3,
+  urldate=long
+]{biblatex}
+\addbibresource{references/refs.bib}
+% biblatex chưa có mẫu trình bày cho @standard (iso14083) -> dùng mẫu của @manual.
+\DeclareBibliographyAlias{standard}{manual}
+% Chuỗi tiếng Việt (và, và cộng sự, truy cập, tr., ngày tháng): xem vietnamese.lbx.
+
+% ===================== Macro dự án =====================
+% Ghi chú việc cần làm: chữ đỏ, chỉ hiện khi bật nháp.
+\newcommand{\todo}[1]{\ifdraft\textcolor{red}{[TODO: #1]}\fi}
+% Số liệu chưa xác minh nguồn: tô nền cam khi nháp, in bình thường khi tắt nháp.
+\newcommand{\chuaxacminh}[1]{\ifdraft\colorbox{orange!40}{#1}\else #1\fi}
+% Số liệu giả lập: in kèm chỉ số trên "(gl)".
+\newcommand{\gialap}[1]{#1\textsuperscript{(gl)}}
+% CO2e trong văn bản.
+\newcommand{\COe}{CO\textsubscript{2}e}
+
+% Ký hiệu mô hình (dùng được cả trong và ngoài môi trường toán).
+% Lưu ý: docs/model/milp-spec.md và BA dùng c^R (xe tải) và c^B_{lj} (sà lan theo lô–chuyến);
+% \cT giữ theo spec báo cáo, nhóm chốt một bộ ký hiệu rồi dùng thống nhất.
+% \Cmiss, \Tswitch, \qn: mô hình hiện tại KHÔNG dùng (BA §10.2), chỉ dùng khi trình bày lý thuyết/hướng mở rộng.
+\newcommand{\cR}[1][]{\ensuremath{c^{R}_{#1}}}
+\newcommand{\cT}[1][]{\ensuremath{c^{T}_{#1}}}
+\newcommand{\cB}[1][]{\ensuremath{c^{B}_{#1}}}
+\newcommand{\Cmiss}[1][]{\ensuremath{C^{\mathrm{miss}}_{#1}}}
+\newcommand{\Tswitch}{\ensuremath{T_{\mathrm{switch}}}}
+\newcommand{\qn}{\ensuremath{q_{95}}}
+
+% ===================== Liên kết (nạp sau cùng) =====================
+\usepackage[hidelinks]{hyperref}

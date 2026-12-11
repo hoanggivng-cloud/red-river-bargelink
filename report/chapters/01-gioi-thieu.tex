@@ -1,0 +1,129 @@
+% Chương 1 – Giới thiệu (BẢN NHÁP, 12/12/2026)
+% Nguồn và giá trị chọn cho số liệu mâu thuẫn: sources/nguon-chuong-1.md.
+% Quy tắc: mọi số liệu có \parencite trong câu; số từ nguồn thu-cap bọc \chuaxacminh{...}.
+%
+% RANH GIỚI VỚI CHƯƠNG 2 (tránh trùng lặp):
+%   - Chương 1 nói VẤN ĐỀ và ĐỀ TÀI LÀM GÌ: số liệu thực trạng, bài toán nghiệp vụ,
+%     mục tiêu, phạm vi, tóm tắt cách làm. KHÔNG giải thích lý thuyết, KHÔNG điểm bài báo.
+%   - Số liệu thực trạng chỉ xuất hiện ở 1.1–1.2; Chương 2 chỉ điểm các NGHIÊN CỨU đã có.
+%   - 1.6 chỉ liệt kê các bước; khung lý thuyết chi tiết nằm ở mục Khung nghiên cứu.
+%   - 1.7 chỉ nêu đóng góp; bằng chứng so sánh nằm ở bảng khoảng trống của Chương 2.
+% Căn cứ nội bộ: Báo cáo BA v0.3 (đề xuất, chờ nhóm chốt), docs/ba/BA-TV4.md (0.4-review), AGENTS.md.
+
+\chapter{Giới thiệu}
+\label{ch:gioi-thieu}
+
+\section{Bối cảnh}
+\label{sec:boi-canh}
+
+Logistics là một khâu có ảnh hưởng trực tiếp tới giá thành và sức cạnh tranh của hàng xuất khẩu Việt Nam. Theo Báo cáo Logistics Việt Nam 2025, chi phí logistics của nền kinh tế được ước tính ở mức tương đương \chuaxacminh{16--17\%} GDP, trong khi Chỉ số hiệu quả logistics (LPI) năm 2023 của Việt Nam đạt \chuaxacminh{3,3 điểm}, xếp thứ \chuaxacminh{43/139} nền kinh tế \parencite{tcct_chiphi_logistics}. Đây là ước tính ở cấp toàn nền kinh tế, không phản ánh tỷ lệ chi phí của từng ngành hàng hay từng doanh nghiệp.
+
+Ở cấp chính sách, Chiến lược phát triển dịch vụ logistics Việt Nam thời kỳ 2025--2035 được phê duyệt bằng Quyết định số 2229/QĐ-TTg đặt mục tiêu đến năm 2035 đưa chi phí logistics xuống tương đương 12--15\% GDP và đưa Việt Nam vào nhóm 40 quốc gia, vùng lãnh thổ dẫn đầu về LPI; tầm nhìn đến năm 2050 là 10--12\% GDP và nhóm 30 dẫn đầu \parencite{qd2229_2025}. Bên cạnh mục tiêu chi phí, Chiến lược còn gắn sự phát triển của ngành với yêu cầu giảm phát thải và chuyển dần sang năng lượng xanh \parencite{qd2229_2025}. Trước đó, Quyết định số 876/QĐ-TTg ban hành năm 2022 đã đặt mục tiêu đưa phát thải khí nhà kính ròng của ngành giao thông vận tải về bằng 0 vào năm 2050 \parencite{qd876_2022}.
+\todo{QĐ 876/QĐ-TTg mới đọc qua bản dịch tiếng Anh; mở văn bản tiếng Việt và kiểm dự thảo thay thế trước khi giữ câu này.}
+
+Ở cấp vùng, cảng biển Hải Phòng là cửa ngõ xuất khẩu chính của các tỉnh phía Bắc. Năm 2025, khu vực cảng biển Hải Phòng thông qua hơn 115,6 triệu tấn hàng hóa, tăng 8,7\%, trong đó hàng container đạt 8,35 triệu TEU, tăng 13\% so với năm 2024; mục tiêu năm 2026 là 9,1 triệu TEU \parencite{cangvuhp2026}. Trong Chỉ số hiệu quả cảng container (CPPI) 2025, cảng Hải Phòng xếp hạng 13 \parencite{baochinhphu_cppi2026}. Sản lượng container thông qua cảng được dự báo có thể đạt từ 13 đến hơn 15,6 triệu TEU vào năm 2030 \parencite{nhandan2026}, cho thấy nhu cầu vận chuyển hàng từ vùng hậu phương ra cảng sẽ còn tăng.
+
+Bắc Ninh là một trong những nguồn hàng lớn nhất của hành lang này. Năm 2025, kim ngạch xuất khẩu của tỉnh đạt \chuaxacminh{93,27 tỷ USD}, chiếm \chuaxacminh{19,6\%} tổng kim ngạch xuất khẩu cả nước và đứng đầu các địa phương \parencite{bacninh_xk2025}. Trong 9 tháng năm 2026, xuất khẩu của tỉnh ước đạt khoảng 87,5 tỷ USD, tăng 39,54\% so với cùng kỳ, với mục tiêu cả năm là 110 tỷ USD \parencite{vietnamplus_bacninh2026}. Cần lưu ý rằng các số liệu này là của tỉnh Bắc Ninh theo địa giới hành chính sau sắp xếp, trong khi đề tài chỉ xét các khu công nghiệp thuộc Bắc Ninh cũ.
+\todo{Kiểm lại địa giới của số liệu xuất khẩu Bắc Ninh bằng nguồn chính thức (Cục Hải quan/Sở Công Thương).}
+
+Từ các khu công nghiệp Bắc Ninh tới cảng Hải Phòng, container xuất khẩu có thể đi thẳng bằng xe tải hoặc được đưa tới cảng cạn ICD Quế Võ rồi chuyển sang sà lan theo đường thủy nội địa. Sự kết hợp giữa một trung tâm sản xuất xuất khẩu lớn, một cảng cửa ngõ đang tăng sản lượng và các mục tiêu giảm chi phí, giảm phát thải ở cấp quốc gia khiến việc lựa chọn phương thức trên tuyến Bắc Ninh – Hải Phòng trở thành một vấn đề có ý nghĩa thực tiễn.
+
+\section{Vấn đề thực tiễn}
+\label{sec:van-de-thuc-tien}
+
+Cơ cấu vận tải hàng hóa của Việt Nam vẫn phụ thuộc nhiều vào đường bộ. Tính chung cả nước, khoảng 75\% hoạt động vận tải hàng hóa hiện dựa vào đường bộ \parencite{daibieunhandan_dpt2026}. Đối với riêng hàng container thông qua cảng Hải Phòng, mức phụ thuộc còn cao hơn: có tới 98\% lượng container vẫn được vận chuyển bằng đường bộ \parencite{nhandan2026}. Hai con số này có phạm vi khác nhau và không thể so sánh trực tiếp, nhưng cùng cho thấy đường thủy nội địa chưa được khai thác tương xứng.
+
+Năng lực hiện có của đường thủy trên hành lang này cũng còn hạn chế. Tuyến hành lang đường thủy số 1 Hải Phòng – Bắc Ninh mới đáp ứng khoảng 20 chuyến mỗi tuần, và phương tiện khai thác phần lớn có sức chở nhỏ hơn 120 TEU, do chiều cao thông thuyền dưới các cầu và điều kiện luồng còn hạn chế \parencite{nhandan2026}. Vì vậy, sức chở của từng chuyến sà lan là một ràng buộc thực tế mà kế hoạch vận chuyển phải tính tới.
+
+Đối với điều phối viên của doanh nghiệp giao nhận, lựa chọn giữa hai phương thức là một bài toán đánh đổi. Xe tải chạy thẳng từ khu công nghiệp tới cảng linh hoạt về thời gian khởi hành, nhưng chi phí và phát thải có thể cao. Sà lan có thể kinh tế hơn khi gom đủ hàng, song phương án này phát sinh thêm chặng xe tải tới ICD, chi phí nâng hạ, trung chuyển và phụ thuộc vào lịch chuyến. Các lô hàng trong cùng một tuần lại khác nhau về điểm đi, số lượng container, thời điểm sẵn sàng và hạn hạ bãi tàu biển (cut-off), nên một quy tắc chung như số container tối thiểu cho mỗi chuyến không phản ánh đầy đủ các điều kiện này.
+
+Rủi ro về thời gian làm bài toán phức tạp hơn. Hàng xuất khẩu, dù không gấp, vẫn phải hạ bãi trước cut-off của tàu biển; nếu chuyến sà lan chậm, lô hàng có thể lỡ cut-off và phát sinh chi phí đổi tàu, lưu bãi hoặc phạt hợp đồng. Do đó, so sánh chỉ dựa trên cước chặng chính là chưa đủ để ra quyết định.
+\todo{cần nguồn: số liệu về thời gian chờ/độ trễ thực tế của sà lan hoặc xe tải trên tuyến; hiện chưa có nguồn công khai trong registry.}
+
+Từ các phân tích trên, vấn đề nghiên cứu của đề tài là: trong một kế hoạch tuần, cần phân bổ từng lô container xuất khẩu từ các khu công nghiệp Bắc Ninh cho xe tải trực tiếp hay cho chuyến sà lan nào qua ICD Quế Võ để tổng chi phí kỳ vọng thấp nhất, có xét tới rủi ro lỡ cut-off và phát thải \COe{}.
+
+\section{Mục tiêu nghiên cứu}
+\label{sec:muc-tieu}
+
+\subsection{Mục tiêu tổng quát}
+\label{subsec:muc-tieu-tong-quat}
+
+Đề tài xây dựng một công cụ hỗ trợ điều phối viên lập kế hoạch tuần, xác định lô container xuất khẩu nào nên đi xe tải trực tiếp và lô nào nên đi chuyến sà lan nào, nhằm giảm tổng chi phí kỳ vọng, có cân nhắc phát thải \COe{} và vẫn đáp ứng hạn cut-off.
+
+\subsection{Mục tiêu cụ thể}
+\label{subsec:muc-tieu-cu-the}
+
+\begin{enumerate}[label=MT\arabic*., ref=\arabic*]
+  \item Xây dựng bộ dữ liệu nghiên cứu cho tuyến Bắc Ninh – Hải Phòng, gồm tuyến, biểu phí, lịch và sức chở sà lan, phân phối thời gian vận chuyển và hệ số phát thải, trong đó mỗi giá trị giữ nhãn nguồn hoặc nhãn giả lập.
+  \label{mt:du-lieu}
+  \item Ước lượng xác suất lỡ cut-off của từng cặp lô – phương án vận chuyển bằng mô phỏng Monte Carlo.
+  \label{mt:rui-ro}
+  \item Xây dựng mô hình quy hoạch tuyến tính nguyên hỗn hợp (MILP) gán mỗi lô cho xe tải hoặc đúng một chuyến sà lan, có quyết định mở chuyến, và kiểm tra kết quả bằng một bộ kiểm tra ràng buộc độc lập.
+  \label{mt:mo-hinh}
+  \item Đánh giá kế hoạch đề xuất so với các phương án tham chiếu trên cùng bộ dữ liệu, trước hết là phương án toàn bộ xe tải, theo chi phí kỳ vọng, khả năng kịp cut-off và phát thải \COe{}.
+  \label{mt:danh-gia}
+\end{enumerate}
+
+\todo{Mục tiêu viết theo BA v0.3 (bản đề xuất); đối chiếu lại khi nhóm chốt BA và tiêu chí nghiệm thu.}
+
+\section{Câu hỏi nghiên cứu}
+\label{sec:cau-hoi}
+
+\begin{description}
+  \item[RQ1] Cần phân bổ các lô container xuất khẩu giữa xe tải và sà lan như thế nào để tổng chi phí kỳ vọng nhỏ nhất?
+  \item[RQ2] Có thể đưa rủi ro lỡ cut-off vào mô hình phân bổ theo cách nào?
+  \item[RQ3] So với phương án toàn bộ xe tải, kế hoạch đề xuất khác biệt thế nào về chi phí và phát thải \COe{}?
+\end{description}
+
+RQ1 được trả lời thông qua mục tiêu MT\ref{mt:mo-hinh}; RQ2 gắn với MT\ref{mt:rui-ro} và cách đưa xác suất lỡ cut-off vào MT\ref{mt:mo-hinh}; RQ3 gắn với MT\ref{mt:danh-gia}. Mục tiêu MT\ref{mt:du-lieu} cung cấp đầu vào chung cho cả ba câu hỏi.
+
+\section{Đối tượng và phạm vi}
+\label{sec:pham-vi}
+
+Đối tượng nghiên cứu của đề tài là quyết định phân bổ các lô container xuất khẩu theo tuần giữa xe tải và sà lan, nhìn từ góc độ điều phối viên của doanh nghiệp giao nhận (forwarder/3PL) gom hàng cho nhiều chủ hàng tại các khu công nghiệp. Trong phiên bản tối thiểu (MVP), phương án sà lan mặc định là mua chỗ trên chuyến định kỳ với giá theo TEU; thuê nguyên chuyến được xem như một kịch bản để so sánh. Tọa độ các khu công nghiệp trong dữ liệu là điểm tham chiếu phục vụ nghiên cứu, chưa phải cổng ra vào được xác nhận. Phạm vi cụ thể được tóm tắt trong Bảng~\ref{tab:pham-vi-mvp}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Phạm vi MVP}
+  \label{tab:pham-vi-mvp}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Khía cạnh} & \textbf{Phạm vi} \\
+    \midrule
+    Loại hàng          & Container khô 20 ft và 40 ft, chiều xuất khẩu \\
+    Điểm xuất phát     & 8 KCN thuộc Bắc Ninh cũ, mã KCN001–KCN008 \\
+    Điểm trung chuyển  & ICD Tân Cảng Quế Võ \\
+    Cảng đích          & Hải Phòng/Lạch Huyện; dữ liệu nghiên cứu dùng điểm đại diện TC-HICT (Lạch Huyện) \\
+    Phương án          & Xe tải trực tiếp KCN $\rightarrow$ cảng; xe tải KCN $\rightarrow$ ICD $\rightarrow$ sà lan $\rightarrow$ cảng (mua chỗ hoặc thuê nguyên chuyến) \\
+    Kỳ kế hoạch        & 1 tuần; kịch bản mùa khô và mùa lũ \\
+    Ngoài phạm vi      & GPS/IoT và tối ưu lại theo thời gian thực; dự báo bằng AI/học máy; đặt chỗ tự động; kết nối ePort; đường sắt; hàng lạnh/rời \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\todo{Nhóm chốt: BA v0.3 ghi cảng đích MVP là TC-HICT; BA §3 (0.4-review) ghi phạm vi Hải Phòng/Lạch Huyện, TC-HICT chỉ là điểm dữ liệu nghiên cứu. Bảng đang theo BA 0.4.}
+
+\section{Phương pháp tiếp cận}
+\label{sec:phuong-phap}
+
+Trên thế giới, lập kế hoạch vận tải đa phương thức ở cấp tác nghiệp đã được tổng hợp thành một hướng nghiên cứu riêng \parencite{zhang2025synchromodal}, trong đó có các nghiên cứu phối hợp đồng thời lộ trình xe tải và container để cải thiện giờ khởi hành sà lan \parencite{larsen2025barge}. Kế thừa hướng tiếp cận đó, đề tài tổ chức quá trình giải bài toán thành một chuỗi các bước nối tiếp.
+
+Bước thứ nhất là xây dựng bộ dữ liệu nghiên cứu bán giả lập (Hybrid Dataset), ghép các nguồn công khai với giá trị suy ra và giá trị giả lập có ghi giả định; dữ liệu thiếu được để trống thay vì điền giá trị mặc định. Bước thứ hai dùng mô phỏng Monte Carlo để ước lượng xác suất lỡ cut-off cho từng cặp lô – phương án và loại các lựa chọn không khả thi về thời gian hoặc sức chở. Bước thứ ba giải mô hình MILP để gán mỗi lô cho xe tải hoặc một chuyến sà lan và quyết định chuyến nào được mở. Bước thứ tư dùng bộ kiểm tra độc lập (validator) để rà các ràng buộc trước khi trình bày kết quả. Cuối cùng, kế hoạch được mô phỏng lại và so sánh với các phương án tham chiếu trên cùng dữ liệu, trước hết là phương án toàn bộ xe tải.
+
+\todo{BA v0.3 đề xuất thêm đệm q95, phương án cứu hộ Tswitch, biến gắn cờ lô và trọng số $\lambda$ cho \COe{}; BA 0.4-review ghi các thành phần này chưa có trong mô hình hiện tại (mô hình dùng epsilon-constraint). Đoạn trên chỉ giữ phần hai bản thống nhất – chốt lại khi nhóm duyệt mô hình.}
+
+\section{Đóng góp}
+\label{sec:dong-gop}
+
+Về thực tiễn, đề tài hướng tới một công cụ giúp điều phối viên lập kế hoạch tuần dựa trên các điều kiện cụ thể của từng lô thay vì một ngưỡng kinh nghiệm chung. Đầu ra mong đợi là một kế hoạch chỉ rõ lô nào đi xe tải, lô nào đi sà lan và đi chuyến nào, kèm tổng chi phí kỳ vọng, phát thải \COe{} và khả năng kịp cut-off. Đề tài cũng làm rõ một cách hiểu dễ nhầm lẫn trong thực tế: điểm hòa vốn giữa xe tải và sà lan là kết quả phân tích cho từng bộ giá, không phải ngưỡng cứng để chặn hoặc ép mở chuyến; việc có mở chuyến hay không do mô hình quyết định dựa trên tổng chi phí của cả kế hoạch.
+
+Về dữ liệu, đề tài tạo một bộ dữ liệu nghiên cứu cho tuyến Bắc Ninh – Hải Phòng trong đó mỗi giá trị được gắn nhãn là có nguồn, suy ra hay giả lập. Cách gắn nhãn này giúp người sử dụng phân biệt rõ phần nào có căn cứ và phần nào cần thay bằng dữ liệu doanh nghiệp khi áp dụng thực tế.
+
+Về học thuật, đề tài kết hợp trong cùng một mô hình phân bổ ba yếu tố: chi phí cố định khi mở chuyến sà lan, rủi ro lỡ cut-off và phát thải \COe{}, áp dụng cho một hành lang cụ thể tại Việt Nam.
+\todo{kiểm lại sau Chương 2: chỉ giữ nhận định về tính kết hợp ba yếu tố nếu bảng khoảng trống ở Mục~\ref{subsec:khoang-trong} xác nhận.}
+
+\section{Cấu trúc báo cáo}
+\label{sec:cau-truc}
+
+Chương~\ref{ch:gioi-thieu} trình bày bối cảnh, vấn đề thực tiễn, mục tiêu, câu hỏi, phạm vi, phương pháp tiếp cận và đóng góp của đề tài. Chương~\ref{ch:tong-quan} trình bày cơ sở lý thuyết được sử dụng, tổng quan các nghiên cứu liên quan, khoảng trống nghiên cứu và khung nghiên cứu của đề tài.
+\todo{Bổ sung mô tả các chương tiếp theo khi được thêm vào báo cáo.}

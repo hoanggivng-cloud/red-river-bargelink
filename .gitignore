@@ -44,3 +44,4 @@ AGENTS.md
 /tests/test-results/
 /tatus -sb
 *.graphml 
+report/build/

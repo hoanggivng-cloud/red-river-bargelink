@@ -1,0 +1,22 @@
+% !TEX program = xelatex
+% !TEX root = main-ch2.tex
+% Bản dựng riêng Chương 2 (để đọc/sửa nhanh). Bản đầy đủ: main.tex.
+% Tham chiếu sang chương khác (\ref) sẽ hiện "??" trong bản này – bình thường.
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper,oneside]{extreport}
+\input{preamble}
+
+\drafttrue
+
+\begin{document}
+\pagenumbering{arabic}
+\setcounter{chapter}{1} % để chương được đánh số 2
+\input{chapters/02-co-so-ly-thuyet-va-tong-quan}
+
+\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
+
+\ifdraft
+  \printbibliography[keyword=chua-xac-minh,heading=bibintoc,title={[Nháp] Nguồn chưa xác minh}]
+\fi
+
+\end{document}
