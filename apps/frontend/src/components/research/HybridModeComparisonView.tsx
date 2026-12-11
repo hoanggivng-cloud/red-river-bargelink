@@ -10,6 +10,7 @@ import {
   formatSignedVnd,
   getHybridComparisonHash,
   getHybridPlanningHash,
+  getHybridResultsHash,
   HYBRID_MODE_META,
   resolveHybridScenario,
   type HybridModeComparison,
@@ -119,6 +120,11 @@ export function HybridModeComparisonView({ requestedScenarioId }: { requestedSce
             <button type="button" className="btn btn--secondary" onClick={() => navigateToHash(getHybridPlanningHash(scenario.scenarioId))}>
               Mở trong Lập kế hoạch · Hybrid (F5)
             </button>
+            {comparison && (
+              <button type="button" className="btn btn--secondary" onClick={() => navigateToHash(getHybridResultsHash(scenario.scenarioId, 'cheapest'))}>
+                Xem phân bổ chi tiết (F6)
+              </button>
+            )}
           </div>
         </SectionCard>
       )}

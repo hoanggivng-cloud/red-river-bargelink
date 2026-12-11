@@ -5665,6 +5665,53 @@ a.overview-attention-item:hover {
   white-space: normal;
 }
 
+.hybrid-checks {
+  margin: 4px 0 14px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.hybrid-checks summary {
+  cursor: pointer;
+  line-height: 1.6;
+}
+
+.hybrid-checks ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  columns: 2 280px;
+  line-height: 1.6;
+}
+
+.hybrid-cell-note {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-caption);
+}
+
+.hybrid-trip-table td,
+.hybrid-assignment-table td {
+  white-space: nowrap;
+}
+
+/* Keep the visually hidden header label inside the scrolling table frame. */
+.hybrid-scenario-table,
+.hybrid-assignment-table {
+  position: relative;
+}
+
+.hybrid-assignment-detail {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.hybrid-evidence-error .hybrid-unavailable__list {
+  margin-top: 10px;
+}
+
 .hybrid-note {
   margin: 6px 0 0;
   font-size: 0.82rem;

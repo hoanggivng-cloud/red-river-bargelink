@@ -319,6 +319,49 @@ def _jsonable(value: Any) -> Any:
     return json.loads(json.dumps(value, default=str))
 
 
+def solve_scenario_modes(
+    files: dict[str, Any],
+    modes: tuple[str, ...],
+    time_budget_s: int,
+) -> dict[str, Any] | str:
+    """TV1 admission then solve_mode for verified scenario files.
+
+    Returns the raw solve_mode result per mode, or the admission rejection
+    message. Nothing is substituted for a rejected scenario.
+    """
+    _require(bool(modes) and all(mode in MODES for mode in modes), "unknown mode")
+    payload = files["f5_input.json"]
+    prechecks = files["tv1_prechecks.json"]
+    f5_input.validate_payload(payload, allow_synthetic=True)
+    try:
+        f5_input.prepare_problem(
+            payload,
+            prechecks["external_checks"],
+            prechecks["icd_loading_checks"],
+            allow_synthetic=True,
+        )
+    except ValueError as error:
+        return str(error)
+    parameters = prechecks["solver_mode_parameters"]
+    results = {}
+    for mode in modes:
+        options: dict[str, Any] = {}
+        if mode == "balanced":
+            options["epsilon_kgco2e"] = parameters["epsilon_kgco2e"]
+        if mode == "green":
+            options["delta_vnd"] = parameters["delta_vnd"]
+        results[mode] = multiobjective.solve_mode(
+            payload,
+            external_checks=prechecks["external_checks"],
+            icd_loading_checks=prechecks["icd_loading_checks"],
+            mode=mode,
+            allow_synthetic=True,
+            time_budget_s=time_budget_s,
+            **options,
+        )
+    return results
+
+
 def run_scenario(
     root: Path,
     scenario_id: Any,
@@ -334,44 +377,22 @@ def run_scenario(
     sid = _scenario_id(scenario_id)
     _require(bool(modes) and all(mode in MODES for mode in modes), "unknown mode")
     files = load_scenario(root, sid)
-    payload = files["f5_input.json"]
-    prechecks = files["tv1_prechecks.json"]
-    f5_input.validate_payload(payload, allow_synthetic=True)
-    try:
-        f5_input.prepare_problem(
-            payload,
-            prechecks["external_checks"],
-            prechecks["icd_loading_checks"],
-            allow_synthetic=True,
-        )
-    except ValueError as error:
+    results = solve_scenario_modes(files, modes, time_budget_s)
+    if isinstance(results, str):
         return {
             "scenario_id": sid,
-            "admission": {"status": "REJECTED", "reason": str(error)},
+            "admission": {"status": "REJECTED", "reason": results},
             "runs": {},
         }
-    parameters = prechecks["solver_mode_parameters"]
-    runs = {}
-    for mode in modes:
-        options: dict[str, Any] = {}
-        if mode == "balanced":
-            options["epsilon_kgco2e"] = parameters["epsilon_kgco2e"]
-        if mode == "green":
-            options["delta_vnd"] = parameters["delta_vnd"]
-        result = multiobjective.solve_mode(
-            payload,
-            external_checks=prechecks["external_checks"],
-            icd_loading_checks=prechecks["icd_loading_checks"],
-            mode=mode,
-            allow_synthetic=True,
-            time_budget_s=time_budget_s,
-            **options,
-        )
-        runs[mode] = {
+    payload = files["f5_input.json"]
+    runs = {
+        mode: {
             "counts": _plan_counts(result, payload),
             "objective": _jsonable(result.get("objective")),
             "summary": _jsonable(result.get("summary")),
         }
+        for mode, result in results.items()
+    }
     return {
         "scenario_id": sid,
         "admission": {"status": "ADMITTED", "reason": None},

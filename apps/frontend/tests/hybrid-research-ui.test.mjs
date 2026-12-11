@@ -133,7 +133,8 @@ test('the research report is accurate and contains no allocation rows', async ()
   ])
   const provenance = Object.fromEntries(admitted.tables[3].rows)
   assert.equal(provenance['Sẵn sàng vận hành'], 'Không (logistics_ready=false)')
-  assert.match(provenance['Phân bổ chi tiết (F6)'], /Không có trong bằng chứng/)
+  assert.match(provenance['Phân bổ chi tiết (F6)'], /Kết quả vận chuyển → Nghiên cứu Hybrid/)
+  assert.ok(!JSON.stringify(admitted.tables).includes('HYB_MEDIUM_WET_R3_L0'))
 
   const rejected = buildHybridResearchReport(preview, scenario('HYB_HIGH_WET_R4'), at)
   assert.deepEqual(rejected.tables.map((table) => table.id), ['hybrid-summary', 'hybrid-modes', 'hybrid-provenance'])
@@ -148,11 +149,11 @@ test('the research report is accurate and contains no allocation rows', async ()
   assert.ok(!text.includes('xl/worksheets/sheet5.xml'))
 })
 
-test('F6 allocation evidence is reported unavailable with the required contract', () => {
-  const { HYBRID_ALLOCATION_AVAILABILITY } = helpers
-  assert.equal(HYBRID_ALLOCATION_AVAILABILITY.available, false)
-  assert.ok(HYBRID_ALLOCATION_AVAILABILITY.requiredContract.some((item) => item.startsWith('assignments[]')))
-  assert.ok(HYBRID_ALLOCATION_AVAILABILITY.requiredContract.some((item) => item.startsWith('trips[]')))
+test('F6 Gantt stays unavailable without verified timing and states the timing contract', () => {
+  const { HYBRID_SCHEDULE_AVAILABILITY } = helpers
+  assert.equal(HYBRID_SCHEDULE_AVAILABILITY.ganttEligible, false)
+  assert.equal(HYBRID_SCHEDULE_AVAILABILITY.title, 'Chưa có dữ liệu lịch trình được xác minh')
+  assert.ok(HYBRID_SCHEDULE_AVAILABILITY.requiredContract.some((item) => item.startsWith('trips[]')))
   assert.ok(!JSON.stringify(preview).includes('assignment'))
 })
 
@@ -170,7 +171,7 @@ test('the F5 explorer renders labels, metadata, mode results and the F6 notice w
     assert.match(html, /290\.093\.500 VND/)
     assert.match(html, /8\.031 kgCO₂e/)
     assert.match(html, /Trùng lời giải chi phí thấp nhất/)
-    assert.match(html, /Phân bổ chi tiết chưa khả dụng/)
+    assert.match(html, /Xem phân bổ chi tiết \(F6\)/)
     assert.match(html, /Báo cáo nghiên cứu/)
     assert.doesNotMatch(html, /\/plans/)
     assert.deepEqual(calls, [])
@@ -181,6 +182,8 @@ test('the F5 explorer renders labels, metadata, mode results and the F6 notice w
     assert.match(html, /conservative gross precheck failed/)
     assert.doesNotMatch(html, /Kết quả theo mode<\/h3>/)
     assert.doesNotMatch(html, /So sánh 3 mode \(F7\)/)
+    assert.match(html, /Không có phân bổ: kịch bản bị TV1 từ chối/)
+    assert.doesNotMatch(html, /Xem phân bổ chi tiết/)
     assert.deepEqual(calls, [])
   })
   withWindow('#/planning?tab=hybrid&scenario=..%2FHYB_LOW_DRY_R1', () => {
@@ -223,6 +226,7 @@ test('Hybrid research code stays isolated from BASE CONTROL and from write APIs'
   const files = [
     'src/utils/hybridResearch.ts',
     'src/data/hybridResearchPreview.ts',
+    'src/data/hybridAllocationEvidence.ts',
     ...readdirSync(new URL('../src/components/research/', import.meta.url)).map((name) => `src/components/research/${name}`),
   ]
   for (const file of files) {
