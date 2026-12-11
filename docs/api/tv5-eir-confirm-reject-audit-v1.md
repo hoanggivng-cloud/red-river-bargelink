@@ -4,7 +4,7 @@
 
 This document describes the internal F3.6B command service for document-level EIR confirmation, rejection, and audit persistence. It adds no HTTP controller or public history route. It implements the TV5 local MVP baseline in `docs/ba/f3-mvp-contract-v1.md`; it is not production approval and does not change BA requirements.
 
-Mutations and internal audit readback are disabled unless `EIR_REVIEW_MUTATIONS_ENABLED=true` and `NODE_ENV` is `development` or `test`. Environment validation rejects enabling this flag in production. When enabled, `main.ts` binds the application to loopback. The setting is a local isolation control, not authentication or authorization. No upload token is treated as a user identity.
+Mutations are disabled unless `EIR_REVIEW_MUTATIONS_ENABLED=true` and `NODE_ENV` is `development` or `test`. Internal audit readback is a read, not a mutation: it requires `NODE_ENV` `development` or `test` and either `EIR_REVIEW_MUTATIONS_ENABLED=true` or `EIR_BROWSER_READ_ENABLED=true` (the read-only research route, see `tv5-eir-live-read-ui-v1.md`), and otherwise fails closed with `EIR_AUDIT_READ_DISABLED`. Environment validation rejects enabling this flag in production. When enabled, `main.ts` binds the application to loopback. The setting is a local isolation control, not authentication or authorization. No upload token is treated as a user identity.
 
 ## Internal command contract
 
@@ -46,7 +46,7 @@ Any failure during the transaction rolls back status, confirmed payload, timesta
 
 ## Safe errors
 
-The internal service uses stable error codes including `EIR_DOCUMENT_NOT_FOUND`, `EIR_DOCUMENT_NOT_PENDING`, `EIR_REVIEW_SNAPSHOT_STALE`, `EIR_REVIEW_CONFLICT`, `EIR_CONFIRMATION_PAGES_INCOMPLETE`, `EIR_VALIDATION_BLOCKED`, `EIR_EVENT_TIME_REVIEW_REQUIRED`, `EIR_MULTI_CONTAINER_AMBIGUOUS`, `EIR_REJECTION_REASON_INVALID`, and `EIR_REVIEW_MUTATIONS_DISABLED`. OCR timeout/unavailability/protocol errors are mapped to safe generic messages without OCR payloads or upstream bodies.
+The internal service uses stable error codes including `EIR_DOCUMENT_NOT_FOUND`, `EIR_DOCUMENT_NOT_PENDING`, `EIR_REVIEW_SNAPSHOT_STALE`, `EIR_REVIEW_CONFLICT`, `EIR_CONFIRMATION_PAGES_INCOMPLETE`, `EIR_VALIDATION_BLOCKED`, `EIR_EVENT_TIME_REVIEW_REQUIRED`, `EIR_MULTI_CONTAINER_AMBIGUOUS`, `EIR_REJECTION_REASON_INVALID`, `EIR_REVIEW_MUTATIONS_DISABLED`, and `EIR_AUDIT_READ_DISABLED`. OCR timeout/unavailability/protocol errors are mapped to safe generic messages without OCR payloads or upstream bodies.
 
 ## Migration and test instructions
 

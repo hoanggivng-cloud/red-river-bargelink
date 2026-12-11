@@ -41,7 +41,8 @@ export class ImportsController {
     },
   })
   @ApiBadRequestResponse({
-    description: 'Invalid workbook or row validation errors.',
+    description:
+      'Invalid workbook or row validation errors, including shipment rows whose origin/destination has TV2 provenance that is not field-verified and logistics-ready (also reported on dryRun).',
   })
   @ApiResponse({ status: 413, description: 'Uploaded file exceeds 5 MiB.' })
   @UseInterceptors(

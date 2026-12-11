@@ -58,7 +58,8 @@ export class ShipmentsController {
   @ApiOperation({ summary: 'Create an export shipment' })
   @ApiCreatedResponse({ type: ShipmentResponseDto })
   @ApiBadRequestResponse({
-    description: 'Invalid fields, quantities, endpoint pair, or time window.',
+    description:
+      'Invalid fields, quantities, endpoint pair, or time window; or an origin/destination with TV2 provenance that is not field-verified and logistics-ready (all TV2 PENDING research locations).',
   })
   @ApiNotFoundResponse({
     description: 'Origin or destination location not found.',
@@ -71,7 +72,10 @@ export class ShipmentsController {
   @ApiOperation({ summary: 'Partially update an export shipment' })
   @ApiParam({ name: 'id', format: 'uuid' })
   @ApiOkResponse({ type: ShipmentResponseDto })
-  @ApiBadRequestResponse({ description: 'Invalid UUID or shipment fields.' })
+  @ApiBadRequestResponse({
+    description:
+      'Invalid UUID or shipment fields; or a changed origin/destination with TV2 provenance that is not field-verified and logistics-ready.',
+  })
   @ApiNotFoundResponse({
     description: 'Shipment or endpoint location not found.',
   })
