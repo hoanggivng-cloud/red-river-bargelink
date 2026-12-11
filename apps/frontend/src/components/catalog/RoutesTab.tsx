@@ -359,8 +359,8 @@ export function RoutesTab({
           title="Đang tải danh sách tuyến vận tải…"
           description={
             dataMode === 'mock'
-              ? 'Đang tải danh sách tuyến từ MockDataService (synthetic).'
-              : 'Đang gọi GET /api/v1/routes từ NestJS Backend.'
+              ? 'Đang tải tuyến mô phỏng (synthetic).'
+              : 'Đang tải tuyến vận tải đã lưu.'
           }
         />
       )}
@@ -454,14 +454,14 @@ export function RoutesTab({
                           {TRANSPORT_MODE_LABELS[route.mode]}
                         </StatusBadge>
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {route.distanceKm === null ? (
                           <span className="text-muted">Chưa có dữ liệu</span>
                         ) : (
                           formatNullableMetric(route.distanceKm, 'km')
                         )}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {route.durationHours === null ? (
                           <span className="text-muted">Chưa có dữ liệu</span>
                         ) : (
@@ -534,7 +534,7 @@ export function RoutesTab({
         open={detail.id !== null}
         variant="drawer"
         title={detailItem ? `Tuyến ${detailItem.code}` : 'Chi tiết tuyến'}
-        subtitle="Chi tiết tuyến vận tải (RouteResponseDto)"
+        subtitle="Chi tiết tuyến vận tải đã lưu"
         onClose={detail.close}
         footer={
           detailItem && (

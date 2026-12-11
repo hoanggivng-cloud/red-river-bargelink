@@ -367,8 +367,8 @@ export function EirWorkspace() {
         tone: decision === 'confirmed' ? 'success' : 'warning',
         text:
           decision === 'confirmed'
-            ? 'Đã xác nhận bản ghi EIR (status = confirmed) trong MockDataService.'
-            : 'Đã đánh dấu từ chối bản ghi EIR (status = rejected).',
+            ? 'Đã xác nhận bản ghi EIR mô phỏng.'
+            : 'Đã đánh dấu từ chối bản ghi EIR mô phỏng.',
       })
     } catch (error: unknown) {
       const formatted = formatApiError(error)
@@ -407,14 +407,7 @@ export function EirWorkspace() {
       <div className="f4-contract-notice" role="note">
         <InfoIcon size={18} />
         <div>
-          <strong>Trạng thái hợp đồng OCR &amp; Bảo mật (F3):</strong>{' '}
-          <code>docs/api/ocr-contract.md</code> hiện ở phiên bản{' '}
-          <code>0.2-proposed</code> (TV3 soạn, chờ TV5 duyệt).{' '}
-          <code>apps/backend/src/</code> chưa có module EIR nên ở{' '}
-          <strong>API Mode</strong> giao diện chỉ kiểm tra tệp phía client và
-          không gọi trực tiếp Python OCR hay tự chuyển{' '}
-          <code>confirmed</code>. Không lưu chứng từ nhạy cảm vào{' '}
-          <code>localStorage</code> và không ghi log nội dung chứng từ.
+          <strong>Chế độ xem trước:</strong> Trang này chỉ kiểm tra tệp trên trình duyệt. Để xem kết quả OCR đã lưu, mở mục EIR live. Upload, xác nhận và từ chối vẫn khóa cho đến khi có quyền người vận hành phù hợp.
         </div>
       </div>
 
@@ -424,10 +417,10 @@ export function EirWorkspace() {
         headerRight={
           dataMode === 'mock' ? (
             <StatusBadge tone="warning" dot>
-              MOCK DATA · Fixture TV3 (synthetic)
+            Dữ liệu mô phỏng · synthetic
             </StatusBadge>
           ) : (
-            <StatusBadge tone="warning">Chờ EIR API trên NestJS</StatusBadge>
+            <StatusBadge tone="warning">Chỉ xem trước · không gửi tệp</StatusBadge>
           )
         }
       >
@@ -477,12 +470,10 @@ export function EirWorkspace() {
                     <button
                       type="button"
                       className="btn btn--primary btn--sm"
-                      disabled={submittingAction !== null}
+                      disabled
                       onClick={() => void handleUploadInApiMode()}
                     >
-                      {submittingAction === 'upload'
-                        ? 'Đang kiểm tra…'
-                        : 'Gửi qua NestJS /api/v1'}
+                      Gửi chứng từ · chưa khả dụng
                     </button>
                   )}
                   <button
@@ -501,7 +492,7 @@ export function EirWorkspace() {
                 <InfoIcon size={16} />
                 <span>
                   Tệp cục bộ đã qua kiểm tra định dạng/magic bytes ở trình
-                  duyệt. Mock Mode không có OCR engine nên{' '}
+                  duyệt. Chế độ mô phỏng không chạy OCR nên{' '}
                   <strong>không giả vờ trích xuất nội dung tệp vừa tải lên</strong>
                   ; hãy dùng khu vực mẫu EIR synthetic của TV3 bên cạnh để kiểm
                   thử kết quả OCR.
@@ -566,7 +557,7 @@ export function EirWorkspace() {
                     <StateNotice
                       kind="loading"
                       title="Đang tải danh sách phiếu EIR…"
-                      description="Đang đọc danh sách fixture từ MockDataService (trong bộ nhớ phiên)."
+                      description="Đang tải các hồ sơ mô phỏng trong phiên này."
                     />
                   ) : loadError ? (
                     <StateNotice
@@ -614,8 +605,8 @@ export function EirWorkspace() {
             ) : (
               <StateNotice
                 kind="empty"
-                title="API Mode: Chưa có endpoint EIR trên NestJS Backend"
-                description="Hiện Backend (apps/backend/src/) mới có schema Prisma PhieuEir/BanGhiEir và chưa có controller upload/xác nhận EIR. Frontend không gọi trực tiếp Python OCR và không tự chuyển sang Mock Mode."
+                title="Chưa có bản ghi mô phỏng trong phiên này"
+                description="Hồ sơ OCR đã lưu từ Backend được xem riêng trong mục EIR live. Chế độ xem trước không gửi tài liệu lên máy chủ."
               />
             )}
           </div>
@@ -697,12 +688,14 @@ export function EirWorkspace() {
               ) : (
                 <StateNotice
                   kind="empty"
-                  title="Ví dụ JSON contract TV3 không kèm tệp ảnh/PDF riêng"
-                  description={`Bản ghi đang kiểm thử dùng dữ liệu JSON chính thức từ ${activeDoc.sourceFixtureRef}. Không tạo ảnh chứng từ giả để ghép vào.`}
+                  title="Hồ sơ mẫu không có tệp chứng từ đính kèm"
+                  description="Các trường trích xuất bên dưới là dữ liệu synthetic; không có bản PDF hoặc ảnh gốc để xem trước."
                 />
               )}
 
-              <dl className="detail-list">
+              <details className="eir-diagnostics">
+                <summary>Chi tiết nguồn và xử lý OCR</summary>
+                <dl className="detail-list">
                 <div className="detail-row">
                   <dt>Nguồn mẫu TV3</dt>
                   <dd className="cell-mono">{activeDoc.sourceFixtureRef}</dd>
@@ -727,7 +720,8 @@ export function EirWorkspace() {
                       : 'Không phát hiện'}
                   </dd>
                 </div>
-              </dl>
+                </dl>
+              </details>
             </div>
           ) : (
             <StateNotice
@@ -760,12 +754,12 @@ export function EirWorkspace() {
               kind="empty"
               title={
                 dataMode === 'api'
-                  ? 'Tệp cục bộ hợp lệ — chờ API NestJS để trích xuất'
+                  ? 'Tệp hợp lệ — chỉ đang xem trước trên trình duyệt'
                   : 'Tệp cục bộ chỉ xem trước tại trình duyệt'
               }
               description={
                 dataMode === 'api'
-                  ? 'Bấm "Gửi qua NestJS /api/v1" ở khung trên để kiểm tra trạng thái tích hợp Backend, hoặc chuyển sang Mock Mode để xem dữ liệu trích xuất từ các fixture của TV3.'
+                  ? 'Tệp chưa được gửi lên Backend. Mở mục EIR live để xem kết quả OCR và lịch sử đã lưu.'
                   : 'Để xem và kiểm thử trường trích xuất OCR, hãy chọn một mẫu EIR synthetic trong danh sách phiên Mock phía trên.'
               }
             />
@@ -774,12 +768,12 @@ export function EirWorkspace() {
               kind="empty"
               title={
                 dataMode === 'api'
-                  ? 'API Mode: Chưa tích hợp dữ liệu EIR từ Backend'
+                  ? 'Chưa có bản ghi xem trước trong phiên này'
                   : 'Chưa chọn bản ghi EIR'
               }
               description={
                 dataMode === 'api'
-                  ? 'Khi TV5 hoàn tất controller EIR trên NestJS (/api/v1), danh sách phiếu và kết quả trích xuất OCR sẽ hiển thị tại đây.'
+                  ? 'Hồ sơ EIR đã lưu và kết quả OCR thật hiển thị trong mục EIR live.'
                   : 'Chọn một phiếu EIR trong hàng đợi phía trên để xem, chỉnh sửa và xác nhận.'
               }
             />
@@ -811,11 +805,8 @@ export function EirWorkspace() {
                   tone={activeRecord.can_confirm ? 'success' : 'danger'}
                 >
                   {activeRecord.can_confirm
-                    ? 'can_confirm = true'
-                    : 'can_confirm = false (Chặn xác nhận)'}
-                </StatusBadge>
-                <StatusBadge tone="info">
-                  Contract: {activeDoc.extract.contract_version}
+                    ? 'Đã qua bước kiểm tra'
+                    : 'Còn lỗi cần xử lý'}
                 </StatusBadge>
                 {activeDoc.extract.synthetic_marker_detected && (
                   <StatusBadge tone="warning" dot>
@@ -850,9 +841,8 @@ export function EirWorkspace() {
                       Dữ liệu đã chỉnh sửa — bắt buộc kiểm tra lại
                     </p>
                     <p className="f4-warning-box__desc">
-                      Theo contract OCR, sau khi sửa trường dữ liệu cần bấm{' '}
-                      <strong>Kiểm tra lại</strong> để cập nhật{' '}
-                      <code>validation_errors</code> và <code>can_confirm</code>{' '}
+                      Sau khi sửa trường dữ liệu, hãy bấm{' '}
+                      <strong>Kiểm tra lại</strong> để cập nhật các lỗi xác thực{' '}
                       trước khi xác nhận.
                     </p>
                   </div>

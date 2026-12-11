@@ -169,7 +169,7 @@ test('the shared Comparison route preserves plan/source for the F7 and F11 tabs 
   ))
   try {
     const f11 = renderPage('mock')
-    assert.match(f11, /Dashboard logistics xanh/)
+    assert.match(f11, /Hiệu quả logistics xanh/)
     assert.ok(f11.includes(`href="${baseHash.replaceAll('&', '&amp;')}"`))
     assert.doesNotMatch(f11, /D\. Bảng đối chiếu chỉ tiêu chi tiết/)
     const wrongSource = renderPage('api')

@@ -579,7 +579,7 @@ export default function CorridorLeafletMap({
               <span>Căn lô đang chọn</span>
             </button>
           )}
-          <StatusBadge tone="warning">
+          <StatusBadge tone="neutral">
             Chưa có GeoJSON/Polyline
           </StatusBadge>
         </div>
@@ -667,6 +667,7 @@ export default function CorridorLeafletMap({
                   >
                     {meta.shortTag}
                   </span>
+                  <span className="f6-legend-label">{meta.label}</span>
                 </span>
               )
             })}

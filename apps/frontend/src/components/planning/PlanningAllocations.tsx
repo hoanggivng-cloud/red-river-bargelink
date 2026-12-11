@@ -56,7 +56,7 @@ export function PlanningAllocations({ bundle }: { bundle: F6PlanResultBundle }) 
       {canPreviewLocks ? (
         <div className="f4-result-stack">
           <div className="f4-result-badges">
-            <StatusBadge tone="warning">F8 · Bản nháp Mock</StatusBadge>
+            <StatusBadge tone="warning">Bản nháp mô phỏng</StatusBadge>
             <span role="status">Đã khóa {draft.lockedAllocationIds.length} phân bổ</span>
             <button type="button" className="btn btn--secondary btn--sm" disabled>
               Tối ưu lại
@@ -72,10 +72,10 @@ export function PlanningAllocations({ bundle }: { bundle: F6PlanResultBundle }) 
       ) : (
         <p className="cell-secondary" role="status">
           {bundle.dataOrigin === 'research_base_control'
-            ? 'F8 · BASE CONTROL chỉ dùng để đối chiếu dữ liệu nghiên cứu.'
+            ? 'BASE CONTROL chỉ dùng để đối chiếu dữ liệu nghiên cứu.'
             : isMockPlan
-              ? 'F8 · Kế hoạch Mock chưa có phân bổ khả thi với phương thức và chuyến hợp lệ để khóa.'
-              : 'F8 · Khóa phân bổ và tối ưu lại đang chờ API NestJS.'}
+              ? 'Kế hoạch mô phỏng chưa có phân bổ khả thi để khóa.'
+              : 'Khóa phân bổ và chạy tối ưu lại chưa khả dụng.'}
         </p>
       )}
 
@@ -102,10 +102,10 @@ export function PlanningAllocations({ bundle }: { bundle: F6PlanResultBundle }) 
                       <div className="cell-secondary">
                         {row.originNode && row.destinationNode
                           ? `${row.originNode.name}${row.intermediateNode ? ` → ${row.intermediateNode.name}` : ''} → ${row.destinationNode.name}`
-                          : 'Chưa kèm thông tin địa điểm (null)'}
+                          : 'Chưa có thông tin địa điểm'}
                       </div>
                       <div className="cell-secondary">
-                        Tuyến: {row.routeId ?? 'Chưa có trên Read DTO (null)'}
+                        Tuyến: {row.routeId ?? 'Chưa có thông tin'}
                       </div>
                     </td>
                     <td>
@@ -121,15 +121,15 @@ export function PlanningAllocations({ bundle }: { bundle: F6PlanResultBundle }) 
                         )}
                       </div>
                     </td>
-                    <td className="cell-mono">
+                    <td className="cell-num">
                       {row.containerCount !== null
                         ? `${row.containers20ft ?? 0}×20 · ${row.containers40ft ?? 0}×40 (${row.teuTotal ?? '—'} TEU)`
                         : 'Chờ join F2'}
                     </td>
-                    <td className="cell-mono">
-                      <div>{row.costVnd !== null ? formatVndString(row.costVnd) : 'Chưa có (null)'}</div>
+                    <td className="cell-num">
+                      <div>{row.costVnd !== null ? formatVndString(row.costVnd) : 'Chưa có dữ liệu'}</div>
                       <div className="cell-secondary">
-                        {row.co2eKg ?? 'null'} kgCO₂e · p = {row.missProbability ?? 'null'}
+                        {row.co2eKg ?? '—'} kgCO₂e · p = {row.missProbability ?? '—'}
                       </div>
                     </td>
                     {canPreviewLocks && (
@@ -161,8 +161,8 @@ export function PlanningAllocations({ bundle }: { bundle: F6PlanResultBundle }) 
       ) : (
         <StateNotice
           kind="empty"
-          title="Kế hoạch không có bản ghi phân bổ (assignments = [])"
-          description="Đúng theo contract cho trạng thái đang chờ/đang chạy, vô nghiệm, hết thời gian hoặc lỗi thực thi."
+          title="Chưa có phân bổ cho kế hoạch này"
+          description="Các trạng thái đang chạy, không khả thi hoặc lỗi có thể chưa có kết quả phân bổ."
         />
       )}
     </>

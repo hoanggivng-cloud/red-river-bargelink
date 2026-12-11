@@ -8,9 +8,15 @@ import {
 } from '../services/mockDataService'
 import { DataModeContext } from './dataModeStore'
 
-export function DataModeProvider({ children }: { children: ReactNode }) {
+export function DataModeProvider({
+  children,
+  initialMode = 'api',
+}: {
+  children: ReactNode
+  initialMode?: DataMode
+}) {
   // Default strictly to API Mode; never auto-fallback to Mock on backend error.
-  const [dataMode, setDataModeState] = useState<DataMode>('api')
+  const [dataMode, setDataModeState] = useState<DataMode>(initialMode)
   const [mockSimulation, setMockSimulationState] =
     useState<MockSimulationBehavior>('normal')
   const [mockVersion, setMockVersion] = useState(0)

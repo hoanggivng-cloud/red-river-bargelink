@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { apiGet, ApiClientError } from '../../api/client'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
+import { formatDateTimeVn } from '../../utils/formatters'
+import { EIR_STATUS_LABELS, EIR_TRANSACTION_LABELS, EIR_VEHICLE_MODE_LABELS } from '../../types/eir'
 
 type EirSummary = {
   id: string
@@ -49,6 +51,41 @@ type EirDetail = {
 function formatError(error: unknown): string {
   if (error instanceof ApiClientError) return error.message
   return 'Không đọc được dữ liệu EIR từ NestJS.'
+}
+
+const OCR_FIELD_LABELS: Record<keyof OcrFields, string> = {
+  container_number: 'Số container',
+  size_type_code: 'Kích thước / loại container',
+  teu: 'Sức chứa quy đổi',
+  issuer_code: 'Mã đơn vị phát hành',
+  transaction_type: 'Loại giao dịch',
+  node_id: 'Mã địa điểm',
+  event_time_utc: 'Thời điểm sự kiện (UTC)',
+  event_time_raw: 'Thời gian trên chứng từ',
+  vehicle_mode: 'Phương tiện',
+}
+
+function displayOcrValue(field: keyof OcrFields, value: string | number | null) {
+  if (value === null) return 'Chưa trích xuất'
+  if (field === 'transaction_type' && value in EIR_TRANSACTION_LABELS) {
+    return EIR_TRANSACTION_LABELS[value as keyof typeof EIR_TRANSACTION_LABELS].split(' — ')[1]
+  }
+  if (field === 'vehicle_mode' && value in EIR_VEHICLE_MODE_LABELS) {
+    return EIR_VEHICLE_MODE_LABELS[value as keyof typeof EIR_VEHICLE_MODE_LABELS].split(' (')[0]
+  }
+  return String(value)
+}
+
+function displayEirStatus(status: string) {
+  return status in EIR_STATUS_LABELS
+    ? EIR_STATUS_LABELS[status as keyof typeof EIR_STATUS_LABELS].split(' (')[1]?.replace(')', '') ?? status
+    : status
+}
+
+function displayAuditEvent(eventType: string) {
+  if (eventType === 'confirmed') return 'Đã xác nhận'
+  if (eventType === 'rejected') return 'Đã từ chối'
+  return eventType
 }
 
 export function LiveEirHistory() {
@@ -117,7 +154,7 @@ export function LiveEirHistory() {
           <label className="field">
             <span>Hồ sơ đã lưu</span>
             <select aria-label="Hồ sơ EIR đã lưu" value={selected?.document.id ?? documents[0].id} onChange={(event) => void selectDocument(event.target.value)}>
-              {documents.map((document) => <option key={document.id} value={document.id}>{document.originalFilename ?? document.id} · {document.status} · {new Date(document.uploadedAt).toLocaleString('vi-VN')}</option>)}
+              {documents.map((document) => <option key={document.id} value={document.id}>{document.originalFilename ?? 'Chứng từ EIR'} · {displayEirStatus(document.status)} · {formatDateTimeVn(document.uploadedAt)}</option>)}
             </select>
           </label>
         )}
@@ -131,26 +168,35 @@ export function LiveEirHistory() {
 export function LiveEirDocumentView({ detail: selected }: { detail: EirDetail }) {
   return (
         <SectionCard title="Kết quả OCR đã lưu">
-          <p><strong>Nhãn:</strong> synthetic · <strong>Trạng thái:</strong> {selected.document.status} · <strong>SHA-256:</strong> <code>{selected.document.sha256}</code></p>
+          <p><strong>Nhãn dữ liệu:</strong> synthetic · <strong>Trạng thái:</strong> {displayEirStatus(selected.document.status)} · <strong>Tải lên:</strong> {formatDateTimeVn(selected.document.uploadedAt)}</p>
           {selected.attempts.map((attempt) => (
             <section key={attempt.attemptNumber} aria-label={`Lần OCR ${attempt.attemptNumber}`}>
-              <h3>Lần OCR {attempt.attemptNumber} · {attempt.ocrResult.engine.name} {attempt.ocrResult.engine.version}</h3>
-              <p>Hợp đồng {attempt.ocrResult.contract_version} · {attempt.ocrResult.source_kind}</p>
+              <h3>Lần xử lý OCR {attempt.attemptNumber}</h3>
               {attempt.ocrResult.records.map((record) => (
                 <div key={record.page}>
                   <h4>Trang {record.page}{record.review_required ? ' · Cần rà soát' : ''}</h4>
-                  <p>Validation: {record.validation_errors.length ? `${record.validation_errors.length} lỗi` : 'Không có lỗi được trả về'} · {record.review_required ? 'Cần người vận hành rà soát' : 'Chưa yêu cầu rà soát bổ sung'}</p>
-                  <dl>
-                    {Object.entries(record.extracted_fields).map(([field, value]) => <div key={field}><dt>{field}</dt><dd>{value ?? 'Chưa trích xuất'}</dd></div>)}
+                  <p>{record.validation_errors.length ? `${record.validation_errors.length} vấn đề cần kiểm tra` : 'Không có lỗi xác thực'} · {record.review_required ? 'Cần người vận hành rà soát' : 'Không yêu cầu rà soát bổ sung'}</p>
+                  <dl className="detail-list eir-fields">
+                    {(Object.entries(record.extracted_fields) as Array<[keyof OcrFields, OcrFields[keyof OcrFields]]>).map(([field, value]) => <div className="detail-row" key={field}><dt>{OCR_FIELD_LABELS[field]}</dt><dd>{displayOcrValue(field, value)}</dd></div>)}
                   </dl>
-                  {record.validation_errors.length > 0 && <ul>{record.validation_errors.map((item, index) => <li key={`${item.field}-${index}`}>{item.field}: {item.message}</li>)}</ul>}
-                  {record.review_reasons.length > 0 && <p>Lý do cần rà soát: {record.review_reasons.join(', ')}</p>}
+                  {record.validation_errors.length > 0 && <ul aria-label="Lỗi xác thực">{record.validation_errors.map((item, index) => <li key={`${item.field}-${index}`}>{OCR_FIELD_LABELS[item.field as keyof OcrFields] ?? item.field}: {item.message}</li>)}</ul>}
+                  {record.review_reasons.length > 0 && <p>Lý do cần rà soát: {record.review_reasons.join(' · ')}</p>}
+                  <details className="eir-diagnostics">
+                    <summary>Chi tiết xử lý và nguồn</summary>
+                    <dl className="detail-list">
+                      <div className="detail-row"><dt>Engine OCR</dt><dd>{attempt.ocrResult.engine.name} {attempt.ocrResult.engine.version}</dd></div>
+                      <div className="detail-row"><dt>Loại nguồn</dt><dd>{attempt.ocrResult.source_kind}</dd></div>
+                      <div className="detail-row"><dt>Phiên bản contract</dt><dd>{attempt.ocrResult.contract_version}</dd></div>
+                      <div className="detail-row"><dt>SHA-256 chứng từ</dt><dd className="cell-mono">{selected.document.sha256}</dd></div>
+                    </dl>
+                    <p>Độ tin cậy từng trường: {Object.entries(record.confidence_by_field).map(([field, confidence]) => `${OCR_FIELD_LABELS[field as keyof OcrFields] ?? field}: ${confidence}`).join(' · ') || 'Không có dữ liệu'}.</p>
+                  </details>
                 </div>
               ))}
             </section>
           ))}
           <h3>Lịch sử kiểm tra</h3>
-          {selected.audit.length ? <ul>{selected.audit.map((event, index) => <li key={`${event.revision}-${index}`}>{event.eventType} · {event.resultingStatus} · {new Date(event.occurredAt).toLocaleString('vi-VN')}{event.reason ? ` · ${event.reason}` : ''}</li>)}</ul> : <p>Chưa có sự kiện xác nhận/từ chối.</p>}
+          {selected.audit.length ? <ul>{selected.audit.map((event, index) => <li key={`${event.revision}-${index}`}>{displayAuditEvent(event.eventType)} · {displayEirStatus(event.resultingStatus)} · {formatDateTimeVn(event.occurredAt)}{event.reason ? ` · ${event.reason}` : ''}</li>)}</ul> : <p>Chưa có sự kiện xác nhận hoặc từ chối.</p>}
         </SectionCard>
   )
 }

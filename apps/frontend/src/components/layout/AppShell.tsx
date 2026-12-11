@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { HealthState } from '../../api/client'
 import {
   getHashForPage,
@@ -7,23 +7,30 @@ import {
   type NavPage,
   type PageId,
 } from '../../config/navigation'
+import type { UiSession } from '../../context/authSession'
 import { useDataMode } from '../../context/useDataMode'
 import type { MockSimulationBehavior } from '../../services/dataService'
 import {
   AnchorIcon,
   BrandMarkIcon,
+  ChevronDownIcon,
   CloseIcon,
   InfoIcon,
+  LogOutIcon,
   MenuIcon,
   NavIcon,
   RefreshIcon,
+  UserIcon,
 } from '../icons/AppIcons'
 import { StatusBadge } from '../ui/StatusBadge'
 
 type AppShellProps = {
   activePage: PageId
   currentPage: NavPage
+  isSystemStatus?: boolean
   healthState: HealthState
+  session?: UiSession | null
+  onLogout?: () => void
   children: ReactNode
 }
 
@@ -36,42 +43,42 @@ function TopbarHealthPill({
 }) {
   if (dataMode === 'mock') {
     return (
-      <a href="#/overview" className="topbar-health-link">
+      <a href="#/system-status" className="topbar-health-link" aria-label="Mở trạng thái hệ thống">
         <StatusBadge tone="warning" dot>
-          MOCK DATA
+          Mô phỏng
         </StatusBadge>
       </a>
     )
   }
   if (healthState.kind === 'loading') {
     return (
-      <a href="#/overview" className="topbar-health-link">
-        <StatusBadge tone="info">Đang kiểm tra API</StatusBadge>
+      <a href="#/system-status" className="topbar-health-link" aria-label="Mở trạng thái hệ thống">
+        <StatusBadge tone="info">Đang kiểm tra Backend</StatusBadge>
       </a>
     )
   }
   if (healthState.kind === 'error') {
     return (
-      <a href="#/overview" className="topbar-health-link">
+      <a href="#/system-status" className="topbar-health-link" aria-label="Mở trạng thái hệ thống">
         <StatusBadge tone="danger" dot>
-          Backend offline
+          Backend mất kết nối
         </StatusBadge>
       </a>
     )
   }
   if (healthState.health.status === 'ok') {
     return (
-      <a href="#/overview" className="topbar-health-link">
+      <a href="#/system-status" className="topbar-health-link" aria-label="Mở trạng thái hệ thống">
         <StatusBadge tone="success" dot>
-          API sẵn sàng
+          Backend hoạt động
         </StatusBadge>
       </a>
     )
   }
   return (
-    <a href="#/overview" className="topbar-health-link">
+    <a href="#/system-status" className="topbar-health-link" aria-label="Mở trạng thái hệ thống">
       <StatusBadge tone="warning" dot>
-        API degraded
+        Backend suy giảm
       </StatusBadge>
     </a>
   )
@@ -80,10 +87,15 @@ function TopbarHealthPill({
 export function AppShell({
   activePage,
   currentPage,
+  isSystemStatus = false,
   healthState,
+  session = null,
+  onLogout,
   children,
 }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false)
+  const accountMenuRef = useRef<HTMLDivElement | null>(null)
   const {
     dataMode,
     setDataMode,
@@ -93,15 +105,29 @@ export function AppShell({
   } = useDataMode()
 
   useEffect(() => {
-    if (!mobileMenuOpen) return
+    if (!mobileMenuOpen && !accountMenuOpen) return
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileMenuOpen(false)
+        setAccountMenuOpen(false)
+      }
+    }
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        accountMenuOpen &&
+        accountMenuRef.current &&
+        !accountMenuRef.current.contains(event.target as Node)
+      ) {
+        setAccountMenuOpen(false)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [mobileMenuOpen])
+    window.addEventListener('mousedown', handlePointerDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('mousedown', handlePointerDown)
+    }
+  }, [mobileMenuOpen, accountMenuOpen])
 
   return (
     <div className="app-shell">
@@ -129,8 +155,8 @@ export function AppShell({
               <BrandMarkIcon size={22} />
             </span>
             <span className="brand__text">
-              <strong>Red River BargeLink</strong>
-              <small>Smart Logistics · Bắc Ninh – Hải Phòng</small>
+              <strong>Điều phối Vận tải</strong>
+              <small>Container đa phương thức</small>
             </span>
           </a>
 
@@ -156,7 +182,7 @@ export function AppShell({
               <ul className="nav-list">
                 {NAV_PAGES.filter((page) => page.group === group.id).map(
                   (page) => {
-                    const isActive = activePage === page.id
+                    const isActive = !isSystemStatus && activePage === page.id
                     return (
                       <li key={page.id}>
                         <a
@@ -171,9 +197,6 @@ export function AppShell({
                             <NavIcon pageId={page.id} size={18} />
                           </span>
                           <span className="nav-item__label">{page.name}</span>
-                          <span className="nav-item__code">
-                            {page.featureCode}
-                          </span>
                         </a>
                       </li>
                     )
@@ -189,7 +212,7 @@ export function AppShell({
           <p className="sidebar__footer-meta">
             TEU · VND · kgCO₂e · Asia/Ho_Chi_Minh
           </p>
-          <p className="sidebar__footer-phase">TV6-01 · Foundation UI</p>
+          <p className="sidebar__footer-phase">Container đa phương thức</p>
         </footer>
       </aside>
 
@@ -207,11 +230,11 @@ export function AppShell({
               <MenuIcon size={20} />
             </button>
             <div className="breadcrumb" aria-label="Vị trí hiện tại">
-              <span className="breadcrumb__root">Red River BargeLink</span>
+              <span className="breadcrumb__root">Điều phối Vận tải</span>
               <span className="breadcrumb__sep" aria-hidden="true">
                 /
               </span>
-              <span className="breadcrumb__current">{currentPage.name}</span>
+              <span className="breadcrumb__current">{isSystemStatus ? 'Trạng thái hệ thống' : currentPage.name}</span>
             </div>
           </div>
 
@@ -235,7 +258,7 @@ export function AppShell({
                 aria-pressed={dataMode === 'api'}
                 onClick={() => setDataMode('api')}
               >
-                API Mode
+                Backend
               </button>
               <button
                 type="button"
@@ -247,28 +270,77 @@ export function AppShell({
                 aria-pressed={dataMode === 'mock'}
                 onClick={() => setDataMode('mock')}
               >
-                Mock Mode
+                Mô phỏng
               </button>
             </div>
 
             <TopbarHealthPill healthState={healthState} dataMode={dataMode} />
+
+            <div className="account-menu" ref={accountMenuRef}>
+              <button
+                type="button"
+                className="account-menu__trigger"
+                aria-haspopup="menu"
+                aria-expanded={accountMenuOpen}
+                aria-label="Menu tài khoản"
+                onClick={() => setAccountMenuOpen((open) => !open)}
+              >
+                <span className="account-menu__avatar" aria-hidden="true">
+                  <UserIcon size={15} />
+                </span>
+                <span className="account-menu__name">
+                  {session ? session.displayName : 'Xem trước UI'}
+                </span>
+                <span className="account-menu__tag">Demo</span>
+                <ChevronDownIcon size={14} className="account-menu__chevron" />
+              </button>
+
+              {accountMenuOpen && (
+                <div className="account-menu__dropdown" role="menu" aria-label="Tùy chọn tài khoản">
+                  <div className="account-menu__summary">
+                    <strong>{session ? session.displayName : 'Phiên xem trước'}</strong>
+                    <span>
+                      {session
+                        ? `Tài khoản Demo (@${session.username}) · Chưa kết nối xác thực TV5`
+                        : 'Chưa kết nối xác thực Backend (F14 chờ triển khai)'}
+                    </span>
+                  </div>
+                  <div className="account-menu__divider" />
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="account-menu__action account-menu__action--danger"
+                    onClick={() => {
+                      setAccountMenuOpen(false)
+                      if (onLogout) {
+                        onLogout()
+                      } else {
+                        window.location.hash = '#/login'
+                      }
+                    }}
+                  >
+                    <LogOutIcon size={15} />
+                    <span>Đăng xuất</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </header>
 
         {dataMode === 'mock' && (
-          <div className="mock-banner" role="region" aria-label="Thanh chế độ Mock Data">
+          <div className="mock-banner" role="region" aria-label="Thanh chế độ mô phỏng">
             <div className="mock-banner__info">
-              <InfoIcon size={16} />
+              <InfoIcon size={15} />
               <span>
-                <strong>MOCK DATA:</strong> F1–F5 và màn hình Kết quả (F6) đang
-                dùng dữ liệu mô phỏng / fixture <code>synthetic</code> trong bộ
-                nhớ trình duyệt (không gửi request ghi tới Backend).
+                <strong>Chế độ mô phỏng:</strong> Đang dùng dữ liệu{' '}
+                <code>synthetic</code> trên trình duyệt (không ghi Backend).
               </span>
             </div>
 
             <div className="mock-banner__controls">
               <label className="mock-banner__select-wrap">
-                <span>Trạng thái mô phỏng:</span>
+                <span>Mô phỏng:</span>
                 <select
                   className="field-select field-select--compact"
                   value={mockSimulation}
@@ -278,9 +350,9 @@ export function AppShell({
                   aria-label="Chọn trạng thái mô phỏng giao diện"
                 >
                   <option value="normal">Bình thường</option>
-                  <option value="slow">Loading chậm (1.2s)</option>
-                  <option value="empty">Danh sách rỗng (Empty)</option>
-                  <option value="error">Lỗi API (HTTP 500)</option>
+                  <option value="slow">Tải chậm</option>
+                  <option value="empty">Không có dữ liệu</option>
+                  <option value="error">Mô phỏng lỗi máy chủ</option>
                 </select>
               </label>
 
@@ -290,7 +362,7 @@ export function AppShell({
                 onClick={resetMockData}
               >
                 <RefreshIcon size={13} />
-                <span>Reset dữ liệu Mock</span>
+                <span>Đặt lại dữ liệu</span>
               </button>
 
               <button
@@ -298,7 +370,7 @@ export function AppShell({
                 className="btn btn--secondary btn--sm"
                 onClick={() => setDataMode('api')}
               >
-                Chuyển về API Mode
+                Về dữ liệu Backend
               </button>
             </div>
           </div>

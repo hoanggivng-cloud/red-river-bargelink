@@ -167,7 +167,7 @@ test('F10 refuses real or unrecognized versions in the Mock dataset', () => {
   }
 })
 
-test('F10 real EIR route displays Mock data without a histogram and keeps API Mode blocked', async () => {
+test('F10 EIR route labels synthetic examples and keeps unavailable API statistics honest', async () => {
   const { EirPage } = await vite.ssrLoadModule('/src/pages/EirPage.tsx')
   const { DataModeContext } = await vite.ssrLoadModule('/src/context/dataModeStore.ts')
   globalThis.window = { location: { hash: '#/eir?tab=statistics' } }
@@ -176,7 +176,7 @@ test('F10 real EIR route displays Mock data without a histogram and keeps API Mo
   ))
   try {
     const mock = await renderRoute('mock')
-    assert.match(mock, /Ví dụ TV3 · Mock \/ Synthetic/)
+    assert.match(mock, /Ví dụ synthetic/)
     assert.match(mock, /PORT001/)
     assert.match(mock.replaceAll('<!-- -->', ''), /ICD001_BERTH → PORT001_BERTH/)
     assert.match(mock, /Bến–bến \(berth-to-berth\)/)
@@ -187,11 +187,11 @@ test('F10 real EIR route displays Mock data without a histogram and keeps API Mo
     assert.doesNotMatch(mock, /CSQU3054383|data-chart|NaN|Infinity|Nạp kịch bản từ fixture/)
 
     const api = await renderRoute('api')
-    assert.match(api, /F10 API · BLOCKED/)
+    assert.match(api, /Thống kê chưa khả dụng/)
     assert.doesNotMatch(api, /PORT001|Chi tiết mẫu thời gian|\/v1\/travel-times/)
     window.location.hash = '#/eir'
     const f3 = await renderRoute('mock')
-    assert.match(f3, /đối soát phiếu EIR/)
+    assert.match(f3, /Tiếp nhận chứng từ EIR/)
     assert.match(f3, /Nạp kịch bản từ fixture/)
     assert.doesNotMatch(f3, /Chi tiết mẫu thời gian/)
   } finally {

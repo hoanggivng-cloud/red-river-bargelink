@@ -35,6 +35,8 @@ import {
   validateF5Configuration,
 } from '../../utils/planningHelpers'
 import { AlertCircleIcon, InfoIcon, RefreshIcon } from '../icons/AppIcons'
+import { EntityIdPill } from '../ui/EntityIdPill'
+import { KpiCard } from '../ui/KpiCard'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge, type BadgeTone } from '../ui/StatusBadge'
@@ -406,27 +408,18 @@ export function WeeklyPlanningPanel() {
 
   return (
     <div className="page-stack">
-      <div className="f4-contract-notice" role="note">
-        <InfoIcon size={18} />
-        <div>
-          <strong>Trạng thái hợp đồng F5 (TV1 / TV5 / TV2):</strong> Read API{' '}
-          <code>GET /api/v1/plans</code>, <code>/plans/:id</code> và{' '}
-          <code>/plans/:id/allocations</code> đã có trên Backend. Ở bản source mới
-          của nhóm (<code>red-river-bargelink-main (2).zip</code>), TV1/TV5 đã
-          bổ sung MILP Core, adapter nội bộ <code>/internal/v1/f5/solve</code> và
-          Planning Worker (khác với <code>milp.py</code> stub trong snapshot hiện
-          tại); tuy nhiên <code>PlansController</code> vẫn chỉ mở Read API{' '}
-          <code>GET</code> và chưa triển khai public <code>POST /api/v1/plans</code>
-          . Frontend giữ cơ chế chặn ghi cho tới khi TV5 mở public API, không gọi
-          trực tiếp endpoint nội bộ của Optimizer và không tự viết MILP bằng
-          TypeScript.
+      <details className="integration-diagnostics">
+        <summary>Giới hạn lập kế hoạch vận hành</summary>
+        <div className="integration-diagnostics__content">
+          <p>Đọc kế hoạch đã lưu được hỗ trợ. Tạo và lưu kế hoạch vận hành chưa khả dụng nên nút ghi vẫn bị khóa.</p>
+          <p>Optimizer nghiên cứu chạy riêng trên bộ BASE CONTROL synthetic; không thay thế các lô hàng F2 đang chọn và không nhận tuyến TV2 chưa xác minh.</p>
         </div>
-      </div>
+      </details>
 
       <div className="two-col-grid">
         <SectionCard
           title="Cấu hình bài toán tối ưu tuần (F5)"
-          description="Chọn tập lô hàng F2 đủ điều kiện, thiết lập tham số theo contract và kiểm tra dữ liệu đầu vào."
+          description="Chọn lô hàng đủ điều kiện, nhập tham số và kiểm tra các dữ liệu còn thiếu trước khi lập kế hoạch."
           headerRight={
             dataMode === 'mock' ? (
               <StatusBadge
@@ -436,13 +429,13 @@ export function WeeklyPlanningPanel() {
                 dot
               >
                 {effectiveMode === 'research_base_control'
-                  ? 'NGHIÊN CỨU TV1 · BASE CONTROL'
+                  ? 'NGHIÊN CỨU · synthetic'
                   : effectiveMode === 'fixture_preview'
-                    ? 'MOCK · Mẫu hình dạng DTO'
-                    : 'MOCK · Kiểm tra đầu vào'}
+                    ? 'Mẫu trạng thái · mô phỏng'
+                    : 'Kiểm tra đầu vào · mô phỏng'}
               </StatusBadge>
             ) : (
-              <StatusBadge tone="warning">Chờ POST /api/v1/plans</StatusBadge>
+              <StatusBadge tone="warning">Ghi kế hoạch chưa khả dụng</StatusBadge>
             )
           }
         >
@@ -450,7 +443,7 @@ export function WeeklyPlanningPanel() {
             {dataMode === 'mock' && (
               <div className="f4-mode-box">
                 <span className="f4-mode-box__label">
-                  Chế độ thực hiện F5 trong Mock Mode:
+                  Chế độ xem trước:
                 </span>
                 <div
                   className="segmented"
@@ -471,7 +464,7 @@ export function WeeklyPlanningPanel() {
                       setExecutionMode('input_check')
                     }}
                   >
-                    Kiểm tra đầu vào (Preflight)
+                    Kiểm tra dữ liệu đầu vào
                   </button>
                   <button
                     type="button"
@@ -487,7 +480,7 @@ export function WeeklyPlanningPanel() {
                       setExecutionMode('fixture_preview')
                     }}
                   >
-                    Mẫu hình dạng DTO
+                    Mẫu trạng thái
                   </button>
                   <button
                     type="button"
@@ -508,10 +501,10 @@ export function WeeklyPlanningPanel() {
                 </div>
                 <p className="field-hint">
                   {effectiveMode === 'input_check'
-                    ? 'Kiểm tra lô hàng F2, β, mục tiêu và liệt kê các phụ thuộc còn thiếu trước khi gọi POST /api/v1/plans.'
+                    ? 'Kiểm tra lô hàng đã chọn, ngưỡng rủi ro và các thông tin còn thiếu. Chưa tạo kế hoạch.'
                     : effectiveMode === 'fixture_preview'
-                      ? 'Hiển thị mẫu hình dạng phản hồi từ contract (queued, running, infeasible, timed_out, failed, succeeded) — KHÔNG tính từ lô hàng bạn vừa chọn.'
-                      : 'Đọc bộ đầu vào (f5_input.json) và kết quả MILP đã lưu từ TV1 (base-control-http-v1.json / base-control-milp-v1.json) trên dữ liệu synthetic; không phải chạy Optimizer live từ Frontend và không gắn lên 6 lô F2 Mock.'}
+                      ? 'Chỉ hiển thị trạng thái mô phỏng; không tính kết quả từ lô hàng bạn vừa chọn.'
+                      : 'Hiển thị kết quả BASE CONTROL synthetic đã lưu để tham khảo; đây không phải lần chạy optimizer mới và không dùng lô hàng F2 đang chọn.'}
                 </p>
               </div>
             )}
@@ -555,8 +548,8 @@ export function WeeklyPlanningPanel() {
                   title="Đang tải danh sách lô hàng & danh mục…"
                   description={
                     dataMode === 'mock'
-                      ? 'Đang đọc dữ liệu từ MockDataService (synthetic).'
-                      : 'Đang gọi GET /api/v1/shipments và danh mục F1 từ NestJS.'
+                      ? 'Đang đọc dữ liệu mô phỏng (synthetic).'
+                    : 'Đang tải lô hàng và danh mục đã lưu.'
                   }
                 />
               )}
@@ -754,7 +747,7 @@ export function WeeklyPlanningPanel() {
                     clearConfigOutcome()
                     setEmissionLimitText(e.target.value)
                   }}
-                  placeholder="Để trống = null (chờ chốt D6)"
+                  placeholder="Để trống nếu chưa xác định"
                 />
                 <span className="field-hint">
                   Decimal(18,3); bỏ trống giữ null, không biến thành 0.
@@ -775,12 +768,12 @@ export function WeeklyPlanningPanel() {
                     clearConfigOutcome()
                     setMaxCharteredText(e.target.value)
                   }}
-                  placeholder="Để trống = null (chờ chốt D6)"
+                  placeholder="Để trống nếu chưa xác định"
                 />
               </label>
 
               <label className="form-field">
-                <span>Random seed Monte Carlo (D13)</span>
+                <span>Seed mô phỏng rủi ro (tùy chọn)</span>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -798,10 +791,7 @@ export function WeeklyPlanningPanel() {
 
             <div className="f4-scope-note">
               <strong>Chuyến sà lan (R2–R4) và khóa phân bổ (R6)</strong>{' '}
-              Backend hiện chưa có API danh mục chuyến sà lan{' '}
-              <code>ChuyenSaLan</code> (<code>bargeTripIds</code>). Khóa phân bổ và tối ưu lại trong API Mode đang chờ API F8. TV2 giữ{' '}
-              <code>actual_schedule = MISSING</code> và{' '}
-              <code>logistics_ready = false</code>.
+              Danh mục chuyến sà lan và thao tác khóa phân bổ chưa khả dụng. Lịch chạy TV2 vẫn chưa được xác minh và không được dùng để lập kế hoạch vận hành.
             </div>
               </>
             )}
@@ -840,20 +830,13 @@ export function WeeklyPlanningPanel() {
                 <div className="f4-stale-banner" role="note">
                   <InfoIcon size={16} />
                   <span>
-                    Chế độ này đọc bộ 16 lô nghiên cứu{' '}
-                    <strong>TV1_BASE_CONTROL_APPROVED_20261124</strong> từ{' '}
-                    <code>f5_input.json</code> — tách biệt hoàn toàn với cấu
-                    hình 6 lô F2 Mock và danh sách kế hoạch Backend.
+                    Dùng bộ 16 lô nghiên cứu BASE CONTROL synthetic, tách biệt với các lô hàng F2 đang chọn và danh sách kế hoạch đã lưu.
                   </span>
                 </div>
                 <div className="f5-status-box">
-                  <span className="f5-status-box__label">
-                    Tham số cố định trong <code>f5_input.json</code> (chỉ đọc)
-                  </span>
+                  <span className="f5-status-box__label">Tham số của bộ nghiên cứu (chỉ đọc)</span>
                   <div className="cell-secondary cell-mono">
-                    beta_bps = 1000 (β = 0.1000) · emission_cap_kgco2e = 3024 ·
-                    max_chartered_trips = 0 · seed = 20261124 · trips: SYN_J1,
-                    SYN_J2 (48 TEU)
+                    β = 0.1000 · Giới hạn phát thải = 3.024 kgCO₂e · Chuyến nghiên cứu: SYN_J1, SYN_J2
                   </div>
                 </div>
               </div>
@@ -966,7 +949,7 @@ export function WeeklyPlanningPanel() {
                   <div className="f4-stale-banner" role="note">
                     <InfoIcon size={16} />
                     <div>
-                      <strong>Lưu ý tham số theo contract:</strong>
+                      <strong>Lưu ý về tham số:</strong>
                       <ul className="eir-inline-list">
                         {preflightResult.contractWarnings.map((w) => (
                           <li key={w}>{w}</li>
@@ -998,12 +981,12 @@ export function WeeklyPlanningPanel() {
                 kind="empty"
                 title={
                   dataMode === 'api'
-                    ? 'API Mode: Sẵn sàng kiểm tra cấu hình hoặc đọc kế hoạch đã lưu'
+                    ? 'Sẵn sàng đọc kế hoạch đã lưu'
                     : 'Chưa có kết quả kiểm tra hoặc mẫu F5'
                 }
                 description={
                   dataMode === 'api'
-                    ? 'Chọn lô hàng, nhập ngưỡng β rồi bấm kiểm tra cấu hình, hoặc chọn một bản ghi kế hoạch ở danh sách Read API bên dưới.'
+                    ? 'Chọn một kế hoạch đã lưu bên dưới để xem chi tiết. Kiểm tra cấu hình không ghi kế hoạch.'
                     : 'Chọn lô hàng & tham số bên trái rồi bấm "Kiểm tra & chạy lập kế hoạch tuần", hoặc chuyển sang tab xem mẫu hình dạng kết quả F6.'
                 }
               />
@@ -1023,10 +1006,10 @@ export function WeeklyPlanningPanel() {
                     dot
                   >
                     {f6Bundle.dataOrigin === 'real_read_api'
-                      ? 'NGUỒN TẢI: BACKEND READ API (GET /api/v1/plans)'
+                        ? 'KẾ HOẠCH ĐÃ LƯU'
                       : f6Bundle.dataOrigin === 'research_base_control'
-                        ? 'NGUỒN TẢI: KẾT QUẢ MILP ĐÃ LƯU TỪ TV1 (BASE CONTROL)'
-                        : 'NGUỒN TẢI: FIXTURE HÌNH DẠNG DTO (UI-ONLY)'}
+                        ? 'NGHIÊN CỨU · BASE CONTROL · synthetic'
+                        : 'DỮ LIỆU MÔ PHỎNG · synthetic'}
                   </StatusBadge>
                   <StatusBadge
                     tone={
@@ -1045,7 +1028,7 @@ export function WeeklyPlanningPanel() {
                   <div className="f4-result-stack">
                     <div className="teu-preview-bar">
                       <div>
-                        <span>Quy mô đầu vào (f5_input.json)</span>
+                        <span>Quy mô bộ nghiên cứu</span>
                         <strong>
                           {f6Bundle.researchSummary.shipmentCount} lô ·{' '}
                           {f6Bundle.researchSummary.containerCount} container ·{' '}
@@ -1080,7 +1063,7 @@ export function WeeklyPlanningPanel() {
                           </div>
                           <span className="field-hint">
                             ETD {formatDateTimeVn(trip.departureAt)} → ETA{' '}
-                            {formatDateTimeVn(trip.arrivalAt)} (từ f5_input.json)
+                            {formatDateTimeVn(trip.arrivalAt)}
                           </span>
                         </div>
                       ))}
@@ -1093,7 +1076,7 @@ export function WeeklyPlanningPanel() {
                       · <code>logistics_ready = {String(f6Bundle.researchSummary.logisticsReady)}</code>{' '}
                       ·{' '}
                       {f6Bundle.researchSummary.mismatches.length === 0
-                        ? 'Khớp 100% giữa f5_input.json, HTTP evidence và MILP verification.'
+                        ? 'Các giá trị đầu vào và kết quả nghiên cứu đã khớp khi đối soát.'
                         : f6Bundle.researchSummary.mismatches.join(' ')}
                     </div>
                   </div>
@@ -1101,9 +1084,7 @@ export function WeeklyPlanningPanel() {
 
                 <div className="f5-status-split">
                   <div className="f5-status-box">
-                    <span className="f5-status-box__label">
-                      Vòng đời kế hoạch (<code>KeHoach.status</code>)
-                    </span>
+                          <span className="f5-status-box__label">Trạng thái kế hoạch</span>
                     <div className="f5-status-box__value">
                       <StatusBadge
                         tone={PLAN_STATUS_TONE[f6Bundle.planStatus]}
@@ -1159,44 +1140,33 @@ export function WeeklyPlanningPanel() {
                 )}
 
                 <div className="f4-cost-compare">
-                  <article className="kpi-tile">
-                    <span className="kpi-tile__label">Tổng chi phí (VND)</span>
-                    <strong className="kpi-tile__value cell-mono">
-                      {f6Bundle.totalCostVnd !== null
+                  <KpiCard
+                    label="Chi phí vận tải"
+                    value={
+                      f6Bundle.totalCostVnd !== null
                         ? formatVndString(f6Bundle.totalCostVnd)
-                        : 'Chưa có dữ liệu (null)'}
-                    </strong>
-                    <span className="kpi-tile__hint">
-                      KeHoach.totalCostVnd
-                    </span>
-                  </article>
-                  <article className="kpi-tile">
-                    <span className="kpi-tile__label">
-                      Tổng phát thải (kgCO₂e)
-                    </span>
-                    <strong className="kpi-tile__value cell-mono">
-                      {f6Bundle.totalCo2eKg !== null
-                        ? `${f6Bundle.totalCo2eKg} kgCO₂e`
-                        : 'Chưa có dữ liệu (null)'}
-                    </strong>
-                    <span className="kpi-tile__hint">
-                      KeHoach.totalCo2eKg
-                    </span>
-                  </article>
+                        : 'Chưa có dữ liệu'
+                    }
+                    accent="teal"
+                  />
+                  <KpiCard
+                    label="Tổng phát thải"
+                    value={f6Bundle.totalCo2eKg !== null ? f6Bundle.totalCo2eKg : 'Chưa có dữ liệu'}
+                    unit={f6Bundle.totalCo2eKg !== null ? 'kgCO₂e' : undefined}
+                    accent="green"
+                  />
                 </div>
 
                 <div className="f5-handoff-box">
                   <div className="f5-handoff-box__content">
-                    <div>
-                      <strong>Đầu ra bàn giao sang màn hình F6:</strong> Plan ID{' '}
-                      <code className="code-pill">{f6Bundle.planId}</code> · Cửa
-                      sổ: {formatDateTimeVn(f6Bundle.windowStart)} →{' '}
-                      {formatDateTimeVn(f6Bundle.windowEnd)} ·{' '}
-                      {f6Bundle.allocations.length} phân bổ.
-                    </div>
-                    <div className="cell-secondary">
-                      Route ID &amp; điểm trung gian giữ nguyên{' '}
-                      <code>null</code> khi Read DTO chưa trả về.
+                    <div className="f4-result-badges">
+                      <strong>Đầu ra bàn giao sang màn hình F6:</strong>
+                      <EntityIdPill id={f6Bundle.planId} label="Plan ID" />
+                      <span>
+                        {formatDateTimeVn(f6Bundle.windowStart)} →{' '}
+                        {formatDateTimeVn(f6Bundle.windowEnd)} ·{' '}
+                        {f6Bundle.allocations.length} phân bổ
+                      </span>
                     </div>
                   </div>
                   <button
@@ -1230,13 +1200,13 @@ export function WeeklyPlanningPanel() {
           <SectionCard
             title={
               dataMode === 'api'
-                ? 'Danh sách kế hoạch đã lưu (Read API GET /api/v1/plans)'
-                : 'Danh sách kế hoạch mẫu trong Mock Mode (MockDataService)'
+                ? 'Kế hoạch đã lưu'
+                : 'Kế hoạch mô phỏng'
             }
             description={
               dataMode === 'api'
-                ? 'Đọc trực tiếp từ GET /api/v1/plans trên Backend (tách biệt hoàn toàn với API tạo kế hoạch POST /api/v1/plans).'
-                : 'Dữ liệu giả lập theo shape DTO để kiểm tra luồng xem chi tiết và chuyển tiếp sang màn hình F6 (chưa gọi Backend thật).'
+                ? 'Danh sách chỉ đọc; tạo và lưu kế hoạch vận hành chưa khả dụng.'
+                : 'Dữ liệu mô phỏng dùng để kiểm tra giao diện; không phải kết quả vận hành.'
             }
             headerRight={
               <button
@@ -1256,8 +1226,8 @@ export function WeeklyPlanningPanel() {
                 title="Đang tải danh sách kế hoạch…"
                 description={
                   dataMode === 'mock'
-                    ? 'Đang đọc kế hoạch mẫu từ MockDataService.'
-                    : 'Đang gọi GET /api/v1/plans trên NestJS Backend.'
+                    ? 'Đang đọc kế hoạch mô phỏng.'
+                    : 'Đang tải danh sách kế hoạch đã lưu.'
                 }
               />
             )}
@@ -1278,7 +1248,7 @@ export function WeeklyPlanningPanel() {
                 title="Chưa có kế hoạch nào được lưu"
                 description={
                   dataMode === 'api'
-                    ? 'GET /api/v1/plans trả 0 bản ghi trong PostgreSQL hiện tại.'
+                    ? 'Hiện chưa có kế hoạch đã lưu.'
                     : 'Không có kế hoạch mẫu trong trạng thái mô phỏng này.'
                 }
               />

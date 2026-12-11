@@ -8,6 +8,7 @@ import {
   type EirTravelTimeFilters,
 } from '../../utils/eirTravelTimeExample'
 import { formatDateTimeVn } from '../../utils/formatters'
+import { KpiCard } from '../ui/KpiCard'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
@@ -85,27 +86,35 @@ export function MockEirTravelTimePanel() {
         />
       ) : (
         <>
-          <div className="kpi-skeleton-grid" aria-label="Chỉ tiêu thống kê EIR">
-            <article className="kpi-tile">
-              <span className="kpi-tile__label">Cặp EIR hợp lệ</span>
-              <strong className="kpi-tile__value">{samples.length}</strong>
-            </article>
-            <article className="kpi-tile">
-              <span className="kpi-tile__label">Mẫu thời gian</span>
-              <strong className="kpi-tile__value">{samples.length}</strong>
-            </article>
+          <div className="kpi-grid" aria-label="Chỉ tiêu thống kê EIR">
+            <KpiCard
+              label="Cặp EIR hợp lệ"
+              value={samples.length}
+              unit="cặp"
+              accent="teal"
+            />
+            <KpiCard
+              label="Mẫu thời gian"
+              value={samples.length}
+              unit="mẫu"
+              accent="cyan"
+            />
             {!hasFilters && (
               <>
-                <article className="kpi-tile">
-                  <span className="kpi-tile__label">Bản ghi EIR đầu vào</span>
-                  <strong className="kpi-tile__value">{example.counts.received}</strong>
-                  <span className="kpi-tile__hint">Đã xác nhận {example.counts.confirmed}</span>
-                </article>
-                <article className="kpi-tile">
-                  <span className="kpi-tile__label">Bản ghi bị loại</span>
-                  <strong className="kpi-tile__value">{example.counts.excluded}</strong>
-                  {unconfirmedExcluded > 0 && <span className="kpi-tile__hint">Chưa xác nhận {unconfirmedExcluded}</span>}
-                </article>
+                <KpiCard
+                  label="Bản ghi EIR đầu vào"
+                  value={example.counts.received}
+                  unit="phiếu"
+                  accent="navy"
+                  hint={`Đã xác nhận ${example.counts.confirmed}`}
+                />
+                <KpiCard
+                  label="Bản ghi bị loại"
+                  value={example.counts.excluded}
+                  unit="phiếu"
+                  accent="amber"
+                  hint={unconfirmedExcluded > 0 ? `Chưa xác nhận ${unconfirmedExcluded}` : undefined}
+                />
               </>
             )}
           </div>
@@ -147,8 +156,8 @@ export function MockEirTravelTimePanel() {
                       <td>{sample.originNode} → {sample.port}</td>
                       <td>{boundaryLabel(sample.boundary)} · {sample.mode}</td>
                       <td>{seasonLabel(sample.season)}</td>
-                      <td className="cell-mono">{formatDateTimeVn(sample.arrivalUtc)}</td>
-                      <td className="cell-mono">{numberFormat.format(sample.hours)}</td>
+                      <td className="cell-num">{formatDateTimeVn(sample.arrivalUtc)}</td>
+                      <td className="cell-num">{numberFormat.format(sample.hours)}</td>
                     </tr>
                   ))}
                 </tbody>
