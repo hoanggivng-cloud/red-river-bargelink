@@ -320,6 +320,85 @@ describe('EirLifecycleService', () => {
     ]);
   });
 
+  describe('audit read boundary (separate from review mutations)', () => {
+    function serviceWith(settings: Record<string, unknown>) {
+      return new EirLifecycleService(
+        repository as unknown as EirPersistenceRepository,
+        review as unknown as EirReviewValidationService,
+        {
+          get: (key: string, fallback?: unknown) =>
+            key in settings ? settings[key] : fallback,
+        } as never,
+      );
+    }
+
+    it('reads audit history with only the browser-read capability enabled', async () => {
+      repository.findDocumentStatus.mockResolvedValueOnce('rejected');
+      repository.findReviewAudits.mockResolvedValueOnce([
+        { revision: 1, eventType: 'rejected' },
+      ]);
+      const readOnly = serviceWith({
+        NODE_ENV: 'development',
+        EIR_BROWSER_READ_ENABLED: true,
+        EIR_REVIEW_MUTATIONS_ENABLED: false,
+      });
+      await expect(readOnly.readAuditHistory(documentId)).resolves.toEqual([
+        { revision: 1, eventType: 'rejected' },
+      ]);
+    });
+
+    it('fails closed when neither read nor review capability is enabled', async () => {
+      const disabled = serviceWith({
+        NODE_ENV: 'development',
+        EIR_BROWSER_READ_ENABLED: false,
+        EIR_REVIEW_MUTATIONS_ENABLED: false,
+      });
+      await expect(disabled.readAuditHistory(documentId)).rejects.toMatchObject(
+        { response: { code: 'EIR_AUDIT_READ_DISABLED' } },
+      );
+      expect(repository.findDocumentStatus).not.toHaveBeenCalled();
+      expect(repository.findReviewAudits).not.toHaveBeenCalled();
+    });
+
+    it('fails closed outside development/test even if a flag is set', async () => {
+      const production = serviceWith({
+        NODE_ENV: 'production',
+        EIR_BROWSER_READ_ENABLED: true,
+        EIR_REVIEW_MUTATIONS_ENABLED: true,
+      });
+      await expect(
+        production.readAuditHistory(documentId),
+      ).rejects.toMatchObject({
+        response: { code: 'EIR_AUDIT_READ_DISABLED' },
+      });
+      expect(repository.findReviewAudits).not.toHaveBeenCalled();
+    });
+
+    it('keeps confirm and reject blocked when only browser read is enabled', async () => {
+      const readOnly = serviceWith({
+        NODE_ENV: 'development',
+        EIR_BROWSER_READ_ENABLED: true,
+        EIR_REVIEW_MUTATIONS_ENABLED: false,
+      });
+      await expect(readOnly.confirm(confirmInput)).rejects.toMatchObject({
+        response: { code: 'EIR_REVIEW_MUTATIONS_DISABLED' },
+      });
+      await expect(
+        readOnly.reject({
+          documentId,
+          expectedAttemptNumber: 2,
+          expectedSnapshotHash: snapshotHash,
+          expectedRevision: 0,
+          reason: 'synthetic test reason',
+        }),
+      ).rejects.toMatchObject({
+        response: { code: 'EIR_REVIEW_MUTATIONS_DISABLED' },
+      });
+      expect(repository.confirmPendingDocument).not.toHaveBeenCalled();
+      expect(repository.rejectPendingDocument).not.toHaveBeenCalled();
+    });
+  });
+
   it('trims and persists an explicit bounded rejection reason', async () => {
     const result = await service.reject({
       documentId,

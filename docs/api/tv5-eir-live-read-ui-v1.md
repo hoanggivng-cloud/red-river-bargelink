@@ -24,6 +24,13 @@ query is bounded and ordered by upload time and ID.
 - When enabled, the Backend binds to `127.0.0.1`, and the read guard also checks
   the socket peer is loopback. Existing CORS remains restricted to
   `FRONTEND_ORIGIN`.
+- Both read routes work with `EIR_BROWSER_READ_ENABLED=true` alone;
+  `EIR_UPLOAD_ENABLED` and `EIR_REVIEW_MUTATIONS_ENABLED` may stay `false`.
+  The detail route's audit summary uses a separate audit-read check
+  (`development`/`test` and either the browser-read or the review flag). Before
+  2026-12-12 it wrongly reused the review-mutation check and returned
+  `404 EIR_REVIEW_MUTATIONS_DISABLED` whenever review mutations were off. The
+  audit check fails closed with `404 EIR_AUDIT_READ_DISABLED`.
 - The UI displays the synthetic/research label and keeps file upload,
   confirmation and rejection controls disabled.
 - Upload and review endpoints remain protected by their existing loopback,

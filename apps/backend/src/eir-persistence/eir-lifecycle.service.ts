@@ -407,7 +407,7 @@ export class EirLifecycleService {
   }
 
   async readAuditHistory(documentId: string) {
-    this.assertLocalBoundary();
+    this.assertAuditReadBoundary();
     if (!UUID_PATTERN.test(documentId)) throw invalidInput();
     const status = await this.repository.findDocumentStatus(documentId);
     if (!status)
@@ -430,6 +430,28 @@ export class EirLifecycleService {
       throw new ConflictException({
         code: 'EIR_DOCUMENT_NOT_PENDING',
         message: 'Only a pending EIR document can be changed.',
+      });
+  }
+
+  /**
+   * Reading audit history is not a review mutation. It is allowed only in
+   * development/test, and only when either the local review workflow or the
+   * read-only research browser capability is enabled. The HTTP routes keep
+   * their own guards (workflow token, loopback client).
+   */
+  private assertAuditReadBoundary(): void {
+    if (
+      !['development', 'test'].includes(
+        this.config.get<string>('NODE_ENV', ''),
+      ) ||
+      !(
+        this.config.get<boolean>('EIR_BROWSER_READ_ENABLED', false) ||
+        this.config.get<boolean>('EIR_REVIEW_MUTATIONS_ENABLED', false)
+      )
+    )
+      throw new NotFoundException({
+        code: 'EIR_AUDIT_READ_DISABLED',
+        message: 'EIR audit history is not readable in this environment.',
       });
   }
 
