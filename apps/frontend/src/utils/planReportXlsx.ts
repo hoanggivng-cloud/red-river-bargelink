@@ -130,7 +130,7 @@ function zip(parts: [string, string][]): Uint8Array<ArrayBuffer> {
   return output
 }
 
-export function createPlanReportXlsx(report: PlanReport): Uint8Array<ArrayBuffer> {
+export function createPlanReportXlsx(report: Pick<PlanReport, 'tables'>): Uint8Array<ArrayBuffer> {
   const sheets = report.tables.map((table, index) => ({ id: index + 1, table }))
   const types = sheets.map(({ id }) => `<Override PartName="/xl/worksheets/sheet${id}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')
   const declarations = sheets.map(({ id, table }) => `<sheet name="${xml(table.name)}" sheetId="${id}" r:id="rId${id}"/>`).join('')

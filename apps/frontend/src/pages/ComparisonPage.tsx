@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { formatApiError, isAbortError } from '../api/client'
 import { ComparisonCharts, ModalSplitComparisonSection } from '../components/comparison/ComparisonCharts'
 import { GreenLogisticsDashboard } from '../components/comparison/GreenLogisticsDashboard'
+import { HybridModeComparisonView } from '../components/research/HybridModeComparisonView'
 import {
   AlertCircleIcon,
   InfoIcon,
@@ -112,7 +113,32 @@ function readHash() {
   return typeof window === 'undefined' ? '' : window.location.hash
 }
 
+/** Hybrid research mode comparison: offline verified evidence only, no plan or API state. */
+function HybridComparisonPage({ hash }: { hash: string }) {
+  return (
+    <div className="page-stack">
+      <PageHeader
+        title="So sánh mode · Nghiên cứu Hybrid"
+        subtitle="So sánh Chi phí thấp nhất, Cân bằng và Xanh nhất của một kịch bản Hybrid đã chạy offline."
+        stageLabel="Nghiên cứu offline"
+        stageTone="info"
+        actions={
+          <button type="button" className="btn btn--secondary" onClick={() => navigateToHash('#/comparison')}>
+            So sánh kế hoạch
+          </button>
+        }
+      />
+      <HybridModeComparisonView requestedScenarioId={getHashQueryParam(hash, 'scenario')} />
+    </div>
+  )
+}
+
 export function ComparisonPage() {
+  const hash = useSyncExternalStore(subscribeToHash, readHash, readHash)
+  return getHashQueryParam(hash, 'view') === 'hybrid' ? <HybridComparisonPage hash={hash} /> : <PlanComparisonPage />
+}
+
+function PlanComparisonPage() {
   const { dataService, dataMode, mockSimulation, mockVersion } = useDataMode()
   const hash = useSyncExternalStore(subscribeToHash, readHash, readHash)
   const tab = getHashQueryParam(hash, 'tab') === 'green' ? 'green' : 'comparison'
@@ -327,6 +353,13 @@ export function ComparisonPage() {
               }}
             >
               Quay lại F5
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary"
+              onClick={() => navigateToHash('#/comparison?view=hybrid')}
+            >
+              Nghiên cứu Hybrid
             </button>
           </div>
         }
