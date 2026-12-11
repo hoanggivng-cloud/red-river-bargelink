@@ -9,6 +9,7 @@ import {
 } from '../components/icons/AppIcons'
 import { BargeCostAllocationPanel } from '../components/results/BargeCostAllocationPanel'
 import { BargeGanttPanel } from '../components/results/BargeGanttPanel'
+import { F1CatalogMapSection } from '../components/results/F1CatalogMapSection'
 import { PageHeader } from '../components/ui/PageHeader'
 import { SectionCard } from '../components/ui/SectionCard'
 import { StateNotice } from '../components/ui/StateNotice'
@@ -118,6 +119,7 @@ export function ResultsPage() {
     key: string
     shipments: ShipmentRecord[]
     locations: LocationRecord[]
+    locationsError: string | null
     warnings: string[]
   } | null>(null)
   const [listError, setListError] = useState<{
@@ -228,6 +230,7 @@ export function ResultsPage() {
         key: listDepsKey,
         shipments: shipmentPage.status === 'fulfilled' ? shipmentPage.value?.items ?? [] : [],
         locations: locations.status === 'fulfilled' ? locations.value : [],
+        locationsError: locations.status === 'rejected' ? formatApiError(locations.reason).message : null,
         warnings,
       })
     })
@@ -713,6 +716,19 @@ export function ResultsPage() {
             description="Hãy chọn kế hoạch ở danh sách phía trên hoặc quay lại màn hình F5 để mở một kế hoạch."
           />
         )}
+
+      {dataMode === 'api' && !hashState.planId && !f6Bundle && (
+        <F1CatalogMapSection
+          state={
+            !currentLookups
+              ? { status: 'loading' }
+              : currentLookups.locationsError
+                ? { status: 'error', message: currentLookups.locationsError }
+                : { status: 'ready', locations: currentLookups.locations }
+          }
+          onRetry={() => setReloadTick((t) => t + 1)}
+        />
+      )}
 
       {!loadingDetail &&
         !activeDetailError &&

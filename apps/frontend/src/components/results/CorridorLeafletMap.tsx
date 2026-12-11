@@ -26,6 +26,8 @@ type CorridorLeafletMapProps = {
   selectedNodeCode: string | null
   onSelectNode: (nodeCode: string | null) => void
   onSelectShipment: (shipmentId: string) => void
+  /** `catalog` shows F1 locations without a plan: no journey or schematic controls. */
+  variant?: 'plan' | 'catalog'
 }
 
 const DIM_PANE = 'f6DimPane'
@@ -128,6 +130,29 @@ function buildPopupElement(
 
   const details = document.createElement('div')
   details.className = 'f6-map-popup__meta'
+
+  if (node.catalog) {
+    const catalogLines: Array<[string, string]> = [
+      ['Loại địa điểm', node.catalog.nodeTypeLabel],
+      ['Tọa độ WGS84', formatCoordinates(node.latitude, node.longitude)],
+      ['Xác minh', node.catalog.verificationLabel],
+      ['Phê duyệt', node.catalog.approvalLabel],
+      ['Nguồn', node.sourceName],
+    ]
+    if (node.catalog.warning) catalogLines.push(['Lưu ý', node.catalog.warning])
+    for (const [label, value] of catalogLines) {
+      const row = document.createElement('div')
+      const keyEl = document.createElement('span')
+      keyEl.textContent = `${label}: `
+      const valEl = document.createElement('strong')
+      valEl.textContent = value
+      row.appendChild(keyEl)
+      row.appendChild(valEl)
+      details.appendChild(row)
+    }
+    container.appendChild(details)
+    return container
+  }
 
   const lines: Array<[string, string]> = [
     ['WGS84', formatCoordinates(node.latitude, node.longitude)],
@@ -246,7 +271,9 @@ export default function CorridorLeafletMap({
   selectedNodeCode,
   onSelectNode,
   onSelectShipment,
+  variant = 'plan',
 }: CorridorLeafletMapProps) {
+  const isCatalog = variant === 'catalog'
   const containerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<L.Map | null>(null)
   const markersLayerRef = useRef<L.LayerGroup | null>(null)
@@ -542,19 +569,22 @@ export default function CorridorLeafletMap({
             <NavIcon pageId="results" size={14} />
             <span>Vừa khung ({mapModel.nodes.length} điểm)</span>
           </button>
-          <button
-            type="button"
-            className="btn btn--secondary btn--sm"
-            disabled={journeyNodes.length === 0}
-            onClick={fitSelectedJourney}
-          >
-            <span>Căn lô đang chọn</span>
-          </button>
+          {!isCatalog && (
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              disabled={journeyNodes.length === 0}
+              onClick={fitSelectedJourney}
+            >
+              <span>Căn lô đang chọn</span>
+            </button>
+          )}
           <StatusBadge tone="warning">
             Chưa có GeoJSON/Polyline
           </StatusBadge>
         </div>
 
+        {!isCatalog && (
         <label
           className={
             showSchematicLayer
@@ -571,6 +601,7 @@ export default function CorridorLeafletMap({
           <NavIcon pageId="catalog" size={14} />
           <span>Hiện lớp sơ đồ kết nối minh họa</span>
         </label>
+        )}
       </div>
 
       {showSchematicLayer && (
