@@ -1,10 +1,12 @@
 % !TEX program = xelatex
 % !TEX root = main-ch2.tex
 % Bản dựng riêng Chương 2 (để đọc/sửa nhanh). Bản đầy đủ: main.tex.
-% Tham chiếu sang chương khác (\ref) sẽ hiện "??" trong bản này – bình thường.
+% Tham chiếu sang chương khác lấy số từ bản đầy đủ (xr-hyper đọc build/chapters/01-gioi-thieu.aux): build main.tex trước.
 \RequirePackage{fix-cm}
 \documentclass[12pt,a4paper,oneside]{extreport}
+\usepackage{xr-hyper} % phải nạp trước hyperref (trong preamble)
 \input{preamble}
+\externaldocument{build/chapters/01-gioi-thieu}
 
 \drafttrue
 

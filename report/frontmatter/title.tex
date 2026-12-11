@@ -1,29 +1,61 @@
-% Trang bìa
+% Trang bìa – theo mẫu Trường ĐH Giao thông vận tải TP. Hồ Chí Minh (UTH).
+% Logo: đặt file figures/logo-uth.png (không tự tải từ internet). Chưa có file thì hiện khung xám "Logo UTH".
+% Lề đối xứng riêng cho trang bìa (\newgeometry), khung viền đôi xanh navy chỉ vẽ trên trang này.
+\definecolor{navyuth}{RGB}{0,32,96}
+\newgeometry{left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.6cm}
 \begin{titlepage}
+  % ---- Khung viền đôi (cách mép giấy 1,5 cm) ----
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[navyuth, line width=2pt]
+      ([xshift=1.5cm, yshift=-1.5cm]current page.north west) rectangle
+      ([xshift=-1.5cm, yshift=1.5cm]current page.south east);
+    \draw[navyuth, line width=0.6pt]
+      ([xshift=1.75cm, yshift=-1.75cm]current page.north west) rectangle
+      ([xshift=-1.75cm, yshift=1.75cm]current page.south east);
+  \end{tikzpicture}%
   \centering
-  {\bfseries TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI THÀNH PHỐ HỒ CHÍ MINH\par}
-  \vspace{0.5em}
-  \todo{Điền tên khoa/viện quản lý đồ án}\par
-  \vspace{3cm}
+  {\bfseries BỘ XÂY DỰNG\par}
+  \vspace{0.3em}
+  {\bfseries TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP. HỒ CHÍ MINH\par}
+  \vspace{1.2cm}
+
+  \IfFileExists{figures/logo-uth.png}{%
+    \includegraphics[width=0.5\linewidth]{logo-uth}%
+  }{%
+    \begin{tikzpicture}
+      \node[draw=gray, text=gray, line width=0.6pt,
+            minimum width=0.5\linewidth, minimum height=4.5cm] {Logo UTH};
+    \end{tikzpicture}%
+  }\par
+  \vspace{1.2cm}
 
   {\Large\bfseries ĐỒ ÁN SMART LOGISTICS\par}
-  \vspace{2cm}
+  \vspace{0.6cm}
+  {\bfseries LỚP HỌC PHẦN: \makebox[6cm]{\dotfill}\par}
+  \vspace{1.2cm}
 
-  {\large\bfseries HỆ THỐNG TỐI ƯU PHÂN BỔ CONTAINER XUẤT KHẨU GIỮA XE TẢI VÀ SÀ LAN TRÊN TUYẾN BẮC NINH – HẢI PHÒNG\par}
-  \vspace{1em}
-  {\itshape Red River BargeLink\par}
-  \vspace{3cm}
+  {\Large\bfseries HỆ THỐNG TỐI ƯU PHÂN BỔ CONTAINER\\[2pt]
+   XUẤT KHẨU GIỮA XE TẢI VÀ SÀ LAN\\[2pt]
+   TRÊN TUYẾN BẮC NINH – HẢI PHÒNG\par}
+  \vspace{0.4cm}
+  {\large Red River BargeLink\par}
+  \vspace{1.4cm}
 
-  \begin{tabular}{@{}ll@{}}
-    Giảng viên hướng dẫn: & \todo{Học hàm, học vị, họ tên GVHD} \\[0.5em]
-    Nhóm thực hiện:       & \todo{Thành viên 1 – MSSV} \\
-                          & \todo{Thành viên 2 – MSSV} \\
-                          & \todo{Thành viên 3 – MSSV} \\
-                          & \todo{Thành viên 4 – MSSV} \\
-                          & \todo{Thành viên 5 – MSSV} \\
-                          & \todo{Thành viên 6 – MSSV} \\
-  \end{tabular}
+  % ---- Khối thông tin: căn trái, thụt 1,5 cm ----
+  {\raggedright\leftskip=1.5cm
+   Giảng viên hướng dẫn: TS. Nguyễn Thị Khánh Tiên\par
+   \vspace{0.5em}
+   Nhóm sinh viên thực hiện:\par
+   \vspace{0.3em}
+   \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+     Họ và tên                & MSSV \\
+     Nguyễn Thị Hoàng Giang   & \makebox[3.5cm]{\dotfill} \\
+     Huỳnh Nam Trường         & \makebox[3.5cm]{\dotfill} \\
+     Nguyễn Thị Quỳnh Giang   & \makebox[3.5cm]{\dotfill} \\
+     Nguyễn Viết Hoàng        & \makebox[3.5cm]{\dotfill} \\
+   \end{tabular}\par}
 
   \vfill
-  {\bfseries Thành phố Hồ Chí Minh, \todo{tháng/năm}\par}
+  {\bfseries Thành phố Hồ Chí Minh, năm 2026\par}
 \end{titlepage}
+\restoregeometry

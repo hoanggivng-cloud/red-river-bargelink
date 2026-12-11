@@ -15,9 +15,10 @@ Mã nguồn LaTeX của báo cáo đồ án Smart Logistics. Biên dịch bằng
 
 ```bash
 cd report
-latexmk            # tạo build/main.pdf
+latexmk            # tạo cả 3 PDF: build/main.pdf (bản đầy đủ), build/main-ch1.pdf, build/main-ch2.pdf
+latexmk main.tex   # chỉ dựng bản đầy đủ
 latexmk -c         # xoá file phụ, giữ PDF
-python3 scripts/check_sources.py   # kiểm tra nguồn trích dẫn
+python scripts/check_sources.py   # kiểm tra nguồn trích dẫn
 ```
 
 Đặt `\draftfalse` thay cho `\drafttrue` trong `main.tex` khi in bản nộp: ẩn `\todo`, bỏ tô nền `\chuaxacminh` và không in danh sách nguồn chưa xác minh.

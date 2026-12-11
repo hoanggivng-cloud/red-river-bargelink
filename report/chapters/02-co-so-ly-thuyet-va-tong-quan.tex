@@ -4,14 +4,16 @@
 % viết theo chủ đề, cuối mỗi mục 1–2 câu liên hệ đề tài.
 %
 % RÀNG BUỘC NGUỒN: mỗi \parencite chỉ gắn với luận điểm có trong sources/notes-chuong-2.md.
-%   Nguồn [TĐ] (steadieseifi2014, crainic2000, roso2009dryport, charnes1959, glec2023, iso14083)
-%   chỉ dẫn đúng khái niệm theo tiêu đề và bọc \chuaxacminh{}.
-%   Kiến thức giáo khoa: kèm \todo{cần nguồn giáo trình}, không tự đặt tên sách.
+%   Nguồn [TĐ] (steadieseifi2014, crainic2000, roso2009dryport, charnes1959) chỉ dẫn đúng khái niệm
+%   theo tiêu đề và bọc \chuaxacminh{}. Giáo trình: wolsey2020integer, birge2011stochastic,
+%   rubinstein2016montecarlo, sprague1980dss (xem mục Bổ sung trong notes).
+%   Thuật ngữ không có nguồn được viết thành QUY ƯỚC của đề tài.
 %
 % RANH GIỚI VỚI CHƯƠNG 1: không nhắc lại số liệu thực trạng của Mục 1.1–1.2;
 %   Phần A trình bày lý thuyết tổng quát; mô hình cụ thể của đề tài để dành cho chương sau.
-% Ký hiệu theo BA v0.3: x_i (xe tải), y_{it} (sà lan chuyến t), z_t (mở chuyến).
-%   docs/model/milp-spec.md dùng ký hiệu khác (y_l xe tải, x_lj sà lan) – nhóm cần thống nhất.
+% Khi BA v0.3 và BA 0.4-review khác nhau: theo BA 0.4-review (ε-constraint E ≤ ε, p ≤ β, K, lô khóa).
+%   q95 bắt buộc, T_switch, λE, biến gắn cờ s_i (chỉ có ở BA v0.3) chỉ nêu ở dạng lý thuyết/hướng mở rộng.
+% Ký hiệu theo docs/model/milp-spec.md: y_l (lô l đi xe tải), x_lj (lô l đi chuyến j), z_j (mở chuyến j).
 
 \chapter{Cơ sở lý thuyết và tổng quan tài liệu}
 \label{ch:tong-quan}
@@ -23,59 +25,60 @@
 \subsection{Vận tải đa phương thức và cảng cạn}
 \label{subsec:da-phuong-thuc}
 
-Một chuỗi vận chuyển container từ nhà máy tới cảng biển có thể dùng một hay nhiều phương thức. Theo cách hiểu thông dụng, vận tải đa phương thức (multimodal) là việc chuyên chở hàng bằng ít nhất hai phương thức khác nhau; vận tải liên phương thức (intermodal) là trường hợp riêng, trong đó hàng được giữ nguyên trong một đơn vị xếp dỡ như container suốt hành trình và chỉ đơn vị này được chuyển giữa các phương tiện.
-\todo{cần nguồn giáo trình: định nghĩa multimodal và intermodal.}
+Một chuỗi vận chuyển container từ nhà máy tới cảng biển có thể dùng một hay nhiều phương thức. Theo khoản 1 Điều 2 Nghị định 87/2009/NĐ-CP (bản hợp nhất năm 2026), vận tải đa phương thức là việc vận chuyển hàng hóa bằng ít nhất hai phương thức vận tải khác nhau trên cơ sở hợp đồng vận tải đa phương thức \parencite{vbhn39_2026}.
 
 Vận tải đồng bộ (synchromodal) bổ sung thêm tính linh hoạt trong lúc thực hiện. Điểm khác biệt so với vận tải đa phương thức thông thường là hàng có thể được chuyển sang phương thức khác ngay cả khi container đã lên đường \parencite{zweers2020hinterland}. Lập kế hoạch synchromodal vì vậy được hiểu là bài toán tối ưu việc di chuyển hàng qua nhiều phương thức nhằm giảm chi phí, nâng hiệu quả và hướng tới tính bền vững \parencite{zhang2025synchromodal}. Về mặt kinh tế, sà lan và tàu hỏa thường có chi phí thấp hơn và ít tác động môi trường hơn xe tải, nhưng việc lập kế hoạch cho hai phương thức này phức tạp hơn đáng kể \parencite{zweers2020hinterland}.
 
-Trong chuỗi liên phương thức nối cảng biển với vùng sản xuất, cảng cạn đóng vai trò điểm chuyển tiếp. Khái niệm \chuaxacminh{cảng cạn (dry port)} được dùng để chỉ đầu mối nội địa kết nối cảng biển với vùng hậu phương \parencite{roso2009dryport}. Ở Việt Nam, đầu mối loại này thường được gọi là ICD (Inland Container Depot). Trên hành lang phía Bắc, tuyến sà lan từ cảng biển Hải Phòng tới ICD Quế Võ dài khoảng 120~km, đi qua các sông Cấm, Kinh Thầy, Thái Bình và Đuống; ICD Quế Võ tiếp nhận được sà lan tới 160~TEU, còn bến sà lan của TC-HICT dài 150~m với 2 cẩu, có thể làm hàng đồng thời cho 2 sà lan 160~TEU \parencite{hung2025lachhuyen}.
+Trong chuỗi vận tải đa phương thức nối cảng biển với vùng sản xuất, cảng cạn đóng vai trò điểm chuyển tiếp. Khái niệm \chuaxacminh{cảng cạn (dry port)} được dùng để chỉ đầu mối nội địa kết nối cảng biển với vùng hậu phương \parencite{roso2009dryport}. Ở Việt Nam, đầu mối loại này thường được gọi là ICD (Inland Container Depot). Trên hành lang phía Bắc, tuyến sà lan từ cảng biển Hải Phòng tới ICD Quế Võ dài khoảng 120~km, đi qua các sông Cấm, Kinh Thầy, Thái Bình và Đuống; ICD Quế Võ tiếp nhận được sà lan tới 160~TEU, còn bến sà lan của TC-HICT dài 150~m với 2 cẩu, có thể làm hàng đồng thời cho 2 sà lan 160~TEU \parencite{hung2025lachhuyen}.
 
-Ba khái niệm vận hành khác xuất hiện xuyên suốt đề tài. \emph{TEU} (twenty-foot equivalent unit) là đơn vị quy đổi container, trong đó container 20~ft tính là 1~TEU và container 40~ft tính là 2~TEU. \emph{Cut-off} là thời hạn cuối cùng mà container xuất khẩu phải được hạ bãi tại cảng để kịp xếp lên một chuyến tàu biển; lô hàng tới sau thời điểm này phải chờ chuyến tàu sau. \emph{EIR} (Equipment Interchange Receipt) là phiếu giao nhận container lập khi container ra vào cảng hoặc bãi, ghi nhận số container, thời điểm và tình trạng; trong đề tài, thời điểm ghi trên EIR được dùng làm dữ liệu thời gian vận chuyển thực tế.
-\todo{cần nguồn giáo trình hoặc văn bản ngành: định nghĩa TEU, cut-off, EIR.}
+Trong đề tài, các thuật ngữ vận hành sau được hiểu như sau. \emph{TEU} (twenty-foot equivalent unit) là đơn vị quy đổi container, với container 20~ft tính là 1~TEU và container 40~ft tính là 2~TEU. \emph{Cut-off} là thời hạn cuối cùng để container xuất khẩu được hạ bãi tại cảng và kịp xếp lên chuyến tàu biển đã định; lô hàng tới sau thời điểm này được coi là lỡ cut-off. \emph{EIR} (Equipment Interchange Receipt) là phiếu giao nhận container lập khi container ra vào cảng hoặc bãi; đề tài chỉ dùng các thời điểm ghi trên phiếu EIR đã được người dùng xác nhận làm dữ liệu thời gian vận chuyển thực tế.
 
-Liên hệ với đề tài: phương án sà lan của đề tài là một chuỗi liên phương thức có điểm chuyển tại ICD Quế Võ; các thông số hạ tầng của tuyến và giới hạn cut-off là những yếu tố mà mô hình phải tôn trọng khi ghép lô với chuyến.
+Liên hệ với đề tài: phương án sà lan của đề tài là một chuỗi vận tải đa phương thức có điểm chuyển tại ICD Quế Võ; các thông số hạ tầng của tuyến và giới hạn cut-off là những yếu tố mà mô hình phải tôn trọng khi ghép lô với chuyến.
 
 \subsection{Chi phí và điểm hòa vốn sà lan}
 \label{subsec:hoa-von}
 
-Chi phí của một phương án vận chuyển gồm hai phần. Chi phí cố định phát sinh khi một chuyến được thực hiện, không phụ thuộc vào số container trên chuyến, ví dụ chi phí thuê cả phương tiện. Chi phí biến đổi tăng theo lượng hàng, ví dụ cước tính theo TEU, phí nâng hạ hay phí trung chuyển tính theo container. Với xe tải, chi phí gần như hoàn toàn là biến đổi theo container. Với sà lan, cơ cấu chi phí phụ thuộc vào hình thức sử dụng dịch vụ.
-\todo{cần nguồn giáo trình: phân loại chi phí cố định – biến đổi trong vận tải.}
+Trong đề tài, chi phí của một phương án vận chuyển được phân thành ba loại theo cơ sở tính. \emph{Chi phí cố định theo chuyến} phát sinh khi một chuyến sà lan được mở, không phụ thuộc vào số container trên chuyến, ví dụ phí thuê nguyên chuyến. \emph{Chi phí theo lô} phát sinh một lần cho mỗi lô hàng, ví dụ phí chứng từ. \emph{Chi phí biến đổi} tăng theo số container hoặc số TEU, ví dụ cước, phí nâng hạ và phí trung chuyển. Mọi khoản phí được quy về đúng cơ sở tính của nó (theo container, theo TEU, theo lô hoặc theo chuyến) trước khi so sánh; đơn giá theo container không được thay bằng đơn giá theo TEU.
 
-Có hai hình thức sử dụng sà lan. Khi \emph{mua chỗ} trên một chuyến định kỳ, người gửi hàng trả cước theo TEU và không chịu phần chi phí cố định của chuyến, tức $F_t = 0$; trong trường hợp này không tồn tại ngưỡng hòa vốn đối với người dùng, vì mỗi TEU chỉ cần so trực tiếp cước sà lan cộng phí trung chuyển với cước xe tải. Khi \emph{thuê nguyên chuyến}, người thuê chịu chi phí cố định $F_t > 0$ cho chuyến $t$ và chỉ có lợi nếu khoản tiết kiệm trên từng TEU, cộng dồn trên toàn bộ hàng của chuyến, đủ bù $F_t$. Nếu cả hai hình thức đều có giá, việc lựa chọn được để cho mô hình quyết định.
+Hai hình thức sử dụng sà lan khác nhau chủ yếu ở chi phí cố định. Khi \emph{thuê nguyên chuyến}, người thuê chịu chi phí cố định $F > 0$ và chỉ có lợi nếu khoản tiết kiệm cộng dồn trên các container của chuyến đủ bù $F$. Khi \emph{mua chỗ} trên chuyến định kỳ, biểu phí thường không có phần cố định ($F = 0$); khi đó không còn phí mở chuyến cần bù, nhưng hai phương án vẫn có thể chênh nhau về phí theo lô, chi phí biến đổi và rủi ro. Việc một chuyến có $F = 0$ hay không do biểu phí đầu vào quyết định, không được mặc định theo hình thức dịch vụ.
 
-Gọi $c^{\text{xe}}$, $c^{\text{sà lan}}$ và $c^{\text{tc}}$ lần lượt là chi phí xe tải trực tiếp, cước sà lan và chi phí trung chuyển (gồm chặng xe tới ICD và nâng hạ), tất cả quy về cùng một đơn vị là VND/TEU. Khoản tiết kiệm trên mỗi TEU khi chuyển từ xe tải sang sà lan là $\Delta c = c^{\text{xe}} - c^{\text{sà lan}} - c^{\text{tc}}$. Với $\Delta c > 0$, số TEU tối thiểu để một chuyến thuê nguyên hòa vốn là
+Xét một lô gồm $n$ container cùng một loại. Gọi $L_R$, $L_M$ là phí theo lô của phương án xe tải trực tiếp và phương án đa phương thức; $c_R$, $c_M$ là chi phí biến đổi quy về mỗi container của hai phương án; $\pi$ là chi phí phạt mỗi container khi lỡ cut-off và $p$ là xác suất lỡ cut-off của phương án đa phương thức. Bỏ qua các khoản như nhau ở hai phương án, tổng chi phí là
 \begin{equation}
-  N^{*} = \frac{F_t}{\Delta c}.
+  C_R(n) = L_R + n\,c_R, \qquad
+  C_M(n) = L_M + n\,(c_M + \pi p) + F\,k(n),
+  \label{eq:chi-phi-hai-phuong-an}
+\end{equation}
+trong đó $k(n)$ là số chuyến cần dùng theo sức chở. Với một chuyến và biên tiết kiệm $a = c_R - c_M - \pi p > 0$, điểm hòa vốn liên tục là
+\begin{equation}
+  n^{*} = \frac{F + L_M - L_R}{c_R - c_M - \pi p}.
   \label{eq:hoa-von}
 \end{equation}
-Công thức~\eqref{eq:hoa-von} chỉ đúng khi mọi khoản chi phí biến đổi được quy đổi nhất quán về TEU và các khoản phí tính theo lô ở hai phương án được xem là như nhau. Nếu $\Delta c \le 0$, sà lan không có lợi thế trên từng TEU và phép chia không còn ý nghĩa.
 
-Điểm cần nhấn mạnh là $N^{*}$ là một \emph{kết quả phân tích} cho từng bộ giá cụ thể, không phải một ngưỡng cứng để chặn hay ép mở chuyến. Trong bài toán lập kế hoạch tuần, quyết định có mở chuyến hay không được biểu diễn bằng một biến nhị phân (Mục~\ref{subsec:milp}); mô hình tối ưu sẽ chỉ mở chuyến khi tổng tiết kiệm của các lô được ghép lớn hơn chi phí cố định, và tự chọn xe tải khi chuyến không kinh tế.
-\todo{Nội dung mục này lấy từ BA v0.3 mục 3 (tài liệu nội bộ). BA 0.4-review lưu ý: nếu đơn giá tính theo container thì $n^{*}$ là số container của một loại, và có thêm phí theo lô; kiểm lại cách trình bày khi nhóm chốt.}
+Đại lượng $n^{*}$ là \emph{số container của loại đang xét}, không mặc nhiên là số TEU. Dạng giản lược $F/\Delta c$ chỉ đúng khi phí theo lô của hai phương án triệt tiêu nhau và $\Delta c$ được tính cùng đơn vị, cùng phạm vi rủi ro. Khi $a \le 0$, phép chia trên không dùng để kết luận. Vì số chuyến tăng theo bậc khi $n$ vượt sức chở của một chuyến, ngưỡng nguyên phải được tìm trực tiếp từ điều kiện $C_R(n) \ge C_M(n)$ chứ không chỉ làm tròn $n^{*}$. Lô trộn container 20~ft và 40~ft được so sánh bằng tổng chi phí theo cơ cấu, không quy về một ngưỡng số container duy nhất.
 
-Liên hệ với đề tài: đề tài dùng điểm hòa vốn như một công cụ giải thích cho người điều phối, còn quyết định phân bổ dựa trên tổng chi phí của cả kế hoạch tuần.
+Điểm cần nhấn mạnh là $n^{*}$ là một \emph{kết quả phân tích} cho từng lô và từng bộ giá, không phải một ngưỡng cứng để chặn hay ép mở chuyến. Trong bài toán lập kế hoạch tuần, quyết định mở chuyến được biểu diễn bằng biến nhị phân (Mục~\ref{subsec:milp}); mô hình chỉ mở chuyến khi tổng chi phí của cả kế hoạch giảm, và tự chọn xe tải khi chuyến không kinh tế.
+
+Liên hệ với đề tài: điểm hòa vốn được dùng như một công cụ giải thích cho điều phối viên khi xem xét một lô, còn quyết định phân bổ dựa trên tổng chi phí của cả kế hoạch tuần.
 
 \subsection{Quy hoạch tuyến tính nguyên hỗn hợp}
 \label{subsec:milp}
 
-Quy hoạch tuyến tính nguyên hỗn hợp (MILP) là bài toán tối ưu một hàm mục tiêu tuyến tính trên một tập ràng buộc tuyến tính, trong đó một số biến bị buộc nhận giá trị nguyên. Ở dạng tổng quát, bài toán có thể viết là
+Quy hoạch tuyến tính nguyên hỗn hợp (MILP) là bài toán tối ưu một hàm mục tiêu tuyến tính trên một tập ràng buộc tuyến tính, trong đó một số biến bị buộc nhận giá trị nguyên \parencite{wolsey2020integer}. Ở dạng tổng quát, bài toán có thể viết là
 \begin{equation}
-  \min_{x,\,y} \; c^{\top} x + d^{\top} y
-  \quad \text{với} \quad A x + B y \le b, \; x \ge 0, \; y \in \{0,1\}^{m},
+  \min_{u,\,v} \; c^{\top} u + d^{\top} v
+  \quad \text{với} \quad A u + B v \le b, \; u \ge 0, \; v \in \{0,1\}^{m},
   \label{eq:milp-tong-quat}
 \end{equation}
-trong đó $x$ là các biến liên tục và $y$ là các biến nhị phân. Biến nhị phân đặc biệt thích hợp để biểu diễn các quyết định có/không, chẳng hạn một lô có đi một chuyến cụ thể hay không, hoặc một chuyến có được mở hay không.
-\todo{cần nguồn giáo trình: định nghĩa MILP và biến nhị phân.}
+trong đó $u$ là các biến liên tục và $v$ là các biến nhị phân. Biến nhị phân thích hợp để biểu diễn các quyết định có/không, chẳng hạn một lô có đi một chuyến cụ thể hay không, hoặc một chuyến có được mở hay không \parencite{wolsey2020integer}.
 
-Một cấu trúc điển hình trong vận tải là ràng buộc chi phí cố định (fixed-charge). Gọi $y_{it} \in \{0,1\}$ cho biết lô $i$ có đi chuyến sà lan $t$ hay không, $z_t \in \{0,1\}$ cho biết chuyến $t$ có được mở hay không, $\mathrm{TEU}_i$ là số TEU của lô $i$ và $\mathrm{Cap}_t$ là sức chở của chuyến. Ràng buộc
+Một cấu trúc điển hình trong vận tải là ràng buộc chi phí cố định (fixed-charge) \parencite{wolsey2020integer}. Gọi $x_{lj} \in \{0,1\}$ cho biết lô $l$ có đi chuyến sà lan $j$ hay không, $z_j \in \{0,1\}$ cho biết chuyến $j$ có được mở hay không, $t_l$ là số TEU của lô $l$ và $Q_j$ là sức chở của chuyến. Ràng buộc
 \begin{equation}
-  \sum_{i} \mathrm{TEU}_i \, y_{it} \le \mathrm{Cap}_t \, z_t \qquad \forall t
+  \sum_{l} t_l \, x_{lj} \le Q_j \, z_j \qquad \forall j
   \label{eq:fixed-charge}
 \end{equation}
-đồng thời bảo đảm hai điều: tổng hàng trên chuyến không vượt sức chở, và không lô nào được xếp vào chuyến chưa mở (khi $z_t = 0$ vế phải bằng 0). Khi hàm mục tiêu chứa thêm số hạng $F_t z_t$, mô hình phải cân nhắc giữa việc trả chi phí cố định để mở chuyến và việc để các lô đi xe tải. Đây chính là cách biểu diễn toán học của lập luận hòa vốn ở Mục~\ref{subsec:hoa-von}, nhưng được áp dụng cho nhiều lô và nhiều chuyến cùng lúc.
+đồng thời bảo đảm hai điều: tổng hàng trên chuyến không vượt sức chở, và không lô nào được xếp vào chuyến chưa mở (khi $z_j = 0$ vế phải bằng 0). Khi hàm mục tiêu có thêm số hạng $F_j z_j$, mô hình phải cân nhắc giữa việc trả chi phí cố định để mở chuyến và việc để các lô đi xe tải. Đây là cách biểu diễn toán học của lập luận hòa vốn ở Mục~\ref{subsec:hoa-von}, nhưng áp dụng cho nhiều lô và nhiều chuyến cùng lúc.
 
-Do có biến nguyên, MILP không giải được bằng phương pháp đơn hình thông thường. Các bộ giải phổ biến dựa trên phương pháp nhánh cận (branch-and-bound): giải bài toán nới lỏng tuyến tính, rồi chia nhỏ không gian tìm kiếm theo các biến chưa nguyên và loại bỏ những nhánh có cận kém hơn nghiệm tốt nhất đã biết, thường kết hợp thêm các mặt cắt (cutting planes). Các bộ giải mã nguồn mở như SCIP và CBC, hay các bộ giải thương mại, đều vận hành theo nguyên lý này. Trong mã nguồn của đề tài, mô hình được giải bằng SCIP thông qua thư viện OR-Tools.
-\todo{cần nguồn giáo trình: nhánh cận, mặt cắt; tài liệu chính thức của SCIP/OR-Tools.}
+Bài toán MILP thường được giải bằng phương pháp nhánh cận kết hợp mặt cắt (branch-and-cut): giải bài toán nới lỏng tuyến tính, chia nhỏ không gian tìm kiếm theo các biến chưa nhận giá trị nguyên, thêm các bất đẳng thức cắt để thu hẹp miền nới lỏng, và loại những nhánh có cận kém hơn nghiệm tốt nhất đã biết \parencite{wolsey2020integer}. Trong mã nguồn của đề tài, mô hình được giải bằng bộ giải SCIP \parencite{scip} thông qua thư viện OR-Tools \parencite{ortools}.
 
 Liên hệ với đề tài: bài toán phân bổ lô cho xe tải hoặc chuyến sà lan có cấu trúc fixed-charge như~\eqref{eq:fixed-charge}, nên MILP là công cụ phù hợp để tìm phân bổ có tổng chi phí nhỏ nhất.
 
@@ -84,37 +87,29 @@ Liên hệ với đề tài: bài toán phân bổ lô cho xe tải hoặc chuy�
 
 Thời gian vận chuyển trong thực tế là đại lượng ngẫu nhiên. Đối với sà lan, mức bất định đặc biệt cao vì container có thể đến không đúng hạn, ví dụ khi tàu biển bị trễ, và vì thông tin có được tại thời điểm lập kế hoạch thường hạn chế \parencite{gumuskaya2020barge}. Ngược lại, đường bộ tuy thường đắt hơn nhưng linh hoạt hơn khi xảy ra gián đoạn, và đây là một lý do khiến vận tải hàng đường dài vẫn phụ thuộc nhiều vào xe tải \parencite{delbart2021uncertainty}. Vì vậy, một mô hình chỉ dùng thời gian trung bình có thể cho ra kế hoạch rẻ trên giấy nhưng dễ làm lỡ cut-off khi triển khai.
 
-Có nhiều cách đưa bất định vào mô hình tối ưu. Cách thứ nhất là \chuaxacminh{ràng buộc xác suất} \parencite{charnes1959}: yêu cầu một ràng buộc được thỏa mãn với xác suất không nhỏ hơn một mức cho trước. Với ràng buộc thời gian, yêu cầu ``kịp cut-off với xác suất ít nhất 95\%'' tương đương với việc dùng phân vị 95\% của thời gian vận chuyển, ký hiệu \qn{}, thay cho giá trị trung bình; nói cách khác, mô hình giữ một khoảng đệm bằng hiệu giữa \qn{} và trung bình. Cách thứ hai là phạt kỳ vọng: nếu $p$ là xác suất lỡ cut-off và \Cmiss[i] là chi phí phát sinh khi lô $i$ bị lỡ (lưu bãi, đổi tàu, phạt hợp đồng), hàm mục tiêu được cộng thêm chi phí kỳ vọng $p \cdot \Cmiss[i]$. Cách thứ ba là mô hình hai giai đoạn: quyết định giai đoạn đầu được đưa ra trước khi biết thời gian thực, còn quyết định điều chỉnh ở giai đoạn sau phụ thuộc vào kịch bản xảy ra, và hàm mục tiêu tính kỳ vọng trên các kịch bản.
-\todo{cần nguồn giáo trình: ràng buộc xác suất và dạng tương đương tất định, phân vị, kỳ vọng, quy hoạch ngẫu nhiên hai giai đoạn.}
+Có nhiều cách đưa bất định vào mô hình tối ưu; mục tiêu chung của quy hoạch ngẫu nhiên là tìm quyết định tốt khi một phần dữ liệu chưa biết chắc \parencite{birge2011stochastic}. Cách thứ nhất là \chuaxacminh{ràng buộc xác suất} \parencite{charnes1959,birge2011stochastic}: yêu cầu một ràng buộc được thỏa mãn với xác suất không nhỏ hơn một mức cho trước. Với ràng buộc thời gian, yêu cầu ``kịp cut-off với xác suất ít nhất 95\%'' tương đương với việc dùng phân vị 95\% của thời gian vận chuyển, ký hiệu \qn{}, thay cho giá trị trung bình; nói cách khác, kế hoạch giữ một khoảng đệm bằng hiệu giữa \qn{} và trung bình. Cách thứ hai là phạt kỳ vọng: nếu $p$ là xác suất lỡ cut-off và $\pi$ là chi phí phát sinh cho mỗi container bị lỡ (lưu bãi, đổi tàu, phạt hợp đồng), hàm mục tiêu được cộng thêm chi phí kỳ vọng $\pi p$ cho mỗi container. Cách thứ ba là mô hình hai giai đoạn: quyết định giai đoạn đầu được đưa ra trước khi biết thời gian thực, còn quyết định điều chỉnh ở giai đoạn sau phụ thuộc vào kịch bản xảy ra, và hàm mục tiêu tính kỳ vọng trên các kịch bản \parencite{birge2011stochastic}.
 
-Khi phân phối của thời gian vận chuyển không có dạng giải tích đơn giản, xác suất lỡ cut-off thường được ước lượng bằng mô phỏng Monte Carlo: lấy ngẫu nhiên nhiều mẫu thời gian cho từng chặng, cộng lại theo từng phương án, rồi tính tỷ lệ mẫu vượt quá cut-off. Độ chính xác của ước lượng tăng theo số mẫu, đổi lại thời gian tính toán dài hơn.
-\todo{cần nguồn giáo trình: mô phỏng Monte Carlo, sai số theo số mẫu.}
+Khi phân phối của thời gian vận chuyển không có dạng giải tích đơn giản, xác suất lỡ cut-off có thể được ước lượng bằng mô phỏng Monte Carlo: lấy ngẫu nhiên nhiều mẫu thời gian cho từng chặng, cộng lại theo từng phương án, rồi lấy tỷ lệ mẫu vượt quá cut-off làm ước lượng xác suất. Độ chính xác của ước lượng được đánh giá bằng khoảng tin cậy, và khoảng này hẹp lại khi số mẫu tăng \parencite{rubinstein2016montecarlo}.
 
 Mức độ ảnh hưởng của bất định có thể đáng kể. Trong bài toán lập kế hoạch sà lan theo tuần, một nghiên cứu kết hợp vòng lặp giữa giải bài toán quy hoạch ngẫu nhiên và mô phỏng diễn biến thực tế cho thấy bất định có thể làm tổng chi phí tăng tới 53\%, còn tính động làm tăng tới 20\% \parencite{gumuskaya2020barge}. Ở góc độ hệ thống, muốn thúc đẩy chuyển dịch từ đường bộ sang các phương thức khác thì cần tăng khả năng chống chịu (resilience) của vận tải đa phương thức trước các gián đoạn \parencite{delbart2021uncertainty}.
 
-Một công cụ giảm rủi ro khác là phương án dự phòng. Với container đã ở ICD, nếu chuyến sà lan trễ, bị hủy hoặc đầy, có thể điều xe tải chở thẳng từ ICD ra cảng. Để kịp cut-off, quyết định này phải được đưa ra trước một thời điểm muộn nhất \Tswitch, bằng cut-off trừ đi thời gian xe tải từ ICD tới cảng tính theo \qn{}. Nhờ vậy, việc lỡ sà lan không đồng nghĩa với việc lỡ tàu biển mà chuyển thành một rủi ro về chi phí.
+Ngoài các cách trên, về mặt lý thuyết còn có thể giảm rủi ro bằng phương án dự phòng. Với container đã ở ICD, nếu chuyến sà lan trễ, bị hủy hoặc đầy, có thể điều xe tải chở thẳng từ ICD ra cảng. Để kịp cut-off, quyết định này phải được đưa ra trước một thời điểm muộn nhất \Tswitch, bằng cut-off trừ đi thời gian xe tải từ ICD tới cảng tính theo \qn{}. Khi đó, việc lỡ sà lan chuyển thành một rủi ro về chi phí thay vì đồng nghĩa với lỡ tàu biển. Có thể sắp xếp các cách tiếp cận này theo mức độ phức tạp tăng dần: dùng phân vị \qn{} trong ràng buộc khả thi, cộng chi phí phạt kỳ vọng vào hàm mục tiêu, rồi tới mô hình hai giai đoạn có phương án dự phòng hoặc tối ưu lại theo chu kỳ (rolling horizon).
 
-Từ các cách trên có thể xếp việc xử lý rủi ro thành ba tầng: tầng một dùng thời gian \qn{} trong các ràng buộc khả thi; tầng hai cộng chi phí kỳ vọng $p \cdot \Cmiss[i]$ vào hàm mục tiêu; tầng ba dùng mô hình hai giai đoạn hoặc tối ưu lại theo chu kỳ (rolling horizon).
-\todo{Phương án dự phòng và cách chia ba tầng lấy từ BA v0.3 mục 3 và mục 5 (nội bộ, bản đề xuất). BA 0.4-review ghi mô hình hiện tại chỉ dùng phạt kỳ vọng và loại các ghép lô–chuyến có xác suất trễ vượt ngưỡng; chưa có \qn{} bắt buộc hay \Tswitch. Chốt lại trước khi viết chương phương pháp.}
-
-Liên hệ với đề tài: đề tài ước lượng xác suất lỡ cut-off bằng Monte Carlo trước khi tối ưu và đưa rủi ro vào mô hình dưới dạng chi phí kỳ vọng; mô hình hai giai đoạn được để lại cho hướng phát triển sau.
+Liên hệ với đề tài: mô hình của đề tài dùng hai cơ chế đơn giản nhất trong số trên. Xác suất lỡ cut-off $p$ được ước lượng bằng Monte Carlo trước khi tối ưu; chi phí phạt kỳ vọng $\pi p$ được cộng vào hàm mục tiêu, và các ghép lô – chuyến có $p > \beta$ (ngưỡng do điều phối viên đặt) bị loại khỏi tập lựa chọn. Đệm \qn{} bắt buộc, phương án dự phòng với \Tswitch{} và mô hình hai giai đoạn không thuộc mô hình hiện tại mà được để lại làm hướng mở rộng.
 
 \subsection{Phương pháp tính \texorpdfstring{\COe{}}{CO2e}}
 \label{subsec:co2e}
 
-Phát thải khí nhà kính của hoạt động vận tải thường được quy về đơn vị \COe{} (CO\textsubscript{2} tương đương). Nguyên tắc chung là phát thải của một chặng tỷ lệ với khối lượng hàng, quãng đường vận chuyển và một hệ số phát thải phụ thuộc vào phương thức và loại phương tiện; phát thải của cả chuỗi bằng tổng phát thải các chặng, cộng với phát thải tại các điểm trung chuyển.
-\todo{cần nguồn giáo trình: nguyên tắc khối lượng × quãng đường × hệ số; không gán công thức này cho GLEC/ISO khi chưa đọc nguồn.}
+Phát thải khí nhà kính của hoạt động vận tải được quy về đơn vị \COe{} (CO\textsubscript{2} tương đương). Trong đề tài, phát thải của một chặng được tính theo quy ước: phát thải bằng hoạt động vận tải, đo bằng tấn-km, nhân với cường độ phát thải của phương tiện, đo bằng kg~\COe{}/tấn-km. Phát thải của một phương án bằng tổng phát thải các chặng, cộng thêm phát thải tại điểm trung chuyển nếu có; phát thải của một kế hoạch bằng tổng phát thải của các lô.
 
-Để việc tính và báo cáo có thể so sánh được giữa các doanh nghiệp, hiện có khung \chuaxacminh{GLEC Framework} \parencite{glec2023} và tiêu chuẩn \chuaxacminh{ISO 14083} \parencite{iso14083}, dùng để tính và báo cáo phát thải khí nhà kính trong chuỗi vận tải.
-\todo{Khi đã đọc toàn văn: bổ sung phạm vi tính (ví dụ well-to-wheel), cách phân bổ phát thải cho từng lô và phiên bản GLEC áp dụng; không ghi hệ số cụ thể ở chương này.}
+Để việc tính và báo cáo có thể so sánh được giữa các doanh nghiệp, hiện có khung \chuaxacminh{GLEC Framework} \parencite{glec2023} và tiêu chuẩn \chuaxacminh{ISO 14083} \parencite{iso14083} dùng để tính và báo cáo phát thải khí nhà kính trong chuỗi vận tải. ISO 14083 được ban hành vào tháng 3/2023, và GLEC Framework phiên bản 3 đã tích hợp các yêu cầu của tiêu chuẩn này \parencite{glec2023,iso14083}. Ở phiên bản cập nhật, \chuaxacminh{GLEC v3.1 cung cấp bảng cường độ phát thải mặc định theo kg~\COe{}/tấn-km cho từng loại phương tiện, trong đó có vận tải thủy nội địa} \parencite{glec2024v31}.
 
-Liên hệ với đề tài: phát thải \COe{} của mỗi phương án được tính theo nguyên tắc trên và dùng để so sánh các kế hoạch.
+Liên hệ với đề tài: phát thải \COe{} của mỗi phương án được tính theo quy ước trên, theo phạm vi GLEC v3.0 / ISO 14083 của dự án, và được dùng để so sánh các kế hoạch cũng như làm giới hạn $E \le \varepsilon$ trong mô hình.
 
 \subsection{Hệ hỗ trợ quyết định trong logistics}
 \label{subsec:dss}
 
-Hệ hỗ trợ quyết định (DSS) là hệ thống máy tính giúp người ra quyết định giải các bài toán bán cấu trúc. Một DSS thường gồm ba thành phần: phần dữ liệu lưu trữ và quản lý thông tin đầu vào, phần mô hình chứa các phương pháp phân tích và tối ưu, và phần giao diện cho phép người dùng nhập liệu, chạy kịch bản và xem kết quả. Điểm cốt lõi là hệ thống chỉ đề xuất; người điều phối vẫn là người xem xét, điều chỉnh và phê duyệt kế hoạch cuối cùng.
-\todo{cần nguồn DSS: định nghĩa và cấu trúc ba thành phần của hệ hỗ trợ quyết định.}
+Trong báo cáo này, hệ hỗ trợ quyết định (DSS) được hiểu là hệ thống máy tính giúp người ra quyết định đánh giá các phương án, còn quyết định cuối cùng vẫn thuộc về con người. Theo khung phát triển DSS của \textcite{sprague1980dss}, một DSS gồm ba thành phần: thành phần đối thoại (giao diện với người dùng), thành phần dữ liệu và thành phần mô hình. Trong đề tài, thành phần dữ liệu lưu danh mục, lô hàng và tham số có nhãn nguồn; thành phần mô hình gồm mô phỏng Monte Carlo, mô hình MILP và bộ kiểm tra ràng buộc; thành phần đối thoại cho phép điều phối viên nhập liệu, chọn chế độ lập kế hoạch và xem kết quả. Hệ thống chỉ đề xuất; điều phối viên là người xem xét, điều chỉnh và phê duyệt kế hoạch.
 
 Liên hệ với đề tài: công cụ của đề tài được tổ chức theo ba thành phần này, trong đó kết quả tối ưu chỉ được trình bày sau khi qua bước kiểm tra ràng buộc độc lập.
 
@@ -125,8 +120,7 @@ Liên hệ với đề tài: công cụ của đề tài được tổ chức th
 \subsection{Lập kế hoạch vận tải đa phương thức}
 \label{subsec:tq-da-phuong-thuc}
 
-Lập kế hoạch vận tải hàng hóa đa phương thức đã được tổng hợp thành các bài tổng quan riêng, ví dụ tổng quan về \chuaxacminh{lập kế hoạch vận tải đa phương thức} \parencite{steadieseifi2014}. Một nhánh gần với nó là \chuaxacminh{thiết kế mạng dịch vụ} trong vận tải hàng hóa \parencite{crainic2000}, tức bài toán quyết định các dịch vụ vận tải được cung cấp trên mạng lưới. Các nguồn này cho thấy bài toán lập kế hoạch đa phương thức đã có nền tảng lâu đời và có thể tiếp cận ở nhiều cấp quyết định khác nhau.
-\todo{Mới biết tiêu đề của steadieseifi2014 và crainic2000; cần đọc để bổ sung cách phân cấp và các mô hình chính.}
+Lập kế hoạch vận tải hàng hóa đa phương thức đã được tổng hợp thành các bài tổng quan riêng, ví dụ tổng quan về \chuaxacminh{lập kế hoạch vận tải đa phương thức} \parencite{steadieseifi2014}. Một nhánh gần với nó là \chuaxacminh{thiết kế mạng dịch vụ} trong vận tải hàng hóa \parencite{crainic2000}. Các nguồn này cho thấy lập kế hoạch vận tải đa phương thức đã là một chủ đề nghiên cứu từ khá lâu.
 
 So với các tổng quan trên, nghiên cứu gần đây của \textcite{zhang2025synchromodal} tập trung riêng vào cấp tác nghiệp của vận tải synchromodal. Bài đưa ra một lộ trình phân loại các hướng nghiên cứu và nhận định xu hướng chuyển sang cách lập kế hoạch linh hoạt hơn, có xét các ràng buộc thực tế và nhiều mục tiêu cùng lúc; các hướng nổi bật gồm tối ưu động, lập kế hoạch cộng tác và tối ưu đa tiêu chí \parencite{zhang2025synchromodal}. Như vậy, trọng tâm của lĩnh vực đang dịch chuyển từ thiết kế mạng ở tầm dài hạn sang các quyết định vận hành có xét nhiều mục tiêu.
 
@@ -139,17 +133,18 @@ Các nghiên cứu xử lý bất định trong vận tải liên phương thứ
 
 So sánh hai nghiên cứu sau cho thấy hai cách tiếp cận bổ sung nhau. Nghiên cứu của \textcite{gumuskaya2020barge} đứng ở vị trí người lập kế hoạch sà lan và lấy bất định làm đối tượng chính, còn \textcite{larsen2025barge} nhấn mạnh sự phối hợp giữa nhà khai thác sà lan và nhà vận tải xe tải. Cả hai đều dùng mô phỏng để đánh giá phương pháp, thay vì chỉ dựa vào nghiệm của mô hình tất định.
 
-Một hướng khác là dùng học máy để dự báo thời gian vận chuyển rồi đưa dự báo vào mô hình tối ưu.
-\todo{cần nguồn: nghiên cứu dùng học máy dự báo thời gian vận chuyển/độ trễ sà lan hoặc xe tải.}
-Phiên bản tối thiểu của đề tài chưa theo hướng này vì chưa có đủ dữ liệu lịch sử đã xác nhận cho tuyến, và dự báo bằng AI nằm ngoài phạm vi đã xác định ở Mục~\ref{sec:pham-vi}; thay vào đó, đề tài dùng phân phối thời gian và mô phỏng Monte Carlo.
+Một hướng khác là kết hợp học máy với tối ưu. \textcite{gumuskaya2021tree} dùng dự báo của cây quyết định để sinh kịch bản cho mô hình quy hoạch ngẫu nhiên hai giai đoạn, nhằm lập lịch ghé cảng của nhà khai thác sà lan có giới hạn sức chở khi thời điểm container đến là bất định. Phiên bản tối thiểu của đề tài chưa theo hướng này vì chưa có đủ dữ liệu lịch sử đã xác nhận cho tuyến, và dự báo bằng AI nằm ngoài phạm vi đã xác định ở Mục~\ref{sec:pham-vi}; thay vào đó, đề tài dùng phân phối thời gian và mô phỏng Monte Carlo.
 
 Liên hệ với đề tài: giống \textcite{gumuskaya2020barge}, đề tài kết hợp tối ưu với mô phỏng, nhưng xét bài toán từ phía người gửi hàng phân bổ lô giữa xe tải và sà lan thay vì phía nhà khai thác sà lan.
 
-\subsection{Logistics xanh}
+\subsection{Logistics xanh và đánh đổi chi phí -- phát thải}
 \label{subsec:tq-xanh}
 
-Logistics xanh hướng tới giảm tác động môi trường của hoạt động vận chuyển, trong đó chuyển dịch phương thức từ đường bộ sang đường thủy là một giải pháp thường được nhắc tới.
-\todo{Chưa đủ nguồn để viết mục này. Cần: (1) nghiên cứu tối ưu vận tải có mục tiêu hoặc ràng buộc phát thải; (2) nghiên cứu định lượng lợi ích phát thải của chuyển dịch phương thức; (3) văn bản chính sách đã đọc toàn văn (qd876\_2022 hiện mới đọc qua tóm tắt).}
+Chuyển dịch hàng hóa từ đường bộ sang đường thủy nội địa thường được xem là một giải pháp giảm phát thải, nhưng cách đưa phát thải vào quyết định chọn phương thức còn khác nhau giữa các nghiên cứu. Theo tổng quan (bản preprint) của \textcite{ferguson2025review}, cách phổ biến nhất là ước tính phát thải hoặc quy đổi phát thải thành chi phí carbon; phát thải là một hàm mục tiêu riêng chỉ ở khoảng một phần ba số nghiên cứu, và các phương án có đường thủy nội địa ít được khảo sát hơn tổ hợp đường bộ -- đường sắt.
+
+Hai nghiên cứu có liên quan trực tiếp tới đề tài. \textcite{demir2016green} kết hợp mục tiêu xanh với bất định về thời gian di chuyển và nhu cầu trong bài toán thiết kế mạng dịch vụ đa phương thức, dùng phương pháp xấp xỉ trung bình mẫu để tạo kế hoạch vững theo chi phí, thời gian hoặc phát thải. \textcite{binsfeld2025green} xây dựng mô hình hai mục tiêu chi phí -- phát thải để chọn giữa xe tải và đường thủy nội địa, đồng thời cho thấy hạn chế hạ tầng làm thay đổi lựa chọn: trên hệ thống kênh đào Tây Đức, thời gian qua âu thuyền kéo dài khiến phương án kết hợp rẻ hơn khoảng 23\% so với chỉ dùng đường thủy. Tại Việt Nam, \textcite{huy2026ninhbinh} ghi nhận phương án thủy -- bộ trên tuyến Hải Phòng -- Ninh Bình giảm khoảng 65\% CO\textsubscript{2}, nhưng phát thải mới được dùng để so sánh hai phương án chứ chưa tham gia vào quyết định phân bổ.
+
+Kế thừa các hướng trên, đề tài tính phát thải \COe{} cho từng kế hoạch theo khung GLEC (Mục~\ref{subsec:co2e}) và đưa phát thải vào mô hình dưới dạng giới hạn trên của tổng phát thải ($E \le \varepsilon$), qua đó cho phép xem xét đánh đổi giữa chi phí và phát thải. Khác với \textcite{demir2016green} ở cấp thiết kế mạng dịch vụ và \textcite{binsfeld2025green} ở bài toán định tuyến khối lượng hàng, phát thải trong đề tài được xem xét cùng rủi ro lỡ cut-off ở cấp từng lô hàng trên một hành lang cụ thể.
 
 \subsection{Bối cảnh Việt Nam}
 \label{subsec:tq-viet-nam}
@@ -162,47 +157,35 @@ Hai nghiên cứu gần đây dùng phương pháp định lượng nhưng với
 
 Liên hệ với đề tài: kết quả xếp hạng ICD Quế Võ và các thông số hạ tầng tuyến là căn cứ cho việc chọn điểm trung chuyển của đề tài; đánh đổi chi phí – thời gian quan sát được trên tuyến Hải Phòng – Ninh Bình gợi ý rằng bài toán cần xét đồng thời chi phí và rủi ro thời gian.
 
-\subsection{Khoảng trống nghiên cứu}
+\subsection{Khoảng trống nghiên cứu và định vị đề tài}
 \label{subsec:khoang-trong}
 
-Bảng~\ref{tab:khoang-trong} tổng hợp các nguồn đã nêu theo năm tiêu chí. Dấu \checkmark{} nghĩa là ghi chú nguồn cho thấy bài có mô hình hóa hoặc định lượng yếu tố đó; dấu $\times$ nghĩa là ghi chú cho thấy bài không có; dấu ? nghĩa là ghi chú hiện có chưa đủ thông tin để đánh giá.
+Các tài liệu đã khảo sát có thể được nhìn theo ba hướng tiếp cận, mỗi hướng làm rõ một khía cạnh của bài toán phân bổ container giữa xe tải và sà lan nhưng chưa bao quát đầy đủ bài toán ở cấp tác nghiệp.
 
-\begin{table}[htbp]
-  \centering
-  \small
-  \caption{So sánh các nghiên cứu liên quan}
-  \label{tab:khoang-trong}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}*{5}{>{\centering\arraybackslash}X}@{}}
-    \toprule
-    \textbf{Nghiên cứu} & \textbf{Fixed-charge} & \textbf{Rủi ro cut-off} & \textbf{\COe{}} & \textbf{Dữ liệu VN} & \textbf{Có công cụ} \\
-    \midrule
-    \textcite{steadieseifi2014}     & ? & ? & ? & ? & ? \\
-    \textcite{crainic2000}          & ? & ? & ? & ? & ? \\
-    \textcite{zhang2025synchromodal} & ? & ? & ? & ? & ? \\
-    \textcite{delbart2021uncertainty} & ? & ? & ? & ? & ? \\
-    \textcite{gumuskaya2020barge}   & ? & ? & ? & ? & ? \\
-    \textcite{larsen2025barge}      & ? & ? & ? & ? & ? \\
-    \textcite{duc_haiphongbacninh}  & $\times$ & $\times$ & ? & \checkmark & ? \\
-    \textcite{hung2025lachhuyen}    & $\times$ & $\times$ & ? & \checkmark & ? \\
-    \textcite{nga2026icd}           & $\times$ & ? & ? & \checkmark & ? \\
-    \textcite{huy2026ninhbinh}      & $\times$ & ? & \checkmark & \checkmark & ? \\
-    \midrule
-    Đề tài này & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+Hướng thứ nhất là các khung lý thuyết và tổng quan về lập kế hoạch vận tải đa phương thức. Những công trình nền tảng đã định hình các khái niệm như \chuaxacminh{lập kế hoạch đa phương thức} \parencite{steadieseifi2014} và \chuaxacminh{thiết kế mạng dịch vụ} trong vận tải hàng hóa \parencite{crainic2000}. Gần đây, tổng quan của \textcite{zhang2025synchromodal} cho thấy trọng tâm nghiên cứu đang dịch chuyển xuống cấp tác nghiệp, với các mô hình linh hoạt hơn, có xét ràng buộc thực tế và đồng thời nhiều mục tiêu như chi phí, hiệu quả và tính bền vững. Tuy nhiên, các tổng quan này chủ yếu đưa ra khung phân loại và định hướng phương pháp, chưa cung cấp lời giải cho một hành lang cụ thể.
 
-\todo{Các ô ``?'' cần thành viên đọc nguồn rồi bổ sung vào notes-chuong-2.md trước khi điền. Căn cứ các ô đã điền: duc và hung là nghiên cứu định tính, chưa khảo sát chi phí (không có mô hình fixed-charge hay rủi ro); nga dùng MCDA xếp hạng ICD (không phải mô hình mở chuyến); huy là so sánh chi phí một tuyến cố định, có tính CO\textsubscript{2}. Cột ``Dữ liệu VN'' của đề tài là dữ liệu bán giả lập ghép nguồn công khai – ghi chú dưới bảng khi hoàn thiện.}
+Hướng thứ hai tập trung vào lập kế hoạch sà lan trong điều kiện bất định. Các nghiên cứu thống nhất rằng sà lan có lợi thế về chi phí và môi trường nhưng khó lập kế hoạch hơn xe tải \parencite{zweers2020hinterland}, đồng thời kém linh hoạt hơn đường bộ khi xảy ra gián đoạn \parencite{delbart2021uncertainty}. Mức độ ảnh hưởng của bất định là đáng kể: trong nghiên cứu của \textcite{gumuskaya2020barge}, bất định, mà nguồn chính là việc container đến không đúng hạn, có thể làm tổng chi phí kế hoạch sà lan tăng tới 53\%. \textcite{zweers2020hinterland} cũng chỉ ra đánh đổi khi một chuyến sà lan chở quá ít container, vì phần hàng còn lại phải chuyển sang xe tải và làm tăng tổng chi phí; đây chính là bản chất của bài toán gom hàng và quyết định mở chuyến. Ở góc độ điều phối, \textcite{larsen2025barge} đề xuất để nhà khai thác sà lan quyết định giờ chạy có tính đến cả chi phí của nhà vận tải xe tải. Nhìn chung, hướng này được phát triển chủ yếu từ góc nhìn của nhà khai thác hoặc người lập kế hoạch sà lan; mức độ phù hợp với hành lang có năng lực sà lan nhỏ và tần suất thấp như tại miền Bắc Việt Nam cần được kiểm chứng thêm.
 
-Trong phạm vi tài liệu đã khảo sát, các nghiên cứu trong nước về hành lang Bắc Ninh – Hải Phòng chủ yếu dừng ở mức định tính, đánh giá địa điểm hoặc so sánh chi phí trên một tuyến, chưa có mô hình phân bổ từng lô có xét chi phí mở chuyến. Các nghiên cứu quốc tế đã khảo sát cho thấy bất định về thời gian có ảnh hưởng đáng kể tới chi phí kế hoạch sà lan, nhưng với mức đọc hiện tại chưa đủ căn cứ để kết luận các nghiên cứu này có đồng thời xét chi phí mở chuyến, rủi ro cut-off và \COe{} hay không. Nếu kết luận này được giữ nguyên sau khi đọc đầy đủ các nguồn, khoảng trống mà đề tài hướng tới là một mô hình phân bổ theo lô kết hợp ba yếu tố trên cho một hành lang cụ thể tại Việt Nam, đi kèm công cụ hỗ trợ người điều phối.
+Hướng thứ ba là các nghiên cứu trong nước về vận tải container đường thủy nội địa phía Bắc. \textcite{duc_haiphongbacninh} phân tích thực trạng và xác định các yếu tố để tổ chức vận tải đa phương thức trên tuyến Hải Phòng – Bắc Ninh, nhưng nghiên cứu mới ở bước định tính, chưa khảo sát chi phí thực tế. \textcite{hung2025lachhuyen} mô tả hạ tầng và hành lang kết nối các cảng sông với cảng Lạch Huyện, cũng theo hướng định tính. \textcite{nga2026icd} sử dụng phương pháp ra quyết định đa tiêu chí để xếp hạng các cảng cạn, trong đó ICD Quế Võ dẫn đầu; đây là quyết định cấp chiến lược về địa điểm, không phải quyết định phân bổ hằng ngày. Gần với đề tài nhất, \textcite{huy2026ninhbinh} lượng hóa chi phí, thời gian và phát thải của phương án thủy – bộ trên tuyến Hải Phòng – Ninh Bình, cho thấy phương án này rẻ hơn khoảng một phần ba và giảm đáng kể CO\textsubscript{2} nhưng kéo dài thời gian vận chuyển nhiều lần. Dù vậy, mô hình mới dừng ở việc so sánh chi phí cho một tuyến cố định, chưa xác định lô hàng nào nên đi phương thức nào.
+
+Đối chiếu ba hướng trên, trong phạm vi tài liệu đã khảo sát, có thể nhận diện ba khoảng trống. Thứ nhất, các nghiên cứu trong nước chưa chuyển từ đánh giá định tính hoặc so sánh chi phí trung bình sang mô hình tối ưu ở cấp tác nghiệp, nơi quyết định được đưa ra cho từng lô hàng với thời điểm sẵn sàng và hạn cut-off khác nhau. Thứ hai, đường bộ linh hoạt hơn khi gặp gián đoạn \parencite{delbart2021uncertainty}, nên rủi ro về thời gian là một trở ngại của chuyển dịch phương thức; tuy vậy, trong các nghiên cứu trong nước đã khảo sát, rủi ro này mới được nêu như một hạn chế về thời gian chứ chưa được lượng hóa thành xác suất và chi phí để đưa vào quyết định. Thứ ba, đánh đổi giữa chi phí, phát thải và độ tin cậy chưa được xem xét đồng thời cho hành lang Bắc Ninh – Hải Phòng trong một công cụ mà người điều phối có thể sử dụng.
+
+Từ đó, đề tài định vị mình ở giao điểm của ba hướng: kế thừa định hướng lập kế hoạch tác nghiệp và cách tiếp cận bất định từ các nghiên cứu quốc tế, áp dụng vào bối cảnh hạ tầng và dữ liệu của hành lang Bắc Ninh – Hải Phòng mà các nghiên cứu trong nước đã mô tả. Cụ thể, đề tài xây dựng mô hình phân bổ theo lô có xét quyết định mở chuyến, rủi ro lỡ cut-off và phát thải \COe{}, đi kèm công cụ hỗ trợ người điều phối. Do dữ liệu thực tế còn hạn chế, mô hình được kiểm chứng trên bộ dữ liệu kết hợp giữa nguồn công khai và kịch bản giả lập; giới hạn này được trình bày cụ thể ở phần phương pháp.
 
 % ============================ KHUNG & TÓM TẮT ============================
 \section{Khung nghiên cứu của đề tài}
 \label{sec:khung-nghien-cuu}
 
-Khung nghiên cứu của đề tài đi theo luồng đầu vào – mô hình – đầu ra – đánh giá. Đầu vào gồm danh sách lô hàng trong tuần (điểm đi, số container 20/40~ft, thời điểm sẵn sàng, cut-off) và dữ liệu mạng lưới: tuyến, biểu phí, lịch và sức chở sà lan, phân phối thời gian vận chuyển, hệ số phát thải, mỗi giá trị giữ nhãn nguồn hoặc nhãn giả lập. Ở bước tiền xử lý, mô phỏng Monte Carlo (Mục~\ref{subsec:bat-dinh}) ước lượng xác suất lỡ cut-off cho từng cặp lô – phương án và loại các lựa chọn không khả thi. Mô hình MILP với ràng buộc fixed-charge (Mục~\ref{subsec:milp}) sau đó chọn phương án cho từng lô và quyết định mở chuyến, có xét chi phí kỳ vọng do rủi ro và phát thải \COe{} (Mục~\ref{subsec:co2e}). Đầu ra là kế hoạch tuần chỉ rõ lô nào đi xe tải, lô nào đi chuyến sà lan nào, sau khi đã được bộ kiểm tra độc lập rà các ràng buộc. Cuối cùng, kế hoạch được đánh giá bằng các chỉ số: tổng chi phí kỳ vọng, tỷ lệ kịp cut-off và tổng phát thải \COe{}, so với các phương án tham chiếu trên cùng dữ liệu, trước hết là phương án toàn bộ xe tải.
+Khung nghiên cứu của đề tài được thể hiện ở Hình~\ref{fig:khung-nghien-cuu}, đi theo luồng đầu vào – mô hình – đầu ra – đánh giá. Đầu vào gồm danh sách lô hàng trong tuần (điểm đi, số container 20/40~ft, thời điểm sẵn sàng, cut-off) và dữ liệu mạng lưới: tuyến, biểu phí, lịch và sức chở sà lan, phân phối thời gian vận chuyển, hệ số phát thải, mỗi giá trị giữ nhãn nguồn hoặc nhãn giả lập. Ở bước tiền xử lý, hệ thống tính chi phí cửa – đến – cửa và phát thải \COe{} của từng lô theo từng phương án (Mục~\ref{subsec:co2e}), còn mô phỏng Monte Carlo (Mục~\ref{subsec:bat-dinh}) ước lượng xác suất lỡ cut-off $p$ cho từng cặp lô – chuyến. Mô hình MILP với ràng buộc fixed-charge (Mục~\ref{subsec:milp}) sau đó chọn phương án cho từng lô và quyết định mở chuyến; hàm mục tiêu gồm chi phí vận chuyển, phí mở chuyến và chi phí phạt kỳ vọng, còn các ràng buộc R1--R7 loại ghép lô – chuyến có $p > \beta$, giới hạn số chuyến thuê nguyên, giữ các lô bị khóa và giới hạn tổng phát thải $E \le \varepsilon$ theo chế độ do điều phối viên chọn. Đầu ra là kế hoạch tuần chỉ rõ lô nào đi xe tải, lô nào đi chuyến sà lan nào, sau khi đã được bộ kiểm tra độc lập rà các ràng buộc. Cuối cùng, kế hoạch được đánh giá bằng các chỉ số: tổng chi phí kỳ vọng, xác suất lỡ cut-off (đánh giá lại bằng Monte Carlo sau tối ưu) và tổng phát thải \COe{}, so với các phương án tham chiếu trên cùng dữ liệu, trước hết là phương án toàn bộ xe tải.
 
-\todo{hình khung nghiên cứu: sơ đồ đầu vào → Monte Carlo → MILP → kiểm tra ràng buộc → kế hoạch → chỉ số đánh giá.}
+\begin{figure}[htbp]
+  \centering
+  \input{figures/khung-nghien-cuu}
+  \caption{Khung nghiên cứu của đề tài}
+  \label{fig:khung-nghien-cuu}
+  \par\smallskip
+  {\small\textit{Nguồn: Nhóm thực hiện đề tài xây dựng.}}
+\end{figure}
 
 \section{Tóm tắt chương}
 \label{sec:tom-tat-ch2}

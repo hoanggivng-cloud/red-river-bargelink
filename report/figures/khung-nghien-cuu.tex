@@ -1,0 +1,97 @@
+% Hình – Khung nghiên cứu của đề tài (TikZ, đen trắng, không tô màu).
+% Đối chiếu 12/12/2026 với: AGENTS.md (luồng hệ thống; Monte Carlo 1.000 mẫu trước / 10.000 mẫu sau tối ưu;
+% GLEC v3.0 / ISO 14083), docs/model/milp-spec.md (R1–R7), docs/ba/BA-TV4.md (BR-05 chỉ dùng EIR đã xác nhận;
+% BR-08 validator trước khi hiển thị; FR-F5 chế độ rẻ nhất/cân bằng/xanh nhất, β, K, ε; FR-F7 so sánh trên cùng dữ liệu).
+% Không ghi ký hiệu biến (x, y, z) vì Chương 2 (theo BA v0.3) và milp-spec.md đang dùng ký hiệu khác nhau.
+% Mỗi hàng được đặt dưới hàng trước theo chiều cao thật (thư viện fit), nên sửa chữ không làm chồng khung.
+\begin{tikzpicture}[
+    font=\small,
+    >={Stealth[length=2.2mm]},
+    every node/.style={align=center},
+    box/.style={draw, rectangle, line width=0.6pt, inner sep=5pt, anchor=north},
+    stage/.style={font=\small\bfseries, text width=1.7cm, inner sep=0pt},
+    arr/.style={->, line width=0.6pt},
+    ln/.style={line width=0.6pt},
+    row/.style={inner sep=0pt},
+  ]
+  \def\gap{0.5}   % khoảng từ đáy hàng tới đường gom
+  \def\gapb{0.55} % khoảng từ đường gom tới đỉnh hàng sau
+
+  % ---------- Hàng 1: Đầu vào ----------
+  \node[box, text width=3.05cm] (a1) at (1.75,0)
+    {\textbf{Lô hàng tuần}\\[2pt] KCN, số container 20/40~ft, thời điểm sẵn sàng, cut-off, lô khóa};
+  \node[box, text width=3.05cm] (a2) at (5.25,0)
+    {\textbf{Mạng lưới và biểu phí}\\[2pt] tuyến bộ, tuyến sà lan qua ICD Quế Võ, lịch và sức chở theo mùa, cước, phí mở chuyến};
+  \node[box, text width=3.05cm] (a3) at (8.75,0)
+    {\textbf{Thời gian vận chuyển}\\[2pt] phân phối có nguồn; phiếu EIR đã xác nhận (OCR)};
+  \node[box, text width=3.05cm] (a4) at (12.25,0)
+    {\textbf{Hệ số phát thải}\\[2pt] GLEC v3.0 / ISO 14083};
+  \node[row, fit=(a1)(a2)(a3)(a4)] (r1) {};
+  \coordinate (bus1) at ($(r1.south)+(0,-\gap)$);
+  \foreach \n in {a1,a2,a3,a4} {\draw[ln] (\n.south) -- (\n.south |- bus1);}
+  \draw[ln] (a1.south |- bus1) -- (a4.south |- bus1);
+  \coordinate (top2) at ($(bus1)+(0,-\gapb)$);
+
+  % ---------- Hàng 2: Tiền xử lý ----------
+  \node[box, text width=3.95cm] (b1) at (2.3,0 |- top2)
+    {\textbf{Chi phí cửa -- đến -- cửa}\\[2pt] của từng lô theo xe tải và theo từng chuyến sà lan};
+  \node[box, text width=3.95cm] (b2) at (7.0,0 |- top2)
+    {\textbf{Mô phỏng Monte Carlo (1.000 mẫu)}\\[2pt] xác suất lỡ cut-off $p$ của từng cặp lô -- chuyến};
+  \node[box, text width=3.95cm] (b3) at (11.7,0 |- top2)
+    {\textbf{Phát thải \COe{}}\\[2pt] của từng lô theo từng phương án};
+  \foreach \n in {b1,b2,b3} {\draw[arr] (\n.north |- bus1) -- (\n.north);}
+  \node[row, fit=(b1)(b2)(b3)] (r2) {};
+  \coordinate (bus2) at ($(r2.south)+(0,-\gap)$);
+  \foreach \n in {b1,b2,b3} {\draw[ln] (\n.south) -- (\n.south |- bus2);}
+  \draw[ln] (b1.south |- bus2) -- (b3.south |- bus2);
+  \coordinate (top3) at ($(bus2)+(0,-\gapb)$);
+
+  % ---------- Hàng 3: Mô hình tối ưu ----------
+  \node[box, text width=9.3cm] (c) at (4.95,0 |- top3)
+    {\textbf{Mô hình MILP phân bổ lô}\\[3pt]
+     \textit{Quyết định:} mỗi lô đi xe tải hay đi chuyến sà lan nào; chuyến nào được mở\\[2pt]
+     \textit{Mục tiêu:} chi phí xe tải + phí mở chuyến + chi phí sà lan + phạt rủi ro kỳ vọng\\[2pt]
+     \textit{Ràng buộc R1--R7:} một phương án cho mỗi lô; sức chở theo mùa; phù hợp lịch và cut-off;
+     $p \le \beta$; số chuyến thuê nguyên $\le K$; lô khóa; $E \le \varepsilon$};
+  \node[box, text width=3.2cm, anchor=center] (p) at (12.25,0 |- c.center)
+    {\textbf{Tham số của điều phối viên}\\[2pt] chế độ: rẻ nhất / cân bằng / xanh nhất; $\beta$, $K$, $\varepsilon$};
+  \draw[arr] (c.north |- bus2) -- (c.north);
+  \draw[arr] (p.west) -- (c.east);
+  \coordinate (top4) at ($(c.south)+(0,-0.9)$);
+
+  % ---------- Hàng 4: Kiểm tra ----------
+  \node[box, text width=6.0cm] (d) at (4.95,0 |- top4)
+    {\textbf{Kiểm tra độc lập R1--R7} (validator)};
+  \node[box, text width=3.2cm, anchor=center] (dx) at (12.25,0 |- d.center)
+    {Không trình bày là kết quả hợp lệ};
+  \draw[arr] (c.south) -- (d.north);
+  \draw[arr] (d.east) -- node[above, font=\footnotesize] {vi phạm} (dx.west);
+  \coordinate (top5) at ($(d.south)+(0,-0.9)$);
+
+  % ---------- Hàng 5: Đầu ra ----------
+  \node[box, text width=9.3cm] (e) at (4.95,0 |- top5)
+    {\textbf{Kế hoạch vận chuyển tuần}\\[2pt] lô đi xe tải, lô đi chuyến sà lan nào, các chuyến được mở\\ (bản đồ, bảng phân bổ, biểu đồ Gantt)};
+  \draw[arr] (d.south) -- node[right, font=\footnotesize] {đạt} (e.north);
+  \coordinate (top6) at ($(e.south)+(0,-0.9)$);
+
+  % ---------- Hàng 6: Đánh giá ----------
+  \node[box, text width=3.3cm] (f1) at (1.85,0 |- top6)
+    {\textbf{Đánh giá sau tối ưu}\\[2pt] mô phỏng Monte Carlo (10.000 mẫu)};
+  \node[box, text width=3.3cm] (f2) at (7.0,0 |- top6)
+    {\textbf{Chỉ số đánh giá}\\[2pt] tổng chi phí kỳ vọng; xác suất lỡ cut-off; tổng phát thải \COe{}};
+  \node[box, text width=3.3cm] (f3) at (12.15,0 |- top6)
+    {\textbf{Phương án tham chiếu}\\[2pt] toàn bộ xe tải; luật kinh nghiệm (cùng dữ liệu)};
+  \node[row, fit=(f1)(f2)(f3)] (r6) {};
+  \draw[arr] (e.south -| f1.north) -- (f1.north);
+  \draw[arr] (f1.east |- f2.center) -- (f2.west);
+  \draw[arr] (f3.west |- f2.center) -- node[above, font=\footnotesize] {so sánh} (f2.east);
+
+  % ---------- Nhãn giai đoạn (cột trái) ----------
+  \node[stage] at (-1.0,0 |- r1.center) {Đầu vào};
+  \node[stage] at (-1.0,0 |- r2.center) {Tiền xử lý};
+  \node[stage] at (-1.0,0 |- c.center)  {Mô hình tối ưu};
+  \node[stage] at (-1.0,0 |- d.center)  {Kiểm tra};
+  \node[stage] at (-1.0,0 |- e.center)  {Đầu ra};
+  \node[stage] at (-1.0,0 |- r6.center) {Đánh giá};
+  \draw[ln] (-0.05,0) -- (-0.05,0 |- r6.south);
+\end{tikzpicture}
