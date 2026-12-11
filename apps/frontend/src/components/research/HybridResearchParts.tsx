@@ -1,9 +1,9 @@
 import type { HybridScenarioPreview } from '../../data/hybridResearchPreview'
 import {
-  HYBRID_ALLOCATION_AVAILABILITY,
   HYBRID_MODE_META,
   HYBRID_RESEARCH_LABEL,
   HYBRID_RESEARCH_LABEL_VI,
+  HYBRID_SCHEDULE_AVAILABILITY,
   HYBRID_SEASON_LABELS,
   HYBRID_TIER_LABELS,
   formatKgCo2e,
@@ -141,14 +141,15 @@ export function HybridModeTable({ comparison }: { comparison: HybridModeComparis
   )
 }
 
-export function HybridAllocationUnavailable() {
+/** F6 Gantt gate: trip times are ASSUMED inputs, so no bar is drawn. */
+export function HybridScheduleUnavailable() {
   return (
     <div className="hybrid-unavailable" role="status">
-      <p className="hybrid-unavailable__title">Phân bổ chi tiết chưa khả dụng (F6)</p>
-      <p className="hybrid-note">{HYBRID_ALLOCATION_AVAILABILITY.reason}</p>
-      <p className="hybrid-unavailable__subtitle">Hợp đồng dữ liệu cần có trước khi hiển thị:</p>
+      <p className="hybrid-unavailable__title">{HYBRID_SCHEDULE_AVAILABILITY.title}</p>
+      <p className="hybrid-note">{HYBRID_SCHEDULE_AVAILABILITY.reason}</p>
+      <p className="hybrid-unavailable__subtitle">Hợp đồng dữ liệu lịch trình cần có trước khi vẽ Gantt:</p>
       <ul className="hybrid-unavailable__list">
-        {HYBRID_ALLOCATION_AVAILABILITY.requiredContract.map((item) => (
+        {HYBRID_SCHEDULE_AVAILABILITY.requiredContract.map((item) => (
           <li key={item}>{item}</li>
         ))}
       </ul>

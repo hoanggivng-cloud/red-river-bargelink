@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { formatApiError, isAbortError } from '../api/client'
 import {
   AlertCircleIcon,
@@ -10,6 +10,7 @@ import {
 import { BargeCostAllocationPanel } from '../components/results/BargeCostAllocationPanel'
 import { BargeGanttPanel } from '../components/results/BargeGanttPanel'
 import { F1CatalogMapSection } from '../components/results/F1CatalogMapSection'
+import { HybridAllocationView } from '../components/research/HybridAllocationView'
 import { EntityIdPill } from '../components/ui/EntityIdPill'
 import { KpiCard } from '../components/ui/KpiCard'
 import { PageHeader } from '../components/ui/PageHeader'
@@ -57,6 +58,7 @@ import {
   type F6AllocationFilters,
   type F6MapModel,
 } from '../utils/resultsViewHelpers'
+import { getHybridResultsHash, parseHybridMode } from '../utils/hybridResearch'
 
 const CorridorLeafletMap = lazy(
   () => import('../components/results/CorridorLeafletMap'),
@@ -92,7 +94,44 @@ function formatTripCapSummaryList(
     .join(' · ')
 }
 
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener('hashchange', onChange)
+  return () => window.removeEventListener('hashchange', onChange)
+}
+
+function readHash() {
+  return typeof window === 'undefined' ? '' : window.location.hash
+}
+
+/** F6 Hybrid research allocation: verified offline evidence only, no plan or API state. */
+function HybridResultsPage({ hash }: { hash: string }) {
+  return (
+    <div className="page-stack">
+      <PageHeader
+        title="Kết quả vận chuyển · Nghiên cứu Hybrid"
+        subtitle="Phân bổ từng lô của một kịch bản Hybrid do solver TV1 quyết định, đã đối soát với bằng chứng TV1."
+        stageLabel="Nghiên cứu offline"
+        stageTone="info"
+        actions={
+          <button type="button" className="btn btn--secondary" onClick={() => navigateToHash('#/results')}>
+            Kết quả kế hoạch
+          </button>
+        }
+      />
+      <HybridAllocationView
+        requestedScenarioId={getHashQueryParam(hash, 'scenario')}
+        requestedMode={parseHybridMode(getHashQueryParam(hash, 'mode'))}
+      />
+    </div>
+  )
+}
+
 export function ResultsPage() {
+  const hash = useSyncExternalStore(subscribeToHash, readHash, readHash)
+  return getHashQueryParam(hash, 'view') === 'hybrid' ? <HybridResultsPage hash={hash} /> : <PlanResultsPage />
+}
+
+function PlanResultsPage() {
   const { dataService, dataMode, mockSimulation, mockVersion } = useDataMode()
   const [hashState, setHashState] = useState<{
     planId: string
@@ -600,6 +639,13 @@ export function ResultsPage() {
               }}
             >
               Quay lại F5
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary"
+              onClick={() => navigateToHash(getHybridResultsHash())}
+            >
+              Nghiên cứu Hybrid
             </button>
           </div>
         }

@@ -10,6 +10,7 @@ import {
   filterHybridScenarios,
   getHybridComparisonHash,
   getHybridPlanningHash,
+  getHybridResultsHash,
   resolveHybridScenario,
   type HybridFilters,
 } from '../../utils/hybridResearch'
@@ -18,7 +19,6 @@ import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import {
   AdmissionBadge,
-  HybridAllocationUnavailable,
   HybridModeTable,
   HybridRejectedNotice,
   HybridResearchBadge,
@@ -233,8 +233,29 @@ export function HybridScenarioExplorer() {
               </div>
             </>
           )}
-          <h3 className="hybrid-subheading">Phân bổ chi tiết</h3>
-          <HybridAllocationUnavailable />
+          <h3 className="hybrid-subheading">Phân bổ chi tiết (F6)</h3>
+          {comparison ? (
+            <>
+              <p className="hybrid-note">
+                Phân bổ từng lô của 3 mode lấy từ chính quyết định của solver TV1 (chạy lại offline), chỉ hiển thị sau khi
+                khớp SHA-256 và đối soát với bằng chứng TV1 đã ghim. Không có lịch trình đã xác minh nên không vẽ Gantt.
+              </p>
+              <div className="hybrid-actions">
+                <button
+                  type="button"
+                  className="btn btn--secondary"
+                  onClick={() => navigateToHash(getHybridResultsHash(selected.scenarioId, 'cheapest'))}
+                >
+                  Xem phân bổ chi tiết (F6)
+                </button>
+              </div>
+            </>
+          ) : (
+            <p className="hybrid-note">
+              Không có phân bổ: kịch bản bị TV1 từ chối ở bước admission nên không mode nào được giải. Không thay bằng BASE
+              CONTROL.
+            </p>
+          )}
         </SectionCard>
       )}
 

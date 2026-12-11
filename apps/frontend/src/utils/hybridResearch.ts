@@ -86,6 +86,18 @@ export function getHybridComparisonHash(scenarioId?: string | null): string {
     : '#/comparison?view=hybrid'
 }
 
+/** F6 Hybrid allocation view inside Kết quả vận chuyển. */
+export function getHybridResultsHash(scenarioId?: string | null, mode?: HybridMode | null): string {
+  const params = new URLSearchParams({ view: 'hybrid' })
+  if (scenarioId) params.set('scenario', scenarioId)
+  if (scenarioId && mode) params.set('mode', mode)
+  return `#/results?${params.toString()}`
+}
+
+export function parseHybridMode(value: string | null): HybridMode | null {
+  return (HYBRID_MODES as readonly string[]).includes(value ?? '') ? (value as HybridMode) : null
+}
+
 export type HybridModeRow = {
   mode: HybridMode
   label: string
@@ -205,18 +217,52 @@ export function describeHybridTradeOff(comparison: HybridModeComparison): string
   return parts.join(' ')
 }
 
-/** F6: the preview has no per-shipment assignment or trip timing evidence. */
-export const HYBRID_ALLOCATION_AVAILABILITY = {
-  available: false,
+/**
+ * F6 Gantt eligibility. The allocation evidence carries solver decisions, but
+ * trip times are TV2 ASSUMED schedule inputs (H06), not approved scheduling
+ * evidence, so no Gantt is drawn.
+ */
+export const HYBRID_SCHEDULE_AVAILABILITY = {
+  ganttEligible: false,
+  title: 'Chưa có dữ liệu lịch trình được xác minh',
   reason:
-    'Bản xem trước Hybrid (hybrid-research-preview.v1) chỉ chứa metadata kịch bản, trạng thái admission và số liệu tổng hợp theo mode. Không có phân bổ từng lô, chuyến được gán hay thời gian chuyến đã kiểm chứng, nên không vẽ bảng phân bổ, bản đồ tuyến hay Gantt.',
+    'Solver chỉ quyết định lô đi ROAD hay chuyến sà lan nào; nó không quyết định thời gian. Giờ khởi hành/đến của chuyến là lịch giả định TV2 (H06: J1 thứ Ba, J2 thứ Sáu 03:00Z, C1 thứ Năm), không phải lịch ICD thật; ánh xạ mùa còn chờ TV5 và độ trễ khởi hành DATA-19 T03 còn thiếu. Vì vậy không vẽ Gantt.',
   requiredContract: [
-    'assignments[]: shipment_id, option (ROAD | MULTIMODAL), trip_id, assignment_cost_vnd, co2e_kg, miss_probability, cho từng mode',
-    'trips[]: trip_id, departure/arrival UTC, chartered, sức chở và tải đã xếp',
-    'Mỗi tập phân bổ ghim SHA-256 và khớp tổng chi phí, CO₂e, số lô ROAD/sà lan với bằng chứng TV1 đã ghim',
-    'Nguồn sinh: registry hybrid_research xuất từ lần chạy offline đã so khớp, không lấy từ API runtime',
+    'trips[]: trip_id kèm departure/arrival thực tế hoặc lịch đã được duyệt, ghi rõ múi giờ (UTC) và mô hình thời gian',
+    'Nguồn lịch: lịch ICD/hãng tàu hoặc lịch nội bộ đã duyệt, có dòng trong source_registry (URL, ngày truy cập, trích dẫn)',
+    'Bằng chứng ghim SHA-256, gắn với scenario_id và bản phân bổ (decision_sha256) tương ứng',
+    'TV5 duyệt ánh xạ mùa và mô hình thời gian; kiểm tra không có chuyến chồng lấn hay thời gian bất khả thi',
   ],
 } as const
+
+/** Labels for the reconciliation checks recorded in the allocation evidence. */
+export const HYBRID_CHECK_LABELS: Record<string, string> = {
+  coverage_each_shipment_once: 'Mỗi lô được phân bổ đúng một lần',
+  assignment_option_trip_valid: 'Phương án và chuyến hợp lệ',
+  assignment_coefficients_match_input: 'Chi phí, CO₂e, xác suất lỡ tàu khớp hệ số đầu vào',
+  trip_capacity_teu: 'Không vượt sức chở TEU và slot 40 ft',
+  trip_gross_weight_budget: 'Không vượt ngân sách tải trọng chuyến',
+  teu_total_allocated: 'Tổng TEU phân bổ bằng TEU kịch bản',
+  teu_road_barge: 'TEU ROAD/sà lan khớp bằng chứng TV1',
+  road_barge_lots: 'Số lô ROAD/sà lan khớp bằng chứng TV1',
+  opened_trips: 'Chuyến mở khớp bằng chứng TV1',
+  opened_trips_match_used_trips: 'Chuyến mở đúng bằng chuyến có hàng',
+  total_cost_vnd: 'Tổng chi phí khớp bằng chứng TV1',
+  total_co2e_kg: 'Tổng CO₂e khớp bằng chứng TV1',
+  barge_trip_loads: 'TEU và CO₂e theo chuyến khớp bằng chứng TV1',
+  expected_penalty_and_max_risk: 'Phạt kỳ vọng và rủi ro lớn nhất khớp bằng chứng TV1',
+  solver_verification_violations: 'Validator của solver: 0 vi phạm',
+}
+
+export const HYBRID_OPTION_LABELS = {
+  ROAD: 'ROAD (xe tải)',
+  MULTIMODAL: 'Sà lan (đa phương thức)',
+} as const
+
+/** Origin/destination identifiers only; the evidence holds no route geometry. */
+export function describeHybridLeg(park: string, terminal: string, tripOrigin: string | null): string {
+  return tripOrigin ? `${park} → ${tripOrigin} → ${terminal}` : `${park} → ${terminal}`
+}
 
 export type HybridResearchReport = {
   scenarioId: string
@@ -310,7 +356,7 @@ export function buildHybridReportTables(
       ['Sẵn sàng vận hành', 'Không (logistics_ready=false)'],
       ['SHA-256 manifest', scenario.provenance.manifestSha256],
       ['Bằng chứng TV1', preview.evidenceTv1Ref],
-      ['Phân bổ chi tiết (F6)', 'Không có trong bằng chứng; báo cáo không chứa phân bổ từng lô'],
+      ['Phân bổ chi tiết (F6)', 'Xem tại Kết quả vận chuyển → Nghiên cứu Hybrid (hybrid-allocation-evidence.v1); báo cáo này chỉ chứa số liệu tổng hợp'],
       ['Giới hạn', 'Dữ liệu semi-synthetic, nhiều tham số ASSUMED (mùa, phí thuê nguyên chuyến, FX); ε/Δ là giá trị đề xuất chưa duyệt'],
       ['Phạm vi', preview.scope],
     ],
