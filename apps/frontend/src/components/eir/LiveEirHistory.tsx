@@ -139,7 +139,7 @@ export function LiveEirHistory() {
     <div className="page-stack" data-testid="live-eir-history">
       <SectionCard title="EIR live · Hồ sơ nghiên cứu synthetic">
         <p role="note">Đang đọc hồ sơ đã lưu qua NestJS. Chỉ bản ghi synthetic được hiển thị; upload và xác nhận yêu cầu quyền vận hành chưa được cấp cho trình duyệt.</p>
-        <fieldset disabled>
+        <fieldset className="eir-readonly-controls" disabled>
           <legend>Thao tác cần quyền người vận hành</legend>
           <label className="field"><span>Chọn chứng từ PDF/JPEG/PNG</span><input type="file" accept="application/pdf,image/jpeg,image/png" /></label>
           <button type="button">Tải lên và chạy OCR</button>{' '}
@@ -153,7 +153,7 @@ export function LiveEirHistory() {
         {documents.length > 0 && (
           <label className="field">
             <span>Hồ sơ đã lưu</span>
-            <select aria-label="Hồ sơ EIR đã lưu" value={selected?.document.id ?? documents[0].id} onChange={(event) => void selectDocument(event.target.value)}>
+            <select className="field-select" aria-label="Hồ sơ EIR đã lưu" value={selected?.document.id ?? documents[0].id} onChange={(event) => void selectDocument(event.target.value)}>
               {documents.map((document) => <option key={document.id} value={document.id}>{document.originalFilename ?? 'Chứng từ EIR'} · {displayEirStatus(document.status)} · {formatDateTimeVn(document.uploadedAt)}</option>)}
             </select>
           </label>
