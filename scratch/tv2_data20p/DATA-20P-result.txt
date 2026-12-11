@@ -1,0 +1,82 @@
+TV2-DATA-20P — LOCAL COMMIT VERIFICATION
+Verdict: READY_FOR_PUSH_AND_PR (technical verification only; distribution HOLD remains open)
+Worktree: E:/DATTSM/.cache/worktrees/tv2-data20a
+Branch: feature/tv2-data20a-emissions
+Commit: 05455efa7d1c19a5034c13503ec4ab098720048f
+Message: feat(data): add DATA-20A CO2e emission factor candidate package
+Committed files: 24, all additions under data/research/emission-factors-v1-2026-12-08/
+Git status after commit: clean (git status --short produced no output)
+Post-commit tests: 45/45 PASS, no skipped tests (1.562 s).
+Test command: python -I data/research/emission-factors-v1-2026-12-08/test_emission_parameters.py
+The first sandboxed pre-commit test run had four Windows temp-directory permission errors; the unrestricted rerun and post-commit run both passed 45/45. No code changes were needed.
+Post-commit builder --check: PASS, rows=38; read-only.
+Builder command: python -I data/research/emission-factors-v1-2026-12-08/build_emission_parameters.py --check
+git diff --cached --check before commit and git show --check after commit: PASS.
+Manifest inputs/outputs: 25/25 match both working-file bytes and committed Git blobs.
+Archived evidence committed: 13/13 match manifest SHA256 and original pre-stage bytes.
+All 24 committed file blobs match the pre-stage SHA256; Git did not rewrite evidence.
+Evidence attributes from Git index: binary=set, text=unset, diff=unset, merge=unset; no filter or working-tree-encoding.
+World Bank local-only PDF + pdftotext: both excluded from index/commit, ignored, local hashes verified.
+Caches, pyc and outside-scope files: none in commit.
+Protected existing files: 1135/1135 unchanged in filesystem SHA256 and HEAD tree blob ID, including DATA-13/18/19, BASE, Optimizer and Backend.
+approved=false; activated_on_backend=false; tv1_emission_contract.approved=false.
+No push, PR, rebase, merge, reset, clean or stash operations were performed.
+
+OPEN DISTRIBUTION CONDITIONS — resolve before any push or PR sharing:
+1. Crosswalk PDF: redistribution rights not independently verified. Include its text derivative when resolving scope.
+2. SFC news bulletin: redistribution rights not independently verified. Include its archived HTML/text extracts when resolving scope.
+3. Shared publisher does not establish a shared licence; do not infer permissions from the GLEC framework licence.
+4. World Bank PDF/text remain local-only. This audit does not grant redistribution permission or authorize any remote operation.
+
+EXACT 24 COMMITTED FILES:
+data/research/emission-factors-v1-2026-12-08/.gitattributes
+data/research/emission-factors-v1-2026-12-08/.gitignore
+data/research/emission-factors-v1-2026-12-08/README.md
+data/research/emission-factors-v1-2026-12-08/build_emission_parameters.py
+data/research/emission-factors-v1-2026-12-08/emission_boundaries.csv
+data/research/emission-factors-v1-2026-12-08/emission_parameters.csv
+data/research/emission-factors-v1-2026-12-08/evidence/monre-qd2626-btnmt-2022-10-10.pdf
+data/research/emission-factors-v1-2026-12-08/evidence/monre-qd2626-btnmt-2022-10-10.pdftotext.txt
+data/research/emission-factors-v1-2026-12-08/evidence/robots/cdn.standards.iteh.ai.robots.txt.gz
+data/research/emission-factors-v1-2026-12-08/evidence/robots/d1c2gz5q23tkk0.cloudfront.net.robots.txt.gz
+data/research/emission-factors-v1-2026-12-08/evidence/robots/documents1.worldbank.org.robots.txt.gz
+data/research/emission-factors-v1-2026-12-08/evidence/robots/qppl.dienbien.gov.vn.robots.txt.gz
+data/research/emission-factors-v1-2026-12-08/evidence/robots/smartfreightcentre.org.robots.txt.gz
+data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-crosswalk-v3.3-vs-v3.2.pdf
+data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-crosswalk-v3.3-vs-v3.2.pdftotext.txt
+data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-framework-v3.3-2026-10.pdf
+data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-framework-v3.3-2026-10.pdftotext.txt
+data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-v3.3-news-13311209.html.gz
+data/research/emission-factors-v1-2026-12-08/evidence/web-extracts-2026-12-08.csv
+data/research/emission-factors-v1-2026-12-08/evidence_register.csv
+data/research/emission-factors-v1-2026-12-08/f5_field_mapping.csv
+data/research/emission-factors-v1-2026-12-08/manifest.json
+data/research/emission-factors-v1-2026-12-08/test_emission_parameters.py
+data/research/emission-factors-v1-2026-12-08/tv1_emission_contract.json
+
+VERIFIED MANIFEST SHA256 (working bytes and Git blobs):
+0e8c4a06c3796c9aea47b7435ba2f0f75684e67993e7a10735d52afd7316feba  data/processed/routes.csv
+3b7c45c815fc62335075fd5c12904b42880a4ab2ce3c306bdf0f4d6f4d38e5ab  data/processed/waterway_research.csv
+9b6e8b1df42755056b27a73bc82687a48aa94ea1c4867109fb4f053452c426b6  data/research/emission-factors-v1-2026-12-08/evidence/monre-qd2626-btnmt-2022-10-10.pdf
+7b9e8c0411b1e0a0a1aa88a797e6553aa5684ee832a9c1fea4670d2395766e7a  data/research/emission-factors-v1-2026-12-08/evidence/monre-qd2626-btnmt-2022-10-10.pdftotext.txt
+172d490c5c03c05ad76bdaa3074685f871f2da235863751eb4b261704432a082  data/research/emission-factors-v1-2026-12-08/evidence/robots/cdn.standards.iteh.ai.robots.txt.gz
+5e708c87a5f5bc1d8dbf3bb32d9a8b791d188b5187e275d9fb46a92e04147216  data/research/emission-factors-v1-2026-12-08/evidence/robots/d1c2gz5q23tkk0.cloudfront.net.robots.txt.gz
+ad2ba19cfd4fb00d4587f07e9725d7477ef9854d6f4f5564d7847febfc5fa863  data/research/emission-factors-v1-2026-12-08/evidence/robots/documents1.worldbank.org.robots.txt.gz
+68f2c2a1a8cfad888029ad8804fa1b5809b67009711ee8e86c9c1b6bd8e0ea36  data/research/emission-factors-v1-2026-12-08/evidence/robots/qppl.dienbien.gov.vn.robots.txt.gz
+af5b751a9b495cebf1df6aa441814dabd4bf380dfdca48d1a52b0cef010f6cf0  data/research/emission-factors-v1-2026-12-08/evidence/robots/smartfreightcentre.org.robots.txt.gz
+bbaf7e768646136dbffbb38d8e1ad9587cfcd55f720295610ba9f515222b54f4  data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-crosswalk-v3.3-vs-v3.2.pdf
+a801ef0cb2bcbc1600e25182eef577a825ff81e0959e86ab07d73d4a56edf5ec  data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-crosswalk-v3.3-vs-v3.2.pdftotext.txt
+1127a4db7c5820e3cda6ae2360c8ca5e426e7358594dcae54b90d9695ab483af  data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-framework-v3.3-2026-10.pdf
+67e3d9971c16c446ff0a5a6c504eeb7ca58eb6705e7d3299650cf31df9690ce2  data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-framework-v3.3-2026-10.pdftotext.txt
+9629b1e9d33a6ad26dd7e373741e3b977899ab57e4b745a230037454ed80e9a6  data/research/emission-factors-v1-2026-12-08/evidence/sfc-glec-v3.3-news-13311209.html.gz
+b5f82d5e7d5467d1279689a44da566d70b7f61cd8c346ea4c37c24a9c2eddc5e  data/research/emission-factors-v1-2026-12-08/evidence/web-extracts-2026-12-08.csv
+07490afb48b305f70742c38180f5979f4875d1808ac575eed517ed3bf0913981  data/research/emission-factors-v1-2026-12-08/evidence_register.csv
+f0c0bb3e8365faf4c0ed6dadd9106b0cd06f421f4dc1ad3ea53cfa2349d71e32  data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/assumptions.csv
+7221544550dd844214fb1ac2116d47e487648a336eacbafc32c18b950be44721  data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/decision.json
+0afcf30a84cb44aabe048ed3e40180d52b29c654d2640e6e280c0433c364a524  data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/f5_input.json
+2b4f1bff3552ee2f062fa09c9ee04bcaedf92c0e05b95c9ff93c006bd5f170f7  data/source_registry.csv
+97fc13f1db2941c5e4d7d223d3cbfdd5de96d7d629a4d49a3a0532fe5a663b62  services/optimizer/src/bargelink_optimizer/f5-input.schema.json
+2310b0a837c609a0db6577c24ce079fbe12beb0ba5d29c053074678596c52ede  data/research/emission-factors-v1-2026-12-08/emission_parameters.csv
+90d1b5e2859907970d2ba60a1f81f1396bb5fb517aeb6c4440ae2578962a7987  data/research/emission-factors-v1-2026-12-08/emission_boundaries.csv
+870526a8900363a33e0ab299f59df193e02649e05d2ecbbe763641a13598c835  data/research/emission-factors-v1-2026-12-08/f5_field_mapping.csv
+5beb27c3e02e9cd6e33c30940f2004404aa4e8d953390743a1cafd92e56e95ef  data/research/emission-factors-v1-2026-12-08/tv1_emission_contract.json

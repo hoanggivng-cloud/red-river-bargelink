@@ -14,12 +14,22 @@ import {
   OCR_VALIDATE_TRANSPORT,
   OcrValidationClient,
 } from './ocr-validation.client';
+import {
+  BreakEvenOptimizerClient,
+  F4_HTTP_TRANSPORT,
+  NodeF4HttpTransport,
+} from './breakeven-optimizer.client';
+import { F5V2OptimizerClient } from './f5-v2-optimizer.client';
 
 @Module({
   providers: [
     F5HttpAdapter,
     NodeF5HttpTransport,
     { provide: F5_HTTP_TRANSPORT, useExisting: NodeF5HttpTransport },
+    BreakEvenOptimizerClient,
+    F5V2OptimizerClient,
+    NodeF4HttpTransport,
+    { provide: F4_HTTP_TRANSPORT, useExisting: NodeF4HttpTransport },
     OcrExtractionClient,
     NodeOcrExtractTransport,
     {
@@ -33,6 +43,12 @@ import {
       useExisting: NodeOcrValidateTransport,
     },
   ],
-  exports: [F5HttpAdapter, OcrExtractionClient, OcrValidationClient],
+  exports: [
+    F5HttpAdapter,
+    BreakEvenOptimizerClient,
+    F5V2OptimizerClient,
+    OcrExtractionClient,
+    OcrValidationClient,
+  ],
 })
 export class IntegrationsModule {}

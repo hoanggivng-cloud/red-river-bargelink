@@ -1,6 +1,21 @@
 import { validateEnvironment } from './environment';
 
 describe('validateEnvironment planning worker gates', () => {
+  it('keeps the research optimizer interface disabled and development-only', () => {
+    expect(validateEnvironment({}).OPTIMIZER_RESEARCH_DEMO_ENABLED).toBe(false);
+    expect(() =>
+      validateEnvironment({
+        NODE_ENV: 'production',
+        OPTIMIZER_RESEARCH_DEMO_ENABLED: true,
+      }),
+    ).toThrow(/development or test/);
+    expect(
+      validateEnvironment({
+        NODE_ENV: 'development',
+        OPTIMIZER_RESEARCH_DEMO_ENABLED: true,
+      }).OPTIMIZER_RESEARCH_DEMO_ENABLED,
+    ).toBe(true);
+  });
   it('disables EIR upload by default and requires a dev/test boundary and token to enable it', () => {
     expect(validateEnvironment({}).EIR_UPLOAD_ENABLED).toBe(false);
     expect(() =>
@@ -51,6 +66,17 @@ describe('validateEnvironment planning worker gates', () => {
     expect(() => validateEnvironment({ OCR_EXTRACT_TIMEOUT_MS: '0' })).toThrow(
       /OCR_EXTRACT_TIMEOUT_MS/,
     );
+  });
+
+  it('uses the f4.1 break-even timeout separately from the planning optimizer timeout', () => {
+    expect(validateEnvironment({}).OPTIMIZER_BREAKEVEN_TIMEOUT_MS).toBe(10_000);
+    expect(
+      validateEnvironment({ OPTIMIZER_BREAKEVEN_TIMEOUT_MS: '12000' })
+        .OPTIMIZER_BREAKEVEN_TIMEOUT_MS,
+    ).toBe(12_000);
+    expect(() =>
+      validateEnvironment({ OPTIMIZER_BREAKEVEN_TIMEOUT_MS: '0' }),
+    ).toThrow(/OPTIMIZER_BREAKEVEN_TIMEOUT_MS/);
   });
 
   it('keeps the worker disabled by default', () => {

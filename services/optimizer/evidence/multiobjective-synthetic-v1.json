@@ -1,0 +1,1044 @@
+{
+  "artifact": "TV1-08 multi-objective offline evidence (synthetic)",
+  "data_status": "synthetic",
+  "provenance": {
+    "dataset_status": "SYNTHETIC",
+    "note": "head_commit is the base the worktree was created from. It contains the code that wrote this file only when code_commit is not null; otherwise the code is identified by source_snapshot_sha256 alone.",
+    "git": {
+      "available": true,
+      "head_commit": "4c27f3f9725336256ad6a16bc0bffda9765f9546",
+      "head_tree": "69455e10276abf4f8a85e3a63f9c27c1ec45fa0c",
+      "branch": "feature/tv1-08-multiobjective",
+      "working_tree_dirty": true,
+      "source_dirty": true,
+      "dirty_sources": [
+        "services/optimizer/scripts/run_multiobjective_synthetic.py",
+        "services/optimizer/src/bargelink_optimizer/base_regression.py",
+        "services/optimizer/src/bargelink_optimizer/emissions.py",
+        "services/optimizer/src/bargelink_optimizer/evidence_provenance.py",
+        "services/optimizer/src/bargelink_optimizer/milp.py",
+        "services/optimizer/src/bargelink_optimizer/multiobjective.py",
+        "services/optimizer/src/bargelink_optimizer/validator.py"
+      ],
+      "changed_paths_in_scope": [
+        "services/optimizer/MULTIOBJECTIVE_V1.md",
+        "services/optimizer/README.md",
+        "services/optimizer/evidence/base-control-regression-tv1-08.json",
+        "services/optimizer/evidence/multiobjective-synthetic-v1.json",
+        "services/optimizer/pyproject.toml",
+        "services/optimizer/scripts/check_base_regression.py",
+        "services/optimizer/scripts/run_multiobjective_synthetic.py",
+        "services/optimizer/src/bargelink_optimizer/base_regression.py",
+        "services/optimizer/src/bargelink_optimizer/emissions.py",
+        "services/optimizer/src/bargelink_optimizer/evidence_provenance.py",
+        "services/optimizer/src/bargelink_optimizer/milp.py",
+        "services/optimizer/src/bargelink_optimizer/multiobjective.py",
+        "services/optimizer/src/bargelink_optimizer/validator.py",
+        "services/optimizer/tests/oracle_f5.py",
+        "services/optimizer/tests/test_multiobjective.py",
+        "services/optimizer/tests/test_multiobjective_closure.py",
+        "services/optimizer/tests/test_multiobjective_oracle.py"
+      ],
+      "changed_paths_outside_scope": 3,
+      "code_commit": null
+    },
+    "source_snapshot_sha256": "6891338ee6c0a92eb5d94d864766defe55081cbe5eabb1d58d9b9d1b31bb99bb",
+    "source_files_sha256": {
+      "services/optimizer/scripts/run_multiobjective_synthetic.py": "abbbd5f1839c77dd766dc7a2010aeb6338b39f9b03848a786ce2c4b7ae2ebe2f",
+      "services/optimizer/src/bargelink_optimizer/base_regression.py": "35b8d224b037289f46488c8ae10bf9121748fcf05dc82d71cc05013203863744",
+      "services/optimizer/src/bargelink_optimizer/emissions.py": "bbdd3f6af2272f77ab580a23dde39cbd76701e354926bfa0b12c15af5c5af260",
+      "services/optimizer/src/bargelink_optimizer/evidence_provenance.py": "cd8c6a9bda427a7ee4464b69fe2b4870ea0e1f673a6df542e217fad571ac1570",
+      "services/optimizer/src/bargelink_optimizer/f5-input.schema.json": "97fc13f1db2941c5e4d7d223d3cbfdd5de96d7d629a4d49a3a0532fe5a663b62",
+      "services/optimizer/src/bargelink_optimizer/f5_input.py": "18e992fb79a8cfd4a725f8a8ae7fdcfa4640c02ed090855d46e934e0f4a90085",
+      "services/optimizer/src/bargelink_optimizer/f7_benchmark.py": "37a62ee6b5fdb2088bf13281492104911a5f8ad31a37a5b5c6357a114d572be6",
+      "services/optimizer/src/bargelink_optimizer/milp.py": "7fac2725919fac7821193ce9baf13e51a8ea79ffa90afdb1fadc68086e9467cb",
+      "services/optimizer/src/bargelink_optimizer/multiobjective.py": "c5166ec90bad9094c94e9e487073d649d1b7ee74b42f68cabb7912c5b51af80f",
+      "services/optimizer/src/bargelink_optimizer/research_base.py": "8e2146c9bfc3423ae081137981e63eaf73b433402784afa5b4d2917e01c500bd",
+      "services/optimizer/src/bargelink_optimizer/validator.py": "685ae512a2bf5b57f087fd351968bbb45b1df6a6f61a7b19336a335e78ae2107"
+    },
+    "hash_basis": "SHA-256 of file bytes with CRLF read as LF",
+    "base_input_sha256": {
+      "decision.json": "7221544550dd844214fb1ac2116d47e487648a336eacbafc32c18b950be44721",
+      "f5_input.json": "0afcf30a84cb44aabe048ed3e40180d52b29c654d2640e6e280c0433c364a524",
+      "manifest.json": "fc3e23a7981204816446db86a5fdba9edbfab9cc157a3c24616e2ccaa5a8f15a",
+      "preparation.json": "9cfa228dfeef0901e67e8329a3a941a28066ce5427298b8f685f9f0d9927e1cf",
+      "run_manifest.json": "c6f9ed8b28328825a7ff6101797caab590f017b4da6d0fae49ac1b87a85c5762",
+      "tv1_input.approved.json": "aee8c83aab74cfb390d21a6d74b924d664900a9a93ac9aace53768bddf3abf04",
+      "validation.json": "04cb860cc43e970ac663de1a8cb6edb13f45493724430e8cb9e9687d82ace98b",
+      "verification.json": "aef0be3c62f8bd296756f9b1fa43a65fc7e372abef5baef83612360723bed7b8"
+    },
+    "locked_base_evidence": {
+      "path": "services/optimizer/evidence/base-control-milp-v1.json",
+      "sha256": "1a9a54a1385e6964df2bb718cec0fc129b49e7f63cf7c60337fc77aec769d218",
+      "expected_sha256": "1a9a54a1385e6964df2bb718cec0fc129b49e7f63cf7c60337fc77aec769d218"
+    },
+    "solver": {
+      "solver_version": "ortools 9.15.6755; SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+      "python": "3.11.17",
+      "python_implementation": "CPython",
+      "executable_platform": "win32"
+    }
+  },
+  "inputs": {
+    "base_control": "hash-pinned BASE CONTROL research input, read-only",
+    "generated": "F7 generator f7-gen.2, seed 20261117"
+  },
+  "example_parameters": {
+    "green_delta_vnd": 500000,
+    "balanced_epsilon_kgco2e": 3024,
+    "balanced_epsilon_source": "BASE payload emission_cap_kgco2e (example)",
+    "status": "PROPOSED example values, not an approved policy"
+  },
+  "solve_plan_base_control": {
+    "status": "OPTIMAL",
+    "total_cost_vnd": "152556800",
+    "total_co2e_kg": "3000",
+    "payload_emission_cap_kgco2e": 3024,
+    "wall_s": 0.029
+  },
+  "modes_base_control": [
+    {
+      "mode": "cheapest",
+      "status": "OPTIMAL",
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": null,
+        "policy_status": null
+      },
+      "constraints": {
+        "r1_r6": "enforced (incl. R4 p_bps <= beta_bps)",
+        "payload_emission_cap_kgco2e": 3024,
+        "payload_emission_cap_applied": false,
+        "emission_cap_applied_kgco2e": null,
+        "cost_cap_applied_vnd": null
+      },
+      "reference": {},
+      "objective": {
+        "mode": "cheapest",
+        "definition": "min C (no emission cap); tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "151915200"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "151915200",
+          "solve_status": "OPTIMAL",
+          "value": "3360"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "stages": [
+        {
+          "stage": "min_cost",
+          "role": "primary",
+          "minimize": "cost",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "time_budget_s": 44,
+          "solve_status": "OPTIMAL",
+          "solver_invoked": true,
+          "total_cost_vnd": "151915200",
+          "total_co2e_kg": "3360",
+          "optimality": {
+            "claimed_by_solver": "OPTIMAL",
+            "proven_optimal": true,
+            "bound_closes_gap": true,
+            "bound_consistent": true,
+            "objective": "151915200",
+            "best_bound": 151915200.0,
+            "absolute_gap": 0.0,
+            "tolerance_scaled": 1e-05
+          }
+        },
+        {
+          "stage": "tie_break_min_co2e",
+          "role": "tie_break",
+          "minimize": "emissions",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "151915200",
+          "time_budget_s": 44,
+          "solve_status": "OPTIMAL",
+          "solver_invoked": true,
+          "total_cost_vnd": "151915200",
+          "total_co2e_kg": "3360",
+          "optimality": {
+            "claimed_by_solver": "OPTIMAL",
+            "proven_optimal": true,
+            "bound_closes_gap": true,
+            "bound_consistent": true,
+            "objective": "3360",
+            "best_bound": 3360.0,
+            "absolute_gap": 0.0,
+            "tolerance_scaled": 1e-05
+          }
+        }
+      ],
+      "lexicographic_checks": [
+        {
+          "check": "tie_break_keeps_primary_cost",
+          "holds": true
+        },
+        {
+          "check": "tie_break_co2e_not_above_primary",
+          "holds": true
+        }
+      ],
+      "wall_s": 0.053,
+      "budget_status": "WITHIN_BUDGET",
+      "emission_data": {
+        "coefficient_schema": "f5-offline.1: required int >= 0 per lot, no MISSING form",
+        "provenance": {
+          "level": "payload only (no per-coefficient source or status field)",
+          "data_status": "synthetic",
+          "model_status": "synthetic",
+          "reason": "Research stress proposal only; no real shipments, quotes, schedules or available bookings. Common equal fees excluded from both cost alternatives by study boundary."
+        },
+        "zero_truck_kgco2e_shipments": [],
+        "zero_pair_kgco2e": [],
+        "zero_rule_status": "PENDING_APPROVAL: a supplied 0 is accepted as the producer's value and listed; DATA-20A proposes 'a rounded 0 is BLOCKED_BY_DATA', not yet decided"
+      },
+      "result": {
+        "total_cost_vnd": "151915200",
+        "total_co2e_kg": "3360",
+        "road_teu": 31,
+        "barge_teu": 7,
+        "road_lots": 11,
+        "barge_lots": 5,
+        "kgco2e_per_teu": "1680/19",
+        "opened_trips": [
+          "SYN_J1"
+        ],
+        "expected_penalty_vnd": "750000",
+        "max_assigned_p_bps": 800,
+        "beta_bps": 1000,
+        "allocation": {
+          "SYN_KCN001_20": "SYN_J1",
+          "SYN_KCN001_40": "ROAD",
+          "SYN_KCN002_20": "SYN_J1",
+          "SYN_KCN002_40": "ROAD",
+          "SYN_KCN003_20": "ROAD",
+          "SYN_KCN003_40": "ROAD",
+          "SYN_KCN004_20": "ROAD",
+          "SYN_KCN004_40": "ROAD",
+          "SYN_KCN005_20": "SYN_J1",
+          "SYN_KCN005_40": "ROAD",
+          "SYN_KCN006_20": "SYN_J1",
+          "SYN_KCN006_40": "ROAD",
+          "SYN_KCN007_20": "SYN_J1",
+          "SYN_KCN007_40": "ROAD",
+          "SYN_KCN008_20": "ROAD",
+          "SYN_KCN008_40": "ROAD"
+        }
+      }
+    },
+    {
+      "mode": "green",
+      "status": "OPTIMAL",
+      "parameters": {
+        "delta_vnd": "500000",
+        "epsilon_kgco2e": null,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      },
+      "constraints": {
+        "r1_r6": "enforced (incl. R4 p_bps <= beta_bps)",
+        "payload_emission_cap_kgco2e": 3024,
+        "payload_emission_cap_applied": false,
+        "emission_cap_applied_kgco2e": null,
+        "cost_cap_applied_vnd": "152415200"
+      },
+      "reference": {
+        "c_min_vnd": "151915200",
+        "cost_cap_vnd": "152415200"
+      },
+      "objective": {
+        "mode": "green",
+        "definition": "min E s.t. C <= C_min + delta_vnd; tie-break: min C among plans with E = E*",
+        "primary": {
+          "stage": "min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "152415200",
+          "solve_status": "OPTIMAL",
+          "value": "3180"
+        },
+        "reference": {
+          "stage": "c_min",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "151915200"
+        },
+        "tie_break": {
+          "stage": "tie_break_min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 3180,
+          "cost_cap_vnd": "152415200",
+          "solve_status": "OPTIMAL",
+          "value": "152236000"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "stages": [
+        {
+          "stage": "c_min",
+          "role": "reference",
+          "minimize": "cost",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": null,
+          "time_budget_s": 45,
+          "solve_status": "OPTIMAL",
+          "solver_invoked": true,
+          "total_cost_vnd": "151915200",
+          "total_co2e_kg": "3360",
+          "optimality": {
+            "claimed_by_solver": "OPTIMAL",
+            "proven_optimal": true,
+            "bound_closes_gap": true,
+            "bound_consistent": true,
+            "objective": "151915200",
+            "best_bound": 151915200.0,
+            "absolute_gap": 0.0,
+            "tolerance_scaled": 1e-05
+          }
+        },
+        {
+          "stage": "min_co2e",
+          "role": "primary",
+          "minimize": "emissions",
+          "emission_cap_kgco2e": null,
+          "cost_cap_vnd": "152415200",
+          "time_budget_s": 44,
+          "solve_status": "OPTIMAL",
+          "solver_invoked": true,
+          "total_cost_vnd": "152236000",
+          "total_co2e_kg": "3180",
+          "optimality": {
+            "claimed_by_solver": "OPTIMAL",
+            "proven_optimal": true,
+            "bound_closes_gap": true,
+            "bound_consistent": true,
+            "objective": "3180",
+            "best_bound": 3180.0,
+            "absolute_gap": 0.0,
+            "tolerance_scaled": 1e-05
+          }
+        },
+        {
+          "stage": "tie_break_min_cost",
+          "role": "tie_break",
+          "minimize": "cost",
+          "emission_cap_kgco2e": 3180,
+          "cost_cap_vnd": "152415200",
+          "time_budget_s": 44,
+          "solve_status": "OPTIMAL",
+          "solver_invoked": true,
+          "total_cost_vnd": "152236000",
+          "total_co2e_kg": "3180",
+          "optimality": {
+            "claimed_by_solver": "OPTIMAL",
+            "proven_optimal": true,
+            "bound_closes_gap": true,
+            "bound_consistent": true,
+            "objective": "152236000",
+            "best_bound": 152236000.0,
+            "absolute_gap": 0.0,
+            "tolerance_scaled": 1e-05
+          }
+        }
+      ],
+      "lexicographic_checks": [
+        {
+          "check": "primary_cost_between_c_min_and_cap",
+          "holds": true
+        },
+        {
+          "check": "primary_co2e_not_above_c_min_plan",
+          "holds": true
+        },
+        {
+          "check": "tie_break_keeps_primary_co2e",
+          "holds": true
+        },
+        {
+          "check": "tie_break_cost_between_c_min_and_primary",
+          "holds": true
+        }
+      ],
+      "wall_s": 0.079,
+      "budget_status": "WITHIN_BUDGET",
+      "emission_data": {
+        "coefficient_schema": "f5-offline.1: required int >= 0 per lot, no MISSING form",
+        "provenance": {
+          "level": "payload only (no per-coefficient source or status field)",
+          "data_status": "synthetic",
+          "model_status": "synthetic",
+          "reason": "Research stress proposal only; no real shipments, quotes, schedules or available bookings. Common equal fees excluded from both cost alternatives by study boundary."
+        },
+        "zero_truck_kgco2e_shipments": [],
+        "zero_pair_kgco2e": [],
+        "zero_rule_status": "PENDING_APPROVAL: a supplied 0 is accepted as the producer's value and listed; DATA-20A proposes 'a rounded 0 is BLOCKED_BY_DATA', not yet decided"
+      },
+      "result": {
+        "total_cost_vnd": "152236000",
+        "total_co2e_kg": "3180",
+        "road_teu": 27,
+        "barge_teu": 11,
+        "road_lots": 10,
+        "barge_lots": 6,
+        "kgco2e_per_teu": "1590/19",
+        "opened_trips": [
+          "SYN_J1"
+        ],
+        "expected_penalty_vnd": "810000",
+        "max_assigned_p_bps": 800,
+        "beta_bps": 1000,
+        "allocation": {
+          "SYN_KCN001_20": "SYN_J1",
+          "SYN_KCN001_40": "ROAD",
+          "SYN_KCN002_20": "SYN_J1",
+          "SYN_KCN002_40": "ROAD",
+          "SYN_KCN003_20": "ROAD",
+          "SYN_KCN003_40": "ROAD",
+          "SYN_KCN004_20": "ROAD",
+          "SYN_KCN004_40": "ROAD",
+          "SYN_KCN005_20": "SYN_J1",
+          "SYN_KCN005_40": "SYN_J1",
+          "SYN_KCN006_20": "SYN_J1",
+          "SYN_KCN006_40": "ROAD",
+          "SYN_KCN007_20": "SYN_J1",
+          "SYN_KCN007_40": "ROAD",
+          "SYN_KCN008_20": "ROAD",
+          "SYN_KCN008_40": "ROAD"
+        }
+      }
+    },
+    {
+      "mode": "balanced",
+      "status": "OPTIMAL",
+      "parameters": {
+        "delta_vnd": null,
+        "epsilon_kgco2e": 3024,
+        "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy"
+      },
+      "constraints": {
+        "r1_r6": "enforced (incl. R4 p_bps <= beta_bps)",
+        "payload_emission_cap_kgco2e": 3024,
+        "payload_emission_cap_applied": false,
+        "emission_cap_applied_kgco2e": 3024,
+        "cost_cap_applied_vnd": null
+      },
+      "reference": {},
+      "objective": {
+        "mode": "balanced",
+        "definition": "min C s.t. E <= epsilon_kgco2e; tie-break: min E among plans with C = C*",
+        "primary": {
+          "stage": "min_cost",
+          "minimize": "cost",
+          "unit": "VND",
+          "emission_cap_kgco2e": 3024,
+          "cost_cap_vnd": null,
+          "solve_status": "OPTIMAL",
+          "value": "152556800"
+        },
+        "reference": null,
+        "tie_break": {
+          "stage": "tie_break_min_co2e",
+          "minimize": "emissions",
+          "unit": "kgCO2e",
+          "emission_cap_kgco2e": 3024,
+          "cost_cap_vnd": "152556800",
+          "solve_status": "OPTIMAL",
+          "value": "3000"
+        },
+        "tie_break_changes_primary": false,
+        "payload_emission_cap_applied": false
+      },
+      "stages": [
+        {
+          "stage": "min_cost",
+          "role": "primary",
+          "minimize": "cost",
+          "emission_cap_kgco2e": 3024,
+          "cost_cap_vnd": null,
+          "time_budget_s": 45,
+          "solve_status": "OPTIMAL",
+          "solver_invoked": true,
+          "total_cost_vnd": "152556800",
+          "total_co2e_kg": "3000",
+          "optimality": {
+            "claimed_by_solver": "OPTIMAL",
+            "proven_optimal": true,
+            "bound_closes_gap": true,
+            "bound_consistent": true,
+            "objective": "152556800",
+            "best_bound": 152556800.0,
+            "absolute_gap": 0.0,
+            "tolerance_scaled": 1e-05
+          }
+        },
+        {
+          "stage": "tie_break_min_co2e",
+          "role": "tie_break",
+          "minimize": "emissions",
+          "emission_cap_kgco2e": 3024,
+          "cost_cap_vnd": "152556800",
+          "time_budget_s": 44,
+          "solve_status": "OPTIMAL",
+          "solver_invoked": true,
+          "total_cost_vnd": "152556800",
+          "total_co2e_kg": "3000",
+          "optimality": {
+            "claimed_by_solver": "OPTIMAL",
+            "proven_optimal": true,
+            "bound_closes_gap": true,
+            "bound_consistent": true,
+            "objective": "3000",
+            "best_bound": 3000.0,
+            "absolute_gap": 0.0,
+            "tolerance_scaled": 1e-05
+          }
+        }
+      ],
+      "lexicographic_checks": [
+        {
+          "check": "tie_break_keeps_primary_cost",
+          "holds": true
+        },
+        {
+          "check": "tie_break_co2e_not_above_primary",
+          "holds": true
+        },
+        {
+          "check": "epsilon_holds_in_both_stages",
+          "holds": true
+        }
+      ],
+      "wall_s": 0.055,
+      "budget_status": "WITHIN_BUDGET",
+      "emission_data": {
+        "coefficient_schema": "f5-offline.1: required int >= 0 per lot, no MISSING form",
+        "provenance": {
+          "level": "payload only (no per-coefficient source or status field)",
+          "data_status": "synthetic",
+          "model_status": "synthetic",
+          "reason": "Research stress proposal only; no real shipments, quotes, schedules or available bookings. Common equal fees excluded from both cost alternatives by study boundary."
+        },
+        "zero_truck_kgco2e_shipments": [],
+        "zero_pair_kgco2e": [],
+        "zero_rule_status": "PENDING_APPROVAL: a supplied 0 is accepted as the producer's value and listed; DATA-20A proposes 'a rounded 0 is BLOCKED_BY_DATA', not yet decided"
+      },
+      "result": {
+        "total_cost_vnd": "152556800",
+        "total_co2e_kg": "3000",
+        "road_teu": 23,
+        "barge_teu": 15,
+        "road_lots": 9,
+        "barge_lots": 7,
+        "kgco2e_per_teu": "1500/19",
+        "opened_trips": [
+          "SYN_J1"
+        ],
+        "expected_penalty_vnd": "870000",
+        "max_assigned_p_bps": 800,
+        "beta_bps": 1000,
+        "allocation": {
+          "SYN_KCN001_20": "SYN_J1",
+          "SYN_KCN001_40": "ROAD",
+          "SYN_KCN002_20": "SYN_J1",
+          "SYN_KCN002_40": "ROAD",
+          "SYN_KCN003_20": "ROAD",
+          "SYN_KCN003_40": "ROAD",
+          "SYN_KCN004_20": "ROAD",
+          "SYN_KCN004_40": "ROAD",
+          "SYN_KCN005_20": "SYN_J1",
+          "SYN_KCN005_40": "SYN_J1",
+          "SYN_KCN006_20": "SYN_J1",
+          "SYN_KCN006_40": "SYN_J1",
+          "SYN_KCN007_20": "SYN_J1",
+          "SYN_KCN007_40": "ROAD",
+          "SYN_KCN008_20": "ROAD",
+          "SYN_KCN008_40": "ROAD"
+        }
+      }
+    }
+  ],
+  "pareto_base_control": {
+    "contract_version": "f5-multiobjective.offline-0",
+    "analysis": "epsilon-constraint sweep (balanced mode), offline F11",
+    "data_status": "synthetic",
+    "policy_status": "PROPOSED: explicit offline value, no approved delta/epsilon policy",
+    "emission_data": {
+      "coefficient_schema": "f5-offline.1: required int >= 0 per lot, no MISSING form",
+      "provenance": {
+        "level": "payload only (no per-coefficient source or status field)",
+        "data_status": "synthetic",
+        "model_status": "synthetic",
+        "reason": "Research stress proposal only; no real shipments, quotes, schedules or available bookings. Common equal fees excluded from both cost alternatives by study boundary."
+      },
+      "zero_truck_kgco2e_shipments": [],
+      "zero_pair_kgco2e": [],
+      "zero_rule_status": "PENDING_APPROVAL: a supplied 0 is accepted as the producer's value and listed; DATA-20A proposes 'a rounded 0 is BLOCKED_BY_DATA', not yet decided"
+    },
+    "anchors": {
+      "cheapest": "OPTIMAL",
+      "min_co2e": "OPTIMAL",
+      "e_hi_kgco2e": 3360,
+      "e_lo_kgco2e": 2730,
+      "epsilons": [
+        3360,
+        3270,
+        3180,
+        3090,
+        3000,
+        2910,
+        2820,
+        2730
+      ]
+    },
+    "rows": [
+      {
+        "epsilon_kgco2e": 3360,
+        "status": "OPTIMAL",
+        "total_cost_vnd": "151915200",
+        "total_co2e_kg": "3360",
+        "road_teu": 31,
+        "barge_teu": 7,
+        "road_lots": 11,
+        "barge_lots": 5,
+        "kgco2e_per_teu": "1680/19",
+        "opened_trips": [
+          "SYN_J1"
+        ],
+        "expected_penalty_vnd": "750000",
+        "max_assigned_p_bps": 800,
+        "dominated": false
+      },
+      {
+        "epsilon_kgco2e": 3270,
+        "status": "OPTIMAL",
+        "total_cost_vnd": "152165600",
+        "total_co2e_kg": "3270",
+        "road_teu": 29,
+        "barge_teu": 9,
+        "road_lots": 10,
+        "barge_lots": 6,
+        "kgco2e_per_teu": "1635/19",
+        "opened_trips": [
+          "SYN_J1",
+          "SYN_J2"
+        ],
+        "expected_penalty_vnd": "870000",
+        "max_assigned_p_bps": 800,
+        "dominated": false
+      },
+      {
+        "epsilon_kgco2e": 3180,
+        "status": "OPTIMAL",
+        "total_cost_vnd": "152236000",
+        "total_co2e_kg": "3180",
+        "road_teu": 27,
+        "barge_teu": 11,
+        "road_lots": 10,
+        "barge_lots": 6,
+        "kgco2e_per_teu": "1590/19",
+        "opened_trips": [
+          "SYN_J1"
+        ],
+        "expected_penalty_vnd": "810000",
+        "max_assigned_p_bps": 800,
+        "dominated": false
+      },
+      {
+        "epsilon_kgco2e": 3090,
+        "status": "OPTIMAL",
+        "total_cost_vnd": "152486400",
+        "total_co2e_kg": "3090",
+        "road_teu": 25,
+        "barge_teu": 13,
+        "road_lots": 9,
+        "barge_lots": 7,
+        "kgco2e_per_teu": "1545/19",
+        "opened_trips": [
+          "SYN_J1",
+          "SYN_J2"
+        ],
+        "expected_penalty_vnd": "930000",
+        "max_assigned_p_bps": 800,
+        "dominated": false
+      },
+      {
+        "epsilon_kgco2e": 3000,
+        "status": "OPTIMAL",
+        "total_cost_vnd": "152556800",
+        "total_co2e_kg": "3000",
+        "road_teu": 23,
+        "barge_teu": 15,
+        "road_lots": 9,
+        "barge_lots": 7,
+        "kgco2e_per_teu": "1500/19",
+        "opened_trips": [
+          "SYN_J1"
+        ],
+        "expected_penalty_vnd": "870000",
+        "max_assigned_p_bps": 800,
+        "dominated": false
+      },
+      {
+        "epsilon_kgco2e": 2910,
+        "status": "OPTIMAL",
+        "total_cost_vnd": "152807200",
+        "total_co2e_kg": "2910",
+        "road_teu": 21,
+        "barge_teu": 17,
+        "road_lots": 8,
+        "barge_lots": 8,
+        "kgco2e_per_teu": "1455/19",
+        "opened_trips": [
+          "SYN_J1"
+        ],
+        "expected_penalty_vnd": "990000",
+        "max_assigned_p_bps": 800,
+        "dominated": false
+      },
+      {
+        "epsilon_kgco2e": 2820,
+        "status": "OPTIMAL",
+        "total_cost_vnd": "153057600",
+        "total_co2e_kg": "2820",
+        "road_teu": 19,
+        "barge_teu": 19,
+        "road_lots": 8,
+        "barge_lots": 8,
+        "kgco2e_per_teu": "1410/19",
+        "opened_trips": [
+          "SYN_J1",
+          "SYN_J2"
+        ],
+        "expected_penalty_vnd": "1110000",
+        "max_assigned_p_bps": 800,
+        "dominated": false
+      },
+      {
+        "epsilon_kgco2e": 2730,
+        "status": "OPTIMAL",
+        "total_cost_vnd": "153308000",
+        "total_co2e_kg": "2730",
+        "road_teu": 17,
+        "barge_teu": 21,
+        "road_lots": 7,
+        "barge_lots": 9,
+        "kgco2e_per_teu": "1365/19",
+        "opened_trips": [
+          "SYN_J1"
+        ],
+        "expected_penalty_vnd": "1230000",
+        "max_assigned_p_bps": 800,
+        "dominated": false
+      }
+    ],
+    "status": "OPTIMAL",
+    "budget": {
+      "total_s": 45.0,
+      "elapsed_s": 0.6090000000003783,
+      "status": "WITHIN_BUDGET"
+    },
+    "wall_s": 0.614
+  },
+  "performance_generated": [
+    {
+      "lots": 10,
+      "mode": "cheapest",
+      "status": "OPTIMAL",
+      "budget_status": "WITHIN_BUDGET",
+      "wall_s": 0.064,
+      "validation_s": 0.0,
+      "solver_stages_s": 0.047,
+      "tie_break_s": 0.016,
+      "stage_s": [
+        0.031,
+        0.016
+      ],
+      "stage_phase_s": [
+        {
+          "prepare": 0.016,
+          "model": 0.015,
+          "solve": 0.0,
+          "post_checks": 0.0
+        },
+        {
+          "prepare": 0.016,
+          "model": 0.0,
+          "solve": 0.0,
+          "post_checks": 0.0
+        }
+      ]
+    },
+    {
+      "lots": 10,
+      "mode": "green",
+      "status": "OPTIMAL",
+      "budget_status": "WITHIN_BUDGET",
+      "wall_s": 0.084,
+      "validation_s": 0.0,
+      "solver_stages_s": 0.078,
+      "tie_break_s": 0.032,
+      "stage_s": [
+        0.031,
+        0.015,
+        0.032
+      ],
+      "stage_phase_s": [
+        {
+          "prepare": 0.015,
+          "model": 0.016,
+          "solve": 0.0,
+          "post_checks": 0.0
+        },
+        {
+          "prepare": 0.015,
+          "model": 0.0,
+          "solve": 0.0,
+          "post_checks": 0.0
+        },
+        {
+          "prepare": 0.016,
+          "model": 0.016,
+          "solve": 0.0,
+          "post_checks": 0.0
+        }
+      ]
+    },
+    {
+      "lots": 10,
+      "mode": "balanced",
+      "status": "OPTIMAL",
+      "budget_status": "WITHIN_BUDGET",
+      "wall_s": 0.057,
+      "validation_s": 0.015,
+      "solver_stages_s": 0.032,
+      "tie_break_s": 0.016,
+      "stage_s": [
+        0.016,
+        0.016
+      ],
+      "stage_phase_s": [
+        {
+          "prepare": 0.016,
+          "model": 0.0,
+          "solve": 0.0,
+          "post_checks": 0.0
+        },
+        {
+          "prepare": 0.016,
+          "model": 0.0,
+          "solve": 0.0,
+          "post_checks": 0.0
+        }
+      ]
+    },
+    {
+      "lots": 60,
+      "mode": "cheapest",
+      "status": "OPTIMAL",
+      "budget_status": "WITHIN_BUDGET",
+      "wall_s": 2.683,
+      "validation_s": 0.235,
+      "solver_stages_s": 2.405,
+      "tie_break_s": 1.218,
+      "stage_s": [
+        1.187,
+        1.218
+      ],
+      "stage_phase_s": [
+        {
+          "prepare": 0.25,
+          "model": 0.031,
+          "solve": 0.906,
+          "post_checks": 0.0
+        },
+        {
+          "prepare": 0.25,
+          "model": 0.109,
+          "solve": 0.844,
+          "post_checks": 0.015
+        }
+      ]
+    },
+    {
+      "lots": 60,
+      "mode": "green",
+      "status": "OPTIMAL",
+      "budget_status": "WITHIN_BUDGET",
+      "wall_s": 7.866,
+      "validation_s": 0.797,
+      "solver_stages_s": 6.999,
+      "tie_break_s": 2.75,
+      "stage_s": [
+        3.296,
+        0.953,
+        2.75
+      ],
+      "stage_phase_s": [
+        {
+          "prepare": 0.781,
+          "model": 0.078,
+          "solve": 2.422,
+          "post_checks": 0.015
+        },
+        {
+          "prepare": 0.75,
+          "model": 0.078,
+          "solve": 0.109,
+          "post_checks": 0.016
+        },
+        {
+          "prepare": 0.829,
+          "model": 0.078,
+          "solve": 1.828,
+          "post_checks": 0.015
+        }
+      ]
+    },
+    {
+      "lots": 60,
+      "mode": "balanced",
+      "status": "OPTIMAL",
+      "budget_status": "WITHIN_BUDGET",
+      "wall_s": 5.811,
+      "validation_s": 0.719,
+      "solver_stages_s": 5.046,
+      "tie_break_s": 1.781,
+      "stage_s": [
+        3.265,
+        1.781
+      ],
+      "stage_phase_s": [
+        {
+          "prepare": 0.797,
+          "model": 0.078,
+          "solve": 2.375,
+          "post_checks": 0.015
+        },
+        {
+          "prepare": 0.734,
+          "model": 0.094,
+          "solve": 0.938,
+          "post_checks": 0.015
+        }
+      ]
+    },
+    {
+      "lots": 120,
+      "mode": "cheapest",
+      "status": "OPTIMAL",
+      "budget_status": "WITHIN_BUDGET",
+      "wall_s": 21.281,
+      "validation_s": 2.657,
+      "solver_stages_s": 18.5,
+      "tie_break_s": 10.047,
+      "stage_s": [
+        8.453,
+        10.047
+      ],
+      "stage_phase_s": [
+        {
+          "prepare": 3.14,
+          "model": 0.282,
+          "solve": 5.015,
+          "post_checks": 0.016
+        },
+        {
+          "prepare": 2.812,
+          "model": 0.328,
+          "solve": 6.907,
+          "post_checks": 0.0
+        }
+      ]
+    },
+    {
+      "lots": 120,
+      "mode": "green",
+      "status": "OPTIMAL",
+      "budget_status": "WITHIN_BUDGET",
+      "wall_s": 12.301,
+      "validation_s": 0.984,
+      "solver_stages_s": 11.25,
+      "tie_break_s": 5.75,
+      "stage_s": [
+        3.625,
+        1.875,
+        5.75
+      ],
+      "stage_phase_s": [
+        {
+          "prepare": 1.141,
+          "model": 0.109,
+          "solve": 2.359,
+          "post_checks": 0.016
+        },
+        {
+          "prepare": 0.922,
+          "model": 0.156,
+          "solve": 0.781,
+          "post_checks": 0.016
+        },
+        {
+          "prepare": 0.984,
+          "model": 0.125,
+          "solve": 4.625,
+          "post_checks": 0.016
+        }
+      ]
+    },
+    {
+      "lots": 120,
+      "mode": "balanced",
+      "status": "OPTIMAL",
+      "budget_status": "WITHIN_BUDGET",
+      "wall_s": 9.49,
+      "validation_s": 0.906,
+      "solver_stages_s": 8.499,
+      "tie_break_s": 5.546,
+      "stage_s": [
+        2.953,
+        5.546
+      ],
+      "stage_phase_s": [
+        {
+          "prepare": 0.906,
+          "model": 0.094,
+          "solve": 1.953,
+          "post_checks": 0.0
+        },
+        {
+          "prepare": 0.875,
+          "model": 0.109,
+          "solve": 4.562,
+          "post_checks": 0.0
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.11.17",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "timing_note": "local wall-clock; not an SLA; not CI"
+  }
+}
