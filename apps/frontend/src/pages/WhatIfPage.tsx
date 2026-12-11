@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useState, useSyncExternalStore } from 'react'
 import { formatApiError, isAbortError } from '../api/client'
 import { PageHeader } from '../components/ui/PageHeader'
+import { WhatIfResearchComparison } from '../components/research/WhatIfResearchComparison'
 import { SectionCard } from '../components/ui/SectionCard'
 import { StateNotice } from '../components/ui/StateNotice'
 import { StatusBadge } from '../components/ui/StatusBadge'
@@ -224,6 +225,8 @@ export function WhatIfPage() {
         stageLabel="Chưa có kết quả phân tích"
         stageTone="warning"
       />
+
+      <WhatIfResearchComparison />
 
       <SectionCard title="Chọn kế hoạch tham chiếu">
         <div className="page-stack">
