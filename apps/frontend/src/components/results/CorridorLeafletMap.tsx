@@ -277,6 +277,7 @@ export default function CorridorLeafletMap({
   const containerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<L.Map | null>(null)
   const markersLayerRef = useRef<L.LayerGroup | null>(null)
+  const nodeMarkersRef = useRef(new Map<string, L.Marker>())
   const routesLayerRef = useRef<L.LayerGroup | null>(null)
   const vehiclesLayerRef = useRef<L.LayerGroup | null>(null)
   const arrowsLayerRef = useRef<L.LayerGroup | null>(null)
@@ -287,10 +288,12 @@ export default function CorridorLeafletMap({
 
   const onSelectNodeRef = useRef(onSelectNode)
   const onSelectShipmentRef = useRef(onSelectShipment)
+  const selectedNodeCodeRef = useRef(selectedNodeCode)
   useEffect(() => {
     onSelectNodeRef.current = onSelectNode
     onSelectShipmentRef.current = onSelectShipment
-  }, [onSelectNode, onSelectShipment])
+    selectedNodeCodeRef.current = selectedNodeCode
+  }, [onSelectNode, onSelectShipment, selectedNodeCode])
 
   const [showSchematicLayer, setShowSchematicLayer] = useState(false)
   const [tileOfflineNotice, setTileOfflineNotice] = useState(false)
@@ -314,6 +317,7 @@ export default function CorridorLeafletMap({
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
+    const nodeMarkers = nodeMarkersRef.current
 
     hasTileLoadedRef.current = false
     tileErrorCountRef.current = 0
@@ -415,6 +419,7 @@ export default function CorridorLeafletMap({
       vehiclesLayerRef.current = null
       arrowsLayerRef.current = null
       markersLayerRef.current = null
+      nodeMarkers.clear()
       activeLegsRef.current = []
       viewportRef.current = EMPTY_VIEWPORT
     }
@@ -478,37 +483,22 @@ export default function CorridorLeafletMap({
     )
   }, [focusElements.visibleLegs])
 
-  // Render location pins separately so node clicks/zooming never redraw polylines or reset viewport
+  // Keep marker identity stable across selection changes so Leaflet popups remain open.
   useEffect(() => {
     const markersLayer = markersLayerRef.current
     if (!markersLayer) return
 
     markersLayer.clearLayers()
+    nodeMarkersRef.current.clear()
 
     for (const node of focusElements.visibleNodes) {
-      const inSelectedJourney = focusElements.journeyNodeCodes.has(node.code)
-      const isSelected = selectedNodeCode === node.code
-      const isDimmed =
-        !focusElements.isFocusActive &&
-        Boolean(selectedAllocation) &&
-        !inSelectedJourney &&
-        !isSelected
-
       const marker = L.marker([node.latitude, node.longitude], {
         pane: MARKERS_PANE,
-        icon: createPinDivIcon(
-          node,
-          inSelectedJourney,
-          isSelected,
-          isDimmed,
-          focusElements.isFocusActive,
-        ),
-        zIndexOffset: isSelected ? 750 : inSelectedJourney ? 680 : 120,
       })
 
       marker.bindPopup(() =>
         buildPopupElement(node, (code) => {
-          onSelectNodeRef.current(selectedNodeCode === code ? null : code)
+          onSelectNodeRef.current(selectedNodeCodeRef.current === code ? null : code)
         }),
       )
       marker.bindTooltip(tooltipText(`${node.code} · ${node.name}`), {
@@ -519,6 +509,37 @@ export default function CorridorLeafletMap({
         onSelectNodeRef.current(node.code)
       })
       marker.addTo(markersLayer)
+      nodeMarkersRef.current.set(node.code, marker)
+    }
+  }, [
+    focusElements.visibleNodes,
+  ])
+
+  // Selection/focus changes update marker presentation without replacing the
+  // Leaflet marker objects that own open popups.
+  useEffect(() => {
+    for (const node of focusElements.visibleNodes) {
+      const marker = nodeMarkersRef.current.get(node.code)
+      if (!marker) continue
+
+      const inSelectedJourney = focusElements.journeyNodeCodes.has(node.code)
+      const isSelected = selectedNodeCode === node.code
+      const isDimmed =
+        !focusElements.isFocusActive &&
+        Boolean(selectedAllocation) &&
+        !inSelectedJourney &&
+        !isSelected
+
+      marker.setIcon(
+        createPinDivIcon(
+          node,
+          inSelectedJourney,
+          isSelected,
+          isDimmed,
+          focusElements.isFocusActive,
+        ),
+      )
+      marker.setZIndexOffset(isSelected ? 750 : inSelectedJourney ? 680 : 120)
     }
   }, [
     focusElements.isFocusActive,

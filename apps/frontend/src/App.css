@@ -1472,6 +1472,29 @@
 }
 
 @media (max-width: 600px) {
+  .topbar {
+    height: auto;
+    min-height: 62px;
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .topbar__left {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .topbar__right {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
   .breadcrumb__root,
   .breadcrumb__sep {
     display: none;
@@ -3130,6 +3153,28 @@ a.overview-attention-item:hover {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.eir-readonly-controls {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.eir-readonly-controls legend {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.eir-readonly-controls .field {
+  display: block;
+  min-width: 0;
+}
+
+.eir-readonly-controls input[type='file'] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .eir-scenario-row {
