@@ -57,9 +57,21 @@ describe('ExcelImportService', () => {
           Promise.resolve(
             where.code.in.flatMap((code) =>
               code === 'LOC-A'
-                ? [{ code, id: '11111111-1111-4111-8111-111111111111' }]
+                ? [
+                    {
+                      code,
+                      id: '11111111-1111-4111-8111-111111111111',
+                      isActive: false,
+                    },
+                  ]
                 : code === 'LOC-B'
-                  ? [{ code, id: '22222222-2222-4222-8222-222222222222' }]
+                  ? [
+                      {
+                        code,
+                        id: '22222222-2222-4222-8222-222222222222',
+                        isActive: false,
+                      },
+                    ]
                   : [],
             ),
           ),
@@ -162,6 +174,7 @@ describe('ExcelImportService', () => {
                   {
                     code: 'LOC-EXISTING',
                     id: '22222222-2222-4222-8222-222222222222',
+                    isActive: true,
                   },
                 ]
               : [],
@@ -182,6 +195,7 @@ describe('ExcelImportService', () => {
                   {
                     code: 'LOC-EXISTING',
                     id: '22222222-2222-4222-8222-222222222222',
+                    isActive: true,
                   },
                 ]
               : [],
@@ -288,5 +302,53 @@ describe('ExcelImportService', () => {
           issue.field === 'containers20ft',
       ),
     ).toBe(true);
+  });
+
+  it('rejects unverified TV2 research locations for shipment dry runs', async () => {
+    const transactionMock = jest.fn();
+    const prismaMock = {
+      diemNut: {
+        findMany: jest.fn(({ where }: { where: { code: { in: string[] } } }) =>
+          Promise.resolve(
+            where.code.in.map((code, index) => ({
+              code,
+              id: `11111111-1111-4111-8111-00000000000${index + 1}`,
+              tv2Provenance: {
+                verificationStatus: 'PENDING',
+                fieldVerified: false,
+                logisticsReady: false,
+              },
+            })),
+          ),
+        ),
+      },
+      tuyen: { findMany: jest.fn().mockResolvedValue([]) },
+      bieuPhi: { findMany: jest.fn().mockResolvedValue([]) },
+      $transaction: transactionMock,
+    };
+    const service = new ExcelImportService(
+      prismaMock as unknown as PrismaService,
+    );
+    let caught: unknown;
+    try {
+      await service.import(await shipmentWorkbook(), true);
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(ImportValidationException);
+    const response = (caught as ImportValidationException).getResponse() as {
+      errors?: ImportIssue[];
+    };
+    expect(
+      response.errors?.some(
+        (issue) =>
+          issue.sheet === 'Shipments' &&
+          issue.row === 2 &&
+          issue.field === 'originCode' &&
+          issue.message ===
+            'TV2 research locations must be verified and logistics-ready before shipment use.',
+      ),
+    ).toBe(true);
+    expect(transactionMock).not.toHaveBeenCalled();
   });
 });

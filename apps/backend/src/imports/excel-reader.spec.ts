@@ -38,6 +38,45 @@ describe('readWorkbook', () => {
     expect(rows[0].values.amountVnd).toBe('125000000000000000');
   });
 
+  it('does not count formatted blank template rows against the data-row limit', async () => {
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet('Shipments');
+    sheet.addRow(HEADERS.Shipments);
+    sheet.addRow([
+      'REF-1',
+      'ORIGIN',
+      'DESTINATION',
+      1,
+      0,
+      '2026-01-01T00:00:00Z',
+      '2026-01-02T00:00:00Z',
+      'synthetic',
+      'fixture',
+    ]);
+    sheet.getRow(5_001).getCell(1).style = { numFmt: '@' };
+
+    expect(sheet.rowCount).toBe(5_001);
+    const rows = await readWorkbook(
+      Buffer.from(await workbook.xlsx.writeBuffer()),
+    );
+
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ sheet: 'Shipments', row: 2 });
+  });
+
+  it('still rejects more than 5,000 populated data rows', async () => {
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet('Shipments');
+    sheet.addRow(HEADERS.Shipments);
+    for (let row = 1; row <= 5_001; row++) {
+      sheet.addRow([`REF-${row}`]);
+    }
+
+    await expect(
+      readWorkbook(Buffer.from(await workbook.xlsx.writeBuffer())),
+    ).rejects.toThrow('Sheet Shipments exceeds 5,000 data rows.');
+  });
+
   it('rejects header mismatches and unsupported sheets', async () => {
     const badHeader = await workbookBuffer('Locations');
     const workbook = new ExcelJS.Workbook();

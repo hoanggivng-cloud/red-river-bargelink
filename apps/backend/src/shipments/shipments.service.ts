@@ -12,6 +12,18 @@ import { UpdateShipmentDto } from './dto/update-shipment.dto';
 
 const POSTGRES_INTEGER_MAX = 2_147_483_647;
 
+function isEligibleTv2Location(
+  provenance: Prisma.JsonValue | null | undefined,
+) {
+  if (provenance === null || provenance === undefined) return true;
+  if (typeof provenance !== 'object' || Array.isArray(provenance)) return false;
+  return (
+    provenance.verificationStatus !== 'PENDING' &&
+    provenance.fieldVerified === true &&
+    provenance.logisticsReady === true
+  );
+}
+
 const shipmentLocationSelect = {
   id: true,
   code: true,
@@ -285,14 +297,26 @@ export class ShipmentsService {
   ): Promise<void> {
     const nodes = await this.prisma.diemNut.findMany({
       where: { id: { in: [originNodeId, destinationNodeId] } },
-      select: { id: true },
+      select: { id: true, tv2Provenance: true },
     });
-    const found = new Set(nodes.map((node) => node.id));
+    const found = new Map(
+      nodes.map((node) => [node.id, isEligibleTv2Location(node.tv2Provenance)]),
+    );
     if (!found.has(originNodeId)) {
       throw new NotFoundException('Origin location not found.');
     }
     if (!found.has(destinationNodeId)) {
       throw new NotFoundException('Destination location not found.');
+    }
+    if (!found.get(originNodeId)) {
+      throw new BadRequestException(
+        'Origin TV2 research location is not verified and logistics-ready.',
+      );
+    }
+    if (!found.get(destinationNodeId)) {
+      throw new BadRequestException(
+        'Destination TV2 research location is not verified and logistics-ready.',
+      );
     }
   }
 

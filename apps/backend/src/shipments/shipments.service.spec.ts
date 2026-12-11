@@ -145,8 +145,8 @@ describe('ShipmentsService', () => {
 
   it('creates shipment through existing location relations and derives TEU', async () => {
     prisma.diemNut.findMany.mockResolvedValueOnce([
-      { id: origin.id },
-      { id: destination.id },
+      { id: origin.id, isActive: false, tv2Provenance: null },
+      { id: destination.id, isActive: false, tv2Provenance: null },
     ]);
     prisma.loHang.create.mockResolvedValueOnce(shipment);
     const input = {
@@ -174,7 +174,9 @@ describe('ShipmentsService', () => {
   });
 
   it('rejects missing or identical endpoints before insert', async () => {
-    prisma.diemNut.findMany.mockResolvedValueOnce([{ id: destination.id }]);
+    prisma.diemNut.findMany.mockResolvedValueOnce([
+      { id: destination.id, isActive: true },
+    ]);
     await expect(
       service.create({
         originNodeId: origin.id,
@@ -192,6 +194,36 @@ describe('ShipmentsService', () => {
         destinationNodeId: origin.id,
       } as CreateShipmentDto),
     ).rejects.toBeInstanceOf(BadRequestException);
+    expect(prisma.loHang.create).not.toHaveBeenCalled();
+  });
+
+  it('rejects unverified TV2 research locations before creating a shipment', async () => {
+    prisma.diemNut.findMany.mockResolvedValueOnce([
+      {
+        id: origin.id,
+        tv2Provenance: {
+          verificationStatus: 'PENDING',
+          fieldVerified: false,
+          logisticsReady: false,
+        },
+      },
+      { id: destination.id, tv2Provenance: null },
+    ]);
+
+    await expect(
+      service.create({
+        originNodeId: origin.id,
+        destinationNodeId: destination.id,
+        containers20ft: 1,
+        containers40ft: 0,
+        readyAt: '2026-12-01T00:00:00.000Z',
+        cutoffAt: '2026-12-02T00:00:00.000Z',
+        dataLabel: DataLabel.synthetic,
+        sourceName: 'shipments-unit-test',
+      }),
+    ).rejects.toThrow(
+      'Origin TV2 research location is not verified and logistics-ready.',
+    );
     expect(prisma.loHang.create).not.toHaveBeenCalled();
   });
 
@@ -234,8 +266,8 @@ describe('ShipmentsService', () => {
       cutoffAt: shipment.cutoffAt,
     });
     prisma.diemNut.findMany.mockResolvedValueOnce([
-      { id: origin.id },
-      { id: destination.id },
+      { id: origin.id, isActive: true },
+      { id: destination.id, isActive: true },
     ]);
     prisma.loHang.update.mockResolvedValueOnce({
       ...shipment,
