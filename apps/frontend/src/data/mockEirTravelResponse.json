@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.2-proposed",
+  "contract_version": "0.3-proposed",
   "counts": {
     "received": 3,
     "confirmed": 2,
@@ -12,13 +12,14 @@
       "container_number": "CSQU3054383",
       "origin_record_id": "r1",
       "dest_record_id": "r2",
-      "origin_issuer": "ICD001",
-      "dest_issuer": "PORT001",
+      "origin_node": "ICD001_BERTH",
+      "dest_node": "PORT001_BERTH",
+      "mode": "BARGE",
       "depart_utc": "2026-10-12T01:35:00Z",
       "arrive_utc": "2026-10-12T19:35:00Z",
       "travel_hours": 18.0,
-      "season": "dry",
-      "data_label": "synthetic"
+      "season": "DRY",
+      "data_status": "SYNTHETIC"
     }
   ],
   "excluded": [
@@ -29,9 +30,11 @@
   ],
   "summary": [
     {
-      "dest_issuer": "PORT001",
-      "season": "dry",
-      "data_label": "synthetic",
+      "origin_node": "ICD001_BERTH",
+      "dest_node": "PORT001_BERTH",
+      "mode": "BARGE",
+      "season": "DRY",
+      "data_status": "SYNTHETIC",
       "n": 1,
       "insufficient_data": true
     }

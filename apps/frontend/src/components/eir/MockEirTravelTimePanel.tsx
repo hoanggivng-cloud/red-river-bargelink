@@ -4,6 +4,7 @@ import response from '../../data/mockEirTravelResponse.json'
 import {
   filterEirTravelTimeExample,
   prepareEirTravelTimeExample,
+  type EirMeasurementBoundary,
   type EirTravelTimeFilters,
 } from '../../utils/eirTravelTimeExample'
 import { formatDateTimeVn } from '../../utils/formatters'
@@ -15,9 +16,13 @@ const example = prepareEirTravelTimeExample(request, response)
 const numberFormat = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 4 })
 
 function seasonLabel(season: string | null): string {
-  if (season === 'dry') return 'Mùa khô'
-  if (season === 'flood') return 'Mùa lũ'
+  if (season === 'DRY') return 'Mùa khô'
+  if (season === 'FLOOD') return 'Mùa lũ'
   return season ?? 'Chưa có nhãn mùa'
+}
+
+function boundaryLabel(boundary: EirMeasurementBoundary): string {
+  return boundary === 'BERTH_TO_BERTH' ? 'Bến–bến (berth-to-berth)' : 'Cổng–cổng (gate-to-gate)'
 }
 
 export function MockEirTravelTimePanel() {
@@ -42,9 +47,9 @@ export function MockEirTravelTimePanel() {
           </p>
           <div className="form-skeleton__row">
             <label className="form-field">
-              <span>Cảng đích</span>
+              <span>Điểm đến (node)</span>
               <select className="field-select" value={filters.port} onChange={(event) => setFilters({ ...filters, port: event.target.value })}>
-                <option value="">Tất cả cảng trong ví dụ</option>
+                <option value="">Tất cả điểm đến trong ví dụ</option>
                 {ports.map((port) => <option key={port} value={port}>{port}</option>)}
               </select>
             </label>
@@ -113,14 +118,15 @@ export function MockEirTravelTimePanel() {
             />
           </SectionCard>
 
-          <SectionCard title="Thống kê theo cảng và mùa">
+          <SectionCard title="Thống kê theo tuyến và mùa">
             <div className="table-wrap">
               <table className="data-table">
-                <thead><tr><th scope="col">Cảng đích</th><th scope="col">Mùa</th><th scope="col">Số mẫu</th><th scope="col">Trạng thái</th></tr></thead>
+                <thead><tr><th scope="col">Tuyến (node)</th><th scope="col">Ranh giới đo</th><th scope="col">Mùa</th><th scope="col">Số mẫu</th><th scope="col">Trạng thái</th></tr></thead>
                 <tbody>
                   {groups.map((group) => (
-                    <tr key={JSON.stringify([group.port, group.season])}>
-                      <td>{group.port}</td>
+                    <tr key={JSON.stringify([group.originNode, group.port, group.mode, group.season])}>
+                      <td>{group.originNode} → {group.port}</td>
+                      <td>{boundaryLabel(group.boundary)} · {group.mode}</td>
                       <td>{seasonLabel(group.season)}</td>
                       <td>{group.sampleCount}</td>
                       <td>{group.sampleCount !== group.n ? 'Đang xem một phần nhóm' : group.insufficientData ? 'Chưa đủ mẫu' : 'Có nhóm trong nguồn'}</td>
@@ -134,11 +140,12 @@ export function MockEirTravelTimePanel() {
           <SectionCard title="Chi tiết mẫu thời gian">
             <div className="table-wrap">
               <table className="data-table">
-                <thead><tr><th scope="col">Cảng đích</th><th scope="col">Mùa</th><th scope="col">Đến cảng (giờ Việt Nam)</th><th scope="col">Thời gian (giờ)</th></tr></thead>
+                <thead><tr><th scope="col">Tuyến (node)</th><th scope="col">Ranh giới đo</th><th scope="col">Mùa</th><th scope="col">Đến cảng (giờ Việt Nam)</th><th scope="col">Thời gian (giờ)</th></tr></thead>
                 <tbody>
                   {samples.map((sample) => (
                     <tr key={sample.key}>
-                      <td>{sample.port}</td>
+                      <td>{sample.originNode} → {sample.port}</td>
+                      <td>{boundaryLabel(sample.boundary)} · {sample.mode}</td>
                       <td>{seasonLabel(sample.season)}</td>
                       <td className="cell-mono">{formatDateTimeVn(sample.arrivalUtc)}</td>
                       <td className="cell-mono">{numberFormat.format(sample.hours)}</td>
