@@ -17,7 +17,7 @@ export const REPORT_SECTIONS = {
 export type ReportSection = keyof typeof REPORT_SECTIONS
 export type ReportCell = string | number | { decimal: string } | null
 export type ReportTable = {
-  id: ReportSection | 'sources'
+  id: ReportSection | 'sources' | `hybrid-${string}`
   name: string
   headings: string[]
   rows: ReportCell[][]
