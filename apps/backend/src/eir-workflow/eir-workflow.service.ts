@@ -76,4 +76,8 @@ export class EirWorkflowService {
     }
     return { document, attempts, audit, snapshot };
   }
+
+  listRecentSyntheticDocuments(limit: number) {
+    return this.persistence.listRecentSyntheticDocuments(limit);
+  }
 }

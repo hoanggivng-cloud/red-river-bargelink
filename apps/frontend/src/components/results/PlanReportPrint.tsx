@@ -59,7 +59,7 @@ export function PlanReportPrint({ report, onPrint }: { report: PlanReport; onPri
         {failed && <p role="alert">Không mở được hộp thoại in. Hãy dùng lệnh In của trình duyệt.</p>}
       </div>
       <header className="report-header">
-        <h1>Red River BargeLink</h1>
+        <h1>Điều phối Vận tải</h1>
         <p className="report-subtitle">Báo cáo kế hoạch phân bổ vận tải</p>
         <p className="report-meta">Kế hoạch {report.planId} · {report.source}</p>
         <p>Xuất lúc {report.exportedAt}</p>

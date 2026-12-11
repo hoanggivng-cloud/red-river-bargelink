@@ -123,6 +123,14 @@ export class EirPersistenceRepository {
     return this.prisma.phieuEir.findUnique({ where: { id: documentId } });
   }
 
+  findRecentSyntheticDocuments(limit: number): Promise<PhieuEir[]> {
+    return this.prisma.phieuEir.findMany({
+      where: { dataLabel: 'synthetic' },
+      orderBy: [{ uploadedAt: 'desc' }, { id: 'desc' }],
+      take: limit,
+    });
+  }
+
   async findAttempts(documentId: string) {
     return this.prisma.banGhiEir.findMany({
       where: { eirId: documentId },

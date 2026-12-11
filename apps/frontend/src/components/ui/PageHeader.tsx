@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { StatusBadge, type BadgeTone } from './StatusBadge'
 
 type PageHeaderProps = {
-  featureCode: string
   title: string
   subtitle: string
   stageLabel?: string
@@ -11,7 +10,6 @@ type PageHeaderProps = {
 }
 
 export function PageHeader({
-  featureCode,
   title,
   subtitle,
   stageLabel,
@@ -21,10 +19,7 @@ export function PageHeader({
   return (
     <div className="page-header">
       <div className="page-header__main">
-        <div className="page-header__tags">
-          <span className="feature-tag">{featureCode}</span>
-          {stageLabel && <StatusBadge tone={stageTone}>{stageLabel}</StatusBadge>}
-        </div>
+        {stageLabel && <div className="page-header__tags"><StatusBadge tone={stageTone}>{stageLabel}</StatusBadge></div>}
         <h1 className="page-header__title">{title}</h1>
         <p className="page-header__subtitle">{subtitle}</p>
       </div>

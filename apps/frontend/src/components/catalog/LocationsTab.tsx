@@ -263,8 +263,8 @@ export function LocationsTab({
           title="Đang tải danh mục địa điểm…"
           description={
             dataMode === 'mock'
-              ? 'Đang tải danh mục địa điểm từ MockDataService (synthetic).'
-              : 'Đang gọi GET /api/v1/locations từ NestJS Backend.'
+              ? 'Đang tải địa điểm mô phỏng (synthetic).'
+              : 'Đang tải địa điểm đã lưu.'
           }
         />
       )}
@@ -299,7 +299,7 @@ export function LocationsTab({
           description={
             hasFilters
               ? 'Thử đổi từ khóa tìm kiếm hoặc bỏ lọc loại địa điểm.'
-              : 'Nhấn "Thêm địa điểm" để khai báo KCN, ICD hoặc cảng đích theo CreateLocationDto.'
+              : 'Thêm địa điểm KCN, ICD hoặc cảng đích khi có đủ thông tin nguồn và tọa độ.'
           }
           actionLabel={hasFilters ? 'Xóa bộ lọc' : 'Thêm địa điểm'}
           onAction={
@@ -433,7 +433,7 @@ export function LocationsTab({
         open={detail.id !== null}
         variant="drawer"
         title={detailItem ? `${detailItem.code} — ${detailItem.name}` : 'Chi tiết địa điểm'}
-        subtitle="Chi tiết địa điểm & truy vết nguồn (LocationResponseDto)"
+        subtitle="Chi tiết địa điểm và truy vết nguồn"
         onClose={detail.close}
         footer={
           detailItem && (

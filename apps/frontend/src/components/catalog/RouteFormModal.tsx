@@ -265,7 +265,7 @@ export function RouteFormModal({
     <ModalDialog
       open={open}
       title={editing ? `Cập nhật tuyến: ${editing.code}` : 'Thêm tuyến vận tải mới'}
-      subtitle="Bám sát CreateRouteDto / UpdateRouteDto. Điểm đi và điểm đến lấy từ /api/v1/locations."
+      subtitle="Chọn địa điểm đi, điểm đến và nhập thông tin tuyến có nguồn rõ ràng."
       onClose={() => {
         if (!submitting) onClose()
       }}

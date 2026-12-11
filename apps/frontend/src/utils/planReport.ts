@@ -110,7 +110,7 @@ export function createPlanReport(
 
   if (sections.includes('overview')) {
     tables.push({ id: 'overview', name: REPORT_SECTIONS.overview, headings: ['Chỉ tiêu', 'Giá trị'], rows: [
-      ['Hệ thống', 'Red River BargeLink'], ['Mã kế hoạch', bundle.planId], ['Xuất lúc', exported],
+      ['Hệ thống', 'Điều phối Vận tải'], ['Mã kế hoạch', bundle.planId], ['Xuất lúc', exported],
       ['Nguồn', source], ['Từ ngày giờ', timestamp(bundle.windowStart)], ['Đến ngày giờ', timestamp(bundle.windowEnd)],
       ['Mục tiêu', OBJECTIVE_MODE_META[bundle.objectiveMode].shortLabel], ['Ngưỡng rủi ro β', metric(bundle.riskBeta)],
       ['Trạng thái kế hoạch', PLAN_LIFECYCLE_META[bundle.planStatus].label], ['Trạng thái solver', bundle.solverStatus],
@@ -161,7 +161,7 @@ export function createPlanReport(
   if (!tables.length) throw new Error('Các nội dung đã chọn chưa có dữ liệu để xuất.')
 
   const provenanceRows: ReportCell[][] = [
-    ['Hệ thống', 'Red River BargeLink'], ['Mã kế hoạch', bundle.planId], ['Nguồn', source],
+    ['Hệ thống', 'Điều phối Vận tải'], ['Mã kế hoạch', bundle.planId], ['Nguồn', source],
     ['Xuất lúc', exported], ['Cảnh báo', warning], ['Phạm vi', `Toàn bộ kế hoạch đang chọn, ${bundle.allocations.length} phân bổ; bộ lọc F6 không áp dụng.`],
     ['Khoảng giờ', 'Asia/Ho_Chi_Minh. Ô trống biểu thị dữ liệu thiếu hoặc không áp dụng.'],
     ['Lịch sà lan', trips.length ? `ETD và ETA lấy từ snapshot nguồn. Số chuyến thiếu ETD hoặc ETA: ${trips.filter((trip) => !trip.etd || !trip.eta).length}/${trips.length}.` : 'Chưa có chuyến sà lan trong kế hoạch.'],

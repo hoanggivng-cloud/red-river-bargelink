@@ -405,8 +405,8 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
           title="Đang tải danh sách biểu phí…"
           description={
             dataMode === 'mock'
-              ? 'Đang tải danh sách biểu phí từ MockDataService (synthetic).'
-              : 'Đang gọi GET /api/v1/tariffs từ NestJS Backend.'
+              ? 'Đang tải biểu phí mô phỏng (synthetic).'
+              : 'Đang tải biểu phí đã lưu.'
           }
         />
       )}
@@ -441,7 +441,7 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
           description={
             hasFilters
               ? 'Thử điều chỉnh từ khóa, loại phí, cơ sở tính hoặc thời điểm hiệu lực.'
-              : 'Thêm biểu phí theo CreateTariffDto với đơn vị tính rõ ràng (per_container / per_teu / per_trip) và nguồn chứng từ.'
+              : 'Khai báo mức phí, đơn vị tính, thời hạn hiệu lực và nguồn chứng từ.'
           }
           actionLabel={hasFilters ? 'Xóa bộ lọc' : 'Thêm biểu phí'}
           onAction={
@@ -488,7 +488,7 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                         </div>
                       </td>
                       <td>
-                        <div className="cell-mono cell-amount">
+                        <div className="cell-num cell-amount">
                           {formatVndString(tariff.amountVnd)}
                         </div>
                         <StatusBadge tone="navy">
@@ -502,7 +502,7 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                           <span className="text-muted">Áp dụng chung</span>
                         )}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         <div>Từ: {formatDateTimeVn(tariff.validFrom)}</div>
                         <div className="cell-secondary">
                           Đến:{' '}
@@ -577,7 +577,7 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
         open={detail.id !== null}
         variant="drawer"
         title={detailItem ? `${detailItem.code} — ${detailItem.name}` : 'Chi tiết biểu phí'}
-        subtitle="Chi tiết biểu phí & hiệu lực (TariffResponseDto)"
+        subtitle="Chi tiết biểu phí và thời hạn hiệu lực"
         onClose={detail.close}
         footer={
           detailItem && (

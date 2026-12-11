@@ -176,7 +176,7 @@ export function ExcelImportModal({
     <ModalDialog
       open={open}
       title="Import workbook Excel (.xlsx)"
-      subtitle="Tích hợp POST /api/v1/imports/excel (dryRun=true kiểm tra trước khi ghi thật)."
+      subtitle="Kiểm tra workbook trước khi nhập, sau đó xác nhận để lưu dữ liệu đã hợp lệ."
       onClose={() => {
         if (!busy) onClose()
       }}
@@ -198,7 +198,7 @@ export function ExcelImportModal({
           >
             {runningMode === 'dryRun'
               ? 'Đang kiểm tra (dry-run)…'
-              : '1. Kiểm tra dữ liệu (dryRun=true)'}
+              : '1. Kiểm tra trước khi nhập'}
           </button>
           <button
             type="button"
@@ -208,7 +208,7 @@ export function ExcelImportModal({
           >
             {runningMode === 'commit'
               ? 'Đang nhập dữ liệu…'
-              : '2. Xác nhận nhập thật (dryRun=false)'}
+              : '2. Xác nhận nhập dữ liệu'}
           </button>
         </div>
       }
@@ -216,45 +216,31 @@ export function ExcelImportModal({
       <div className="import-modal">
         {dataMode === 'mock' && (
           <div className="form-note">
-            <strong>Chế độ MOCK DATA:</strong> Kết quả{' '}
-            <code>dryRun=true/false</code> ở chế độ này chỉ mô phỏng phản hồi
-            giao diện (UI-only), <strong>không</strong> kiểm tra nội dung
-            workbook bằng Backend ExcelJS và không ghi vào PostgreSQL.
+            <strong>Chế độ mô phỏng:</strong> Các thao tác chỉ minh họa giao diện, không kiểm tra workbook với Backend và không ghi dữ liệu.
           </div>
         )}
         <div className="import-contract-box">
           <div className="import-contract-box__head">
             <InfoIcon size={16} />
-            <strong>
-              Lưu ý hợp đồng &amp; phạm vi (Excel Import v1 — PROPOSED TV5)
-            </strong>
-            <StatusBadge tone="warning">Chưa chốt Lead</StatusBadge>
+            <strong>Phạm vi nhập dữ liệu</strong>
+            <StatusBadge tone="info">Kiểm tra trước khi ghi</StatusBadge>
           </div>
+          <details className="import-scope-details">
+            <summary>Chi tiết cách kiểm tra và ghi dữ liệu</summary>
           <ul>
             <li>
-              Contract <code>POST /api/v1/imports/excel</code> hiện là đề xuất
-              của TV5 trong <code>docs/api/excel-import-v1.md</code>, chưa được
-              Technical Lead phê duyệt chính thức.
+              Bước kiểm tra trước không ghi dữ liệu. Chỉ bước xác nhận mới lưu nội dung hợp lệ.
             </li>
             <li>
-              Chế độ ghi là <strong>insert-only</strong> trong 1 transaction{' '}
-              <code>Serializable</code>; lỗi ở bất kỳ dòng nào sẽ rollback toàn
-              bộ và không ghi đè bản ghi đã tồn tại.
+              Bản ghi trùng hoặc không hợp lệ được báo lỗi theo từng hàng; dữ liệu đã có không bị âm thầm ghi đè.
             </li>
             <li>
-              <strong>Phạm vi nhiều sheet:</strong> Importer hỗ trợ đồng thời 4
-              sheet (<code>Locations</code>, <code>Routes</code>,{' '}
-              <code>Tariffs</code>, <code>Shipments</code>). Nếu chỉ muốn nhập
-              lô hàng, hãy để trống các sheet danh mục trong workbook mẫu; không
-              nhập nhầm dữ liệu nghiên cứu chưa duyệt vào cơ sở dữ liệu dùng
-              chung.
+              Workbook có các tab <code>Shipments</code>, <code>Locations</code>, <code>Routes</code> và <code>Tariffs</code>. Nếu chỉ nhập lô hàng, để trống các tab danh mục.
             </li>
           </ul>
+          </details>
           <div className="import-template-row">
-            <span>
-              Mẫu chuẩn: <code>docs/templates/excel-import-v1.xlsx</code> (bản
-              sao nguyên vẹn phía Frontend, TV5 v1 đề xuất)
-            </span>
+            <span>Tải workbook mẫu để bắt đầu.</span>
             <a
               href="/templates/excel-import-v1.xlsx"
               download="excel-import-v1.xlsx"

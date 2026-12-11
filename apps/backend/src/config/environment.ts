@@ -49,6 +49,18 @@ export function validateEnvironment(env: Record<string, unknown>) {
     throw new Error('Invalid OPTIMIZER_BREAKEVEN_TIMEOUT_MS');
   result.OPTIMIZER_BREAKEVEN_TIMEOUT_MS = optimizerBreakevenTimeoutMs;
   const eirUploadEnabled = booleanSetting('EIR_UPLOAD_ENABLED', false);
+  const eirBrowserReadEnabled = booleanSetting(
+    'EIR_BROWSER_READ_ENABLED',
+    false,
+  );
+  if (
+    eirBrowserReadEnabled &&
+    env.NODE_ENV !== 'development' &&
+    env.NODE_ENV !== 'test'
+  )
+    throw new Error(
+      'EIR_BROWSER_READ_ENABLED is allowed only in development or test.',
+    );
   const optimizerResearchDemoEnabled = booleanSetting(
     'OPTIMIZER_RESEARCH_DEMO_ENABLED',
     false,
@@ -79,6 +91,7 @@ export function validateEnvironment(env: Record<string, unknown>) {
     throw new Error('Invalid EIR_UPLOAD_DEV_TOKEN');
   result.EIR_UPLOAD_DEV_TOKEN = eirUploadDevToken;
   result.EIR_REVIEW_MUTATIONS_ENABLED = eirReviewMutationsEnabled;
+  result.EIR_BROWSER_READ_ENABLED = eirBrowserReadEnabled;
   if (eirUploadEnabled) {
     if (env.NODE_ENV !== 'development' && env.NODE_ENV !== 'test')
       throw new Error(

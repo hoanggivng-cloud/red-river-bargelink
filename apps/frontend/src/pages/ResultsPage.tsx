@@ -9,6 +9,9 @@ import {
 } from '../components/icons/AppIcons'
 import { BargeCostAllocationPanel } from '../components/results/BargeCostAllocationPanel'
 import { BargeGanttPanel } from '../components/results/BargeGanttPanel'
+import { F1CatalogMapSection } from '../components/results/F1CatalogMapSection'
+import { EntityIdPill } from '../components/ui/EntityIdPill'
+import { KpiCard } from '../components/ui/KpiCard'
 import { PageHeader } from '../components/ui/PageHeader'
 import { SectionCard } from '../components/ui/SectionCard'
 import { StateNotice } from '../components/ui/StateNotice'
@@ -36,7 +39,6 @@ import {
   type PlanDetailRecord,
   type PlanStatus,
   type PlanSummaryRecord,
-  type SolverStatus,
 } from '../types/planning'
 import type { ShipmentRecord } from '../types/shipments'
 import { formatDateTimeVn, formatShortEntityId, formatVndString } from '../utils/formatters'
@@ -70,13 +72,6 @@ const PLAN_STATUS_TONE: Record<PlanStatus, BadgeTone> = {
   infeasible: 'danger',
   timed_out: 'warning',
   failed: 'danger',
-}
-
-const SOLVER_STATUS_TONE: Record<SolverStatus, BadgeTone> = {
-  OPTIMAL: 'success',
-  FEASIBLE: 'warning',
-  INFEASIBLE: 'danger',
-  TIMEOUT: 'warning',
 }
 
 function parseSourceParam(raw: string | null): ResultsSourceQuery | null {
@@ -118,6 +113,7 @@ export function ResultsPage() {
     key: string
     shipments: ShipmentRecord[]
     locations: LocationRecord[]
+    locationsError: string | null
     warnings: string[]
   } | null>(null)
   const [listError, setListError] = useState<{
@@ -228,6 +224,7 @@ export function ResultsPage() {
         key: listDepsKey,
         shipments: shipmentPage.status === 'fulfilled' ? shipmentPage.value?.items ?? [] : [],
         locations: locations.status === 'fulfilled' ? locations.value : [],
+        locationsError: locations.status === 'rejected' ? formatApiError(locations.reason).message : null,
         warnings,
       })
     })
@@ -475,23 +472,8 @@ export function ResultsPage() {
   return (
     <div className="page-stack">
       <PageHeader
-        featureCode="F6 · KẾT QUẢ"
-        title="Kết quả phân bổ, bản đồ & lịch trình sà lan"
-        subtitle="Theo dõi phương án xe tải thẳng / đa phương thức sà lan, tọa độ điểm hành lang và sức chứa chuyến."
-        stageLabel={
-          isResearchSelected
-            ? 'F6 · Nghiên cứu TV1 BASE CONTROL'
-            : dataMode === 'mock'
-              ? 'F6 · Mock DTO'
-              : 'F6 · Read API /plans'
-        }
-        stageTone={
-          isResearchSelected
-            ? 'info'
-            : dataMode === 'mock'
-              ? 'warning'
-              : 'info'
-        }
+        title="Kết quả vận chuyển"
+        subtitle="Theo dõi kết quả phân bổ lô hàng, bản đồ hành lang và lịch trình chuyến sà lan."
         actions={
           <div className="action-row">
             <select
@@ -524,7 +506,7 @@ export function ResultsPage() {
                 <option value="">— Chọn kế hoạch theo nguồn hiện tại —</option>
               )}
               {dataMode === 'mock' && (
-                <optgroup label="Bộ nghiên cứu TV1 đã duyệt (16 lô synthetic)">
+                <optgroup label="Bộ nghiên cứu · synthetic (16 lô)">
                   <option value={`research:${BASE_CONTROL_PLAN_ID}`}>
                     BASE CONTROL · {formatPlanShortId(BASE_CONTROL_PLAN_ID)} ·
                     OPTIMAL
@@ -534,8 +516,8 @@ export function ResultsPage() {
               <optgroup
                 label={
                   dataMode === 'api'
-                    ? `Backend Read API (${plans.length}/${loadingList ? '…' : plansMeta.totalAvailable})`
-                    : `Fixture UI / MockDataService (${plans.length}/${loadingList ? '…' : plansMeta.totalAvailable})`
+                    ? `Kế hoạch đã lưu (${plans.length}/${loadingList ? '…' : plansMeta.totalAvailable})`
+                    : `Kế hoạch mô phỏng (${plans.length}/${loadingList ? '…' : plansMeta.totalAvailable})`
                 }
               >
                 {loadingList && plans.length === 0 && (
@@ -671,8 +653,8 @@ export function ResultsPage() {
           title="Đang tải dữ liệu kế hoạch F6…"
           description={
             dataMode === 'mock'
-              ? 'Đang nạp kế hoạch và tọa độ từ MockDataService.'
-              : 'Đang đọc danh sách, chi tiết và phân bổ kế hoạch từ NestJS.'
+              ? 'Đang tải kế hoạch và tọa độ mô phỏng.'
+              : 'Đang tải kế hoạch và các phân bổ đã lưu.'
           }
         />
       )}
@@ -709,10 +691,23 @@ export function ResultsPage() {
         !f6Bundle && (
           <StateNotice
             kind="empty"
-            title="Chưa có kế hoạch nào để hiển thị"
-            description="Hãy chọn kế hoạch ở danh sách phía trên hoặc quay lại màn hình F5 để mở một kế hoạch."
+            title="Chưa có kết quả kế hoạch"
+            description="Khi có kế hoạch đã lưu, bạn có thể chọn ở danh sách phía trên. Để xem luồng thử nghiệm, mở mục Optimizer nghiên cứu trong Lập kế hoạch."
           />
         )}
+
+      {dataMode === 'api' && !hashState.planId && !f6Bundle && (
+        <F1CatalogMapSection
+          state={
+            !currentLookups
+              ? { status: 'loading' }
+              : currentLookups.locationsError
+                ? { status: 'error', message: currentLookups.locationsError }
+                : { status: 'ready', locations: currentLookups.locations }
+          }
+          onRetry={() => setReloadTick((t) => t + 1)}
+        />
+      )}
 
       {!loadingDetail &&
         !activeDetailError &&
@@ -732,7 +727,7 @@ export function ResultsPage() {
               <p key={warning} role="status">{warning}</p>
             ))}
             <div className="f6-summary-bar">
-              <div className="f4-result-badges">
+              <div className="f6-summary-cluster">
                 <StatusBadge
                   tone={
                     f6Bundle.dataOrigin === 'real_read_api'
@@ -744,84 +739,74 @@ export function ResultsPage() {
                   dot
                 >
                   {f6Bundle.dataOrigin === 'real_read_api'
-                    ? 'NGUỒN TẢI: BACKEND READ API'
+                    ? 'Nguồn dữ liệu: Kế hoạch đã lưu'
                     : f6Bundle.dataOrigin === 'research_base_control'
-                      ? 'NGUỒN TẢI: NGHIÊN CỨU TV1 (BASE CONTROL)'
-                      : 'NGUỒN TẢI: FIXTURE DTO (UI-ONLY)'}
+                      ? 'Nguồn dữ liệu: Nghiên cứu TV1 (BASE CONTROL)'
+                      : 'Nguồn dữ liệu: Mô phỏng · synthetic'}
                 </StatusBadge>
-                <StatusBadge
-                  tone={
-                    f6Bundle.domainDataStatus === 'real' ? 'success' : 'neutral'
-                  }
-                >
-                  {DOMAIN_DATA_STATUS_LABELS[f6Bundle.domainDataStatus]}
-                </StatusBadge>
+                <span className="f6-summary-meta">
+                  {f6Bundle.domainDataStatus === 'synthetic'
+                    ? 'Dữ liệu: giả lập'
+                    : DOMAIN_DATA_STATUS_LABELS[f6Bundle.domainDataStatus]}
+                </span>
+              </div>
+
+              <div className="f6-summary-cluster">
                 <StatusBadge tone={PLAN_STATUS_TONE[f6Bundle.planStatus]} dot>
                   {PLAN_LIFECYCLE_META[f6Bundle.planStatus].label}
                 </StatusBadge>
-                {f6Bundle.solverStatus ? (
-                  <StatusBadge tone={SOLVER_STATUS_TONE[f6Bundle.solverStatus]}>
-                    {SOLVER_STATUS_META[f6Bundle.solverStatus].label}
-                  </StatusBadge>
-                ) : (
-                  <StatusBadge tone="neutral">Solver: null</StatusBadge>
-                )}
+                <span className="f6-summary-meta">
+                  {f6Bundle.solverStatus
+                    ? SOLVER_STATUS_META[f6Bundle.solverStatus].label
+                    : 'Chưa có solver'}
+                </span>
               </div>
 
-              <div className="cell-secondary cell-mono">
-                Plan ID: {f6Bundle.planId}
-              </div>
+              <EntityIdPill id={f6Bundle.planId} label="Plan ID" />
             </div>
 
-            <div className="kpi-skeleton-grid">
-              <article className="kpi-tile">
-                <span className="kpi-tile__label">Lô hàng &amp; Phương thức</span>
-                <strong className="kpi-tile__value">{kpis.shipmentCount} lô</strong>
-                <span className="kpi-tile__hint">
-                  {kpis.roadCount} Xe tải trực tiếp · {kpis.bargeCount} Đa phương thức
-                  {kpis.bargeSharePercent !== null
-                    ? ` (${kpis.bargeSharePercent}% sà lan)`
-                    : ''}
-                </span>
-              </article>
-              <article className="kpi-tile">
-                <span className="kpi-tile__label">Container &amp; TEU</span>
-                <strong className="kpi-tile__value cell-mono">
-                  {kpis.containerCount ?? '—'} cont · {kpis.teuTotal ?? '—'} TEU
-                </strong>
-                <span className="kpi-tile__hint">
-                  {kpis.containers20ft !== null && kpis.containers40ft !== null
-                    ? `${kpis.containers20ft}×20ft · ${kpis.containers40ft}×40ft`
-                    : 'Chưa đủ dữ liệu container cho toàn kế hoạch'}
-                </span>
-              </article>
-              <article className="kpi-tile">
-                <span className="kpi-tile__label">Tổng chi phí (VND)</span>
-                <strong className="kpi-tile__value cell-mono">
-                  {kpis.totalCostVnd !== null
+            <div className="f6-kpi-grid">
+              <KpiCard
+                label="Lô hàng & phương thức"
+                value={kpis.shipmentCount}
+                unit="lô"
+                accent="navy"
+                hint={`${kpis.roadCount} xe tải · ${kpis.bargeCount} đa phương thức${kpis.bargeSharePercent !== null ? ` (${kpis.bargeSharePercent}%)` : ''}`}
+              />
+              <KpiCard
+                label="Container & TEU"
+                value={kpis.teuTotal ?? '—'}
+                unit="TEU"
+                accent="cyan"
+                hint={
+                  kpis.containers20ft !== null && kpis.containers40ft !== null
+                    ? `${kpis.containerCount ?? '—'} cont (${kpis.containers20ft}×20ft · ${kpis.containers40ft}×40ft)`
+                    : 'Thiếu dữ liệu container'
+                }
+              />
+              <KpiCard
+                label="Chi phí vận tải"
+                value={
+                  kpis.totalCostVnd !== null
                     ? formatVndString(kpis.totalCostVnd)
-                    : 'Chưa có (null)'}
-                </strong>
-                <span className="kpi-tile__hint">
-                  Chi phí toàn kế hoạch
-                </span>
-              </article>
-              <article className="kpi-tile">
-                <span className="kpi-tile__label">Tổng phát thải</span>
-                <strong className="kpi-tile__value cell-mono">
-                  {kpis.totalCo2eKg !== null
-                    ? `${kpis.totalCo2eKg} kgCO₂e`
-                    : 'Chưa có (null)'}
-                </strong>
-                <span className="kpi-tile__hint">
-                  Chuyến sà lan: {formatTripCapSummaryList(tripSummaries)}
-                </span>
-              </article>
+                    : 'Chưa có dữ liệu'
+                }
+                accent="teal"
+                hint="Tổng chi phí dự kiến toàn kế hoạch"
+              />
+              <KpiCard
+                label="Phát thải & chuyến sà lan"
+                value={kpis.totalCo2eKg !== null ? kpis.totalCo2eKg : 'Chưa có dữ liệu'}
+                unit={kpis.totalCo2eKg !== null ? 'kgCO₂e' : undefined}
+                accent="green"
+                hint={`Chuyến: ${formatTripCapSummaryList(tripSummaries)}`}
+                hintTitle={formatTripCapSummaryList(tripSummaries)}
+              />
             </div>
 
             <SectionCard
-              title="Bản đồ hành lang vận tải (Leaflet)"
-              description="Điểm KCN Bắc Ninh, cổng & bến thủy ICD Quế Võ, cổng & bến sà lan TC-HICT theo tọa độ WGS84 nguồn."
+              title="Bản đồ hành lang vận tải"
+              description="Vị trí KCN Bắc Ninh, ICD Quế Võ và cảng TC-HICT theo tọa độ nguồn."
               headerRight={
                 selectedAllocation ? (
                   <button
@@ -890,38 +875,41 @@ export function ResultsPage() {
                       </div>
 
                       {missingJourneyNodes && (
-                        <p className="cell-secondary" role="status">
-                          Chưa ánh xạ được đầy đủ điểm đi, cổng hoặc bến từ dữ liệu của nguồn đang chọn.
-                        </p>
+                        <div className="f6-panel-warning" role="status">
+                          <AlertCircleIcon size={15} />
+                          <span>
+                            Chưa ánh xạ được đầy đủ điểm đi, cổng hoặc bến từ dữ liệu của nguồn đang chọn.
+                          </span>
+                        </div>
                       )}
 
                       <div className="f6-journey-steps">
                         {selectedAllocation.mode === 'truck' ? (
-                          <div className="f6-journey-step">
+                          <div className="f6-journey-step f6-journey-step--road">
                             <span className="f6-step-tag f6-step-tag--road">
                               Chặng xe tải trực tiếp
                             </span>
-                            <strong>
+                            <strong className="f6-step-route">
                               {selectedAllocationEndpoints?.originCode ?? '—'} →{' '}
                               {selectedAllocationEndpoints?.truckDestCode ?? '—'}
                             </strong>
                             <span className="cell-secondary">
-                              {selectedAllocation.originNode?.name ?? 'null'} →{' '}
-                              {selectedAllocation.destinationNode?.name ?? 'null'}
+                              {selectedAllocation.originNode?.name ?? 'Chưa có dữ liệu'} →{' '}
+                              {selectedAllocation.destinationNode?.name ?? 'Chưa có dữ liệu'}
                             </span>
                           </div>
                         ) : (
                           <>
-                            <div className="f6-journey-step">
+                            <div className="f6-journey-step f6-journey-step--road">
                               <span className="f6-step-tag f6-step-tag--road">
-                                Chặng 1 · Xe tải đầu cuối
+                                Chặng 1 · Xe tải
                               </span>
-                              <strong>
+                              <strong className="f6-step-route">
                                 {selectedAllocationEndpoints?.originCode ?? '—'} →{' '}
                                 {selectedAllocationEndpoints?.icdGateCode ?? '—'}
                               </strong>
                             </div>
-                            <div className="f6-journey-step">
+                            <div className="f6-journey-step f6-journey-step--barge">
                               <span
                                 className="f6-step-tag f6-step-tag--barge"
                                 title={
@@ -935,10 +923,10 @@ export function ResultsPage() {
                                   ? formatShortEntityId(
                                       selectedAllocation.bargeTripId,
                                     )
-                                  : 'null'}
+                                  : 'Chưa có dữ liệu'}
                                 )
                               </span>
-                              <strong>
+                              <strong className="f6-step-route">
                                 {selectedAllocationEndpoints?.icdBerthCode ?? '—'}{' '}
                                 →{' '}
                                 {selectedAllocationEndpoints?.bargeDestCode ??
@@ -962,39 +950,57 @@ export function ResultsPage() {
                       </div>
 
                       <div className="f6-journey-metrics">
-                        <div>
-                          <span>Container / TEU</span>
-                          <strong className="cell-mono">
-                            {selectedAllocation.containers20ft ?? '—'}×20 ·{' '}
-                            {selectedAllocation.containers40ft ?? '—'}×40 ({selectedAllocation.teuTotal ?? '—'} TEU)
-                          </strong>
+                        <div className="f6-journey-metric-grid">
+                          <div className="f6-journey-metric-box">
+                            <span>Container / TEU</span>
+                            <strong className="f6-num">
+                              {selectedAllocation.containers20ft ?? '—'}×20 ·{' '}
+                              {selectedAllocation.containers40ft ?? '—'}×40 ({selectedAllocation.teuTotal ?? '—'} TEU)
+                            </strong>
+                          </div>
+                          <div className="f6-journey-metric-box">
+                            <span>Rủi ro lỡ tàu</span>
+                            <strong className="f6-num">
+                              p = {selectedAllocation.missProbability ?? 'Chưa có'}
+                            </strong>
+                          </div>
                         </div>
-                        <div>
-                          <span>Chi phí · CO₂e · Rủi ro lỡ tàu</span>
-                          <strong className="cell-mono">
-                            {selectedAllocation.costVnd !== null
-                              ? formatVndString(selectedAllocation.costVnd)
-                              : 'Chưa có (null)'}{' '}
-                            ·{' '}
-                            {selectedAllocation.co2eKg !== null
-                              ? `${selectedAllocation.co2eKg} kgCO₂e`
-                              : 'Chưa có (null)'}{' '}
-                            · p = {selectedAllocation.missProbability ?? 'null'}
-                          </strong>
+                        <div className="f6-journey-metric-grid">
+                          <div className="f6-journey-metric-box">
+                            <span>Chi phí</span>
+                            <strong className="f6-num">
+                              {selectedAllocation.costVnd !== null
+                                ? formatVndString(selectedAllocation.costVnd)
+                                : 'Chưa có dữ liệu'}
+                            </strong>
+                          </div>
+                          <div className="f6-journey-metric-box">
+                            <span>Phát thải CO₂e</span>
+                            <strong className="f6-num">
+                              {selectedAllocation.co2eKg !== null
+                                ? `${selectedAllocation.co2eKg} kgCO₂e`
+                                : 'Chưa có dữ liệu'}
+                            </strong>
+                          </div>
                         </div>
-                        <div>
-                          <span>Cửa sổ lô (ready → cutoff)</span>
+                        <div className="f6-journey-metric-box">
+                          <span>Cửa sổ lô hàng</span>
                           <strong className="cell-secondary">
                             {selectedAllocation.readyAt &&
                             selectedAllocation.cutoffAt
                               ? `${formatDateTimeVn(selectedAllocation.readyAt)} → ${formatDateTimeVn(selectedAllocation.cutoffAt)}`
-                              : 'null'}
+                              : 'Chưa có dữ liệu'}
                           </strong>
                         </div>
-                        <div>
-                          <span>Route ID nguồn</span>
-                          <strong className="cell-secondary">
-                            {selectedAllocation.routeId ?? 'Chưa có (null)'}
+                        <div className="f6-journey-metric-box">
+                          <span>Route ID</span>
+                          <strong
+                            className="cell-secondary cell-mono"
+                            title={selectedAllocation.routeId ?? undefined}
+                          >
+                            {selectedAllocation.routeId
+                              ? formatShortEntityId(selectedAllocation.routeId)
+                              : 'Chưa có dữ liệu'}
                           </strong>
                         </div>
                       </div>
@@ -1049,7 +1055,9 @@ export function ResultsPage() {
                     </div>
                   ) : (
                     <div className="f6-journey-empty">
-                      <NavIcon pageId="results" size={20} />
+                      <span className="f6-journey-empty__icon" aria-hidden="true">
+                        <NavIcon pageId="results" size={22} />
+                      </span>
                       <strong>Đối chiếu hành trình lô hàng</strong>
                       <p>
                         Chọn một dòng trong bảng phân bổ hoặc click marker trên
@@ -1063,8 +1071,8 @@ export function ResultsPage() {
             </SectionCard>
 
             <SectionCard
-              title="Lịch trình Gantt & Sức chứa chuyến sà lan"
-              description="Theo dõi ETD/ETA thực tế (nếu có trong snapshot nguồn) và tỷ lệ lấp đầy TEU theo chuyến sà lan."
+              title="Lịch trình & sức chứa sà lan"
+              description="Theo dõi ETD/ETA và tỷ lệ lấp đầy TEU từng chuyến."
               headerRight={
                 <StatusBadge tone="info">
                   <AnchorIcon size={13} />
@@ -1086,8 +1094,8 @@ export function ResultsPage() {
             </SectionCard>
 
             <SectionCard
-              title="Bảng kết quả phân bổ chi tiết"
-              description={`Hiển thị ${filteredAllocations.length}/${f6Bundle.allocations.length} phân bổ. Nhấp vào một dòng để đồng bộ với bản đồ & Gantt.`}
+              title="Phân bổ lô hàng"
+              description={`Hiển thị ${filteredAllocations.length}/${f6Bundle.allocations.length} phân bổ. Chọn một dòng để đồng bộ bản đồ & Gantt.`}
               headerRight={
                 (activeFilters.search ||
                   activeFilters.originCode !== 'all' ||
@@ -1110,7 +1118,8 @@ export function ResultsPage() {
                 )
               }
             >
-              <div className="f6-filter-bar">
+              <div className="f6-filter-surface">
+                <div className="f6-filter-bar">
                 <input
                   type="search"
                   className="field-input"
@@ -1165,11 +1174,12 @@ export function ResultsPage() {
                     </option>
                   ))}
                 </select>
+                </div>
               </div>
 
               {filteredAllocations.length > 0 ? (
-                <div className="table-wrap">
-                  <table className="data-table">
+                <div className="table-wrap f6-table-wrap">
+                  <table className="data-table f6-alloc-table">
                     <thead>
                       <tr>
                         <th scope="col">Mã lô</th>
@@ -1201,14 +1211,17 @@ export function ResultsPage() {
                                 {row.shipmentReferenceCode ??
                                   formatPlanShortId(row.shipmentId)}
                               </div>
-                              <div className="cell-secondary cell-mono">
-                                {row.shipmentId}
+                              <div
+                                className="cell-secondary cell-mono"
+                                title={row.shipmentId}
+                              >
+                                {formatShortEntityId(row.shipmentId)}
                               </div>
                             </td>
                             <td>
                               {row.originNode
                                 ? `${row.originNode.code}`
-                                : 'null'}
+                                : '—'}
                             </td>
                             <td>
                               {row.mode === 'barge'
@@ -1218,7 +1231,7 @@ export function ResultsPage() {
                             <td>
                               {row.destinationNode
                                 ? `${row.destinationNode.code}`
-                                : 'null'}
+                                : '—'}
                             </td>
                             <td>
                               <StatusBadge
@@ -1231,7 +1244,7 @@ export function ResultsPage() {
                                   : 'Xe tải trực tiếp'}
                               </StatusBadge>
                             </td>
-                            <td className="cell-mono">
+                            <td className="f6-num">
                               {row.containers20ft ?? '—'} · {row.containers40ft ?? '—'} ({row.teuTotal ?? '—'} TEU)
                             </td>
                             <td>
@@ -1255,18 +1268,18 @@ export function ResultsPage() {
                                 '—'
                               )}
                             </td>
-                            <td className="cell-mono">
+                            <td className="f6-num">
                               {row.costVnd !== null
                                 ? formatVndString(row.costVnd)
-                                : 'Chưa có (null)'}
+                                : 'Chưa có'}
                             </td>
-                            <td className="cell-mono">
+                            <td className="f6-num">
                               {row.co2eKg !== null
                                 ? `${row.co2eKg} kgCO₂e`
-                                : 'Chưa có (null)'}
+                                : 'Chưa có'}
                             </td>
-                            <td className="cell-mono">
-                              {row.missProbability ?? 'null'}
+                            <td className="f6-num">
+                              {row.missProbability ?? '—'}
                             </td>
                           </tr>
                         )

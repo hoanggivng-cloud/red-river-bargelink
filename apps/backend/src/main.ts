@@ -16,10 +16,16 @@ async function bootstrap() {
   const researchDemoEnabled = config.getOrThrow<boolean>(
     'OPTIMIZER_RESEARCH_DEMO_ENABLED',
   );
+  const eirBrowserReadEnabled = config.getOrThrow<boolean>(
+    'EIR_BROWSER_READ_ENABLED',
+  );
   await app.listen(
     app.get(ConfigService).getOrThrow<number>('PORT'),
     backendListenHost(
-      uploadEnabled || reviewMutationsEnabled || researchDemoEnabled,
+      uploadEnabled ||
+        reviewMutationsEnabled ||
+        researchDemoEnabled ||
+        eirBrowserReadEnabled,
     ),
   );
 }

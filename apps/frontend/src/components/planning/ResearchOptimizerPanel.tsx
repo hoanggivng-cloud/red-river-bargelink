@@ -16,36 +16,85 @@ const enabled =
 
 function formatNumber(value: string | null, unit = '') {
   if (value === null) return 'Không có nghiệm khả thi'
-  const number = Number(value)
-  return Number.isFinite(number)
-    ? `${new Intl.NumberFormat('vi-VN').format(number)}${unit}`
-    : `${value}${unit}`
+  const match = /^(-?)(\d+)(?:\.(\d+))?$/.exec(value)
+  if (!match) return `${value}${unit}`
+  const [, sign, integer, fraction] = match
+  const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+  return `${sign}${grouped}${fraction ? `,${fraction}` : ''}${unit}`
 }
 
 export function ResearchF5Result({ result }: { result: ResearchF5Response }) {
+  const assignments = result.assignments
+  const solverStatuses: Record<ResearchF5Response['solve_status'], string> = {
+    OPTIMAL: 'Tối ưu',
+    INFEASIBLE: 'Không khả thi',
+    TIMEOUT: 'Hết thời gian',
+  }
   return (
     <div className="research-optimizer__result" aria-live="polite">
       <div className="research-optimizer__metrics">
-        <div><span>Trạng thái solver</span><strong>{result.solve_status}</strong></div>
+        <div><span>Trạng thái tối ưu</span><strong>{solverStatuses[result.solve_status]}</strong></div>
         <div><span>Tổng chi phí</span><strong>{formatNumber(result.total_cost_vnd, ' VND')}</strong></div>
         <div><span>Phát thải</span><strong>{formatNumber(result.total_kgco2e, ' kgCO₂e')}</strong></div>
       </div>
-      {result.assignments?.length > 0 && (
-        <details>
-          <summary>Chi tiết phân bổ ({result.assignments.length})</summary>
-          <pre>{JSON.stringify(result.assignments, null, 2)}</pre>
-        </details>
+      {assignments.length > 0 ? (
+        <div className="table-wrap">
+          <table className="data-table research-optimizer__assignments">
+            <thead>
+              <tr>
+                <th scope="col">Lô nghiên cứu</th>
+                <th scope="col">Phương thức</th>
+                <th scope="col">Chuyến sà lan</th>
+                <th scope="col">Chi phí</th>
+                <th scope="col">CO₂e</th>
+                <th scope="col">Xác suất lỡ chuyến</th>
+              </tr>
+            </thead>
+            <tbody>
+              {assignments.map((assignment) => (
+                <tr key={assignment.shipment_id}>
+                  <td><strong>{assignment.shipment_id}</strong></td>
+                  <td>{assignment.option === 'MULTIMODAL' ? 'Đa phương thức' : 'Đường bộ'}</td>
+                  <td>{assignment.trip_id ?? 'Không áp dụng'}</td>
+                  <td className="cell-num">{formatExactInteger(assignment.assignment_cost_vnd)} VND</td>
+                  <td className="cell-num">{assignment.co2e_kg} kgCO₂e</td>
+                  <td className="cell-num">{assignment.miss_probability === null ? '—' : assignment.miss_probability}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <StateNotice kind="empty" title="Solver không trả về phân bổ" description="Kết quả không có phương án khả thi cho bộ dữ liệu nghiên cứu này." />
       )}
     </div>
   )
 }
 
+function formatExactInteger(value: string) {
+  return /^-?\d+$/.test(value)
+    ? value.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+    : value
+}
+
 export function ResearchF4Result({ result }: { result: ResearchF4Response }) {
+  const statusLabels: Record<string, string> = {
+    OK: 'Đã tính xong',
+    NO_BREAKEVEN: 'Không có điểm hòa vốn',
+    BARGE_RISK_INFEASIBLE: 'Không khả thi do rủi ro sà lan',
+    BARGE_CAPACITY_INFEASIBLE: 'Không khả thi do sức chứa',
+    INSUFFICIENT_DATA: 'Thiếu dữ liệu',
+  }
+  const recommendations: Record<string, string> = {
+    ROAD: 'Xe tải',
+    MULTIMODAL: 'Đa phương thức',
+    INDIFFERENT: 'Chi phí tương đương',
+  }
+  const dataStatusLabels = { synthetic: 'tổng hợp', estimated: 'ước tính', real: 'thực' }
   return (
     <div className="research-optimizer__result" aria-live="polite">
       <p>
-        F4 · {result.status} · dữ liệu {result.data_status} · khuyến nghị:{' '}
-        {result.recommendation ?? 'chưa đủ dữ liệu'}
+        {statusLabels[result.status] ?? result.status} · dữ liệu {dataStatusLabels[result.data_status]} · khuyến nghị: {result.recommendation ? recommendations[result.recommendation] ?? result.recommendation : 'chưa đủ dữ liệu'}
       </p>
       <div className="research-optimizer__metrics">
         <div><span>Đường bộ</span><strong>{formatNumber(result.road_cost_vnd, ' VND')}</strong></div>
@@ -68,7 +117,16 @@ export function ResearchOptimizerPanel() {
   const [pending, setPending] = useState<'f4' | 'f5' | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  if (!enabled) return null
+  if (!enabled) {
+    return (
+      <SectionCard title="Optimizer nghiên cứu" className="research-optimizer">
+        <div className="research-optimizer__notice" role="note">
+          <strong>Đang tắt</strong>
+          <span>Chạy thử F4/F5 trên dữ liệu nghiên cứu chỉ khả dụng khi được bật rõ ràng trong môi trường phát triển. Tạo và lưu kế hoạch vận hành chưa khả dụng.</span>
+        </div>
+      </SectionCard>
+    )
+  }
 
   const solve = async (event: FormEvent) => {
     event.preventDefault()
@@ -105,11 +163,11 @@ export function ResearchOptimizerPanel() {
   return (
     <SectionCard
       title="Optimizer nghiên cứu · Python thật"
-      description="Luồng demo cục bộ qua NestJS tới TV1 Optimizer, dùng BASE CONTROL đã duyệt cho nghiên cứu. Không tạo hoặc lưu kế hoạch vận hành."
+      description="Yêu cầu chạy thật qua NestJS tới TV1 Optimizer bằng bộ BASE CONTROL gồm 16 lô synthetic. Không sử dụng lô F2 đang chọn và không tạo hoặc lưu kế hoạch vận hành."
       className="research-optimizer"
     >
       <div className="research-optimizer__notice">
-        <strong>APPROVED_RESEARCH_ONLY · synthetic</strong>
+        <strong>Dữ liệu nghiên cứu · synthetic</strong>
         <span>Không dùng tuyến PENDING, biểu phí thiếu hoặc tham số chưa xác minh của TV2.</span>
       </div>
       <form className="research-optimizer__form" onSubmit={solve}>

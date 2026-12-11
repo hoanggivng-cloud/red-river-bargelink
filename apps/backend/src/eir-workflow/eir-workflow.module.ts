@@ -6,11 +6,20 @@ import {
   EirWorkflowAdmission,
 } from './eir-workflow.admission';
 import { EirWorkflowController } from './eir-workflow.controller';
+import {
+  EirBrowserReadController,
+  EirBrowserReadGuard,
+} from './eir-browser-read.controller';
 import { EirWorkflowService } from './eir-workflow.service';
 
 @Module({
   imports: [EirUploadModule, EirPersistenceModule],
-  controllers: [EirWorkflowController],
-  providers: [EirWorkflowAdmission, EirWorkflowAccessGuard, EirWorkflowService],
+  controllers: [EirWorkflowController, EirBrowserReadController],
+  providers: [
+    EirWorkflowAdmission,
+    EirWorkflowAccessGuard,
+    EirBrowserReadGuard,
+    EirWorkflowService,
+  ],
 })
 export class EirWorkflowModule {}

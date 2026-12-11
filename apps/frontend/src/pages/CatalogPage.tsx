@@ -3,7 +3,6 @@ import { LocationsTab } from '../components/catalog/LocationsTab'
 import { RoutesTab } from '../components/catalog/RoutesTab'
 import { TariffsTab } from '../components/catalog/TariffsTab'
 import { Tv2ResearchTab } from '../components/catalog/Tv2ResearchTab'
-import { InfoIcon } from '../components/icons/AppIcons'
 import { FeedbackBanner, type FeedbackMessage } from '../components/ui/FeedbackBanner'
 import { PageHeader } from '../components/ui/PageHeader'
 import { SectionCard } from '../components/ui/SectionCard'
@@ -15,27 +14,22 @@ type CatalogTabId = 'locations' | 'routes' | 'tariffs' | 'tv2'
 const CATALOG_TABS: ReadonlyArray<{
   id: CatalogTabId
   label: string
-  endpoint: string
 }> = [
   {
     id: 'locations',
     label: '1. Địa điểm',
-    endpoint: '/api/v1/locations',
   },
   {
     id: 'routes',
     label: '2. Tuyến vận tải',
-    endpoint: '/api/v1/routes',
   },
   {
     id: 'tariffs',
     label: '3. Biểu phí',
-    endpoint: '/api/v1/tariffs',
   },
   {
     id: 'tv2',
-    label: '4. TV2 nguồn',
-    endpoint: '/api/v1/tv2/source-inventory',
+    label: '4. Nghiên cứu TV2',
   },
 ]
 
@@ -46,18 +40,15 @@ export function CatalogPage() {
   const [locationVersion, setLocationVersion] = useState(0)
   const [routeVersion, setRouteVersion] = useState(0)
 
-  const currentTab =
-    CATALOG_TABS.find((tab) => tab.id === activeTab) ?? CATALOG_TABS[0]
   const modeKey = `${dataMode}-${mockVersion}`
 
   return (
     <div className="page-stack">
       <PageHeader
-        featureCode="F1 · DANH MỤC"
-        title="Quản lý danh mục & dữ liệu nguồn"
-        subtitle="Quản trị địa điểm (KCN, ICD, cảng), tuyến vận tải đường bộ/đường thủy và biểu phí có ngày hiệu lực kèm truy vết nguồn."
+        title="Danh mục và dữ liệu nguồn"
+        subtitle="Quản trị địa điểm, tuyến vận tải và biểu phí có ngày hiệu lực kèm truy vết nguồn."
         stageLabel={
-          dataMode === 'mock' ? 'MOCK DATA · TV6-03A' : 'TV6-02 · Đã tích hợp F1'
+          dataMode === 'mock' ? 'Dữ liệu mô phỏng' : 'Danh mục kết nối'
         }
         stageTone={dataMode === 'mock' ? 'warning' : 'success'}
       />
@@ -69,22 +60,18 @@ export function CatalogPage() {
 
       <SectionCard
         title="Danh mục vận tải nền"
-        description={
-          dataMode === 'mock'
-            ? `Nguồn dữ liệu: MockDataService (mô phỏng cấu trúc ${currentTab.endpoint})`
-            : `Endpoint đang kết nối: ${currentTab.endpoint}`
-        }
+        description={dataMode === 'mock' ? 'Dữ liệu mô phỏng · synthetic.' : 'Danh mục vận tải đã lưu và dữ liệu nghiên cứu được phân tách.'}
         headerRight={
           dataMode === 'mock' ? (
             <StatusBadge tone="warning" dot>
-              MOCK DATA (synthetic)
+              Mô phỏng · synthetic
             </StatusBadge>
           ) : (
-            <StatusBadge tone="info">Chỉ gọi NestJS /api/v1</StatusBadge>
+            <StatusBadge tone="info">Dữ liệu từ Backend</StatusBadge>
           )
         }
       >
-        <div className="tab-strip" role="tablist" aria-label="Nhóm danh mục F1">
+        <div className="tab-strip" role="tablist" aria-label="Nhóm danh mục vận tải">
           {CATALOG_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -128,21 +115,14 @@ export function CatalogPage() {
         </div>
       </SectionCard>
 
-      <div className="catalog-scope-note" role="note">
-        <InfoIcon size={18} />
-        <div>
-          <strong>Phạm vi Backend F1 hiện có &amp; phần còn thiếu:</strong>{' '}
-          Hiện tại NestJS đã cung cấp đầy đủ CRUD cho <code>/locations</code>,{' '}
-          <code>/routes</code> và <code>/tariffs</code>. Danh mục{' '}
-          <strong>Chuyến sà lan</strong> (bảng <code>chuyen_sa_lan</code> trong
-          Prisma), nhà xe/đối tác và bảng tham số mùa/hệ thống chưa có endpoint
-          REST trên Backend nên chưa mở tab tương tác. Dữ liệu tọa độ/tuyến
-          trong <code>data/processed/</code> hiện vẫn đang ở trạng thái nghiên
-          cứu (<code>logistics_ready=false</code>), không tự động nạp vào cơ sở
-          dữ liệu. Tab TV2 nguồn chỉ đọc inventory và route candidate nghiên
-          cứu từ API; không ghi các candidate này vào danh mục tuyến vận hành.
+      <details className="integration-diagnostics">
+        <summary>Phạm vi danh mục và trạng thái xác minh</summary>
+        <div className="integration-diagnostics__content">
+          <p><strong>Danh mục vận hành:</strong> địa điểm, tuyến và biểu phí đã lưu được quản lý tại các tab tương ứng.</p>
+          <p><strong>Dữ liệu TV2:</strong> các địa điểm và tuyến nghiên cứu chỉ đọc, giữ nguyên provenance cùng trạng thái xác minh; candidate chưa được duyệt không trở thành tuyến vận hành.</p>
+          <p><strong>Chưa khả dụng:</strong> quản lý chuyến sà lan, đối tác vận tải và tham số mùa chưa có thao tác trong ứng dụng.</p>
         </div>
-      </div>
+      </details>
     </div>
   )
 }

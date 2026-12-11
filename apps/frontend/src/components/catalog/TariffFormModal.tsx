@@ -269,7 +269,7 @@ export function TariffFormModal({
     <ModalDialog
       open={open}
       title={editing ? `Cập nhật biểu phí: ${editing.code}` : 'Thêm biểu phí mới'}
-      subtitle="Bám sát CreateTariffDto / UpdateTariffDto. Số tiền lưu nguyên tối đa 18 chữ số (string)."
+      subtitle="Nhập số tiền chính xác, đơn vị tính, thời hạn áp dụng và nguồn chứng từ."
       onClose={() => {
         if (!submitting) onClose()
       }}

@@ -45,6 +45,16 @@ type FormValues = {
 
 type FieldErrors = Partial<Record<keyof FormValues | 'containerSum', string>>
 
+function isShipmentLocationSelectable(location: LocationRecord): boolean {
+  const provenance = location.tv2Provenance
+  if (!provenance) return true
+  return (
+    provenance.verificationStatus !== 'PENDING' &&
+    provenance.fieldVerified &&
+    provenance.logisticsReady
+  )
+}
+
 function toInitialValues(editing: ShipmentRecord | null): FormValues {
   if (!editing) {
     return {
@@ -234,11 +244,16 @@ export function ShipmentFormModal({
       : null
 
   const locationOptions = (() => {
-    const byId = new Map<string, { id: string; label: string }>()
+    const byId = new Map<
+      string,
+      { id: string; label: string; isSelectable: boolean }
+    >()
     for (const loc of locations) {
+      const isSelectable = isShipmentLocationSelectable(loc)
       byId.set(loc.id, {
         id: loc.id,
-        label: `${loc.code} — ${loc.name} (${NODE_TYPE_LABELS[loc.nodeType]})`,
+        label: `${loc.code} · ${loc.name} · ${NODE_TYPE_LABELS[loc.nodeType]}${isSelectable ? '' : ' · TV2 nghiên cứu — chưa đủ điều kiện, chỉ xem'}`,
+        isSelectable,
       })
     }
     if (editing) {
@@ -246,13 +261,17 @@ export function ShipmentFormModal({
         if (!byId.has(node.id)) {
           byId.set(node.id, {
             id: node.id,
-            label: `${node.code} — ${node.name} (${NODE_TYPE_LABELS[node.nodeType]})`,
+            label: `${node.code} · ${node.name} · ${NODE_TYPE_LABELS[node.nodeType]} · TV2 nghiên cứu — chưa đủ điều kiện, chỉ xem`,
+            isSelectable: false,
           })
         }
       }
     }
     return [...byId.values()]
   })()
+  const selectableLocationCount = locationOptions.filter(
+    (option) => option.isSelectable,
+  ).length
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
@@ -288,7 +307,7 @@ export function ShipmentFormModal({
           ? `Cập nhật lô hàng${editing.referenceCode ? `: ${editing.referenceCode}` : ''}`
           : 'Thêm lô hàng xuất khẩu mới'
       }
-      subtitle="Bám sát CreateShipmentDto / UpdateShipmentDto. Thời gian hiển thị UTC+7, gửi Backend theo ISO-8601 UTC."
+      subtitle="Chọn hai địa điểm khác nhau và nhập số lượng container. Thời gian hiển thị UTC+7."
       onClose={() => {
         if (!submitting) onClose()
       }}
@@ -306,7 +325,7 @@ export function ShipmentFormModal({
             type="submit"
             form="shipment-form"
             className="btn btn--primary"
-            disabled={submitting || locationOptions.length < 2}
+            disabled={submitting || selectableLocationCount < 2}
           >
             {submitting
               ? 'Đang lưu…'
@@ -327,17 +346,15 @@ export function ShipmentFormModal({
           <div className="form-error-banner" role="alert">
             <AlertCircleIcon size={16} />
             <span>
-              Không tải được danh sách địa điểm từ /api/v1/locations:{' '}
-              {locationsError}. Không thể lưu lô hàng khi thiếu UUID địa điểm
-              thật.
+              Không tải được danh sách địa điểm: {locationsError}. Không thể lưu lô hàng khi thiếu địa điểm hợp lệ.
             </span>
           </div>
         )}
 
-        {!locationsError && locationOptions.length < 2 && (
+        {!locationsError && selectableLocationCount < 2 && (
           <div className="form-note">
-            Cần tối thiểu 2 địa điểm thực trong Danh mục Địa điểm trước khi tạo
-            lô hàng (không dùng UUID giả).
+            Cần tối thiểu 2 địa điểm đủ điều kiện trong Danh mục Địa điểm. Các
+            điểm TV2 PENDING/chưa sẵn sàng không thể dùng cho lô hàng.
           </div>
         )}
 
@@ -381,12 +398,12 @@ export function ShipmentFormModal({
             <select
               className="field-select"
               value={values.originNodeId}
-              disabled={submitting || locationOptions.length === 0}
+              disabled={submitting || selectableLocationCount === 0}
               onChange={(e) => setField('originNodeId', e.target.value)}
             >
               <option value="">— Chọn điểm đi —</option>
               {locationOptions.map((opt) => (
-                <option key={opt.id} value={opt.id}>
+                <option key={opt.id} value={opt.id} disabled={!opt.isSelectable}>
                   {opt.label}
                 </option>
               ))}
@@ -403,12 +420,12 @@ export function ShipmentFormModal({
             <select
               className="field-select"
               value={values.destinationNodeId}
-              disabled={submitting || locationOptions.length === 0}
+              disabled={submitting || selectableLocationCount === 0}
               onChange={(e) => setField('destinationNodeId', e.target.value)}
             >
               <option value="">— Chọn điểm đến —</option>
               {locationOptions.map((opt) => (
-                <option key={opt.id} value={opt.id}>
+                <option key={opt.id} value={opt.id} disabled={!opt.isSelectable}>
                   {opt.label}
                 </option>
               ))}

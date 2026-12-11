@@ -159,19 +159,19 @@ function WhatIfWorkspace({ target }: { target: Target }) {
             {validated.kind === 'ready' && (
               <div className="f5-status-box" role="status">
                 <strong>{validated.scenario.parameter} {formatWhatIfLevel(validated.level, validated.scenario.unit)}</strong>
-                <span className="cell-secondary">{validated.scenario.unit === 'percent' ? 'Đơn vị phần trăm thay đổi' : 'Đơn vị hệ số nhân số chuyến'}. Giá trị gốc và sau điều chỉnh chờ dữ liệu F12 cùng phạm vi.</span>
+                <span className="cell-secondary">{validated.scenario.unit === 'percent' ? 'Đơn vị phần trăm thay đổi' : 'Đơn vị hệ số nhân số chuyến'}. Giá trị gốc và sau điều chỉnh đang chờ API kịch bản cùng phạm vi.</span>
               </div>
             )}
             <div className="catalog-actions">
               <button type="button" className="btn btn--primary" disabled aria-describedby="what-if-run-status">Chạy kịch bản What-if</button>
               <button type="button" className="btn btn--secondary" disabled={!draft.scenarioId && !draft.level} onClick={() => dispatch({ type: 'reset' })}>Đặt lại cấu hình</button>
             </div>
-            <p id="what-if-run-status" className="cell-secondary">Chưa thể chạy phân tích. Endpoint và contract F12 của NestJS đang chờ bàn giao.</p>
+            <p id="what-if-run-status" className="cell-secondary">Chức năng chạy kịch bản chưa khả dụng. Cấu hình này chỉ dùng để tham khảo và chưa được áp dụng lên kế hoạch.</p>
           </div>
         </SectionCard>
       </div>
 
-      <SectionCard title="Đối chiếu trước và sau" headerRight={<StatusBadge tone="warning">Chờ kết quả F12</StatusBadge>}>
+      <SectionCard title="Đối chiếu trước và sau" headerRight={<StatusBadge tone="warning">Chưa có kết quả</StatusBadge>}>
         {rows.length > 0 ? (
           <div className="table-wrap">
             <table className="data-table">
@@ -219,10 +219,9 @@ export function WhatIfPage() {
   return (
     <div className="page-stack">
       <PageHeader
-        featureCode="F12 · WHAT-IF"
-        title="Phân tích độ nhạy (What-if)"
+        title="Phân tích độ nhạy"
         subtitle="Chọn kế hoạch tham chiếu và xem trước cấu hình thay đổi tham số vận tải."
-        stageLabel="F12 · Chờ API phân tích"
+        stageLabel="Chưa có kết quả phân tích"
         stageTone="warning"
       />
 
@@ -235,7 +234,7 @@ export function WhatIfPage() {
               {dataMode === 'mock' && (
                 <option value={getWhatIfReferenceHash({ planId: BASE_CONTROL_PLAN_ID, source: 'research' })}>BASE CONTROL · Nghiên cứu TV1 (synthetic)</option>
               )}
-              <optgroup label={dataMode === 'api' ? 'NestJS Read API' : 'MockDataService · Synthetic'}>
+              <optgroup label={dataMode === 'api' ? 'Kế hoạch đã lưu' : 'Kế hoạch mô phỏng · synthetic'}>
                 {plans.map((item) => (
                   <option key={item.id} value={getWhatIfReferenceHash({ source: dataMode, planId: item.id })}>
                     Kế hoạch {formatPlanShortId(item.id)} · {PLAN_LIFECYCLE_META[item.status].label}
@@ -250,7 +249,7 @@ export function WhatIfPage() {
           {!currentList && <p role="status" className="cell-secondary">Đang tải danh sách kế hoạch…</p>}
           {currentList?.error && <StateNotice kind="error" title={currentList.error.title} description={currentList.error.message} actionLabel="Tải lại danh sách" onAction={() => retry((value) => value + 1)} />}
           {currentList && !currentList.error && plans.length === 0 && (
-            <p role="status" className="cell-secondary">Nguồn đang chọn chưa có kế hoạch đã lưu ở trạng thái thành công hoặc khả thi.</p>
+            <StateNotice kind="empty" title="Chưa có kế hoạch tham chiếu" description="Chọn một kế hoạch đã lưu có kết quả khả thi; cấu hình What-if vẫn chỉ để tham khảo cho đến khi có chức năng phân tích." />
           )}
         </div>
       </SectionCard>

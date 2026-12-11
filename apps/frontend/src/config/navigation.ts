@@ -13,7 +13,6 @@ export type NavGroup = 'operations' | 'analytics'
 export type NavPage = {
   id: PageId
   name: string
-  featureCode: string
   group: NavGroup
   subtitle: string
   stageLabel: string
@@ -23,74 +22,66 @@ export const NAV_PAGES: readonly NavPage[] = [
   {
     id: 'overview',
     name: 'Tổng quan',
-    featureCode: 'FOUNDATION',
     group: 'operations',
     subtitle:
-      'Theo dõi sức khỏe hệ thống, mức sẵn sàng API và điều phối hành lang Bắc Ninh – Hải Phòng.',
+      'Theo dõi lô hàng và kết nối dịch vụ trên hành lang Bắc Ninh – Hải Phòng.',
     stageLabel: 'Hoạt động',
   },
   {
     id: 'shipments',
     name: 'Lô hàng',
-    featureCode: 'F2',
     group: 'operations',
     subtitle:
       'Quản lý danh sách lô hàng xuất khẩu theo tuần, nhập form hoặc tải workbook Excel (.xlsx).',
-    stageLabel: 'Đã tích hợp F2',
+    stageLabel: 'Đang kết nối',
   },
   {
     id: 'eir',
     name: 'EIR',
-    featureCode: 'F3 · F10',
     group: 'operations',
     subtitle:
       'Số hóa phiếu giao nhận container, đối soát check digit ISO 6346 và xác nhận thủ công.',
-    stageLabel: 'F3 UI · Chờ API',
+    stageLabel: 'EIR',
   },
   {
     id: 'planning',
     name: 'Lập kế hoạch',
-    featureCode: 'F4 · F5 · F8',
     group: 'operations',
     subtitle:
       'Tính hòa vốn nhanh một lô và cấu hình bài toán tối ưu tuần theo chi phí, rủi ro β và phát thải.',
-    stageLabel: 'F4 · F5 UI',
+    stageLabel: 'Lập kế hoạch',
   },
   {
     id: 'results',
     name: 'Kết quả',
-    featureCode: 'F6 · F9',
     group: 'operations',
     subtitle:
-      'Hiển thị bản đồ tuyến, bảng phân bổ lô hàng, lịch trình Gantt sà lan và xác suất lỡ tàu.',
-    stageLabel: 'F6 · Bản đồ & Gantt',
+      'Theo dõi kết quả phân bổ, bản đồ hành lang và lịch trình sà lan.',
+    stageLabel: 'Bản đồ & Gantt',
   },
   {
     id: 'comparison',
-    name: 'So sánh & xanh',
-    featureCode: 'F7 · F11',
+    name: 'So sánh',
     group: 'analytics',
     subtitle:
       'Đối chiếu phương án tối ưu với toàn bộ xe tải, luật kinh nghiệm và đường cong chi phí – CO₂e.',
-    stageLabel: 'F7 · F11',
+    stageLabel: 'So sánh',
   },
   {
     id: 'what-if',
     name: 'What-if',
-    featureCode: 'F12',
     group: 'analytics',
     subtitle:
       'Phân tích độ nhạy theo biến động giá dầu, cước vận tải, phụ phí và tần suất chuyến sà lan.',
-    stageLabel: 'F12 · What-if',
+    stageLabel: 'Phân tích độ nhạy',
   },
   {
     id: 'catalog',
     name: 'Danh mục',
-    featureCode: 'F1',
     group: 'analytics',
     subtitle:
       'Quản lý KCN Bắc Ninh, ICD Quế Võ, cảng Hải Phòng/Lạch Huyện, tuyến vận tải và biểu phí.',
-    stageLabel: 'Đã tích hợp F1',
+    stageLabel: 'Dữ liệu vận tải',
   },
 ] as const
 

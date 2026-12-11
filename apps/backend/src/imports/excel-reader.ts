@@ -180,8 +180,6 @@ export async function readWorkbook(buffer: Buffer): Promise<ImportedRow[]> {
       fail(`Hidden sheet ${sheet} is not accepted.`);
     if (worksheet.columnCount > MAX_COLUMNS)
       fail(`Sheet ${sheet} has too many columns.`);
-    if (worksheet.rowCount > MAX_SHEET_ROWS + 1)
-      fail(`Sheet ${sheet} exceeds 5,000 data rows.`);
     const headers: string[] = [];
     worksheet.getRow(1).eachCell({ includeEmpty: true }, (cell, col) => {
       headers[col - 1] = ((value) =>
@@ -201,6 +199,7 @@ export async function readWorkbook(buffer: Buffer): Promise<ImportedRow[]> {
         `Sheet ${sheet} headers must exactly match: ${expected.join(', ')}.`,
       );
     }
+    let sheetDataRows = 0;
     worksheet.eachRow((row, rowNumber) => {
       if (rowNumber === 1) return;
       const values: Record<string, unknown> = {};
@@ -210,9 +209,14 @@ export async function readWorkbook(buffer: Buffer): Promise<ImportedRow[]> {
         values[expected[col - 1]] = value;
         if (value !== null) nonEmpty = true;
       }
-      if (nonEmpty) output.push({ sheet, row: rowNumber, values });
+      if (nonEmpty) {
+        sheetDataRows++;
+        if (sheetDataRows > MAX_SHEET_ROWS)
+          fail(`Sheet ${sheet} exceeds 5,000 data rows.`);
+        output.push({ sheet, row: rowNumber, values });
+      }
     });
-    total += Math.max(0, worksheet.rowCount - 1);
+    total += sheetDataRows;
   }
   if (total > MAX_TOTAL_ROWS) fail('Workbook exceeds 20,000 data rows.');
   if (output.length === 0) fail('Workbook must contain at least one data row.');

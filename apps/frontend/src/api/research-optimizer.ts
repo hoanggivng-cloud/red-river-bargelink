@@ -2,6 +2,15 @@ import { apiPost } from './client'
 
 export type ResearchObjective = 'cheapest' | 'balanced' | 'green'
 
+export type ResearchF5Assignment = {
+  shipment_id: string
+  option: 'ROAD' | 'MULTIMODAL'
+  trip_id: string | null
+  assignment_cost_vnd: string
+  co2e_kg: string
+  miss_probability: string | null
+}
+
 export type ResearchF5Response = {
   contract_version: string
   input_schema_version: string
@@ -11,7 +20,7 @@ export type ResearchF5Response = {
   pipeline_status: 'COMPLETE' | 'NO_PLAN'
   total_cost_vnd: string | null
   total_kgco2e: string | null
-  assignments: Array<Record<string, unknown>>
+  assignments: ResearchF5Assignment[]
 }
 
 export type ResearchF4Response = {

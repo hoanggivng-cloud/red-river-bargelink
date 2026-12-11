@@ -27,17 +27,16 @@ export function PlanningPage() {
   return (
     <div className="page-stack">
       <PageHeader
-        featureCode="F4 · F5 · F8"
-        title="Lập kế hoạch & tính hòa vốn"
-        subtitle="Tính hòa vốn nhanh một lô giữa xe tải thẳng và sà lan (F4) hoặc cấu hình bài toán tối ưu phân bổ lô hàng tuần (F5)."
+        title="Lập kế hoạch vận tải"
+        subtitle="Tính hòa vốn nhanh hoặc cấu hình phương án vận tải tuần theo chi phí, rủi ro và phát thải."
         stageLabel={
           activeTab === 'f4'
             ? dataMode === 'mock'
-              ? 'F4 · MOCK UI'
-              : 'F4 · Giao diện TV6-04'
+              ? 'Dữ liệu mô phỏng'
+              : 'Hòa vốn'
             : dataMode === 'mock'
-              ? 'F5 · MOCK UI'
-              : 'F5 UI · Chờ POST /plans'
+              ? 'Dữ liệu mô phỏng'
+              : 'Ghi kế hoạch chưa khả dụng'
         }
         stageTone={dataMode === 'mock' ? 'warning' : 'info'}
         actions={
@@ -53,7 +52,7 @@ export function PlanningPage() {
               }
               onClick={() => navigateToHash('#/planning?tab=f4')}
             >
-              F4 · Hòa vốn nhanh
+              Hòa vốn nhanh
             </button>
             <button
               type="button"
@@ -66,7 +65,7 @@ export function PlanningPage() {
               }
               onClick={() => navigateToHash('#/planning?tab=f5')}
             >
-              F5 · Kế hoạch tuần
+              Kế hoạch tuần
             </button>
           </div>
         }
