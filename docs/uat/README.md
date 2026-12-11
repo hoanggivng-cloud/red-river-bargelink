@@ -1,15 +1,21 @@
-# UAT — kế hoạch và trạng thái thực thi
+# UAT — TV4
 
-Danh sách test case có mã và traceability nằm trong phần [UAT của BA-TV4](../ba/BA-TV4.md#uat). TC024–TC037 là các case overlay cho [F3 MVP Contract Baseline v1](../ba/f3-mvp-contract-v1.md); toàn bộ đang `NOT_RUN`. Không suy diễn trạng thái PASS từ việc có test tự động của Backend/OCR.
+[BA-TV4](../ba/BA-TV4.md#uat) giữ TC001–TC037 và ma trận truy vết; các ca vẫn `NOT_RUN`. TC024–TC037 bổ sung F3 theo [baseline MVP](../ba/f3-mvp-contract-v1.md). Test kỹ thuật đã chạy ở các phiên khác không tự chuyển UAT thành PASS.
 
-TV4 sở hữu việc chuẩn bị và nghiệm thu UAT; TV5/TV6/TV3 cung cấp môi trường và bằng chứng theo phần việc. Chỉ đổi trạng thái sau khi có execution result và evidence được ghi vào đúng test case.
+## Mục tiêu nghiệm thu
 
-## Chỉ tiêu mục tiêu
+- P0 chạy được trong demo; khớp tính tay 3 lô/1–2 chuyến; validator không có vi phạm R1–R7.
+- ≤120 lô trong ≤60 giây trọn luồng; OCR ≤5 giây/phiếu; số container đúng ≥95% trên ≥100 phiếu.
+- So sánh trên 30 tuần kịch bản theo thiết kế nhu cầu/mùa/seed; không cam kết trước mức tiết kiệm.
 
-Đây là tiêu chí mục tiêu, chưa phải kết quả PASS:
-- 100% P0 chạy trong demo; khớp tính tay 3 lô, 1–2 chuyến; 0 vi phạm ràng buộc.
-- ≤120 lô giải ≤60 giây; OCR một phiếu ≤5 giây.
-- Số container đúng ≥95% trên ≥100 phiếu; sai ISO 6346 luôn chặn chờ sửa.
-- So sánh trên 30 tuần kịch bản: 3 mức demand × 2 mùa × 5 seed, không cam kết trước mức tiết kiệm.
+Đây là mục tiêu, chưa phải kết quả đạt. Hybrid đã có báo cáo offline nhưng một phần bị admission từ chối; không đồng nghĩa đã hoàn thành đánh giá F7 hoặc UAT 30 tuần.
 
-TV4 lập test case/acceptance evidence; TV1 đo solver, TV3 đo OCR, TV2 nguồn dữ liệu, TV5 API và TV6 UI. Foundation chỉ có các kiểm tra trong [verification](../verification.md).
+Kiểm F4 theo đơn vị phí, loại container, phí cố định và số chuyến; có trường hợp biên tiết kiệm không dương/F=0/lô trộn. Kiểm F5 không đòi F4 hoặc n* trước giải và vẫn tôn trọng cut-off/β/sức chở/mode. Đây là tiêu chí cần chạy, không phải kết quả test mới.
+
+## Cách ghi kết quả
+
+Ghi build/commit, môi trường, dữ liệu và nhãn nguồn, người chạy, ngày chạy, actual result và evidence trước khi đổi PASS/FAIL/BLOCKED. Test bị skip/chưa chạy không ghi PASS; demo BASE không thay kiểm thử input vận hành.
+
+TV4 điều phối nghiệm thu; TV1 cung cấp bằng chứng solver, TV2 nguồn dữ liệu, TV3 OCR, TV5 API/DB và TV6 UI. Các ca cũ còn ở mức F; cần tách dữ liệu/ca cụ thể cho từng FR và NFR. Không giấu khoảng trống UC F10.
+
+Xem [báo cáo BA](../ba/BA-REVIEW-REPORT.md), [kiểm thử kỹ thuật](../../tests/README.md) và [bằng chứng browser demo](../evidence/optimizer-live-browser/README.md).
