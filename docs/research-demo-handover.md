@@ -27,6 +27,7 @@ Các template là `.env.example` ở repo root, `apps/backend/.env.example`, `ap
 
 - Root `.env` dùng Compose. `POSTGRES_PASSWORD=change_me` chỉ là placeholder local; đổi trước khi chia sẻ hoặc dùng chung máy. Không commit `.env`.
 - `apps/backend/.env` dùng khi chạy NestJS từ host, gồm `DATABASE_URL`, `FRONTEND_ORIGIN`, `OPTIMIZER_URL` và `OCR_URL`. Nếu đổi mật khẩu root, cập nhật URL DB này cho trùng.
+- Compose chạy Backend ở `NODE_ENV=development` để dùng HTTP nội bộ tới Optimizer/OCR trong demo local. Cấu hình production vẫn phải dùng HTTPS cho các kết nối service theo kiểm tra của Backend.
 - `apps/frontend/.env` đặt `VITE_API_BASE_URL=http://127.0.0.1:3000/api/v1`. Biến `VITE_*` được nhúng lúc chạy/build frontend; khởi động lại Vite sau khi đổi.
 - Dùng URL trình duyệt **`http://127.0.0.1:5173`**. CORS so khớp origin chính xác; `http://localhost:5173` là origin khác.
 - Các gate `OPTIMIZER_RESEARCH_DEMO_ENABLED`, `EIR_UPLOAD_ENABLED`, `EIR_REVIEW_MUTATIONS_ENABLED` mặc định `false`. Đừng bật optimizer hoặc quyền ghi để làm cho một bước demo trông như thành công. `EIR_BROWSER_READ_ENABLED` là cờ đọc hiện có, mặc định `false`; chỉ dùng cấu hình đọc riêng đã duyệt nếu snapshot demo yêu cầu.
