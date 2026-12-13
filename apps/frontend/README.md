@@ -8,9 +8,10 @@ React, TypeScript, Vite và Leaflet cho giao diện điều phối Red River Bar
 |---|---|
 | Danh mục/lô/Excel | Đã có client NestJS và giao diện |
 | Kế hoạch/kết quả | Đọc kế hoạch, phân bổ; có bảng/bản đồ/Gantt; chưa có API tạo kế hoạch vận hành |
-| Demo F4/F5 | Panel nghiên cứu riêng gọi NestJS, tắt mặc định; fixture F4 và BASE F5, không lưu kế hoạch |
-| EIR và P1 | Có giao diện/fixture; workflow EIR local Backend chưa phải API browser-ready; what-if chưa chạy |
-| F7 | API mode báo chưa tích hợp; fixture không phải kết quả baseline mới được tính |
+| F4/F5 HTTP | Panel research BASE riêng gọi NestJS, tắt mặc định; F4 fixture, F5 chỉ BASE đã ghim, không lưu kế hoạch |
+| EIR browser read | Có thể đọc hồ sơ synthetic qua NestJS khi read gate riêng được bật; upload/review/confirm browser vẫn disabled |
+| F5/F6/F7/F12/F13 Hybrid | Explorer, phân bổ, so sánh, F12 scenario A/B và báo cáo dùng evidence offline đã ghim trong frontend; không gọi Hybrid HTTP solver |
+| F12 What-if thật | Các factor/level giữ giao diện tham khảo; nút chạy luôn disabled khi chưa có solver contract được duyệt |
 
 Mock/fixture phục vụ kiểm tra giao diện. Khi API lỗi, không dùng mock để trình bày như kết quả thật. Một số thông báo trong panel F4/EIR cũ còn lỗi thời về sự tồn tại của Python/controller; xem [hiện trạng BA](../../docs/ba/BA-TV4.md#implementation-status).
 
@@ -38,3 +39,5 @@ npm run test:p0
 Các script `test:f6`…`test:f13`, `test:read-api`, `test:tv2-live-component`, `test:optimizer-live` có trong `package.json`; đọc tiền điều kiện trước khi chạy. Tên test không chứng minh chức năng đã hoàn thành.
 
 Xem [demo optimizer](../../docs/optimizer-research-demo.md), [bằng chứng browser theo phiên](../../docs/evidence/optimizer-live-browser/README.md), [BA](../../docs/ba/BA-TV4.md) và [UAT](../../docs/uat/README.md).
+
+Hướng dẫn bàn giao demo research, setup macOS/Windows, phân loại dữ liệu và runbook: [Research Demo Handover](../../docs/research-demo-handover.md). Checkout mới không có snapshot DB integration hoặc domain seed; các số liệu Backend trong báo cáo nghiệm thu không mặc định xuất hiện sau clone.

@@ -40,7 +40,13 @@ test('renders persisted synthetic OCR data returned by the live NestJS API', {
     assert.ok(markup.includes('ICD001_GATE'))
     assert.ok(markup.includes('2026-10-12T01:35:00Z'))
     const initialView = renderToStaticMarkup(React.createElement(LiveEirHistory))
-    assert.match(initialView, /<fieldset disabled="">/)
+    const controlsFieldset = initialView.match(/<fieldset\b[^>]*>/)?.[0]
+    assert.ok(controlsFieldset, 'The EIR controls must be grouped in a fieldset.')
+    assert.match(
+      controlsFieldset,
+      /\sdisabled(?:=""|(?=\s|>))/,
+      'The EIR mutation fieldset must be disabled regardless of CSS classes or attribute order.',
+    )
     assert.match(initialView, /Đang tải hồ sơ EIR/)
   } finally {
     await vite.close()

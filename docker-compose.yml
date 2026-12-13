@@ -5,7 +5,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-bargelink}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
       POSTGRES_DB: ${POSTGRES_DB:-bargelink}
-    ports: ["${POSTGRES_PORT:-5433}:5432"]
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5433}:5432"]
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./infra/db/init:/docker-entrypoint-initdb.d:ro
@@ -14,7 +14,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-    networks: [internal, public]
+    networks: [internal, db_host]
   optimizer:
     build: ./services/optimizer
     networks: [internal]
@@ -24,9 +24,10 @@ services:
   backend:
     build: ./apps/backend
     environment:
+      NODE_ENV: development
       PORT: 3000
       DATABASE_URL: postgresql://${POSTGRES_USER:-bargelink}:${POSTGRES_PASSWORD:-change_me}@db:5432/${POSTGRES_DB:-bargelink}
-      FRONTEND_ORIGIN: http://localhost:${FRONTEND_PORT:-5173}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://127.0.0.1:5173}
       OPTIMIZER_URL: ${OPTIMIZER_URL:-http://optimizer:8000}
       OCR_URL: ${OCR_URL:-http://ocr:8000}
       OPTIMIZER_TIMEOUT_MS: ${OPTIMIZER_TIMEOUT_MS:-3000}
@@ -35,18 +36,20 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    ports: ["${BACKEND_PORT:-3000}:3000"]
+    ports: ["127.0.0.1:${BACKEND_PORT:-3000}:3000"]
     networks: [internal, public]
   frontend:
     build:
       context: ./apps/frontend
       args:
-        VITE_API_BASE_URL: http://localhost:${BACKEND_PORT:-3000}/api/v1
-    ports: ["${FRONTEND_PORT:-5173}:80"]
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://127.0.0.1:3000/api/v1}
+    ports: ["127.0.0.1:${FRONTEND_PORT:-5173}:80"]
     networks: [public]
 volumes:
   postgres_data:
 networks:
   internal:
     internal: true
+  db_host:
+    driver: bridge
   public:

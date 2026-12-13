@@ -13,19 +13,19 @@ Kế hoạch cân đối chi phí cửa-đến-cửa, nguy cơ không kịp cut-
 
 Chỉ xét container khô 20/40 ft, chiều xuất khẩu và kịch bản mùa khô/mùa lũ. Không gồm GPS/IoT trực tiếp, hàng lạnh/rời, đường sắt, ePort hoặc tự huấn luyện OCR. F1–F7 là P0; F8–F13 là P1 sau P0; F14 tùy chọn, F15 ngoài phạm vi. Đặc tả đầy đủ ở [BA](docs/ba/BA-TV4.md).
 
-## Hiện trạng
+## Hiện trạng đã nghiệm thu cho demo nghiên cứu
 
-Đối chiếu mã nguồn tại `60902e9`, ngày 11/12/2026; có code hoặc test không đồng nghĩa đã nghiệm thu.
+Mã được nghiệm thu: `8aff8e7ae980ca1f0dede62c44ed6d74b21b7d03` (12/12/2026). Đây là trạng thái demo nghiên cứu đã kiểm tra HTTP và Chrome; không phải xác nhận production-ready. Phạm vi và cách dựng môi trường có trong [handover và runbook](docs/research-demo-handover.md).
 
-| Phần | Đã có | Giới hạn |
+| Phần | Trạng thái demo | Giới hạn chính |
 |---|---|---|
-| Backend/Frontend | CRUD danh mục/lô, import Excel, đọc kế hoạch và phân bổ | Chưa có `POST /api/v1/plans` cho workflow tạo kế hoạch vận hành |
-| F4/F5 | Python core/API, NestJS adapters và panel demo local; F5 v2 có ba mode | F4 demo dùng fixture; F5 HTTP chỉ nhận BASE đã ghim hash; demo không lưu kế hoạch |
-| OCR/EIR | Python extract/validate/travel-times; workflow NestJS local lưu và confirm/reject | Chưa là workflow browser/production hoàn chỉnh; dữ liệu đánh giá là synthetic |
-| F7/P1 | Có yêu cầu, UI và một số phần tính toán | Chưa có F7 baseline/API đầy đủ trên main; what-if chưa chạy; chưa nghiệm thu toàn bộ P0/P1 |
-| Dữ liệu | Nguồn nghiên cứu, provenance, Source Lock và Hybrid | Chưa logistics-ready; Hybrid chưa được API F5 tiếp nhận |
+| F1–F3 | Danh mục/lô và EIR đọc được khi có dữ liệu; EIR trên browser chỉ đọc | Nút TV2 còn `PENDING`; upload/xác nhận/từ chối browser bị khóa |
+| F4–F5 | Có BASE CONTROL research adapter bị tắt mặc định; Hybrid Explorer dùng gói offline | Không chạy Hybrid solver HTTP, không lưu kế hoạch; các gate HTTP đang tắt |
+| F6–F7 | Phân bổ Hybrid đã ghim evidence và đối chiếu ba mode | Dữ liệu nghiên cứu bán giả lập; không có Gantt đã xác minh |
+| F8–F11 | Giao diện/phần xử lý hiện có tùy nguồn dữ liệu | Không hàm ý đủ API hay dữ liệu vận hành cho mọi luồng |
+| F12–F13 | So sánh hai scenario evidence offline; xuất Excel và bản in A4/PDF | Không phải What-if mới, nhân quả hay kế hoạch vận hành |
 
-Đã có [bằng chứng HTTP](services/optimizer/TV1_LIVE_INTEGRATION.md) và [browser demo](docs/evidence/optimizer-live-browser/README.md) trên dữ liệu nghiên cứu. Đây là kết quả theo phạm vi được ghi trong từng báo cáo, không phải UAT toàn hệ thống.
+F6/F7/F12/F13 được kiểm tra với evidence đóng gói trong repo. Các số liệu Backend đã thấy trong lần nghiệm thu yêu cầu snapshot DB integration riêng; không được seed tự động từ checkout mới.
 
 ## Kiến trúc
 
@@ -41,30 +41,16 @@ Frontend chỉ gọi NestJS. Python không truy cập DB; FastAPI chỉ là adap
 
 ## Bắt đầu
 
-Node theo [.nvmrc](.nvmrc), npm, Python 3.11 cho optimizer, Docker cho PostgreSQL/PostGIS. Mỗi app có lockfile riêng.
-
-Chạy stack phát triển bằng PowerShell từ repo root; chỉ copy `.env` khi chưa có để giữ cấu hình hiện tại:
-
-```powershell
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-docker compose up -d db
-Push-Location apps/backend
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-npm ci
-npx prisma migrate deploy
-Pop-Location
-docker compose up --build -d
-Invoke-RestMethod http://localhost:3000/api/v1/health
-```
-
-Migration áp dụng các file đã có; container không tự migrate. Compose mặc định không bật demo optimizer hoặc workflow EIR local. Health dependency `up` không chứng minh tính năng nghiệp vụ đã chạy.
+Node theo [.nvmrc](.nvmrc), Python 3.11 cho optimizer/OCR và Docker Compose v2 cho PostgreSQL/PostGIS. Mỗi app Python/Node có dependencies riêng. Xem hướng dẫn cho macOS và Windows trong [handover](docs/research-demo-handover.md). Hướng dẫn chưa được chạy trên checkout sạch, nên không khẳng định demo Backend có dữ liệu ngay sau clone.
 
 | Thành phần | Địa chỉ mặc định |
 |---|---|
-| Frontend | `http://localhost:5173` |
-| API / Swagger | `http://localhost:3000/api/v1` / `http://localhost:3000/api/docs` |
-| PostgreSQL host | `localhost:5433` |
+| Frontend | `http://127.0.0.1:5173` |
+| API / Swagger | `http://127.0.0.1:3000/api/v1` / `http://127.0.0.1:3000/api/docs` |
+| PostgreSQL host | `127.0.0.1:5433` |
 | Python services | Không publish trong Compose; local dev dùng loopback |
+
+Origin là so khớp chính xác: `localhost` và `127.0.0.1` không tương đương với CORS. Dùng nhất quán origin `http://127.0.0.1:5173` theo `.env.example`.
 
 ## Dữ liệu nghiên cứu
 
