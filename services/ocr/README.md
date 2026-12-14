@@ -50,3 +50,5 @@ Model có thể được tải lần đầu; thiếu engine thì ảnh/scan tr�
 - `tools/synth_eir/`: sinh phiếu có seed; `eval/`: đánh giá và benchmark; `scripts/`, `demo/`: harness/demo. Đọc hướng dẫn từng công cụ trước khi sinh file.
 
 Các báo cáo tiến độ cũ không thay trạng thái tích hợp hiện tại; kiểm riêng code, dữ liệu, kiểm thử và phê duyệt.
+
+Luồng EIR local-demo và giới hạn audit/storage: xem [hướng dẫn an toàn](../../docs/api/eir-local-demo-safety-v1.md). Local-demo bắt buộc dùng kho synthetic cô lập và không thay thế xác thực F14.

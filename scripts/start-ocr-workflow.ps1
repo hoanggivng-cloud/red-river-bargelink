@@ -1,6 +1,6 @@
 # Starts the full Red River BargeLink End-to-End OCR stack locally on loopback:
 #   1) Python FastAPI + PaddleOCR (ONNX Runtime) on http://127.0.0.1:8002
-#   2) NestJS Backend (with loopback local EIR workflow + JSON store fallback) on http://127.0.0.1:3000
+#   2) NestJS Backend (with loopback local EIR workflow + isolated synthetic JSON store) on http://127.0.0.1:3000
 #   3) React + Vite Frontend on http://127.0.0.1:5173/#/eir
 
 $ErrorActionPreference = "Stop"
@@ -8,7 +8,7 @@ $RepoRoot = Split-Path -Parent $PSScriptRoot
 $OcrDir = Join-Path $RepoRoot "services\ocr"
 $BackendDir = Join-Path $RepoRoot "apps\backend"
 $FrontendDir = Join-Path $RepoRoot "apps\frontend"
-$StorePath = Join-Path $RepoRoot ".cache\eir-local-store.json"
+$StorePath = Join-Path $RepoRoot ".cache\eir-local-demo\eir-store.json"
 
 Write-Host "==> [1/3] Starting Python OCR service on http://127.0.0.1:8002 ..." -ForegroundColor Cyan
 Start-Process powershell -ArgumentList @(
