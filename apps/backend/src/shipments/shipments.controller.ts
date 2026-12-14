@@ -22,6 +22,7 @@ import {
   ApiParam,
   ApiTags,
 } from '@nestjs/swagger';
+import { CatalogWrite } from '../common/catalog-write.guard';
 import { CreateShipmentDto } from './dto/create-shipment.dto';
 import { ListShipmentsQueryDto } from './dto/list-shipments-query.dto';
 import {
@@ -54,6 +55,7 @@ export class ShipmentsController {
     return this.shipments.findOne(id);
   }
 
+  @CatalogWrite()
   @Post()
   @ApiOperation({ summary: 'Create an export shipment' })
   @ApiCreatedResponse({ type: ShipmentResponseDto })
@@ -68,6 +70,7 @@ export class ShipmentsController {
     return this.shipments.create(input);
   }
 
+  @CatalogWrite()
   @Patch(':id')
   @ApiOperation({ summary: 'Partially update an export shipment' })
   @ApiParam({ name: 'id', format: 'uuid' })
@@ -86,6 +89,7 @@ export class ShipmentsController {
     return this.shipments.update(id, input);
   }
 
+  @CatalogWrite()
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete an unreferenced shipment' })

@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { validateEnvironment } from './config/environment';
 import { HealthModule } from './health/health.module';
+import { CapabilitiesModule } from './capabilities/capabilities.module';
 import { HttpExceptionFilter } from './common/http-exception.filter';
 import { LoggingInterceptor } from './common/logging.interceptor';
 import { PlansModule } from './plans/plans.module';
@@ -22,6 +23,7 @@ import { ResearchOptimizerModule } from './research-optimizer/research-optimizer
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnvironment }),
     HealthModule,
+    CapabilitiesModule,
     PlansModule,
     LocationsModule,
     RoutesModule,

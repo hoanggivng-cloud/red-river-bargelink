@@ -1,0 +1,56 @@
+import { Controller, Get } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { catalogWritesEnabled } from '../common/catalog-write.guard';
+
+export interface ServerCapabilities {
+  /** No user authentication exists yet (F14); capabilities are server flags only. */
+  authentication: 'none';
+  /** POST/PATCH/DELETE on locations, routes, tariffs, shipments and non-dryRun Excel import. */
+  catalogWrites: boolean;
+  /** Excel dryRun validation never writes and is always available. */
+  importValidation: true;
+  /** No public plan-creation endpoint exists (PlansController is read-only). */
+  planCreate: false;
+  /** F8 allocation locks have no API. */
+  allocationLocks: false;
+  /** EIR upload/confirm/reject require a local workflow token the browser never holds. */
+  eirBrowserMutations: false;
+  /** Read-only synthetic EIR research documents. */
+  eirResearchRead: boolean;
+  /** Research-only F4/F5 optimizer execution through NestJS. */
+  optimizerResearchDemo: boolean;
+}
+
+const DEV_OR_TEST = new Set(['development', 'test']);
+
+@ApiTags('capabilities')
+@Controller('capabilities')
+export class CapabilitiesController {
+  constructor(private readonly config: ConfigService) {}
+
+  @Get()
+  @ApiOperation({
+    summary:
+      'Server-side feature switches the browser may rely on to enable or disable actions. Not authorization.',
+  })
+  @ApiOkResponse({ description: 'Current capability flags.' })
+  get(): ServerCapabilities {
+    const devOrTest = DEV_OR_TEST.has(this.config.get<string>('NODE_ENV', ''));
+    return {
+      authentication: 'none',
+      catalogWrites: catalogWritesEnabled(this.config),
+      importValidation: true,
+      planCreate: false,
+      allocationLocks: false,
+      eirBrowserMutations: false,
+      eirResearchRead:
+        devOrTest &&
+        this.config.get<boolean>('EIR_BROWSER_READ_ENABLED', false) === true,
+      optimizerResearchDemo:
+        devOrTest &&
+        this.config.get<boolean>('OPTIMIZER_RESEARCH_DEMO_ENABLED', false) ===
+          true,
+    };
+  }
+}

@@ -41,6 +41,7 @@ import { PaginationBar } from '../ui/PaginationBar'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
 import { ProvenanceBlock } from './ProvenanceBlock'
+import { useCatalogWriteAccess } from '../../context/useCatalogWriteAccess'
 import { TariffFormModal } from './TariffFormModal'
 
 type TariffsTabProps = {
@@ -57,6 +58,7 @@ const DEFAULT_META: PaginationMeta = {
 
 export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
   const { dataService, dataMode, mockSimulation } = useDataMode()
+  const writeAccess = useCatalogWriteAccess()
   const [page, setPage] = useState(1)
   const [limit, setLimit] = useState(20)
   const [searchInput, setSearchInput] = useState('')
@@ -386,6 +388,8 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
             <span>Làm mới</span>
           </button>
           <button
+            disabled={!writeAccess.canWrite}
+            title={writeAccess.reason ?? undefined}
             type="button"
             className="btn btn--primary btn--sm"
             onClick={() => {
@@ -441,9 +445,11 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
           description={
             hasFilters
               ? 'Thử điều chỉnh từ khóa, loại phí, cơ sở tính hoặc thời điểm hiệu lực.'
-              : 'Khai báo mức phí, đơn vị tính, thời hạn hiệu lực và nguồn chứng từ.'
+              : writeAccess.canWrite
+                ? 'Khai báo mức phí, đơn vị tính, thời hạn hiệu lực và nguồn chứng từ.'
+                : 'Chưa có biểu phí vận hành được duyệt. Biểu phí nghiên cứu TV2 vẫn chờ xác minh nguồn và không được dùng cho tính toán vận hành.'
           }
-          actionLabel={hasFilters ? 'Xóa bộ lọc' : 'Thêm biểu phí'}
+          actionLabel={hasFilters ? 'Xóa bộ lọc' : writeAccess.canWrite ? 'Thêm biểu phí' : undefined}
           onAction={
             hasFilters
               ? resetFilters
@@ -531,7 +537,8 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                           <button
                             type="button"
                             className="icon-btn"
-                            title="Chỉnh sửa"
+                            disabled={!writeAccess.canWrite}
+                            title={writeAccess.reason ?? 'Chỉnh sửa'}
                             aria-label={`Chỉnh sửa ${tariff.code}`}
                             onClick={() => {
                               setEditingItem(tariff)
@@ -543,7 +550,8 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                           <button
                             type="button"
                             className="icon-btn icon-btn--danger"
-                            title="Xóa"
+                            disabled={!writeAccess.canWrite}
+                            title={writeAccess.reason ?? 'Xóa'}
                             aria-label={`Xóa ${tariff.code}`}
                             onClick={() => {
                               setDeleteError(null)
@@ -583,6 +591,8 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
           detailItem && (
             <div className="dialog-actions">
               <button
+                disabled={!writeAccess.canWrite}
+                title={writeAccess.reason ?? undefined}
                 type="button"
                 className="btn btn--secondary"
                 onClick={() => {
