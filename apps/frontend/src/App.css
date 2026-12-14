@@ -2023,6 +2023,23 @@ a.overview-attention-item:hover {
   overflow-wrap: anywhere;
 }
 
+.route-line .route-pair__arrow {
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+.data-table .cell-break {
+  overflow-wrap: anywhere;
+}
+
+.data-table .cell-ref {
+  min-width: 130px;
+}
+
+.data-table .cell-route {
+  min-width: 190px;
+}
+
 .route-pair__arrow {
   color: var(--accent-teal);
   flex-shrink: 0;
@@ -2056,6 +2073,74 @@ a.overview-attention-item:hover {
 .icon-btn:hover:not(:disabled) {
   background: var(--bg-subtle);
   color: var(--navy-900);
+}
+
+/* Tooltip on hover and keyboard focus (native title is too slow and skips focus). */
+.icon-btn[data-tip] {
+  position: relative;
+}
+
+/* Taller tap area (44px) without changing the 32px look. */
+.icon-btn[data-tip]::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.icon-btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--navy-900);
+  color: #ffffff;
+  font-size: 0.74rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  z-index: 20;
+}
+
+.icon-btn[data-tip]:hover::after,
+.icon-btn[data-tip]:focus-visible::after {
+  opacity: 1;
+}
+
+/* Actions column is left-aligned like the other columns. */
+.data-table .col-actions {
+  text-align: left;
+}
+
+/* Pull buttons left by their inner padding so the first icon lines up with the header text. */
+.data-table .row-actions {
+  justify-content: flex-start;
+  margin-left: -8px;
+}
+
+.catalog-panel .data-table .row-actions {
+  margin-left: -14px;
+}
+
+/* Catalog tables have room for full 44px action buttons. */
+.catalog-panel .data-table td {
+  vertical-align: middle;
+}
+
+.catalog-panel .row-actions {
+  gap: 2px;
+}
+
+.catalog-panel .icon-btn {
+  width: 44px;
+  height: 44px;
+}
+
+.catalog-panel .icon-btn[data-tip]::before {
+  inset: 0;
 }
 
 .icon-btn--danger:hover:not(:disabled) {
@@ -6165,4 +6250,254 @@ a.overview-attention-item:hover {
 @media (max-width: 600px) {
   .eir-workspace .card__right { min-width: 0; max-width: 100%; }
   .eir-workspace .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
+/* ===== Overview: 3-step start guide ===== */
+.overview-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.overview-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 12px);
+}
+
+.overview-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.overview-step__title {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.overview-step__what {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  flex: 1;
+}
+
+.overview-step__status {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--navy-900);
+}
+
+.overview-step .btn {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .overview-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Overview: KPI cards ===== */
+.overview-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.overview-stat {
+  --stat-color: var(--accent-teal);
+  --stat-soft: var(--accent-teal-soft);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px 18px 24px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 12px);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.overview-stat::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--stat-color);
+}
+
+.overview-stat:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.overview-stat--cyan {
+  --stat-color: var(--accent-cyan);
+  --stat-soft: var(--accent-cyan-soft);
+}
+
+.overview-stat--green {
+  --stat-color: var(--accent-green);
+  --stat-soft: var(--accent-green-soft);
+}
+
+.overview-stat--amber {
+  --stat-color: var(--accent-amber);
+  --stat-soft: var(--accent-amber-soft);
+}
+
+.overview-stat--navy {
+  --stat-color: var(--navy-700);
+  --stat-soft: var(--bg-muted);
+}
+
+.overview-stat dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.overview-stat__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--stat-soft);
+  color: var(--stat-color);
+}
+
+.overview-stat dd {
+  margin: 0;
+}
+
+.overview-stat__value {
+  margin-top: 6px !important;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.overview-stat__hint {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.overview-stat__hint--alert {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .overview-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== Overview: latest plan ===== */
+.overview-plan,
+.overview-plan-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.overview-plan__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.overview-plan__facts {
+  margin: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.overview-plan__facts dt {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.overview-plan__facts dd {
+  margin: 2px 0 0;
+  color: var(--navy-900);
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* "Việc cần làm" spans the full width, so its items sit side by side. */
+.overview-attention-list--row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 800px) {
+  .overview-plan__facts,
+  .overview-attention-list--row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== Tables: date over time ===== */
+.cell-datetime {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.cell-datetime__date {
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.cell-datetime__time {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
 }

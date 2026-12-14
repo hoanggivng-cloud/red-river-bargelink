@@ -44,7 +44,7 @@ function renderRoute(App, hash) {
 test('P0 direct routes resolve through the App shell and lazy pages', async () => {
   const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
   for (const [hash, expected] of [
-    ['#/overview', /Tổng quan điều phối vận tải/],
+    ['#/overview', /page-header__title">Tổng quan<\/h1>/],
     ['#/shipments', /Quản lý lô hàng/],
     ['#/eir?tab=digitize', /Số hóa và đối soát EIR/],
     ['#/eir', /Lịch sử EIR/],
@@ -53,7 +53,7 @@ test('P0 direct routes resolve through the App shell and lazy pages', async () =
     ['#/results', /Kết quả vận chuyển/],
     ['#/comparison', /So sánh phương án/],
     ['#/what-if', /So sánh kịch bản nghiên cứu/],
-    ['#/catalog', /Danh mục và dữ liệu nguồn/],
+    ['#/catalog', /page-header__title">Danh mục<\/h1>/],
     ['#/system-status', /Trạng thái hệ thống/],
   ]) {
     const markup = await renderRoute(App, hash)

@@ -93,5 +93,5 @@ test('App renders LoginPage for #/login and renders Account Menu in AppShell', a
   window.location.hash = '#/overview'
   const overviewHtml = await renderStream(createElement(App))
   assert.match(overviewHtml, /Menu tài khoản/)
-  assert.match(overviewHtml, /Tổng quan điều phối vận tải/)
+  assert.match(overviewHtml, /page-header__title">Tổng quan<\/h1>/)
 })

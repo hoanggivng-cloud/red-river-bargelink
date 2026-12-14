@@ -22,15 +22,14 @@ import {
   FeedbackBanner,
   type FeedbackMessage,
 } from '../components/ui/FeedbackBanner'
-import { KpiCard } from '../components/ui/KpiCard'
 import { ModalDialog } from '../components/ui/ModalDialog'
 import { PageHeader } from '../components/ui/PageHeader'
 import { PaginationBar } from '../components/ui/PaginationBar'
 import { SectionCard } from '../components/ui/SectionCard'
+import { CopyErrorButton } from '../components/ui/CopyErrorButton'
 import { StateNotice } from '../components/ui/StateNotice'
-import { StatusBadge } from '../components/ui/StatusBadge'
+import { StatusBadge, type BadgeTone } from '../components/ui/StatusBadge'
 import {
-  DATA_LABEL_META,
   DATA_LABELS,
   NODE_TYPE_LABELS,
   type DataLabel,
@@ -51,6 +50,45 @@ const DEFAULT_META: PaginationMeta = {
   total: 0,
   totalPages: 0,
 }
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+// shortcut: status is derived from cut-off time only; switch to the plan's real status once the API returns it.
+function cutoffStatus(
+  cutoffAt: string,
+  now = Date.now(),
+): { label: string; tone: BadgeTone } {
+  const left = new Date(cutoffAt).getTime() - now
+  if (left < 0) return { label: 'Đã qua hạn', tone: 'neutral' }
+  if (left <= 2 * DAY_MS) return { label: 'Sắp tới hạn', tone: 'warning' }
+  return { label: 'Còn hạn', tone: 'success' }
+}
+
+// Table shows date "23/11" over time "07:00" (Vietnam time); the year is in the detail drawer.
+const tableDateParts = new Intl.DateTimeFormat('vi-VN', {
+  timeZone: 'Asia/Ho_Chi_Minh',
+  day: '2-digit',
+  month: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+})
+
+function TableDateTime({ iso }: { iso: string }) {
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return <span className="text-muted">—</span>
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    tableDateParts.formatToParts(date).find((p) => p.type === type)?.value ?? ''
+  return (
+    <time className="cell-datetime" dateTime={iso}>
+      <span className="cell-datetime__date">{part('day')}/{part('month')}</span>
+      <span className="cell-datetime__time">{part('hour')}:{part('minute')}</span>
+    </time>
+  )
+}
+
+// "Cảng TC-HICT Lạch Huyện (Cổng container)" -> "Cảng TC-HICT Lạch Huyện"
+const shortNodeName = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, '')
 
 export function ShipmentsPage() {
   const { dataMode, mockVersion } = useDataMode()
@@ -269,7 +307,7 @@ function ShipmentsWorkspace() {
     <div className="page-stack">
       <PageHeader
         title="Quản lý lô hàng"
-        subtitle="Nhập và quản lý lô hàng container 20/40 ft theo từng KCN Bắc Ninh, quy đổi TEU và import từ Excel."
+        subtitle="Các lô container cần chở từ KCN ra cảng trong tuần."
         stageLabel={
           dataMode === 'mock' ? 'Dữ liệu mô phỏng' : 'Dữ liệu Backend'
         }
@@ -281,7 +319,7 @@ function ShipmentsWorkspace() {
               className="btn btn--secondary"
               onClick={() => setImportOpen(true)}
             >
-              Import Excel (.xlsx)
+              Nhập từ Excel
             </button>
             <button
               disabled={!writeAccess.canWrite}
@@ -307,48 +345,12 @@ function ShipmentsWorkspace() {
         onDismiss={() => setFeedback(null)}
       />
 
-      <div className="kpi-grid">
-        <KpiCard
-          label="Tổng số lô theo bộ lọc"
-          value={loading || loadError ? '—' : meta.total}
-          unit="lô"
-          accent="navy"
-          hint={dataMode === 'mock' ? 'Dữ liệu mô phỏng (synthetic)' : 'Danh sách đã lưu'}
-        />
-        <KpiCard
-          label="Lô trên trang hiện tại"
-          value={loading || loadError ? '—' : items.length}
-          unit="lô"
-          accent="teal"
-          hint={`Trang ${meta.page} / ${Math.max(1, meta.totalPages)}`}
-        />
-        <KpiCard
-          label="Số container trên trang"
-          value={loading || loadError ? '—' : pageContainerTotal}
-          unit="container"
-          accent="cyan"
-          hint="Tổng container theo trang đang xem"
-        />
-        <KpiCard
-          label="Quy đổi TEU trên trang"
-          value={loading || loadError ? '—' : pageTeuTotal}
-          unit="TEU"
-          accent="amber"
-          hint="20 ft = 1 TEU · 40 ft = 2 TEU"
-        />
-      </div>
-
       <SectionCard
         title="Danh sách lô hàng"
-        description={dataMode === 'mock' ? 'Dữ liệu mô phỏng · synthetic · thời gian UTC+7.' : 'Danh sách đã lưu; thời gian hiển thị UTC+7.'}
-        headerRight={
-          dataMode === 'mock' ? (
-            <StatusBadge tone="warning" dot>
-              Dữ liệu mô phỏng · synthetic
-            </StatusBadge>
-          ) : (
-            <StatusBadge tone="info">Dữ liệu từ Backend</StatusBadge>
-          )
+        description={
+          loading || loadError
+            ? 'Giờ hiển thị theo giờ Việt Nam (UTC+7).'
+            : `${meta.total} lô · trang này ${pageContainerTotal} container, ${pageTeuTotal} TEU · giờ Việt Nam (UTC+7).`
         }
       >
         <div className="catalog-toolbar">
@@ -450,17 +452,17 @@ function ShipmentsWorkspace() {
           {!loading && loadError && (
             <StateNotice
               kind="error"
-              title={loadError.title}
+              title={loadError.isOffline ? 'Không tải được dữ liệu' : loadError.title}
               description={
                 loadError.isOffline
-                  ? `${loadError.message} Bạn vẫn có thể kiểm tra cấu trúc form/import hoặc bấm Thử lại khi Backend sẵn sàng.`
+                  ? 'Không kết nối được máy chủ. Kiểm tra kết nối rồi bấm Thử lại.'
                   : loadError.message
               }
               actionLabel="Thử lại"
               onAction={triggerReload}
               meta={
                 loadError.details.length > 0 ? (
-                  <span>{loadError.details.join(' · ')}</span>
+                  <CopyErrorButton details={loadError.details} />
                 ) : undefined
               }
             />
@@ -472,13 +474,13 @@ function ShipmentsWorkspace() {
               title={
                 hasFilters
                   ? 'Không tìm thấy lô hàng khớp bộ lọc'
-                  : 'Chưa có lô hàng nào trong cơ sở dữ liệu'
+                  : 'Chưa có lô hàng nào'
               }
               description={
                 hasFilters
                   ? 'Thử điều chỉnh từ khóa, điểm đi/đến hoặc nhãn dữ liệu.'
                   : writeAccess.canWrite
-                    ? 'Nhấn "Thêm lô hàng" hoặc dùng "Import Excel (.xlsx)"; bước kiểm tra trước không ghi dữ liệu.'
+                    ? 'Thêm lô hàng đầu tiên hoặc nhập từ Excel để bắt đầu lập kế hoạch tuần.'
                     : 'Máy chủ đang ở chế độ chỉ đọc nên chưa thể thêm lô hàng.'
               }
               actionLabel={hasFilters ? 'Xóa bộ lọc' : writeAccess.canWrite ? 'Thêm lô hàng' : undefined}
@@ -499,13 +501,13 @@ function ShipmentsWorkspace() {
                 <table className="data-table">
                   <thead>
                     <tr>
-                      <th scope="col">Mã tham chiếu</th>
-                      <th scope="col">Điểm đi → Điểm đến</th>
-                      <th scope="col">20 ft / 40 ft</th>
-                      <th scope="col">Tổng TEU</th>
-                      <th scope="col">Sẵn sàng (UTC+7)</th>
-                      <th scope="col">Cut-off (UTC+7)</th>
-                      <th scope="col">Nhãn dữ liệu</th>
+                      <th scope="col">Mã lô</th>
+                      <th scope="col">Tuyến</th>
+                      <th scope="col">20/40 ft</th>
+                      <th scope="col">TEU</th>
+                      <th scope="col">Sẵn sàng</th>
+                      <th scope="col" title="Cut-off: giờ chốt nhận hàng tại cảng">Hạn chốt</th>
+                      <th scope="col">Trạng thái</th>
                       <th scope="col" className="col-actions">
                         Thao tác
                       </th>
@@ -513,55 +515,42 @@ function ShipmentsWorkspace() {
                   </thead>
                   <tbody>
                     {items.map((shipment) => {
-                      const labelMeta = DATA_LABEL_META[shipment.dataLabel]
+                      const status = cutoffStatus(shipment.cutoffAt)
                       return (
                         <tr key={shipment.id}>
-                          <td>
-                            {shipment.referenceCode ? (
-                              <code className="code-pill">
-                                {shipment.referenceCode}
-                              </code>
-                            ) : (
+                          <td className="cell-ref">
+                            {shipment.referenceCode ?? (
                               <span className="text-muted">Chưa đặt mã</span>
                             )}
                           </td>
-                          <td>
-                            <div className="route-pair">
-                              <span className="route-pair__location">
-                                <strong>{shipment.originNode.code}</strong>{' '}
-                                <span>{shipment.originNode.name}</span>
-                              </span>
+                          <td className="cell-route">
+                            <span
+                              className="route-line"
+                              title={`${shipment.originNode.code} → ${shipment.destinationNode.code}`}
+                            >
+                              {shipment.originNode.name}
                               <ArrowRightIcon
                                 size={14}
                                 className="route-pair__arrow"
                               />
-                              <span className="route-pair__location">
-                                <strong>{shipment.destinationNode.code}</strong>{' '}
-                                <span>{shipment.destinationNode.name}</span>
-                              </span>
-                            </div>
+                              {shortNodeName(shipment.destinationNode.name)}
+                            </span>
                           </td>
                           <td className="cell-num">
-                            <div>
-                              {shipment.containers20ft} /{' '}
-                              {shipment.containers40ft}
-                            </div>
-                            <div className="cell-secondary">
-                              Tổng: {shipment.containerCount} cont
-                            </div>
+                            {shipment.containers20ft} / {shipment.containers40ft}
                           </td>
                           <td className="cell-num">
-                            <strong>{shipment.teuTotal} TEU</strong>
-                          </td>
-                          <td className="cell-num">
-                            {formatDateTimeVn(shipment.readyAt)}
-                          </td>
-                          <td className="cell-num">
-                            {formatDateTimeVn(shipment.cutoffAt)}
+                            <strong>{shipment.teuTotal}</strong>
                           </td>
                           <td>
-                            <StatusBadge tone={labelMeta.tone}>
-                              {shipment.dataLabel}
+                            <TableDateTime iso={shipment.readyAt} />
+                          </td>
+                          <td>
+                            <TableDateTime iso={shipment.cutoffAt} />
+                          </td>
+                          <td>
+                            <StatusBadge tone={status.tone}>
+                              {status.label}
                             </StatusBadge>
                           </td>
                           <td className="col-actions">
@@ -569,7 +558,7 @@ function ShipmentsWorkspace() {
                               <button
                                 type="button"
                                 className="icon-btn"
-                                title="Xem chi tiết"
+                                data-tip="Xem chi tiết"
                                 aria-label={`Xem chi tiết ${shipment.referenceCode ?? shipment.id}`}
                                 onClick={() => detail.open(shipment.id)}
                               >
@@ -579,7 +568,8 @@ function ShipmentsWorkspace() {
                                 type="button"
                                 className="icon-btn"
                                 disabled={!writeAccess.canWrite}
-                                title={writeAccess.reason ?? 'Chỉnh sửa'}
+                                data-tip="Chỉnh sửa"
+                                title={writeAccess.reason ?? undefined}
                                 aria-label={`Chỉnh sửa ${shipment.referenceCode ?? shipment.id}`}
                                 onClick={() => {
                                   setEditingItem(shipment)
@@ -592,7 +582,8 @@ function ShipmentsWorkspace() {
                                 type="button"
                                 className="icon-btn icon-btn--danger"
                                 disabled={!writeAccess.canWrite}
-                                title={writeAccess.reason ?? 'Xóa'}
+                                data-tip="Xóa"
+                                title={writeAccess.reason ?? undefined}
                                 aria-label={`Xóa ${shipment.referenceCode ?? shipment.id}`}
                                 onClick={() => {
                                   setDeleteError(null)
@@ -796,7 +787,7 @@ function ShipmentsWorkspace() {
             ? (deleteTarget.referenceCode ?? formatShortEntityId(deleteTarget.id))
             : ''
         }
-        warningNote="Nếu lô hàng đã được tham chiếu trong Kế hoạch phân bổ hoặc Phiếu EIR, Backend sẽ từ chối xóa (HTTP 409 Conflict)."
+        warningNote="Lô hàng đã nằm trong kế hoạch hoặc phiếu EIR thì không xóa được."
         errorMessage={deleteError}
         deleting={deleting}
         onCancel={() => {

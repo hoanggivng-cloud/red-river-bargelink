@@ -146,12 +146,17 @@ test('EIR 404 is shown as unavailable with technical detail kept separate', asyn
 test('Overview first render has business KPIs and no service-health/navigation duplicate panels', async () => {
   const { DataModeProvider } = await vite.ssrLoadModule('/src/context/DataModeContext.tsx')
   const markup = renderToStaticMarkup(createElement(DataModeProvider, { initialMode: 'api' }, createElement(overview.OverviewPage)))
-  for (const label of ['Tổng lô hàng', 'Tổng container', 'Tổng TEU', 'Kế hoạch đã lưu']) {
-    assert.ok(markup.includes(label), `missing KPI ${label}`)
+  for (const label of ['Lô hàng', 'Container', 'Kế hoạch đã lưu', 'Tới hạn chốt trong 48 giờ']) {
+    assert.ok(markup.includes(`</span>${label}</dt>`), `missing KPI ${label}`)
+  }
+  for (const step of ['Nhập lô hàng', 'Lập kế hoạch', 'Xem kết quả']) {
+    assert.ok(markup.includes(step), `missing step ${step}`)
   }
   assert.match(markup, /Cơ cấu container/)
   assert.match(markup, /Lô hàng theo điểm xuất phát/)
-  assert.match(markup, /Lịch sẵn sàng và cut-off/)
+  assert.match(markup, /Hạn chốt sắp tới/)
+  assert.match(markup, /Kế hoạch gần nhất/)
+  assert.match(markup, /Việc cần làm/)
   assert.doesNotMatch(markup, /PostgreSQL \/ PostGIS|Python Optimizer|Python OCR|Các màn hình chức năng/)
 })
 
