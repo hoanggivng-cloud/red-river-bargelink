@@ -11,6 +11,12 @@ apps/backend/src/research-planning/research-cost-registry.ts -text whitespace=cr
 apps/backend/src/research-planning/research-cost-alignment.ts -text whitespace=cr-at-eol
 apps/backend/src/research-planning/research-planning.service.ts -text whitespace=cr-at-eol
 apps/backend/scripts/build-gross-allocation-test-registry.ts -text whitespace=cr-at-eol
+
+# F4 TLC profile pins the reviewed bytes of its generated research artifacts.
+data/research/f4-total-logistics-v1-2026-12-14/manifest.json -text whitespace=cr-at-eol
+data/research/f4-total-logistics-v1-2026-12-14/profile.json -text whitespace=cr-at-eol
+data/research/f4-total-logistics-v1-2026-12-14/source_registry.csv -text whitespace=cr-at-eol
+data/research/f4-total-logistics-v1-2026-12-14/calculation_evidence.json -text whitespace=cr-at-eol
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
