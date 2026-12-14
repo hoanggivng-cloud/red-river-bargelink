@@ -65,6 +65,8 @@ export type ResearchFiles = {
   input: F5Input;
   scenario: {
     scenario_id: string;
+    demand_level: 'LOW' | 'MEDIUM' | 'HIGH';
+    random_seed: number;
     week_start_utc: string;
     season: 'dry' | 'wet';
     logistics_ready: false;
