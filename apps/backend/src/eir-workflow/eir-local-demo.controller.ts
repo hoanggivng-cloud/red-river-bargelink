@@ -1,3 +1,4 @@
+import { isApprovedLocalDemoOrigin } from '../config/cors-origins';
 import {
   BadRequestException,
   Body,
@@ -93,25 +94,12 @@ export class EirLocalDemoGuard implements CanActivate {
 
     if (request.method !== 'GET') {
       const origin = request.headers.origin;
-      const expected = this.config.get<string>('FRONTEND_ORIGIN', '');
-      const expectedUrl = expected ? new URL(expected) : null;
-      if (
-        !expectedUrl ||
-        !['127.0.0.1', 'localhost', '[::1]'].includes(expectedUrl.hostname) ||
-        expectedUrl.origin !== expected
-      )
-        throw new ForbiddenException(
-          'Local demo requires a loopback frontend origin.',
-        );
-      if (
-        !origin ||
-        origin !== expected ||
-        request.headers['sec-fetch-site'] === 'cross-site'
-      )
+      const approvedOrigins = this.config.get<string[]>('FRONTEND_ORIGINS', []);
+      if (!isApprovedLocalDemoOrigin(origin, approvedOrigins))
         throw new ForbiddenException({
           code: 'EIR_ORIGIN_DENIED',
           message:
-            'Only the configured local demo browser origin may mutate EIR.',
+            'Only an explicitly approved loopback frontend origin may mutate local-demo EIR.',
         });
       if (!this.admission.acquire()) {
         throw new ServiceUnavailableException({

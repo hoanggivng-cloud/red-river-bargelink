@@ -1,3 +1,4 @@
+import { setupApp } from '../setup';
 import { ConfigModule } from '@nestjs/config';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -131,7 +132,10 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
     }),
   };
 
-  async function start(enabled: boolean) {
+  async function start(
+    enabled: boolean,
+    originEnvironment: Record<string, unknown> = {},
+  ) {
     const storePath = join(tempDir, 'eir-local-demo', 'eir-store.json');
     const module = await Test.createTestingModule({
       imports: [
@@ -143,6 +147,7 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
               ...env,
               NODE_ENV: 'test',
               FRONTEND_ORIGIN: 'http://127.0.0.1:5173',
+              ...originEnvironment,
               EIR_LOCAL_DEMO_ENABLED: String(enabled),
               EIR_LOCAL_STORE_PATH: storePath,
             }),
@@ -165,7 +170,7 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
       ],
     }).compile();
     app = module.createNestApplication();
-    app.setGlobalPrefix('api/v1');
+    setupApp(app);
     await app.init();
     return app.getHttpServer() as Parameters<typeof request>[0];
   }
@@ -430,5 +435,62 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
       )
       .send({ ...tokens(payload(up).snapshot), reason: 'absent' })
       .expect(404);
+  });
+  it('shares normalized multi-origin CORS config but keeps EIR mutations loopback-only', async () => {
+    const server = await start(true, {
+      FRONTEND_ORIGINS:
+        ' http://localhost:5173,http://127.0.0.1:5173,http://[::1]:5173,http://192.168.1.20:5173,https://staging.example.com,http://localhost:5173 ',
+      FRONTEND_ORIGIN: 'http://legacy.example.com',
+    });
+    for (const origin of [
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      'http://[::1]:5173',
+    ]) {
+      await request(server)
+        .options('/api/v1/eirs/local-demo/documents')
+        .set('Origin', origin)
+        .set('Access-Control-Request-Method', 'POST')
+        .expect(204)
+        .expect('Access-Control-Allow-Origin', origin);
+      // localhost browser -> 127.0.0.1 API can legitimately have cross-site Fetch Metadata.
+      await request(server)
+        .post('/api/v1/eirs/local-demo/documents')
+        .set('Origin', origin)
+        .set('Sec-Fetch-Site', 'cross-site')
+        .field('dataLabel', 'synthetic')
+        .attach('file', pdfBytes, {
+          filename: 'synthetic.pdf',
+          contentType: 'application/pdf',
+        })
+        .expect(201)
+        .expect('Access-Control-Allow-Origin', origin);
+    }
+    const count = uploads.extract.mock.calls.length;
+    for (const origin of [
+      undefined,
+      'null',
+      'http://127.0.0.1:5174',
+      'https://evil.example',
+      'http://legacy.example.com',
+      'http://192.168.1.20:5173',
+      'https://staging.example.com',
+    ]) {
+      const req = request(server).post('/api/v1/eirs/local-demo/documents');
+      if (origin !== undefined) req.set('Origin', origin);
+      await req
+        .field('dataLabel', 'synthetic')
+        .attach('file', pdfBytes, {
+          filename: 'synthetic.pdf',
+          contentType: 'application/pdf',
+        })
+        .expect(403);
+    }
+    expect(uploads.extract.mock.calls.length).toBe(count);
+  });
+  it('keeps reads available without Origin but requires Origin for mutations', async () => {
+    const server = await start(true);
+    await request(server).get('/api/v1/eirs/local-demo/status').expect(200);
+    await request(server).post('/api/v1/eirs/local-demo/documents').expect(403);
   });
 });

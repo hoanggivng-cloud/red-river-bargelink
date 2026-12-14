@@ -10,6 +10,7 @@ Python 3.11, OR-Tools/SCIP. Dịch vụ giải bài toán phân bổ container x
 | `POST /v1/breakeven` — `f4.1` | F4: so chi phí xe trực tiếp và kết hợp sà lan cho một lô | Phân số chính xác; synthetic mặc định bị từ chối |
 | `POST /internal/v1/f5/solve` | F5 v1: cheapest, input `f5-offline.1` | HTTP chỉ nhận BASE đã ghim hash |
 | `POST /internal/v2/f5/solve` | F5 v2: cheapest, balanced với ε, green với Δ | Cùng core MILP; BASE và precomputed risk; ε/Δ chưa là chính sách vận hành |
+| `POST /internal/v1/research-planning/solve` | Giải subset lô Hybrid đã ghim, ba mode, kiểm input hash và validator | Gate nghiên cứu riêng; không mở rộng BASE v1/v2, không nhận hệ số tùy ý; [workflow có lưu DB](../../docs/research-planning-flow.md) |
 
 F4 tính hòa vốn từ chi phí, rủi ro và sức chở; không có ngưỡng container cứng. n* cho một loại container là số container, không mặc nhiên là TEU; n_min xét số chuyến, không chỉ làm tròn n*. Lô trộn được so tổng chi phí nhưng không có một ngưỡng số lượng duy nhất. F5 không dùng n* làm input/ràng buộc: phí mở chuyến đã nằm trong mục tiêu cùng R1–R7. Không thêm tải tối thiểu hoặc slack bỏ lô. v2 dùng epsilon-constraint nhiều giai đoạn, không cộng λE và không gọi là AUGMECON. [Công thức và điều kiện](../../docs/ba/BA-TV4.md#economic-model).
 

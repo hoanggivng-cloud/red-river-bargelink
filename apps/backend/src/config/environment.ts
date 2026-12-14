@@ -1,4 +1,6 @@
 import { validateLocalStorePath } from '../eir-persistence/eir-local-file-store';
+import { parseFrontendOrigins } from './cors-origins';
+
 export function validateEnvironment(env: Record<string, unknown>) {
   const result = { ...env };
   const booleanSetting = (key: string, fallback: boolean): boolean => {
@@ -14,6 +16,17 @@ export function validateEnvironment(env: Record<string, unknown>) {
     result[key] = parsed;
     return parsed;
   };
+  const researchPlanningEnabled = booleanSetting(
+    'RESEARCH_PLANNING_ENABLED',
+    false,
+  );
+  if (
+    researchPlanningEnabled &&
+    !['development', 'test'].includes(String(env.NODE_ENV))
+  )
+    throw new Error(
+      'RESEARCH_PLANNING_ENABLED is allowed only in development or test.',
+    );
   const integerSetting = (
     key: string,
     fallback: number,
@@ -208,7 +221,6 @@ export function validateEnvironment(env: Record<string, unknown>) {
   for (const [key, fallback] of Object.entries({
     OPTIMIZER_URL: 'http://localhost:8001',
     OCR_URL: 'http://localhost:8002',
-    FRONTEND_ORIGIN: 'http://localhost:5173',
   })) {
     const value = env[key] ?? fallback;
     if (typeof value !== 'string') throw new Error(`Invalid ${key}`);
@@ -221,6 +233,7 @@ export function validateEnvironment(env: Record<string, unknown>) {
     new URL(result.OPTIMIZER_URL as string).protocol !== 'https:'
   )
     throw new Error('OPTIMIZER_URL must use HTTPS in production');
+  result.FRONTEND_ORIGINS = parseFrontendOrigins(env);
   const database =
     env.DATABASE_URL ??
     'postgresql://bargelink:change_me@localhost:5433/bargelink';

@@ -76,9 +76,13 @@ labels are rejected server-side. F10 receives SYNTHETIC, never VERIFIED from thi
 path. Actor identity remains null/unverified/local_demo, including when a client
 sends forged actor fields. No F14 identity or operator name is fabricated.
 
-Every mutation requires an exact Origin equal to the configured loopback
-FRONTEND_ORIGIN. Missing/foreign Origin and cross-site Fetch Metadata are denied
-before work begins. CORS is not the authorization boundary. This restriction is
+Every mutation requires an exact loopback Origin in the same normalized
+FRONTEND_ORIGINS allowlist used by CORS. The shared parser retains the legacy
+FRONTEND_ORIGIN fallback and defaults to localhost:5173 and 127.0.0.1:5173.
+Missing, null, foreign and non-loopback Origins are denied before work begins.
+General CORS approval for LAN/staging does not grant local-demo mutation rights.
+Cross-site Fetch Metadata alone is not rejected when Origin is explicitly approved:
+a localhost frontend calling a 127.0.0.1 API may legitimately send that metadata. CORS is not the authorization boundary. This restriction is
 an additional local browser safeguard, not authentication: a local non-browser
 client can set Origin. The environment remains isolated and developer-operated;
 shared/public/proxied deployment and operational use require an approved F14

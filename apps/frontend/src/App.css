@@ -486,6 +486,15 @@
   padding: 22px 24px;
 }
 
+.experimental-cost-comparison {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.experimental-cost-comparison .data-table {
+  overflow-wrap: normal;
+}
+
 .card__header {
   display: flex;
   align-items: flex-start;
@@ -3636,11 +3645,37 @@ a.overview-attention-item:hover {
   font-variant-numeric: tabular-nums;
 }
 
+.f6-map-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.f6-map-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.f6-map-lot-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .f6-map-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2.25fr) minmax(300px, 0.95fr);
+  grid-template-columns: minmax(0, 7fr) minmax(290px, 3fr);
   gap: 16px;
   align-items: stretch;
+}
+
+.f6-map-layout--expanded {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .f6-map-shell {
@@ -3931,11 +3966,80 @@ a.overview-attention-item:hover {
 }
 
 .f6-legend-line--road {
-  border-color: #d97706;
+  border-color: #17375e;
+}
+
+.f6-legend-line--road-solid {
+  border-top: 3px solid #17375e;
 }
 
 .f6-legend-line--barge {
   border-color: #0d9488;
+}
+
+.f6-legend-line--barge-dashed {
+  border-top: 3px dashed #0d9488;
+}
+
+.f6-segment-list-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.f6-segment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.f6-segment-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.f6-segment-item:hover {
+  border-color: #94a3b8;
+  background: #f1f5f9;
+}
+
+.f6-segment-item--road {
+  border-left: 3px solid #17375e;
+}
+
+.f6-segment-item--barge {
+  border-left: 3px solid #0d9488;
+}
+
+.f6-segment-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--navy-900);
+}
+
+.f6-segment-item__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
 }
 
 .f6-journey-panel {
