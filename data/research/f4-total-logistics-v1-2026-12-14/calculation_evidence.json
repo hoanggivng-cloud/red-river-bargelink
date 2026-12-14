@@ -1,0 +1,128 @@
+[
+  {
+    "id": "QV_YARD_20_GROSS",
+    "value": 820800,
+    "formula": "760000 * (100 + 8) / 100 = 820800",
+    "parents": [
+      "HP1_QV_YARD_20",
+      "TLC1_ICD_VAT_PERCENT"
+    ]
+  },
+  {
+    "id": "QV_BARGE_20_GROSS",
+    "value": 507600,
+    "formula": "470000 * (100 + 8) / 100 = 507600",
+    "parents": [
+      "HP1_QV_BARGE_20",
+      "TLC1_ICD_VAT_PERCENT"
+    ]
+  },
+  {
+    "id": "QV_STORAGE_20_GROSS",
+    "value": 16200,
+    "formula": "15000 * (100 + 8) / 100 = 16200",
+    "parents": [
+      "HP1_QV_STORAGE_20",
+      "TLC1_ICD_VAT_PERCENT"
+    ]
+  },
+  {
+    "id": "HICT_FUEL_20_GROSS",
+    "value": 108000,
+    "formula": "100000 * (100 + 8) / 100 = 108000",
+    "parents": [
+      "HP1_HF2_20",
+      "TLC1_ICD_VAT_PERCENT"
+    ]
+  },
+  {
+    "id": "MSC_20_FX_24000",
+    "value": 1680000,
+    "formula": "70 USD/container * 24000 VND/USD = 1680000",
+    "parents": [
+      "BP1_MSC_EXPORT_AUG_20",
+      "TLC1_FX_LOW"
+    ]
+  },
+  {
+    "id": "MSC_20_FX_26000",
+    "value": 1820000,
+    "formula": "70 USD/container * 26000 VND/USD = 1820000",
+    "parents": [
+      "BP1_MSC_EXPORT_AUG_20",
+      "TLC1_FX_VND_USD"
+    ]
+  },
+  {
+    "id": "MSC_20_FX_28000",
+    "value": 1960000,
+    "formula": "70 USD/container * 28000 VND/USD = 1960000",
+    "parents": [
+      "BP1_MSC_EXPORT_AUG_20",
+      "TLC1_FX_HIGH"
+    ]
+  },
+  {
+    "id": "QV_YARD_40_GROSS",
+    "value": 1209600,
+    "formula": "1120000 * (100 + 8) / 100 = 1209600",
+    "parents": [
+      "HP1_QV_YARD_40",
+      "TLC1_ICD_VAT_PERCENT"
+    ]
+  },
+  {
+    "id": "QV_BARGE_40_GROSS",
+    "value": 745200,
+    "formula": "690000 * (100 + 8) / 100 = 745200",
+    "parents": [
+      "HP1_QV_BARGE_40",
+      "TLC1_ICD_VAT_PERCENT"
+    ]
+  },
+  {
+    "id": "QV_STORAGE_40_GROSS",
+    "value": 27000,
+    "formula": "25000 * (100 + 8) / 100 = 27000",
+    "parents": [
+      "HP1_QV_STORAGE_40",
+      "TLC1_ICD_VAT_PERCENT"
+    ]
+  },
+  {
+    "id": "HICT_FUEL_40_GROSS",
+    "value": 151200,
+    "formula": "140000 * (100 + 8) / 100 = 151200",
+    "parents": [
+      "HP1_HF2_40",
+      "TLC1_ICD_VAT_PERCENT"
+    ]
+  },
+  {
+    "id": "MSC_40_FX_24000",
+    "value": 2400000,
+    "formula": "100 USD/container * 24000 VND/USD = 2400000",
+    "parents": [
+      "BP1_MSC_EXPORT_AUG_40",
+      "TLC1_FX_LOW"
+    ]
+  },
+  {
+    "id": "MSC_40_FX_26000",
+    "value": 2600000,
+    "formula": "100 USD/container * 26000 VND/USD = 2600000",
+    "parents": [
+      "BP1_MSC_EXPORT_AUG_40",
+      "TLC1_FX_VND_USD"
+    ]
+  },
+  {
+    "id": "MSC_40_FX_28000",
+    "value": 2800000,
+    "formula": "100 USD/container * 28000 VND/USD = 2800000",
+    "parents": [
+      "BP1_MSC_EXPORT_AUG_40",
+      "TLC1_FX_HIGH"
+    ]
+  }
+]
