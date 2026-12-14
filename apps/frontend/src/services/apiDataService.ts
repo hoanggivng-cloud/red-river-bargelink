@@ -18,6 +18,13 @@ import {
   updateTariff,
 } from '../api/catalog'
 import {
+  confirmLiveEirDocument,
+  listLiveEirDocuments,
+  rejectLiveEirDocument,
+  runLiveOcrOnFixture,
+  validateLiveEirRecord,
+} from '../api/eir'
+import {
   getPlanDetail,
   listPlanAllocations,
   listPlans,
@@ -42,16 +49,6 @@ async function fetchAllRoutes(signal?: AbortSignal): Promise<RouteRecord[]> {
     all.push(...next.data)
   }
   return all
-}
-
-function eirApiNotImplemented(): never {
-  throw new ApiClientError({
-    kind: 'http',
-    statusCode: 501,
-    code: 'EIR_API_NOT_IMPLEMENTED',
-    message:
-      'Module EIR chưa được triển khai trên NestJS Backend (apps/backend/src/ chưa có controller EIR và docs/api/ocr-contract.md vẫn ở trạng thái v0.2-proposed). Frontend không gọi trực tiếp Python OCR và không tự chuyển sang confirmed.',
-  })
 }
 
 function planWriteApiNotImplemented(): never {
@@ -105,20 +102,57 @@ export const apiDataService: CatalogAndShipmentDataService = {
 
   importExcelWorkbook,
 
-  async listEirDocuments() {
-    eirApiNotImplemented()
+  async listEirDocuments(signal) {
+    return listLiveEirDocuments(signal)
   },
 
-  async loadEirFixtureScenario() {
-    eirApiNotImplemented()
+  async loadEirFixtureScenario(scenario, signal) {
+    if (
+      scenario === 'valid_icd_barge' ||
+      scenario === 'valid_port_truck' ||
+      scenario === 'valid_port_image' ||
+      scenario === 'bad_check_digit' ||
+      scenario === 'missing_time'
+    ) {
+      return runLiveOcrOnFixture(scenario, 'synthetic', signal)
+    }
+    return runLiveOcrOnFixture('valid_icd_barge', 'synthetic', signal)
   },
 
-  async validateEirRecord() {
-    eirApiNotImplemented()
+  async validateEirRecord(eirId, page, fields, signal, options) {
+    return validateLiveEirRecord(
+      eirId,
+      page,
+      fields,
+      { eventTimeConfirmed: options?.eventTimeConfirmed ?? true },
+      signal,
+    )
   },
 
-  async decideEirRecord() {
-    eirApiNotImplemented()
+  async decideEirRecord(eirId, page, decision, options, signal) {
+    if (decision === 'rejected') {
+      const reason =
+        options?.reason && options.reason.trim().length > 0
+          ? options.reason.trim()
+          : 'Người điều phối từ chối chứng từ khi đối soát.'
+      return rejectLiveEirDocument(eirId, reason, signal)
+    }
+    const pages =
+      options?.allPages && options.allPages.length > 0
+        ? options.allPages
+        : options?.editedFields
+          ? [
+              {
+                pageNumber: page,
+                editedFields: options.editedFields,
+                eventTimeConfirmed: options.eventTimeConfirmed ?? true,
+                ...(options.multiContainerResolved
+                  ? { multiContainerResolved: true }
+                  : {}),
+              },
+            ]
+          : []
+    return confirmLiveEirDocument(eirId, pages, signal)
   },
 
   listPlans,

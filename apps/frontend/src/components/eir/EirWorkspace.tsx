@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatApiError, isAbortError } from '../../api/client'
+import {
+  runLiveOcrOnFixture,
+  uploadLiveEirDocument,
+} from '../../api/eir'
 import { useDataMode } from '../../context/useDataMode'
 import { MOCK_EIR_SCENARIOS } from '../../data/mockEirFixtures'
-import { DATA_LABEL_META } from '../../types/catalog'
+import { DATA_LABEL_META, type DataLabel } from '../../types/catalog'
 import {
   EIR_SOURCE_KIND_LABELS,
   EIR_STATUS_LABELS,
@@ -13,6 +17,7 @@ import {
   type EirDocumentItem,
   type EirExtractedFields,
   type EirRecord,
+  type LiveOcrFixtureKey,
   type MockEirScenarioKey,
 } from '../../types/eir'
 import type { ShipmentRecord } from '../../types/shipments'
@@ -23,6 +28,7 @@ import {
   formatShortEntityId,
   isoToDatetimeLocalVn,
 } from '../../utils/formatters'
+import { formatPercentVi } from '../../utils/numberFormat'
 import {
   AlertCircleIcon,
   CheckCircleIcon,
@@ -33,8 +39,6 @@ import {
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge, type BadgeTone } from '../ui/StatusBadge'
-import { formatPercentVi } from '../../utils/numberFormat'
-import { resolveEirBrowserUpload } from '../../utils/eirUploadAvailability'
 
 const RECORD_STATUS_TONE: Record<EirRecord['status'], BadgeTone> = {
   pending: 'warning',
@@ -48,12 +52,57 @@ const FIELD_LABELS: Record<string, string> = {
   teu: 'Quy đổi TEU',
   issuer_code: 'Đơn vị phát hành',
   transaction_type: 'Loại giao dịch',
+  node_id: 'Điểm nút suy diễn (node_id)',
   event_time_utc: 'Thời điểm thực tế',
   event_time_raw: 'Chuỗi thời gian gốc trên phiếu',
   vehicle_mode: 'Phương thức vận chuyển',
 }
 
+const LIVE_OCR_FIXTURES: ReadonlyArray<{
+  key: LiveOcrFixtureKey
+  label: string
+  description: string
+}> = [
+  {
+    key: 'valid_port_image',
+    label: 'Ảnh chụp phiếu EIR JPEG (PaddleOCR ONNX · port_image_jpg.jpg)',
+    description:
+      'Chạy PaddleOCR thật trên ảnh chụp JPEG tại PORT001 (VGDU9939844 · 22G1 · GATE_IN).',
+  },
+  {
+    key: 'icd_scan_pdf',
+    label: 'PDF scan phiếu EIR (PaddleOCR ONNX · icd_scan_pdf.pdf)',
+    description:
+      'Chạy PaddleOCR thật trên file PDF scan không có lớp chữ (VTSU5373794 · ICD001).',
+  },
+  {
+    key: 'valid_icd_barge',
+    label: 'PDF điện tử ICD xuất sà lan (pdfplumber · icd_valid_barge.pdf)',
+    description:
+      'Trích xuất nhanh PDF có lớp chữ tại ICD001 (IBDU1756438 · 20GP · GATE_OUT · barge).',
+  },
+  {
+    key: 'valid_port_truck',
+    label: 'PDF điện tử Cảng hạ bãi xe tải (pdfplumber · port_valid_truck.pdf)',
+    description:
+      'Trích xuất nhanh PDF có lớp chữ tại PORT001 (FHEU9066641 · 22G1 · GATE_IN · truck).',
+  },
+  {
+    key: 'bad_check_digit',
+    label: 'Phiếu sai check digit ISO 6346 (icd_bad_check_digit.pdf)',
+    description:
+      'Kiểm thử luồng chặn xác nhận khi container sai chữ số kiểm tra (MNCU7521524) và sửa tay.',
+  },
+  {
+    key: 'missing_time',
+    label: 'Phiếu thiếu ngày giờ sự kiện (icd_missing_time.pdf)',
+    description:
+      'Kiểm thử luồng chặn MISSING_FIELD khi chứng từ thiếu ngày giờ và bổ sung thủ công.',
+  },
+]
+
 type LocalUploadState = {
+  file: File
   filename: string
   sizeBytes: number
   mimeType: 'application/pdf' | 'image/jpeg' | 'image/png'
@@ -72,9 +121,18 @@ function formatConfidence(score: number | undefined): string {
   return formatPercentVi(Math.max(0, Math.min(1, score)) * 100, 0)
 }
 
+function buildPageDrafts(
+  doc: EirDocumentItem,
+): Record<number, EirExtractedFields> {
+  const map: Record<number, EirExtractedFields> = {}
+  for (const rec of doc.extract.records) {
+    map[rec.page] = structuredClone(rec.extracted_fields)
+  }
+  return map
+}
+
 export function EirWorkspace() {
-  const { dataService, dataMode, mockSimulation, capabilities } = useDataMode()
-  const browserUpload = resolveEirBrowserUpload(capabilities)
+  const { dataService, dataMode, mockSimulation } = useDataMode()
 
   const [documents, setDocuments] = useState<EirDocumentItem[]>([])
   const [shipments, setShipments] = useState<ShipmentRecord[]>([])
@@ -89,10 +147,19 @@ export function EirWorkspace() {
   const [selectedPage, setSelectedPage] = useState(1)
   const [selectedScenario, setSelectedScenario] =
     useState<MockEirScenarioKey>('valid_icd_barge')
+  const [selectedLiveFixture, setSelectedLiveFixture] =
+    useState<LiveOcrFixtureKey>('valid_port_image')
+  const [uploadDataLabel, setUploadDataLabel] =
+    useState<DataLabel>('synthetic')
 
-  const [draftFields, setDraftFields] = useState<EirExtractedFields | null>(
-    null,
-  )
+  const [draftByPage, setDraftByPage] = useState<
+    Record<number, EirExtractedFields>
+  >({})
+  const [eventTimeConfirmedByPage, setEventTimeConfirmedByPage] = useState<
+    Record<number, boolean>
+  >({})
+  const [multiContainerResolvedByPage, setMultiContainerResolvedByPage] =
+    useState<Record<number, boolean>>({})
   const [draftShipmentId, setDraftShipmentId] = useState<string>('')
   const [rejectionReason, setRejectionReason] = useState('')
   const [needsRevalidation, setNeedsRevalidation] = useState(false)
@@ -100,7 +167,7 @@ export function EirWorkspace() {
   const [localUpload, setLocalUpload] = useState<LocalUploadState | null>(null)
   const [uploadError, setUploadError] = useState<string | null>(null)
   const [submittingAction, setSubmittingAction] = useState<
-    'fixture' | 'validate' | 'confirm' | 'reject' | null
+    'fixture' | 'upload' | 'validate' | 'confirm' | 'reject' | null
   >(null)
   const [actionError, setActionError] = useState<{
     title: string
@@ -129,51 +196,50 @@ export function EirWorkspace() {
     }
   }, [localUpload])
 
+  const initDocSelectionState = (doc: EirDocumentItem, page = 1) => {
+    const rec =
+      doc.extract.records.find((r) => r.page === page) ?? doc.extract.records[0]
+    setSelectedDocId(doc.id)
+    setSelectedPage(rec?.page ?? 1)
+    setDraftByPage(buildPageDrafts(doc))
+    const timeConf: Record<number, boolean> = {}
+    const multiConf: Record<number, boolean> = {}
+    for (const r of doc.extract.records) {
+      timeConf[r.page] =
+        dataMode === 'mock' ||
+        r.status === 'confirmed' ||
+        !(r.review_reasons ?? []).includes('EVENT_TIME_UNCONFIRMED')
+      multiConf[r.page] = r.status === 'confirmed'
+    }
+    setEventTimeConfirmedByPage(timeConf)
+    setMultiContainerResolvedByPage(multiConf)
+    setDraftShipmentId(doc.shipmentId ?? '')
+    setRejectionReason(doc.rejectionReason ?? '')
+    setNeedsRevalidation(false)
+  }
+
   useEffect(() => {
     const controller = new AbortController()
-    if (dataMode === 'api') {
-      dataService
-        .listShipments({ page: 1, limit: 100 }, controller.signal)
-        .then((shpRes) => {
-          if (controller.signal.aborted) return
-          setShipments(shpRes.data)
-          setDocuments([])
-          setLoadError(null)
-          setLoadedKey(depsKey)
-        })
-        .catch((error: unknown) => {
-          if (isAbortError(error) || controller.signal.aborted) return
-          setShipments([])
-          setDocuments([])
-          setLoadError(null)
-          setLoadedKey(depsKey)
-        })
-      return () => controller.abort()
-    }
+    const shipmentsPromise = dataService
+      .listShipments({ page: 1, limit: 100 }, controller.signal)
+      .then((res) => res.data)
+      .catch(() => [] as ShipmentRecord[])
 
     Promise.all([
       dataService.listEirDocuments(controller.signal),
-      dataService.listShipments({ page: 1, limit: 100 }, controller.signal),
+      shipmentsPromise,
     ])
-      .then(([docs, shpRes]) => {
+      .then(([docs, shpData]) => {
         if (controller.signal.aborted) return
         setDocuments(docs)
-        setShipments(shpRes.data)
+        setShipments(shpData)
         setLoadError(null)
         setLoadedKey(depsKey)
         if (docs.length > 0) {
-          const first = docs[0]
-          setSelectedDocId(first.id)
-          const firstRec = first.extract.records[0]
-          setSelectedPage(firstRec?.page ?? 1)
-          setDraftFields(
-            firstRec ? structuredClone(firstRec.extracted_fields) : null,
-          )
-          setDraftShipmentId(first.shipmentId ?? '')
-          setNeedsRevalidation(false)
+          initDocSelectionState(docs[0], docs[0].extract.records[0]?.page ?? 1)
         } else {
           setSelectedDocId('')
-          setDraftFields(null)
+          setDraftByPage({})
           setDraftShipmentId('')
         }
       })
@@ -186,6 +252,7 @@ export function EirWorkspace() {
       })
 
     return () => controller.abort()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataMode, dataService, depsKey])
 
   const activeDoc = documents.find((d) => d.id === selectedDocId) ?? null
@@ -193,30 +260,41 @@ export function EirWorkspace() {
     activeDoc?.extract.records.find((r) => r.page === selectedPage) ??
     activeDoc?.extract.records[0] ??
     null
+  const activePageNum = activeRecord?.page ?? 1
+  const draftFields = activeRecord
+    ? (draftByPage[activePageNum] ?? activeRecord.extracted_fields)
+    : null
+  const eventTimeConfirmed = eventTimeConfirmedByPage[activePageNum] ?? false
+  const multiContainerResolved =
+    multiContainerResolvedByPage[activePageNum] ?? false
 
   const selectDocument = (doc: EirDocumentItem, page = 1) => {
-    const rec =
-      doc.extract.records.find((r) => r.page === page) ?? doc.extract.records[0]
     uploadSelection.current += 1
     setLocalUpload(null)
     setUploadError(null)
     setActionError(null)
     setActionNotice(null)
-    setSelectedDocId(doc.id)
-    setSelectedPage(rec?.page ?? 1)
-    setDraftFields(rec ? structuredClone(rec.extracted_fields) : null)
-    setDraftShipmentId(doc.shipmentId ?? '')
-    setRejectionReason(doc.rejectionReason ?? '')
-    setNeedsRevalidation(false)
+    if (doc.id !== selectedDocId) {
+      initDocSelectionState(doc, page)
+    } else {
+      const rec =
+        doc.extract.records.find((r) => r.page === page) ??
+        doc.extract.records[0]
+      setSelectedPage(rec?.page ?? 1)
+    }
   }
 
   const updateDraftField = <K extends keyof EirExtractedFields>(
     key: K,
     value: EirExtractedFields[K],
   ) => {
-    setDraftFields((prev) => {
-      if (!prev) return prev
-      return { ...prev, [key]: value }
+    if (!activeRecord) return
+    setDraftByPage((prev) => {
+      const base = prev[activePageNum] ?? activeRecord.extracted_fields
+      return {
+        ...prev,
+        [activePageNum]: { ...base, [key]: value },
+      }
     })
     setNeedsRevalidation(true)
     setActionError(null)
@@ -240,11 +318,24 @@ export function EirWorkspace() {
 
     const previewUrl = URL.createObjectURL(file)
     setLocalUpload({
+      file,
       filename: file.name,
       sizeBytes: file.size,
       mimeType: check.detectedMimeType,
       kindLabel: check.kindLabel,
       previewUrl,
+    })
+  }
+
+  const upsertDocument = (doc: EirDocumentItem) => {
+    setDocuments((prev) => {
+      const idx = prev.findIndex((item) => item.id === doc.id)
+      if (idx >= 0) {
+        const copy = [...prev]
+        copy[idx] = doc
+        return copy
+      }
+      return [doc, ...prev]
     })
   }
 
@@ -256,19 +347,67 @@ export function EirWorkspace() {
     setUploadError(null)
     try {
       const doc = await dataService.loadEirFixtureScenario(scenario)
-      setDocuments((prev) => {
-        const idx = prev.findIndex((item) => item.id === doc.id)
-        if (idx >= 0) {
-          const copy = [...prev]
-          copy[idx] = doc
-          return copy
-        }
-        return [doc, ...prev]
-      })
-      selectDocument(doc, doc.extract.records[0]?.page ?? 1)
+      upsertDocument(doc)
+      initDocSelectionState(doc, doc.extract.records[0]?.page ?? 1)
+      setLocalUpload(null)
       setActionNotice({
         tone: 'info',
         text: `Đã nạp mẫu synthetic TV3 (${doc.extract.file_id}) ở trạng thái pending.`,
+      })
+    } catch (error: unknown) {
+      const formatted = formatApiError(error)
+      setActionError({ title: formatted.title, message: formatted.message })
+    } finally {
+      setSubmittingAction(null)
+    }
+  }
+
+  const handleRunLiveFixtureOcr = async () => {
+    if (submittingAction) return
+    setSubmittingAction('fixture')
+    setActionError(null)
+    setActionNotice(null)
+    setUploadError(null)
+    try {
+      const doc = await runLiveOcrOnFixture(selectedLiveFixture, 'synthetic')
+      upsertDocument(doc)
+      initDocSelectionState(doc, doc.extract.records[0]?.page ?? 1)
+      setLocalUpload(null)
+      const totalMs = doc.extract.timings_ms?.total_ms ?? doc.extract.timings_ms?.total
+      setActionNotice({
+        tone: 'info',
+        text: `Đã chạy OCR thật (${doc.extract.engine.name} ${doc.extract.engine.version}${totalMs ? ` · ${Math.round(totalMs)} ms` : ''}). Vui lòng kiểm tra các trường, tích xác nhận thời điểm sự kiện và bấm Kiểm tra lại trước khi Xác nhận.`,
+      })
+    } catch (error: unknown) {
+      const formatted = formatApiError(error)
+      setActionError({ title: formatted.title, message: formatted.message })
+    } finally {
+      setSubmittingAction(null)
+    }
+  }
+
+  const handleLiveOcrUpload = async () => {
+    if (submittingAction) return
+    if (!localUpload) {
+      setUploadError('Vui lòng chọn một tệp PDF, JPEG hoặc PNG hợp lệ trước.')
+      return
+    }
+    setSubmittingAction('upload')
+    setActionError(null)
+    setActionNotice(null)
+    try {
+      const created = await uploadLiveEirDocument(localUpload.file, {
+        dataLabel: uploadDataLabel,
+        shipmentId: draftShipmentId || null,
+      })
+      upsertDocument(created)
+      initDocSelectionState(created, created.extract.records[0]?.page ?? 1)
+      setLocalUpload(null)
+      const totalMs =
+        created.extract.timings_ms?.total_ms ?? created.extract.timings_ms?.total
+      setActionNotice({
+        tone: 'info',
+        text: `Trích xuất OCR hoàn tất (${created.extract.engine.name}${totalMs ? ` · ${Math.round(totalMs)} ms` : ''}) cho tệp "${created.originalFilename}". Hãy rà soát trường trích xuất, tích xác nhận giờ sự kiện và bấm Kiểm tra lại (/v1/validate).`,
       })
     } catch (error: unknown) {
       const formatted = formatApiError(error)
@@ -284,11 +423,22 @@ export function EirWorkspace() {
     setActionError(null)
     setActionNotice(null)
     try {
-      const res = await dataService.validateEirRecord(
+      const res = (await dataService.validateEirRecord(
         activeDoc.id,
         activeRecord.page,
         draftFields,
-      )
+        undefined,
+        { eventTimeConfirmed },
+      )) as Awaited<ReturnType<typeof dataService.validateEirRecord>> & {
+        candidateFields?: EirExtractedFields
+      }
+      const nextFields = res.candidateFields
+        ? structuredClone(res.candidateFields)
+        : structuredClone(draftFields)
+      setDraftByPage((prev) => ({
+        ...prev,
+        [activeRecord.page]: nextFields,
+      }))
       setDocuments((prev) =>
         prev.map((doc) => {
           if (doc.id !== activeDoc.id) return doc
@@ -301,9 +451,11 @@ export function EirWorkspace() {
                   ? rec
                   : {
                       ...rec,
-                      extracted_fields: structuredClone(draftFields),
+                      extracted_fields: nextFields,
                       validation_errors: res.validation_errors,
                       suggestions: res.suggestions,
+                      review_required: res.review_required ?? false,
+                      review_reasons: res.review_reasons ?? [],
                       can_confirm: res.can_confirm,
                       needs_review_fields: res.validation_errors.map(
                         (e) => e.field,
@@ -318,8 +470,8 @@ export function EirWorkspace() {
       setActionNotice({
         tone: res.can_confirm ? 'success' : 'warning',
         text: res.can_confirm
-          ? 'Đã kiểm tra lại: không còn lỗi chặn (can_confirm = true). Có thể xác nhận phiếu.'
-          : 'Đã kiểm tra lại: vẫn còn lỗi chặn (can_confirm = false), chưa thể xác nhận.',
+          ? 'Đã kiểm tra lại qua /v1/validate: hợp lệ (can_confirm = true). Bạn có thể bấm Xác nhận phiếu!'
+          : `Đã kiểm tra lại qua /v1/validate: chưa đủ điều kiện xác nhận (can_confirm = false${(res.review_reasons ?? []).includes('EVENT_TIME_UNCONFIRMED') ? ' — cần tích ô xác nhận thời điểm sự kiện' : ''}).`,
       })
     } catch (error: unknown) {
       const formatted = formatApiError(error)
@@ -330,29 +482,52 @@ export function EirWorkspace() {
   }
 
   const handleDecision = async (decision: 'confirmed' | 'rejected') => {
-    if (submittingAction || !activeDoc || !activeRecord) return
+    if (submittingAction || !activeDoc || !activeRecord || !draftFields) return
     setSubmittingAction(decision === 'confirmed' ? 'confirm' : 'reject')
     setActionError(null)
     setActionNotice(null)
     try {
+      const allPages = activeDoc.extract.records.map((rec) => ({
+        pageNumber: rec.page,
+        editedFields: draftByPage[rec.page] ?? rec.extracted_fields,
+        eventTimeConfirmed:
+          eventTimeConfirmedByPage[rec.page] ?? eventTimeConfirmed,
+        ...(multiContainerResolvedByPage[rec.page]
+          ? { multiContainerResolved: true }
+          : {}),
+      }))
       const updated = await dataService.decideEirRecord(
         activeDoc.id,
         activeRecord.page,
         decision,
         {
           shipmentId: draftShipmentId || null,
-          reason: decision === 'rejected' ? rejectionReason : null,
+          reason:
+            decision === 'rejected'
+              ? rejectionReason.trim() ||
+                'Người điều phối từ chối phiếu EIR khi đối soát.'
+              : null,
+          editedFields: draftFields,
+          allPages,
+          eventTimeConfirmed,
+          multiContainerResolved,
         },
       )
       setDocuments((prev) =>
         prev.map((doc) => (doc.id === updated.id ? updated : doc)),
       )
+      setDraftByPage(buildPageDrafts(updated))
+      setRejectionReason(updated.rejectionReason ?? rejectionReason)
       setActionNotice({
         tone: decision === 'confirmed' ? 'success' : 'warning',
         text:
           decision === 'confirmed'
-            ? 'Đã xác nhận phiếu mẫu trong trình duyệt (mô phỏng, không lưu lên máy chủ).'
-            : 'Đã đánh dấu từ chối phiếu mẫu trong trình duyệt (mô phỏng, không lưu lên máy chủ).',
+            ? dataMode === 'api'
+              ? 'Đã xác nhận & lưu hồ sơ EIR vào hệ thống! Dữ liệu này đã sẵn sàng cho Thống kê thời gian F10.'
+              : 'Đã xác nhận bản ghi EIR mô phỏng.'
+            : dataMode === 'api'
+              ? 'Đã từ chối hồ sơ EIR và ghi nhật ký audit.'
+              : 'Đã đánh dấu từ chối bản ghi EIR mô phỏng.',
       })
     } catch (error: unknown) {
       const formatted = formatApiError(error)
@@ -366,17 +541,29 @@ export function EirWorkspace() {
     activeRecord?.validation_errors.filter((e) => e.blocking) ?? []
   const warningItems =
     activeRecord?.validation_errors.filter((e) => !e.blocking) ?? []
+  const reviewReasons = activeRecord?.review_reasons ?? []
+  const hasMultiContainerReason = reviewReasons.includes(
+    'MULTIPLE_CONTAINER_NUMBERS',
+  )
+  const hasEventTimeValue = Boolean(
+    draftFields?.event_time_utc || draftFields?.event_time_raw,
+  )
 
-  // Browser review decisions exist only as an in-browser simulation; Backend
-  // EIR mutations are locked server-side (no operator authentication).
-  const canDecideInBrowser = dataMode === 'mock'
+  const allPagesConfirmable =
+    activeDoc?.extract.records.every(
+      (rec) =>
+        rec.can_confirm &&
+        rec.validation_errors.every((err) => !err.blocking),
+    ) ?? false
+
   const canClickConfirm =
-    canDecideInBrowser &&
     Boolean(activeRecord) &&
     activeRecord?.status === 'pending' &&
     !needsRevalidation &&
-    Boolean(activeRecord?.can_confirm) &&
+    allPagesConfirmable &&
     blockingErrors.length === 0 &&
+    (dataMode === 'mock' || !hasEventTimeValue || eventTimeConfirmed) &&
+    (!hasMultiContainerReason || multiContainerResolved) &&
     submittingAction === null
 
   const pendingCount = documents.filter((d) =>
@@ -394,28 +581,38 @@ export function EirWorkspace() {
       <div className="f4-contract-notice" role="note">
         <InfoIcon size={18} />
         <div>
-          {dataMode === 'mock' ? (
+          {dataMode === 'api' ? (
             <>
-              <strong>Chế độ mô phỏng:</strong> Bạn có thể tập dượt bước người duyệt trên các phiếu mẫu synthetic. Xác nhận hoặc từ chối chỉ thay đổi bản ghi mẫu trong trình duyệt, không gửi lên máy chủ và mất khi đặt lại dữ liệu.
+              <strong>Luồng OCR đầy đủ (F3 → F10):</strong> Tải ảnh JPEG/PNG hoặc
+              PDF chứng từ EIR lên để NestJS gọi Python OCR (
+              <code>POST /v1/extract</code>) → kiểm tra &amp; chỉnh sửa trường
+              trích xuất → tích xác nhận giờ sự kiện và bấm{' '}
+              <strong>Kiểm tra lại</strong> (<code>POST /v1/validate</code>) →{' '}
+              <strong>Xác nhận phiếu</strong> để chuyển sang tab{' '}
+              <a href="#/eir?tab=statistics">Thống kê thời gian (F10)</a>.
             </>
           ) : (
             <>
-              <strong>Chế độ Backend · chỉ đọc:</strong> Trang này chỉ kiểm tra tệp ngay trên trình duyệt, không tải lên. Kết quả OCR đã lưu nằm ở mục «Hồ sơ đã lưu». Tải lên, xác nhận và từ chối qua trình duyệt bị khóa vì chưa có xác thực người vận hành.
+              <strong>Chế độ mô phỏng (Mock):</strong> Dùng các mẫu synthetic của
+              TV3 để kiểm thử quy tắc ISO 6346, gợi ý ký tự dễ nhầm và quy trình
+              xác nhận thủ công.
             </>
           )}
         </div>
       </div>
 
       <SectionCard
-        title="Tiếp nhận chứng từ EIR &amp; chọn mẫu TV3"
-        description="Hỗ trợ PDF, JPEG, PNG tối đa 10 MB (PDF ≤ 10 trang, ảnh ≤ 25 MP), xác định định dạng bằng magic bytes."
+        title="1. Tiếp nhận chứng từ EIR &amp; chạy OCR"
+        description="Hỗ trợ PDF, JPEG, PNG tối đa 10 MB (PDF ≤ 10 trang, ảnh ≤ 25 MP), kiểm tra định dạng bằng magic bytes."
         headerRight={
           dataMode === 'mock' ? (
             <StatusBadge tone="warning" dot>
-            Dữ liệu mô phỏng · synthetic
+              Dữ liệu mô phỏng · synthetic
             </StatusBadge>
           ) : (
-            <StatusBadge tone="warning">Chỉ xem trước · không gửi tệp</StatusBadge>
+            <StatusBadge tone="success" dot>
+              Live OCR · NestJS → Python 0.3
+            </StatusBadge>
           )
         }
       >
@@ -435,13 +632,38 @@ export function EirWorkspace() {
               />
               <ScanIcon size={22} />
               <span className="dropzone-skeleton__title">
-                Chọn chứng từ EIR cục bộ (PDF, JPEG, PNG)
+                Chọn ảnh hoặc PDF phiếu EIR từ máy (JPEG, PNG, PDF)
               </span>
               <span className="dropzone-skeleton__desc">
-                Kiểm tra dung lượng ≤ 10 MB, ảnh ≤ 25 MP và magic bytes ngay tại
-                trình duyệt.
+                {dataMode === 'api'
+                  ? 'Kiểm tra magic bytes tại trình duyệt, sau đó bấm "Tải lên & Chạy OCR thật" để trích xuất.'
+                  : 'Kiểm tra dung lượng ≤ 10 MB, ảnh ≤ 25 MP và magic bytes ngay tại trình duyệt.'}
               </span>
             </label>
+
+            {dataMode === 'api' && (
+              <label className="form-field">
+                <span>Nhãn nguồn dữ liệu (dataLabel bắt buộc khi tải lên)</span>
+                <select
+                  className="field-select"
+                  value={uploadDataLabel}
+                  disabled={submittingAction !== null}
+                  onChange={(e) =>
+                    setUploadDataLabel(e.target.value as DataLabel)
+                  }
+                >
+                  <option value="synthetic">
+                    synthetic — Phiếu mô phỏng / kiểm thử
+                  </option>
+                  <option value="estimated">
+                    estimated — Ảnh minh họa / nguồn thứ cấp
+                  </option>
+                  <option value="real">
+                    real — Chứng từ thực tế đã che thông tin cá nhân
+                  </option>
+                </select>
+              </label>
+            )}
 
             {uploadError && (
               <div className="form-error-banner" role="alert">
@@ -453,7 +675,7 @@ export function EirWorkspace() {
             {localUpload && (
               <div className="eir-local-file-box">
                 <div>
-                  <strong>Tệp cục bộ đang xem trước:</strong>{' '}
+                  <strong>Tệp đã chọn sẵn sàng xử lý:</strong>{' '}
                   <span>{localUpload.filename}</span>
                   <div className="cell-secondary">
                     {localUpload.kindLabel} ·{' '}
@@ -461,33 +683,37 @@ export function EirWorkspace() {
                   </div>
                 </div>
                 <div className="eir-local-file-box__actions">
+                  {dataMode === 'api' && (
+                    <button
+                      type="button"
+                      className="btn btn--primary btn--sm"
+                      disabled={submittingAction !== null}
+                      onClick={() => void handleLiveOcrUpload()}
+                    >
+                      {submittingAction === 'upload'
+                        ? 'Đang chạy OCR…'
+                        : 'Tải lên & Chạy OCR thật'}
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="btn btn--secondary btn--sm"
+                    disabled={submittingAction !== null}
                     onClick={() => setLocalUpload(null)}
                   >
-                    Đóng xem trước
+                    Hủy chọn tệp
                   </button>
                 </div>
               </div>
-            )}
-
-            {dataMode === 'api' && (
-              <EirUploadStages
-                hasLocalFile={Boolean(localUpload)}
-                uploadReason={browserUpload.reason}
-              />
             )}
 
             {localUpload && dataMode === 'mock' && (
               <div className="f4-stale-banner" role="note">
                 <InfoIcon size={16} />
                 <span>
-                  Tệp cục bộ đã qua kiểm tra định dạng/magic bytes ở trình
-                  duyệt. Chế độ mô phỏng không chạy OCR nên{' '}
-                  <strong>không giả vờ trích xuất nội dung tệp vừa tải lên</strong>
-                  ; hãy dùng khu vực mẫu EIR synthetic của TV3 bên cạnh để kiểm
-                  thử kết quả OCR.
+                  Chế độ Mock không gọi Python OCR. Hãy chuyển sang chế độ{' '}
+                  <strong>Live API</strong> để chạy PaddleOCR/pdfplumber thật trên
+                  tệp vừa chọn, hoặc dùng mẫu synthetic bên phải.
                 </span>
               </div>
             )}
@@ -495,112 +721,150 @@ export function EirWorkspace() {
 
           <div className="eir-fixture-panel">
             {dataMode === 'mock' ? (
-              <>
-                <label className="form-field">
-                  <span>Nạp kịch bản từ fixture / ví dụ của TV3</span>
-                  <div className="eir-scenario-row">
-                    <select
-                      className="field-select"
-                      value={selectedScenario}
-                      disabled={submittingAction !== null}
-                      onChange={(e) =>
-                        setSelectedScenario(
-                          e.target.value as MockEirScenarioKey,
-                        )
-                      }
-                    >
-                      {MOCK_EIR_SCENARIOS.map((sc) => (
-                        <option key={sc.key} value={sc.key}>
-                          {sc.label}
-                        </option>
-                      ))}
-                    </select>
-                    <button
-                      type="button"
-                      className="btn btn--primary btn--sm"
-                      disabled={submittingAction !== null}
-                      onClick={() => void handleLoadMockScenario()}
-                    >
-                      {submittingAction === 'fixture'
-                        ? 'Đang nạp…'
-                        : 'Nạp kịch bản'}
-                    </button>
-                  </div>
-                  <span className="field-hint">
-                    {
-                      MOCK_EIR_SCENARIOS.find(
-                        (sc) => sc.key === selectedScenario,
-                      )?.description
+              <label className="form-field">
+                <span>Nạp kịch bản từ fixture / ví dụ của TV3</span>
+                <div className="eir-scenario-row">
+                  <select
+                    className="field-select"
+                    value={selectedScenario}
+                    disabled={submittingAction !== null}
+                    onChange={(e) =>
+                      setSelectedScenario(e.target.value as MockEirScenarioKey)
                     }
-                  </span>
-                </label>
-
-                <div className="eir-queue-bar">
-                  <div className="eir-queue-bar__head">
-                    <strong>
-                      Danh sách phiếu trong phiên Mock ({documents.length})
-                    </strong>
-                    <span>
-                      Chờ xác nhận: {pendingCount} · Đã xác nhận:{' '}
-                      {confirmedCount} · Từ chối: {rejectedCount}
-                    </span>
-                  </div>
-                  {loadingList ? (
-                    <StateNotice
-                      kind="loading"
-                      title="Đang tải danh sách phiếu EIR…"
-                      description="Đang tải các hồ sơ mô phỏng trong phiên này."
-                    />
-                  ) : loadError ? (
-                    <StateNotice
-                      kind="error"
-                      title={loadError.title}
-                      description={loadError.message}
-                      actionLabel="Thử lại"
-                      onAction={() => setReloadTick((t) => t + 1)}
-                    />
-                  ) : documents.length === 0 ? (
-                    <StateNotice
-                      kind="empty"
-                      title="Chưa có phiếu EIR nào trong danh sách"
-                      description="Chọn một kịch bản fixture TV3 phía trên và bấm Nạp kịch bản."
-                    />
-                  ) : (
-                    <div className="eir-queue-list">
-                      {documents.map((doc) => {
-                        const firstRec = doc.extract.records[0]
-                        const recStatus = firstRec?.status ?? 'pending'
-                        return (
-                          <button
-                            key={doc.id}
-                            type="button"
-                            className={
-                              doc.id === activeDoc?.id && !localUpload
-                                ? 'eir-queue-item eir-queue-item--active'
-                                : 'eir-queue-item'
-                            }
-                            onClick={() => selectDocument(doc)}
-                          >
-                            <span className="eir-queue-item__title">
-                              {doc.title}
-                            </span>
-                            <StatusBadge tone={RECORD_STATUS_TONE[recStatus]}>
-                              {recStatus}
-                            </StatusBadge>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  )}
+                  >
+                    {MOCK_EIR_SCENARIOS.map((sc) => (
+                      <option key={sc.key} value={sc.key}>
+                        {sc.label}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--sm"
+                    disabled={submittingAction !== null}
+                    onClick={() => void handleLoadMockScenario()}
+                  >
+                    {submittingAction === 'fixture'
+                      ? 'Đang nạp…'
+                      : 'Nạp kịch bản'}
+                  </button>
                 </div>
-              </>
+                <span className="field-hint">
+                  {
+                    MOCK_EIR_SCENARIOS.find((sc) => sc.key === selectedScenario)
+                      ?.description
+                  }
+                </span>
+              </label>
             ) : (
-              <StateNotice
-                kind="empty"
-                title="Chưa có bản ghi mô phỏng trong phiên này"
-                description="Hồ sơ OCR đã lưu từ Backend được xem riêng trong mục «Hồ sơ đã lưu». Chế độ xem trước không gửi tài liệu lên máy chủ."
-              />
+              <label className="form-field">
+                <span>
+                  Hoặc thử nhanh OCR thật trên ảnh chụp / PDF scan mẫu có sẵn
+                </span>
+                <div className="eir-scenario-row">
+                  <select
+                    className="field-select"
+                    value={selectedLiveFixture}
+                    disabled={submittingAction !== null}
+                    onChange={(e) =>
+                      setSelectedLiveFixture(
+                        e.target.value as LiveOcrFixtureKey,
+                      )
+                    }
+                  >
+                    {LIVE_OCR_FIXTURES.map((fx) => (
+                      <option key={fx.key} value={fx.key}>
+                        {fx.label}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--sm"
+                    disabled={submittingAction !== null}
+                    onClick={() => void handleRunLiveFixtureOcr()}
+                  >
+                    {submittingAction === 'fixture'
+                      ? 'Đang chạy OCR…'
+                      : 'Chạy OCR mẫu'}
+                  </button>
+                </div>
+                <span className="field-hint">
+                  {
+                    LIVE_OCR_FIXTURES.find(
+                      (fx) => fx.key === selectedLiveFixture,
+                    )?.description
+                  }
+                </span>
+              </label>
             )}
+
+            <div className="eir-queue-bar">
+              <div className="eir-queue-bar__head">
+                <strong>
+                  Danh sách phiếu EIR ({documents.length})
+                </strong>
+                <span>
+                  Chờ duyệt: {pendingCount} · Đã xác nhận: {confirmedCount} · Từ
+                  chối: {rejectedCount}
+                </span>
+              </div>
+              {loadingList ? (
+                <StateNotice
+                  kind="loading"
+                  title="Đang tải danh sách phiếu EIR…"
+                  description={
+                    dataMode === 'api'
+                      ? 'Đang đồng bộ danh sách hồ sơ từ NestJS Backend.'
+                      : 'Đang tải các hồ sơ mô phỏng trong phiên này.'
+                  }
+                />
+              ) : loadError ? (
+                <StateNotice
+                  kind="error"
+                  title={loadError.title}
+                  description={loadError.message}
+                  actionLabel="Thử lại"
+                  onAction={() => setReloadTick((t) => t + 1)}
+                />
+              ) : documents.length === 0 ? (
+                <StateNotice
+                  kind="empty"
+                  title="Chưa có phiếu EIR nào"
+                  description={
+                    dataMode === 'api'
+                      ? 'Chọn một ảnh JPEG/PNG hoặc PDF ở khung bên trái rồi bấm "Tải lên & Chạy OCR thật", hoặc bấm "Chạy OCR mẫu" ở trên.'
+                      : 'Chọn một kịch bản fixture TV3 phía trên và bấm Nạp kịch bản.'
+                  }
+                />
+              ) : (
+                <div className="eir-queue-list">
+                  {documents.map((doc) => {
+                    const firstRec = doc.extract.records[0]
+                    const recStatus = firstRec?.status ?? 'pending'
+                    return (
+                      <button
+                        key={doc.id}
+                        type="button"
+                        className={
+                          doc.id === activeDoc?.id && !localUpload
+                            ? 'eir-queue-item eir-queue-item--active'
+                            : 'eir-queue-item'
+                        }
+                        onClick={() => selectDocument(doc)}
+                      >
+                        <span className="eir-queue-item__title">
+                          {doc.title}
+                        </span>
+                        <StatusBadge tone={RECORD_STATUS_TONE[recStatus]}>
+                          {recStatus}
+                        </StatusBadge>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </SectionCard>
@@ -610,24 +874,16 @@ export function EirWorkspace() {
           kind="error"
           title={actionError.title}
           description={actionError.message}
-          actionLabel={dataMode === 'mock' ? 'Thử lại' : undefined}
-          onAction={
-            dataMode === 'mock'
-              ? () => {
-                  void handleLoadMockScenario()
-                }
-              : undefined
-          }
         />
       )}
 
       <div className="two-col-grid">
         <SectionCard
-          title="Xem trước chứng từ gốc"
+          title="2. Xem trước chứng từ gốc"
           description="Hiển thị song song bên trái để đối chiếu trực quan số container, giờ sự kiện và loại giao dịch."
           headerRight={
             localUpload ? (
-              <StatusBadge tone="info">Tệp cục bộ</StatusBadge>
+              <StatusBadge tone="info">Chờ gửi OCR</StatusBadge>
             ) : activeDoc ? (
               <StatusBadge tone={DATA_LABEL_META[activeDoc.dataLabel].tone}>
                 {activeDoc.dataLabel}
@@ -655,8 +911,9 @@ export function EirWorkspace() {
                 )}
               </div>
               <p className="field-hint">
-                Bản xem trước cục bộ qua Blob URL tạm (tự động giải phóng khi
-                đổi file hoặc rời màn hình).
+                Bản xem trước cục bộ. Bấm{' '}
+                <strong>Tải lên &amp; Chạy OCR thật</strong> ở khung trên để bắt
+                đầu trích xuất dữ liệu.
               </p>
             </div>
           ) : activeDoc ? (
@@ -677,51 +934,53 @@ export function EirWorkspace() {
                     />
                   )}
                 </div>
-              ) : null}
-              {activeDoc.previewUrl ? (
-                <a
-                  className="field-hint"
-                  href={activeDoc.previewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Mở tệp chứng từ mẫu trong tab mới (nếu khung xem trước không hiển thị)
-                </a>
               ) : (
                 <StateNotice
                   kind="empty"
-                  title="Hồ sơ mẫu không có tệp chứng từ đính kèm"
-                  description="Các trường trích xuất bên dưới là dữ liệu synthetic; không có bản PDF hoặc ảnh gốc để xem trước."
+                  title="Hồ sơ không lưu kèm ảnh gốc"
+                  description="Các trường trích xuất bên phải được lưu từ kết quả OCR."
                 />
               )}
 
-              <details className="eir-diagnostics">
-                <summary>Chi tiết nguồn và xử lý OCR</summary>
+              <details className="eir-diagnostics" open={dataMode === 'api'}>
+                <summary>Chi tiết engine &amp; thời gian xử lý OCR</summary>
                 <dl className="detail-list">
-                <div className="detail-row">
-                  <dt>Nguồn mẫu TV3</dt>
-                  <dd className="cell-mono">{activeDoc.sourceFixtureRef}</dd>
-                </div>
-                <div className="detail-row">
-                  <dt>Loại đầu vào (source_kind)</dt>
-                  <dd>{EIR_SOURCE_KIND_LABELS[activeDoc.extract.source_kind]}</dd>
-                </div>
-                <div className="detail-row">
-                  <dt>Engine &amp; số trang</dt>
-                  <dd>
-                    {activeDoc.extract.engine.name}{' '}
-                    {activeDoc.extract.engine.version} ·{' '}
-                    {activeDoc.extract.page_count} trang
-                  </dd>
-                </div>
-                <div className="detail-row">
-                  <dt>Dấu synthetic trên phiếu</dt>
-                  <dd>
-                    {activeDoc.extract.synthetic_marker_detected
-                      ? 'Có (SYNTHETIC / MẪU MÔ PHỎNG)'
-                      : 'Không phát hiện'}
-                  </dd>
-                </div>
+                  <div className="detail-row">
+                    <dt>Nguồn chứng từ</dt>
+                    <dd className="cell-mono">{activeDoc.sourceFixtureRef}</dd>
+                  </div>
+                  <div className="detail-row">
+                    <dt>Loại đầu vào (source_kind)</dt>
+                    <dd>
+                      {EIR_SOURCE_KIND_LABELS[activeDoc.extract.source_kind] ??
+                        activeDoc.extract.source_kind}
+                    </dd>
+                  </div>
+                  <div className="detail-row">
+                    <dt>Engine &amp; số trang</dt>
+                    <dd>
+                      {activeDoc.extract.engine.name}{' '}
+                      {activeDoc.extract.engine.version} ·{' '}
+                      {activeDoc.extract.page_count} trang
+                    </dd>
+                  </div>
+                  <div className="detail-row">
+                    <dt>Contract &amp; thời gian OCR</dt>
+                    <dd className="cell-mono">
+                      {activeDoc.extract.contract_version} ·{' '}
+                      {Object.entries(activeDoc.extract.timings_ms)
+                        .map(([k, v]) => `${k}: ${Math.round(v)} ms`)
+                        .join(', ') || '—'}
+                    </dd>
+                  </div>
+                  <div className="detail-row">
+                    <dt>Dấu synthetic trên phiếu</dt>
+                    <dd>
+                      {activeDoc.extract.synthetic_marker_detected
+                        ? 'Có (SYNTHETIC / MẪU MÔ PHỎNG)'
+                        : 'Không phát hiện'}
+                    </dd>
+                  </div>
                 </dl>
               </details>
             </div>
@@ -729,22 +988,14 @@ export function EirWorkspace() {
             <StateNotice
               kind="empty"
               title="Chưa có phiếu EIR để xem trước"
-              description={
-                dataMode === 'api'
-                  ? 'Bạn có thể chọn file PDF/JPEG/PNG ở khung phía trên để kiểm tra định dạng và xem trước cục bộ.'
-                  : 'Chọn một phiếu từ danh sách hoặc nạp kịch bản mẫu TV3 ở khung trên.'
-              }
+              description="Tải một ảnh JPEG/PNG hoặc PDF ở khung trên, hoặc chọn một phiếu trong danh sách."
             />
           )}
         </SectionCard>
 
         <SectionCard
-          title="Dữ liệu trích xuất &amp; xác nhận (F3)"
-          description={
-            dataMode === 'mock'
-              ? 'Sửa các trường OCR của phiếu mẫu, bấm kiểm tra lại trước khi xác nhận hoặc từ chối (chỉ trong trình duyệt).'
-              : 'Ở chế độ Backend, trình duyệt không sửa hay xác nhận phiếu. Kết quả OCR thật của hồ sơ đã lưu nằm ở mục «Hồ sơ đã lưu».'
-          }
+          title="3. Kết quả đọc OCR, đối soát &amp; xác nhận (F3)"
+          description="Kiểm tra trường trích xuất, sửa nếu cần, bấm Kiểm tra lại (/v1/validate) trước khi Xác nhận hoặc Từ chối."
           headerRight={
             activeRecord ? (
               <StatusBadge tone={RECORD_STATUS_TONE[activeRecord.status]} dot>
@@ -759,29 +1010,21 @@ export function EirWorkspace() {
             <StateNotice
               kind="empty"
               title={
-                dataMode === 'api'
-                  ? 'Chưa có kết quả OCR cho tệp này'
-                  : 'Tệp cục bộ chỉ xem trước tại trình duyệt'
+                submittingAction === 'upload'
+                  ? 'Đang chạy nhận dạng OCR trên máy chủ Python…'
+                  : 'Tệp hợp lệ — sẵn sàng gửi chạy OCR'
               }
               description={
-                dataMode === 'api'
-                  ? 'Tệp chỉ được kiểm tra và xem trước trên trình duyệt, chưa được gửi lên máy chủ nên OCR chưa chạy và không có trường trích xuất. Hồ sơ đã được OCR nằm ở mục «Hồ sơ đã lưu».'
-                  : 'Để xem và kiểm thử trường trích xuất OCR, hãy chọn một mẫu EIR synthetic trong danh sách phiên Mock phía trên.'
+                submittingAction === 'upload'
+                  ? 'PaddleOCR / pdfplumber đang trích xuất số container, ngày giờ, cảng/ICD và kiểm tra ISO 6346.'
+                  : 'Bấm nút "Tải lên & Chạy OCR thật" ở khung tiếp nhận phía trên để nhận kết quả trích xuất.'
               }
             />
           ) : !activeDoc || !activeRecord || !draftFields ? (
             <StateNotice
               kind="empty"
-              title={
-                dataMode === 'api'
-                  ? 'Chưa có bản ghi xem trước trong phiên này'
-                  : 'Chưa chọn bản ghi EIR'
-              }
-              description={
-                dataMode === 'api'
-                  ? 'Hồ sơ EIR đã lưu và kết quả OCR thật hiển thị trong mục «Hồ sơ đã lưu».'
-                  : 'Chọn một phiếu EIR trong hàng đợi phía trên để xem, chỉnh sửa và xác nhận.'
-              }
+              title="Chưa chọn bản ghi EIR"
+              description="Tải ảnh/PDF lên để trích xuất mới hoặc chọn một phiếu trong danh sách phía trên."
             />
           ) : (
             <div className="eir-review-stack">
@@ -808,15 +1051,20 @@ export function EirWorkspace() {
 
               <div className="f4-result-badges">
                 <StatusBadge
-                  tone={activeRecord.can_confirm ? 'success' : 'danger'}
+                  tone={activeRecord.can_confirm ? 'success' : 'warning'}
                 >
                   {activeRecord.can_confirm
-                    ? 'Đã qua bước kiểm tra'
-                    : 'Còn lỗi cần xử lý'}
+                    ? 'can_confirm = true (Sẵn sàng xác nhận)'
+                    : 'can_confirm = false (Cần rà soát & Kiểm tra lại)'}
                 </StatusBadge>
+                {draftFields.node_id && (
+                  <StatusBadge tone="info">
+                    Node: {draftFields.node_id}
+                  </StatusBadge>
+                )}
                 {activeDoc.extract.synthetic_marker_detected && (
                   <StatusBadge tone="warning" dot>
-                    SYNTHETIC / MOCK
+                    SYNTHETIC
                   </StatusBadge>
                 )}
               </div>
@@ -839,17 +1087,33 @@ export function EirWorkspace() {
                 </div>
               )}
 
+              {reviewReasons.length > 0 && activeRecord.status === 'pending' && (
+                <div className="f4-stale-banner" role="status">
+                  <InfoIcon size={16} />
+                  <div>
+                    <strong>
+                      Cờ yêu cầu người đối soát (review_reasons):
+                    </strong>{' '}
+                    {reviewReasons.map((r) => (
+                      <code key={r} className="code-pill">
+                        {r}
+                      </code>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {needsRevalidation && activeRecord.status === 'pending' && (
                 <div className="f4-warning-box" role="status">
                   <AlertCircleIcon size={18} />
                   <div>
                     <p className="f4-warning-box__title">
-                      Dữ liệu đã chỉnh sửa — bắt buộc kiểm tra lại
+                      Dữ liệu hoặc cờ đối soát đã thay đổi — cần kiểm tra lại
                     </p>
                     <p className="f4-warning-box__desc">
-                      Sau khi sửa trường dữ liệu, hãy bấm{' '}
-                      <strong>Kiểm tra lại</strong> để cập nhật các lỗi xác thực{' '}
-                      trước khi xác nhận.
+                      Hãy bấm <strong>Kiểm tra lại (/v1/validate)</strong> bên
+                      dưới để Python OCR xác thực lại ISO 6346 và mở khóa nút{' '}
+                      <strong>Xác nhận phiếu</strong>.
                     </p>
                   </div>
                 </div>
@@ -937,7 +1201,7 @@ export function EirWorkspace() {
                   <span className="eir-field-label">
                     <span>Số container (ISO 6346)</span>
                     <span className="eir-conf-pill">
-                      Độ tin cậy OCR:{' '}
+                      conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.container_number,
                       )}
@@ -970,9 +1234,9 @@ export function EirWorkspace() {
 
                 <label className="form-field">
                   <span className="eir-field-label">
-                    <span title="size_type_code">Mã kích cỡ / loại</span>
+                    <span>Mã kích cỡ / loại (size_type_code)</span>
                     <span className="eir-conf-pill">
-                      Độ tin cậy OCR:{' '}
+                      conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.size_type_code,
                       )}
@@ -1001,7 +1265,9 @@ export function EirWorkspace() {
                   <span>TEU (1 hoặc 2)</span>
                   <select
                     className="field-select"
-                    value={draftFields.teu === null ? '' : String(draftFields.teu)}
+                    value={
+                      draftFields.teu === null ? '' : String(draftFields.teu)
+                    }
                     disabled={
                       activeRecord.status !== 'pending' ||
                       submittingAction !== null
@@ -1014,7 +1280,7 @@ export function EirWorkspace() {
                       )
                     }}
                   >
-                    <option value="">— Chưa xác định —</option>
+                    <option value="">null (Chưa xác định)</option>
                     <option value="1">1 TEU (20 ft)</option>
                     <option value="2">2 TEU (40 ft)</option>
                   </select>
@@ -1022,9 +1288,9 @@ export function EirWorkspace() {
 
                 <label className="form-field">
                   <span className="eir-field-label">
-                    <span title="issuer_code">Đơn vị phát hành</span>
+                    <span>Đơn vị phát hành (issuer_code)</span>
                     <span className="eir-conf-pill">
-                      Độ tin cậy OCR:{' '}
+                      conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.issuer_code,
                       )}
@@ -1051,9 +1317,9 @@ export function EirWorkspace() {
 
                 <label className="form-field">
                   <span className="eir-field-label">
-                    <span title="transaction_type">Loại giao dịch</span>
+                    <span>Loại giao dịch (transaction_type)</span>
                     <span className="eir-conf-pill">
-                      Độ tin cậy OCR:{' '}
+                      conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.transaction_type,
                       )}
@@ -1069,11 +1335,12 @@ export function EirWorkspace() {
                     onChange={(e) =>
                       updateDraftField(
                         'transaction_type',
-                        (e.target.value || null) as EirExtractedFields['transaction_type'],
+                        (e.target.value ||
+                          null) as EirExtractedFields['transaction_type'],
                       )
                     }
                   >
-                    <option value="">— Chưa xác định —</option>
+                    <option value="">null (Chưa xác định)</option>
                     {EIR_TRANSACTION_TYPES.map((t) => (
                       <option key={t} value={t}>
                         {EIR_TRANSACTION_LABELS[t]}
@@ -1084,9 +1351,9 @@ export function EirWorkspace() {
 
                 <label className="form-field">
                   <span className="eir-field-label">
-                    <span title="vehicle_mode">Phương thức</span>
+                    <span>Phương thức (vehicle_mode)</span>
                     <span className="eir-conf-pill">
-                      Độ tin cậy OCR:{' '}
+                      conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.vehicle_mode,
                       )}
@@ -1102,11 +1369,12 @@ export function EirWorkspace() {
                     onChange={(e) =>
                       updateDraftField(
                         'vehicle_mode',
-                        (e.target.value || null) as EirExtractedFields['vehicle_mode'],
+                        (e.target.value ||
+                          null) as EirExtractedFields['vehicle_mode'],
                       )
                     }
                   >
-                    <option value="">— Chưa có dữ liệu —</option>
+                    <option value="">null (Chưa có dữ liệu)</option>
                     {EIR_VEHICLE_MODES.map((m) => (
                       <option key={m} value={m}>
                         {EIR_VEHICLE_MODE_LABELS[m]}
@@ -1119,7 +1387,7 @@ export function EirWorkspace() {
                   <span className="eir-field-label">
                     <span>Thời điểm thực tế (UTC+7 · Asia/Ho_Chi_Minh)</span>
                     <span className="eir-conf-pill">
-                      Độ tin cậy OCR:{' '}
+                      conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.event_time_utc,
                       )}
@@ -1157,7 +1425,7 @@ export function EirWorkspace() {
                 </label>
 
                 <label className="form-field">
-                  <span title="event_time_raw">Chuỗi ngày giờ gốc</span>
+                  <span>Chuỗi ngày giờ gốc (event_time_raw)</span>
                   <input
                     type="text"
                     className="field-input cell-mono"
@@ -1177,10 +1445,63 @@ export function EirWorkspace() {
                 </label>
               </div>
 
+              {dataMode === 'api' && activeRecord.status === 'pending' && (
+                <div className="f4-stale-banner" role="group" aria-label="Xác nhận thủ công bắt buộc">
+                  <div className="page-stack">
+                    <label className="checkbox-row">
+                      <input
+                        type="checkbox"
+                        checked={eventTimeConfirmed}
+                        disabled={submittingAction !== null}
+                        onChange={(e) => {
+                          const checked = e.target.checked
+                          setEventTimeConfirmedByPage((prev) => ({
+                            ...prev,
+                            [activePageNum]: checked,
+                          }))
+                          setNeedsRevalidation(true)
+                          setActionNotice(null)
+                        }}
+                      />
+                      <span>
+                        <strong>
+                          Tôi đã đối chiếu thời điểm sự kiện trên chứng từ gốc
+                        </strong>{' '}
+                        (<code>event_time_confirmed = true</code> · bắt buộc
+                        theo contract 0.3 trước khi xác nhận)
+                      </span>
+                    </label>
+
+                    {hasMultiContainerReason && (
+                      <label className="checkbox-row">
+                        <input
+                          type="checkbox"
+                          checked={multiContainerResolved}
+                          disabled={submittingAction !== null}
+                          onChange={(e) => {
+                            const checked = e.target.checked
+                            setMultiContainerResolvedByPage((prev) => ({
+                              ...prev,
+                              [activePageNum]: checked,
+                            }))
+                          }}
+                        />
+                        <span>
+                          <strong>
+                            Phiếu có nhiều mã container — tôi xác nhận chỉ chốt
+                            duy nhất mã container đang nhập ở trên
+                          </strong>
+                        </span>
+                      </label>
+                    )}
+                  </div>
+                </div>
+              )}
+
               <p className="field-hint">
-                Lưu ý về độ tin cậy OCR: đây là điểm thấp nhất của các vùng chữ
-                trong dòng (hoặc 100% với PDF có lớp chữ), không phải độ chính xác
-                đã hiệu chỉnh.
+                Lưu ý về confidence: đây là điểm thấp nhất của các box OCR trong
+                dòng (hoặc 1.00 với PDF có lớp chữ), không phải độ chính xác đã
+                hiệu chỉnh.
               </p>
 
               <div className="form-grid-2">
@@ -1195,7 +1516,7 @@ export function EirWorkspace() {
                     }
                     onChange={(e) => setDraftShipmentId(e.target.value)}
                   >
-                    <option value="">Chưa gắn lô hàng</option>
+                    <option value="">Chưa gắn lô hàng (nullable)</option>
                     {shipments.map((s) => (
                       <option key={s.id} value={s.id}>
                         {s.referenceCode ?? formatShortEntityId(s.id)} ·{' '}
@@ -1206,10 +1527,10 @@ export function EirWorkspace() {
                 </label>
 
                 <label className="form-field">
-                  <span>Lý do nếu từ chối (tùy chọn)</span>
+                  <span>Lý do nếu từ chối (tùy chọn, tối đa 500 ký tự)</span>
                   <input
                     type="text"
-                    maxLength={200}
+                    maxLength={500}
                     className="field-input"
                     value={rejectionReason}
                     disabled={
@@ -1238,7 +1559,7 @@ export function EirWorkspace() {
                       <span>Đang kiểm tra lại…</span>
                     </>
                   ) : (
-                    <span>Kiểm tra lại</span>
+                    <span>Kiểm tra lại (/v1/validate)</span>
                   )}
                 </button>
 
@@ -1250,14 +1571,13 @@ export function EirWorkspace() {
                 >
                   {submittingAction === 'confirm'
                     ? 'Đang xác nhận…'
-                    : 'Xác nhận phiếu'}
+                    : 'Xác nhận phiếu (Confirm)'}
                 </button>
 
                 <button
                   type="button"
                   className="btn btn--danger"
                   disabled={
-                    !canDecideInBrowser ||
                     activeRecord.status !== 'pending' ||
                     submittingAction !== null
                   }
@@ -1265,13 +1585,14 @@ export function EirWorkspace() {
                 >
                   {submittingAction === 'reject'
                     ? 'Đang từ chối…'
-                    : 'Từ chối phiếu'}
+                    : 'Từ chối (Reject)'}
                 </button>
               </div>
 
               {activeDoc.confirmedAt && activeRecord.status === 'confirmed' && (
                 <p className="field-hint">
-                  Xác nhận lúc (UTC+7): {formatDateTimeVn(activeDoc.confirmedAt)}
+                  Đã xác nhận lúc (UTC+7):{' '}
+                  {formatDateTimeVn(activeDoc.confirmedAt)}
                 </p>
               )}
               {activeDoc.rejectionReason &&
@@ -1280,91 +1601,27 @@ export function EirWorkspace() {
                     Lý do từ chối: {activeDoc.rejectionReason}
                   </p>
                 )}
+              {activeDoc.audit && activeDoc.audit.length > 0 && (
+                <details className="eir-diagnostics">
+                  <summary>
+                    Nhật ký đối soát (audit · {activeDoc.audit.length} sự kiện)
+                  </summary>
+                  <ul>
+                    {activeDoc.audit.map((ev) => (
+                      <li key={`${ev.revision}-${ev.occurredAt}`}>
+                        Revision {ev.revision} · <strong>{ev.eventType}</strong>{' '}
+                        → {ev.resultingStatus} ·{' '}
+                        {formatDateTimeVn(ev.occurredAt)}
+                        {ev.reason ? ` · "${ev.reason}"` : ''}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </div>
           )}
         </SectionCard>
       </div>
     </div>
-  )
-}
-
-type UploadStage = {
-  key: string
-  label: string
-  tone: BadgeTone
-  status: string
-  detail: string
-}
-
-/**
- * Backend mode: states each step from local preview to authorised review and
- * why it is or is not reachable from the browser. Nothing here sends the file.
- */
-function EirUploadStages({
-  hasLocalFile,
-  uploadReason,
-}: {
-  hasLocalFile: boolean
-  uploadReason: string
-}) {
-  const stages: UploadStage[] = [
-    {
-      key: 'preview',
-      label: '1. Xem trước cục bộ',
-      tone: hasLocalFile ? 'success' : 'neutral',
-      status: hasLocalFile ? 'Đã kiểm tra' : 'Chưa chọn tệp',
-      detail: hasLocalFile
-        ? 'Định dạng, magic bytes và kích thước đã được kiểm tra ngay trên trình duyệt.'
-        : 'Chọn một tệp PDF, JPEG hoặc PNG để kiểm tra và xem trước.',
-    },
-    {
-      key: 'ocr',
-      label: '2. Gửi tệp và chạy OCR',
-      tone: 'warning',
-      status: 'Bị khóa',
-      detail: uploadReason,
-    },
-    {
-      key: 'result',
-      label: '3. Kết quả trích xuất',
-      tone: 'neutral',
-      status: 'Chưa có',
-      detail:
-        'Chỉ có khi OCR đã chạy trên máy chủ. Trình duyệt không tự đoán hay tạo trường trích xuất.',
-    },
-    {
-      key: 'saved',
-      label: '4. Hồ sơ EIR đã lưu',
-      tone: 'info',
-      status: 'Xem được',
-      detail:
-        'Hồ sơ synthetic do người vận hành gửi qua máy chủ được hiển thị ở mục «Hồ sơ đã lưu», kèm kết quả OCR thật.',
-    },
-    {
-      key: 'review',
-      label: '5. Duyệt có thẩm quyền',
-      tone: 'warning',
-      status: 'Bị khóa',
-      detail:
-        'Xác nhận hoặc từ chối cần danh tính người duyệt được phê duyệt; hiện chưa có.',
-    },
-  ]
-  return (
-    <section className="eir-upload-stages" aria-label="Các bước từ chứng từ đến hồ sơ EIR">
-      <ol className="eir-upload-stages__list">
-        {stages.map((stage) => (
-          <li key={stage.key} className="eir-upload-stages__item">
-            <div className="eir-upload-stages__head">
-              <strong>{stage.label}</strong>
-              <StatusBadge tone={stage.tone}>{stage.status}</StatusBadge>
-            </div>
-            <p className="cell-secondary">{stage.detail}</p>
-          </li>
-        ))}
-      </ol>
-      <a className="btn btn--secondary btn--sm" href="#/eir?tab=live">
-        Mở «Hồ sơ đã lưu»
-      </a>
-    </section>
   )
 }
