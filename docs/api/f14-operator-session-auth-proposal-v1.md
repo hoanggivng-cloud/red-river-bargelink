@@ -4,7 +4,7 @@ Trạng thái: **PROPOSED / PENDING_APPROVAL**, 14/12/2026. Chưa có quyết đ
 
 > **ĐỀ XUẤT TÀI LIỆU — CHƯA ĐƯỢC DUYỆT, CHƯA TRIỂN KHAI.** Cả chín quyết định D1–D9 (mục 13) đang ở trạng thái `PENDING_APPROVAL`.
 
-Liên quan: [tv6-eir-browser-upload-gap-v1.md](tv6-eir-browser-upload-gap-v1.md) (thêm ở PR #70, đã gộp vào nhánh của PR #69; chưa có trên `main`), [tv5-eir-workflow-api-v1.md](tv5-eir-workflow-api-v1.md), [tv5-eir-confirm-reject-audit-v1.md](tv5-eir-confirm-reject-audit-v1.md), BA `FR-F14-01`, `OQ-17`, `TC022`.
+Liên quan: [tv6-eir-browser-upload-gap-v1.md](tv6-eir-browser-upload-gap-v1.md) (thêm ở PR #70, vào `main` qua PR #69), [tv5-eir-workflow-api-v1.md](tv5-eir-workflow-api-v1.md), [tv5-eir-confirm-reject-audit-v1.md](tv5-eir-confirm-reject-audit-v1.md), BA `FR-F14-01`, `OQ-17`, `TC022`.
 
 ## 1. Hiện trạng (đã kiểm ngày 14/12/2026)
 
@@ -12,7 +12,7 @@ Liên quan: [tv6-eir-browser-upload-gap-v1.md](tv6-eir-browser-upload-gap-v1.md)
 - Đăng nhập trên giao diện là `demo_preview` (`apps/frontend/src/context/authSession.ts`): chỉ lưu tên hiển thị trong sessionStorage/localStorage, không cấp quyền API nào.
 - Upload và review EIR (`/eirs/extract`, `/eirs/workflow*`) chỉ mở ở development/test, chỉ nhận client loopback, cần token dev của người vận hành. Hợp đồng cấm đưa token này vào trình duyệt.
 - `EirReviewAudit` đã có `actorId`, `actorVerification` (`verified | unverified`) và `actorSource`; hiện luôn ghi `NULL / unverified / local_demo`. `PhieuEir` chưa có cột người tải lên.
-- `GET /capabilities` trả `authentication: "none"`, `eirBrowserMutations: false` (hằng số). Endpoint này và cờ chặn ghi danh mục (AUD-01) thuộc PR #69, chưa có trên `main`.
+- `GET /capabilities` trả `authentication: "none"`, `eirBrowserMutations: false` (hằng số). Endpoint này và cờ chặn ghi danh mục (AUD-01) vào `main` qua PR #69 ngày 14/12/2026.
 - BA: F14 là Optional, ma trận vai trò `PENDING_APPROVAL` (A1 điều phối viên, A2 đại diện ICD/sà lan, A3 quản trị, A4 cán bộ what-if).
 
 ## 2. Hướng đề xuất
