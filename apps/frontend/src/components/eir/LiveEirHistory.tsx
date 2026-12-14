@@ -1,3 +1,7 @@
+import { useDataMode } from '../../context/useDataMode'
+import { canUseEirLocalDemo } from '../../utils/eirLocalDemoAccess'
+import { EirAuditTimeline } from './EirAuditTimeline'
+import type { EirAuditItem } from '../../types/eir'
 import { useCallback, useEffect, useState } from 'react'
 import { apiGet, ApiClientError } from '../../api/client'
 import { SectionCard } from '../ui/SectionCard'
@@ -11,7 +15,7 @@ type EirSummary = {
   originalFilename: string | null
   mimeType: string
   status: string
-  dataLabel: 'synthetic'
+  dataLabel: 'synthetic' | 'estimated' | 'real'
   uploadedAt: string
   sha256: string
 }
@@ -46,9 +50,8 @@ type EirDetail = {
       }>
     }
   }>
-  audit: Array<{ eventType: string; occurredAt: string; revision: number; resultingStatus: string; reason: string | null }>
+  audit: EirAuditItem[]
 }
-
 
 /** OCR review reason codes (services/ocr validation.py) in business Vietnamese. */
 const REVIEW_REASON_LABELS: Record<string, string> = {
@@ -93,11 +96,6 @@ function displayEirStatus(status: string) {
     : status
 }
 
-function displayAuditEvent(eventType: string) {
-  if (eventType === 'confirmed') return 'Đã xác nhận'
-  if (eventType === 'rejected') return 'Đã từ chối'
-  return eventType
-}
 
 const DOCUMENT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
@@ -115,17 +113,47 @@ function writeSelectedDocumentId(id: string) {
 }
 
 export function LiveEirHistory() {
+  const { capabilities } = useDataMode()
+  const localDemo = canUseEirLocalDemo(capabilities)
   const [documents, setDocuments] = useState<EirSummary[]>([])
   const [selected, setSelected] = useState<EirDetail | null>(null)
+  const [demoActive, setDemoActive] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
 
   const loadHistory = useCallback(async (signal?: AbortSignal, preferredId?: string | null) => {
     try {
+      const wanted = preferredId ?? readRequestedDocumentId()
+      try {
+        if (!localDemo) throw new Error('Local demo unavailable');
+        const demoRes = await apiGet<{ data: EirDetail[] }>('/eirs/local-demo/documents', signal)
+        setDemoActive(true)
+        const summaries: EirSummary[] = demoRes.data.map((item) => ({
+          id: item.document.id,
+          originalFilename: item.document.originalFilename,
+          mimeType: item.document.mimeType,
+          status: item.document.status,
+          dataLabel: item.document.dataLabel,
+          uploadedAt: item.document.uploadedAt,
+          sha256: item.document.sha256,
+        }))
+        setDocuments(summaries)
+        const match = wanted ? demoRes.data.find((item) => item.document.id.toLowerCase() === wanted) : undefined
+        setNotice(
+          wanted && !match
+            ? `Không tìm thấy hồ sơ ${wanted}; đang hiển thị hồ sơ mới nhất.`
+            : null,
+        )
+        setSelected(match ?? demoRes.data[0] ?? null)
+        return
+      } catch (demoErr) {
+        if (demoErr instanceof DOMException && demoErr.name === 'AbortError') return
+        setDemoActive(false)
+      }
+
       const response = await apiGet<{ data: EirSummary[] }>('/eirs/research-read/documents', signal)
       setDocuments(response.data)
-      const wanted = preferredId ?? readRequestedDocumentId()
       const match = wanted ? response.data.find((item) => item.id.toLowerCase() === wanted) : undefined
       setNotice(
         wanted && !match
@@ -145,7 +173,7 @@ export function LiveEirHistory() {
     } finally {
       if (!signal?.aborted) setLoading(false)
     }
-  }, [])
+  }, [localDemo])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -181,7 +209,10 @@ export function LiveEirHistory() {
     setError(null)
     setNotice(null)
     try {
-      setSelected(await apiGet<EirDetail>(`/eirs/research-read/documents/${encodeURIComponent(id)}`))
+      const endpoint = demoActive
+        ? `/eirs/local-demo/documents/${encodeURIComponent(id)}`
+        : `/eirs/research-read/documents/${encodeURIComponent(id)}`
+      setSelected(await apiGet<EirDetail>(endpoint))
       writeSelectedDocumentId(id)
     } catch (loadError) {
       setError(formatError(loadError))
@@ -193,14 +224,21 @@ export function LiveEirHistory() {
   return (
     <div className="page-stack" data-testid="live-eir-history">
       <SectionCard title="Hồ sơ EIR đã lưu · dữ liệu nghiên cứu synthetic">
-        <p role="note">Hồ sơ đọc từ máy chủ Backend. Chỉ hiển thị bản ghi synthetic; tải lên và xác nhận cần quyền người vận hành, hiện chưa cấp cho trình duyệt.</p>
+        {demoActive ? (
+          <p role="note">
+            Đang đọc toàn bộ hồ sơ OCR đã lưu qua máy chủ Backend local. Mở mục{' '}
+            <a href="#/eir?tab=digitize"><strong>Số hóa EIR</strong></a> để tải ảnh/PDF mới, chỉnh sửa, kiểm tra lại và xác nhận/từ chối.
+          </p>
+        ) : (
+          <p role="note">Hồ sơ đọc từ máy chủ Backend. Chỉ hiển thị bản ghi synthetic; tải lên và xác nhận cần quyền người vận hành, hiện chưa cấp cho trình duyệt.</p>
+        )}
         <fieldset className="eir-readonly-controls" disabled>
           <legend>Thao tác cần quyền người vận hành</legend>
           <label className="field"><span>Chọn chứng từ PDF/JPEG/PNG</span><input type="file" accept="application/pdf,image/jpeg,image/png" /></label>
           <button type="button">Tải lên và chạy OCR</button>{' '}
           <button type="button">Xác nhận</button>{' '}
           <button type="button">Từ chối</button>
-          <p>Ứng dụng chưa có đăng nhập người vận hành, nên các thao tác tải lên và xác nhận bị khóa. Trình duyệt không lưu hay gửi mã truy cập.</p>
+          <p>Ứng dụng chưa có đăng nhập người vận hành, nên các thao tác tải lên và xác nhận tại màn hình lịch sử bị khóa.{demoActive ? ' Dùng tab Số hóa EIR cho phiên demo loopback.' : ''}</p>
         </fieldset>
         <div className="catalog-actions">
           <button
@@ -215,7 +253,17 @@ export function LiveEirHistory() {
         {notice && <p className="f5-status-box" role="status">{notice}</p>}
         {loading && <StateNotice kind="loading" title="Đang tải hồ sơ EIR…" description="Đang lấy lịch sử và kết quả OCR từ API thật." />}
         {error && <StateNotice kind="error" title="Không tải được lịch sử EIR" description={error} actionLabel="Thử lại" onAction={() => { setLoading(true); setError(null); void loadHistory() }} />}
-        {!loading && !error && documents.length === 0 && <StateNotice kind="empty" title="Chưa có hồ sơ synthetic" description="Hồ sơ xuất hiện ở đây sau khi người vận hành gửi một chứng từ synthetic qua công cụ tin cậy trên máy chủ và OCR đã chạy. Trình duyệt không tạo hồ sơ thay." />}
+        {!loading && !error && documents.length === 0 && (
+          <StateNotice
+            kind="empty"
+            title="Chưa có hồ sơ synthetic"
+            description={
+              demoActive
+                ? 'Mở tab Số hóa EIR để tải ảnh/PDF đầu tiên lên và chạy OCR thật.'
+                : 'Hồ sơ xuất hiện ở đây sau khi người vận hành gửi một chứng từ synthetic qua công cụ tin cậy trên máy chủ và OCR đã chạy.'
+            }
+          />
+        )}
         {documents.length > 0 && (
           <label className="field">
             <span>Hồ sơ đã lưu</span>
@@ -234,7 +282,7 @@ export function LiveEirHistory() {
 export function LiveEirDocumentView({ detail: selected }: { detail: EirDetail }) {
   return (
         <SectionCard title="Kết quả OCR đã lưu">
-          <p><strong>Nhãn dữ liệu:</strong> synthetic · <strong>Trạng thái:</strong> {displayEirStatus(selected.document.status)} · <strong>Tải lên:</strong> {formatDateTimeVn(selected.document.uploadedAt)}</p>
+          <p><strong>Nhãn dữ liệu:</strong> {selected.document.dataLabel} · <strong>Trạng thái:</strong> {displayEirStatus(selected.document.status)} · <strong>Tải lên:</strong> {formatDateTimeVn(selected.document.uploadedAt)}</p>
           {selected.attempts.map((attempt) => (
             <section key={attempt.attemptNumber} aria-label={`Lần OCR ${attempt.attemptNumber}`}>
               <h3>Lần xử lý OCR {attempt.attemptNumber}</h3>
@@ -271,8 +319,7 @@ export function LiveEirDocumentView({ detail: selected }: { detail: EirDetail })
               ))}
             </section>
           ))}
-          <h3>Lịch sử kiểm tra</h3>
-          {selected.audit.length ? <ul>{selected.audit.map((event, index) => <li key={`${event.revision}-${index}`}>{displayAuditEvent(event.eventType)} · {displayEirStatus(event.resultingStatus)} · {formatDateTimeVn(event.occurredAt)}{event.reason ? ` · ${event.reason}` : ''}</li>)}</ul> : <p>Chưa có sự kiện xác nhận hoặc từ chối.</p>}
+          <EirAuditTimeline events={selected.audit} />
         </SectionCard>
   )
 }

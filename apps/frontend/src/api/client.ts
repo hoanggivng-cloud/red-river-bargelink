@@ -101,6 +101,7 @@ function summarizeHttpError(
       details,
     }
   }
+  if (statusCode === 401) return { message: 'Phiên truy cập không hợp lệ hoặc chưa được xác thực. Thao tác chưa hoàn tất.', details: [] }
   if (statusCode === 403) {
     if (
       payload?.code === 'CATALOG_WRITES_DISABLED' ||

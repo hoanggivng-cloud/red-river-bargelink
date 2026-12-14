@@ -1,3 +1,6 @@
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { validateEnvironment } from './environment';
 
 describe('validateEnvironment planning worker gates', () => {
@@ -73,6 +76,33 @@ describe('validateEnvironment planning worker gates', () => {
     ).toBe(true);
   });
 
+  it('keeps local EIR demo and local store path disabled by default and development-only', () => {
+    const defaults = validateEnvironment({});
+    expect(defaults.EIR_LOCAL_DEMO_ENABLED).toBe(false);
+    expect(defaults.EIR_LOCAL_STORE_PATH).toBe('');
+    expect(() =>
+      validateEnvironment({
+        NODE_ENV: 'production',
+        EIR_LOCAL_DEMO_ENABLED: true,
+      }),
+    ).toThrow(/development or test/);
+    expect(() =>
+      validateEnvironment({
+        NODE_ENV: 'production',
+        EIR_LOCAL_STORE_PATH: '/private/tmp/eir-local-demo/store.json',
+      }),
+    ).toThrow(/development or test/);
+    const enabled = validateEnvironment({
+      NODE_ENV: 'development',
+      EIR_LOCAL_DEMO_ENABLED: true,
+      EIR_LOCAL_STORE_PATH: '/private/tmp/eir-local-demo/store.json',
+    });
+    expect(enabled.EIR_LOCAL_DEMO_ENABLED).toBe(true);
+    expect(enabled.EIR_LOCAL_STORE_PATH).toBe(
+      '/private/tmp/eir-local-demo/store.json',
+    );
+  });
+
   it('uses a separate provisional OCR extraction timeout and validates its bounds', () => {
     expect(validateEnvironment({}).OCR_EXTRACT_TIMEOUT_MS).toBe(30_000);
     expect(
@@ -136,5 +166,43 @@ describe('validateEnvironment planning worker gates', () => {
     });
     expect(result.PLANNING_WORKER_ENABLED).toBe(true);
     expect(result.PLANNING_WORKER_LEASE_MS).toBe(90_000);
+  });
+  it('preserves local-demo storage gates with multi-origin configuration', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'eir-origin-config-'));
+    try {
+      const base = {
+        NODE_ENV: 'test',
+        FRONTEND_ORIGINS: 'http://localhost:5173,http://127.0.0.1:5173',
+      };
+      expect(validateEnvironment(base).EIR_LOCAL_DEMO_ENABLED).toBe(false);
+      expect(() =>
+        validateEnvironment({ ...base, EIR_LOCAL_DEMO_ENABLED: true }),
+      ).toThrow('EIR_LOCAL_STORE_PATH');
+      const enabled = validateEnvironment({
+        ...base,
+        EIR_LOCAL_DEMO_ENABLED: true,
+        EIR_LOCAL_STORE_PATH: join(dir, 'eir-local-demo', 'store.json'),
+      });
+      expect(enabled.FRONTEND_ORIGINS).toEqual([
+        'http://localhost:5173',
+        'http://127.0.0.1:5173',
+      ]);
+      expect(enabled.EIR_LOCAL_DEMO_ENABLED).toBe(true);
+      expect(() =>
+        validateEnvironment({
+          ...base,
+          NODE_ENV: 'production',
+          EIR_LOCAL_DEMO_ENABLED: true,
+        }),
+      ).toThrow('development or test');
+      expect(
+        validateEnvironment({
+          NODE_ENV: 'production',
+          OPTIMIZER_URL: 'https://optimizer.example.com',
+        }).EIR_LOCAL_DEMO_ENABLED,
+      ).toBe(false);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

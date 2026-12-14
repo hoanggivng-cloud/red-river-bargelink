@@ -18,6 +18,8 @@ export interface ServerCapabilities {
   eirBrowserMutations: false;
   /** Read-only synthetic EIR research documents. */
   eirResearchRead: boolean;
+  /** Local loopback development EIR full-stack workflow (/api/v1/eirs/local-demo). */
+  eirLocalDemo: boolean;
   /** Research-only F4/F5 optimizer execution through NestJS. */
   optimizerResearchDemo: boolean;
 }
@@ -47,6 +49,9 @@ export class CapabilitiesController {
       eirResearchRead:
         devOrTest &&
         this.config.get<boolean>('EIR_BROWSER_READ_ENABLED', false) === true,
+      eirLocalDemo:
+        devOrTest &&
+        this.config.get<boolean>('EIR_LOCAL_DEMO_ENABLED', false) === true,
       optimizerResearchDemo:
         devOrTest &&
         this.config.get<boolean>('OPTIMIZER_RESEARCH_DEMO_ENABLED', false) ===

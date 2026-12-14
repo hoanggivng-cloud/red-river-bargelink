@@ -6,6 +6,7 @@ copied from any real receipt.
 """
 
 from bargelink_ocr.extract import extract_fields
+from bargelink_ocr.pipeline import _looks_upright
 from bargelink_ocr.schemas import TransactionType, VehicleMode
 
 TITLE_GATE_IN = "PHIEU GIAO NHAN CONTAINER DIEN TU Ha bai"
@@ -120,3 +121,13 @@ def test_inline_size_type_label():
     r = extract_fields("Loai Cont Size/Type 45G1 Trang thai F")
     assert r.fields.size_type_code == "45G1"
     assert r.fields.teu == 2
+
+
+def test_looks_upright_accepts_real_table_and_header_lines():
+    assert _looks_upright("CANG HAI PHONG\nPHIEU GIAO NHAN CONTAINER")
+    assert _looks_upright("So xe 15C-123.45 Thoi gian xe vao\nSo Cont CSQU3054383")
+
+
+def test_looks_upright_rejects_upside_down_or_noise():
+    assert not _looks_upright("uuu 1234\nxyz abc")
+    assert not _looks_upright("")

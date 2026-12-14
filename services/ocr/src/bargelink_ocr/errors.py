@@ -1,4 +1,4 @@
-"""Error codes returned by the internal OCR service (contract v0.2-proposed)."""
+"""Error codes returned by the internal OCR service (contract v0.3-proposed)."""
 
 from enum import StrEnum
 

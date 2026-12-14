@@ -49,6 +49,7 @@ export function DataModeProvider({
   }, [])
 
   const setDataMode = useCallback((mode: DataMode) => {
+    if (mode === 'api') setCapabilities({ kind: 'loading' })
     storeDataMode(mode)
     setDataModeState(mode)
   }, [])
