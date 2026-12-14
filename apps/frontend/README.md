@@ -8,6 +8,7 @@ React, TypeScript, Vite và Leaflet cho giao diện điều phối Red River Bar
 |---|---|
 | Danh mục/lô/Excel | Đã có client NestJS và giao diện |
 | Kế hoạch/kết quả | Đọc kế hoạch, phân bổ; có bảng/bản đồ/Gantt; chưa có API tạo kế hoạch vận hành |
+| Kế hoạch nghiên cứu từ DB | Chọn scenario/lô đã nhập, chạy ba mode qua NestJS, lưu và mở lại F6; cần bật gate nghiên cứu riêng, không vẽ Gantt giả định như lịch chạy thật |
 | F4/F5 HTTP | Panel research BASE riêng gọi NestJS, tắt mặc định; F4 fixture, F5 chỉ BASE đã ghim, không lưu kế hoạch |
 | EIR browser read | Có thể đọc hồ sơ synthetic qua NestJS khi read gate riêng được bật; upload/review/confirm browser vẫn disabled |
 | F5/F6/F7/F12/F13 Hybrid | Explorer, phân bổ, so sánh, F12 scenario A/B và báo cáo dùng evidence offline đã ghim trong frontend; không gọi Hybrid HTTP solver |

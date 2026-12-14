@@ -12,7 +12,7 @@ export function setupApp(app: INestApplication) {
     }),
   );
   app.enableCors({
-    origin: app.get(ConfigService).getOrThrow<string>('FRONTEND_ORIGIN'),
+    origin: app.get(ConfigService).getOrThrow<string[]>('FRONTEND_ORIGINS'),
   });
   SwaggerModule.setup(
     'api/docs',

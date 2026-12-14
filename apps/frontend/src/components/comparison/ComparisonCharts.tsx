@@ -24,6 +24,7 @@ type ComparisonChartsProps = {
 }
 
 type BarDatum = {
+  referenceInvalid?: boolean
   alt: Pick<F7AlternativeSummary, 'label' | 'shortLabel' | 'accentColor' | 'availability' | 'availabilityReason'> & { key: string }
   numericValue: number | null
   displayValue: string
@@ -58,6 +59,7 @@ export function SingleMetricColumnChart({
   unitLabel,
   items,
   commentary,
+  compact = false,
   emptyDescription = 'Không vẽ cột cho các phương án vô nghiệm hoặc thiếu dữ liệu đối chứng.',
 }: {
   title: string
@@ -65,6 +67,7 @@ export function SingleMetricColumnChart({
   unitLabel: string
   items: BarDatum[]
   commentary?: string | null
+  compact?: boolean
   emptyDescription?: string
 }) {
   const uid = useId().replace(/:/g, '')
@@ -74,7 +77,7 @@ export function SingleMetricColumnChart({
     .filter((v): v is number => v !== null && Number.isFinite(v) && v >= 0)
   const maxVal = validValues.length > 0 ? Math.max(...validValues) : 0
 
-  const svgWidth = Math.max(460, 74 + items.length * 105)
+  const svgWidth = Math.max(compact ? 340 : 460, 74 + items.length * 105)
   const svgHeight = 228
   const padLeft = 56
   const padRight = 16
@@ -196,7 +199,8 @@ export function SingleMetricColumnChart({
                               width={barWidth}
                               height={barH}
                               rx={7}
-                              fill={`url(#vbar-${uid}-${item.alt.key})`}
+                              fill={item.referenceInvalid !== undefined ? item.alt.accentColor : `url(#vbar-${uid}-${item.alt.key})`}
+                              opacity={item.referenceInvalid ? 0.35 : 1}
                             />
                             {barH >= 10 && (
                               <line

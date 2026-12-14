@@ -47,10 +47,9 @@ test('P0 direct routes resolve through the App shell and lazy pages', async () =
     ['#/overview', /Tổng quan điều phối vận tải/],
     ['#/shipments', /Quản lý lô hàng/],
     ['#/eir?tab=digitize', /Số hóa và đối soát EIR/],
-    // Backend mode opens the saved-records tab by default (AUD-09).
     ['#/eir', /Lịch sử EIR/],
-    ['#/planning?tab=f4', /Đầu vào tính hòa vốn nhanh/],
-    ['#/planning?tab=f5', /Cấu hình bài toán tối ưu tuần/],
+    ['#/planning?tab=f4', /1\. Chọn hàng cần vận chuyển/],
+    ['#/planning?tab=f5', /Thiết lập kế hoạch vận tải/],
     ['#/results', /Kết quả vận chuyển/],
     ['#/comparison', /So sánh phương án/],
     ['#/what-if', /So sánh kịch bản nghiên cứu/],
@@ -63,9 +62,10 @@ test('P0 direct routes resolve through the App shell and lazy pages', async () =
   }
 })
 
-test('AUD-03: without server plan-create capability F5 offers an input check, not a run', async () => {
-  const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
-  const markup = await renderRoute(App, '#/planning?tab=f5')
+test('AUD-03: legacy F5 without server plan-create capability offers an input check, not a run', async () => {
+  const { DataModeProvider } = await vite.ssrLoadModule('/src/context/DataModeContext.tsx')
+  const { WeeklyPlanningPanel } = await vite.ssrLoadModule('/src/components/planning/WeeklyPlanningPanel.tsx')
+  const markup = renderToStaticMarkup(createElement(DataModeProvider, { initialMode: 'api' }, createElement(WeeklyPlanningPanel)))
   assert.match(markup, /Kiểm tra dữ liệu đầu vào/)
   assert.doesNotMatch(markup, /Kiểm tra &amp; chạy lập kế hoạch tuần/)
   assert.doesNotMatch(markup, /Decimal\(|f5-input-mapper|Chờ TV1|Hỗ trợ v1/)

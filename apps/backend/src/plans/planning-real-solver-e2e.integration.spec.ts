@@ -246,7 +246,7 @@ databaseDescribe(
         PLANNING_WORKER_ID: 'TEST_ONLY_REAL_F5_WORKER',
         PLANNING_WORKER_LEASE_MS: 90_000,
         PLANNING_SOLVER_TIME_BUDGET_S: 45,
-        FRONTEND_ORIGIN: 'http://localhost',
+        FRONTEND_ORIGINS: ['http://localhost'],
       });
       transport = new CapturingF5HttpTransport();
       adapter = new CapturingF5HttpAdapter(config, transport);

@@ -1,0 +1,86 @@
+.f4-workflow { color: #24364b; min-width: 0; }
+.f4-workflow > .card { background: white; border: 0; border-radius: 16px; box-shadow: 0 2px 14px #17375e08; }
+.f4-workflow .card__title { font-size: 19px; color: #17375e; }
+.f4-research-label { align-self: flex-start; background: #edf3f9; color: #17375e; border-radius: 20px; padding: 8px 14px; font-size: 12px; font-weight: 600; }
+.f4-scenario-field { max-width: 640px; }
+.f4-scenario-description { color: #52647a; margin: 12px 0 22px; }
+.f4-raw-code { display: block; color: #64748b; font-size: 11px; font-weight: 400; overflow-wrap: anywhere; margin-top: 4px; }
+.f4-selection-tools, .f4-origin-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.f4-selection-tools { justify-content: space-between; margin-bottom: 16px; }
+.f4-origin-actions select { width: 140px; }
+.f4-selection-total { background: #f1f5fa; color: #17375e; padding: 12px 16px; border-radius: 10px; position: sticky; top: 8px; z-index: 1; }
+.f4-lots-scroll { max-height: 480px; overflow: auto; border-radius: 10px; margin-top: 12px; }
+.f4-lot-table thead { position: sticky; top: 0; z-index: 1; }
+.f4-lot-choice { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.f4-lot-choice input, .f4-trip-choice input { width: 19px; height: 19px; flex-shrink: 0; accent-color: #17375e; cursor: pointer; }
+.f4-lot-table .f4-selected-row td { background: #f2f6fb; }
+.f4-help { color: #64748b; font-size: 13px; margin: 14px 0 0; line-height: 1.6; }
+.f4-risk-field { max-width: 370px; margin-bottom: 22px; }
+.f4-percent-input { display: flex; align-items: center; gap: 10px; }
+.f4-percent-input input { max-width: 130px; }
+.f4-trip-list { display: grid; gap: 14px; }
+.f4-trip { border: 1px solid #e4eaf1; border-radius: 12px; padding: 18px; }
+.f4-trip--selected { border-color: #8fa6c0; background: #f6f9fc; }
+.f4-trip--unavailable { background: #fafbfc; }
+.f4-trip-choice { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.f4-eligibility { margin-left: auto; font-size: 12px; color: #75571e; background: #f8f3e9; border-radius: 20px; padding: 6px 10px; }
+.f4-eligibility--ready { color: #17375e; background: #eaf1f8; }
+.f4-trip-info { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; margin: 20px 0 0; }
+.f4-trip-info dt { color: #64748b; font-size: 12px; margin-bottom: 5px; }
+.f4-trip-info dd { margin: 0; font-size: 13px; }
+.f4-trip-reasons { color: #75571e; font-size: 13px; line-height: 1.6; margin-bottom: 0; padding-left: 20px; }
+.f4-disclosure { border-top: 1px solid #e8edf3; margin-top: 22px; padding-top: 16px; overflow-wrap: anywhere; }
+.f4-disclosure > summary { cursor: pointer; font-weight: 600; color: #17375e; padding: 8px 0; }
+.f4-disclosure-body { padding-top: 16px; display: grid; gap: 16px; }
+.f4-workflow pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; max-height: 420px; overflow: auto; }
+.f4-compare-action { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+.f4-compare-action p { color: #64748b; margin: 6px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+.f4-workflow .f4-compare-button { background: #17375e; min-height: 46px; padding-inline: 26px; flex-shrink: 0; }
+.f4-cost-overview { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; padding: 18px 0 14px; }
+.f4-cost-card { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; }
+.f4-cost-card--best { border-color: #86efac; background: #f0fdf4; }
+.f4-cost-card--delta.f4-cost-card--save { border-color: #6ee7b7; background: #ecfdf5; }
+.f4-cost-card--delta.f4-cost-card--cost { border-color: #fcd34d; background: #fffbeb; }
+.f4-cost-card__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.f4-cost-badge { font-style: normal; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.f4-cost-badge--best, .f4-cost-badge--save { background: #dcfce7; color: #166534; }
+.f4-cost-badge--cost { background: #fef3c7; color: #92400e; }
+.f4-cost-badge--neutral { background: #e2e8f0; color: #475569; }
+.f4-cost-overview span, .f4-cost-overview small { font-size: 12px; color: #64748b; }
+.f4-cost-overview strong { color: #17375e; font-size: clamp(19px,1.9vw,26px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; line-height: 1.2; }
+.f4-cost-card--save strong { color: #166534; }
+.f4-cost-card--cost strong { color: #92400e; }
+.f4-cost-bars { display: grid; gap: 10px; padding: 14px 16px; margin-bottom: 16px; border: 1px solid #e8edf3; border-radius: 10px; background: #ffffff; }
+.f4-cost-bar-row { display: grid; grid-template-columns: 120px minmax(0,1fr) 130px; align-items: center; gap: 12px; }
+.f4-cost-bar-label { font-size: 12px; font-weight: 600; color: #475569; }
+.f4-cost-bar-track { height: 10px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+.f4-cost-bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+.f4-cost-bar-fill--best { background: #16a34a; }
+.f4-cost-bar-fill--road { background: #94a3b8; }
+.f4-cost-bar-fill--multi { background: #d97706; }
+.f4-cost-bar-value { font-size: 13px; font-weight: 600; color: #17375e; text-align: right; font-variant-numeric: tabular-nums; }
+.f4-threshold { background: #f1f5fa; padding: 18px; border-radius: 10px; color: #17375e; }
+.f4-threshold p { margin: 8px 0 0; }
+@media (max-width: 1000px) { .f4-trip-info { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 640px) {
+  .f4-workflow .card__body { padding: 16px; }
+  .f4-lots-scroll { max-height: 580px; }
+  .f4-lot-table, .f4-lot-table tbody, .f4-lot-table tr, .f4-lot-table td { display: block; min-width: 0; width: auto; }
+  .f4-lot-table thead { display: none; }
+  .f4-lot-table tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 8px; margin-bottom: 12px; border: 1px solid #e4eaf1; border-radius: 10px; }
+  .f4-lot-table td { border: 0; padding: 8px; white-space: normal; }
+  .f4-lot-table td:first-child, .f4-lot-table td:nth-child(3), .f4-lot-table td:last-child { grid-column: 1 / -1; }
+  .f4-lot-table td:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .f4-lot-table td:nth-child(4) { grid-column: 2; grid-row: 2; }
+  .f4-lot-table td[data-label]::before { content: attr(data-label) ': '; color: #64748b; }
+  .f4-trip { padding: 14px; }
+  .f4-trip-choice { display: grid; grid-template-columns: 20px minmax(0,1fr); align-items: flex-start; }
+  .f4-trip-choice > span:not(.f4-eligibility) { min-width: 0; }
+  .f4-eligibility { grid-column: 2; margin-left: 0; justify-self: start; }
+  .f4-trip-info { gap: 16px 12px; }
+  .f4-compare-action { flex-direction: column; align-items: stretch; }
+  .f4-cost-overview { grid-template-columns: minmax(0,1fr); }
+  .f4-cost-bar-row { grid-template-columns: minmax(0,1fr) auto; }
+  .f4-cost-bar-track { grid-column: 1 / -1; order: 3; }
+  .f4-selection-total { font-size: 13px; }
+}
