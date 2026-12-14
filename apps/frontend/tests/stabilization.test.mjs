@@ -252,3 +252,25 @@ test('research workflow: What-if research comparison keeps scenario and mode fro
     globalThis.window = previousWindow
   }
 })
+
+// Excel export: signed values (a lower-CO₂e delta) stay numeric cells.
+test('Excel export keeps negative deltas as numeric cells', async () => {
+  const { createPlanReportXlsx } = await load('utils/planReportXlsx.ts')
+  const { buildHybridResearchReport } = await load('utils/hybridResearch.ts')
+  const { getHybridResearchPreview } = await load('data/hybridResearchPreview.ts')
+  const preview = getHybridResearchPreview()
+  const scenario = preview.scenarios.find((row) => row.scenarioId === 'HYB_MEDIUM_WET_R3')
+  const report = buildHybridResearchReport(preview, scenario, new Date('2026-12-14T00:00:00Z'))
+  const archive = Buffer.from(createPlanReportXlsx(report)).toString('latin1')
+  // Green vs cheapest: 290093500 − 287041000 VND and 8031 − 8184 kgCO₂e.
+  assert.match(archive, /t="n"><v>3052500<\/v>/)
+  assert.match(archive, /t="n"><v>-153<\/v>/)
+  assert.doesNotMatch(archive, /<t xml:space="preserve">-153<\/t>/)
+
+  const table = (cells) => ({ tables: [{ id: 't', name: 'T', headings: ['v'], rows: cells.map((cell) => [cell]) }], filename: 't', warning: '' })
+  const cells = Buffer.from(createPlanReportXlsx(table([{ decimal: '-0.50' }, { decimal: '-0' }, -12.5, { decimal: '-12a' }]))).toString('latin1')
+  assert.match(cells, /t="n"><v>-0\.5<\/v>/)
+  assert.match(cells, /t="n"><v>0<\/v>/)
+  assert.match(cells, /t="n"><v>-12\.5<\/v>/)
+  assert.match(cells, /<t xml:space="preserve">-12a<\/t>/, 'non-numeric text is never coerced')
+})
