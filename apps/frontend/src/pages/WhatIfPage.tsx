@@ -220,8 +220,8 @@ export function WhatIfPage() {
   return (
     <div className="page-stack">
       <PageHeader
-        title="Phân tích độ nhạy"
-        subtitle="Chọn kế hoạch tham chiếu và xem trước cấu hình thay đổi tham số vận tải."
+        title="So sánh kịch bản nghiên cứu"
+        subtitle="Đối chiếu hai kịch bản nghiên cứu đã chạy sẵn. Cấu hình thay đổi tham số bên dưới chỉ để tham khảo, chưa chạy được."
         stageLabel="Chưa có kết quả phân tích"
         stageTone="warning"
       />

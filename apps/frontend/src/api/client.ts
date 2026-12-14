@@ -101,6 +101,22 @@ function summarizeHttpError(
       details,
     }
   }
+  if (statusCode === 403) {
+    if (
+      payload?.code === 'CATALOG_WRITES_DISABLED' ||
+      payload?.code === 'CATALOG_WRITES_LOOPBACK_ONLY'
+    ) {
+      return {
+        message:
+          'Máy chủ đang ở chế độ chỉ đọc: chưa có xác thực người dùng nên thêm, sửa, xóa và nhập dữ liệu bị khóa. Dữ liệu không bị thay đổi.',
+        details: [],
+      }
+    }
+    return {
+      message: 'Máy chủ từ chối thao tác này. Dữ liệu không bị thay đổi.',
+      details: [],
+    }
+  }
   if (statusCode === 404) {
     return {
       message: details[0] ?? 'Không tìm thấy bản ghi được yêu cầu.',

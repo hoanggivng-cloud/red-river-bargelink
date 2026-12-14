@@ -16,6 +16,7 @@ import {
 } from '../../utils/comparisonHelpers'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
+import { formatCompactNumber } from '../../utils/numberFormat'
 
 type ComparisonChartsProps = {
   bundle: F7ComparisonBundle
@@ -134,12 +135,7 @@ export function SingleMetricColumnChart({
               {(maxVal > 0 ? [0, 0.25, 0.5, 0.75, 1] : [0]).map((ratio) => {
                 const y = padTop + plotHeight * (1 - ratio)
                 const tickVal = maxVal > 0 ? maxVal * ratio : 0
-                const tickText =
-                  tickVal >= 1_000_000
-                    ? `${(tickVal / 1_000_000).toFixed(1)}M`
-                    : tickVal >= 1_000
-                      ? `${Math.round(tickVal / 1_000)}k`
-                      : String(Math.round(tickVal))
+                const tickText = formatCompactNumber(tickVal)
                 return (
                   <g key={ratio}>
                     <line
@@ -155,7 +151,7 @@ export function SingleMetricColumnChart({
                       x={padLeft - 8}
                       y={y + 3}
                       textAnchor="end"
-                      fontSize="10"
+                      fontSize="11"
                       fill="#7c8b9e"
                     >
                       {tickText}
@@ -232,7 +228,7 @@ export function SingleMetricColumnChart({
                         x={centerX}
                         y={padTop + plotHeight - 14}
                         textAnchor="middle"
-                        fontSize="10"
+                        fontSize="11"
                         fontWeight="400"
                         fill="#64748b"
                       >
@@ -254,7 +250,7 @@ export function SingleMetricColumnChart({
                         x={centerX}
                         y={padTop + plotHeight + 34}
                         textAnchor="middle"
-                        fontSize="9.8"
+                        fontSize="11"
                         fill="#64748b"
                       >
                         {item.subValue}

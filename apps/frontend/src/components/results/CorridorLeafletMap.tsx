@@ -241,6 +241,22 @@ function syncZoomDependentLayers(
   }
 }
 
+/**
+ * Leaflet 1.9 ends a zoom animation from a 250 ms timer that map.remove() does
+ * not cancel; when it fires after unmount, the removed map pane throws
+ * "Cannot read properties of undefined (reading '_leaflet_pos')" (AUD-07).
+ * Finishing the animation while the panes still exist makes that timer a no-op.
+ */
+function finishPendingZoomAnimation(map: L.Map): void {
+  const internals = map as unknown as {
+    _animatingZoom?: boolean
+    _onZoomTransitionEnd?: () => void
+  }
+  if (internals._animatingZoom && typeof internals._onZoomTransitionEnd === 'function') {
+    internals._onZoomTransitionEnd()
+  }
+}
+
 function fitCorridorBounds(map: L.Map, nodes: F6MapNode[]): void {
   if (nodes.length === 0) return
   const bounds = L.latLngBounds(
@@ -413,6 +429,8 @@ export default function CorridorLeafletMap({
       tileLayer.off()
       map.off('zoomend', handleZoomEnd)
       map.off()
+      finishPendingZoomAnimation(map)
+      map.stop()
       map.remove()
       mapRef.current = null
       routesLayerRef.current = null

@@ -4,6 +4,7 @@ import type {
   DataMode,
   MockSimulationBehavior,
 } from '../services/dataService'
+import type { CapabilitiesState } from './writeAccess'
 
 export type DataModeContextValue = {
   dataMode: DataMode
@@ -13,6 +14,9 @@ export type DataModeContextValue = {
   setMockSimulation: (behavior: MockSimulationBehavior) => void
   mockVersion: number
   resetMockData: () => void
+  /** Server capability flags (GET /capabilities); fail-closed while loading or on error. */
+  capabilities: CapabilitiesState
+  refreshCapabilities: () => void
 }
 
 export const DataModeContext = createContext<DataModeContextValue | null>(null)

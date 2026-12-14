@@ -56,8 +56,8 @@ export const NAV_PAGES: readonly NavPage[] = [
     name: 'Kết quả',
     group: 'operations',
     subtitle:
-      'Theo dõi kết quả phân bổ, bản đồ hành lang và lịch trình sà lan.',
-    stageLabel: 'Bản đồ & Gantt',
+      'Xem kết quả phân bổ, bản đồ hành lang và lịch chuyến sà lan khi có giờ ETD/ETA đã xác minh.',
+    stageLabel: 'Bản đồ & phân bổ',
   },
   {
     id: 'comparison',
@@ -72,8 +72,8 @@ export const NAV_PAGES: readonly NavPage[] = [
     name: 'What-if',
     group: 'analytics',
     subtitle:
-      'Phân tích độ nhạy theo biến động giá dầu, cước vận tải, phụ phí và tần suất chuyến sà lan.',
-    stageLabel: 'Phân tích độ nhạy',
+      'So sánh hai kịch bản nghiên cứu đã chạy sẵn; chưa chạy được kịch bản mới từ giao diện.',
+    stageLabel: 'So sánh kịch bản',
   },
   {
     id: 'catalog',

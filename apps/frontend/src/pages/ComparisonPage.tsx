@@ -10,6 +10,7 @@ import {
 } from '../components/icons/AppIcons'
 import { EntityIdPill } from '../components/ui/EntityIdPill'
 import { KpiCard } from '../components/ui/KpiCard'
+import { formatKgCo2ePerTeuValue, formatKgCo2eValue } from '../utils/numberFormat'
 import { PageHeader } from '../components/ui/PageHeader'
 import { SectionCard } from '../components/ui/SectionCard'
 import { StateNotice } from '../components/ui/StateNotice'
@@ -576,9 +577,7 @@ function PlanComparisonPage() {
                 <div className="f7-meta-item">
                   <span>Giới hạn phát thải ε</span>
                   <strong className="cell-num">
-                    {f7Bundle.emissionLimitKg !== null
-                      ? `${f7Bundle.emissionLimitKg} kgCO₂e`
-                      : 'Không giới hạn'}
+                    {formatKgCo2eValue(f7Bundle.emissionLimitKg, 'Không giới hạn')}
                   </strong>
                 </div>
               </div>
@@ -661,7 +660,7 @@ function PlanComparisonPage() {
                               <small className="cell-secondary">
                                 {formatCo2eTonnesFromKg(alt.totalCo2eKg)}
                                 {alt.co2eKgPerTeu !== null
-                                  ? ` · ${alt.co2eKgPerTeu} kgCO₂e/TEU`
+                                  ? ` · ${formatKgCo2ePerTeuValue(alt.co2eKgPerTeu)}`
                                   : ''}
                               </small>
                             )}
@@ -823,19 +822,13 @@ function PlanComparisonPage() {
                     <tr>
                       <td>Cường độ phát thải (kgCO₂e / TEU)</td>
                       <td className="cell-num">
-                        {f7Bundle.optimal.co2eKgPerTeu !== null
-                          ? `${f7Bundle.optimal.co2eKgPerTeu} kgCO₂e/TEU`
-                          : 'Chưa có dữ liệu'}
+                        {formatKgCo2ePerTeuValue(f7Bundle.optimal.co2eKgPerTeu)}
                       </td>
                       <td className="cell-num">
-                        {f7Bundle.allTruck.co2eKgPerTeu !== null
-                          ? `${f7Bundle.allTruck.co2eKgPerTeu} kgCO₂e/TEU`
-                          : 'Chưa có dữ liệu'}
+                        {formatKgCo2ePerTeuValue(f7Bundle.allTruck.co2eKgPerTeu)}
                       </td>
                       <td className="cell-num">
-                        {f7Bundle.heuristic.co2eKgPerTeu !== null
-                          ? `${f7Bundle.heuristic.co2eKgPerTeu} kgCO₂e/TEU`
-                          : 'Chưa có dữ liệu'}
+                        {formatKgCo2ePerTeuValue(f7Bundle.heuristic.co2eKgPerTeu)}
                       </td>
                       <td>—</td>
                       <td>—</td>

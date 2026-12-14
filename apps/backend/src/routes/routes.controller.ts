@@ -22,6 +22,7 @@ import {
   ApiParam,
   ApiTags,
 } from '@nestjs/swagger';
+import { CatalogWrite } from '../common/catalog-write.guard';
 import { CreateRouteDto } from './dto/create-route.dto';
 import { ListRoutesQueryDto } from './dto/list-routes-query.dto';
 import {
@@ -54,6 +55,7 @@ export class RoutesController {
     return this.routes.findOne(id);
   }
 
+  @CatalogWrite()
   @Post()
   @ApiOperation({ summary: 'Create a transport route' })
   @ApiCreatedResponse({ type: RouteResponseDto })
@@ -66,6 +68,7 @@ export class RoutesController {
     return this.routes.create(input);
   }
 
+  @CatalogWrite()
   @Patch(':id')
   @ApiOperation({ summary: 'Update a transport route' })
   @ApiParam({ name: 'id', format: 'uuid' })
@@ -80,6 +83,7 @@ export class RoutesController {
     return this.routes.update(id, input);
   }
 
+  @CatalogWrite()
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete an unreferenced transport route' })

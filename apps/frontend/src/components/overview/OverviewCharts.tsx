@@ -1,6 +1,7 @@
 import type { ShipmentRecord } from '../../types/shipments'
 import type { DashboardShipmentData } from '../../utils/overviewDashboard'
 import { formatDateTimeVn } from '../../utils/formatters'
+import { formatPercentVi } from '../../utils/numberFormat'
 
 const numberFormat = new Intl.NumberFormat('vi-VN')
 
@@ -90,8 +91,8 @@ export function ContainerMix({ data }: { data: DashboardShipmentData }) {
         <span className="dashboard-mix__segment dashboard-mix__segment--40" style={{ width: `${fortyWidth}%` }} />
       </div>
       <div className="dashboard-mix__legend">
-        <div><span className="dashboard-mix__swatch dashboard-mix__swatch--20" /><span>20 ft</span><strong>{numberFormat.format(data.containers20ft)}</strong><small>{twentyWidth.toFixed(1)}%</small></div>
-        <div><span className="dashboard-mix__swatch dashboard-mix__swatch--40" /><span>40 ft</span><strong>{numberFormat.format(data.containers40ft)}</strong><small>{fortyWidth.toFixed(1)}%</small></div>
+        <div><span className="dashboard-mix__swatch dashboard-mix__swatch--20" /><span>20 ft</span><strong>{numberFormat.format(data.containers20ft)}</strong><small>{formatPercentVi(twentyWidth, 1)}</small></div>
+        <div><span className="dashboard-mix__swatch dashboard-mix__swatch--40" /><span>40 ft</span><strong>{numberFormat.format(data.containers40ft)}</strong><small>{formatPercentVi(fortyWidth, 1)}</small></div>
       </div>
       {total !== data.containers && <p className="dashboard-empty-inline">Tổng cơ cấu theo kích thước ({numberFormat.format(total)}) khác tổng container Backend trả về ({numberFormat.format(data.containers)}); các giá trị được giữ riêng.</p>}
     </div>

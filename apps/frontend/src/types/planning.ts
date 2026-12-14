@@ -320,18 +320,18 @@ export const OBJECTIVE_MODE_META: Record<
     label: 'Chi phí kỳ vọng thấp nhất',
     shortLabel: 'Tối ưu chi phí',
     supportedInV1: true,
-    note: 'Được ánh xạ trong f5-input-mapper.ts và f5-http-integration-contract-v1.md.',
+    note: 'Tối thiểu hóa tổng chi phí kỳ vọng (cước, phạt lỡ tàu) theo mô hình MILP đã chốt.',
   },
   balanced: {
     label: 'Cân bằng chi phí – phát thải',
     shortLabel: 'Cân bằng chi phí & CO₂e',
     supportedInV1: false,
-    note: 'Chưa được f5-input-mapper / TV1 chốt trọng số hoặc epsilon; bị từ chối ở v1.',
+    note: 'Chưa dùng được: nhóm mô hình chưa chốt trọng số chi phí – phát thải.',
   },
   green: {
     label: 'Giảm phát thải xanh nhất',
     shortLabel: 'Ưu tiên giảm phát thải',
     supportedInV1: false,
-    note: 'Chưa có semantics/công thức mục tiêu được TV1 chốt; bị từ chối ở v1.',
+    note: 'Chưa dùng được: nhóm mô hình chưa chốt công thức mục tiêu phát thải.',
   },
 }
