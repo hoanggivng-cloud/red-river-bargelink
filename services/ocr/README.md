@@ -23,7 +23,7 @@ py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m uvicorn bargelink_ocr.app:app --host 127.0.0.1 --port 8002
 ```
 
-Model có thể được tải lần đầu; thiếu engine thì ảnh/scan trả lỗi, không sinh kết quả giả. Chạy kiểm tra trong venv: `ruff check .`, `ruff format --check .`, `mypy src tools eval`, `pytest`.
+Model có thể được tải lần đầu; thiếu engine thì ảnh/scan trả lỗi, không sinh kết quả giả. Khi build Docker ([Dockerfile](Dockerfile)), `ARG INSTALL_OCR` mặc định là `false` (chỉ đọc PDF có lớp chữ); muốn chạy OCR ảnh/PDF scan trong container phải truyền `--build-arg INSTALL_OCR=true` (lưu ý `docker-compose.yml` ở root hiện chưa truyền tham số này). Chạy kiểm tra trong venv: `ruff check .`, `ruff format --check .`, `mypy src tools eval`, `pytest`.
 
 | Cấu hình | Mặc định / vai trò |
 |---|---|

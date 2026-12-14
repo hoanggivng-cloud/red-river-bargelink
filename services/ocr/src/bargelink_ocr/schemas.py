@@ -1,4 +1,4 @@
-"""Request/response models for the OCR service (contract v0.2-proposed).
+"""Request/response models for the OCR service (contract v0.3-proposed).
 
 Design rules (see docs/api/ocr-contract.md):
 - OCR only ever proposes records: ``status`` is always ``pending``.
@@ -13,6 +13,7 @@ from typing import Annotated, Literal, Self
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 from bargelink_ocr import settings
+from bargelink_ocr.limits import MAX_TRAVEL_RECORDS
 
 CONTRACT_VERSION = "0.3-proposed"
 UTC_PATTERN = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$"
@@ -196,7 +197,7 @@ class TravelRecord(Strict):
 
 
 class TravelTimeRequest(Strict):
-    records: list[TravelRecord]
+    records: list[TravelRecord] = Field(max_length=MAX_TRAVEL_RECORDS)
     rules: TravelRules = Field(default_factory=TravelRules)
 
     @model_validator(mode="after")

@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel, ValidationError
 
+from bargelink_ocr.app import app
 from bargelink_ocr.errors import ErrorBody
 from bargelink_ocr.schemas import (
     EirRecord,
@@ -79,3 +80,8 @@ def test_confirmed_not_allowed_in_ocr_record():
     EirRecord.model_validate({**base, "status": "pending"})
     with pytest.raises(ValidationError):
         EirRecord.model_validate({**base, "status": "confirmed"})
+
+
+def test_openapi_json_matches_app():
+    saved = json.loads((EXAMPLES.parent / "openapi.json").read_text(encoding="utf-8"))
+    assert saved == app.openapi()
