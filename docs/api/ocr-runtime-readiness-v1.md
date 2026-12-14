@@ -1,6 +1,6 @@
 # Sẵn sàng runtime OCR v1
 
-Trạng thái: **đề xuất**, 14/12/2026. Tài liệu này không đổi code, Dockerfile hay Compose. Các thay đổi đề xuất ở mục 5 cần owner OCR (TV3) và infra duyệt.
+Trạng thái: **đề xuất; D9 `PENDING_APPROVAL`**, kiểm tra ngày 14/12/2026. PR #71 không có review/comment và `AGENTS.md` chưa ghi quyết định D9; không có approval evidence tìm thấy. Tài liệu này không đổi code, Dockerfile hay Compose. Không áp dụng endpoint hoặc thay đổi đóng gói OCR trước các phê duyệt tương ứng.
 
 ## 1. Ba mức "OCR chạy được"
 
@@ -74,7 +74,9 @@ python services/ocr/scripts/smoke_test.py --url http://127.0.0.1:8002
 
 ## 5. Đề xuất cần duyệt
 
-1. **Compose** (infra + TV3): truyền build arg, mặc định giữ `false` để không đổi môi trường hiện có.
+Không có mục nào dưới đây được phê duyệt trong bằng chứng đã kiểm tra. D9 cần hai quyết định có phạm vi khác nhau: TV3 + TV5 chốt contract endpoint L2; TV3 + Infra chốt thay đổi build/Compose. Việc OCR Docker CI hiện có xanh hoặc một lần smoke test thành công không thay thế phê duyệt contract hay đóng gói. Approval date hiện chưa có.
+
+1. **Compose** (TV3 + Infra; một phần của D9): truyền build arg, mặc định giữ `false` để không đổi môi trường hiện có.
 
    ```yaml
    ocr:
@@ -84,5 +86,5 @@ python services/ocr/scripts/smoke_test.py --url http://127.0.0.1:8002
          INSTALL_OCR: ${OCR_INSTALL_ENGINE:-false}
    ```
 
-2. **Endpoint mức L2** (hợp đồng TV3/TV5): ví dụ `GET /v1/engine` trả `{"pdf_text": true, "image_ocr": true|false, "profile": "medium"}` mà không xử lý tài liệu. NestJS có thể dùng nó để báo năng lực OCR thật cho giao diện thay vì chỉ `/health`.
-3. **Runbook demo**: trước buổi demo chạy `smoke_test.py` (L3) với OCR dùng cho demo; không coi `/health` là bằng chứng OCR ảnh hoạt động.
+2. **Endpoint mức L2** (TV3 + TV5; một phần của D9): ví dụ `GET /v1/engine` trả `{"pdf_text": true, "image_ocr": true|false, "profile": "medium"}` mà không xử lý tài liệu. NestJS có thể dùng nó để báo năng lực OCR thật cho giao diện thay vì chỉ `/health`.
+3. **Runbook demo**: trước buổi demo chạy `smoke_test.py` (L3) với OCR dùng cho demo; không coi `/health` là bằng chứng OCR ảnh hoạt động. Đây là hướng dẫn vận hành, không tự phê duyệt endpoint hoặc engine packaging.

@@ -1,8 +1,8 @@
 # F14 — Đề xuất xác thực phiên người vận hành v1
 
-Trạng thái: **PROPOSED / PENDING_APPROVAL**, 14/12/2026. Chưa có quyết định nào trong tài liệu này được duyệt. Không triển khai mutation EIR từ trình duyệt trước khi các mục "Cần duyệt" ở mục 13 được chốt.
+Trạng thái: **PROPOSED — 0/9 quyết định có bằng chứng phê duyệt; D1–D9 vẫn `PENDING_APPROVAL`**, kiểm tra ngày 14/12/2026. Không có thay đổi proposal nào được xem là quyết định cuối cùng. Không triển khai authentication code hoặc browser EIR mutation trước khi các phê duyệt bắt buộc được ghi nhận.
 
-> **ĐỀ XUẤT TÀI LIỆU — CHƯA ĐƯỢC DUYỆT, CHƯA TRIỂN KHAI.** Cả chín quyết định D1–D9 (mục 13) đang ở trạng thái `PENDING_APPROVAL`.
+> **ĐỀ XUẤT TÀI LIỆU — CHƯA ĐƯỢC DUYỆT, CHƯA TRIỂN KHAI.** Đối chiếu PR #71 ngày 14/12/2026: không có review, issue comment hoặc inline review comment; `AGENTS.md` chưa ghi quyết định F14; commit `a2e8796` trên nhánh PR ghi D1–D9 là `PENDING_APPROVAL`. Không dùng phát biểu tổng thể rằng thiết kế đã thống nhất để suy ra phê duyệt cho từng quyết định. D1–D9 tiếp tục chờ bằng chứng của đúng owner.
 
 Liên quan: [tv6-eir-browser-upload-gap-v1.md](tv6-eir-browser-upload-gap-v1.md) (thêm ở PR #70, vào `main` qua PR #69), [tv5-eir-workflow-api-v1.md](tv5-eir-workflow-api-v1.md), [tv5-eir-confirm-reject-audit-v1.md](tv5-eir-confirm-reject-audit-v1.md), BA `FR-F14-01`, `OQ-17`, `TC022`.
 
@@ -110,19 +110,21 @@ Phương án thay thế để nhóm cân nhắc: đăng nhập qua OIDC của b�
 | 404 | (giữ nguyên) | Cờ tắt | Tính năng không khả dụng |
 | 409/413/415/422/502/503/504 | Mã EIR hiện có | Dữ liệu cũ, tệp sai, OCR lỗi | Thông báo nghiệp vụ tiếng Việt |
 
-## 13. Quyết định cần duyệt
+## 13. Quyết định và phê duyệt
 
-| # | Quyết định | Người duyệt | Trạng thái |
-|---|---|---|---|
-| D1 | Đưa F14 vào phạm vi (đang Optional) và chọn phiên backend thay vì OIDC | Cả nhóm; TV4 cập nhật BA (`OQ-17`, `FR-F14-01`) | `PENDING_APPROVAL` |
-| D2 | Ma trận vai trò A1–A4 → quyền; tách nhiệm vụ upload/review | Cả nhóm, TV4 | `PENDING_APPROVAL` |
-| D3 | Lược đồ `nguoi_dung`, `phien_dang_nhap`, vai trò; `PhieuEir.tai_len_boi` hoặc sự kiện `uploaded` | TV5 | `PENDING_APPROVAL` |
-| D4 | Hạn phiên, ngưỡng khóa đăng nhập, chính sách mật khẩu | TV5 | `PENDING_APPROVAL` |
-| D5 | Cùng origin qua proxy hay CORS kèm credentials | TV5, TV6, infra | `PENDING_APPROVAL` |
-| D6 | Phụ thuộc mới (`argon2` hoặc tương đương, `cookie-parser`, có thể `helmet`) | TV5 | `PENDING_APPROVAL` |
-| D7 | Nhãn dữ liệu trình duyệt được gửi; lưu trữ và thời hạn giữ tệp gốc | Cả nhóm (Nghị định 13) | `PENDING_APPROVAL` |
-| D8 | Hiển thị danh tính người duyệt trong lịch sử | TV5, TV4 | `PENDING_APPROVAL` |
-| D9 | Endpoint mức engine của OCR ([ocr-runtime-readiness-v1.md](ocr-runtime-readiness-v1.md)) | TV3, TV5 | `PENDING_APPROVAL` |
+`Final decision` ghi trạng thái ra quyết định hiện tại, không biến phương án đề xuất thành quyết định đã chốt. Bằng chứng đã kiểm tra: không có review/comment ở PR #71; không có mục F14 trong nhật ký `AGENTS.md`; commit `a2e8796` giữ tất cả mục ở trạng thái pending. Đây là kiểm kê bằng chứng tìm thấy, không phải khẳng định rằng chưa từng có trao đổi ở nơi khác. Mỗi mục chỉ chuyển sang `APPROVED` khi có tham chiếu xác minh được từ owner/nhóm được yêu cầu.
+
+| # | Nội dung cần quyết định | Phương án trong proposal (chưa duyệt) | Decision owner / approvers bắt buộc | Final decision | Approval evidence / reference | Ngày duyệt |
+|---|---|---|---|---|---|---|
+| D1 | F14 còn Optional hay vào phạm vi; chọn backend session hay OIDC | Giữ F14 Optional cho tới khi duyệt; nếu làm, ưu tiên session do Backend quản lý | Cả nhóm; TV4 cập nhật BA (`OQ-17`, `FR-F14-01`) | `PENDING_APPROVAL`; chưa chốt phạm vi hoặc phương án | Không có approval evidence tìm thấy; PR #71 không có review/comment; `AGENTS.md` chưa ghi D1; `a2e8796` giữ pending | Chưa có |
+| D2 | Ma trận A1–A4 → quyền và tách nhiệm vụ upload/review | Không đặt ma trận mặc định; nhóm phải chốt quyền và xung đột nhiệm vụ | Cả nhóm, TV4; TV2 góp ý quyền ghi catalogue/dữ liệu | `PENDING_APPROVAL`; chưa có ma trận được duyệt | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng; BA vẫn ghi F14 `PENDING_APPROVAL` | Chưa có |
+| D3 | Schema user/session/roles; uploader lưu ở `PhieuEir` hay audit event | Chưa chọn giữa cột uploader và event `uploaded` | TV5 | `PENDING_APPROVAL`; chưa chốt schema hoặc cách lưu actor upload | Không có approval evidence tìm thấy; PR #71 không có review/comment; `a2e8796` giữ pending | Chưa có |
+| D4 | Idle/absolute session expiry, login throttling và password policy | `30 phút` idle / `8 giờ` absolute chỉ là gợi ý; ngưỡng throttling và password policy chưa chọn | TV5 | `PENDING_APPROVAL`; chưa có giá trị/policy cuối cùng | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng | Chưa có |
+| D5 | Same-origin proxy hay cross-origin CORS với credentials | Same-origin được đề xuất; chưa chọn topology triển khai | TV5, TV6, Infra | `PENDING_APPROVAL`; chưa chốt | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng | Chưa có |
+| D6 | Thư viện password/cookie/security headers | `argon2` hoặc tương đương, `cookie-parser`, có thể `helmet`; chưa chọn dependency | TV5 | `PENDING_APPROVAL`; chưa duyệt package/dependency | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng | Chưa có |
+| D7 | Nhãn dữ liệu browser gửi, lưu trữ và thời hạn giữ tệp gốc | Chỉ cho browser gửi `synthetic` là đề xuất; retention chưa xác định | Cả nhóm; cần chốt yêu cầu riêng tư theo Nghị định 13 | `PENDING_APPROVAL`; chưa có policy nhãn/retention | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng | Chưa có |
+| D8 | Có hiển thị danh tính reviewer trong lịch sử hay không | Chưa quyết định; actor ID hiện bị ẩn trong readback | TV5, TV4 | `PENDING_APPROVAL`; chưa chốt | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng | Chưa có |
+| D9 | OCR engine readiness endpoint và runtime packaging | Endpoint L2 là đề xuất; `INSTALL_OCR` mặc định false; cần phân biệt L1 health với L3 document smoke test | TV3 + TV5 cho endpoint; TV3 + Infra cho Compose packaging | `PENDING_APPROVAL`; chưa duyệt endpoint, contract hoặc bật engine trong Compose | Không có approval evidence tìm thấy; xem [ocr-runtime-readiness-v1.md](ocr-runtime-readiness-v1.md); PR #71 không có review/comment; `a2e8796` giữ pending | Chưa có |
 
 ## 14. Phụ thuộc theo thành viên
 
@@ -139,7 +141,7 @@ Phương án thay thế để nhóm cân nhắc: đăng nhập qua OIDC của b�
 
 | Giai đoạn | Nội dung | Điều kiện chuyển tiếp |
 |---|---|---|
-| 0 | Nhóm duyệt D1–D9; tài liệu này chuyển thành hợp đồng v1 | Mọi D có quyết định ghi trong `AGENTS.md` |
+| 0 | Owner và approvers ghi quyết định cụ thể cho D1–D9; chỉ khi được duyệt mới cập nhật trạng thái và nhật ký `AGENTS.md`, rồi chuyển proposal thành contract v1 | Có tham chiếu approval xác minh được cho từng D; quyết định D9 cần đủ TV3/TV5, thêm Infra cho thay đổi Compose; không dùng phát biểu "design settled" thay cho các approvals. Trước đó giữ toàn bộ mutation EIR khóa và không bắt đầu implementation |
 | 1 | Backend: lược đồ, tài khoản, phiên, CSRF/Origin, `/auth/*` sau cờ `AUTH_ENABLED=false` mặc định | Test đơn vị và tích hợp trên DB `*_test` đạt; hành vi hiện tại không đổi khi cờ tắt |
 | 2 | Audit ghi actor đã xác minh; route dev-token vẫn `unverified` | Test audit đạt |
 | 3 | Controller EIR cho trình duyệt có guard quyền; `/capabilities` phản ánh cờ | Ca âm 401/403/CSRF/Origin đạt |
