@@ -89,6 +89,10 @@ export class EirPersistenceService {
         dataLabel: input.dataLabel,
         envelope,
       });
+      this.repository.saveLocalPreview?.(
+        created.document.id,
+        input.file.buffer,
+      );
       return {
         document: created.document,
         attemptNumber: created.attemptNumber,
@@ -186,6 +190,18 @@ export class EirPersistenceService {
 
   listRecentSyntheticDocuments(limit: number) {
     return this.repository.findRecentSyntheticDocuments(limit);
+  }
+
+  listRecentDocuments(limit: number) {
+    return this.repository.findRecentDocuments(limit);
+  }
+
+  isUsingLocalStore(): boolean {
+    return this.repository.isUsingLocalStore();
+  }
+
+  readLocalPreview(documentId: string) {
+    return this.repository.readLocalPreview(documentId);
   }
 
   readReviewRevision(documentId: string): Promise<number> {

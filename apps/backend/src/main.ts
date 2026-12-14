@@ -22,6 +22,9 @@ async function bootstrap() {
   const catalogWritesEnabled = config.getOrThrow<boolean>(
     'CATALOG_WRITES_ENABLED',
   );
+  const eirLocalDemoEnabled = config.getOrThrow<boolean>(
+    'EIR_LOCAL_DEMO_ENABLED',
+  );
   await app.listen(
     app.get(ConfigService).getOrThrow<number>('PORT'),
     backendListenHost(
@@ -29,7 +32,8 @@ async function bootstrap() {
         reviewMutationsEnabled ||
         researchDemoEnabled ||
         eirBrowserReadEnabled ||
-        catalogWritesEnabled,
+        catalogWritesEnabled ||
+        eirLocalDemoEnabled,
     ),
   );
 }

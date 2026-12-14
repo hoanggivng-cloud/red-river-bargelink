@@ -101,6 +101,28 @@ export function validateEnvironment(env: Record<string, unknown>) {
   result.EIR_UPLOAD_DEV_TOKEN = eirUploadDevToken;
   result.EIR_REVIEW_MUTATIONS_ENABLED = eirReviewMutationsEnabled;
   result.EIR_BROWSER_READ_ENABLED = eirBrowserReadEnabled;
+  const eirLocalDemoEnabled = booleanSetting('EIR_LOCAL_DEMO_ENABLED', false);
+  if (
+    eirLocalDemoEnabled &&
+    env.NODE_ENV !== 'development' &&
+    env.NODE_ENV !== 'test'
+  )
+    throw new Error(
+      'EIR_LOCAL_DEMO_ENABLED is allowed only in development or test.',
+    );
+  result.EIR_LOCAL_DEMO_ENABLED = eirLocalDemoEnabled;
+  const eirLocalStorePath = env.EIR_LOCAL_STORE_PATH ?? '';
+  if (typeof eirLocalStorePath !== 'string')
+    throw new Error('Invalid EIR_LOCAL_STORE_PATH');
+  if (
+    eirLocalStorePath.trim().length > 0 &&
+    env.NODE_ENV !== 'development' &&
+    env.NODE_ENV !== 'test'
+  )
+    throw new Error(
+      'EIR_LOCAL_STORE_PATH is allowed only in development or test.',
+    );
+  result.EIR_LOCAL_STORE_PATH = eirLocalStorePath.trim();
   if (eirUploadEnabled) {
     if (env.NODE_ENV !== 'development' && env.NODE_ENV !== 'test')
       throw new Error(

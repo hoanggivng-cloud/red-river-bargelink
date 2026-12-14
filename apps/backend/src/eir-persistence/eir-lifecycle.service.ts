@@ -42,6 +42,7 @@ export interface EirPageCandidateInput {
   pageNumber: number;
   editedFields: OcrValidationFields;
   eventTimeConfirmed?: boolean;
+  multiContainerResolved?: boolean;
 }
 
 interface EirSnapshotCommandInput {
@@ -126,7 +127,12 @@ function validateConfirmInput(
     if (
       Object.keys(page).some(
         (key) =>
-          !['pageNumber', 'editedFields', 'eventTimeConfirmed'].includes(key),
+          ![
+            'pageNumber',
+            'editedFields',
+            'eventTimeConfirmed',
+            'multiContainerResolved',
+          ].includes(key),
       ) ||
       !Number.isSafeInteger(page.pageNumber) ||
       Number(page.pageNumber) < 1 ||
@@ -134,7 +140,9 @@ function validateConfirmInput(
       page.editedFields === null ||
       Array.isArray(page.editedFields) ||
       ('eventTimeConfirmed' in page &&
-        typeof page.eventTimeConfirmed !== 'boolean')
+        typeof page.eventTimeConfirmed !== 'boolean') ||
+      ('multiContainerResolved' in page &&
+        typeof page.multiContainerResolved !== 'boolean')
     )
       throw invalidInput();
     try {
@@ -311,7 +319,10 @@ export class EirLifecycleService {
       if (
         hasMultiContainerAmbiguity({
           fields: result.candidateFields,
-          reviewReasons: result.originalRecord.review_reasons,
+          reviewReasons:
+            pageInput.multiContainerResolved === true
+              ? []
+              : result.originalRecord.review_reasons,
           validationReasons: result.validation.review_reasons,
           validationErrorCodes: result.validation.validation_errors.map(
             (validationError) => validationError.code,
@@ -445,8 +456,10 @@ export class EirLifecycleService {
         this.config.get<string>('NODE_ENV', ''),
       ) ||
       !(
-        this.config.get<boolean>('EIR_BROWSER_READ_ENABLED', false) ||
-        this.config.get<boolean>('EIR_REVIEW_MUTATIONS_ENABLED', false)
+        this.config.get<boolean>('EIR_BROWSER_READ_ENABLED', false) === true ||
+        this.config.get<boolean>('EIR_REVIEW_MUTATIONS_ENABLED', false) ===
+          true ||
+        this.config.get<boolean>('EIR_LOCAL_DEMO_ENABLED', false) === true
       )
     )
       throw new NotFoundException({
@@ -457,7 +470,11 @@ export class EirLifecycleService {
 
   private assertLocalBoundary(): void {
     if (
-      !this.config.get<boolean>('EIR_REVIEW_MUTATIONS_ENABLED', false) ||
+      !(
+        this.config.get<boolean>('EIR_REVIEW_MUTATIONS_ENABLED', false) ===
+          true ||
+        this.config.get<boolean>('EIR_LOCAL_DEMO_ENABLED', false) === true
+      ) ||
       !['development', 'test'].includes(this.config.get<string>('NODE_ENV', ''))
     )
       throw new NotFoundException({

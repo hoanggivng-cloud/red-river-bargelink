@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import {
   Prisma,
   type DataLabel,
@@ -6,6 +7,7 @@ import {
   type PhieuEir,
 } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { EirLocalFileStore } from './eir-local-file-store';
 import {
   type EirAttemptEnvelopeV1,
   type EirConfirmedDataV1,
@@ -33,7 +35,43 @@ export interface EirLifecycleWriteResult {
 
 @Injectable()
 export class EirPersistenceRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  private cachedLocalStore: EirLocalFileStore | null | undefined;
+
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly config?: ConfigService,
+  ) {}
+
+  private get localStore(): EirLocalFileStore | null {
+    if (this.cachedLocalStore !== undefined) return this.cachedLocalStore;
+    const env = this.config?.get<string>('NODE_ENV', '') ?? '';
+    const storePath =
+      this.config?.get<string>('EIR_LOCAL_STORE_PATH', '') ?? '';
+    if (
+      ['development', 'test'].includes(env) &&
+      typeof storePath === 'string' &&
+      storePath.trim().length > 0
+    ) {
+      this.cachedLocalStore = new EirLocalFileStore(storePath.trim());
+    } else {
+      this.cachedLocalStore = null;
+    }
+    return this.cachedLocalStore;
+  }
+
+  isUsingLocalStore(): boolean {
+    return this.localStore !== null;
+  }
+
+  saveLocalPreview(documentId: string, buffer: Buffer): void {
+    this.localStore?.savePreview(documentId, buffer);
+  }
+
+  readLocalPreview(
+    documentId: string,
+  ): { buffer: Buffer; mimeType: string; filename: string | null } | null {
+    return this.localStore?.readPreview(documentId) ?? null;
+  }
 
   async createPendingDocument(input: {
     shipmentId?: string;
@@ -44,6 +82,7 @@ export class EirPersistenceRepository {
     dataLabel: DataLabel;
     envelope: EirAttemptEnvelopeV1;
   }): Promise<{ document: PhieuEir; attemptNumber: number }> {
+    if (this.localStore) return this.localStore.createPendingDocument(input);
     return this.withSerializableRetry(async () =>
       this.prisma.$transaction(
         async (tx) => {
@@ -80,6 +119,8 @@ export class EirPersistenceRepository {
     documentId: string,
     envelope: EirAttemptEnvelopeV1,
   ): Promise<number> {
+    if (this.localStore)
+      return this.localStore.appendPendingAttempt(documentId, envelope);
     return this.withSerializableRetry(async () =>
       this.prisma.$transaction(
         async (tx) => {
@@ -114,16 +155,23 @@ export class EirPersistenceRepository {
   }
 
   async findPendingDocument(documentId: string): Promise<PhieuEir | null> {
+    if (this.localStore) return this.localStore.findPendingDocument(documentId);
     return this.prisma.phieuEir.findFirst({
       where: { id: documentId, status: 'pending' },
     });
   }
 
   findDocument(documentId: string): Promise<PhieuEir | null> {
+    if (this.localStore)
+      return Promise.resolve(this.localStore.findDocument(documentId));
     return this.prisma.phieuEir.findUnique({ where: { id: documentId } });
   }
 
   findRecentSyntheticDocuments(limit: number): Promise<PhieuEir[]> {
+    if (this.localStore)
+      return Promise.resolve(
+        this.localStore.findRecentSyntheticDocuments(limit),
+      );
     return this.prisma.phieuEir.findMany({
       where: { dataLabel: 'synthetic' },
       orderBy: [{ uploadedAt: 'desc' }, { id: 'desc' }],
@@ -131,7 +179,17 @@ export class EirPersistenceRepository {
     });
   }
 
+  findRecentDocuments(limit: number): Promise<PhieuEir[]> {
+    if (this.localStore)
+      return Promise.resolve(this.localStore.findRecentDocuments(limit));
+    return this.prisma.phieuEir.findMany({
+      orderBy: [{ uploadedAt: 'desc' }, { id: 'desc' }],
+      take: limit,
+    });
+  }
+
   async findAttempts(documentId: string) {
+    if (this.localStore) return this.localStore.findAttempts(documentId);
     return this.prisma.banGhiEir.findMany({
       where: { eirId: documentId },
       orderBy: { attemptNumber: 'asc' },
@@ -139,6 +197,7 @@ export class EirPersistenceRepository {
   }
 
   async findReviewRevision(documentId: string): Promise<number> {
+    if (this.localStore) return this.localStore.findReviewRevision(documentId);
     const revision = await this.prisma.eirReviewAudit.aggregate({
       where: { eirId: documentId },
       _max: { revision: true },
@@ -147,12 +206,16 @@ export class EirPersistenceRepository {
   }
 
   findDocumentStatus(documentId: string): Promise<EirStatus | null> {
+    if (this.localStore)
+      return Promise.resolve(this.localStore.findDocumentStatus(documentId));
     return this.prisma.phieuEir
       .findUnique({ where: { id: documentId }, select: { status: true } })
       .then((document) => document?.status ?? null);
   }
 
   findReviewAudits(documentId: string) {
+    if (this.localStore)
+      return Promise.resolve(this.localStore.findReviewAudits(documentId));
     return this.prisma.eirReviewAudit.findMany({
       where: { eirId: documentId },
       orderBy: { revision: 'asc' },
@@ -175,6 +238,8 @@ export class EirPersistenceRepository {
     input: EirLifecycleWriteInput,
     eventType: 'confirmed' | 'rejected',
   ): Promise<EirLifecycleWriteResult> {
+    if (this.localStore)
+      return this.localStore.writeTerminalTransition(input, eventType);
     let rejectionReason: string | null = null;
     if (eventType === 'confirmed' && !input.confirmedFields)
       throw new EirLifecyclePersistenceError(
