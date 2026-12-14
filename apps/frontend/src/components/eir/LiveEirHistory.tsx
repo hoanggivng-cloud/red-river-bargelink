@@ -4,6 +4,7 @@ import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { formatDateTimeVn } from '../../utils/formatters'
 import { EIR_STATUS_LABELS, EIR_TRANSACTION_LABELS, EIR_VEHICLE_MODE_LABELS } from '../../types/eir'
+import { getHashQueryParam } from '../../config/navigation'
 
 type EirSummary = {
   id: string
@@ -98,18 +99,42 @@ function displayAuditEvent(eventType: string) {
   return eventType
 }
 
+const DOCUMENT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+
+/** #/eir?tab=live&document=<uuid> opens one saved record (e.g. just uploaded by an operator). */
+function readRequestedDocumentId(): string | null {
+  if (typeof window === 'undefined') return null
+  const id = getHashQueryParam(window.location.hash, 'document')
+  return id && DOCUMENT_ID_PATTERN.test(id) ? id.toLowerCase() : null
+}
+
+function writeSelectedDocumentId(id: string) {
+  if (typeof window === 'undefined' || !window.location.hash.startsWith('#/eir')) return
+  const params = new URLSearchParams({ tab: 'live', document: id })
+  window.history.replaceState(window.history.state, '', `#/eir?${params.toString()}`)
+}
+
 export function LiveEirHistory() {
   const [documents, setDocuments] = useState<EirSummary[]>([])
   const [selected, setSelected] = useState<EirDetail | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
 
-  const loadHistory = useCallback(async (signal?: AbortSignal) => {
+  const loadHistory = useCallback(async (signal?: AbortSignal, preferredId?: string | null) => {
     try {
       const response = await apiGet<{ data: EirSummary[] }>('/eirs/research-read/documents', signal)
       setDocuments(response.data)
-      if (response.data.length) {
-        const detail = await apiGet<EirDetail>(`/eirs/research-read/documents/${encodeURIComponent(response.data[0].id)}`, signal)
+      const wanted = preferredId ?? readRequestedDocumentId()
+      const match = wanted ? response.data.find((item) => item.id.toLowerCase() === wanted) : undefined
+      setNotice(
+        wanted && !match
+          ? `Không có hồ sơ ${wanted} trong danh sách synthetic mà trình duyệt được đọc; đang hiển thị hồ sơ mới nhất.`
+          : null,
+      )
+      const target = match ?? response.data[0]
+      if (target) {
+        const detail = await apiGet<EirDetail>(`/eirs/research-read/documents/${encodeURIComponent(target.id)}`, signal)
         setSelected(detail)
       } else {
         setSelected(null)
@@ -118,7 +143,7 @@ export function LiveEirHistory() {
       if (loadError instanceof DOMException && loadError.name === 'AbortError') return
       setError(formatError(loadError))
     } finally {
-      setLoading(false)
+      if (!signal?.aborted) setLoading(false)
     }
   }, [])
 
@@ -133,11 +158,31 @@ export function LiveEirHistory() {
     }
   }, [loadHistory])
 
+  // A new ?document= link opened while this tab is already mounted must load that record too.
+  useEffect(() => {
+    let controller: AbortController | null = null
+    const onHashChange = () => {
+      if (!readRequestedDocumentId()) return
+      controller?.abort()
+      controller = new AbortController()
+      setLoading(true)
+      setError(null)
+      void loadHistory(controller.signal)
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => {
+      window.removeEventListener('hashchange', onHashChange)
+      controller?.abort()
+    }
+  }, [loadHistory])
+
   async function selectDocument(id: string) {
     setLoading(true)
     setError(null)
+    setNotice(null)
     try {
       setSelected(await apiGet<EirDetail>(`/eirs/research-read/documents/${encodeURIComponent(id)}`))
+      writeSelectedDocumentId(id)
     } catch (loadError) {
       setError(formatError(loadError))
     } finally {
@@ -157,9 +202,20 @@ export function LiveEirHistory() {
           <button type="button">Từ chối</button>
           <p>Ứng dụng chưa có đăng nhập người vận hành, nên các thao tác tải lên và xác nhận bị khóa. Trình duyệt không lưu hay gửi mã truy cập.</p>
         </fieldset>
+        <div className="catalog-actions">
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            disabled={loading}
+            onClick={() => { setLoading(true); setError(null); void loadHistory(undefined, selected?.document.id.toLowerCase() ?? null) }}
+          >
+            {loading ? 'Đang tải…' : 'Làm mới danh sách'}
+          </button>
+        </div>
+        {notice && <p className="f5-status-box" role="status">{notice}</p>}
         {loading && <StateNotice kind="loading" title="Đang tải hồ sơ EIR…" description="Đang lấy lịch sử và kết quả OCR từ API thật." />}
         {error && <StateNotice kind="error" title="Không tải được lịch sử EIR" description={error} actionLabel="Thử lại" onAction={() => { setLoading(true); setError(null); void loadHistory() }} />}
-        {!loading && !error && documents.length === 0 && <StateNotice kind="empty" title="Chưa có hồ sơ synthetic" description="Bật Backend OCR local và nạp hồ sơ synthetic được phép để xem lịch sử thật." />}
+        {!loading && !error && documents.length === 0 && <StateNotice kind="empty" title="Chưa có hồ sơ synthetic" description="Hồ sơ xuất hiện ở đây sau khi người vận hành gửi một chứng từ synthetic qua công cụ tin cậy trên máy chủ và OCR đã chạy. Trình duyệt không tạo hồ sơ thay." />}
         {documents.length > 0 && (
           <label className="field">
             <span>Hồ sơ đã lưu</span>
