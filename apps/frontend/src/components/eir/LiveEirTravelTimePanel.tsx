@@ -1,3 +1,5 @@
+import { useDataMode } from '../../context/useDataMode'
+import { canUseEirLocalDemo } from '../../utils/eirLocalDemoAccess'
 import { useCallback, useEffect, useState } from 'react'
 import { formatApiError, isAbortError } from '../../api/client'
 import {
@@ -22,6 +24,8 @@ function seasonLabel(season: string | null): string {
 }
 
 export function LiveEirTravelTimePanel() {
+  const { capabilities } = useDataMode()
+  const enabled = canUseEirLocalDemo(capabilities)
   const [minHoursText, setMinHoursText] = useState('0.5')
   const [maxHoursText, setMaxHoursText] = useState('120')
   const [minSamplesText, setMinSamplesText] = useState('1')
@@ -35,6 +39,7 @@ export function LiveEirTravelTimePanel() {
 
   const loadStats = useCallback(
     async (signal?: AbortSignal) => {
+      if (!enabled) { setLoading(false); return }
       setLoading(true)
       setError(null)
       try {
@@ -61,7 +66,7 @@ export function LiveEirTravelTimePanel() {
         setLoading(false)
       }
     },
-    [minHoursText, maxHoursText, minSamplesText],
+    [minHoursText, maxHoursText, minSamplesText, enabled],
   )
 
   useEffect(() => {
@@ -76,7 +81,7 @@ export function LiveEirTravelTimePanel() {
   }, [loadStats])
 
   const handleSeedPair = async () => {
-    if (seeding) return
+    if (!enabled || seeding) return
     setSeeding(true)
     setError(null)
     setNotice(null)
@@ -97,11 +102,12 @@ export function LiveEirTravelTimePanel() {
     }
   }
 
+  if (!enabled) return <StateNotice kind="empty" title="Thống kê demo chưa được bật" description="F10 cần kho EIR synthetic cô lập; chưa có quyền vận hành hoặc xác thực F14." />
   return (
     <div className="page-stack">
       <SectionCard
-        title="Thống kê thời gian vận chuyển thực tế (F10 · NestJS → Python /v1/travel-times)"
-        description="Chỉ các phiếu EIR đã qua bước người xác nhận (status = confirmed) mới được ghép cặp tính thời gian; không trộn lẫn nhãn dữ liệu."
+        title="Thống kê thời gian EIR synthetic (F10 · NestJS → Python)"
+        description="Kho demo synthetic, người thao tác chưa xác minh. Chỉ phiếu confirmed được ghép cặp; kết quả chưa phải số liệu vận hành."
         headerRight={
           <StatusBadge tone="info" dot>
             Live API · 0.3-proposed

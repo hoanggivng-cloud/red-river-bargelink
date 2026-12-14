@@ -39,11 +39,11 @@ export function EirPage() {
           : view.live
             ? 'Xem kết quả OCR và lịch sử hồ sơ đã lưu qua Backend.'
             : dataMode === 'api'
-              ? 'Tải ảnh/PDF lên để trích xuất OCR thật qua NestJS → Python, chỉnh sửa, kiểm tra lại và xác nhận.'
+              ? 'Luồng synthetic cô lập, chỉ khả dụng khi Backend cho phép; engine OCR được kiểm tra khi xử lý.'
               : 'Kiểm tra chứng từ mẫu, xem trường OCR và rà soát lỗi nhận dạng container.'}
         stageLabel={view.statistics
           ? dataMode === 'mock' ? 'Ví dụ synthetic' : 'Thống kê F10 · Live API'
-          : view.live ? 'Lịch sử đã lưu' : dataMode === 'mock' ? 'Dữ liệu mô phỏng' : 'OCR thật · Live API'}
+          : view.live ? 'Lịch sử đã lưu' : dataMode === 'mock' ? 'Dữ liệu mô phỏng' : 'Demo EIR · Backend'}
         stageTone={view.live ? 'info' : dataMode === 'mock' ? 'warning' : 'info'}
         actions={(
           <nav className="segmented" aria-label="Chế độ EIR">

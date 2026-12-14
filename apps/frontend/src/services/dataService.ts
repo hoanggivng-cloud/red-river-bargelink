@@ -137,6 +137,7 @@ export interface CatalogAndShipmentDataService {
     page: number,
     decision: 'confirmed' | 'rejected',
     options?: {
+      reviewSnapshot?: import('../types/eir').EirReviewSnapshot | null
       shipmentId?: string | null
       reason?: string | null
       editedFields?: EirExtractedFields

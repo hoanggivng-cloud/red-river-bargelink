@@ -86,7 +86,15 @@ export type EirValidateResponse = {
   can_confirm: boolean
 }
 
+export type EirReviewSnapshot = {
+  sourceAttemptNumber: number
+  expectedRevision: number
+  expectedSnapshotHash: string
+}
 export type EirAuditItem = {
+  sourceAttemptNumber?: number
+  actorVerification?: 'verified' | 'unverified'
+  actorSource?: string
   eventType: string
   occurredAt: string
   revision: number
@@ -108,6 +116,7 @@ export type EirDocumentItem = {
   uploadedAt: string
   confirmedAt: string | null
   extract: EirExtractResponse
+  reviewSnapshot?: EirReviewSnapshot | null
   audit?: EirAuditItem[]
 }
 

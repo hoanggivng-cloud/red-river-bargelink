@@ -130,12 +130,15 @@ export const apiDataService: CatalogAndShipmentDataService = {
   },
 
   async decideEirRecord(eirId, page, decision, options, signal) {
+    if (!options?.reviewSnapshot) {
+      throw new Error('Thiếu phiên bản bằng chứng đã xem. Hãy tải lại hồ sơ.')
+    }
     if (decision === 'rejected') {
       const reason =
         options?.reason && options.reason.trim().length > 0
           ? options.reason.trim()
           : 'Người điều phối từ chối chứng từ khi đối soát.'
-      return rejectLiveEirDocument(eirId, reason, signal)
+      return rejectLiveEirDocument(eirId, reason, options.reviewSnapshot, signal)
     }
     const pages =
       options?.allPages && options.allPages.length > 0
@@ -152,7 +155,7 @@ export const apiDataService: CatalogAndShipmentDataService = {
               },
             ]
           : []
-    return confirmLiveEirDocument(eirId, pages, signal)
+    return confirmLiveEirDocument(eirId, options.reviewSnapshot, pages, signal)
   },
 
   listPlans,

@@ -21,8 +21,13 @@ test(
       server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     })
 
+    const originalFetch = globalThis.fetch
     try {
       globalThis.window = { setTimeout, clearTimeout }
+      globalThis.fetch = (url, options = {}) => originalFetch(url, {...options,headers:{...options.headers,Origin:process.env.BARGELINK_EIR_WORKFLOW_ORIGIN ?? 'http://127.0.0.1:5173'}})
+      // Keep this opt-in harness confined to a disposable local-demo file store.
+      const status = await originalFetch(`${apiBaseUrl}/eirs/local-demo/status`).then(r=>r.json())
+      assert.equal(status.storageMode, 'local_file')
       const fixturesDir = resolve(
         process.cwd(),
         '../../services/ocr/tests/fixtures',
@@ -81,6 +86,7 @@ test(
         jpgRec.page,
         'confirmed',
         {
+          reviewSnapshot: jpgDoc.reviewSnapshot,
           editedFields: jpgRec.extracted_fields,
           eventTimeConfirmed: true,
         },
@@ -110,7 +116,7 @@ test(
         badDoc.id,
         badRec.page,
         'rejected',
-        { reason: 'Sai check digit ISO 6346 trên chứng từ kiểm thử.' },
+        { reason: 'Sai check digit ISO 6346 trên chứng từ kiểm thử.', reviewSnapshot: badDoc.reviewSnapshot },
       )
       assert.equal(rejectedDoc.extract.records[0].status, 'rejected')
       assert.equal(
@@ -153,6 +159,7 @@ test(
       const listed = await apiDataService.listEirDocuments()
       assert.ok(listed.length >= 5)
     } finally {
+      globalThis.fetch = originalFetch
       await vite.close()
       delete globalThis.window
     }

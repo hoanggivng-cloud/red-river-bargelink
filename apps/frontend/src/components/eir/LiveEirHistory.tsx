@@ -1,3 +1,7 @@
+import { useDataMode } from '../../context/useDataMode'
+import { canUseEirLocalDemo } from '../../utils/eirLocalDemoAccess'
+import { EirAuditTimeline } from './EirAuditTimeline'
+import type { EirAuditItem } from '../../types/eir'
 import { useCallback, useEffect, useState } from 'react'
 import { apiGet, ApiClientError } from '../../api/client'
 import { SectionCard } from '../ui/SectionCard'
@@ -46,7 +50,7 @@ type EirDetail = {
       }>
     }
   }>
-  audit: Array<{ eventType: string; occurredAt: string; revision: number; resultingStatus: string; reason: string | null }>
+  audit: EirAuditItem[]
 }
 
 /** OCR review reason codes (services/ocr validation.py) in business Vietnamese. */
@@ -92,11 +96,6 @@ function displayEirStatus(status: string) {
     : status
 }
 
-function displayAuditEvent(eventType: string) {
-  if (eventType === 'confirmed') return 'Đã xác nhận'
-  if (eventType === 'rejected') return 'Đã từ chối'
-  return eventType
-}
 
 const DOCUMENT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
@@ -114,6 +113,8 @@ function writeSelectedDocumentId(id: string) {
 }
 
 export function LiveEirHistory() {
+  const { capabilities } = useDataMode()
+  const localDemo = canUseEirLocalDemo(capabilities)
   const [documents, setDocuments] = useState<EirSummary[]>([])
   const [selected, setSelected] = useState<EirDetail | null>(null)
   const [demoActive, setDemoActive] = useState(false)
@@ -125,6 +126,7 @@ export function LiveEirHistory() {
     try {
       const wanted = preferredId ?? readRequestedDocumentId()
       try {
+        if (!localDemo) throw new Error('Local demo unavailable');
         const demoRes = await apiGet<{ data: EirDetail[] }>('/eirs/local-demo/documents', signal)
         setDemoActive(true)
         const summaries: EirSummary[] = demoRes.data.map((item) => ({
@@ -171,7 +173,7 @@ export function LiveEirHistory() {
     } finally {
       if (!signal?.aborted) setLoading(false)
     }
-  }, [])
+  }, [localDemo])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -317,8 +319,7 @@ export function LiveEirDocumentView({ detail: selected }: { detail: EirDetail })
               ))}
             </section>
           ))}
-          <h3>Lịch sử kiểm tra</h3>
-          {selected.audit.length ? <ul>{selected.audit.map((event, index) => <li key={`${event.revision}-${index}`}>{displayAuditEvent(event.eventType)} · {displayEirStatus(event.resultingStatus)} · {formatDateTimeVn(event.occurredAt)}{event.reason ? ` · ${event.reason}` : ''}</li>)}</ul> : <p>Chưa có sự kiện xác nhận hoặc từ chối.</p>}
+          <EirAuditTimeline events={selected.audit} />
         </SectionCard>
   )
 }

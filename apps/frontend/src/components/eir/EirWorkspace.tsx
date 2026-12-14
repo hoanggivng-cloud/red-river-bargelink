@@ -1,3 +1,5 @@
+import { canUseEirLocalDemo } from '../../utils/eirLocalDemoAccess'
+import { EirAuditTimeline } from './EirAuditTimeline'
 import { useEffect, useRef, useState } from 'react'
 import { formatApiError, isAbortError } from '../../api/client'
 import {
@@ -132,7 +134,9 @@ function buildPageDrafts(
 }
 
 export function EirWorkspace() {
-  const { dataService, dataMode, mockSimulation } = useDataMode()
+  const { dataService, dataMode, mockSimulation, capabilities } = useDataMode()
+
+  const canMutate = dataMode === 'mock' || canUseEirLocalDemo(capabilities)
 
   const [documents, setDocuments] = useState<EirDocumentItem[]>([])
   const [shipments, setShipments] = useState<ShipmentRecord[]>([])
@@ -149,7 +153,7 @@ export function EirWorkspace() {
     useState<MockEirScenarioKey>('valid_icd_barge')
   const [selectedLiveFixture, setSelectedLiveFixture] =
     useState<LiveOcrFixtureKey>('valid_port_image')
-  const [uploadDataLabel, setUploadDataLabel] =
+  const [uploadDataLabel] =
     useState<DataLabel>('synthetic')
 
   const [draftByPage, setDraftByPage] = useState<
@@ -179,7 +183,7 @@ export function EirWorkspace() {
   } | null>(null)
 
   const depsKey = `${dataMode}-${mockSimulation}-${reloadTick}`
-  const loadingList = loadedKey !== depsKey
+  const loadingList = canMutate && loadedKey !== depsKey
   const uploadSelection = useRef(0)
 
   useEffect(() => {
@@ -220,6 +224,7 @@ export function EirWorkspace() {
 
   useEffect(() => {
     const controller = new AbortController()
+    if (!canMutate) return () => controller.abort()
     const shipmentsPromise = dataService
       .listShipments({ page: 1, limit: 100 }, controller.signal)
       .then((res) => res.data)
@@ -253,9 +258,10 @@ export function EirWorkspace() {
 
     return () => controller.abort()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataMode, dataService, depsKey])
+  }, [dataMode, dataService, depsKey, canMutate])
 
   const activeDoc = documents.find((d) => d.id === selectedDocId) ?? null
+  const canReview = canMutate && (dataMode === 'mock' || Boolean(activeDoc?.reviewSnapshot))
   const activeRecord =
     activeDoc?.extract.records.find((r) => r.page === selectedPage) ??
     activeDoc?.extract.records[0] ??
@@ -340,7 +346,7 @@ export function EirWorkspace() {
   }
 
   const handleLoadMockScenario = async (scenario = selectedScenario) => {
-    if (submittingAction) return
+    if (!canMutate || submittingAction) return
     setSubmittingAction('fixture')
     setActionError(null)
     setActionNotice(null)
@@ -363,7 +369,7 @@ export function EirWorkspace() {
   }
 
   const handleRunLiveFixtureOcr = async () => {
-    if (submittingAction) return
+    if (!canMutate || submittingAction) return
     setSubmittingAction('fixture')
     setActionError(null)
     setActionNotice(null)
@@ -387,7 +393,7 @@ export function EirWorkspace() {
   }
 
   const handleLiveOcrUpload = async () => {
-    if (submittingAction) return
+    if (!canMutate || submittingAction) return
     if (!localUpload) {
       setUploadError('Vui lòng chọn một tệp PDF, JPEG hoặc PNG hợp lệ trước.')
       return
@@ -418,7 +424,7 @@ export function EirWorkspace() {
   }
 
   const handleRevalidate = async () => {
-    if (submittingAction || !activeDoc || !activeRecord || !draftFields) return
+    if (!canReview || submittingAction || !activeDoc || !activeRecord || !draftFields) return
     setSubmittingAction('validate')
     setActionError(null)
     setActionNotice(null)
@@ -482,7 +488,7 @@ export function EirWorkspace() {
   }
 
   const handleDecision = async (decision: 'confirmed' | 'rejected') => {
-    if (submittingAction || !activeDoc || !activeRecord || !draftFields) return
+    if (!canReview || submittingAction || !activeDoc || !activeRecord || !draftFields) return
     setSubmittingAction(decision === 'confirmed' ? 'confirm' : 'reject')
     setActionError(null)
     setActionNotice(null)
@@ -501,6 +507,7 @@ export function EirWorkspace() {
         activeRecord.page,
         decision,
         {
+          reviewSnapshot: activeDoc.reviewSnapshot,
           shipmentId: draftShipmentId || null,
           reason:
             decision === 'rejected'
@@ -523,7 +530,7 @@ export function EirWorkspace() {
         text:
           decision === 'confirmed'
             ? dataMode === 'api'
-              ? 'Đã xác nhận & lưu hồ sơ EIR vào hệ thống! Dữ liệu này đã sẵn sàng cho Thống kê thời gian F10.'
+              ? 'Đã lưu quyết định EIR synthetic trong kho demo cô lập; người thao tác chưa xác minh.'
               : 'Đã xác nhận bản ghi EIR mô phỏng.'
             : dataMode === 'api'
               ? 'Đã từ chối hồ sơ EIR và ghi nhật ký audit.'
@@ -557,7 +564,7 @@ export function EirWorkspace() {
     ) ?? false
 
   const canClickConfirm =
-    Boolean(activeRecord) &&
+    canReview && Boolean(activeRecord) &&
     activeRecord?.status === 'pending' &&
     !needsRevalidation &&
     allPagesConfirmable &&
@@ -577,13 +584,13 @@ export function EirWorkspace() {
   ).length
 
   return (
-    <div className="page-stack">
+    <div className="page-stack eir-workspace">
       <div className="f4-contract-notice" role="note">
         <InfoIcon size={18} />
         <div>
           {dataMode === 'api' ? (
             <>
-              <strong>Luồng OCR đầy đủ (F3 → F10):</strong> Tải ảnh JPEG/PNG hoặc
+              <strong>OCR demo cô lập (F3 → F10), dữ liệu synthetic:</strong> Tải ảnh JPEG/PNG hoặc
               PDF chứng từ EIR lên để NestJS gọi Python OCR (
               <code>POST /v1/extract</code>) → kiểm tra &amp; chỉnh sửa trường
               trích xuất → tích xác nhận giờ sự kiện và bấm{' '}
@@ -601,6 +608,8 @@ export function EirWorkspace() {
         </div>
       </div>
 
+      {!canMutate && <p role="status">Chưa được phép tải lên hoặc review EIR. Hãy kiểm tra trạng thái Backend; hồ sơ nghiên cứu vẫn đọc ở tab Hồ sơ đã lưu.</p>}
+      <fieldset className="page-stack" aria-label="Thao tác EIR demo" disabled={!canMutate} style={{minWidth:0, border:0, padding:0, margin:0}}>
       <SectionCard
         title="1. Tiếp nhận chứng từ EIR &amp; chạy OCR"
         description="Hỗ trợ PDF, JPEG, PNG tối đa 10 MB (PDF ≤ 10 trang, ảnh ≤ 25 MP), kiểm tra định dạng bằng magic bytes."
@@ -610,8 +619,8 @@ export function EirWorkspace() {
               Dữ liệu mô phỏng · synthetic
             </StatusBadge>
           ) : (
-            <StatusBadge tone="success" dot>
-              Live OCR · NestJS → Python 0.3
+            <StatusBadge tone="info" dot>
+              {canMutate ? 'Demo được bật · engine xác nhận khi trích xuất' : 'Demo chưa được phép'}
             </StatusBadge>
           )
         }
@@ -641,29 +650,7 @@ export function EirWorkspace() {
               </span>
             </label>
 
-            {dataMode === 'api' && (
-              <label className="form-field">
-                <span>Nhãn nguồn dữ liệu (dataLabel bắt buộc khi tải lên)</span>
-                <select
-                  className="field-select"
-                  value={uploadDataLabel}
-                  disabled={submittingAction !== null}
-                  onChange={(e) =>
-                    setUploadDataLabel(e.target.value as DataLabel)
-                  }
-                >
-                  <option value="synthetic">
-                    synthetic — Phiếu mô phỏng / kiểm thử
-                  </option>
-                  <option value="estimated">
-                    estimated — Ảnh minh họa / nguồn thứ cấp
-                  </option>
-                  <option value="real">
-                    real — Chứng từ thực tế đã che thông tin cá nhân
-                  </option>
-                </select>
-              </label>
-            )}
+            {dataMode === 'api' && <p>Nhãn dữ liệu: synthetic · chỉ dùng trong môi trường demo cô lập.</p>}
 
             {uploadError && (
               <div className="form-error-banner" role="alert">
@@ -1178,7 +1165,7 @@ export function EirWorkspace() {
                         type="button"
                         className="btn btn--secondary btn--sm"
                         disabled={
-                          activeRecord.status !== 'pending' ||
+                          !canReview || activeRecord.status !== 'pending' ||
                           submittingAction !== null
                         }
                         onClick={() => {
@@ -1219,7 +1206,7 @@ export function EirWorkspace() {
                     }
                     value={draftFields.container_number ?? ''}
                     disabled={
-                      activeRecord.status !== 'pending' ||
+                      !canReview || activeRecord.status !== 'pending' ||
                       submittingAction !== null
                     }
                     onChange={(e) =>
@@ -1248,7 +1235,7 @@ export function EirWorkspace() {
                     className="field-input cell-mono"
                     value={draftFields.size_type_code ?? ''}
                     disabled={
-                      activeRecord.status !== 'pending' ||
+                      !canReview || activeRecord.status !== 'pending' ||
                       submittingAction !== null
                     }
                     onChange={(e) =>
@@ -1269,7 +1256,7 @@ export function EirWorkspace() {
                       draftFields.teu === null ? '' : String(draftFields.teu)
                     }
                     disabled={
-                      activeRecord.status !== 'pending' ||
+                      !canReview || activeRecord.status !== 'pending' ||
                       submittingAction !== null
                     }
                     onChange={(e) => {
@@ -1302,7 +1289,7 @@ export function EirWorkspace() {
                     className="field-input cell-mono"
                     value={draftFields.issuer_code ?? ''}
                     disabled={
-                      activeRecord.status !== 'pending' ||
+                      !canReview || activeRecord.status !== 'pending' ||
                       submittingAction !== null
                     }
                     onChange={(e) =>
@@ -1329,7 +1316,7 @@ export function EirWorkspace() {
                     className="field-select"
                     value={draftFields.transaction_type ?? ''}
                     disabled={
-                      activeRecord.status !== 'pending' ||
+                      !canReview || activeRecord.status !== 'pending' ||
                       submittingAction !== null
                     }
                     onChange={(e) =>
@@ -1363,7 +1350,7 @@ export function EirWorkspace() {
                     className="field-select"
                     value={draftFields.vehicle_mode ?? ''}
                     disabled={
-                      activeRecord.status !== 'pending' ||
+                      !canReview || activeRecord.status !== 'pending' ||
                       submittingAction !== null
                     }
                     onChange={(e) =>
@@ -1404,7 +1391,7 @@ export function EirWorkspace() {
                     }
                     value={isoToDatetimeLocalVn(draftFields.event_time_utc)}
                     disabled={
-                      activeRecord.status !== 'pending' ||
+                      !canReview || activeRecord.status !== 'pending' ||
                       submittingAction !== null
                     }
                     onChange={(e) => {
@@ -1431,7 +1418,7 @@ export function EirWorkspace() {
                     className="field-input cell-mono"
                     value={draftFields.event_time_raw ?? ''}
                     disabled={
-                      activeRecord.status !== 'pending' ||
+                      !canReview || activeRecord.status !== 'pending' ||
                       submittingAction !== null
                     }
                     onChange={(e) =>
@@ -1511,7 +1498,7 @@ export function EirWorkspace() {
                     className="field-select"
                     value={draftShipmentId}
                     disabled={
-                      activeRecord.status !== 'pending' ||
+                      !canReview || activeRecord.status !== 'pending' ||
                       submittingAction !== null
                     }
                     onChange={(e) => setDraftShipmentId(e.target.value)}
@@ -1534,7 +1521,7 @@ export function EirWorkspace() {
                     className="field-input"
                     value={rejectionReason}
                     disabled={
-                      activeRecord.status !== 'pending' ||
+                      !canReview || activeRecord.status !== 'pending' ||
                       submittingAction !== null
                     }
                     onChange={(e) => setRejectionReason(e.target.value)}
@@ -1548,7 +1535,7 @@ export function EirWorkspace() {
                   type="button"
                   className="btn btn--secondary"
                   disabled={
-                    activeRecord.status !== 'pending' ||
+                    !canReview || activeRecord.status !== 'pending' ||
                     submittingAction !== null
                   }
                   onClick={() => void handleRevalidate()}
@@ -1578,7 +1565,7 @@ export function EirWorkspace() {
                   type="button"
                   className="btn btn--danger"
                   disabled={
-                    activeRecord.status !== 'pending' ||
+                    !canReview || activeRecord.status !== 'pending' ||
                     submittingAction !== null
                   }
                   onClick={() => void handleDecision('rejected')}
@@ -1601,27 +1588,12 @@ export function EirWorkspace() {
                     Lý do từ chối: {activeDoc.rejectionReason}
                   </p>
                 )}
-              {activeDoc.audit && activeDoc.audit.length > 0 && (
-                <details className="eir-diagnostics">
-                  <summary>
-                    Nhật ký đối soát (audit · {activeDoc.audit.length} sự kiện)
-                  </summary>
-                  <ul>
-                    {activeDoc.audit.map((ev) => (
-                      <li key={`${ev.revision}-${ev.occurredAt}`}>
-                        Revision {ev.revision} · <strong>{ev.eventType}</strong>{' '}
-                        → {ev.resultingStatus} ·{' '}
-                        {formatDateTimeVn(ev.occurredAt)}
-                        {ev.reason ? ` · "${ev.reason}"` : ''}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
+              {activeDoc.audit && <EirAuditTimeline events={activeDoc.audit} />}
             </div>
           )}
         </SectionCard>
       </div>
+      </fieldset>
     </div>
   )
 }

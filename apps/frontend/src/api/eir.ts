@@ -1,3 +1,4 @@
+import type { EirReviewSnapshot } from '../types/eir'
 import {
   apiGet,
   apiPost,
@@ -195,6 +196,11 @@ export function mapBackendDemoDetailToDocumentItem(
     uploadedAt: detail.document.uploadedAt,
     confirmedAt: detail.document.confirmedAt,
     audit: detail.audit,
+    reviewSnapshot: detail.snapshot ? {
+      sourceAttemptNumber: detail.snapshot.latestAttemptNumber,
+      expectedRevision: detail.snapshot.reviewRevision,
+      expectedSnapshotHash: detail.snapshot.snapshotHash,
+    } : null,
     extract: rawOcr
       ? { ...rawOcr, records }
       : {
@@ -282,6 +288,7 @@ export async function validateLiveEirRecord(
 
 export async function confirmLiveEirDocument(
   eirId: string,
+  snapshot: EirReviewSnapshot,
   pages: Array<{
     pageNumber: number
     editedFields: EirExtractedFields
@@ -292,7 +299,7 @@ export async function confirmLiveEirDocument(
 ): Promise<EirDocumentItem> {
   const detail = await apiPost<BackendDemoEirDetail>(
     `/eirs/local-demo/documents/${encodeURIComponent(eirId)}/confirm`,
-    { pages },
+    { pages, ...snapshot },
     signal,
     20000,
   )
@@ -302,11 +309,12 @@ export async function confirmLiveEirDocument(
 export async function rejectLiveEirDocument(
   eirId: string,
   reason: string,
+  snapshot: EirReviewSnapshot,
   signal?: AbortSignal,
 ): Promise<EirDocumentItem> {
   const detail = await apiPost<BackendDemoEirDetail>(
     `/eirs/local-demo/documents/${encodeURIComponent(eirId)}/reject`,
-    { reason },
+    { reason, ...snapshot },
     signal,
     15000,
   )
