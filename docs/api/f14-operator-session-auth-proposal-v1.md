@@ -2,7 +2,9 @@
 
 Trạng thái: **PROPOSED / PENDING_APPROVAL**, 14/12/2026. Chưa có quyết định nào trong tài liệu này được duyệt. Không triển khai mutation EIR từ trình duyệt trước khi các mục "Cần duyệt" ở mục 13 được chốt.
 
-Liên quan: [tv6-eir-browser-upload-gap-v1.md](tv6-eir-browser-upload-gap-v1.md), [tv5-eir-workflow-api-v1.md](tv5-eir-workflow-api-v1.md), [tv5-eir-confirm-reject-audit-v1.md](tv5-eir-confirm-reject-audit-v1.md), BA `FR-F14-01`, `OQ-17`, `TC022`.
+> **ĐỀ XUẤT TÀI LIỆU — CHƯA ĐƯỢC DUYỆT, CHƯA TRIỂN KHAI.** Cả chín quyết định D1–D9 (mục 13) đang ở trạng thái `PENDING_APPROVAL`.
+
+Liên quan: [tv6-eir-browser-upload-gap-v1.md](tv6-eir-browser-upload-gap-v1.md) (thêm ở PR #70, đã gộp vào nhánh của PR #69; chưa có trên `main`), [tv5-eir-workflow-api-v1.md](tv5-eir-workflow-api-v1.md), [tv5-eir-confirm-reject-audit-v1.md](tv5-eir-confirm-reject-audit-v1.md), BA `FR-F14-01`, `OQ-17`, `TC022`.
 
 ## 1. Hiện trạng (đã kiểm ngày 14/12/2026)
 
@@ -10,7 +12,7 @@ Liên quan: [tv6-eir-browser-upload-gap-v1.md](tv6-eir-browser-upload-gap-v1.md)
 - Đăng nhập trên giao diện là `demo_preview` (`apps/frontend/src/context/authSession.ts`): chỉ lưu tên hiển thị trong sessionStorage/localStorage, không cấp quyền API nào.
 - Upload và review EIR (`/eirs/extract`, `/eirs/workflow*`) chỉ mở ở development/test, chỉ nhận client loopback, cần token dev của người vận hành. Hợp đồng cấm đưa token này vào trình duyệt.
 - `EirReviewAudit` đã có `actorId`, `actorVerification` (`verified | unverified`) và `actorSource`; hiện luôn ghi `NULL / unverified / local_demo`. `PhieuEir` chưa có cột người tải lên.
-- `GET /capabilities` trả `authentication: "none"`, `eirBrowserMutations: false` (hằng số).
+- `GET /capabilities` trả `authentication: "none"`, `eirBrowserMutations: false` (hằng số). Endpoint này và cờ chặn ghi danh mục (AUD-01) thuộc PR #69, chưa có trên `main`.
 - BA: F14 là Optional, ma trận vai trò `PENDING_APPROVAL` (A1 điều phối viên, A2 đại diện ICD/sà lan, A3 quản trị, A4 cán bộ what-if).
 
 ## 2. Hướng đề xuất
@@ -110,19 +112,41 @@ Phương án thay thế để nhóm cân nhắc: đăng nhập qua OIDC của b�
 
 ## 13. Quyết định cần duyệt
 
-| # | Quyết định | Người duyệt |
-|---|---|---|
-| D1 | Đưa F14 vào phạm vi (đang Optional) và chọn phiên backend thay vì OIDC | Cả nhóm; TV4 cập nhật BA (`OQ-17`, `FR-F14-01`) |
-| D2 | Ma trận vai trò A1–A4 → quyền; tách nhiệm vụ upload/review | Cả nhóm, TV4 |
-| D3 | Lược đồ `nguoi_dung`, `phien_dang_nhap`, vai trò; `PhieuEir.tai_len_boi` hoặc sự kiện `uploaded` | TV5 |
-| D4 | Hạn phiên, ngưỡng khóa đăng nhập, chính sách mật khẩu | TV5 |
-| D5 | Cùng origin qua proxy hay CORS kèm credentials | TV5, TV6, infra |
-| D6 | Phụ thuộc mới (`argon2` hoặc tương đương, `cookie-parser`, có thể `helmet`) | TV5 |
-| D7 | Nhãn dữ liệu trình duyệt được gửi; lưu trữ và thời hạn giữ tệp gốc | Cả nhóm (Nghị định 13) |
-| D8 | Hiển thị danh tính người duyệt trong lịch sử | TV5, TV4 |
-| D9 | Endpoint mức engine của OCR ([ocr-runtime-readiness-v1.md](ocr-runtime-readiness-v1.md)) | TV3, TV5 |
+| # | Quyết định | Người duyệt | Trạng thái |
+|---|---|---|---|
+| D1 | Đưa F14 vào phạm vi (đang Optional) và chọn phiên backend thay vì OIDC | Cả nhóm; TV4 cập nhật BA (`OQ-17`, `FR-F14-01`) | `PENDING_APPROVAL` |
+| D2 | Ma trận vai trò A1–A4 → quyền; tách nhiệm vụ upload/review | Cả nhóm, TV4 | `PENDING_APPROVAL` |
+| D3 | Lược đồ `nguoi_dung`, `phien_dang_nhap`, vai trò; `PhieuEir.tai_len_boi` hoặc sự kiện `uploaded` | TV5 | `PENDING_APPROVAL` |
+| D4 | Hạn phiên, ngưỡng khóa đăng nhập, chính sách mật khẩu | TV5 | `PENDING_APPROVAL` |
+| D5 | Cùng origin qua proxy hay CORS kèm credentials | TV5, TV6, infra | `PENDING_APPROVAL` |
+| D6 | Phụ thuộc mới (`argon2` hoặc tương đương, `cookie-parser`, có thể `helmet`) | TV5 | `PENDING_APPROVAL` |
+| D7 | Nhãn dữ liệu trình duyệt được gửi; lưu trữ và thời hạn giữ tệp gốc | Cả nhóm (Nghị định 13) | `PENDING_APPROVAL` |
+| D8 | Hiển thị danh tính người duyệt trong lịch sử | TV5, TV4 | `PENDING_APPROVAL` |
+| D9 | Endpoint mức engine của OCR ([ocr-runtime-readiness-v1.md](ocr-runtime-readiness-v1.md)) | TV3, TV5 | `PENDING_APPROVAL` |
 
-## 14. File dự kiến thay đổi (sau khi duyệt)
+## 14. Phụ thuộc theo thành viên
+
+| Thành viên | Ảnh hưởng | Cần làm |
+|---|---|---|
+| TV1 (optimizer) | Service Python không nhận danh tính người dùng và không đổi. Quyền `plan:create` sẽ là điều kiện cho API tạo kế hoạch công khai sau này; phạm vi idempotency của kế hoạch có thể gắn với người dùng (TV5 chốt). | Không có việc trước D1–D2. Xác nhận không cần thông tin người dùng trong hợp đồng F5. |
+| TV2 (dữ liệu) | Không đổi dữ liệu, `data/source_registry.csv` hay quy tắc nguồn. Quyền `catalog:write` (D2) quyết định ai được sửa danh mục/lô trên Backend; dữ liệu nghiên cứu TV2 vẫn chỉ đọc. | Góp ý D2 (ai được ghi danh mục) và D7 (nhãn dữ liệu). |
+| TV3 (OCR) | Service OCR không nhận danh tính. Cần runtime có engine cho demo và có thể thêm endpoint mức engine (D9). | Duyệt D9 và cách đóng gói ở [ocr-runtime-readiness-v1.md](ocr-runtime-readiness-v1.md). |
+| TV4 (BA/UAT) | F14 đang Optional; `OQ-17`, `FR-F14-01`, `TC022` cần cập nhật theo quyết định. | Chủ trì D1, D2, D8; viết ca UAT từ mục 18. |
+| TV5 (backend) | Sở hữu module auth, lược đồ, guard, audit và controller EIR cho trình duyệt. | Duyệt D3–D6, D8, D9; triển khai giai đoạn 1–3. |
+| TV6 (frontend) | Đổi API client, đăng nhập và luồng EIR sau khi backend sẵn sàng. | Góp ý D5; triển khai giai đoạn 4. |
+
+## 15. Giai đoạn triển khai đề xuất (chỉ sau khi duyệt)
+
+| Giai đoạn | Nội dung | Điều kiện chuyển tiếp |
+|---|---|---|
+| 0 | Nhóm duyệt D1–D9; tài liệu này chuyển thành hợp đồng v1 | Mọi D có quyết định ghi trong `AGENTS.md` |
+| 1 | Backend: lược đồ, tài khoản, phiên, CSRF/Origin, `/auth/*` sau cờ `AUTH_ENABLED=false` mặc định | Test đơn vị và tích hợp trên DB `*_test` đạt; hành vi hiện tại không đổi khi cờ tắt |
+| 2 | Audit ghi actor đã xác minh; route dev-token vẫn `unverified` | Test audit đạt |
+| 3 | Controller EIR cho trình duyệt có guard quyền; `/capabilities` phản ánh cờ | Ca âm 401/403/CSRF/Origin đạt |
+| 4 | Frontend: đăng nhập thật, API client có cookie và CSRF, mở upload/review theo quyền | Quét bundle không có bí mật; test giao diện đạt |
+| 5 | Nghiệm thu E2E trên trình duyệt (mục 18) với OCR đạt L3 | Toàn bộ luồng chính và ca âm đạt trên DB dùng một lần |
+
+## 16. File dự kiến thay đổi (sau khi duyệt)
 
 Backend (TV5): `prisma/schema.prisma` và migration mới; `src/auth/` (`auth.module`, `auth.controller`, `auth.service`, `password-hasher`, `session.repository`, `session-auth.guard`, `origin.guard`, `csrf.guard`, `permission.guard`, `require-permission.decorator`, `current-actor.decorator`) kèm spec; `src/eir-workflow/eir-browser-mutation.controller.ts`; `src/eir-persistence/eir-lifecycle.service.ts` và `eir-persistence.repository.ts` (nhận actor đã xác minh); `src/capabilities/capabilities.controller.ts`; `src/config/environment.ts`; `src/setup.ts`; `src/main.ts`; `.env.example`; `test/` e2e cho auth và EIR.
 
@@ -130,14 +154,14 @@ Frontend (TV6): `src/api/client.ts`, `src/api/auth.ts` (mới), `src/context/aut
 
 Tài liệu: tài liệu này chuyển thành hợp đồng `v1` sau khi duyệt; BA-TV4 (`OQ-17`, `TC022`); nhật ký quyết định trong `AGENTS.md`.
 
-## 15. Kiểm thử hồi quy và bảo mật bắt buộc
+## 17. Kiểm thử hồi quy và bảo mật bắt buộc
 
 - Đơn vị: băm và kiểm mật khẩu; tạo, xoay, hết hạn và thu hồi phiên; so sánh CSRF an toàn về thời gian; mỗi guard từ chối khi thiếu điều kiện.
 - Tích hợp (PostgreSQL `*_test` dùng một lần): đăng nhập, đăng xuất, hết hạn; audit ghi `verified` với đúng `actorId`; route dev-token vẫn ghi `unverified`.
 - Bảo mật: mọi route ghi trả 401 khi ẩn danh và 403 khi thiếu quyền, thiếu CSRF hoặc sai Origin; cookie có `HttpOnly` và `SameSite=Strict`; quét bundle frontend không có `EIR_UPLOAD_DEV_TOKEN`, `x-eir-upload-token` hay mật khẩu; không có gì ngoài tùy chọn giao diện trong storage; `/capabilities` không lộ dữ liệu người dùng.
 - Hồi quy: route dev-token vẫn 404 khi tắt cờ, 401 khi thiếu token, chỉ nhận loopback; `CATALOG_WRITES_ENABLED` giữ hành vi chặn mặc định; khi `AUTH_ENABLED=false` mọi hành vi hiện tại không đổi.
 
-## 16. Tiêu chí nghiệm thu E2E trên trình duyệt (tương lai)
+## 18. Tiêu chí nghiệm thu E2E trên trình duyệt (tương lai)
 
 Môi trường: PostgreSQL `*_test` dùng một lần, OCR đạt L3, tài khoản synthetic tạo ngẫu nhiên mỗi lần chạy, phiếu từ `tools.synth_eir` (seed 20261114) và `services/ocr/tests/fixtures`. Không dùng DB demo, không dùng tài liệu thật.
 
