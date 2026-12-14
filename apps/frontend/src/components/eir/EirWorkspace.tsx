@@ -34,6 +34,7 @@ import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge, type BadgeTone } from '../ui/StatusBadge'
 import { formatPercentVi } from '../../utils/numberFormat'
+import { resolveEirBrowserUpload } from '../../utils/eirUploadAvailability'
 
 const RECORD_STATUS_TONE: Record<EirRecord['status'], BadgeTone> = {
   pending: 'warning',
@@ -72,7 +73,8 @@ function formatConfidence(score: number | undefined): string {
 }
 
 export function EirWorkspace() {
-  const { dataService, dataMode, mockSimulation } = useDataMode()
+  const { dataService, dataMode, mockSimulation, capabilities } = useDataMode()
+  const browserUpload = resolveEirBrowserUpload(capabilities)
 
   const [documents, setDocuments] = useState<EirDocumentItem[]>([])
   const [shipments, setShipments] = useState<ShipmentRecord[]>([])
@@ -98,7 +100,7 @@ export function EirWorkspace() {
   const [localUpload, setLocalUpload] = useState<LocalUploadState | null>(null)
   const [uploadError, setUploadError] = useState<string | null>(null)
   const [submittingAction, setSubmittingAction] = useState<
-    'fixture' | 'upload' | 'validate' | 'confirm' | 'reject' | null
+    'fixture' | 'validate' | 'confirm' | 'reject' | null
   >(null)
   const [actionError, setActionError] = useState<{
     title: string
@@ -268,25 +270,6 @@ export function EirWorkspace() {
         tone: 'info',
         text: `Đã nạp mẫu synthetic TV3 (${doc.extract.file_id}) ở trạng thái pending.`,
       })
-    } catch (error: unknown) {
-      const formatted = formatApiError(error)
-      setActionError({ title: formatted.title, message: formatted.message })
-    } finally {
-      setSubmittingAction(null)
-    }
-  }
-
-  const handleUploadInApiMode = async () => {
-    if (submittingAction) return
-    if (!localUpload) {
-      setUploadError('Vui lòng chọn một tệp PDF, JPEG hoặc PNG hợp lệ trước.')
-      return
-    }
-    setSubmittingAction('upload')
-    setActionError(null)
-    setActionNotice(null)
-    try {
-      await dataService.loadEirFixtureScenario(selectedScenario)
     } catch (error: unknown) {
       const formatted = formatApiError(error)
       setActionError({ title: formatted.title, message: formatted.message })
@@ -478,16 +461,6 @@ export function EirWorkspace() {
                   </div>
                 </div>
                 <div className="eir-local-file-box__actions">
-                  {dataMode === 'api' && (
-                    <button
-                      type="button"
-                      className="btn btn--primary btn--sm"
-                      disabled
-                      onClick={() => void handleUploadInApiMode()}
-                    >
-                      Gửi chứng từ · chưa khả dụng
-                    </button>
-                  )}
                   <button
                     type="button"
                     className="btn btn--secondary btn--sm"
@@ -497,6 +470,13 @@ export function EirWorkspace() {
                   </button>
                 </div>
               </div>
+            )}
+
+            {dataMode === 'api' && (
+              <EirUploadStages
+                hasLocalFile={Boolean(localUpload)}
+                uploadReason={browserUpload.reason}
+              />
             )}
 
             {localUpload && dataMode === 'mock' && (
@@ -760,7 +740,11 @@ export function EirWorkspace() {
 
         <SectionCard
           title="Dữ liệu trích xuất &amp; xác nhận (F3)"
-          description="Sửa trực tiếp các trường OCR trích xuất, bấm kiểm tra lại trước khi xác nhận hoặc từ chối."
+          description={
+            dataMode === 'mock'
+              ? 'Sửa các trường OCR của phiếu mẫu, bấm kiểm tra lại trước khi xác nhận hoặc từ chối (chỉ trong trình duyệt).'
+              : 'Ở chế độ Backend, trình duyệt không sửa hay xác nhận phiếu. Kết quả OCR thật của hồ sơ đã lưu nằm ở mục «Hồ sơ đã lưu».'
+          }
           headerRight={
             activeRecord ? (
               <StatusBadge tone={RECORD_STATUS_TONE[activeRecord.status]} dot>
@@ -776,12 +760,12 @@ export function EirWorkspace() {
               kind="empty"
               title={
                 dataMode === 'api'
-                  ? 'Tệp hợp lệ — chỉ đang xem trước trên trình duyệt'
+                  ? 'Chưa có kết quả OCR cho tệp này'
                   : 'Tệp cục bộ chỉ xem trước tại trình duyệt'
               }
               description={
                 dataMode === 'api'
-                  ? 'Tệp chưa được gửi lên Backend. Mở mục «Hồ sơ đã lưu» để xem kết quả OCR và lịch sử đã lưu.'
+                  ? 'Tệp chỉ được kiểm tra và xem trước trên trình duyệt, chưa được gửi lên máy chủ nên OCR chưa chạy và không có trường trích xuất. Hồ sơ đã được OCR nằm ở mục «Hồ sơ đã lưu».'
                   : 'Để xem và kiểm thử trường trích xuất OCR, hãy chọn một mẫu EIR synthetic trong danh sách phiên Mock phía trên.'
               }
             />
@@ -1301,5 +1285,86 @@ export function EirWorkspace() {
         </SectionCard>
       </div>
     </div>
+  )
+}
+
+type UploadStage = {
+  key: string
+  label: string
+  tone: BadgeTone
+  status: string
+  detail: string
+}
+
+/**
+ * Backend mode: states each step from local preview to authorised review and
+ * why it is or is not reachable from the browser. Nothing here sends the file.
+ */
+function EirUploadStages({
+  hasLocalFile,
+  uploadReason,
+}: {
+  hasLocalFile: boolean
+  uploadReason: string
+}) {
+  const stages: UploadStage[] = [
+    {
+      key: 'preview',
+      label: '1. Xem trước cục bộ',
+      tone: hasLocalFile ? 'success' : 'neutral',
+      status: hasLocalFile ? 'Đã kiểm tra' : 'Chưa chọn tệp',
+      detail: hasLocalFile
+        ? 'Định dạng, magic bytes và kích thước đã được kiểm tra ngay trên trình duyệt.'
+        : 'Chọn một tệp PDF, JPEG hoặc PNG để kiểm tra và xem trước.',
+    },
+    {
+      key: 'ocr',
+      label: '2. Gửi tệp và chạy OCR',
+      tone: 'warning',
+      status: 'Bị khóa',
+      detail: uploadReason,
+    },
+    {
+      key: 'result',
+      label: '3. Kết quả trích xuất',
+      tone: 'neutral',
+      status: 'Chưa có',
+      detail:
+        'Chỉ có khi OCR đã chạy trên máy chủ. Trình duyệt không tự đoán hay tạo trường trích xuất.',
+    },
+    {
+      key: 'saved',
+      label: '4. Hồ sơ EIR đã lưu',
+      tone: 'info',
+      status: 'Xem được',
+      detail:
+        'Hồ sơ synthetic do người vận hành gửi qua máy chủ được hiển thị ở mục «Hồ sơ đã lưu», kèm kết quả OCR thật.',
+    },
+    {
+      key: 'review',
+      label: '5. Duyệt có thẩm quyền',
+      tone: 'warning',
+      status: 'Bị khóa',
+      detail:
+        'Xác nhận hoặc từ chối cần danh tính người duyệt được phê duyệt; hiện chưa có.',
+    },
+  ]
+  return (
+    <section className="eir-upload-stages" aria-label="Các bước từ chứng từ đến hồ sơ EIR">
+      <ol className="eir-upload-stages__list">
+        {stages.map((stage) => (
+          <li key={stage.key} className="eir-upload-stages__item">
+            <div className="eir-upload-stages__head">
+              <strong>{stage.label}</strong>
+              <StatusBadge tone={stage.tone}>{stage.status}</StatusBadge>
+            </div>
+            <p className="cell-secondary">{stage.detail}</p>
+          </li>
+        ))}
+      </ol>
+      <a className="btn btn--secondary btn--sm" href="#/eir?tab=live">
+        Mở «Hồ sơ đã lưu»
+      </a>
+    </section>
   )
 }

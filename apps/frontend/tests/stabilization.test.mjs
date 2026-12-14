@@ -274,3 +274,45 @@ test('Excel export keeps negative deltas as numeric cells', async () => {
   assert.match(cells, /t="n"><v>-12\.5<\/v>/)
   assert.match(cells, /<t xml:space="preserve">-12a<\/t>/, 'non-numeric text is never coerced')
 })
+
+// EIR upload: the browser never gets an upload path from an operator token.
+test('EIR browser upload stays locked and explains why for every server state', async () => {
+  const { resolveEirBrowserUpload } = await load('utils/eirUploadAvailability.ts')
+  const { CLOSED_CAPABILITIES } = await load('api/capabilities.ts')
+  const states = [
+    { kind: 'loading' },
+    { kind: 'error' },
+    { kind: 'ready', capabilities: CLOSED_CAPABILITIES },
+    { kind: 'ready', capabilities: { ...CLOSED_CAPABILITIES, eirBrowserMutations: true } },
+  ]
+  for (const state of states) {
+    const result = resolveEirBrowserUpload(state)
+    assert.equal(result.available, false, state.kind)
+    assert.ok(result.reason.length > 20, state.kind)
+    assert.doesNotMatch(result.reason, /token|X-EIR|EIR_UPLOAD_DEV_TOKEN/i, 'no secret names in UI text')
+  }
+  assert.match(resolveEirBrowserUpload(states[2]).reason, /đăng nhập người vận hành/)
+  assert.equal(resolveEirBrowserUpload(undefined).available, false, 'missing capability state stays closed')
+})
+
+test('Saved EIR history follows ?document= links, including ones opened while the tab is mounted', async () => {
+  const source = (await import('node:fs')).readFileSync(
+    new URL('../src/components/eir/LiveEirHistory.tsx', import.meta.url),
+    'utf8',
+  )
+  assert.match(source, /getHashQueryParam\(window\.location\.hash, 'document'\)/)
+  assert.match(source, /addEventListener\('hashchange'/)
+  assert.match(source, /removeEventListener\('hashchange'/)
+  assert.match(source, /<fieldset className="eir-readonly-controls" disabled>/, 'operator-only controls stay disabled')
+  assert.doesNotMatch(source, /apiPost|method: 'POST'|x-eir-upload-token/i, 'saved history never writes')
+})
+
+test('EIR Backend digitize tab has no fake upload button and no edit/confirm instruction', async () => {
+  const source = (await import('node:fs')).readFileSync(
+    new URL('../src/components/eir/EirWorkspace.tsx', import.meta.url),
+    'utf8',
+  )
+  assert.doesNotMatch(source, /Gửi chứng từ · chưa khả dụng/)
+  assert.doesNotMatch(source, /handleUploadInApiMode/)
+  assert.doesNotMatch(source, /x-eir-upload-token|EIR_UPLOAD_DEV_TOKEN|VITE_EIR/i)
+})

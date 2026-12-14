@@ -6016,3 +6016,43 @@ a.overview-attention-item:hover {
 .f6-alloc-table :where(td:first-child) {
   background: var(--bg-surface);
 }
+
+/* EIR Backend mode: steps from local preview to authorised review. */
+.eir-upload-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.eir-upload-stages__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eir-upload-stages__item {
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+
+.eir-upload-stages__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.eir-upload-stages__item p {
+  margin: 4px 0 0;
+}
+
+.eir-upload-stages .btn {
+  align-self: flex-start;
+}
