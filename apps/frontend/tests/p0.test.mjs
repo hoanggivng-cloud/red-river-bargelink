@@ -47,7 +47,7 @@ test('P0 direct routes resolve through the App shell and lazy pages', async () =
     ['#/overview', /Tổng quan điều phối vận tải/],
     ['#/shipments', /Quản lý lô hàng/],
     ['#/eir', /Số hóa và đối soát EIR/],
-    ['#/planning?tab=f4', /Tổng chi phí logistics và hòa vốn/],
+    ['#/planning?tab=f4', /1\. Chọn hàng cần vận chuyển/],
     ['#/planning?tab=f5', /Lập kế hoạch từ lô trong Backend/],
     ['#/results', /Kết quả vận chuyển/],
     ['#/comparison', /So sánh phương án/],

@@ -1,7 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { checkResearchBreakeven, listBreakevenOptions, listImportedScenarios, type ImportedScenario, type ResearchBreakevenOptions, type ResearchBreakevenResponse } from '../../api/researchPlanning'
-import { formatApiError, isAbortError } from '../../api/client'
-import { formatDateTimeVn, formatVndString } from '../../utils/formatters'
+import type { ResearchBreakevenResponse } from '../../api/researchPlanning'
+import { formatVndString } from '../../utils/formatters'
 import { SectionCard } from '../ui/SectionCard'
 
 const money = (v: string | null) => v === null ? 'Chưa đủ dữ liệu' : `${v.startsWith('-') ? '−' : ''}${formatVndString(v.replace(/^-/, ''))}`
@@ -12,6 +10,7 @@ const componentNames: Record<string, string> = {
   ICD_BARGE_LIFT_QV: 'Phí nâng hạ sà lan tại ICD', HICT_BARGE_LIFT: 'Phí nâng hạ sà lan tại HICT',
 }
 function missingLabel(v: string): string {
+  if (v.includes('CHARTER_ALLOCATION_UNDEFINED')) return 'Chưa xác định cách chia phí thuê nguyên chuyến cho một lô.'
   if (v.includes('R_TOLL')) return 'Phí cao tốc xe tải: chưa rõ tính riêng hay đã bao gồm.'
   if (v.includes('R_INFRA') || v.includes('M_INFRA')) return 'Phí hạ tầng cảng: chưa xác nhận giá trị/phạm vi áp dụng.'
   if (v.includes('M_LIFT')) return 'Phí nâng hạ ICD: chưa rõ tính riêng hay đã bao gồm.'
@@ -41,6 +40,7 @@ export function ResearchBreakevenResult({ reply }: { reply: ResearchBreakevenRes
       {a.thresholdWithinSelectedTrip === false && <p role="alert">Ngưỡng vượt sức chứa chuyến đã chọn, không phải lượng có thể đặt trên chuyến này.</p>}
       <ul>{a.notes.map((note) => <li key={note}>{note}</li>)}</ul>
     </SectionCard>
+    <details className="f4-disclosure"><summary>Nguồn và chi tiết tính toán</summary><div className="f4-disclosure-body">
     <SectionCard title="Các hệ số hiện có của đúng lô và chuyến" description="Phạm vi mô hình nghiên cứu, chưa xác nhận đủ phí cửa đến cửa. Không phải kết luận hòa vốn.">
       <div className="table-wrap"><table className="data-table"><thead><tr><th>Khoản tham khảo</th><th>Giá trị</th></tr></thead><tbody>
         <tr><td>Hệ số xe tải × số container</td><td>{money(reply.comparison.roadCostVnd)}</td></tr>
@@ -60,88 +60,8 @@ export function ResearchBreakevenResult({ reply }: { reply: ResearchBreakevenRes
           <ul>{reply.components[scope].map((c) => <li key={c.code}>{componentNames[c.code] ?? c.code}: {money(String(c.amount_vnd))}</li>)}</ul>
         </div>)}
       </details>
+      <details><summary>Phản hồi gốc và mã kiểm chứng</summary><pre>{JSON.stringify(reply, null, 2)}</pre></details>
     </SectionCard>
-  </div>
-}
-
-export function ResearchBreakevenPanel() {
-  const [scenarios, setScenarios] = useState<ImportedScenario[]>([])
-  const [scenarioId, setScenarioId] = useState('')
-  const [shipmentId, setShipmentId] = useState('')
-  const [tripId, setTripId] = useState('')
-  const [beta, setBeta] = useState('1000')
-  const [options, setOptions] = useState<ResearchBreakevenOptions | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [pending, setPending] = useState(false)
-  const [error, setError] = useState('')
-  const [reply, setReply] = useState<ResearchBreakevenResponse | null>(null)
-  const activeRequest = useRef<AbortController | null>(null)
-  const scenario = scenarios.find((s) => s.id === scenarioId)
-  const shipment = scenario?.shipments.find((s) => s.id === shipmentId)
-  const validBeta = beta.trim() !== '' && Number.isInteger(Number(beta)) && Number(beta) >= 0 && Number(beta) <= 10000
-  const optionsReady = options?.scenarioId === scenarioId && options?.shipmentId === shipmentId && options?.betaBps === Number(beta) && validBeta
-  const trip = optionsReady ? options.trips.find((t) => t.id === tripId) : undefined
-
-  useEffect(() => {
-    const controller = new AbortController()
-    listImportedScenarios(controller.signal).then((rows) => {
-      if (controller.signal.aborted) return
-      setScenarios(rows)
-      const initial = rows.find((s) => s.id === 'HYB_MEDIUM_WET_R3') ?? rows[0]
-      if (initial) { setScenarioId(initial.id); setShipmentId(initial.shipments[0]?.id ?? '') }
-    }).catch((e: unknown) => { if (!isAbortError(e)) setError(formatApiError(e).message) })
-      .finally(() => { if (!controller.signal.aborted) setLoading(false) })
-    return () => { controller.abort(); activeRequest.current?.abort() }
-  }, [])
-
-  useEffect(() => {
-    if (!scenarioId || !shipmentId || !validBeta) return
-    const controller = new AbortController()
-    listBreakevenOptions({ scenarioId, shipmentId, betaBps: Number(beta) }, controller.signal).then((rows) => {
-      if (controller.signal.aborted) return
-      setOptions(rows); setTripId(rows.trips.find((t) => t.selectable)?.id ?? '')
-    }).catch((e: unknown) => { if (!isAbortError(e)) setError(formatApiError(e).message) })
-    return () => controller.abort()
-  }, [scenarioId, shipmentId, beta, validBeta])
-
-  async function submit(event: FormEvent) {
-    event.preventDefault()
-    if (!optionsReady || !trip?.selectable || !validBeta) { setError('Chọn chuyến đáp ứng điều kiện Backend và β hợp lệ.'); return }
-    const controller = new AbortController(); activeRequest.current = controller
-    setPending(true); setReply(null); setError('')
-    try { setReply(await checkResearchBreakeven({ scenarioId, shipmentId, tripId, betaBps: Number(beta) }, controller.signal)) }
-    catch (e: unknown) { if (!isAbortError(e)) setError(formatApiError(e).message) }
-    finally { if (!controller.signal.aborted) setPending(false) }
-  }
-
-  function clearResult() { setReply(null); setError('') }
-  return <div className="page-stack">
-    <SectionCard title="Hòa vốn theo lô và chuyến nghiên cứu" description="So sánh chi phí một lô và tính số container tối thiểu theo lõi F4 khi đủ dữ liệu. Không thay thế tối ưu tuần F5.">
-      {loading && <p role="status">Đang tải dữ liệu từ Backend…</p>}
-      {error && <p role="alert" className="form-error-banner">{error}</p>}
-      {!loading && !scenario && <p>Chưa có dữ liệu nghiên cứu đã nhập hoặc chức năng đang tắt.</p>}
-      {scenario && <form onSubmit={(e) => { void submit(e) }}><fieldset disabled={pending} style={{ border: 0, padding: 0, minWidth: 0 }}>
-        <div className="form-grid-2">
-          <label className="form-field">Kịch bản<select className="field-select" value={scenarioId} onChange={(e) => {
-            const next = scenarios.find((s) => s.id === e.target.value)
-            setScenarioId(e.target.value); setShipmentId(next?.shipments[0]?.id ?? ''); setTripId(''); clearResult()
-          }}>{scenarios.map((s) => <option key={s.id} value={s.id}>{s.id}</option>)}</select></label>
-          <label className="form-field">Lô hàng<select className="field-select" value={shipmentId} onChange={(e) => { setShipmentId(e.target.value); setTripId(''); clearResult() }}>
-            {scenario.shipments.map((s) => <option key={s.id} value={s.id}>{s.referenceCode} · {s.containers20ft}×20ft + {s.containers40ft}×40ft</option>)}
-          </select></label>
-          <label className="form-field">Chuyến sà lan<select className="field-select" disabled={!optionsReady} value={tripId} onChange={(e) => { setTripId(e.target.value); clearResult() }}>
-            <option value="">{optionsReady ? 'Chọn chuyến phù hợp' : 'Đang kiểm tra điều kiện chuyến…'}</option>
-            {optionsReady && options.trips.map((t) => <option key={t.id} value={t.id} disabled={!t.selectable}>{t.code} · {t.fullCharter ? 'Thuê nguyên chuyến' : 'Định kỳ, mua chỗ'} · {t.capacityTeu} TEU{!t.selectable ? ' · Không phù hợp' : ''}</option>)}
-          </select></label>
-          <label className="form-field">β (bps; 1000 = 10%)<input className="field-input" type="number" min="0" max="10000" value={beta} onChange={(e) => { setBeta(e.target.value); setTripId(''); clearResult() }} /></label>
-        </div>
-        {shipment && <p>{shipment.containers20ft + shipment.containers40ft} container · {shipment.containers20ft + 2 * shipment.containers40ft} TEU · synthetic · Chỉ nghiên cứu</p>}
-        {trip && <p>{trip.fullCharter ? 'Thuê nguyên chuyến — chưa xác định cách chia phí giữa các lô' : 'Mua chỗ chuyến định kỳ — không thu phí thuê nguyên chuyến'} · {formatDateTimeVn(trip.departureAt)} · {trip.capacityTeu} TEU</p>}
-        {optionsReady && <ul>{options.trips.filter((t) => !t.selectable).map((t) => <li key={t.id}>{t.code}: {t.reasons.join(' ')}</li>)}</ul>}
-        {trip && <ul>{trip.unverifiedConditions.map((v) => <li key={v}>{v}</li>)}</ul>}
-        <button className="btn btn--primary" type="submit" disabled={pending || !trip?.selectable || !optionsReady}>{pending ? 'Đang tính F4…' : 'So sánh chi phí và tính hòa vốn'}</button>
-      </fieldset></form>}
-    </SectionCard>
-    {reply && <ResearchBreakevenResult reply={reply} />}
+    </div></details>
   </div>
 }

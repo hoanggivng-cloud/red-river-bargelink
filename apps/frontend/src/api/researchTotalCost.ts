@@ -5,6 +5,8 @@ export type TlcSelection = { scenarioId: string; shipmentIds: string[]; betaBps:
 export type TlcOptions = TlcSelection & { trips: {
   id: string; code: string; fullCharter: boolean; departureAt: string; capacityTeu: number
   selectable: boolean; reasons: string[]; totalTeu: number
+  perLot?: { id: string; selectable: boolean; checks: Record<string, boolean>; reasons: string[] }[]
+  grossKg?: number | null; scope?: string
 }[] }
 type Assessment = ResearchBreakevenResponse['assessment']
 export type TlcReply = {
