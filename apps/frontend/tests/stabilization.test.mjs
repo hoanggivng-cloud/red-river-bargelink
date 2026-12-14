@@ -225,3 +225,30 @@ test('AUD-03/AUD-11: planning blockers carry no file names or developer jargon',
     assert.doesNotMatch(text, jargon)
   }
 })
+
+// Connected research workflow — the scenario/mode a reader was looking at is kept.
+test('research workflow: What-if research comparison keeps scenario and mode from the URL', async () => {
+  const { getWhatIfResearchHash } = await load('utils/hybridResearch.ts')
+  assert.equal(getWhatIfResearchHash(), '#/what-if')
+  assert.equal(getWhatIfResearchHash('HYB_MEDIUM_WET_R3', 'green'), '#/what-if?a=HYB_MEDIUM_WET_R3&modeA=green')
+  assert.equal(getWhatIfResearchHash('HYB_MEDIUM_WET_R3'), '#/what-if?a=HYB_MEDIUM_WET_R3')
+
+  const { createElement } = await import('react')
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const { WhatIfResearchComparison } = await load('components/research/WhatIfResearchComparison.tsx')
+  const previousWindow = globalThis.window
+  globalThis.window = { location: { hash: '#/what-if?a=HYB_MEDIUM_WET_R3&modeA=green&b=..%2Fbogus&modeB=fastest' } }
+  try {
+    const html = renderToStaticMarkup(
+      createElement(WhatIfResearchComparison, { loadEvidence: () => new Promise(() => {}) }),
+    )
+    const [sideA, sideB] = html.split('Kịch bản B')
+    assert.match(sideA, /value="HYB_MEDIUM_WET_R3" selected=""/)
+    assert.match(sideA, /value="green" selected=""/)
+    assert.doesNotMatch(html, /bogus/, 'unknown scenario ids are never rendered')
+    assert.match(sideB, /value="cheapest" selected=""/, 'unknown modes fall back to the default')
+    assert.doesNotMatch(sideB, /value="HYB_MEDIUM_WET_R3" selected=""/, 'B defaults to a different scenario than A')
+  } finally {
+    globalThis.window = previousWindow
+  }
+})

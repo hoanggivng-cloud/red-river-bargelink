@@ -95,6 +95,18 @@ export function getHybridResultsHash(scenarioId?: string | null, mode?: HybridMo
   return `#/results?${params.toString()}`
 }
 
+/**
+ * F12 research comparison (What-if) with scenario A — and optionally its mode —
+ * preselected, so the reader keeps the scenario they were looking at.
+ */
+export function getWhatIfResearchHash(scenarioId?: string | null, mode?: HybridMode | null): string {
+  const params = new URLSearchParams()
+  if (scenarioId) params.set('a', scenarioId)
+  if (scenarioId && mode) params.set('modeA', mode)
+  const query = params.toString()
+  return query ? `#/what-if?${query}` : '#/what-if'
+}
+
 export function parseHybridMode(value: string | null): HybridMode | null {
   return (HYBRID_MODES as readonly string[]).includes(value ?? '') ? (value as HybridMode) : null
 }

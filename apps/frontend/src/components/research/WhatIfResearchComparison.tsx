@@ -21,12 +21,14 @@ import {
   getHybridPlanningHash,
   getHybridResultsHash,
   HYBRID_MODE_META,
+  parseHybridMode,
 } from '../../utils/hybridResearch'
 import { compareResearchScenarios } from '../../utils/whatIfResearchComparison'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
 import { formatKgCo2ePerTeu, formatKgCo2eValue, formatTeu, formatVnd, formatVndPerTeu } from '../../utils/numberFormat'
+import { getHashQueryParam } from '../../config/navigation'
 
 type LoadState = { status: 'loading' } | { status: 'ready'; evidence: HybridAllocationEvidence } | { status: 'error'; message: string }
 
@@ -35,6 +37,44 @@ function getPreview(): HybridResearchPreview | null {
 }
 
 function modeLabel(mode: HybridMode) { return HYBRID_MODE_META[mode].label }
+
+type Selection = { a: string; modeA: HybridMode; b: string; modeB: HybridMode }
+
+/**
+ * Reads ?a=&modeA=&b=&modeB= from #/what-if. Unknown scenario ids or modes fall
+ * back to the defaults instead of showing a scenario that is not in the preview.
+ */
+function initialSelection(preview: HybridResearchPreview | null): Selection {
+  const hash = typeof window === 'undefined' ? '' : window.location.hash
+  const known = (id: string | null) =>
+    id && preview?.scenarios.some((row) => row.scenarioId === id) ? id : null
+  const admitted = preview?.scenarios.filter((row) => row.admission.status === 'ADMITTED') ?? []
+  const a = known(getHashQueryParam(hash, 'a')) ?? admitted[0]?.scenarioId ?? preview?.scenarios[0]?.scenarioId ?? ''
+  const b =
+    known(getHashQueryParam(hash, 'b')) ??
+    admitted.find((row) => row.scenarioId !== a)?.scenarioId ??
+    preview?.scenarios.find((row) => row.scenarioId !== a)?.scenarioId ??
+    ''
+  return {
+    a,
+    modeA: parseHybridMode(getHashQueryParam(hash, 'modeA')) ?? 'cheapest',
+    b,
+    modeB: parseHybridMode(getHashQueryParam(hash, 'modeB')) ?? 'cheapest',
+  }
+}
+
+/** Keeps the chosen pair in the URL (other #/what-if params are preserved). */
+function writeSelection(selection: Selection) {
+  if (typeof window === 'undefined' || !window.location.hash.startsWith('#/what-if')) return
+  const hash = window.location.hash
+  const queryIndex = hash.indexOf('?')
+  const params = new URLSearchParams(queryIndex < 0 ? '' : hash.slice(queryIndex + 1))
+  params.set('a', selection.a)
+  params.set('modeA', selection.modeA)
+  params.set('b', selection.b)
+  params.set('modeB', selection.modeB)
+  window.history.replaceState(window.history.state, '', `#/what-if?${params.toString()}`)
+}
 
 function ScenarioSelect({
   label, preview, value, onChange,
@@ -81,9 +121,9 @@ function ScenarioEvidence({ scenario, mode, evidence }: { scenario: HybridScenar
       <div className="table-wrap"><table className="data-table"><tbody>{rows.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table></div>
       <p className="cell-secondary">Gói {scenario.provenance.packageId} · dữ liệu {scenario.provenance.dataStatus} · trạng thái registry {scenario.provenance.verificationStatus} · manifest SHA-256 {scenario.provenance.manifestSha256.slice(0, 12)}… · logistics_ready=false</p>
       <nav className="catalog-actions" aria-label={`Điều hướng ${scenario.scenarioId}`}>
-        <a className="btn btn--secondary" href={getHybridPlanningHash(scenario.scenarioId)}>Mở F5</a>
-        <a className="btn btn--secondary" href={getHybridResultsHash(scenario.scenarioId, mode)}>Mở F6</a>
-        <a className="btn btn--secondary" href={getHybridComparisonHash(scenario.scenarioId)}>Mở F7</a>
+        <a className="btn btn--secondary" href={getHybridPlanningHash(scenario.scenarioId)}>Kịch bản (F5)</a>
+        <a className="btn btn--secondary" href={getHybridResultsHash(scenario.scenarioId, mode)}>Phân bổ chi tiết (F6)</a>
+        <a className="btn btn--secondary" href={getHybridComparisonHash(scenario.scenarioId)}>So sánh 3 mode (F7)</a>
       </nav>
     </div>
   )
@@ -94,10 +134,17 @@ export function WhatIfResearchComparison({
 }: { loadEvidence?: (preview: HybridResearchPreview) => Promise<HybridAllocationEvidence> }) {
   const preview = useMemo(() => getPreview(), [])
   const [state, setState] = useState<LoadState>({ status: 'loading' })
-  const [scenarioAId, setScenarioAId] = useState(() => preview?.scenarios.find((row) => row.admission.status === 'ADMITTED')?.scenarioId ?? preview?.scenarios[0]?.scenarioId ?? '')
-  const [scenarioBId, setScenarioBId] = useState(() => preview?.scenarios.find((row, index) => index > 0 && row.admission.status === 'ADMITTED')?.scenarioId ?? preview?.scenarios[1]?.scenarioId ?? '')
-  const [modeA, setModeA] = useState<HybridMode>('cheapest')
-  const [modeB, setModeB] = useState<HybridMode>('cheapest')
+  const [selection, setSelection] = useState<Selection>(() => initialSelection(preview))
+  const { a: scenarioAId, modeA, b: scenarioBId, modeB } = selection
+  const select = (change: Partial<Selection>) => {
+    const next = { ...selection, ...change }
+    setSelection(next)
+    writeSelection(next)
+  }
+  const setScenarioAId = (value: string) => select({ a: value })
+  const setScenarioBId = (value: string) => select({ b: value })
+  const setModeA = (value: HybridMode) => select({ modeA: value })
+  const setModeB = (value: HybridMode) => select({ modeB: value })
 
   useEffect(() => {
     if (!preview) return
