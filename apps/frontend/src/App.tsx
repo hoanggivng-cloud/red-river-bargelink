@@ -19,6 +19,7 @@ import { useHealthStatus } from './hooks/useHealthStatus'
 import { LoginPage } from './pages/LoginPage'
 import { OverviewPage } from './pages/OverviewPage'
 import { SystemStatusPage } from './pages/SystemStatusPage'
+import { clearStoredDataMode, readStoredDataMode } from './context/dataModePreference'
 import './App.css'
 
 const CatalogPage = lazy(() => import('./pages/CatalogPage').then(({ CatalogPage }) => ({ default: CatalogPage })))
@@ -110,6 +111,7 @@ function AppContent({
 
   const handleLogout = () => {
     clearDemoSession()
+    clearStoredDataMode()
     onClearDemoSession()
     window.location.hash = '#/login'
     setHash('#/login')
@@ -167,7 +169,12 @@ function AppContent({
 
 export default function App() {
   const [uiSession, setUiSession] = useState<UiSession | null>(() => readDemoSession())
-  const initialMode = typeof document !== 'undefined' && uiSession !== null ? 'mock' : 'api'
+  // A signed-in demo session restores the data source chosen before a reload
+  // (UI preference only); a fresh demo login starts in Simulation.
+  const initialMode =
+    typeof document !== 'undefined' && uiSession !== null
+      ? readStoredDataMode() ?? 'mock'
+      : 'api'
 
   return (
     <DataModeProvider initialMode={initialMode}>

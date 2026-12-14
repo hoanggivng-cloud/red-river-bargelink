@@ -16,6 +16,10 @@ import { IntegrationsModule } from '../integrations/integrations.module';
     PlanningExecutionRepository,
     PlanningWorker,
   ],
-  exports: [PlanningPreparationService, PlanningExecutionRepository],
+  exports: [
+    PlanningPreparationService,
+    PlanningExecutionRepository,
+    PlansService,
+  ],
 })
 export class PlansModule {}

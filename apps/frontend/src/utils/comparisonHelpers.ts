@@ -11,6 +11,7 @@ import type {
 import type { F6PlanResultBundle, PlanStatus, SolverStatus } from '../types/planning'
 import { formatVndString } from './formatters'
 import { computeF6PlanKpis } from './resultsViewHelpers'
+import { formatKgCo2eValue } from './numberFormat'
 
 export const F7_ALTERNATIVE_META: Record<
   F7AlternativeKey,
@@ -66,10 +67,7 @@ function milliKgToString(value: bigint): string {
 const viInteger = new Intl.NumberFormat('vi-VN')
 
 export function formatCo2eKg(raw: string | null | undefined): string {
-  const milliKg = exactMilliKg(raw)
-  if (milliKg === null) return 'Chưa có dữ liệu'
-  const [whole, fraction] = milliKgToString(milliKg).split('.')
-  return viInteger.format(BigInt(whole)) + (fraction ? ',' + fraction : '') + ' kgCO₂e'
+  return exactMilliKg(raw) === null ? 'Chưa có dữ liệu' : formatKgCo2eValue(raw)
 }
 
 export function formatCo2eTonnesFromKg(raw: string | null | undefined): string {

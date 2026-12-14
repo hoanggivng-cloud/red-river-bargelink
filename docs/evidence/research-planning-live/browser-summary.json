@@ -1,0 +1,30 @@
+﻿{
+    "note":  "Browser reload of saved API plan and Backend overview was also verified after data-mode persistence fix.",
+    "resultsOverflow":  false,
+    "mobileOverflow":  false,
+    "browserExceptions":  [
+
+                          ],
+    "browserPlanUrl":  "http://127.0.0.1:5174/#/results?planId=afaf59b2-7d09-48af-8ff2-5c795f5442e4\u0026source=api",
+    "mobileExceptions":  [
+
+                         ],
+    "apiResponses":  [
+                         {
+                             "url":  "http://127.0.0.1:3000/api/v1/plans/afaf59b2-7d09-48af-8ff2-5c795f5442e4",
+                             "status":  200
+                         },
+                         {
+                             "url":  "http://127.0.0.1:3000/api/v1/locations?page=1\u0026limit=100",
+                             "status":  200
+                         },
+                         {
+                             "url":  "http://127.0.0.1:3000/api/v1/plans?page=1\u0026limit=50",
+                             "status":  200
+                         },
+                         {
+                             "url":  "http://127.0.0.1:3000/api/v1/plans/afaf59b2-7d09-48af-8ff2-5c795f5442e4/allocations?page=1\u0026limit=100",
+                             "status":  200
+                         }
+                     ]
+}

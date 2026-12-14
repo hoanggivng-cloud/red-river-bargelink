@@ -22,6 +22,7 @@ import {
   ApiParam,
   ApiTags,
 } from '@nestjs/swagger';
+import { CatalogWrite } from '../common/catalog-write.guard';
 import { CreateTariffDto } from './dto/create-tariff.dto';
 import { ListTariffsQueryDto } from './dto/list-tariffs-query.dto';
 import {
@@ -54,6 +55,7 @@ export class TariffsController {
     return this.tariffs.findOne(id);
   }
 
+  @CatalogWrite()
   @Post()
   @ApiOperation({ summary: 'Create a transport tariff' })
   @ApiCreatedResponse({ type: TariffResponseDto })
@@ -66,6 +68,7 @@ export class TariffsController {
     return this.tariffs.create(input);
   }
 
+  @CatalogWrite()
   @Patch(':id')
   @ApiOperation({ summary: 'Partially update a transport tariff' })
   @ApiParam({ name: 'id', format: 'uuid' })
@@ -80,6 +83,7 @@ export class TariffsController {
     return this.tariffs.update(id, input);
   }
 
+  @CatalogWrite()
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete a tariff' })

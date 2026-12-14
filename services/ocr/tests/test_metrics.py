@@ -134,12 +134,14 @@ def test_verdict_thresholds():
         "pdf_scan": group(36, 36, 10001.0),
         "image": group(36, 36, 10000.0),
     }
-    v = verdicts(overall(120, 120, 0.94, 1.0), kinds, overall(72, 72, 0.95, 1.0))
+    v = verdicts(overall(120, 120, 0.94, 1.0), kinds, overall(72, 72, 0.95, 5200.0))
     assert v["container_exact_ge_95pct"] == "NOT MET"
     assert v["container_exact_scan_image_ge_95pct"] == "MET"
     assert v["time_pdf_text_p95_le_1s"] == "NOT MET"
     assert v["time_pdf_scan_p95_le_10s"] == "NOT MET"
     assert v["time_image_p95_le_10s"] == "MET"
+    assert v["time_overall_p95_le_5s"] == "MET"
+    assert v["time_scan_image_p95_le_5s"] == "NOT MET"
     assert (
         verdicts(overall(120, 120, 1.0, 1.0, blocked=0.9))[
             "invalid_container_always_blocked"

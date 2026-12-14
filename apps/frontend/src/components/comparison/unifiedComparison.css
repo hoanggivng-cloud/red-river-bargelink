@@ -1,0 +1,33 @@
+.f7-unified { --f7-navy: #17375e; color: #24364b; min-width: 0; }
+.f7-source-label { background: #eef3f9; color: #17375e; padding: 7px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.f7-plan-info { display: grid; grid-template-columns: 1.1fr 1fr 1.4fr; gap: 22px; margin: 0 0 16px; }
+.f7-plan-info dt { color: #64748b; font-size: 12px; margin-bottom: 6px; }
+.f7-plan-info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.f7-overview { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; background: #fff; border-radius: 16px; padding: 26px; box-shadow: 0 2px 14px #17375e08; }
+.f7-overview > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.f7-overview span, .f7-overview small { font-size: 12px; color: #64748b; }
+.f7-overview strong { font-size: clamp(20px,2.1vw,30px); font-weight: 650; color: #17375e; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.f7-overview .f7-validation-value { font-size: 22px; }
+.f7-reference-notice { background: #fbf7ed; border-radius: 12px; padding: 16px 20px; color: #75571e; }
+.f7-reference-notice p { margin: 6px 0 0; font-size: 13px; }
+.f7-unified .f7-chart-card { background: #fff; border: 0; box-shadow: 0 2px 14px #17375e08; border-radius: 16px; }
+.f7-unified .f7-chart-svg { width: 100%; min-width: 0; }
+.f7-unified .f7-stacked-seg--barge { background: #17375e; }
+.f7-unified .f7-stacked-seg--road { background: #b4c1d1; }
+.f7-unified .f7-stacked-seg { transition: none; }
+.f7-unified .f7-bar-group { transition: none; }
+.f7-unified .f7-split-numbers { font-size: 13px; color: #52647a; font-variant-numeric: tabular-nums; }
+.f7-technical { overflow-wrap: anywhere; }
+.f7-technical pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; max-height: 480px; overflow: auto; }
+.f7-technical details { padding: 12px 0; }
+.f7-technical summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 1100px) { .f7-overview { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 640px) {
+  .f7-plan-info { grid-template-columns: 1fr; gap: 16px; }
+  .f7-overview { gap: 22px 14px; padding: 20px 16px; }
+  .f7-overview strong { font-size: 20px; }
+  .f7-overview .f7-validation-value { font-size: 18px; }
+  .f7-unified .f7-charts-two-col { grid-template-columns: minmax(0,1fr); }
+  .f7-unified .f7-stacked-row__meta { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .f7-unified .f7-denom-tabs { flex-wrap: wrap; }
+}

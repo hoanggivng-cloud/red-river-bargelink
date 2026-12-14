@@ -187,8 +187,10 @@ test('F10 EIR route labels synthetic examples and keeps unavailable API statisti
     assert.doesNotMatch(mock, /CSQU3054383|data-chart|NaN|Infinity|Nạp kịch bản từ fixture/)
 
     const api = await renderRoute('api')
-    assert.match(api, /Thống kê chưa khả dụng/)
-    assert.doesNotMatch(api, /PORT001|Chi tiết mẫu thời gian|\/v1\/travel-times/)
+    assert.match(api, /Thống kê F10 · Live API/)
+    assert.match(api, /Thống kê demo chưa được bật/)
+    assert.doesNotMatch(api, /Đang tổng hợp thời gian vận chuyển qua Python OCR/)
+    assert.doesNotMatch(api, /PORT001|ICD001_BERTH|Ví dụ synthetic/)
     window.location.hash = '#/eir'
     const f3 = await renderRoute('mock')
     assert.match(f3, /Tiếp nhận chứng từ EIR/)

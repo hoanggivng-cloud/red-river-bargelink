@@ -2,19 +2,24 @@ import {
   BadRequestException,
   Controller,
   Post,
+  Req,
   UploadedFile,
   UseInterceptors,
   Body,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import {
   ApiBadRequestResponse,
   ApiBody,
   ApiConsumes,
+  ApiForbiddenResponse,
   ApiOperation,
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
+import type { Request } from 'express';
+import { assertCatalogWritable } from '../common/catalog-write.guard';
 import { ExcelImportOptionsDto } from './dto/excel-import.dto';
 import { ExcelImportService } from './excel-import.service';
 import { MAX_UPLOAD_BYTES } from './excel-reader';
@@ -22,7 +27,10 @@ import { MAX_UPLOAD_BYTES } from './excel-reader';
 @ApiTags('Imports')
 @Controller('imports')
 export class ImportsController {
-  constructor(private readonly imports: ExcelImportService) {}
+  constructor(
+    private readonly imports: ExcelImportService,
+    private readonly config: ConfigService,
+  ) {}
 
   @Post('excel')
   @ApiOperation({
@@ -45,6 +53,10 @@ export class ImportsController {
       'Invalid workbook or row validation errors, including shipment rows whose origin/destination has TV2 provenance that is not field-verified and logistics-ready (also reported on dryRun).',
   })
   @ApiResponse({ status: 413, description: 'Uploaded file exceeds 5 MiB.' })
+  @ApiForbiddenResponse({
+    description:
+      'Non-dryRun imports return CATALOG_WRITES_DISABLED unless writes are explicitly enabled for an isolated development/test process; dryRun validation never writes and stays available.',
+  })
   @UseInterceptors(
     FileInterceptor('file', {
       limits: {
@@ -66,7 +78,12 @@ export class ImportsController {
   async upload(
     @UploadedFile() file: Express.Multer.File | undefined,
     @Body() options: ExcelImportOptionsDto,
+    @Req() request: Request,
   ) {
+    // The multipart body must be parsed to read dryRun, so the write policy is
+    // enforced here, before any workbook parsing or database access.
+    if (!options.dryRun)
+      assertCatalogWritable(this.config, request.socket?.remoteAddress);
     if (!file?.buffer)
       throw new BadRequestException('A workbook file is required.');
     const result = await this.imports.import(file.buffer, options.dryRun);

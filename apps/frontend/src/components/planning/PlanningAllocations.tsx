@@ -8,10 +8,11 @@ import {
   type F6PlanResultBundle,
   type MockAllocationLockDraft,
 } from '../../types/planning'
-import { formatDateTimeVn, formatVndString } from '../../utils/formatters'
+import { formatDateTimeVn } from '../../utils/formatters'
 import { formatPlanShortId } from '../../utils/planningHelpers'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
+import { formatKgCo2eValue, formatProbabilityPercent, formatVnd } from '../../utils/numberFormat'
 
 export function PlanningAllocations({ bundle }: { bundle: F6PlanResultBundle }) {
   const { dataMode, dataService } = useDataMode()
@@ -127,9 +128,10 @@ export function PlanningAllocations({ bundle }: { bundle: F6PlanResultBundle }) 
                         : 'Chờ join F2'}
                     </td>
                     <td className="cell-num">
-                      <div>{row.costVnd !== null ? formatVndString(row.costVnd) : 'Chưa có dữ liệu'}</div>
+                      <div>{formatVnd(row.costVnd)}</div>
                       <div className="cell-secondary">
-                        {row.co2eKg ?? '—'} kgCO₂e · p = {row.missProbability ?? '—'}
+                        {formatKgCo2eValue(row.co2eKg, '—')} · rủi ro lỡ tàu{' '}
+                        {formatProbabilityPercent(row.missProbability, 2, '—')}
                       </div>
                     </td>
                     {canPreviewLocks && (

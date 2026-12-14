@@ -32,6 +32,7 @@ import { PaginationBar } from '../ui/PaginationBar'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
 import { ProvenanceBlock } from './ProvenanceBlock'
+import { useCatalogWriteAccess } from '../../context/useCatalogWriteAccess'
 import { RouteFormModal } from './RouteFormModal'
 
 type RoutesTabProps = {
@@ -53,6 +54,7 @@ export function RoutesTab({
   onCatalogMutated,
 }: RoutesTabProps) {
   const { dataService, dataMode, mockSimulation } = useDataMode()
+  const writeAccess = useCatalogWriteAccess()
   const [page, setPage] = useState(1)
   const [limit, setLimit] = useState(20)
   const [searchInput, setSearchInput] = useState('')
@@ -340,6 +342,8 @@ export function RoutesTab({
             <span>Làm mới</span>
           </button>
           <button
+            disabled={!writeAccess.canWrite}
+            title={writeAccess.reason ?? undefined}
             type="button"
             className="btn btn--primary btn--sm"
             onClick={() => {
@@ -395,9 +399,11 @@ export function RoutesTab({
           description={
             hasFilters
               ? 'Thử điều chỉnh từ khóa hoặc bộ lọc điểm đi/đến.'
-              : 'Thêm tuyến đường bộ hoặc đường thủy dựa trên các địa điểm đã khai báo.'
+              : writeAccess.canWrite
+                ? 'Thêm tuyến đường bộ hoặc đường thủy dựa trên các địa điểm đã khai báo.'
+                : 'Chưa có tuyến vận hành được duyệt. Các tuyến nghiên cứu (PENDING) nằm ở tab 4. Nghiên cứu TV2 và không được dùng cho kế hoạch vận hành.'
           }
-          actionLabel={hasFilters ? 'Xóa bộ lọc' : 'Thêm tuyến'}
+          actionLabel={hasFilters ? 'Xóa bộ lọc' : writeAccess.canWrite ? 'Thêm tuyến' : undefined}
           onAction={
             hasFilters
               ? resetFilters
@@ -488,7 +494,8 @@ export function RoutesTab({
                           <button
                             type="button"
                             className="icon-btn"
-                            title="Chỉnh sửa"
+                            disabled={!writeAccess.canWrite}
+                            title={writeAccess.reason ?? 'Chỉnh sửa'}
                             aria-label={`Chỉnh sửa ${route.code}`}
                             onClick={() => {
                               setEditingItem(route)
@@ -500,7 +507,8 @@ export function RoutesTab({
                           <button
                             type="button"
                             className="icon-btn icon-btn--danger"
-                            title="Xóa"
+                            disabled={!writeAccess.canWrite}
+                            title={writeAccess.reason ?? 'Xóa'}
                             aria-label={`Xóa ${route.code}`}
                             onClick={() => {
                               setDeleteError(null)
@@ -540,6 +548,8 @@ export function RoutesTab({
           detailItem && (
             <div className="dialog-actions">
               <button
+                disabled={!writeAccess.canWrite}
+                title={writeAccess.reason ?? undefined}
                 type="button"
                 className="btn btn--secondary"
                 onClick={() => {

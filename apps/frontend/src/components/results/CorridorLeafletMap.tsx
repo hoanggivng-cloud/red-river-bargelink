@@ -12,6 +12,12 @@ import {
   type F6SchematicLeg,
   type F6ViewportState,
 } from '../../utils/resultsViewHelpers'
+import {
+  isSegmentHighlighted,
+  type F6AggregatedRouteSegment,
+  type F6FullRouteNetwork,
+  type F6MapFilterState,
+} from '../../utils/f6FullRouteMap'
 import { InfoIcon, NavIcon } from '../icons/AppIcons'
 import { StatusBadge } from '../ui/StatusBadge'
 import {
@@ -28,6 +34,12 @@ type CorridorLeafletMapProps = {
   onSelectShipment: (shipmentId: string) => void
   /** `catalog` shows F1 locations without a plan: no journey or schematic controls. */
   variant?: 'plan' | 'catalog'
+  routeNetwork?: F6FullRouteNetwork | null
+  filter?: F6MapFilterState
+  selectedSegmentId?: string | null
+  onSelectSegment?: (segmentId: string | null) => void
+  isExpanded?: boolean
+  onToggleExpand?: () => void
 }
 
 const DIM_PANE = 'f6DimPane'
@@ -36,8 +48,8 @@ const ARROWS_PANE = 'f6ArrowsPane'
 const VEHICLES_PANE = 'f6VehiclesPane'
 const MARKERS_PANE = 'f6MarkersPane'
 
-const ROAD_COLOR = '#D97706'
-const BARGE_COLOR = '#0D9488'
+const ROAD_COLOR = '#17375e'
+const BARGE_COLOR = '#0d9488'
 const EMPTY_VIEWPORT: F6ViewportState = {
   initialized: false,
   selectionKey: null,
@@ -241,6 +253,22 @@ function syncZoomDependentLayers(
   }
 }
 
+/**
+ * Leaflet 1.9 ends a zoom animation from a 250 ms timer that map.remove() does
+ * not cancel; when it fires after unmount, the removed map pane throws
+ * "Cannot read properties of undefined (reading '_leaflet_pos')" (AUD-07).
+ * Finishing the animation while the panes still exist makes that timer a no-op.
+ */
+function finishPendingZoomAnimation(map: L.Map): void {
+  const internals = map as unknown as {
+    _animatingZoom?: boolean
+    _onZoomTransitionEnd?: () => void
+  }
+  if (internals._animatingZoom && typeof internals._onZoomTransitionEnd === 'function') {
+    internals._onZoomTransitionEnd()
+  }
+}
+
 function fitCorridorBounds(map: L.Map, nodes: F6MapNode[]): void {
   if (nodes.length === 0) return
   const bounds = L.latLngBounds(
@@ -265,6 +293,33 @@ function fitJourneyBounds(map: L.Map, nodes: F6MapNode[]): void {
   })
 }
 
+function buildOffsetCurve(
+  start: [number, number],
+  end: [number, number],
+  offsetIndex: number,
+): [number, number][] {
+  const lat1 = start[0]
+  const lon1 = start[1]
+  const lat2 = end[0]
+  const lon2 = end[1]
+  const dLat = lat2 - lat1
+  const dLon = lon2 - lon1
+  const len = Math.hypot(dLat, dLon)
+  if (len === 0) return [start, end]
+  // Perpendicular vector for parallel barge trip curves
+  const nx = -dLon / len
+  const ny = dLat / len
+  const signedOffset = (offsetIndex % 2 === 0 ? 1 : -1) * (0.025 + Math.floor(offsetIndex / 2) * 0.022)
+  const pts: [number, number][] = []
+  const steps = 16
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps
+    const arch = Math.sin(Math.PI * t) * signedOffset
+    pts.push([lat1 + dLat * t + nx * arch, lon1 + dLon * t + ny * arch])
+  }
+  return pts
+}
+
 export default function CorridorLeafletMap({
   mapModel,
   selectedAllocation,
@@ -272,6 +327,12 @@ export default function CorridorLeafletMap({
   onSelectNode,
   onSelectShipment,
   variant = 'plan',
+  routeNetwork = null,
+  filter = { kind: 'all' },
+  selectedSegmentId = null,
+  onSelectSegment,
+  isExpanded = false,
+  onToggleExpand,
 }: CorridorLeafletMapProps) {
   const isCatalog = variant === 'catalog'
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -288,25 +349,26 @@ export default function CorridorLeafletMap({
 
   const onSelectNodeRef = useRef(onSelectNode)
   const onSelectShipmentRef = useRef(onSelectShipment)
+  const onSelectSegmentRef = useRef(onSelectSegment)
   const selectedNodeCodeRef = useRef(selectedNodeCode)
   useEffect(() => {
     onSelectNodeRef.current = onSelectNode
     onSelectShipmentRef.current = onSelectShipment
+    onSelectSegmentRef.current = onSelectSegment
     selectedNodeCodeRef.current = selectedNodeCode
-  }, [onSelectNode, onSelectShipment, selectedNodeCode])
+  }, [onSelectNode, onSelectShipment, onSelectSegment, selectedNodeCode])
 
-  const [showSchematicLayer, setShowSchematicLayer] = useState(false)
   const [tileOfflineNotice, setTileOfflineNotice] = useState(false)
 
   const focusElements = useMemo(
     () =>
-      selectFocusMapElements(mapModel, selectedAllocation, showSchematicLayer),
-    [mapModel, selectedAllocation, showSchematicLayer],
+      selectFocusMapElements(mapModel, selectedAllocation, Boolean(selectedAllocation)),
+    [mapModel, selectedAllocation],
   )
 
   const hasNodes = mapModel.nodes.length > 0
   const selectionKey =
-    focusElements.isFocusActive && selectedAllocation
+    selectedAllocation
       ? `${selectedAllocation.planId}:${selectedAllocation.allocationId}`
       : null
   const journeyNodes = useMemo(
@@ -413,6 +475,8 @@ export default function CorridorLeafletMap({
       tileLayer.off()
       map.off('zoomend', handleZoomEnd)
       map.off()
+      finishPendingZoomAnimation(map)
+      map.stop()
       map.remove()
       mapRef.current = null
       routesLayerRef.current = null
@@ -425,7 +489,7 @@ export default function CorridorLeafletMap({
     }
   }, [])
 
-  // Render strictly at most ONE selected shipment's minimal route + isometric 3D vehicle icons
+  // Render full MILP route network (OSM solid road geometry + dashed schematic waterway/transfer)
   useEffect(() => {
     const map = mapRef.current
     const routesLayer = routesLayerRef.current
@@ -434,56 +498,82 @@ export default function CorridorLeafletMap({
     if (!map || !routesLayer || !vehiclesLayer || !arrowsLayer) return
 
     routesLayer.clearLayers()
-    activeLegsRef.current = focusElements.visibleLegs
 
-    for (const leg of focusElements.visibleLegs) {
-      const color = leg.mode === 'barge' ? BARGE_COLOR : ROAD_COLOR
-      const curve = buildGentleSchematicCurve(
-        leg.positions[0],
-        leg.positions[1],
-        leg.mode,
-      )
-
-      // Minimal logistics dashed route: 2.2px, short 3 5 dash, round cap/join, no heavy casing/glow
-      const line = L.polyline(curve.points, {
-        pane: ROUTES_PANE,
-        color,
-        weight: 2.2,
-        opacity: 0.9,
-        dashArray: '3 5',
-        lineCap: 'round',
-        lineJoin: 'round',
+    if (!isCatalog && routeNetwork && routeNetwork.segments.length > 0) {
+      let bargeCurveIdx = 0
+      const orderedSegments: F6AggregatedRouteSegment[] = [...routeNetwork.segments].sort((a, b) => {
+        const aHi = isSegmentHighlighted(a, filter, selectedAllocation?.shipmentId ?? null, selectedSegmentId) ? 1 : 0
+        const bHi = isSegmentHighlighted(b, filter, selectedAllocation?.shipmentId ?? null, selectedSegmentId) ? 1 : 0
+        return aHi - bHi
       })
-      line.bindTooltip(
-        tooltipText(`Sơ đồ minh họa · ${leg.shipmentLabel} · ${leg.mode === 'barge' ? 'Đa phương thức (Sà lan)' : 'Xe tải'}: ${leg.fromCode} → ${leg.toCode}`),
-        { sticky: true },
-      )
-      line.on('click', () => onSelectShipmentRef.current(leg.shipmentId))
-      line.addTo(routesLayer)
 
-      // Crisp small coordinate vertex dots at exact start/end WGS84 points
-      for (const pt of leg.positions) {
-        L.circleMarker(pt, {
+      for (const seg of orderedSegments) {
+        const color = seg.mode === 'barge' ? BARGE_COLOR : ROAD_COLOR
+        const highlighted = isSegmentHighlighted(
+          seg,
+          filter,
+          selectedAllocation?.shipmentId ?? null,
+          selectedSegmentId,
+        )
+        const hasFocusFilter =
+          Boolean(selectedSegmentId) ||
+          Boolean(selectedAllocation) ||
+          filter.kind !== 'all'
+
+        let points = seg.positions
+        if (seg.geometryKind === 'schematic' && seg.segmentKind === 'barge_waterway') {
+          points = buildOffsetCurve(seg.positions[0], seg.positions[1], bargeCurveIdx)
+          bargeCurveIdx += 1
+        }
+
+        const isDashed = seg.geometryKind === 'schematic'
+        const dashArray = !isDashed
+          ? undefined
+          : seg.segmentKind === 'barge_waterway'
+            ? '8 6'
+            : '3 5'
+
+        const line = L.polyline(points, {
           pane: ROUTES_PANE,
-          radius: 3.2,
-          color: '#ffffff',
-          weight: 1.5,
-          fillColor: color,
-          fillOpacity: 1,
-          interactive: false,
-        }).addTo(routesLayer)
+          color,
+          weight: highlighted ? (hasFocusFilter ? 4.4 : 3.2) : 2,
+          opacity: highlighted ? 0.94 : 0.18,
+          dashArray,
+          lineCap: 'round',
+          lineJoin: 'round',
+        })
+
+        const tripTag = seg.tripLabel ? ` · Chuyến ${seg.tripLabel}` : ''
+        const geomTag = seg.geometryKind === 'osm_verified'
+          ? `Hình học thực tế (OSM${seg.distanceKm ? ` · ${seg.distanceKm} km` : ''})`
+          : 'Tuyến minh họa – chưa có hình học thực tế'
+        const statsTag = `${seg.lotCount} lô · ${seg.containerCount ?? '—'} cont · ${seg.teuTotal ?? '—'} TEU`
+        line.bindTooltip(
+          tooltipText(
+            `${seg.mode === 'barge' ? 'Sà lan / Kết hợp' : 'Xe tải'}${tripTag}: ${seg.fromCode} → ${seg.toCode} (${statsTag}) — ${geomTag}`,
+          ),
+          { sticky: true },
+        )
+        line.on('click', () => {
+          onSelectSegmentRef.current?.(seg.id)
+        })
+        line.addTo(routesLayer)
       }
     }
 
-    syncZoomDependentLayers(
-      map,
-      focusElements.visibleLegs,
-      vehiclesLayer,
-      arrowsLayer,
-    )
-  }, [focusElements.visibleLegs])
+    const legsForVehicles = selectedAllocation ? focusElements.visibleLegs : []
+    activeLegsRef.current = legsForVehicles
+    syncZoomDependentLayers(map, legsForVehicles, vehiclesLayer, arrowsLayer)
+  }, [
+    isCatalog,
+    routeNetwork,
+    filter,
+    selectedAllocation,
+    selectedSegmentId,
+    focusElements.visibleLegs,
+  ])
 
-  // Keep marker identity stable across selection changes so Leaflet popups remain open.
+  // Keep all corridor nodes visible (dimming non-matching ones when focusing a shipment)
   useEffect(() => {
     const markersLayer = markersLayerRef.current
     if (!markersLayer) return
@@ -491,7 +581,7 @@ export default function CorridorLeafletMap({
     markersLayer.clearLayers()
     nodeMarkersRef.current.clear()
 
-    for (const node of focusElements.visibleNodes) {
+    for (const node of mapModel.nodes) {
       const marker = L.marker([node.latitude, node.longitude], {
         pane: MARKERS_PANE,
       })
@@ -511,21 +601,16 @@ export default function CorridorLeafletMap({
       marker.addTo(markersLayer)
       nodeMarkersRef.current.set(node.code, marker)
     }
-  }, [
-    focusElements.visibleNodes,
-  ])
+  }, [mapModel.nodes])
 
-  // Selection/focus changes update marker presentation without replacing the
-  // Leaflet marker objects that own open popups.
   useEffect(() => {
-    for (const node of focusElements.visibleNodes) {
+    for (const node of mapModel.nodes) {
       const marker = nodeMarkersRef.current.get(node.code)
       if (!marker) continue
 
       const inSelectedJourney = focusElements.journeyNodeCodes.has(node.code)
       const isSelected = selectedNodeCode === node.code
       const isDimmed =
-        !focusElements.isFocusActive &&
         Boolean(selectedAllocation) &&
         !inSelectedJourney &&
         !isSelected
@@ -536,15 +621,14 @@ export default function CorridorLeafletMap({
           inSelectedJourney,
           isSelected,
           isDimmed,
-          focusElements.isFocusActive,
+          Boolean(selectedAllocation),
         ),
       )
       marker.setZIndexOffset(isSelected ? 750 : inSelectedJourney ? 680 : 120)
     }
   }, [
-    focusElements.isFocusActive,
     focusElements.journeyNodeCodes,
-    focusElements.visibleNodes,
+    mapModel.nodes,
     selectedAllocation,
     selectedNodeCode,
   ])
@@ -564,7 +648,7 @@ export default function CorridorLeafletMap({
   // Keep the canvas mounted while data loads, including a catalogue that arrives after the plan.
   useEffect(() => {
     if (hasNodes) mapRef.current?.invalidateSize({ pan: false })
-  }, [hasNodes])
+  }, [hasNodes, isExpanded])
 
   useEffect(() => {
     const map = mapRef.current
@@ -600,42 +684,40 @@ export default function CorridorLeafletMap({
               <span>Căn lô đang chọn</span>
             </button>
           )}
-          <StatusBadge tone="neutral">
-            Chưa có GeoJSON/Polyline
-          </StatusBadge>
+          {!isCatalog && routeNetwork && (
+            <>
+              <StatusBadge tone="info">
+                {routeNetwork.osmRouteCount} tuyến đường bộ OSM thực tế
+              </StatusBadge>
+              {routeNetwork.schematicSegmentCount > 0 && (
+                <StatusBadge tone="neutral">
+                  {routeNetwork.schematicSegmentCount} chặng minh họa nét đứt
+                </StatusBadge>
+              )}
+            </>
+          )}
         </div>
 
-        {!isCatalog && (
-        <label
-          className={
-            showSchematicLayer
-              ? 'f6-schematic-toggle f6-schematic-toggle--active'
-              : 'f6-schematic-toggle'
-          }
-          title="Khi bật và chọn 1 lô, bản đồ chuyển sang Focus Mode chỉ hiển thị hành trình, phương tiện minh họa và điểm liên quan của lô đó."
-        >
-          <input
-            type="checkbox"
-            checked={showSchematicLayer}
-            onChange={(e) => setShowSchematicLayer(e.target.checked)}
-          />
-          <NavIcon pageId="catalog" size={14} />
-          <span>Hiện lớp sơ đồ kết nối minh họa</span>
-        </label>
+        {!isCatalog && onToggleExpand && (
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={onToggleExpand}
+          >
+            {isExpanded ? 'Thu gọn bản đồ' : 'Mở rộng bản đồ'}
+          </button>
         )}
       </div>
 
-      {showSchematicLayer && (
+      {!isCatalog && routeNetwork && routeNetwork.missingGeometryNotes.length > 0 && (
         <div
           className="f6-schematic-notice"
           role="note"
-          title="Sơ đồ nét đứt nối trực quan các điểm WGS84 theo phương thức phân bổ; chưa thay thế đường bộ OSM hay thủy lộ thật và không dùng để tính cước hoặc vị trí GPS."
         >
           <InfoIcon size={14} />
           <span>
-            <strong>Sơ đồ minh họa — không phải tuyến thực tế.</strong>
-            {!selectedAllocation &&
-              ' Chọn 1 lô ở bảng bên dưới để hiển thị hành trình.'}
+            <strong>Nét liền xanh navy:</strong> hình học đường bộ OSM thực tế.{' '}
+            <strong>Nét đứt xanh ngọc:</strong> Tuyến minh họa – chưa có hình học thực tế (đường thủy & nối cổng–bến; không dùng tính lại khoảng cách/chi phí).
           </span>
         </div>
       )}
@@ -656,13 +738,7 @@ export default function CorridorLeafletMap({
       )}
       <div
         hidden={!hasNodes}
-        className={
-          focusElements.isFocusActive
-            ? 'f6-leaflet-stage f6-leaflet-stage--focus-active'
-            : showSchematicLayer
-              ? 'f6-leaflet-stage f6-leaflet-stage--focus-idle'
-              : 'f6-leaflet-stage'
-        }
+        className="f6-leaflet-stage"
       >
         <div
           ref={containerRef}
@@ -693,15 +769,15 @@ export default function CorridorLeafletMap({
               )
             })}
           </div>
-          {showSchematicLayer && (
+          {!isCatalog && (
             <div className="f6-floating-legend__routes">
               <span className="f6-legend-item">
-                <span className="f6-legend-line f6-legend-line--road" />
-                <span>Xe tải</span>
+                <span className="f6-legend-line f6-legend-line--road-solid" />
+                <span>Xe tải (OSM thực tế)</span>
               </span>
               <span className="f6-legend-item">
-                <span className="f6-legend-line f6-legend-line--barge" />
-                <span>Sà lan</span>
+                <span className="f6-legend-line f6-legend-line--barge-dashed" />
+                <span>Sà lan / trung chuyển (Minh họa nét đứt)</span>
               </span>
             </div>
           )}

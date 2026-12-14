@@ -1,12 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { LocationsTab } from '../components/catalog/LocationsTab'
 import { RoutesTab } from '../components/catalog/RoutesTab'
 import { TariffsTab } from '../components/catalog/TariffsTab'
 import { Tv2ResearchTab } from '../components/catalog/Tv2ResearchTab'
 import { FeedbackBanner, type FeedbackMessage } from '../components/ui/FeedbackBanner'
 import { PageHeader } from '../components/ui/PageHeader'
+import { ReadOnlyWriteNotice } from '../components/ui/ReadOnlyWriteNotice'
 import { SectionCard } from '../components/ui/SectionCard'
 import { StatusBadge } from '../components/ui/StatusBadge'
+import { getHashQueryParam } from '../config/navigation'
 import { useDataMode } from '../context/useDataMode'
 
 type CatalogTabId = 'locations' | 'routes' | 'tariffs' | 'tv2'
@@ -33,9 +35,30 @@ const CATALOG_TABS: ReadonlyArray<{
   },
 ]
 
+function readCatalogTab(): CatalogTabId {
+  const tab = getHashQueryParam(window.location.hash, 'tab')
+  return CATALOG_TABS.some((item) => item.id === tab)
+    ? (tab as CatalogTabId)
+    : 'locations'
+}
+
 export function CatalogPage() {
   const { dataMode, mockVersion } = useDataMode()
-  const [activeTab, setActiveTab] = useState<CatalogTabId>('locations')
+  // The selected tab lives in the URL (#/catalog?tab=…) so it survives reloads
+  // and can be shared, like the EIR and Planning tabs.
+  const [activeTab, setActiveTab] = useState<CatalogTabId>(readCatalogTab)
+
+  useEffect(() => {
+    const handleHashChange = () => setActiveTab(readCatalogTab())
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  const selectTab = (tab: CatalogTabId) => {
+    setActiveTab(tab)
+    const nextHash = tab === 'locations' ? '#/catalog' : `#/catalog?tab=${tab}`
+    if (window.location.hash !== nextHash) window.location.assign(nextHash)
+  }
   const [feedback, setFeedback] = useState<FeedbackMessage | null>(null)
   const [locationVersion, setLocationVersion] = useState(0)
   const [routeVersion, setRouteVersion] = useState(0)
@@ -57,6 +80,8 @@ export function CatalogPage() {
         feedback={feedback}
         onDismiss={() => setFeedback(null)}
       />
+
+      <ReadOnlyWriteNotice scope="Danh mục" />
 
       <SectionCard
         title="Danh mục vận tải nền"
@@ -81,7 +106,7 @@ export function CatalogPage() {
               className={
                 activeTab === tab.id ? 'tab-btn tab-btn--active' : 'tab-btn'
               }
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => selectTab(tab.id)}
             >
               {tab.label}
             </button>

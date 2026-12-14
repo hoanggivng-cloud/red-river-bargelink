@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { validateEnvironment } from './config/environment';
 import { HealthModule } from './health/health.module';
+import { CapabilitiesModule } from './capabilities/capabilities.module';
 import { HttpExceptionFilter } from './common/http-exception.filter';
 import { LoggingInterceptor } from './common/logging.interceptor';
 import { PlansModule } from './plans/plans.module';
@@ -17,11 +18,13 @@ import { EirPersistenceModule } from './eir-persistence/eir-persistence.module';
 import { EirWorkflowModule } from './eir-workflow/eir-workflow.module';
 import { Tv2ResearchModule } from './tv2-research/tv2-research.module';
 import { ResearchOptimizerModule } from './research-optimizer/research-optimizer.module';
+import { ResearchPlanningModule } from './research-planning/research-planning.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnvironment }),
     HealthModule,
+    CapabilitiesModule,
     PlansModule,
     LocationsModule,
     RoutesModule,
@@ -34,6 +37,7 @@ import { ResearchOptimizerModule } from './research-optimizer/research-optimizer
     EirWorkflowModule,
     Tv2ResearchModule,
     ResearchOptimizerModule,
+    ResearchPlanningModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: HttpExceptionFilter },

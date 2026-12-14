@@ -29,6 +29,8 @@ F6/F7/F12/F13 được kiểm tra với evidence đóng gói trong repo. Các s�
 
 ## Kiến trúc
 
+Luồng bổ sung ngày 14/12/2026: [nhập Hybrid → chọn lô DB → solver thật → lưu → F6](docs/research-planning-flow.md). Luồng này có gate nghiên cứu riêng, không thay đổi phạm vi nghiệm thu snapshot 12/12 ở bảng trên và không phê duyệt vận hành dữ liệu TV2.
+
 ```mermaid
 flowchart LR
   UI[React / Vite] -->|REST /api/v1| API[NestJS]

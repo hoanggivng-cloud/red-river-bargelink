@@ -110,7 +110,7 @@ export function PlanReportDialog({ bundle, allocationWarning, onClose }: {
         <StateNotice kind="empty" title="Xuất báo cáo chưa khả dụng" description={blocker} />
       ) : (
         <div className="page-stack">
-          <p>{bundle.dataOrigin === 'research_base_control' ? 'Nghiên cứu TV1 BASE CONTROL · SYNTHETIC · logistics_ready=false' : 'MockDataService · MOCK / SYNTHETIC'}</p>
+          <p>{bundle.dataOrigin === 'research_base_control' ? 'Nguồn: kết quả nghiên cứu BASE CONTROL · dữ liệu synthetic · chưa sẵn sàng vận hành' : 'Nguồn: dữ liệu mô phỏng trong trình duyệt (MOCK / SYNTHETIC)'}</p>
           <p className="cell-secondary">Bản xuất cục bộ để nghiên cứu hoặc kiểm thử. Chưa xác nhận đặt chỗ vận tải.</p>
           <label className="form-field">
             <span>Định dạng</span>

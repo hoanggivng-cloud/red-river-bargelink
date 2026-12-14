@@ -1,0 +1,425 @@
+% refs.bib – Tài liệu tham khảo của báo cáo.
+% Mỗi mục BẮT BUỘC có keywords gồm: (so-cap | thu-cap) và (da-xac-minh | chua-xac-minh).
+% Mỗi key phải có đúng một dòng trong sources/registry.csv.
+% Chỉ đổi sang da-xac-minh khi registry đã có url_or_doi, accessed_at, nguoi_xac_minh, ngay_xac_minh.
+% Kiểm tra: python scripts/check_sources.py
+%
+% QUY ƯỚC TRÌNH BÀY
+%  - Trường note: chỉ thông tin cho người đọc (sẽ in ra). Ghi chú nội bộ để ở annotation (biblatex không in).
+%  - Tác giả người Việt: viết cả họ tên trong ngoặc kép {{Họ Đệm Tên}} để in đúng thứ tự Việt Nam.
+%  - DOI chỉ ghi khi đã resolve được qua https://doi.org (12/12/2026, Crossref).
+
+% ======================= Nguồn kinh điển =======================
+
+@article{steadieseifi2014,
+  author   = {SteadieSeifi, M. and Dellaert, N. P. and Nuijten, W. and {Van Woensel}, T. and Raoufi, R.},
+  title    = {Multimodal freight transportation planning: A literature review},
+  journal  = {European Journal of Operational Research},
+  volume   = {233},
+  number   = {1},
+  pages    = {1--15},
+  year     = {2014},
+  doi      = {10.1016/j.ejor.2013.06.055},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@article{crainic2000,
+  author   = {Crainic, Teodor Gabriel},
+  title    = {Service network design in freight transportation},
+  journal  = {European Journal of Operational Research},
+  volume   = {122},
+  number   = {2},
+  pages    = {272--288},
+  year     = {2000},
+  doi      = {10.1016/S0377-2217(99)00233-7},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@article{roso2009dryport,
+  author   = {Roso, Violeta and Woxenius, Johan and Lumsden, Kenth},
+  title    = {The dry port concept: connecting container seaports with the hinterland},
+  journal  = {Journal of Transport Geography},
+  volume   = {17},
+  number   = {5},
+  pages    = {338--345},
+  year     = {2009},
+  doi      = {10.1016/j.jtrangeo.2008.10.008},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@article{charnes1959,
+  author   = {Charnes, A. and Cooper, W. W.},
+  title    = {Chance-constrained programming},
+  journal  = {Management Science},
+  volume   = {6},
+  number   = {1},
+  pages    = {73--79},
+  year     = {1959},
+  doi      = {10.1287/mnsc.6.1.73},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+% ======================= Giáo trình, phần mềm =======================
+
+@book{wolsey2020integer,
+  author    = {Wolsey, Laurence A.},
+  title     = {Integer Programming},
+  edition   = {2},
+  publisher = {John Wiley \& Sons},
+  location  = {Hoboken, NJ},
+  year      = {2020},
+  isbn      = {978-1-119-60653-6},
+  keywords  = {so-cap, chua-xac-minh}
+}
+
+@book{birge2011stochastic,
+  author    = {Birge, John R. and Louveaux, François},
+  title     = {Introduction to Stochastic Programming},
+  edition   = {2},
+  series    = {Springer Series in Operations Research and Financial Engineering},
+  publisher = {Springer},
+  location  = {New York},
+  year      = {2011},
+  doi       = {10.1007/978-1-4614-0237-4},
+  keywords  = {so-cap, chua-xac-minh}
+}
+
+@book{rubinstein2016montecarlo,
+  author    = {Rubinstein, Reuven Y. and Kroese, Dirk P.},
+  title     = {Simulation and the Monte Carlo Method},
+  edition   = {3},
+  series    = {Wiley Series in Probability and Statistics},
+  publisher = {John Wiley \& Sons},
+  location  = {Hoboken, NJ},
+  year      = {2016},
+  isbn      = {978-1-118-63216-1},
+  keywords  = {so-cap, chua-xac-minh}
+}
+
+@article{sprague1980dss,
+  author   = {Sprague, Jr., Ralph H.},
+  title    = {A Framework for the Development of Decision Support Systems},
+  journal  = {MIS Quarterly},
+  volume   = {4},
+  number   = {4},
+  pages    = {1--26},
+  year     = {1980},
+  doi      = {10.2307/248957},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@software{ortools,
+  author     = {{Google}},
+  title      = {OR-Tools},
+  url        = {https://developers.google.com/optimization},
+  urldate    = {2026-12-12},
+  annotation = {Ghi version thực tế trong requirements của optimizer},
+  keywords   = {so-cap, chua-xac-minh}
+}
+
+@software{scip,
+  author     = {{SCIP Optimization Suite}},
+  title      = {SCIP: Solving Constraint Integer Programs},
+  url        = {https://www.scipopt.org},
+  urldate    = {2026-12-12},
+  annotation = {Ghi version thực tế},
+  keywords   = {so-cap, chua-xac-minh}
+}
+
+% ======================= Khung, tiêu chuẩn phát thải =======================
+
+@manual{glec2023,
+  author       = {{Smart Freight Centre}},
+  title        = {Global Logistics Emissions Council Framework for Logistics Emissions Accounting and Reporting},
+  edition      = {Phiên bản 3.0},
+  organization = {Smart Freight Centre},
+  year         = {2023},
+  annotation   = {Phiên bản dự án dùng theo BA 0.4-review (GLEC v3.0 / ISO 14083); phiên bản áp dụng chờ nhóm chốt},
+  keywords     = {so-cap, chua-xac-minh}
+}
+
+@report{glec2024v31,
+  author      = {{Smart Freight Centre}},
+  title       = {Global Logistics Emissions Council Framework for Logistics Emissions Accounting and Reporting},
+  type        = {Phiên bản 3.1},
+  institution = {Smart Freight Centre},
+  year        = {2024},
+  isbn        = {978-90-833629-0-8},
+  url         = {https://publica.fraunhofer.de/handle/publica/483909},
+  urldate     = {2026-12-12},
+  keywords    = {so-cap, chua-xac-minh}
+}
+
+@standard{iso14083,
+  author       = {{International Organization for Standardization}},
+  title        = {ISO 14083:2023. Greenhouse gases -- Quantification and reporting of greenhouse gas emissions arising from transport chain operations},
+  organization = {ISO},
+  location     = {Geneva},
+  date         = {2023-03},
+  keywords     = {so-cap, chua-xac-minh}
+}
+
+% ======================= Văn bản, báo chí Việt Nam =======================
+
+@online{nhandan2026,
+  author   = {{Báo Nhân Dân}},
+  title    = {Khơi thông vận tải thủy cho vùng Đồng bằng sông Hồng},
+  date     = {2026-09-24},
+  url      = {https://nhandan.vn/khoi-thong-van-tai-thuy-cho-vung-dong-bang-song-hong-post990755.html},
+  urldate  = {2026-12-12},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@online{qd2229_2025,
+  author     = {{Bộ Công Thương}},
+  title      = {Chiến lược phát triển dịch vụ logistics Việt Nam thời kỳ 2025 -- 2035, tầm nhìn đến 2050},
+  date       = {2025-10-09},
+  url        = {https://moit.gov.vn/chuyen-muc/chien-luoc-quy-hoach-ke-hoach-phat-trien/chien-luoc-phat-trien-dich-vu-logistics-viet-nam-thoi-ky-2025-2035-tam-nhin-den-2050.html},
+  urldate    = {2026-12-12},
+  annotation = {Tin về Quyết định số 2229/QĐ-TTg ngày 9/10/2025},
+  keywords   = {so-cap, chua-xac-minh}
+}
+
+@online{qd876_2022,
+  author     = {{Thủ tướng Chính phủ}},
+  title      = {Quyết định số 876/QĐ-TTg phê duyệt Chương trình hành động về chuyển đổi năng lượng xanh, giảm phát thải khí các-bon và khí mê-tan của ngành giao thông vận tải},
+  date       = {2022-07-22},
+  url        = {https://luatminhkhue.vn/van-ban/tai-d53311.aspx},
+  urldate    = {2026-12-12},
+  annotation = {Bản tiếng Việt, đăng lại trên Luật Minh Khuê (không phải cổng ban hành); trước đây dùng bản dịch tiếng Anh của Thư viện Pháp luật},
+  keywords   = {so-cap, chua-xac-minh}
+}
+
+@online{baoxaydung2026_qd876,
+  author       = {{Yến Chi}},
+  title        = {Đề xuất thay thế Quyết định 876, mở chặng đường mới cho giao thông xanh},
+  organization = {Báo Xây dựng},
+  date         = {2026-09-17},
+  url          = {https://baoxaydung.vn/de-xuat-thay-the-quyet-dinh-876-mo-chang-duong-moi-cho-giao-thong-xanh-192260917101844992.htm},
+  urldate      = {2026-12-12},
+  keywords     = {so-cap, chua-xac-minh}
+}
+
+@misc{vbhn39_2026,
+  author   = {{Bộ Xây dựng}},
+  title    = {Văn bản hợp nhất số 39/VBHN-BXD về Nghị định vận tải đa phương thức (hợp nhất Nghị định 87/2009/NĐ-CP và các nghị định sửa đổi)},
+  year     = {2026},
+  url      = {https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/39-vbhn-bxd.pdf},
+  urldate  = {2026-12-12},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@online{cangvuhp2026,
+  author     = {{Bộ Xây dựng}},
+  title      = {Cảng biển Hải Phòng phấn đấu đạt 122 triệu tấn hàng hóa thông qua trong năm 2026},
+  date       = {2026-01-14},
+  url        = {https://moc.gov.vn/vn/tin-tuc/1184/91079/cang-bien-hai-phong-phan-dau-dat-122-trieu-tan-hang-hoa-thong-qua-trong-nam-2026.aspx},
+  urldate    = {2026-12-12},
+  annotation = {Đăng lại từ Báo Hải Phòng},
+  keywords   = {so-cap, chua-xac-minh}
+}
+
+@online{baochinhphu_cppi2026,
+  author       = {{Kim Loan}},
+  title        = {Two Vietnamese container ports named among world's Top 20},
+  organization = {Báo Chính phủ},
+  date         = {2026-06-12},
+  url          = {https://en.baochinhphu.vn/two-vietnamese-container-ports-named-among-worlds-top-20-111260612154143255.htm},
+  urldate      = {2026-12-12},
+  keywords     = {so-cap, chua-xac-minh}
+}
+
+@online{daibieunhandan_dpt2026,
+  author       = {{Hà Lan}},
+  title        = {Tạo đột phá cho logistics từ vận tải đa phương thức},
+  organization = {Báo Đại biểu Nhân dân},
+  date         = {2026-05-26},
+  url          = {https://daibieunhandan.vn/tao-dot-pha-cho-logistics-tu-van-tai-da-phuong-thuc-10418084.html},
+  urldate      = {2026-12-12},
+  keywords     = {so-cap, chua-xac-minh}
+}
+
+@online{tcct_chiphi_logistics,
+  author   = {{Tạp chí Công Thương}},
+  title    = {Tối ưu hóa chi phí logistics, tạo động lực thúc đẩy xuất khẩu},
+  date     = {2026-09-22},
+  url      = {https://tapchicongthuong.vn/toi-uu-hoa-chi-phi-logistics--tao-dong-luc-thuc-day-xuat-khau-552033.htm},
+  urldate  = {2026-12-12},
+  keywords = {thu-cap, chua-xac-minh}
+}
+
+@online{bacninh_xk2025,
+  author       = {{Bá Đoàn}},
+  title        = {Bắc Ninh dẫn đầu xuất khẩu cả nước với hơn 93 tỷ USD},
+  organization = {Tạp chí điện tử Thương hiệu và Công luận},
+  date         = {2026-01-08},
+  url          = {https://thuonghieucongluan.com.vn/bac-ninh-dan-dau-xuat-khau-ca-nuoc-voi-hon-93-ty-usd-a299194.html},
+  urldate      = {2026-12-12},
+  keywords     = {thu-cap, chua-xac-minh}
+}
+
+@online{vietnamplus_bacninh2026,
+  author   = {{VietnamPlus}},
+  title    = {Bắc Ninh tiếp tục khẳng định vị trí trung tâm sản xuất, xuất khẩu lớn của cả nước},
+  date     = {2026-10-07},
+  url      = {https://www.vietnamplus.vn/bac-ninh-tiep-tuc-khang-dinh-vi-tri-trung-tam-san-xuat-xuat-khau-lon-cua-ca-nuoc-post1140554.vnp},
+  urldate  = {2026-12-12},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+% ======================= Bài báo quốc tế =======================
+
+@article{zhang2025synchromodal,
+  author   = {Zhang, Yimeng and Tan, Xiangrong and Gan, Mi and Liu, Xiaobo and Atasoy, Bilge},
+  title    = {Operational synchromodal transport planning methodologies: Review and roadmap},
+  journal  = {Transportation Research Part E: Logistics and Transportation Review},
+  volume   = {194},
+  pages    = {103915},
+  year     = {2025},
+  doi      = {10.1016/j.tre.2024.103915},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@article{larsen2025barge,
+  author   = {Larsen, Rie B. and Negenborn, Rudy R. and Atasoy, Bilge},
+  title    = {A learning-based co-planning method with truck and container routing for improved barge departure times},
+  journal  = {Annals of Operations Research},
+  volume   = {350},
+  number   = {1},
+  pages    = {169--199},
+  year     = {2025},
+  doi      = {10.1007/s10479-023-05706-7},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@article{zweers2020hinterland,
+  author   = {Zweers, Bernard G. and Bhulai, Sandjai and {van der Mei}, Rob D.},
+  title    = {Planning hinterland container transportation in congested deep-sea terminals},
+  journal  = {Flexible Services and Manufacturing Journal},
+  volume   = {33},
+  number   = {3},
+  pages    = {583--622},
+  year     = {2021},
+  doi      = {10.1007/s10696-020-09387-3},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@article{gumuskaya2020barge,
+  author   = {Gumuskaya, Volkan and {van Jaarsveld}, Willem and Dijkman, Remco and Grefen, Paul and Veenstra, Albert},
+  title    = {Dynamic barge planning with stochastic container arrivals},
+  journal  = {Transportation Research Part E: Logistics and Transportation Review},
+  volume   = {144},
+  pages    = {102161},
+  year     = {2020},
+  doi      = {10.1016/j.tre.2020.102161},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@article{gumuskaya2021tree,
+  author     = {Gumuskaya, Volkan and {van Jaarsveld}, Willem and Dijkman, Remco and Grefen, Paul and Veenstra, Albert},
+  title      = {Integrating stochastic programs and decision trees in capacitated barge planning with uncertain container arrivals},
+  journal    = {Transportation Research Part C: Emerging Technologies},
+  volume     = {132},
+  pages      = {103383},
+  year       = {2021},
+  doi        = {10.1016/j.trc.2021.103383},
+  annotation = {Tác giả, tập, số bài và DOI đối chiếu Crossref + trang research.tue.nl ngày 12/12/2026},
+  keywords   = {so-cap, chua-xac-minh}
+}
+
+@article{delbart2021uncertainty,
+  author   = {Delbart, Thibault and Molenbruch, Yves and Braekers, Kris and Caris, An},
+  title    = {Uncertainty in Intermodal and Synchromodal Transport: Review and Future Research Directions},
+  journal  = {Sustainability},
+  volume   = {13},
+  number   = {7},
+  pages    = {3980},
+  year     = {2021},
+  doi      = {10.3390/su13073980},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@article{demir2016green,
+  author     = {Demir, Emrah and Burgholzer, Wolfgang and Hrušovský, Martin and Arıkan, Emel and Jammernegg, Werner and Van Woensel, Tom},
+  title      = {A green intermodal service network design problem with travel time uncertainty},
+  journal    = {Transportation Research Part B: Methodological},
+  volume     = {93},
+  pages      = {789--807},
+  year       = {2016},
+  doi        = {10.1016/j.trb.2015.09.007},
+  annotation = {[>3 năm] nền tảng cho hướng "xanh + bất định thời gian"},
+  keywords   = {so-cap, chua-xac-minh}
+}
+
+@article{binsfeld2025green,
+  author     = {Binsfeld, Tom and Hamdan, Sadeque and Jouini, Oualid and Gast, Johannes},
+  title      = {On the optimization of green multimodal transportation: a case study of the West German canal system},
+  journal    = {Annals of Operations Research},
+  volume     = {351},
+  number     = {1},
+  pages      = {667--726},
+  year       = {2025},
+  doi        = {10.1007/s10479-024-06075-5},
+  annotation = {Online 04/06/2024; Open Access},
+  keywords   = {so-cap, chua-xac-minh}
+}
+
+@misc{ferguson2025review,
+  author     = {Martinez-Ferguson, Madelaine and Sharmin, Aliza and Camur, Mustafa C. and Li, Xueping},
+  title      = {A Review on Intermodal Transportation and Decarbonization: An Operations Research Perspective},
+  year       = {2025},
+  eprint     = {2503.12322},
+  eprinttype = {arXiv},
+  note       = {Bản preprint},
+  annotation = {Bản đã bình duyệt đăng thành 2 phần trên Future Transportation 6(1), 2026 (Phần II: doi 10.3390/futuretransp6010037)},
+  keywords   = {so-cap, chua-xac-minh}
+}
+
+% ======================= Bài báo Việt Nam (JMST / VJOL) =======================
+
+@article{hung2025lachhuyen,
+  author     = {{Nguyễn Hữu Hưng}},
+  title      = {Nghiên cứu khai thác hàng container tại cảng sông phía Bắc Việt Nam và kết nối hành lang vận tải đa phương thức tới cảng cửa ngõ quốc tế Lạch Huyện},
+  journal    = {Tạp chí Khoa học Công nghệ Hàng hải},
+  number     = {83},
+  pages      = {303--309},
+  date       = {2025-08-30},
+  url        = {https://jmst.vimaru.edu.vn/index.php/jmst/article/view/768},
+  urldate    = {2026-12-12},
+  annotation = {Trang JMST (12/12/2026) chỉ ghi một tác giả: Nguyễn Hữu Hưng. Không thêm đồng tác giả khi chưa có căn cứ},
+  keywords   = {so-cap, chua-xac-minh}
+}
+
+@article{huy2026ninhbinh,
+  author   = {{Phạm Trần Đức Huy} and {Lương Thu Trang} and {Nguyễn Thị Ngọc Minh} and {Phạm Thị Quỳnh Mai}},
+  title    = {Nghiên cứu nâng cao hiệu quả vận chuyển container trên tuyến Hải Phòng -- Ninh Bình thông qua tích hợp vận tải thủy nội địa vào mô hình vận tải đa phương thức},
+  journal  = {Tạp chí Khoa học Công nghệ Hàng hải},
+  number   = {87},
+  pages    = {314--321},
+  date     = {2026-07-30},
+  doi      = {10.65154/jmst.1122},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@article{nga2026icd,
+  author   = {{Phạm Thị Hằng Nga} and {Phan Minh Tiến}},
+  title    = {Ứng dụng mô hình ra quyết định đa tiêu chí (MCDA) trong đầu tư cảng cạn khu vực phía Bắc Việt Nam giai đoạn 2025--2030},
+  journal  = {Tạp chí Khoa học Công nghệ Hàng hải},
+  number   = {85},
+  pages    = {196--204},
+  date     = {2026-01-30},
+  doi      = {10.65154/jmst.931},
+  keywords = {so-cap, chua-xac-minh}
+}
+
+@article{duc_haiphongbacninh,
+  author   = {{Nguyễn Minh Đức} and {Bùi Thanh Hải} and {Nguyễn Hữu Hưng}},
+  title    = {Nghiên cứu các yếu tố tổ chức khai thác hiệu quả vận tải đa phương thức chở hàng container tuyến Hải Phòng -- Bắc Ninh},
+  journal  = {Tạp chí Khoa học Công nghệ Hàng hải},
+  number   = {65},
+  pages    = {63--68},
+  date     = {2021-01-30},
+  url      = {https://vjol.info.vn/vimaru/article/view/55908},
+  urldate  = {2026-12-12},
+  keywords = {so-cap, chua-xac-minh}
+}

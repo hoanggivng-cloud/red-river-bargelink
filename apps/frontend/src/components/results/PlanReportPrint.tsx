@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { PlanReport } from '../../utils/planReport'
 import { printStyles, printTables } from './reportPrintShared'
+import { reportCellText } from '../../utils/reportCellText'
 
 export function PlanReportPrint({ report, onPrint }: { report: PlanReport; onPrint: () => void }) {
   const [failed, setFailed] = useState(false)
@@ -30,7 +31,7 @@ export function PlanReportPrint({ report, onPrint }: { report: PlanReport; onPri
             <tbody>{table.rows.map((row, index) => (
               <tr key={index}>{table.headings.map((heading, column) => {
                 const cell = row[column]
-                return <td key={heading}>{cell == null ? '' : typeof cell === 'object' ? cell.decimal : cell}</td>
+                return <td key={heading}>{reportCellText(cell)}</td>
               })}</tr>
             ))}</tbody>
           </table>

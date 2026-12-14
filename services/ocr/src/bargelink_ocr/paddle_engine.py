@@ -36,6 +36,8 @@ RUNTIMES: dict[str, dict[str, Any]] = {
 DEFAULT_RUNTIME = "onnxruntime"
 PAD = 4  # pixels around a line when re-reading it
 PROBE_ROWS = 5  # top lines read first to decide whether the page is upside down
+ORIENTATION_CONF_MIN = 0.80
+ORIENTATION_CONF_GAP = 0.15
 # Longest side the detector works on; lines are still cut from the 1600 px page.
 DET_PARAMS: dict[str, Any] = {"limit_side_len": 736, "limit_type": "max"}
 
@@ -197,9 +199,23 @@ class PaddleEngine:
         result = next(iter(self._rec.predict(bgr)))
         return str(result["rec_text"]), float(result["rec_score"])
 
+    def _recognise_lines(
+        self, bgr: np.ndarray, lines: list[Line], indices: list[int]
+    ) -> dict[int, tuple[str, float]]:
+        # Single-strip prediction avoids PaddleX max-width padding on variable lines.
+        return {
+            idx: self._recognise(bgr, lines[idx]) if lines[idx] else ("", 0.0)
+            for idx in indices
+        }
+
     def _recognise(self, bgr: np.ndarray, line: Line) -> tuple[str, float]:
         parts = [self._recognise_strip(straighten(bgr, quad)) for quad in line]
         return " ".join(t for t, _ in parts), min(score for _, score in parts)
+
+    @staticmethod
+    def _probe_mean_score(done: dict[int, tuple[str, float]]) -> float:
+        scores = [score for text, score in done.values() if text.strip()]
+        return sum(scores) / len(scores) if scores else 0.0
 
     def _read_rows(
         self,
@@ -212,19 +228,18 @@ class PaddleEngine:
         if hints.read_all or hints.is_complete is None or not wanted:
             wanted = list(range(len(lines)))
         read = dict(done or {})
-        for i in wanted:
-            if i not in read:
-                read[i] = self._recognise(bgr, lines[i])
+        missing = [i for i in wanted if i not in read]
+        if missing:
+            read.update(self._recognise_lines(bgr, lines, missing))
         return read
 
     def _probe(
         self, bgr: np.ndarray, lines: list[Line]
     ) -> dict[int, tuple[str, float]]:
         """Read only the top lines, enough to tell whether the page is upright."""
-        return {
-            i: self._recognise(bgr, lines[i])
-            for i in range(min(PROBE_ROWS, len(lines)))
-        }
+        return self._recognise_lines(
+            bgr, lines, list(range(min(PROBE_ROWS, len(lines))))
+        )
 
     def read_page(self, image: Image.Image, hints: ReadHints | None = None) -> PageOcr:
         hints = hints or ReadHints()
@@ -255,23 +270,39 @@ class PaddleEngine:
                     flipped_bgr = pixels(flipped)
                     flipped_lines = group_rows(flipped_polys)
                     flipped_done = self._probe(flipped_bgr, flipped_lines)
-                    if not hints.is_upright(joined(flipped_done)):
-                        # Neither probe is conclusive (noisy page): fall back to
-                        # reading both orientations in full, as before.
-                        done = self._read_rows(bgr, lines, hints, done)
-                        flipped_done = self._read_rows(
-                            flipped_bgr, flipped_lines, hints, flipped_done
-                        )
-                    if not hints.is_upright(joined(done)) and hints.is_upright(
-                        joined(flipped_done)
-                    ):
+                    if hints.is_upright(joined(flipped_done)):
                         page, bgr = flipped, flipped_bgr
                         lines, done = flipped_lines, flipped_done
+                    else:
+                        score0 = self._probe_mean_score(done)
+                        score180 = self._probe_mean_score(flipped_done)
+                        if (
+                            score0 >= ORIENTATION_CONF_MIN
+                            and score0 - score180 >= ORIENTATION_CONF_GAP
+                        ):
+                            pass  # clear upright table without leading field labels
+                        elif (
+                            score180 >= ORIENTATION_CONF_MIN
+                            and score180 - score0 >= ORIENTATION_CONF_GAP
+                        ):
+                            page, bgr = flipped, flipped_bgr
+                            lines, done = flipped_lines, flipped_done
+                        else:
+                            # Neither probe is conclusive: read both in full.
+                            done = self._read_rows(bgr, lines, hints, done)
+                            flipped_done = self._read_rows(
+                                flipped_bgr, flipped_lines, hints, flipped_done
+                            )
+                            if not hints.is_upright(joined(done)) and hints.is_upright(
+                                joined(flipped_done)
+                            ):
+                                page, bgr = flipped, flipped_bgr
+                                lines, done = flipped_lines, flipped_done
             read = self._read_rows(bgr, lines, hints, done)
-        if hints.is_complete and not hints.is_complete(joined(read)):
-            for i in range(len(lines)):
-                if i not in read:
-                    read[i] = self._recognise(bgr, lines[i])
+            if hints.is_complete and not hints.is_complete(joined(read)):
+                remaining = [i for i in range(len(lines)) if i not in read]
+                if remaining:
+                    read.update(self._recognise_lines(bgr, lines, remaining))
         rows = tuple(
             Row(read[i][0], read[i][1], line_box(lines[i])) for i in sorted(read)
         )
@@ -290,10 +321,11 @@ class PaddleEngine:
         crop = image.crop(
             (max(x0 - PAD, 0), max(y0 - PAD, 0), x1 + PAD, y1 + PAD)
         ).convert("RGB")
-        out = []
+        variants = [
+            np.ascontiguousarray(np.asarray(variant)[:, :, ::-1])
+            for variant in second_pass_variants(crop)
+        ]
+        if not variants:
+            return []
         with self._lock:
-            for variant in second_pass_variants(crop):
-                bgr = np.ascontiguousarray(np.asarray(variant)[:, :, ::-1])
-                result = next(iter(self._rec.predict(bgr)))
-                out.append((str(result["rec_text"]), float(result["rec_score"])))
-        return out
+            return [self._recognise_strip(v) for v in variants]

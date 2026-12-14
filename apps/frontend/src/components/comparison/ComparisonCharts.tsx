@@ -16,6 +16,7 @@ import {
 } from '../../utils/comparisonHelpers'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
+import { formatCompactNumber } from '../../utils/numberFormat'
 
 type ComparisonChartsProps = {
   bundle: F7ComparisonBundle
@@ -23,6 +24,7 @@ type ComparisonChartsProps = {
 }
 
 type BarDatum = {
+  referenceInvalid?: boolean
   alt: Pick<F7AlternativeSummary, 'label' | 'shortLabel' | 'accentColor' | 'availability' | 'availabilityReason'> & { key: string }
   numericValue: number | null
   displayValue: string
@@ -57,6 +59,7 @@ export function SingleMetricColumnChart({
   unitLabel,
   items,
   commentary,
+  compact = false,
   emptyDescription = 'Không vẽ cột cho các phương án vô nghiệm hoặc thiếu dữ liệu đối chứng.',
 }: {
   title: string
@@ -64,6 +67,7 @@ export function SingleMetricColumnChart({
   unitLabel: string
   items: BarDatum[]
   commentary?: string | null
+  compact?: boolean
   emptyDescription?: string
 }) {
   const uid = useId().replace(/:/g, '')
@@ -73,7 +77,7 @@ export function SingleMetricColumnChart({
     .filter((v): v is number => v !== null && Number.isFinite(v) && v >= 0)
   const maxVal = validValues.length > 0 ? Math.max(...validValues) : 0
 
-  const svgWidth = Math.max(460, 74 + items.length * 105)
+  const svgWidth = Math.max(compact ? 340 : 460, 74 + items.length * 105)
   const svgHeight = 228
   const padLeft = 56
   const padRight = 16
@@ -134,12 +138,7 @@ export function SingleMetricColumnChart({
               {(maxVal > 0 ? [0, 0.25, 0.5, 0.75, 1] : [0]).map((ratio) => {
                 const y = padTop + plotHeight * (1 - ratio)
                 const tickVal = maxVal > 0 ? maxVal * ratio : 0
-                const tickText =
-                  tickVal >= 1_000_000
-                    ? `${(tickVal / 1_000_000).toFixed(1)}M`
-                    : tickVal >= 1_000
-                      ? `${Math.round(tickVal / 1_000)}k`
-                      : String(Math.round(tickVal))
+                const tickText = formatCompactNumber(tickVal)
                 return (
                   <g key={ratio}>
                     <line
@@ -155,7 +154,7 @@ export function SingleMetricColumnChart({
                       x={padLeft - 8}
                       y={y + 3}
                       textAnchor="end"
-                      fontSize="10"
+                      fontSize="11"
                       fill="#7c8b9e"
                     >
                       {tickText}
@@ -200,7 +199,8 @@ export function SingleMetricColumnChart({
                               width={barWidth}
                               height={barH}
                               rx={7}
-                              fill={`url(#vbar-${uid}-${item.alt.key})`}
+                              fill={item.referenceInvalid !== undefined ? item.alt.accentColor : `url(#vbar-${uid}-${item.alt.key})`}
+                              opacity={item.referenceInvalid ? 0.35 : 1}
                             />
                             {barH >= 10 && (
                               <line
@@ -232,7 +232,7 @@ export function SingleMetricColumnChart({
                         x={centerX}
                         y={padTop + plotHeight - 14}
                         textAnchor="middle"
-                        fontSize="10"
+                        fontSize="11"
                         fontWeight="400"
                         fill="#64748b"
                       >
@@ -254,7 +254,7 @@ export function SingleMetricColumnChart({
                         x={centerX}
                         y={padTop + plotHeight + 34}
                         textAnchor="middle"
-                        fontSize="9.8"
+                        fontSize="11"
                         fill="#64748b"
                       >
                         {item.subValue}
