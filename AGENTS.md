@@ -87,6 +87,7 @@ Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm rà
 | 14/12/2026 | F4 dùng Scenario → Lô → Chuyến, giữ cả so chi phí và hòa vốn động bằng lõi f4.1; không cộng phí tùy ý, không tự chia phí charter, thiếu phí/phạm vi thì chặn kết luận; F5 MILP và trạng thái phê duyệt không đổi |
 | 14/12/2026 | Người dùng cho phép F4 Total Logistics Cost theo giả định nghiên cứu có căn cứ và công khai nguồn/độ nhạy; thêm overlay riêng, không sửa Hybrid/f4.1/F5. Charter tính toàn tập lô, không chia phí xuống lô; kết quả chưa được xác minh vận hành |
 | 14/12/2026 | User approved experimental F4-F5-F7 TLC pipeline on a separate branch; separate terminal fees BASE with disclosed toll/storage/charter assumptions, per-pair risk and charter once per trip; not official cost approval. Preserve original Hybrid/default flow and frozen MILP/core contracts; no push/merge. |
+| 14/12/2026 | User authorized multi-scenario TLC E2E for the 19 source-admitted Hybrid scenarios on an independent test DB. Use a pinned per-scenario registry, retain original admission/validator and 11 gross rejections; legacy remains default, assumptions are not officially approved, no MILP/core-contract/Hybrid changes or push/merge. |
 | (chờ chốt) | Phạm vi KCN: Bắc Ninh cũ (trước sáp nhập Bắc Giang), đề xuất 7 cụm: Quế Võ, Yên Phong, VSIP Bắc Ninh, Tiên Sơn, Đại Đồng–Hoàn Sơn, Thuận Thành, Gia Bình |
 
 ## 9. Câu hỏi còn mở

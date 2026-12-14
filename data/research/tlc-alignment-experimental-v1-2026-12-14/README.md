@@ -4,14 +4,28 @@ Status: **EXPERIMENTAL_RESEARCH_ONLY**, not an approved operational cost model.
 The user authorized this experimental baseline on 2026-12-14. This is not approval
 of terminal inclusion, toll, storage, charter prices, or research readiness.
 
-Scope is restricted to the pinned `HYB_MEDIUM_WET_R3` source and nine explicit
-cost-assumption variants. Original Hybrid and BASE fixtures are unchanged.
+The original `inputs.json` remains the immutable R3 archive. Active runtime uses
+`multi-scenario-v1/registry.json`, with pinned dataset/profile/manifest versions,
+source-input hashes and per-scenario artifact hashes for 19 source-admitted Hybrid
+scenarios and nine cost variants. Eleven gross-admission rejections remain blocked.
+Original Hybrid and BASE fixtures are unchanged; technical admission is not business approval.
 
 Rebuild from repository root:
 
 ```powershell
 apps/backend/node_modules/.bin/tsx apps/backend/scripts/build-cost-alignment.ts
 ```
+
+Build the active multi-scenario registry with fresh TV1 source admission:
+
+```powershell
+apps/backend/node_modules/.bin/tsx apps/backend/scripts/build-cost-alignment-registry.ts
+```
+
+Both adapters pin the registry SHA and verify the referenced scenario artifact,
+dataset version, original source hash and cost profile. Backend regenerates the
+F4 ledger and reconciles the full compiled input hash. Python still runs original
+source admission and selected-input admission plus the independent result validator.
 
 The compiler uses the existing pinned F4 TLC profile and ledger, never recorded
 solver outputs. `inputs.json` contains inputs and line provenance only, no optimal
