@@ -91,6 +91,7 @@ Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm rà
 | (chờ chốt) | Phạm vi KCN: Bắc Ninh cũ (trước sáp nhập Bắc Giang), đề xuất 7 cụm: Quế Võ, Yên Phong, VSIP Bắc Ninh, Tiên Sơn, Đại Đồng–Hoàn Sơn, Thuận Thành, Gia Bình |
 | 14/12/2026 | F7 Mô phỏng và Backend Hybrid dùng chung bố cục Frontend; giữ nguyên nghiệp vụ/API/DB/F4/F5/TLC default. ALL_ROAD vi phạm R7 vẫn là tham chiếu có cảnh báo; không thay dữ liệu thiếu bằng 0/Mock hoặc tạo heuristic. |
 | 14/12/2026 | F4 Backend dùng một trang ba bước: checkbox chọn lô → chuyến được Backend kiểm tra → so sánh; phần trăm chuyển chính xác sang bps, giữ cấu hình và pipeline TLC/f4.1/F5/Hybrid. Nguồn/giả định/độ nhạy thu gọn; không tự suy đoán khả năng ghép hoặc ngưỡng hòa vốn chung. |
+| 14/12/2026 | Người dùng giao hoàn thiện gross-allocation.v1 và E2E mới chỉ trong TLC thử nghiệm: từ chối gross=0 cho lô có container, giữ mặc định/legacy bảo thủ, registry riêng và DB độc lập; đây là cho phép triển khai kiểm thử, không phải phê duyệt chính sách của TV1. |
 
 ## 9. Câu hỏi còn mở
 - Chọn solver chính: OR-Tools hay PuLP + CBC.

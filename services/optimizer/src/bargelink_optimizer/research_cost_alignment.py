@@ -15,15 +15,37 @@ from .validator import validate_plan
 MODEL_ID = "tlc-alignment-experimental-v1-2026-12-14"
 ARTIFACT_SHA = "b79e7cd08e952401e4cd7492d14d1fbdf13877dc5deda3593a553695af7f8c65"
 REGISTRY_SHA = "cc68eb2b6559ddba71fe2991297c358786e7505a707428d8a06f25f4cea768c4"
+GROSS_REGISTRY_SHA = "5106ef7928eb7c8848547c9a71f6e88ac60605811734c1e72e52a58d0780df49"
 PROFILE_SHA = "7eda9fd340ee29c935cd844e8516eac8b995866ce5c5fffcb6a8329a13c392f7"
 
 
 def overlay(root: Path, original: dict, variant: str) -> dict:
-    directory = root / "data/research" / MODEL_ID / "multi-scenario-v1"
+    from .gross_admission import PROPOSED, effective_policy
+
+    proposed = effective_policy() == PROPOSED
+    directory = (
+        root
+        / "data/research"
+        / MODEL_ID
+        / ("gross-allocation-test-v1" if proposed else "multi-scenario-v1")
+    )
     registry_bytes = (directory / "registry.json").read_bytes()
-    if hashlib.sha256(registry_bytes).hexdigest() != REGISTRY_SHA:
+    if hashlib.sha256(registry_bytes).hexdigest() != (
+        GROSS_REGISTRY_SHA if proposed else REGISTRY_SHA
+    ):
         raise ValueError("Cost admission registry digest mismatch")
     registry = json.loads(registry_bytes)
+    if proposed:
+        implementation = hashlib.sha256(
+            Path(__file__).with_name("gross_admission.py").read_bytes()
+        ).hexdigest()
+        if (
+            registry.get("admissionPolicyVersion") != PROPOSED
+            or registry.get("admissionPolicyImplementationSha256") != implementation
+        ):
+            raise ValueError("Registry/admission policy mismatch")
+    elif registry.get("admissionPolicyVersion") not in (None, "gross-candidates.v1"):
+        raise ValueError("Registry/admission policy mismatch")
     if (
         registry["registryVersion"] != "tlc-admission.v1"
         or registry["datasetVersion"] != "hybrid-v1"

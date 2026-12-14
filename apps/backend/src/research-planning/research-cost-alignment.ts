@@ -11,8 +11,7 @@ import {
 import { compileCostCase } from './research-cost-compiler';
 import {
   admittedCostScenario,
-  REGISTRY_SHA,
-  REGISTRY_DIRECTORY,
+  costRegistrySettings,
 } from './research-cost-registry';
 import {
   buildTotalCost,
@@ -56,7 +55,7 @@ export function alignedResearchInput(
 ) {
   const entry = admittedCostScenario(files.input.scenario_id);
   const bytes = readFileSync(
-    resolve(packageRoot(), REGISTRY_DIRECTORY, entry.file),
+    resolve(packageRoot(), costRegistrySettings().directory, entry.file),
   );
   if (digest(bytes) !== entry.sha256)
     throw new Error('Scenario cost artifact changed');
@@ -97,7 +96,7 @@ export function alignedResearchInput(
       status: 'EXPERIMENTAL_RESEARCH_ONLY',
       variant,
       artifactSha256: entry.sha256,
-      registrySha256: REGISTRY_SHA,
+      registrySha256: costRegistrySettings().sha,
       registryVersion: 'tlc-admission.v1',
       profileManifestSha256: TLC_MANIFEST,
       sourceInputHash: artifact.sourceInputHash,

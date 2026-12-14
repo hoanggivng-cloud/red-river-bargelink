@@ -1,4 +1,16 @@
 * text=auto eol=lf
+
+# Experimental gross policy manifests pin tested implementation bytes.
+# Preserve those bytes across Windows/Linux checkouts and registry replay.
+services/optimizer/src/bargelink_optimizer/gross_admission.py -text whitespace=cr-at-eol
+services/optimizer/src/bargelink_optimizer/f5_input.py -text whitespace=cr-at-eol
+services/optimizer/src/bargelink_optimizer/research_planning.py -text whitespace=cr-at-eol
+services/optimizer/src/bargelink_optimizer/research_cost_alignment.py -text whitespace=cr-at-eol
+apps/backend/src/research-planning/gross-admission.ts -text whitespace=cr-at-eol
+apps/backend/src/research-planning/research-cost-registry.ts -text whitespace=cr-at-eol
+apps/backend/src/research-planning/research-cost-alignment.ts -text whitespace=cr-at-eol
+apps/backend/src/research-planning/research-planning.service.ts -text whitespace=cr-at-eol
+apps/backend/scripts/build-gross-allocation-test-registry.ts -text whitespace=cr-at-eol
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf

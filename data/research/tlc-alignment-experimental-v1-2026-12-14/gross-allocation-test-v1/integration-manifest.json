@@ -1,0 +1,39 @@
+{
+  "status": "IMPLEMENTED_TEST_ONLY_PENDING_TV1",
+  "approved": false,
+  "policyVersion": "gross-allocation.v1",
+  "costModelId": "tlc-alignment-experimental-v1-2026-12-14",
+  "variants": [
+    "BASE"
+  ],
+  "defaultPolicy": "gross-candidates.v1",
+  "activation": {
+    "GROSS_POLICY_TEST_ENABLED": "true",
+    "GROSS_ADMISSION_TEST_POLICY": "gross-allocation.v1",
+    "backendNodeEnv": [
+      "development",
+      "test"
+    ]
+  },
+  "registrySha256": "5106ef7928eb7c8848547c9a71f6e88ac60605811734c1e72e52a58d0780df49",
+  "sourceManifestSha256": "a68c06f1f6bedd22f5ee7fe8d7c889e29c31bfd5b37ff38ed07382b5f45e40a3",
+  "profileManifestSha256": "7eda9fd340ee29c935cd844e8516eac8b995866ce5c5fffcb6a8329a13c392f7",
+  "implementationFiles": {
+    "services/optimizer/src/bargelink_optimizer/gross_admission.py": "09487c383f8cd58eff4301d43bfa666c79c950623bbe963aa17539f43a422b33",
+    "services/optimizer/src/bargelink_optimizer/f5_input.py": "48a96ffcda35a89b91715004b02dea623d366f714615c03133da54f4475d08e0",
+    "services/optimizer/src/bargelink_optimizer/research_planning.py": "053ae0048b8e62274ffafd16ebfc07d8aec0e9393c3e001b3840996d5931fb91",
+    "services/optimizer/src/bargelink_optimizer/research_cost_alignment.py": "74d7bf8f313ead364740ef2e6be49a050c79fc1dfebb95e73ff3f869864244ea",
+    "apps/backend/src/research-planning/gross-admission.ts": "58969aef25d70625494d48863336f9b07214fd1099ccdfcd89b045b7f1b39a8e",
+    "apps/backend/src/research-planning/research-cost-registry.ts": "817d1768efbcddb63850df83e6e5cc82ac407fec6708497bce6f7e6345fd71e8",
+    "apps/backend/src/research-planning/research-cost-alignment.ts": "56fee621f6a15f1268d9c261cadd7368773cfb33e8c8e48d2935533a75d1d002",
+    "apps/backend/src/research-planning/research-planning.service.ts": "461f09603bd850b22b8d2ec69a0af445e894ac88c195b18ff62e784be4d5beac",
+    "apps/backend/scripts/build-gross-allocation-test-registry.ts": "2d72ce6d7a2ef0a090532f036e897bf178fe3bb24ac0a6315e7331952f029a7b"
+  },
+  "unchangedEnforcement": {
+    "milp.py": "7fac2725919fac7821193ce9baf13e51a8ea79ffa90afdb1fadc68086e9467cb",
+    "validator.py": "685ae512a2bf5b57f087fd351968bbb45b1df6a6f61a7b19336a335e78ae2107",
+    "multiobjective.py": "c5166ec90bad9094c94e9e487073d649d1b7ee74b42f68cabb7912c5b51af80f",
+    "f5-input.schema.json": "97fc13f1db2941c5e4d7d223d3cbfdd5de96d7d629a4d49a3a0532fe5a663b62"
+  },
+  "scenarioCount": 30
+}

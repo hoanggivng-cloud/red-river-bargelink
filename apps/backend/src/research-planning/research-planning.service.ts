@@ -1,4 +1,11 @@
 import {
+  grossAdmissionSnapshot,
+  admissionFingerprint,
+  checkGrossAdmission,
+  checkStoredAdmission,
+  type AdmissionSnapshot,
+} from './gross-admission';
+import {
   BadGatewayException,
   BadRequestException,
   ConflictException,
@@ -45,7 +52,10 @@ import {
   ALIGNMENT_ID,
   ALIGNMENT_VARIANTS,
 } from './research-cost-alignment';
-import { loadCostRegistry, REGISTRY_SHA } from './research-cost-registry';
+import {
+  loadCostRegistry,
+  costRegistrySettings,
+} from './research-cost-registry';
 
 const json = (value: unknown) =>
   JSON.parse(JSON.stringify(value)) as Prisma.InputJsonObject;
@@ -70,6 +80,8 @@ export class ResearchPlanningService {
       f5Input: import('./research-package').F5Input;
       inputHash: string;
       request: CreateResearchPlanDto;
+      admissionPolicy?: AdmissionSnapshot;
+      sourceSnapshot?: ResearchFiles;
     };
     const output = plan.outputSnapshot as unknown as ResearchReply;
     if (!snapshot.costAlignment || !output?.cost_comparison)
@@ -81,6 +93,7 @@ export class ResearchPlanningService {
       output.input_sha256 !== snapshot.inputHash
     )
       throw new ConflictException('Stored comparison input mismatch');
+    const admissionPolicyVersion = checkStoredAdmission(snapshot, output);
     validateAlignmentComparison(
       output,
       snapshot.f5Input,
@@ -159,7 +172,8 @@ export class ResearchPlanningService {
       planId,
       scenarioId: snapshot.request.scenarioId,
       inputHash: snapshot.inputHash,
-      metadata: snapshot.costAlignment,
+      metadata: { ...snapshot.costAlignment, admissionPolicyVersion },
+      admissionPolicyVersion,
       comparison: output.cost_comparison,
       milp: output.result,
       costDetails: {
@@ -210,8 +224,10 @@ export class ResearchPlanningService {
             registry.rejected.find((s) => s.id === row.id)?.reason ?? null,
           modelId: ALIGNMENT_ID,
           datasetVersion: registry.datasetVersion,
-          registrySha256: REGISTRY_SHA,
-          variants: [...ALIGNMENT_VARIANTS],
+          registrySha256: costRegistrySettings().sha,
+          variants: costRegistrySettings().proposed
+            ? ['BASE']
+            : [...ALIGNMENT_VARIANTS],
         },
         dataLabel: 'synthetic',
         logisticsReady: false,
@@ -514,7 +530,22 @@ export class ResearchPlanningService {
     }
     const input = alignment?.input ?? originalInput;
     const inputHash = jsonHash(input);
+    let admissionPolicy: AdmissionSnapshot | null;
+    try {
+      admissionPolicy = grossAdmissionSnapshot(
+        input,
+        files,
+        inputHash,
+        alignment ? ALIGNMENT_ID : undefined,
+        alignment?.metadata.registrySha256,
+      );
+    } catch (error) {
+      throw new BadRequestException(
+        error instanceof Error ? error.message : 'Invalid gross admission',
+      );
+    }
     const fingerprint = jsonHash({
+      ...admissionFingerprint(admissionPolicy),
       inputHash,
       mode: dto.mode,
       epsilon: dto.epsilonKgco2e ?? null,
@@ -572,6 +603,7 @@ export class ResearchPlanningService {
     if (await this.prisma.keHoach.findUnique({ where })) return replay();
     const snapshot = {
       snapshotVersion: 'research-planning.v1',
+      ...(admissionPolicy ? { admissionPolicy } : {}),
       scenarioId: dto.scenarioId,
       data_status: 'synthetic',
       logisticsReady: false,
@@ -670,6 +702,7 @@ export class ResearchPlanningService {
         dto.epsilonKgco2e,
         dto.deltaVnd,
       );
+      checkGrossAdmission(reply, admissionPolicy, input, files);
       const result = reply.result;
       if (alignment)
         validateAlignmentComparison(
@@ -718,6 +751,7 @@ export class ResearchPlanningService {
           throw new ConflictException('A price was changed while solving.');
         const output = {
           ...reply,
+          ...(admissionPolicy ? { optimizerReplySha256: jsonHash(reply) } : {}),
           solve_status: result.status,
           plan_id: plan.id,
           termination_reason:

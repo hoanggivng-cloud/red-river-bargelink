@@ -17,6 +17,7 @@ from starlette.concurrency import run_in_threadpool
 
 from . import hybrid_research, multiobjective, research_cost_alignment
 from .f5_input import prepare_problem
+from .gross_admission import PROPOSED, effective_policy, gross_report, research_policy
 from .validator import validate_plan
 
 router = APIRouter()
@@ -95,7 +96,9 @@ def prepare_selection(root: Path, request: SolveRequest):
     return payload, external, loading, problem
 
 
+@research_policy
 def solve_selected(root: Path, request: SolveRequest):
+    registry_sha = research_cost_alignment.GROSS_REGISTRY_SHA
     payload, external, loading, problem = prepare_selection(root, request)
     options = {}
     if request.mode == "balanced":
@@ -131,6 +134,17 @@ def solve_selected(root: Path, request: SolveRequest):
                 "data_status": "synthetic",
                 "logistics_ready": False,
                 "result": result,
+                **(
+                    {
+                        "admission": {
+                            **gross_report(problem),
+                            "input_sha256": request.input_sha256,
+                            "registry_sha256": registry_sha,
+                        }
+                    }
+                    if effective_policy() == PROPOSED
+                    else {}
+                ),
                 **(
                     {
                         "cost_comparison": research_cost_alignment.comparison(
