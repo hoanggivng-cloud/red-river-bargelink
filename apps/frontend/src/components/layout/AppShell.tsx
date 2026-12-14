@@ -113,6 +113,17 @@ export function AppShell({
 
   return (
     <div className="app-shell">
+      {/* Hash routing: move focus instead of changing the URL fragment (AUD-21). */}
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault()
+          document.getElementById('main-content')?.focus()
+        }}
+      >
+        Bỏ qua tới nội dung chính
+      </a>
       {mobileMenuOpen && (
         <button
           type="button"
@@ -360,7 +371,9 @@ export function AppShell({
           </div>
         )}
 
-        <main className="page-content">{children}</main>
+        <main id="main-content" className="page-content" tabIndex={-1}>
+          {children}
+        </main>
       </div>
     </div>
   )

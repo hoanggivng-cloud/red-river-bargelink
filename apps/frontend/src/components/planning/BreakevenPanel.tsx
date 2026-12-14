@@ -509,6 +509,7 @@ export function BreakevenPanel() {
                 </span>
                 <select
                   className="field-select"
+                  aria-label="Lô hàng xuất khẩu (từ F2)"
                   value={selectedShipmentId}
                   disabled={submitting || shipments.length === 0}
                   onChange={(e) => {

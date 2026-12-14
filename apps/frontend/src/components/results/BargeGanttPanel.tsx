@@ -7,7 +7,7 @@ import type {
 import { AnchorIcon, InfoIcon } from '../icons/AppIcons'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
-import { formatPercentVi } from '../../utils/numberFormat'
+import { formatPercentVi, formatTeu } from '../../utils/numberFormat'
 
 type BargeGanttPanelProps = {
   ganttModel: F6GanttModel
@@ -115,7 +115,7 @@ export function BargeGanttPanel({
                     <StatusBadge tone="info">
                       {trip.utilizationPercent !== null
                         ? `${trip.usedTeu}/${trip.capacityTeu} TEU (${formatPercentVi(trip.utilizationPercent, 1)})`
-                        : `Tải ${trip.usedTeu ?? '—'} TEU · Sức chứa ${trip.capacityTeu ?? '—'} TEU`}
+                        : `Tải ${formatTeu(trip.usedTeu, 'chưa rõ')} · Sức chứa ${formatTeu(trip.capacityTeu, 'chưa có dữ liệu')}`}
                     </StatusBadge>
                   </div>
                   <div className="cell-secondary">
@@ -188,8 +188,8 @@ export function BargeGanttPanel({
                     </StatusBadge>
                   </div>
                   <div className="cell-secondary">
-                    {trip.shipmentCount} lô ghép chuyến · Tải {trip.usedTeu ?? '—'} TEU ·{' '}
-                    Sức chứa {trip.capacityTeu ?? '—'} TEU
+                    {trip.shipmentCount} lô ghép chuyến · Tải {formatTeu(trip.usedTeu, 'chưa rõ')} ·{' '}
+                    Sức chứa {formatTeu(trip.capacityTeu, 'chưa có dữ liệu')}
                   </div>
                 </div>
 

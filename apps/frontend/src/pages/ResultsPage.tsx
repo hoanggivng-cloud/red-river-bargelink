@@ -48,6 +48,7 @@ import {
   formatKgCo2eValue,
   formatPercentVi,
   formatProbabilityPercent,
+  formatTeu,
   formatVnd,
 } from '../utils/numberFormat'
 import {
@@ -96,7 +97,7 @@ function formatTripCapSummaryList(
     .map((t) =>
       t.utilizationPercent !== null
         ? `${t.code}: ${t.usedTeu}/${t.capacityTeu} TEU`
-        : `${t.code}: tải ${t.usedTeu ?? '—'} TEU, sức chứa ${t.capacityTeu ?? '—'} TEU`,
+        : `${t.code}: tải ${formatTeu(t.usedTeu, 'chưa rõ')}, sức chứa ${formatTeu(t.capacityTeu, 'chưa có dữ liệu')}`,
     )
     .join(' · ')
 }

@@ -151,7 +151,7 @@ export function SingleMetricColumnChart({
                       x={padLeft - 8}
                       y={y + 3}
                       textAnchor="end"
-                      fontSize="10"
+                      fontSize="11"
                       fill="#7c8b9e"
                     >
                       {tickText}
@@ -228,7 +228,7 @@ export function SingleMetricColumnChart({
                         x={centerX}
                         y={padTop + plotHeight - 14}
                         textAnchor="middle"
-                        fontSize="10"
+                        fontSize="11"
                         fontWeight="400"
                         fill="#64748b"
                       >
@@ -250,7 +250,7 @@ export function SingleMetricColumnChart({
                         x={centerX}
                         y={padTop + plotHeight + 34}
                         textAnchor="middle"
-                        fontSize="9.8"
+                        fontSize="11"
                         fill="#64748b"
                       >
                         {item.subValue}

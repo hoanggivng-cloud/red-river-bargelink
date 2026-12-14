@@ -622,7 +622,8 @@ export function WeeklyPlanningPanel() {
                               </span>
                             </div>
                             <div className="cell-secondary">
-                              ID lô: <span className="cell-mono">{s.id}</span>
+                              {/* Business code above; the system id stays copyable (AUD-18). */}
+                              <EntityIdPill id={s.id} label="Mã hệ thống" />
                             </div>
                             <div className="f5-shipment-item__meta">
                               <span>
