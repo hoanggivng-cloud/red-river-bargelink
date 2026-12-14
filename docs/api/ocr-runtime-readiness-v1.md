@@ -1,6 +1,8 @@
 # Sẵn sàng runtime OCR v1
 
-Trạng thái: **đề xuất; D9 `PENDING_APPROVAL`**, đối chiếu source lại ngày 15/12/2026 trên main `10096208afb26d35b14f1b43f9402e007164233d`. PR #71 không có review/comment và `AGENTS.md` chưa ghi quyết định D9; không có approval evidence tìm thấy. Tài liệu này không đổi code, Dockerfile hay Compose. Không áp dụng endpoint hoặc thay đổi đóng gói OCR trước các phê duyệt tương ứng.
+Trạng thái D9: **IMPLEMENTER_DECIDED**, author **ntruonghuynh**, ngày **15/12/2026** (Asia/Ho_Chi_Minh), theo [decision record](../decisions/f14-mvp-implementer-decisions-v1.md). Không phải OWNER_APPROVED hoặc team-wide approval. Quyết định MVP: giữ readiness OCR tách khỏi auth; không thêm endpoint L2, không đổi Dockerfile/Compose hoặc mặc định INSTALL_OCR trong M2. Bật auth không chứng minh OCR engine/workflow đã hoạt động.
+
+Tài liệu chỉ sửa contract/runbook, không triển khai runtime. Mọi thay đổi endpoint/packaging OCR ngoài baseline này vẫn cần review TV3/TV5/Infra theo phạm vi. Gate implementation F14: record/contract vào main trước khi tạo branch M2; không tự merge PR #71.
 
 ## 1. Ba mức "OCR chạy được"
 
@@ -72,22 +74,14 @@ docker run --rm -p 127.0.0.1:8002:8000 bargelink-ocr:engine
 python services/ocr/scripts/smoke_test.py --url http://127.0.0.1:8002
 ```
 
-## 5. Đề xuất cần duyệt
+## 5. D9: Quyết định MVP và phần để sau
 
-Không có mục nào dưới đây được phê duyệt trong bằng chứng đã kiểm tra. D9 cần hai quyết định có phạm vi khác nhau: TV3 + TV5 chốt contract endpoint L2; TV3 + Infra chốt thay đổi build/Compose. Việc OCR Docker CI hiện có xanh hoặc một lần smoke test thành công không thay thế phê duyệt contract hay đóng gói. Approval date hiện chưa có.
+Implementer chốt **giữ nguyên runtime contract/packaging hiện tại**: không thêm endpoint L2, không truyền INSTALL_OCR=true vào Compose mặc định, không chạy OCR trong auth readiness. Điều này không phải phê duyệt đóng gói engine hoặc xác nhận L3.
 
-1. **Compose** (TV3 + Infra; một phần của D9): truyền build arg, mặc định giữ `false` để không đổi môi trường hiện có.
-
-   ```yaml
-   ocr:
-     build:
-       context: ./services/ocr
-       args:
-         INSTALL_OCR: ${OCR_INSTALL_ENGINE:-false}
-   ```
-
-2. **Endpoint mức L2** (TV3 + TV5; một phần của D9): ví dụ `GET /v1/engine` trả `{"pdf_text": true, "image_ocr": true|false, "profile": "medium"}` mà không xử lý tài liệu. NestJS có thể dùng nó để báo năng lực OCR thật cho giao diện thay vì chỉ `/health`.
-3. **Runbook demo**: trước buổi demo chạy `smoke_test.py` (L3) với OCR dùng cho demo; không coi `/health` là bằng chứng OCR ảnh hoạt động. Đây là hướng dẫn vận hành, không tự phê duyệt endpoint hoặc engine packaging.
+- M2 auth tests có thể hoàn tất khi OCR không chạy; capability/session không được báo image engine ready.
+- Trước một demo OCR thật phải chạy L3 synthetic JPEG, text PDF và scanned PDF qua đúng runtime/NestJS/persistence dùng một lần. Các kết quả lịch sử phía trên không thay test này.
+- Nếu sau này thêm GET /v1/engine hoặc build arg Compose: đó là thay đổi contract/packaging riêng, cần TV3+TV5 review endpoint và TV3+Infra review build; không tự làm dưới cờ auth.
+- Không sửa thuật toán OCR hoặc restart service hiện có trong PR docs/M2. Lỗi thực phải giữ response/error state, không tạo extraction/audit thành công giả.
 
 ## 6. Tương thích F14 sau PR #72 và #74
 
@@ -95,5 +89,5 @@ Không có mục nào dưới đây được phê duyệt trong bằng chứng �
 - Source hiện tại vẫn có [health L1](../../services/ocr/src/bargelink_ocr/app.py), [Dockerfile](../../services/ocr/Dockerfile) mặc định `INSTALL_OCR=false`, và [Compose](../../docker-compose.yml) chưa truyền build arg đó. CI image build truyền true chỉ kiểm image của CI. Muốn kết luận lỗi HTTP 502/503 hiện tại cần đọc error code/log và kiểm dependency/model/L3 trên chính runtime tương ứng; không quy mọi 502 thành lỗi thuật toán hoặc coi L1=200 là engine ready.
 - `GET /api/v1/eirs/local-demo/status` và capability `eirLocalDemo` cho biết profile demo được bật; không phải L2 engine readiness, xác thực người dùng hay quyền F14. Trình duyệt local-demo chỉ synthetic, Origin/peer loopback, file store tách biệt, actor unverified. Không đổi hoặc bỏ các ràng buộc ở [eir-local-demo-safety-v1.md](eir-local-demo-safety-v1.md).
 - [PR #74](https://github.com/hoanggivng-cloud/red-river-bargelink/pull/74) tách scenario reads/planning writes, không sửa engine OCR hoặc quyền EIR. F14 phải tách capability, user permission và engine readiness; thiếu một điều kiện thì không báo OCR upload thành công hoặc sẵn sàng giả.
-- D9 vẫn `PENDING_APPROVAL`: chưa có review/comment phê duyệt trong PR #71 hoặc quyết định D9 trong `AGENTS.md`/BA được kiểm tra ngày 15/12/2026. Merge #72/#74 không phải approval cho endpoint L2 hoặc Compose build arg. Endpoint cần TV3+TV5; packaging cần TV3+Infra; ngày approval chưa có. D1–D8 không được suy ra từ một smoke test OCR.
+- D9 chuyển từ PENDING_APPROVAL lịch sử sang **IMPLEMENTER_DECIDED** nhờ chỉ thị người dùng 15/12/2026, không nhờ merge #72/#74 hoặc một CI/smoke test. Owner/team approval vẫn chưa có evidence. Author/date/evidence ở decision record; không tạo ngày hoặc tên reviewer giả.
 - M6 của [proposal F14](f14-operator-session-auth-proposal-v1.md) phải có test L3 synthetic qua NestJS → OCR → persistence dùng một lần, kiểm riêng JPEG, PDF có lớp chữ và PDF scan, rồi review snapshot/audit actor từ phiên. Không gửi fixture vào DB nghiệm thu; không mở local-demo để thay thế controller có phiên. Lỗi engine phải giữ error/loading state và không tạo review audit thành công giả.

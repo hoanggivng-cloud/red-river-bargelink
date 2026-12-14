@@ -1,10 +1,10 @@
-# F14 — Đề xuất xác thực phiên người vận hành v1
+# F14 — MVP backend sessions và permission RBAC v1
 
-Trạng thái: **PROPOSED — 0/9 quyết định có bằng chứng phê duyệt; D1–D9 vẫn `PENDING_APPROVAL`**, kiểm tra lại ngày 15/12/2026 sau khi đồng bộ main `10096208afb26d35b14f1b43f9402e007164233d`. Không có thay đổi proposal nào được xem là quyết định cuối cùng. Không triển khai F14 hoặc mở browser EIR mutation có danh tính/vận hành trước khi các phê duyệt bắt buộc được ghi nhận; local-demo hiện có vẫn theo giới hạn riêng của main.
+Trạng thái quyết định: **IMPLEMENTER_DECIDED D1–D9**, ngày **15/12/2026** (Asia/Ho_Chi_Minh), author **ntruonghuynh**. Đây là hợp đồng kỹ thuật MVP do implementer chịu trách nhiệm theo chỉ thị người dùng, **không phải OWNER_APPROVED/team-wide approval**, chưa phải code hoặc nghiệm thu vận hành.
 
-> **ĐỀ XUẤT TÀI LIỆU — CHƯA ĐƯỢC DUYỆT, CHƯA TRIỂN KHAI.** Đối chiếu PR #71 ngày 15/12/2026 (head trước đồng bộ `29a0b5de5a1ad6c20925163f3c66ba8a05f02c64`): không có review, issue comment hoặc inline review comment; `AGENTS.md` chưa ghi quyết định F14; commit `a2e8796` trên nhánh PR ghi D1–D9 là `PENDING_APPROVAL`. Không dùng phát biểu tổng thể rằng thiết kế đã thống nhất để suy ra phê duyệt cho từng quyết định. D1–D9 tiếp tục chờ bằng chứng của đúng owner.
+[Decision record D1–D9 và thẩm quyền](../decisions/f14-mvp-implementer-decisions-v1.md) thay trạng thái PENDING_APPROVAL lịch sử của proposal bằng IMPLEMENTER_DECIDED, không hồi tố approval. Main đối chiếu `10096208afb26d35b14f1b43f9402e007164233d`. Gate M2: record/contract phải được đưa vào main qua review/merge được phép trước khi tạo nhánh implementation; lần cập nhật này không tự merge hoặc triển khai.
 
-Liên quan: [tv6-eir-browser-upload-gap-v1.md](tv6-eir-browser-upload-gap-v1.md) (thêm ở PR #70, vào `main` qua PR #69), [tv5-eir-workflow-api-v1.md](tv5-eir-workflow-api-v1.md), [tv5-eir-confirm-reject-audit-v1.md](tv5-eir-confirm-reject-audit-v1.md), BA `FR-F14-01`, `OQ-17`, `TC022`.
+Mọi endpoint/model/flag F14 dưới đây là hợp đồng **chưa triển khai**. Không đưa dev token, mật khẩu, session bearer hoặc CSRF vào localStorage/sessionStorage, biến VITE_* hoặc bundle. Demo login hiện tại không được nâng thành tài khoản thật.
 
 ## 1. Hiện trạng (đã kiểm source ngày 15/12/2026)
 
@@ -23,228 +23,174 @@ Main đã chứa [PR #72](https://github.com/hoanggivng-cloud/red-river-bargelin
 - [Capabilities](../../apps/backend/src/capabilities/capabilities.controller.ts) vẫn trả `authentication: "none"`, `planCreate: false`, `allocationLocks: false`, `eirBrowserMutations: false`; các local/research capability chỉ là flag máy chủ, không phải quyền người dùng hay engine readiness. F3 dùng capability `eirLocalDemo`, fail closed khi thiếu/loading/error; F10 local-demo giữ `SYNTHETIC`, không nâng thành VERIFIED.
 - BA vẫn ghi F14 Optional và `FR-F14-01`/`OQ-17`/`TC022` pending/chưa nghiệm thu. Không có mapping vai trò A1–A4 được duyệt. Chưa có approval mới trong PR #71 review/comment, `AGENTS.md` hoặc BA được kiểm tra.
 
-## 2. Hướng đề xuất
 
-Phiên do **backend quản lý**: tài khoản và phiên nằm trong PostgreSQL, trình duyệt chỉ giữ cookie `HttpOnly`. Không JWT trong JavaScript, không token trong biến `VITE_*`, không bí mật trong localStorage/sessionStorage. Lý do: kiến trúc chỉ có một backend NestJS và một DB, không có IdP; thu hồi phiên phía server đơn giản; mọi kiểm quyền nằm ở server.
+## 2. D1: Phiên opaque do Backend quản lý
 
-Phương án thay thế để nhóm cân nhắc: đăng nhập qua OIDC của bên thứ ba. Phương án này cần IdP và cấu hình ngoài phạm vi đồ án 8 tuần, nên không đề xuất làm mặc định.
+- PostgreSQL là nguồn thẩm quyền; cookie chứa token ngẫu nhiên 32 byte (base64url canonical), server chỉ lưu SHA-256 token. Session UUID nội bộ không là bearer. Không OIDC/JWT hoặc token qua JavaScript cho MVP.
+- `AUTH_ENABLED=false` mặc định. Khi false, route F14 không đăng ký/mở (404), capabilities vẫn `authentication=none`; các contract/flag cũ không đổi.
+- Startup khi AUTH_ENABLED=true bắt buộc DATABASE_URL explicit (không dùng URL fallback), AUTH_CSRF_KEY và AUTH_THROTTLE_KEY base64 canonical tối thiểu 32 byte độc lập, AUTH_CSRF_KEY_ID, AUTH_COOKIE_PROFILE=https hoặc loopback_http và AUTH_PUBLIC_ORIGIN exact. Thiếu/sai cấu hình fail closed; startup không tự migrate/seed. Profile auth M2 từ chối EIR_LOCAL_STORE_PATH không rỗng hoặc các write flags catalog/EIR/local-demo/research-planning bật; read-only capabilities vẫn độc lập.
+- Khi true, profile auth chỉ mở các endpoint auth ở mục 5. Không bật catalog/EIR/research/worker flags, không mở operational plans hoặc đổi giới hạn provenance.
+- Tài khoản được provision bằng CLI quản trị server với đầu vào explicit, không self-registration/default password/seed mặc định và không dùng DEMO_ACCOUNT. CLI chỉ thuộc implementation sau gate M2, không được chạy vào DB demo trong đợt này.
 
-## 3. Danh tính người vận hành
+## 3. D2: Ma trận quyền MVP
 
-- Bảng `nguoi_dung`: `id` UUID, `ten_dang_nhap` duy nhất, `ten_hien_thi`, `mat_khau_hash` (argon2id), `trang_thai` (`active | disabled`), `tao_luc`, `dang_nhap_cuoi_luc`.
-- Bảng `nguoi_dung_vai_tro` (n-n) và vai trò dạng enum hoặc bảng, tùy quyết định ở mục 5.
-- Không tự đăng ký. Tài khoản tạo bằng lệnh quản trị phía server (CLI/seed), mật khẩu ban đầu ngẫu nhiên, buộc đổi lần đầu.
-- Dữ liệu cá nhân tối thiểu (Nghị định 13/2023/NĐ-CP): không lưu email/điện thoại nếu không cần. Tài khoản kiểm thử là synthetic, tạo ngẫu nhiên mỗi lần chạy, không commit mật khẩu.
-- Tài khoản demo hiện tại (`admin` / mật khẩu viết sẵn trong `authSession.ts`) **không** trở thành tài khoản thật và không được cấp quyền server.
+Permission registry cố định `f14-mvp-rbac.v1`, typed trong Backend; AuthRole enum có đúng ADMIN, PLANNER, OCR_UPLOADER, EIR_REVIEWER, VIEWER. Quyền hiệu lực là union các role được server lưu; request không được tự cung cấp role/permission. Mặc định deny action chưa khai báo. Guard kiểm resource policy bên cạnh permission; không có wildcard ADMIN hoặc frontend-only authorization.
 
-## 4. Vòng đời đăng nhập và phiên
+| Permission | ADMIN | PLANNER | OCR_UPLOADER | EIR_REVIEWER | VIEWER |
+|---|---|---|---|---|---|
+| auth:session:read / auth:session:logout | Có | Có | Có | Có | Có |
+| auth:sessions:revoke | Có | Không | Không | Không | Không |
+| catalog:read / shipment:read / plan:read / research:read / report:read | Có | Có | Không | Không | Có |
+| eir:read | Có | Không | Có | Có | Không |
+| eir:upload | Không | Không | Có | Không | Không |
+| eir:validate | Không | Không | Có | Có | Không |
+| eir:review | Không | Không | Không | Có | Không |
+| research:calculate / research:plan:create | Không | Có | Không | Không | Không |
+| catalog:write / shipment:write / shipment:import / plan:create / admin:users | Không | Không | Không | Không | Không |
 
-| Endpoint | Mô tả |
+Đây là mapping implementer MVP, không phải mapping A1–A4 đã được BA/nhóm duyệt. ADMIN chỉ có auth session administration và các quyền đọc trên, không mặc nhiên có EIR review, business write hoặc public user-management API. Role/user administration bằng CLI được kiểm soát; không tự nâng quyền qua HTTP.
+
+**M2 chỉ thực thi quyền ở auth endpoints.** Các quyền eir/research/read/business trong bảng được biểu diễn cho compatibility sau này, không làm endpoint hiện tại mở hoặc tự yêu cầu session trên các GET local/research cũ. Trước M3/M5 phải có resource scope và integration tests được review. `eirBrowserMutations=false`, business flags giữ false; có permission không thay flag/Origin/peer/provenance hoặc sự tồn tại của endpoint.
+
+Khi gắn EIR ở M5: session uploader ID đáng tin cậy phải được lưu; cùng người không được tự review document đã upload, kể cả mang cả hai role. Nếu uploader provenance không xác định thì không mở verified-session review của record legacy bằng suy đoán. Không dùng EirReviewAudit để thêm uploaded event hoặc sửa record cũ.
+
+## 4. D3: Schema additive đề xuất
+
+Prisma tên model/cột được ghim cho M2; mọi migration phải thêm mới, không sửa/xóa migration lịch sử. Các model dưới đây **chưa được thêm vào schema bằng PR tài liệu**.
+
+| Model | Trường/constraint chính |
 |---|---|
-| `POST /api/v1/auth/login` | Body `{ username, password }`. Thành công: tạo phiên mới (xoay ID), `Set-Cookie`, trả `{ user: { id, displayName }, roles, permissions, csrfToken, expiresAt }`. Thất bại: `401 AUTH_INVALID_CREDENTIALS` chung cho mọi lý do. |
-| `GET /api/v1/auth/session` | Trả lại thông tin phiên và `csrfToken`, hoặc `401 AUTH_REQUIRED`. Giao diện gọi khi tải trang; CSRF token chỉ giữ trong bộ nhớ. |
-| `POST /api/v1/auth/logout` | Thu hồi phiên phía server, xóa cookie. Cần CSRF. |
+| AuthUser | UUID id; usernameNormalized unique (ASCII lowercase sau trim, 3–64 ký tự `[a-z0-9._-]`); displayName; passwordHash; roles AuthRole[]; active; authVersion Int; createdAt/updatedAt UTC |
+| AuthSession | UUID id; userId FK Restrict; tokenHash CHAR(64) unique; csrfNonce (32 byte base64url), csrfHash CHAR(64), csrfKeyId; userAuthVersion; createdAt/lastSeenAt/absoluteExpiresAt/revokedAt UTC; index userId và expiry |
+| AuthEvent | UUID id; type enum LOGIN_SUCCESS/LOGIN_FAILURE/RATE_LIMITED/LOGOUT/SESSION_REVOKED/ACCESS_DENIED; actorUserId và targetUserId nullable; occurredAt UTC; safeReasonCode và requestId; không password/token/cookie/raw IP/raw username nhập sai |
+| AuthLoginThrottle | kind ACCOUNT/PEER; keyHash CHAR(64); windowStartedAt; count; blockedUntil (cuối window khi quota hết); unique(kind,keyHash), index expiry; counter PostgreSQL atomic dùng transaction/row lock, không chỉ process-local |
+| AuthRole | Enum ADMIN/PLANNER/OCR_UPLOADER/EIR_REVIEWER/VIEWER; role array được server validate không rỗng, unique và chỉ có giá trị enum |
 
-- Bảng `phien_dang_nhap`: `id`, `nguoi_dung_id`, `token_hash` (SHA-256 của token 256-bit ngẫu nhiên; không lưu token gốc), `csrf_hash`, `tao_luc`, `hoat_dong_cuoi_luc`, `het_han_luc`, `thu_hoi_luc`.
-- Hết hạn khi không hoạt động và hạn tuyệt đối (giá trị cần duyệt; gợi ý 30 phút và 8 giờ). Đổi mật khẩu hoặc vô hiệu tài khoản thì thu hồi mọi phiên.
-- Giới hạn đăng nhập sai theo tên đăng nhập và IP (ngưỡng cần duyệt), trả `429 AUTH_RATE_LIMITED`.
+Permission map versioned nằm trong code, không có role/permission do browser định nghĩa và chưa có bảng permission tùy ý. Không thay `PhieuEir`, `BanGhiEir`, `EirReviewAudit`, schema research hoặc dữ liệu hiện có ở M2. Các FK AuthEvent dùng Restrict; không hard-delete user ở MVP, disable + revoke để giữ trace.
 
-## 5. Vai trò và quyền — CẦN DUYỆT, chưa được phép tự áp dụng
+`authVersion` tăng khi đổi password, disable user hoặc đổi role; session chỉ hợp lệ khi version khớp user. Provision/reset/revoke CLI phải dùng transaction và tạo auth event tương ứng; không tự tạo business data. Legacy actorId không được migrate/backfill sang user mới.
 
-Đề xuất tách **quyền** (cố định trong code) khỏi **vai trò** (ánh xạ do nhóm duyệt):
+## 5. Auth API contract M2
 
-| Quyền | Phạm vi |
+Prefix `/api/v1/auth`. Request/response auth luôn `Cache-Control: no-store`; không log body login, Cookie, Set-Cookie hoặc X-CSRF-Token. JSON response không chứa session token/hash, passwordHash, csrfNonce/key hoặc raw request credentials.
+
+| Endpoint | Điều kiện | Thành công |
+|---|---|---|
+| POST /login | Exact approved Origin; Content-Type application/json; header `X-F14-Client: browser-v1` (chỉ chống simple request, không phải secret/auth); body username/password | 200, cookie mới, `{user:{id,displayName},roles,permissions,csrfToken,expiresAt,idleExpiresAt}` |
+| GET /session | Cookie hợp lệ; endpoint current-user của MVP, không thêm /me trùng | 200, cùng cấu trúc thông tin phiên và CSRF; mỗi tab lấy lại từ server; không rotate CSRF mỗi GET |
+| POST /logout | Phiên + auth:session:logout + CSRF + approved Origin | 204, revoke server và clear cookie đúng profile/Path; thiếu/hết phiên 401, không fake success |
+| POST /users/:userId/revoke-sessions | Phiên ADMIN có auth:sessions:revoke + CSRF + approved Origin; target UUID hợp lệ | 204, revoke toàn bộ phiên target và ghi AuthEvent trong cùng transaction; target không tồn tại 404 |
+
+Không có HTTP user creation/role edit/password reset trong M2. CLI là đường quản trị explicit, không endpoint công khai. Schema response roles/permissions lấy từ user đang active trong server, không từ cookie payload/body. Các auth action ghi phải recheck session/user/authVersion/permission trong transaction trước mutation, không chỉ kiểm ở guard rồi bỏ qua revocation race. Đăng nhập luôn tạo token/CSRF/session ID mới, không nâng phiên anonymous hoặc nhận token client đề xuất. Cookie cũ hợp lệ đi kèm login được revoke khi tạo phiên mới; không sửa session của người khác từ ID do client gửi.
+
+### Lỗi
+
+- 400 `AUTH_REQUEST_INVALID`: malformed/unknown fields, invalid UUID, password vượt giới hạn; không gọi hash/DB mutation nghiệp vụ.
+- 401 `AUTH_INVALID_CREDENTIALS`: chung cho username không tồn tại, password sai hoặc user disabled; timing dùng dummy Argon2 verification khi user không có/disabled. Không tiết lộ tài khoản tồn tại.
+- 401 `AUTH_REQUIRED` / `AUTH_SESSION_EXPIRED`: cookie thiếu/sai, session revoked/expired, user inactive hoặc authVersion/key version sai.
+- 403 `AUTH_ORIGIN_NOT_ALLOWED`, `AUTH_CSRF_INVALID`, `AUTH_PERMISSION_DENIED`: fail closed trước action.
+- 429 `AUTH_RATE_LIMITED`, Retry-After: throttle; body không phân biệt username thật/giả.
+- 503 `AUTH_UNAVAILABLE`: DB/crypto dependency lỗi, không fallback session/counter trong RAM hoặc cấp quyền tạm.
+
+Auth error contracts không thay mã 400/404/409, flags hoặc guards của API legacy. Xử lý response thành công chỉ sau transaction commit; auth event thành công không được tồn tại khi session/revoke rollback.
+
+## 6. D4: Password, session và throttling
+
+- Argon2id v19: memoryCost=65536 KiB, timeCost=3, parallelism=1, hashLength=32 byte, salt CSPRNG tối thiểu 16 byte. Không tự triển khai thuật toán; verify bằng package ghim. M2 phải benchmark giới hạn tài nguyên, không tự hạ tham số để xanh test. Tối đa hai hash/verify đang chạy mỗi process, queue tối đa 8 request và trả 503 khi quá tải.
+- Password khi provision/reset: 12–128 Unicode code points, tối đa 1024 UTF-8 byte; login nhận chuỗi không rỗng có cùng giới hạn trên, password sai ngắn vẫn trả generic 401 (không thử suy policy tài khoản); không trim/normalize password. Không commit tài khoản/mật khẩu thật hoặc account cố định. Username normalize theo schema, không dùng email thật để test.
+- Idle timeout **30 phút**, absolute **8 giờ** từ login theo đồng hồ PostgreSQL, không gia hạn absolute. Mỗi request hợp lệ cập nhật lastSeenAt atomic chỉ khi session chưa expired/revoked và user active/version khớp; failed auth/permission/Origin/CSRF không refresh idle. Không background heartbeat chỉ để giữ phiên.
+- Session mới dùng randomBytes(32); store SHA-256 token. Cookie token không xuất hiện trong response JSON, URL hoặc audit. Logout/revoke có hiệu lực ở mọi tab/request tiếp theo. Đổi password/role/disable user revoke mọi session và tăng authVersion.
+- Throttle ACCOUNT: tối đa 5 login attempts/15 phút, tính cả thành công/thất bại và username không tồn tại. Request thứ 6 trả 429 tới cuối window; không reset counter khi thành công. Hai bucket ACCOUNT/PEER được kiểm và reserve atomic trước hash, lock theo thứ tự ổn định; không race kiểu nhiều process cùng đọc failure count cũ rồi cùng verify. Mỗi request đã reserve tiêu thụ một lượt, kể cả hash/dependency lỗi (bảo thủ).
+- Throttle PEER: tối đa 20 login attempts/60 giây (thành công hoặc thất bại), request thứ 21 trả 429. Key HMAC-SHA256 của username normalized hoặc socket.remoteAddress với `AUTH_THROTTLE_KEY` riêng >=32 byte, không lưu raw IP/username sai. Không dùng request.ip/Forwarded/X-Forwarded-For; proxy/NAT chung peer sẽ chung limit, bảo thủ cho MVP.
+- Counter/check/reservation phải atomic giữa nhiều process bằng PostgreSQL; không giữ transaction lock trong lúc chạy hash. DB lỗi từ chối login; bounded concurrency không thay DB throttle. Login success tạo session + AuthEvent atomic; failed attempts không tạo LOGIN_SUCCESS.
+
+## 7. D5: Cookie, Origin và topology
+
+**Production profile** (chỉ contract, không triển khai/deploy trong đợt này): HTTPS, cookie `__Host-bl_session`, Secure, HttpOnly, SameSite=Strict, Path=/, không Domain. SameSite=Lax không được chọn trong MVP này; muốn đổi cần decision mới và browser regression. Max-Age không quá 8 giờ; server vẫn là nguồn expiry. Logout clear đúng tên, Path và attributes. AUTH_PUBLIC_ORIGIN phải là exact HTTPS origin, FE/API cùng origin qua TLS edge do operator cấu hình; không suy HTTPS từ header spoofable.
+
+**Development/test HTTP**: chỉ explicit loopback profile, cookie tên `bl_session_dev`, HttpOnly, SameSite=Strict, Path=/, không Domain, Secure=false chỉ ở profile này. Backend bind 127.0.0.1; FE/BE cùng hostname 127.0.0.1 (khác port được), không trộn localhost với 127.0.0.1. Cấu hình Origin dev chứa đúng loopback origins; profile HTTP ngoài development/test/loopback bị từ chối startup. Không tự rơi từ production xuống dev vì request không secure.
+
+Dùng chung `parseFrontendOrigins`, giữ legacy fallback; không wildcard. Nếu khác port ở dev, CORS credentials=true chỉ theo exact allowlist được cấu hình cho profile auth. Approved CORS không cấp permission. Mọi browser POST auth phải có Origin đúng; missing, null, foreign Origin đều 403 trước service, không dùng Referer/proxy header làm fallback. CLI không dùng HTTP bypass token mà dùng server-side administrative command có cấu hình explicit.
+
+Login chưa có phiên nên không thể yêu cầu token CSRF của authenticated session: login-CSRF được chặn bằng exact Origin + JSON/non-simple `X-F14-Client` + từ chối `Sec-Fetch-Site: cross-site` khi header hiện diện. Custom header không phải secret/authorization; credentials vẫn được kiểm server. Khi đã có phiên, mọi POST (logout/revoke) bắt buộc synchronizer CSRF bên dưới. Không dùng CORS hoặc SameSite làm bảo vệ duy nhất.
+
+Profile M2 chỉ dành local/disposable integration; shared/public deployment chưa được enable. Khi triển khai profile authenticated sau này phải tắt local-demo/dev-token mutations, không nới direct-peer guard của các route #72/#74 để đi qua Docker NAT/proxy/LAN. Không đổi dữ liệu hoặc feature flags F1–F13 bởi việc đăng nhập.
+
+## 8. D5: Synchronizer CSRF và multi-tab
+
+Chọn token **mỗi phiên**, không rotate từng request/tab; token không là cookie, không lưu raw CSRF trong DB/storage. Giao thức cụ thể:
+
+1. Login thành công: tạo session UUID và csrfNonce=randomBytes(32), `csrfKeyId` từ cấu hình. Tính `C = base64url(HMAC-SHA256(AUTH_CSRF_KEY, "bargelink:f14:csrf:v1:" + sessionId + ":" + csrfNonce))`. AUTH_CSRF_KEY là secret server riêng >=32 byte, không session token và không nằm trong repo/browser.
+2. Lưu SHA-256(C) tại csrfHash cùng nonce/keyId trong session row, trả C trong login JSON. Đây là synchronizer với state/hash gắn session server, không double-submit cookie. Nonce/UUID không đủ tính C khi không có key server.
+3. GET /session chỉ khi cookie hợp lệ: tính lại C bằng **key server + sessionId + nonce**, xác nhận hash đúng, trả C với no-store. Không khôi phục C từ csrfHash; không tạo token mới, không vô hiệu token của tab khác. Thiếu/sai key/hash metadata fail closed.
+4. POST sau login: validate Origin, session, header X-CSRF-Token canonical 32-byte base64url (43 ký tự), SHA-256 và timingSafeEqual với csrfHash cùng session, rồi permission/resource policy. Token session khác hoặc thiếu/sai token →403 trước action. Không nhận token từ query/body/cookie thay header.
+5. Các tab dùng cùng cookie có thể gọi /session và nhận cùng C; chỉ giữ C trong memory từng tab. Không bắt CSRF token vào localStorage/sessionStorage/BroadcastChannel. Reload lấy lại từ /session; requests đồng thời dùng cùng C vẫn hợp lệ.
+6. New login/session rotation tạo UUID/nonce/token mới, revoke phiên cũ; CSRF cũ không dùng được. Logout/revoke/expiry làm mọi tab mất phiên; 401 không tự replay mutation. M2 không có endpoint rotate token tại mỗi tab. Đổi AUTH_CSRF_KEY/keyId yêu cầu operator revoke tất cả phiên cũ trước restart; session có keyId không khớp bị 401, không nhận key cũ âm thầm.
+
+XSS vẫn có thể thao tác trong origin được tin cậy; HttpOnly/CSRF không thay CSP, dependency review hoặc server permission. Không có shared deployment approval từ contract này.
+
+## 9. D6: Dependency contract
+
+Ghim đúng `argon2@0.45.3`, `cookie@2.0.2`, dùng Node 24 theo .nvmrc. Dùng node:crypto cho randomBytes, SHA-256, HMAC, timingSafeEqual; Nest/class-validator/Prisma hiện có cho validation/persistence. Không tự viết cookie parser hoặc crypto algorithm, không thêm cookie-parser/Passport/JWT/OIDC/helmet chỉ để hoàn thành MVP. Security headers auth dùng framework hiện có, CSP frontend vẫn ngoài M2.
+
+Snapshot registry/advisory và giới hạn xác minh trong [decision record](../decisions/f14-mvp-implementer-decisions-v1.md). M2 mới thêm dependency/app lockfile; chạy audit lại tree thực tế và kiểm build native Linux/macOS/Windows. Không coi engine metadata hoặc một probe là kiểm thử auth full stack.
+
+## 10. D7: Provenance, retention và privacy MVP
+
+- MVP synthetic-only; không production-data enablement, không tự gán VERIFIED do login. Actor verified nghĩa danh tính session đã xác minh, không nghĩa chứng từ, tọa độ, lịch hoặc số liệu được phê duyệt vận hành.
+- Không chuyển nhãn legacy, không nhập private documents, không lưu password/session/CSRF/dev token hoặc raw file vào AuthEvent. DisplayName/username test synthetic, không PII thật.
+- Auth events MVP giữ tối đa 30 ngày; throttle buckets hết window+block không còn cần phải được dọn sau tối đa 24 giờ; session revoked/expired giữ tối đa 30 ngày cho test trace. Cleanup là lệnh server explicit theo retention (dry-run mặc định), không chạy vào DB demo hoặc thêm job nền trong PR docs/M2 tự động. Không bật shared profile nếu chưa có công cụ/policy retention được review.
+- Không tự xóa EIR/audit/source evidence theo policy auth. Retention tệp gốc/dữ liệu thật và quyền kinh doanh cần owner/team chốt riêng trước production; phần này không tự cho phép thật hoặc thay chính sách pháp lý của nhóm.
+
+## 11. D8: Audit actor và transaction
+
+- Giữ file validation/admission EIR hiện có: PDF/JPEG/PNG, magic bytes khớp MIME khai báo, tối đa 10 MiB, xử lý trong bộ nhớ và admission tối đa 2 request như contract; auth không được nới các giới hạn này.
+- M2 chưa sửa controller/repository EIR hoặc bật browser upload. M5 mới thêm trusted actor context nội bộ từ session (user active, version/permission/resource hợp lệ), không lấy actorId/verification/source từ body/header.
+- Khi tích hợp: actorId=user UUID, actorVerification=verified, actorSource=session được insert **trong cùng transaction** với status update và review audit; giữ document lock, snapshot hash/attempt/revision, unique(eirId,revision), rollback và 400/404/409. Failed/duplicate review không tạo event thành công.
+- Dev-token/local-demo vẫn NULL/unverified/local_demo; không backfill tên/identity hoặc sửa event cũ. JSON local-store vẫn từ chối verified actor, không được nới để chứa user sessions hoặc fallback PostgreSQL.
+- EirReviewAudit vẫn chỉ confirm/reject. AuthEvent là security log riêng; upload/OCR/validation không được giả là review event. F3 có thể hiển thị verified status sau dữ liệu server thật; MVP không công bố tên reviewer cho người khác, actor ID vẫn ẩn trong public readback. F10 vẫn thống kê, không full audit.
+
+## 12. D9: OCR readiness độc lập
+
+Giữ [OCR readiness](ocr-runtime-readiness-v1.md): health L1=200 không đủ; L2 chưa có endpoint, Dockerfile INSTALL_OCR=false mặc định/Compose chưa truyền arg. Không sửa OCR engine, Compose hoặc thêm readiness endpoint ở M2. Thiếu engine phải giữ lỗi thực tế, không fake success. Muốn kết luận JPEG/text PDF/scanned PDF qua NestJS hoạt động cần test L3 với runtime và persistence dùng một lần; session/RBAC PASS không thay OCR E2E.
+
+## 13. Integration và deployment giới hạn
+
+Giữ nguyên API contracts #72/#74, CatalogWriteGuard, import readiness/dryRun, admission/provenance, research plan idempotency và default-deny flags. Permission grant không vượt Origin/peer/feature flag hoặc tạo endpoint vận hành mới. Không có Python nhận user credential hoặc truy cập DB; FE chỉ gọi NestJS.
+
+AUTH_ENABLED=false giữ toàn bộ behavior hiện tại. M2 không thay frontend business workflow, DataMode, F2/F5 route hoặc bật write actions. Tài khoản user không đồng nhất DEMO_ACCOUNT; không sửa demo records. Quy trình đổi mật khẩu lần đầu/password recovery và UI quản trị tài khoản chưa nằm trong M2; trước người dùng/dữ liệu thật vẫn cần review lifecycle đầy đủ, không dùng account synthetic cố định làm production. Production HTTPS contract là yêu cầu tương lai, không tuyên bố production readiness/deployment approval.
+
+## 14. Roadmap M1–M6 và gate
+
+| Mốc | Scope | Điều kiện |
+|---|---|---|
+| M1 | Decision record D1–D9 và contract này | IMPLEMENTER_DECIDED được ghi thật; independent review và merge baseline vào main theo quy trình; không giả owner approval |
+| M2 | Additive auth schema, hashing, login/logout/current-user/session/revoke, cookie/CSRF và permission guard | Tạo feature/f14-backend-session-mvp từ latest main **sau M1 có trên main**; không mở writes F1–F13 |
+| M3 | Integration authorization theo action/resource | Review phạm vi riêng; không bỏ legacy safeguards hoặc gộp research read/write |
+| M4 | Frontend session state/capability ∩ permission | Backend contract/test sẵn; không secret trong browser storage |
+| M5 | Verified EIR actor + uploader/self-review checks | Actor transaction/rollback/409/provenance regression; không nâng actor legacy |
+| M6 | E2E security, OCR L3 và UAT độc lập | Disposable data/DB, browser cookie/CSRF, negative cases; không demo mutation |
+
+## 15. First implementation PR preparation
+
+Nhánh dự kiến: `feature/f14-backend-session-mvp`; title dự kiến `feat(backend): add F14 opaque sessions and permission guards`.
+
+Files dự kiến: additive Prisma schema/migration auth; `apps/backend/src/auth/` controllers/services/session repository/password/CSRF/Origin/permission guards và tests; app/config/capabilities chỉ cho auth; package manifest/lock và env example không secret; test fixtures synthetic và tài liệu chạy disposable integration. Không frontend business source, EIR/research/catalog handler hoặc dataset thay đổi.
+
+Checklist review M2: migrations additive và không seed default admin; AUTH_ENABLED=false không đổi legacy; password/session secrets không log; counter cross-process; /session không rotate CSRF mỗi tab; login/revoke/audit success atomic; integration DB có tên *_test/cổng riêng; full auth and F2/F5 regression; diff review; không deploy/merge/push tự động ngoài authorization sau gate.
+
+## 16. Security test requirements (chưa chạy vì chưa có M2)
+
+| Nhóm | Ca bắt buộc |
 |---|---|
-| `eir:read` | Đọc hồ sơ EIR và kết quả OCR |
-| `eir:upload` | Tải chứng từ lên và chạy OCR |
-| `eir:validate` | Kiểm tra lại trường đã sửa (không ghi) |
-| `eir:review` | Xác nhận hoặc từ chối phiếu |
-| `catalog:write` | Đề xuất chỉ ghi locations/routes/tariffs; tách khỏi lô/import dù hiện dùng chung CatalogWriteGuard |
-| `shipment:write` / `shipment:import` | Đề xuất quyền riêng cho CRUD lô và import thực; không suy từ quyền danh mục |
-| `research:read` | Đề xuất khi có shared authenticated profile; không thay guard đọc local hiện tại |
-| `research:calculate` / `research:plan:create` | Đề xuất tách tính toán F4/TLC khỏi tạo/lưu kế hoạch nghiên cứu |
-| `plan:create` | Quyền vận hành tương lai; hiện không có public POST plans, không gộp với research:plan:create |
-| `admin:users` | Quản lý tài khoản |
+| Credentials | Đúng/sai/unknown/disabled, generic 401/dummy verify; malformed 400, password bounds, Argon2 PHC parameters; no secret logs |
+| Throttle | 5 attempts/account/15m (không reset vì success), 20/60s peer, 429 Retry-After, concurrent multi-process atomic limit, DB failure fail closed, proxy headers không đổi key |
+| Session | Fixation cookie không được reuse; token hash only; idle 30m/absolute 8h boundary, logout/revoke/version change, clock/concurrent refresh không resurrect revoked session |
+| Cookie/Origin | Prod __Host Secure/HttpOnly/Strict/Path=/ no Domain; separate dev HTTP loopback; clear cookie; missing/null/foreign Origin; JSON/header login and cross-site metadata refusal |
+| CSRF | Missing/malformed/wrong/other-session token, stable GET/session across two tabs/reload, new login/revoke invalidates old, missing key/hash mismatch; no reconstruction from hash/storage token |
+| Permission | Anonymous auth action 401; non-ADMIN revoke 403 before mutation; spoofed roles/actor ignored/rejected, user role changes revoke; unmapped action deny |
+| Persistence | Session+AuthEvent and revoke+AuthEvent rollback on insert failure, additive migrations and AuthUser/AuthSession FKs/indexes, no legacy audit rewrite |
+| Regression | Existing F2/F5, read=true/write=false, unauthorized existing POST remains denied; EIR synthetic/unverified/local-store safeguards unchanged; no business write permission activated |
+| Browser | Real Chrome dev HTTP cookie and local same-host credentials/CORS, HTTPS test profile cookie, two tabs, reload/logout/expiry, no write replay or false success |
 
-Ánh xạ vai trò → quyền (A1–A4), việc người tải lên có được tự xác nhận phiếu của mình (tách nhiệm vụ) và việc trình duyệt được gửi nhãn dữ liệu nào là **quyết định của nhóm** (mục 13). Mục 19 đưa ma trận tối thiểu để review, **không** đặt mapping mặc định hoặc cấp quyền trước D2.
-
-## 6. Upload có thẩm quyền
-
-- Sau D1–D9, thêm controller **mới có danh tính** cho trình duyệt, ví dụ `POST /api/v1/eir-documents`, dùng lại `EirWorkflowService`. Không tái sử dụng local-demo làm route xác thực: các route dev-token giữ guard loopback/token; local-demo giữ file-store/synthetic/unverified và capability riêng. Controller có phiên đề xuất dùng PostgreSQL và từ chối cấu hình local-store, không tự chuyển đổi store. Đây là yêu cầu thiết kế cần TV5 duyệt, chưa phải hành vi F14 đã có.
-- Chuỗi guard: `SessionAuthGuard` → `OriginGuard` → `CsrfGuard` → `PermissionGuard('eir:upload')` → admission hiện có (tối đa 2 request đồng thời, có thể thêm giới hạn theo người dùng).
-- Kiểm tra tệp giữ nguyên: magic bytes, 10 MiB, PDF/JPEG/PNG, kiểu khai báo khớp nội dung, tệp chỉ nằm trong bộ nhớ.
-- Ghi `PhieuEir.tai_len_boi` (cột mới, FK `nguoi_dung`) hoặc sự kiện upload riêng, tùy TV5 chọn ở D3; không tự thêm event `uploaded` vào EirReviewAudit chỉ ghi quyết định review.
-- Profile F14 dùng chung phải tắt local-demo và dev-token mutation; không để chúng trở thành đường vòng của session/RBAC. Điều kiện cấu hình fail-closed và lộ trình chuyển profile cần TV5/Infra duyệt ở D1/D5, không thay guard hiện tại bằng tài liệu này.
-- `dataLabel`: local-demo **đã bắt buộc** synthetic ở server, không thay đổi bởi F14. Với controller có phiên trong tương lai, giới hạn synthetic vẫn là đề xuất chờ D7; không tin nhãn từ browser hoặc xem actor verified là dữ liệu VERIFIED. Đăng nhập không phê duyệt tọa độ/tuyến hoặc provenance kinh doanh.
-- Chống gửi trùng: tùy chọn header `Idempotency-Key` trong phạm vi người dùng; giao diện khóa nút khi đang gửi.
-
-## 7. Review EIR có thẩm quyền
-
-- `POST /api/v1/eir-documents/:id/validate` cần `eir:validate`; `confirm` và `reject` cần `eir:review`.
-- Controller có phiên đề xuất cần chốt tên trường qua D3/D8: local-demo hiện gửi `sourceAttemptNumber`, `expectedSnapshotHash`, `expectedRevision`; lifecycle/dev-token dùng `expectedAttemptNumber`. Phải ánh xạ tường minh, không đổi contract hiện tại hoặc điền snapshot thiếu. Giữ 400 cho thiếu/malformed, 404 không tồn tại, 409 cho stale/duplicate/concurrent loser; cả confirm và reject giữ transaction, revision và hash của #72.
-- Client không bao giờ gửi danh tính người thực hiện; server lấy từ phiên.
-
-## 8. Trường audit với actor đã xác minh
-
-- Qua phiên **tương lai, sau D3/D8**: `actorId = nguoi_dung.id`, `actorVerification = verified`, `actorSource = session`. Hiện repository hard-code actor unverified; cần trusted actor context nội bộ từ SessionAuthGuard, không nhận actor từ request body/header. Phải truyền context vào cùng transaction đổi trạng thái + insert audit, không sửa nhãn ở response để giả verified.
-- Qua route dev-token và browser local-demo: giữ `NULL / unverified / local_demo`, kể cả gửi actor giả. Token và approved Origin không bao giờ được nâng thành danh tính. JSON store hiện từ chối verified actor; không nới validator này để chứa phiên F14 hoặc backfill event cũ.
-- Thêm nhật ký đăng nhập (thành công, thất bại, đăng xuất, thu hồi) không chứa mật khẩu hay token.
-- Hiện readback ẩn actor ID; F3 ghi “Người thao tác: Chưa xác minh”. Hiển thị tên/ID cho người khác và retention là D7/D8. Chỉ thêm auth security log riêng theo policy được duyệt; không đổi EirReviewAudit thành full lifecycle log và không làm F10 giả thành audit log.
-
-## 9. Bảo vệ CSRF và phiên
-
-- Cookie đề xuất HTTPS: `__Host-bl_session; Secure; HttpOnly; SameSite=Strict; Path=/`, **không có Domain**. Prefix `__Host-` không tương thích với `Path=/api`; sửa lỗi mô tả cũ, không hạ Secure hoặc thêm Domain. HTTP loopback development/test phải dùng tên khác (ví dụ `bl_session_dev`, HttpOnly, SameSite=Strict, không Domain), với cấu hình riêng cần D5 duyệt; không dùng profile này ngoài máy local.
-- Trong controller F14 có phiên (chưa triển khai), mọi method không an toàn sau đăng nhập cần: cookie phiên hợp lệ, header `X-CSRF-Token` khớp `csrf_hash` của phiên (synchronizer token), và `Origin` khớp chính xác allowlist `FRONTEND_ORIGINS` được parse một lần (giữ fallback `FRONTEND_ORIGIN`). Không nhân đôi parser hoặc nới Origin theo proxy header; policy session không mặc định dùng helper chỉ dành cho loopback demo. Đăng nhập cũng kiểm `Origin` để tránh login CSRF.
-- Đề xuất cùng origin: nginx (Docker) và Vite dev proxy chuyển `/api` sang NestJS, để cookie là first-party và không cần CORS kèm credentials. Nếu giữ khác cổng, CORS phải dùng origin chính xác với `credentials: true`, không wildcard. FE/BE phải dùng hostname nhất quán; localhost và 127.0.0.1 không tự trở thành cùng site vì cùng nằm trong allowlist. SameSite=Strict không được coi là thay CSRF; không hạ SameSite chỉ để vượt lỗi cấu hình demo. Reverse proxy/TLS và trusted proxy hops phải được D5 duyệt, không tin Forwarded/X-Forwarded-For để cấp quyền.
-- Login kiểm Origin và Fetch Metadata phù hợp topology; token chống login-CSRF/pre-session nếu cần phải chốt ở D5. Các POST đã có phiên (kể cả logout) phải kiểm synchronizer CSRF; missing/null/unapproved Origin mặc định từ chối browser writes. CSRF không thay kiểm quyền và Origin không thay xác thực.
-- Cách cấp lại CSRF cho `GET /auth/session` phải chốt tại D3/D5: schema chỉ lưu `csrf_hash` không thể khôi phục token gốc. Chọn giao thức cấp/rotate token an toàn, tránh race giữa tab, không lưu raw token vào browser storage và không tự bịa khả năng khôi phục hash.
-- Thêm header bảo mật (`Cache-Control: no-store` cho auth, `X-Content-Type-Options`, CSP cho frontend); việc dùng `helmet` là phụ thuộc mới cần duyệt.
-
-## 10. Xác thực an toàn trên trình duyệt
-
-- `apiClient` gửi `credentials: 'include'` và gắn CSRF token từ bộ nhớ cho method không an toàn. Không đọc hay ghi token vào storage.
-- Đăng nhập demo vẫn tồn tại, được gắn nhãn rõ và không có quyền server. Trong profile F14 tương lai, hành động có danh tính chỉ có quyền khi `GET /auth/session` trả phiên thật cùng permission; không cấm hoặc gán phiên giả cho các GET/local-demo đã được main cho phép. Demo UI và phiên server phải có trạng thái tách biệt (loading/anonymous/authenticated/expired/error).
-- Giao diện chỉ báo thành công sau phản hồi 2xx từ server; không có thông báo giả.
-
-## 11. Khám phá năng lực
-
-- `GET /capabilities` (công khai, không theo người dùng): `authentication: "none" | "session"`; `eirBrowserMutations` chỉ `true` khi `AUTH_ENABLED=true` **và** `EIR_BROWSER_MUTATIONS_ENABLED=true`. Server từ chối khởi động nếu bật cờ sau mà không bật cờ trước.
-- Quyền theo người dùng lấy từ `permissions` trong response `GET /auth/session`. Flag/capability chỉ cho biết server có hỗ trợ luồng; từng request vẫn cần server-side authorization. `catalogWrites`, `researchScenarioRead`, `researchPlanningWrite`, `eirLocalDemo` hiện hữu không được dùng làm bằng chứng quyền của user; không bật chúng chỉ vì đăng nhập thành công.
-- Giữ `canUseEirLocalDemo` riêng cho demo; đừng đổi `eirLocalDemo` thành quyền người dùng. Frontend trong profile F14 tương lai: `resolveEirBrowserUpload` chỉ mở khi `capabilities.eirBrowserMutations === true` **và** phiên có `eir:upload`. Thiếu bất kỳ điều kiện nào thì giữ khóa kèm lý do cụ thể.
-
-## 12. Xử lý lỗi
-
-| HTTP | Mã | Khi nào | Giao diện |
-|---|---|---|---|
-| 401 | `AUTH_REQUIRED` / `AUTH_SESSION_EXPIRED` | Không có hoặc hết phiên | Về trang đăng nhập, giữ route |
-| 401 | `AUTH_INVALID_CREDENTIALS` | Sai tài khoản/mật khẩu | Thông báo chung, không nói trường nào sai |
-| 403 | `AUTH_CSRF_INVALID` / `AUTH_ORIGIN_NOT_ALLOWED` | Thiếu/sai CSRF hoặc Origin | Yêu cầu tải lại trang |
-| 403 | `AUTH_PERMISSION_DENIED` | Thiếu quyền | Nêu quyền còn thiếu |
-| 429 | `AUTH_RATE_LIMITED` | Đăng nhập sai quá ngưỡng | Báo thời gian chờ |
-| 404/403 | Mã route hiện có | Cờ tắt: EIR có thể 404, research đọc/ghi dùng 403; không đồng nhất lỗi legacy bằng F14 | Tính năng không khả dụng/không có quyền theo contract route |
-| 409/413/415/422/502/503/504 | Mã EIR hiện có | Dữ liệu cũ, tệp sai, OCR lỗi | Thông báo nghiệp vụ tiếng Việt |
-
-## 13. Quyết định và phê duyệt
-
-`Final decision` ghi trạng thái ra quyết định hiện tại, không biến phương án đề xuất thành quyết định đã chốt. Bằng chứng kiểm tra lại ngày 15/12/2026: PR #71 có 0 review, 0 issue comment, 0 inline review comment; không có mục F14 trong nhật ký `AGENTS.md`; commit `a2e8796` giữ tất cả mục ở trạng thái pending. Đã đối chiếu main `10096208`, BA `FR-F14-01`, `OQ-17`, `TC022` và các tài liệu #72/#74; merge hai PR này không duyệt scope/session/RBAC F14. Đây là kiểm kê bằng chứng tìm thấy, không phải khẳng định rằng chưa từng có trao đổi ở nơi khác. Mỗi mục chỉ chuyển sang `APPROVED` khi có tham chiếu xác minh được từ owner/nhóm được yêu cầu.
-
-| # | Nội dung cần quyết định | Phương án trong proposal (chưa duyệt) | Decision owner / approvers bắt buộc | Final decision | Approval evidence / reference | Ngày duyệt |
-|---|---|---|---|---|---|---|
-| D1 | F14 còn Optional hay vào phạm vi; chọn backend session hay OIDC | Giữ F14 Optional cho tới khi duyệt; nếu làm, ưu tiên session do Backend quản lý | Cả nhóm; TV4 cập nhật BA (`OQ-17`, `FR-F14-01`) | `PENDING_APPROVAL`; chưa chốt phạm vi hoặc phương án | Không có approval evidence tìm thấy; PR #71 không có review/comment; `AGENTS.md` chưa ghi D1; `a2e8796` giữ pending | Chưa có |
-| D2 | Ma trận A1–A4 → quyền và tách nhiệm vụ upload/review | Không đặt ma trận mặc định; nhóm phải chốt quyền và xung đột nhiệm vụ | Cả nhóm, TV4; TV2 góp ý quyền ghi catalogue/dữ liệu | `PENDING_APPROVAL`; chưa có ma trận được duyệt | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng; BA vẫn ghi F14 `PENDING_APPROVAL` | Chưa có |
-| D3 | Schema user/session/roles; uploader lưu ở `PhieuEir` hay audit event | Chưa chọn giữa cột uploader và event `uploaded` | TV5 | `PENDING_APPROVAL`; chưa chốt schema hoặc cách lưu actor upload | Không có approval evidence tìm thấy; PR #71 không có review/comment; `a2e8796` giữ pending | Chưa có |
-| D4 | Idle/absolute session expiry, login throttling và password policy | `30 phút` idle / `8 giờ` absolute chỉ là gợi ý; ngưỡng throttling và password policy chưa chọn | TV5 | `PENDING_APPROVAL`; chưa có giá trị/policy cuối cùng | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng | Chưa có |
-| D5 | Same-origin proxy hay cross-origin CORS với credentials | Same-origin được đề xuất; chưa chọn topology triển khai | TV5, TV6, Infra | `PENDING_APPROVAL`; chưa chốt | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng | Chưa có |
-| D6 | Thư viện password/cookie/security headers | `argon2` hoặc tương đương, `cookie-parser`, có thể `helmet`; chưa chọn dependency | TV5 | `PENDING_APPROVAL`; chưa duyệt package/dependency | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng | Chưa có |
-| D7 | Nhãn dữ liệu browser gửi, lưu trữ và thời hạn giữ tệp gốc | Controller có phiên chỉ synthetic là đề xuất; local-demo đã bắt buộc synthetic; retention chưa xác định | Cả nhóm; cần chốt yêu cầu riêng tư theo Nghị định 13 | `PENDING_APPROVAL`; chưa có policy nhãn/retention | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng | Chưa có |
-| D8 | Actor session đã xác minh và có hiển thị danh tính reviewer trong lịch sử hay không | Chưa quyết định; F3 đã hiển thị metadata unverified, actor ID vẫn bị ẩn; verified-session actor chưa có | TV5, TV4 | `PENDING_APPROVAL`; chưa chốt | Không có approval evidence tìm thấy; tham chiếu kiểm tra chung ở đầu bảng | Chưa có |
-| D9 | OCR engine readiness endpoint và runtime packaging | L2 chưa có; Dockerfile `INSTALL_OCR=false`, Compose chưa truyền arg; #72 không thay điều này. L1 không chứng minh engine/L3 | TV3 + TV5 cho endpoint; TV3 + Infra cho Compose packaging | `PENDING_APPROVAL`; chưa duyệt endpoint, contract hoặc bật engine trong Compose | Không có approval evidence tìm thấy; xem [ocr-runtime-readiness-v1.md](ocr-runtime-readiness-v1.md); PR #71 không có review/comment; `a2e8796` giữ pending | Chưa có |
-
-## 14. Phụ thuộc theo thành viên
-
-| Thành viên | Ảnh hưởng | Cần làm |
-|---|---|---|
-| TV1 (optimizer) | Service Python không nhận danh tính người dùng và không đổi. Quyền `plan:create` vận hành vẫn là tương lai; nghiên cứu hiện có POST riêng và cần D2 chốt `research:plan:create`, không gộp với read; phạm vi idempotency của kế hoạch có thể gắn với người dùng (TV5 chốt). | Không có việc trước D1–D2. Xác nhận không cần thông tin người dùng trong hợp đồng F5. |
-| TV2 (dữ liệu) | Không đổi dữ liệu, `data/source_registry.csv` hay quy tắc nguồn. D2 quyết định ai được sửa danh mục, lô hoặc import bằng các quyền tách biệt được đề xuất; dữ liệu nghiên cứu TV2 vẫn chỉ đọc. | Góp ý D2 (ai được ghi danh mục) và D7 (nhãn dữ liệu). |
-| TV3 (OCR) | Service OCR không nhận danh tính. Cần runtime có engine cho demo và có thể thêm endpoint mức engine (D9). | Duyệt D9 và cách đóng gói ở [ocr-runtime-readiness-v1.md](ocr-runtime-readiness-v1.md). |
-| TV4 (BA/UAT) | F14 đang Optional; `OQ-17`, `FR-F14-01`, `TC022` cần cập nhật theo quyết định. | Chủ trì D1, D2, D8; viết ca UAT từ mục 18. |
-| TV5 (backend) | Sở hữu module auth, lược đồ, guard, audit và controller EIR cho trình duyệt. | Duyệt D3–D6, D8, D9; triển khai M2/M3/M5 sau M1. |
-| TV6 (frontend) | Đổi API client, đăng nhập và luồng EIR sau khi backend sẵn sàng. | Góp ý D5; triển khai M4 sau contract Backend. |
-
-## 15. Giai đoạn triển khai đề xuất (chỉ sau khi duyệt)
-
-| Mốc | Nội dung đề xuất | Điều kiện và owner |
-|---|---|---|
-| M1 | Contract, scope, mapping A1–A4 → quyền, resource scope, upload/review separation, policy dữ liệu và topology | Owner/approvers ghi final decision, reference và ngày cho từng D1–D9; TV4 điều phối, TV5/TV6/TV2/TV3/Infra duyệt đúng phạm vi. Hiện 0/9: chỉ được review proposal, chưa bắt đầu auth implementation hoặc mở ghi |
-| M2 | Backend sessions/authentication và migration user/session/roles sau feature flag false mặc định | TV5; chỉ sau M1, D3–D6 đủ rõ (bao gồm CSRF issuance, lifetime, password/throttle, cookie profile); DB dùng một lần cho test |
-| M3 | RBAC/default deny trên từng action và resource; giữ local-demo/dev-token/research boundaries riêng | TV5; tests missing session/permission/CSRF/Origin trước service; không tự mở operational plans, không nới peer guard để hỗ trợ proxy |
-| M4 | Frontend authenticated session, login/logout/expiry, CSRF memory và capability ∩ permission | TV6 + TV5; không token/credential trong bundle/storage, không nhầm demo_preview là authenticated |
-| M5 | Verified EIR actor từ session, cùng transaction với confirm/reject | TV5 + TV4; D3/D7/D8, giữ snapshot/revision/409/rollback, local-demo vẫn synthetic/unverified, không chuyển đổi JSON store hoặc sửa audit cũ |
-| M6 | E2E security regression và UAT độc lập | TV4/TV5/TV6, TV3 cho OCR L3; tài khoản/tài liệu synthetic, DB dùng một lần; không có false success/provenance, cả negative cases và concurrency đều đạt trước mở tính năng |
-
-PR tài liệu có thể đưa ra review độc lập ngay, nhưng **chưa đủ điều kiện merge theo điều kiện approval hiện ghi ở PR #71 hoặc triển khai F14**. Cập nhật status/`AGENTS.md` chỉ khi có approval tham chiếu được; không suy approval từ CI xanh, merge #72/#74 hay yêu cầu đồng bộ tài liệu. Không request/fabricate approval trong lần đồng bộ này.
-
-## 16. File dự kiến thay đổi (sau khi duyệt)
-
-Backend (TV5): `prisma/schema.prisma` và migration mới; `src/auth/` (`auth.module`, `auth.controller`, `auth.service`, `password-hasher`, `session.repository`, `session-auth.guard`, `origin.guard`, `csrf.guard`, `permission.guard`, `require-permission.decorator`, `current-actor.decorator`) kèm spec; `src/eir-workflow/eir-browser-mutation.controller.ts`; `src/eir-persistence/eir-lifecycle.service.ts` và `eir-persistence.repository.ts` (nhận actor đã xác minh); `src/capabilities/capabilities.controller.ts`; `src/config/environment.ts`; `src/setup.ts`; `src/main.ts`; `.env.example`; `test/` e2e cho auth và EIR.
-
-Frontend (TV6): `src/api/client.ts`, `src/api/auth.ts` (mới), `src/context/authSession.ts`, `src/pages/LoginPage.tsx`, `src/utils/eirUploadAvailability.ts`, `src/components/eir/EirWorkspace.tsx`, `src/components/eir/LiveEirHistory.tsx`, `vite.config.ts` (proxy, nếu chọn D5), `Dockerfile` và cấu hình nginx (nếu chọn D5), `tests/`.
-
-Tài liệu: tài liệu này chuyển thành hợp đồng `v1` sau khi duyệt; BA-TV4 (`OQ-17`, `TC022`); nhật ký quyết định trong `AGENTS.md`.
-
-## 17. Kiểm thử hồi quy và bảo mật bắt buộc
-
-- Đơn vị: băm và kiểm mật khẩu; tạo, xoay, hết hạn và thu hồi phiên; so sánh CSRF an toàn về thời gian; mỗi guard từ chối khi thiếu điều kiện.
-- Tích hợp tương lai (PostgreSQL `*_test` dùng một lần): đăng nhập, đăng xuất, hết hạn; audit ghi `verified` với đúng `actorId`; route dev-token vẫn ghi `unverified`.
-- Bảo mật profile F14: mọi route có phiên được bảo vệ trả 401 khi ẩn danh và 403 khi thiếu quyền, thiếu CSRF hoặc sai Origin; cookie có `HttpOnly` và `SameSite=Strict`; quét bundle frontend không có `EIR_UPLOAD_DEV_TOKEN`, `x-eir-upload-token` hay mật khẩu; không có gì ngoài tùy chọn giao diện trong storage; `/capabilities` không lộ dữ liệu người dùng.
-- Hồi quy #72/#74: local-demo thiếu path từ chối startup, không PostgreSQL fallback; cùng store process thứ hai fail closed; JSON sai không bị ghi đè; real label bị từ chối; F3 actor unverified và F10 SYNTHETIC. Research read=true/write=false chỉ cho GET synthetic đã kiểm manifest, POST vẫn 403; read=false/write=false fail closed; missing/null/unapproved Origin và spoofed proxy headers không mở quyền. Local-only endpoints vẫn từ chối NAT/proxy/LAN; F14 không âm thầm nới guard này.
-- Hồi quy: route dev-token vẫn 404 khi tắt cờ, 401 khi thiếu token, chỉ nhận loopback; `CATALOG_WRITES_ENABLED` giữ hành vi chặn mặc định; khi `AUTH_ENABLED=false` mọi hành vi hiện tại không đổi.
-
-## 18. Tiêu chí nghiệm thu E2E trên trình duyệt (tương lai)
-
-Môi trường: PostgreSQL `*_test` dùng một lần, OCR đạt L3, tài khoản synthetic tạo ngẫu nhiên mỗi lần chạy, phiếu từ `tools.synth_eir` (seed 20261114) và `services/ocr/tests/fixtures`. Không dùng DB demo, không dùng tài liệu thật.
-
-Luồng chính, mỗi bước kiểm cả giao diện lẫn request mạng:
-
-1. Người vận hành đăng nhập → cookie `HttpOnly`, `GET /auth/session` trả quyền.
-2. Chọn phiếu → xem trước cục bộ, chưa có request ghi.
-3. Upload có quyền → đúng một `POST /api/v1/eir-documents` kèm CSRF; nút bị khóa trong lúc gửi.
-4. OCR xử lý → trạng thái "đang xử lý", không có trường giả.
-5. Hiển thị trường trích xuất cạnh bản xem trước, khớp ground truth.
-6. Kiểm tra lại dữ liệu → `validate` trả lỗi/gợi ý thật.
-7. Xác nhận hoặc từ chối khi có `eir:review`.
-8. Audit ghi `actorVerification=verified`, `actorId` đúng người dùng.
-9. Lịch sử hồ sơ đã lưu hiển thị bản ghi mới qua `?document=`.
-
-| Ca âm bắt buộc | Kỳ vọng |
-|---|---|
-| Upload ẩn danh | 401, không tạo bản ghi |
-| Vai trò không có `eir:upload` / `eir:review` | 403, nút bị khóa kèm lý do |
-| Thiếu CSRF hoặc sai Origin | 403 |
-| Tệp sai định dạng (chữ đổi đuôi `.jpg`) | 415, không gọi OCR |
-| Ảnh hỏng/cụt | 422 |
-| OCR không khả dụng (engine thiếu hoặc tắt) | 503/502, không tạo kết quả giả |
-| Container sai chữ số kiểm tra ISO 6346 | Lỗi chặn `ISO6346_CHECK_DIGIT`, không xác nhận được |
-| Review trùng hoặc dữ liệu cũ | 409 |
-| Phiên hết hạn giữa chừng | 401 → đăng nhập lại, không mất trạng thái đã lưu |
-| Bất kỳ lỗi nào ở trên | Không có thông báo thành công |
-| Audit | Actor đã xác minh; route dev-token vẫn `unverified` |
-
-## 19. Kế hoạch tích hợp quyền tối thiểu — đề xuất chờ D2
-
-Các tên quyền bổ sung ở mục 5 và bảng dưới chỉ để owner review, chưa là API contract hoặc grant mặc định. Không sửa access policy hiện tại bằng tài liệu này. Mọi quyền còn cần resource scope (toàn bộ hồ sơ hay chỉ được giao), và chính sách chống tự nâng quyền phải được chốt ở D2/D3.
-
-| Vai trò BA | Bộ quyền tối thiểu đề xuất | Không tự cấp |
-|---|---|---|
-| A1 Điều phối viên | Đọc trong phạm vi; `eir:upload`, `eir:validate`, `shipment:write`; `shipment:import` và `research:plan:create` chỉ khi có nhu cầu và được cấp riêng | `eir:review`, `catalog:write`, `admin:users`, operational `plan:create` |
-| A2 Đại diện ICD/sà lan | Mặc định đọc dữ liệu được phân công; nếu là reviewer độc lập, cấp riêng `eir:review` theo resource scope | Không upload+review cùng chứng từ mặc định; không mặc nhiên ghi catalog/lô/plans |
-| A3 Quản trị | `admin:users` và/hoặc `catalog:write` theo phân công; quản trị tài khoản không tự thành reviewer | Không mặc nhiên có `eir:review`, quyền vận hành hoặc quyền tự cấp mọi role |
-| A4 Cán bộ what-if | Đọc/báo cáo/so sánh evidence trong phạm vi; `research:calculate` chỉ khi D2 duyệt | Không `research:plan:create`, shipment/import/catalog write hoặc review |
-
-Tách nhiệm vụ uploader/reviewer chưa có trong schema; muốn cấm tự duyệt cần uploader đáng tin cậy được lưu theo D3 và kiểm ở server, không chỉ disable nút. Những grant trên phải được nhóm điều chỉnh/duyệt; không tự đặt A2 là reviewer cuối cùng. Quyền operational `plan:create` không có endpoint hiện tại và nằm ngoài rollout F14 này cho tới contract riêng.
-
-| Điểm tích hợp | Baseline phải giữ | Phần F14 tương lai cần duyệt |
-|---|---|---|
-| EIR upload | Local-demo file-store chỉ synthetic; dev-token không vào browser; file validation/admission giữ nguyên | Controller session mới tái dùng workflow, PostgreSQL explicit, permission + Origin + CSRF; không cho local-demo bypass authenticated profile |
-| Confirm/reject/audit | Snapshot/revision/hash, 400/404/409, transaction + unique revision; legacy actor unverified | Session actor context nội bộ; object authorization; actor được insert cùng event, không sửa record cũ; reason/attempt hiển thị đúng |
-| Catalog/lô/import | Default-deny, readiness TV2; dryRun không ghi, import thực atomic theo contract hiện có | Tách catalog/shipment/import permissions dù hiện chung flag; gate auth độc lập, không bật dev flag trên shared server để thay RBAC |
-| Research scenarios/planning | Read/write tách riêng; pinned synthetic manifest; idempotency, validation/admission giữ nguyên | Chốt read resource scope và quyền tính/tạo; muốn shared/non-loopback phải có contract endpoint/guard được duyệt, không bỏ loopback của local routes; không đổi namespace idempotency âm thầm theo user |
-| Frontend/capabilities | `authentication=none`, demo_preview, local capability không phải identity | Server session state và permissions; UI là capability ∩ session permission ∩ resource policy, Backend vẫn kiểm mỗi request; mất phiên/quyền fail closed |
-
-## 20. Đối chiếu quyết định sau #72/#74
-
-Mọi hàng dưới giữ `PENDING_APPROVAL` theo bảng mục 13 (không có reference/ngày phê duyệt mới). Các rủi ro là lý do cần chốt trước implementation, không phải kết luận code hiện tại đã bị khai thác.
-
-| D | Tương thích hiện tại / điều chỉnh cần chốt | Phụ thuộc | Owner/approvers | Rủi ro nếu làm sai |
-|---|---|---|---|---|
-| D1 | Sessions phù hợp một NestJS/DB; vẫn chưa có module hoặc IdP. Quyết định scope và chọn session/OIDC chưa có evidence | BA Optional/OQ-17; D2–D6 | Cả nhóm, TV4 | Demo login bị coi là tài khoản thật; mở endpoint trước auth |
-| D2 | Tách read/write #74 và local-demo #72 phải tồn tại riêng; đề xuất role/permission tối thiểu ở mục 19, chưa mapping được duyệt | D1, D3, resource scope, self-review | Cả nhóm, TV4, TV2 cho dữ liệu | Read flag mở write; admin tự có mọi quyền; đọc/sửa hồ sơ ngoài phạm vi |
-| D3 | Schema mới phải tương thích EirReviewAudit hiện có; chọn uploader field/event, FK/retention và cách cấp CSRF; không dùng JSON store cho verified session | D2, D7, D8 | TV5 | Mất lịch sử, audit actor rời transaction, fallback DB sai môi trường |
-| D4 | 30 phút/8 giờ chỉ gợi ý; chưa có password/throttle/expiry enforcement. Chốt reset/revocation và anti-enumeration | D1, D3, D6 | TV5 | Session fixation, brute force, tài khoản disabled vẫn có quyền |
-| D5 | Main có parser multi-origin chung, chưa credentials/cookie/CSRF. Sửa cookie __Host Path=/; chốt hostname/proxy/TLS/CSRF issuance và dev profile | D1, D3, D6; Infra topology | TV5, TV6, Infra | Cookie bị browser bỏ, login CSRF, nới Origin/trusted proxy, lạm dụng local guard sau NAT |
-| D6 | Chưa có auth module/dependency riêng. Chọn argon2id/cookie/security headers và phiên bản tương thích Node hiện có; không cài trong PR docs | D3–D5 | TV5 | Hash yếu, API package không khớp, mở supply-chain risk |
-| D7 | Local-demo synthetic-only đã có, không phải approval dữ liệu thật/retention. Chốt controller có phiên, tệp gốc, PII và xóa dữ liệu | D2, D3, D8 | Cả nhóm, TV2 về provenance | Actor verified bị dùng để giả dữ liệu VERIFIED; rò rỉ PII hoặc mất chứng cứ |
-| D8 | F3 đã có review timeline unverified; EirReviewAudit không phải lifecycle audit. Chốt actor context, visibility và bảo toàn transaction | D2, D3, D7 | TV5, TV4 | Tin actor browser, giả verified, sửa event cũ hoặc nhận nhầm F10 là audit |
-| D9 | #72 thêm workflow/F10, không thêm L2 readiness hoặc Compose INSTALL_OCR. Health L1 không chứng minh JPEG/scan extraction; quan sát runtime cũ là lịch sử | TV3/Infra packaging; L3 cho M6 OCR | TV3 + TV5 cho endpoint; TV3 + Infra cho packaging | UI bật upload từ health/flag rồi lỗi 502/503 hoặc báo engine sẵn sàng giả |
-
-Lần đồng bộ này chỉ sửa hai tài liệu của PR #71; main được nhập bằng merge bình thường. Source/runtime/schema của main không bị sửa bởi proposal, không có migration/seed/import/DB write hoặc thay đổi dịch vụ demo. Kết quả kiểm tra thực chạy, commit và CI được ghi trong mô tả PR; không biến số liệu lịch sử trong runbook OCR thành test mới.
+Use disposable PostgreSQL/files/accounts only; không accepted DB 55434/research demo 55439, không restart live services. Báo PASS/FAIL/SKIP riêng; tài liệu/dependency probe không thay các test M2 hoặc UAT. Không yếu test để nhận CI xanh.
