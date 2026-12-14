@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { HybridResearchReport } from '../../utils/hybridResearch'
 import { HYBRID_RESEARCH_LABEL } from '../../utils/hybridResearch'
 import { printStyles, printTables } from '../results/reportPrintShared'
+import { reportCellText } from '../../utils/reportCellText'
 
 export function HybridResearchReportPrint({ report, onPrint }: { report: HybridResearchReport; onPrint: () => void }) {
   const [failed, setFailed] = useState(false)
@@ -30,7 +31,7 @@ export function HybridResearchReportPrint({ report, onPrint }: { report: HybridR
             <tbody>{table.rows.map((row, index) => (
               <tr key={index}>{table.headings.map((heading, column) => {
                 const cell = row[column]
-                return <td key={heading}>{cell == null ? '' : typeof cell === 'object' ? cell.decimal : cell}</td>
+                return <td key={heading}>{reportCellText(cell)}</td>
               })}</tr>
             ))}</tbody>
           </table>

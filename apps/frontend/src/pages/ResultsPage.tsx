@@ -42,7 +42,14 @@ import {
   type PlanSummaryRecord,
 } from '../types/planning'
 import type { ShipmentRecord } from '../types/shipments'
-import { formatDateTimeVn, formatShortEntityId, formatVndString } from '../utils/formatters'
+import { formatDateTimeVn, formatShortEntityId } from '../utils/formatters'
+import {
+  formatDecimalVi,
+  formatKgCo2eValue,
+  formatPercentVi,
+  formatProbabilityPercent,
+  formatVnd,
+} from '../utils/numberFormat'
 import {
   buildF6PlanBundle,
   fetchAllPaginated,
@@ -817,7 +824,7 @@ function PlanResultsPage() {
                 value={kpis.shipmentCount}
                 unit="lô"
                 accent="navy"
-                hint={`${kpis.roadCount} xe tải · ${kpis.bargeCount} đa phương thức${kpis.bargeSharePercent !== null ? ` (${kpis.bargeSharePercent}%)` : ''}`}
+                hint={`${kpis.roadCount} xe tải · ${kpis.bargeCount} đa phương thức${kpis.bargeSharePercent !== null ? ` (${formatPercentVi(kpis.bargeSharePercent, 0)})` : ''}`}
               />
               <KpiCard
                 label="Container & TEU"
@@ -832,18 +839,14 @@ function PlanResultsPage() {
               />
               <KpiCard
                 label="Chi phí vận tải"
-                value={
-                  kpis.totalCostVnd !== null
-                    ? formatVndString(kpis.totalCostVnd)
-                    : 'Chưa có dữ liệu'
-                }
+                value={formatVnd(kpis.totalCostVnd)}
                 accent="teal"
                 hint="Tổng chi phí dự kiến toàn kế hoạch"
               />
               <KpiCard
                 label="Phát thải & chuyến sà lan"
-                value={kpis.totalCo2eKg !== null ? kpis.totalCo2eKg : 'Chưa có dữ liệu'}
-                unit={kpis.totalCo2eKg !== null ? 'kgCO₂e' : undefined}
+                value={formatDecimalVi(kpis.totalCo2eKg) ?? 'Chưa có dữ liệu'}
+                unit={formatDecimalVi(kpis.totalCo2eKg) !== null ? 'kgCO₂e' : undefined}
                 accent="green"
                 hint={`Chuyến: ${formatTripCapSummaryList(tripSummaries)}`}
                 hintTitle={formatTripCapSummaryList(tripSummaries)}
@@ -1007,7 +1010,7 @@ function PlanResultsPage() {
                           <div className="f6-journey-metric-box">
                             <span>Rủi ro lỡ tàu</span>
                             <strong className="f6-num">
-                              p = {selectedAllocation.missProbability ?? 'Chưa có'}
+                              {formatProbabilityPercent(selectedAllocation.missProbability, 2, 'Chưa có')}
                             </strong>
                           </div>
                         </div>
@@ -1015,17 +1018,13 @@ function PlanResultsPage() {
                           <div className="f6-journey-metric-box">
                             <span>Chi phí</span>
                             <strong className="f6-num">
-                              {selectedAllocation.costVnd !== null
-                                ? formatVndString(selectedAllocation.costVnd)
-                                : 'Chưa có dữ liệu'}
+                              {formatVnd(selectedAllocation.costVnd)}
                             </strong>
                           </div>
                           <div className="f6-journey-metric-box">
                             <span>Phát thải CO₂e</span>
                             <strong className="f6-num">
-                              {selectedAllocation.co2eKg !== null
-                                ? `${selectedAllocation.co2eKg} kgCO₂e`
-                                : 'Chưa có dữ liệu'}
+                              {formatKgCo2eValue(selectedAllocation.co2eKg)}
                             </strong>
                           </div>
                         </div>
@@ -1315,17 +1314,13 @@ function PlanResultsPage() {
                               )}
                             </td>
                             <td className="f6-num">
-                              {row.costVnd !== null
-                                ? formatVndString(row.costVnd)
-                                : 'Chưa có'}
+                              {formatVnd(row.costVnd, 'Chưa có')}
                             </td>
                             <td className="f6-num">
-                              {row.co2eKg !== null
-                                ? `${row.co2eKg} kgCO₂e`
-                                : 'Chưa có'}
+                              {formatKgCo2eValue(row.co2eKg, 'Chưa có')}
                             </td>
                             <td className="f6-num">
-                              {row.missProbability ?? '—'}
+                              {formatProbabilityPercent(row.missProbability, 2, '—')}
                             </td>
                           </tr>
                         )

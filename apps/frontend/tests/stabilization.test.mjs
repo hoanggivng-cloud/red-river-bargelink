@@ -84,3 +84,86 @@ test('AUD-01: a server 403 write refusal is explained in Vietnamese without leak
     if (!hadWindow) delete globalThis.window
   }
 })
+
+// AUD-02 — exact vi-VN number formatting at display boundaries.
+test('AUD-02: decimal strings never read 1000× too large', async () => {
+  const f = await load('utils/numberFormat.ts')
+  assert.equal(f.formatKgCo2eValue('360.000'), '360 kgCO₂e')
+  assert.equal(f.formatKgCo2eValue('120.000'), '120 kgCO₂e')
+  assert.equal(f.formatKgCo2eValue('1000.000'), '1.000 kgCO₂e')
+  assert.equal(f.formatKgCo2eValue('12.125'), '12,125 kgCO₂e')
+  assert.equal(f.formatKgCo2eValue('360000'), '360.000 kgCO₂e')
+  assert.equal(f.formatKgCo2eValue(360), '360 kgCO₂e')
+  assert.equal(f.formatVnd('18350000'), '18.350.000 VND')
+  assert.equal(f.formatVnd(18350000), '18.350.000 VND')
+  assert.equal(f.formatVnd('-4200000'), '-4.200.000 VND')
+})
+
+test('AUD-02: per-TEU values are exact quotients in vi-VN notation', async () => {
+  const f = await load('utils/numberFormat.ts')
+  // 125.034.200 VND over 39 TEU = 3.206.005,128… → whole đồng.
+  assert.equal(f.formatVndPerTeu('125034200', 39), '3.206.005 VND/TEU')
+  assert.equal(f.formatKgCo2ePerTeu('3248', 39), '83,28 kgCO₂e/TEU')
+  assert.equal(f.formatKgCo2ePerTeu('360.000', 6), '60,00 kgCO₂e/TEU')
+  assert.equal(f.formatVndPerTeu('100', 0), 'Chưa có dữ liệu')
+  assert.equal(f.formatKgCo2ePerTeuValue(83.28), '83,28 kgCO₂e/TEU')
+  // The raw calculation helper stays a machine decimal; only display changes.
+  const { perTeu } = await load('utils/whatIfResearchComparison.ts')
+  assert.equal(perTeu('125034200', 39), '3206005.13')
+})
+
+test('AUD-02: missing values are distinct from zero', async () => {
+  const f = await load('utils/numberFormat.ts')
+  for (const missing of [null, undefined, '', 'abc', Number.NaN, Number.POSITIVE_INFINITY]) {
+    assert.equal(f.formatDecimalVi(missing), null)
+    assert.equal(f.formatKgCo2eValue(missing), 'Chưa có dữ liệu')
+    assert.equal(f.formatVnd(missing), 'Chưa có dữ liệu')
+    assert.equal(f.formatPercentVi(missing), 'Chưa có dữ liệu')
+  }
+  assert.equal(f.formatKgCo2eValue('0.000'), '0 kgCO₂e')
+  assert.equal(f.formatVnd('0'), '0 VND')
+  assert.equal(f.formatPercentVi(0), '0,0%')
+  assert.equal(f.formatDecimalVi('-0.000'), '0')
+})
+
+test('AUD-02: large values and decimal precision are exact', async () => {
+  const f = await load('utils/numberFormat.ts')
+  assert.equal(f.formatVnd('123456789012345678901'), '123.456.789.012.345.678.901 VND')
+  assert.equal(f.formatDecimalVi('0.0005', { maxFractionDigits: 3 }), '0,001')
+  assert.equal(f.formatDecimalVi('2.0045', { maxFractionDigits: 3 }), '2,005')
+  assert.equal(f.formatDecimalVi('9999.9996', { maxFractionDigits: 3 }), '10.000')
+  assert.equal(f.formatPercentVi(33.3333), '33,3%')
+  assert.equal(f.formatPercentVi(12.08, 2), '12,08%')
+  assert.equal(f.formatProbabilityPercent('0.0320'), '3,20%')
+  assert.equal(f.formatProbabilityPercent('1'), '100,00%')
+  assert.equal(f.formatCompactNumber(22_550_000), '22,6 tr')
+  assert.equal(f.formatCompactNumber(0), '0')
+})
+
+test('AUD-02: printable/PDF report cells use vi-VN notation; Excel keeps machine numbers', async () => {
+  const { reportCellText } = await load('utils/reportCellText.ts')
+  assert.equal(reportCellText({ decimal: '360.000' }), '360')
+  assert.equal(reportCellText({ decimal: '18350000' }), '18.350.000')
+  assert.equal(reportCellText({ decimal: '0.0320' }), '0,032')
+  assert.equal(reportCellText(33.33), '33,33')
+  assert.equal(reportCellText(2026121118), '2026121118')
+  assert.equal(reportCellText('Đa phương thức'), 'Đa phương thức')
+  assert.equal(reportCellText(null), '')
+
+  const { MOCK_PLAN_DETAIL_RESPONSES } = await load('data/mockPlanningFixtures.ts')
+  const { MOCK_F7_COMPARISONS } = await load('data/mockComparisonFixtures.ts')
+  const { buildF6PlanBundle } = await load('utils/planningHelpers.ts')
+  const { createPlanReport } = await load('utils/planReport.ts')
+  const { createPlanReportXlsx } = await load('utils/planReportXlsx.ts')
+  const mock = buildF6PlanBundle(MOCK_PLAN_DETAIL_RESPONSES.succeeded_shape, [], 'mock_ui_shape_only')
+  const report = createPlanReport(mock, ['overview', 'allocations'], MOCK_F7_COMPARISONS[mock.planId] ?? null, new Date('2026-12-14T00:00:00Z'))
+  const text = report.tables.flatMap((table) => table.rows.flat().map(reportCellText)).join(' | ')
+  assert.match(text, /Tổng phát thải \(kgCO₂e\) \| 360 \|/, 'total CO₂e "360.000" prints as 360')
+  assert.match(text, /Tổng chi phí kế hoạch \(VND\) \| 18\.350\.000 \|/)
+  assert.doesNotMatch(text, /\| (?:120|240|360)\.000 \|/)
+  assert.match(text, /\b120\b/, 'allocation CO₂e "120.000" prints as 120')
+  // Excel stores the exact machine value as a numeric cell, independent of locale.
+  const archive = Buffer.from(createPlanReportXlsx(report)).toString('latin1')
+  assert.match(archive, /t="n"><v>120<\/v>/)
+  assert.doesNotMatch(archive, /<t xml:space="preserve">120\.000<\/t>/)
+})

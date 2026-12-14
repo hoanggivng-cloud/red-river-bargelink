@@ -22,10 +22,11 @@ import {
   getHybridResultsHash,
   HYBRID_MODE_META,
 } from '../../utils/hybridResearch'
-import { compareResearchScenarios, perTeu } from '../../utils/whatIfResearchComparison'
+import { compareResearchScenarios } from '../../utils/whatIfResearchComparison'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
+import { formatKgCo2ePerTeu, formatKgCo2eValue, formatTeu, formatVnd, formatVndPerTeu } from '../../utils/numberFormat'
 
 type LoadState = { status: 'loading' } | { status: 'ready'; evidence: HybridAllocationEvidence } | { status: 'error'; message: string }
 
@@ -65,12 +66,12 @@ function ScenarioEvidence({ scenario, mode, evidence }: { scenario: HybridScenar
   const opened = result.openedTrips.length
   const rows: [string, string][] = [
     ['Nhu cầu · điều kiện', `${scenario.demandTier} · ${scenario.season === 'dry' ? 'Mùa khô' : 'Mùa lũ'}`],
-    ['Seed', String(scenario.seed)],
-    ['Lô · container · TEU', `${scenario.shipmentCount} · ${scenario.containerCount} · ${scenario.teu}`],
-    ['Admission', scenario.admission.status],
-    ['Chi phí · /TEU', `${formatVndString(result.totalCostVnd)} · ${perTeu(result.totalCostVnd, scenario.teu) ?? '—'} VND/TEU`],
-    ['CO₂e · /TEU', `${formatKgCo2e(result.totalCo2eKg)} · ${perTeu(result.totalCo2eKg, scenario.teu) ?? '—'} kgCO₂e/TEU`],
-    ['ROAD / sà lan', `${road} / ${barge} lô`],
+    ['Seed mô phỏng', String(scenario.seed)],
+    ['Lô · container · TEU', `${scenario.shipmentCount} lô · ${scenario.containerCount} container · ${formatTeu(scenario.teu)}`],
+    ['Trạng thái kịch bản', scenario.admission.status === 'ADMITTED' ? 'Được nhận (ADMITTED)' : 'Bị loại (REJECTED)'],
+    ['Chi phí · /TEU', `${formatVnd(result.totalCostVnd)} · ${formatVndPerTeu(result.totalCostVnd, scenario.teu, '—')}`],
+    ['CO₂e · /TEU', `${formatKgCo2eValue(result.totalCo2eKg)} · ${formatKgCo2ePerTeu(result.totalCo2eKg, scenario.teu, '—')}`],
+    ['Xe tải / sà lan', `${road} / ${barge} lô`],
     ['Chuyến mở', String(opened)],
   ]
   return (

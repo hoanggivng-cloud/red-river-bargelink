@@ -9,6 +9,7 @@ import {
 } from '../data/hybridResearchPreview'
 import type { ReportCell, ReportTable } from './planReport'
 import { formatVndString } from './formatters'
+import { formatKgCo2eValue } from './numberFormat'
 
 /**
  * Pure helpers for the Hybrid research views (F5 explorer, F7 mode
@@ -172,11 +173,10 @@ export function compareHybridModes(scenario: HybridScenarioPreview): HybridModeC
   }
 }
 
-const viInteger = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 })
 const viPercent = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 export function formatKgCo2e(value: string): string {
-  return `${viInteger.format(BigInt(value))} kgCO₂e`
+  return formatKgCo2eValue(value, value)
 }
 
 function signed(value: string, format: (absolute: string) => string): string {

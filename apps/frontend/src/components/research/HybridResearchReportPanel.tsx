@@ -3,6 +3,7 @@ import type { HybridResearchPreview, HybridScenarioPreview } from '../../data/hy
 import { HYBRID_REPORT_WARNING, buildHybridReportTables, buildHybridResearchReport } from '../../utils/hybridResearch'
 import { SectionCard } from '../ui/SectionCard'
 import { HybridResearchBadge } from './HybridResearchParts'
+import { reportCellText } from '../../utils/reportCellText'
 
 function download(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob)
@@ -73,7 +74,7 @@ export function HybridResearchReportPanel({
                 <tr key={index}>
                   {table.headings.map((heading, column) => {
                     const cell = row[column]
-                    return <td key={heading}>{cell == null ? '' : typeof cell === 'object' ? cell.decimal : cell}</td>
+                    return <td key={heading}>{reportCellText(cell)}</td>
                   })}
                 </tr>
               ))}
