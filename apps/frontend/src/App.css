@@ -6250,6 +6250,7 @@ a.overview-attention-item:hover {
 @media (max-width: 600px) {
   .eir-workspace .card__right { min-width: 0; max-width: 100%; }
   .eir-workspace .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+}
 
 /* ===== Overview: 3-step start guide ===== */
 .overview-steps {
