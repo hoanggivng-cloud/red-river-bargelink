@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { BreakevenPanel } from '../components/planning/BreakevenPanel'
 import { WeeklyPlanningPanel } from '../components/planning/WeeklyPlanningPanel'
+import { ResearchPlanningPanel } from '../components/planning/ResearchPlanningPanel'
+import { ResearchTotalCostPanel } from '../components/planning/ResearchTotalCostPanel'
 import { ResearchOptimizerPanel } from '../components/planning/ResearchOptimizerPanel'
 import { HybridScenarioExplorer } from '../components/research/HybridScenarioExplorer'
 import { PageHeader } from '../components/ui/PageHeader'
@@ -40,7 +42,7 @@ export function PlanningPage() {
               : 'Hòa vốn'
             : dataMode === 'mock'
               ? 'Dữ liệu mô phỏng'
-              : 'Ghi kế hoạch chưa khả dụng'
+              : 'Kế hoạch nghiên cứu có lưu'
         }
         stageTone={activeTab === 'hybrid' ? 'info' : dataMode === 'mock' ? 'warning' : 'info'}
         actions={
@@ -93,11 +95,11 @@ export function PlanningPage() {
       ) : (
         <>
           {activeTab === 'f4' ? (
-            <BreakevenPanel key={`f4-${dataMode}-${mockVersion}`} />
+            dataMode === 'api' ? <ResearchTotalCostPanel /> : <BreakevenPanel key={`f4-${dataMode}-${mockVersion}`} />
           ) : (
-            <WeeklyPlanningPanel key={`f5-${dataMode}-${mockVersion}`} />
+            dataMode === 'api' ? <ResearchPlanningPanel /> : <WeeklyPlanningPanel key={`f5-${dataMode}-${mockVersion}`} />
           )}
-          <ResearchOptimizerPanel />
+          {dataMode === 'mock' && <ResearchOptimizerPanel />}
         </>
       )}
     </div>

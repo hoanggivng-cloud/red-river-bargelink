@@ -7,6 +7,7 @@ import {
   setMockSimulationBehavior,
 } from '../services/mockDataService'
 import { DataModeContext } from './dataModeStore'
+import { readDataMode, rememberDataMode } from './dataModeSession'
 
 export function DataModeProvider({
   children,
@@ -16,12 +17,13 @@ export function DataModeProvider({
   initialMode?: DataMode
 }) {
   // Default strictly to API Mode; never auto-fallback to Mock on backend error.
-  const [dataMode, setDataModeState] = useState<DataMode>(initialMode)
+  const [dataMode, setDataModeState] = useState<DataMode>(() => readDataMode(initialMode))
   const [mockSimulation, setMockSimulationState] =
     useState<MockSimulationBehavior>('normal')
   const [mockVersion, setMockVersion] = useState(0)
 
   const setDataMode = useCallback((mode: DataMode) => {
+    rememberDataMode(mode)
     setDataModeState(mode)
   }, [])
 

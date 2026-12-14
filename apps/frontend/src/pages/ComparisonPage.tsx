@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import { ExperimentalCostComparison } from '../components/comparison/ExperimentalCostComparison'
 import { formatApiError, isAbortError } from '../api/client'
 import { ComparisonCharts, ModalSplitComparisonSection } from '../components/comparison/ComparisonCharts'
 import { GreenLogisticsDashboard } from '../components/comparison/GreenLogisticsDashboard'
@@ -135,6 +136,12 @@ function HybridComparisonPage({ hash }: { hash: string }) {
 
 export function ComparisonPage() {
   const hash = useSyncExternalStore(subscribeToHash, readHash, readHash)
+  const { dataMode } = useDataMode()
+  if (getHashQueryParam(hash, 'view') === 'tlc') {
+    return dataMode === 'api' && getHashQueryParam(hash, 'source') === 'api'
+      ? <ExperimentalCostComparison planId={getHashQueryParam(hash, 'planId')} />
+      : <SectionCard title="F7 TLC nghiên cứu"><p>Chuyển sang Backend để đọc kết quả thử nghiệm đã lưu. Không thay bằng dữ liệu mô phỏng.</p></SectionCard>
+  }
   return getHashQueryParam(hash, 'view') === 'hybrid' ? <HybridComparisonPage hash={hash} /> : <PlanComparisonPage />
 }
 
@@ -248,6 +255,10 @@ function PlanComparisonPage() {
     : []
   const tabPlanId = hashState.explicitEmpty ? 'none' : hashState.planId
   const tabSource = hashState.source ?? undefined
+
+  if (dataMode === 'api' && !foreignSourceBlocked && activeLoadedPlan?.detail.inputSnapshot.costAlignment != null) {
+    return <ExperimentalCostComparison planId={effectiveServicePlanId} />
+  }
 
   return (
     <div className="page-stack">

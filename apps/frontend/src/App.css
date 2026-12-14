@@ -486,6 +486,15 @@
   padding: 22px 24px;
 }
 
+.experimental-cost-comparison {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.experimental-cost-comparison .data-table {
+  overflow-wrap: normal;
+}
+
 .card__header {
   display: flex;
   align-items: flex-start;

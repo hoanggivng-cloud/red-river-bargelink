@@ -370,6 +370,7 @@ function PlanResultsPage() {
       ? buildF6PlanBundle(activePlanDetail, currentLookups?.shipments ?? [], loadedDetail.origin)
       : null
   }, [activePlanDetail, currentLookups?.shipments, loadedDetail, researchResult])
+  const isPersistedResearchPlan = activePlanDetail?.inputSnapshot.snapshotVersion === 'research-planning.v1'
 
   const currentPlanScopeKey = f6Bundle
     ? `${f6Bundle.dataOrigin}:${f6Bundle.planId}:${mockVersion}`
@@ -1129,14 +1130,14 @@ function PlanResultsPage() {
               {f6Bundle.allocations.some((row) => row.mode === 'barge' && !row.bargeTripId) && (
                 <p role="status">Có lô đa phương thức chưa có Barge Trip ID để xếp lịch.</p>
               )}
-              <BargeGanttPanel
+              {isPersistedResearchPlan ? <p role="note">Kế hoạch nghiên cứu bán giả lập đã lưu. Lịch chuyến là giả định, chưa được duyệt vận hành; không hiển thị Gantt như lịch chạy thật.</p> : <BargeGanttPanel
                 ganttModel={ganttModel}
                 tripSummaries={tripSummaries}
                 selectedTripId={activeFilters.tripId}
                 selectedShipmentId={activeSelection.shipmentId}
                 onSelectTrip={handleSelectTrip}
                 onSelectShipment={handleSelectShipment}
-              />
+              />}
             </SectionCard>
 
             <SectionCard
