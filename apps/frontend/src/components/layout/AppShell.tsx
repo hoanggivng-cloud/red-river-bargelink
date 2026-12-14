@@ -41,44 +41,26 @@ function TopbarHealthPill({
   healthState: HealthState
   dataMode: 'api' | 'mock'
 }) {
-  if (dataMode === 'mock') {
-    return (
-      <a href="#/system-status" className="topbar-health-link" aria-label="Mở trạng thái hệ thống">
-        <StatusBadge tone="warning" dot>
-          Mô phỏng
-        </StatusBadge>
-      </a>
-    )
-  }
-  if (healthState.kind === 'loading') {
-    return (
-      <a href="#/system-status" className="topbar-health-link" aria-label="Mở trạng thái hệ thống">
-        <StatusBadge tone="info">Đang kiểm tra Backend</StatusBadge>
-      </a>
-    )
-  }
-  if (healthState.kind === 'error') {
-    return (
-      <a href="#/system-status" className="topbar-health-link" aria-label="Mở trạng thái hệ thống">
-        <StatusBadge tone="danger" dot>
-          Backend mất kết nối
-        </StatusBadge>
-      </a>
-    )
-  }
-  if (healthState.health.status === 'ok') {
-    return (
-      <a href="#/system-status" className="topbar-health-link" aria-label="Mở trạng thái hệ thống">
-        <StatusBadge tone="success" dot>
-          Backend hoạt động
-        </StatusBadge>
-      </a>
-    )
-  }
+  const status: { tone: 'warning' | 'info' | 'danger' | 'success'; label: string; dot: boolean } =
+    dataMode === 'mock'
+      ? { tone: 'warning', label: 'Mô phỏng', dot: true }
+      : healthState.kind === 'loading'
+        ? { tone: 'info', label: 'Đang kiểm tra', dot: false }
+        : healthState.kind === 'error'
+          ? { tone: 'danger', label: 'Mất kết nối', dot: true }
+          : healthState.health.status === 'ok'
+            ? { tone: 'success', label: 'Hoạt động', dot: true }
+            : { tone: 'warning', label: 'Suy giảm', dot: true }
+  const sourceLabel = dataMode === 'mock' ? 'Nguồn mô phỏng' : `Máy chủ ${status.label.toLowerCase()}`
   return (
-    <a href="#/system-status" className="topbar-health-link" aria-label="Mở trạng thái hệ thống">
-      <StatusBadge tone="warning" dot>
-        Backend suy giảm
+    <a
+      href="#/system-status"
+      className="topbar-health-link"
+      aria-label={`${sourceLabel}. Mở trạng thái hệ thống`}
+      title={`${sourceLabel} · Mở trạng thái hệ thống`}
+    >
+      <StatusBadge tone={status.tone} dot={status.dot}>
+        <span className="topbar-health__label">{status.label}</span>
       </StatusBadge>
     </a>
   )
@@ -246,7 +228,7 @@ export function AppShell({
             <div
               className="mode-switch"
               role="group"
-              aria-label="Nguồn dữ liệu F1/F2"
+              aria-label="Nguồn dữ liệu cho mọi màn hình"
             >
               <button
                 type="button"
@@ -256,6 +238,7 @@ export function AppShell({
                     : 'mode-switch__btn'
                 }
                 aria-pressed={dataMode === 'api'}
+                title="Đọc dữ liệu thật từ máy chủ NestJS (chỉ đọc)"
                 onClick={() => setDataMode('api')}
               >
                 Backend
@@ -268,6 +251,7 @@ export function AppShell({
                     : 'mode-switch__btn'
                 }
                 aria-pressed={dataMode === 'mock'}
+                title="Dữ liệu synthetic trong trình duyệt, không ghi máy chủ"
                 onClick={() => setDataMode('mock')}
               >
                 Mô phỏng

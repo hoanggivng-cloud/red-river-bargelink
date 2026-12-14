@@ -33,6 +33,7 @@ import {
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge, type BadgeTone } from '../ui/StatusBadge'
+import { formatPercentVi } from '../../utils/numberFormat'
 
 const RECORD_STATUS_TONE: Record<EirRecord['status'], BadgeTone> = {
   pending: 'warning',
@@ -66,8 +67,8 @@ function toStrictUtcSeconds(localValue: string): string | null {
 }
 
 function formatConfidence(score: number | undefined): string {
-  if (score === undefined || !Number.isFinite(score)) return 'Không có'
-  return `${score.toFixed(2)} (0–1)`
+  if (score === undefined || !Number.isFinite(score)) return 'không có'
+  return formatPercentVi(Math.max(0, Math.min(1, score)) * 100, 0)
 }
 
 export function EirWorkspace() {
@@ -367,8 +368,8 @@ export function EirWorkspace() {
         tone: decision === 'confirmed' ? 'success' : 'warning',
         text:
           decision === 'confirmed'
-            ? 'Đã xác nhận bản ghi EIR mô phỏng.'
-            : 'Đã đánh dấu từ chối bản ghi EIR mô phỏng.',
+            ? 'Đã xác nhận phiếu mẫu trong trình duyệt (mô phỏng, không lưu lên máy chủ).'
+            : 'Đã đánh dấu từ chối phiếu mẫu trong trình duyệt (mô phỏng, không lưu lên máy chủ).',
       })
     } catch (error: unknown) {
       const formatted = formatApiError(error)
@@ -383,8 +384,11 @@ export function EirWorkspace() {
   const warningItems =
     activeRecord?.validation_errors.filter((e) => !e.blocking) ?? []
 
+  // Browser review decisions exist only as an in-browser simulation; Backend
+  // EIR mutations are locked server-side (no operator authentication).
+  const canDecideInBrowser = dataMode === 'mock'
   const canClickConfirm =
-    dataMode === 'mock' &&
+    canDecideInBrowser &&
     Boolean(activeRecord) &&
     activeRecord?.status === 'pending' &&
     !needsRevalidation &&
@@ -407,7 +411,15 @@ export function EirWorkspace() {
       <div className="f4-contract-notice" role="note">
         <InfoIcon size={18} />
         <div>
-          <strong>Chế độ xem trước:</strong> Trang này chỉ kiểm tra tệp trên trình duyệt. Để xem kết quả OCR đã lưu, mở mục EIR live. Upload, xác nhận và từ chối vẫn khóa cho đến khi có quyền người vận hành phù hợp.
+          {dataMode === 'mock' ? (
+            <>
+              <strong>Chế độ mô phỏng:</strong> Bạn có thể tập dượt bước người duyệt trên các phiếu mẫu synthetic. Xác nhận hoặc từ chối chỉ thay đổi bản ghi mẫu trong trình duyệt, không gửi lên máy chủ và mất khi đặt lại dữ liệu.
+            </>
+          ) : (
+            <>
+              <strong>Chế độ Backend · chỉ đọc:</strong> Trang này chỉ kiểm tra tệp ngay trên trình duyệt, không tải lên. Kết quả OCR đã lưu nằm ở mục «Hồ sơ đã lưu». Tải lên, xác nhận và từ chối qua trình duyệt bị khóa vì chưa có xác thực người vận hành.
+            </>
+          )}
         </div>
       </div>
 
@@ -606,7 +618,7 @@ export function EirWorkspace() {
               <StateNotice
                 kind="empty"
                 title="Chưa có bản ghi mô phỏng trong phiên này"
-                description="Hồ sơ OCR đã lưu từ Backend được xem riêng trong mục EIR live. Chế độ xem trước không gửi tài liệu lên máy chủ."
+                description="Hồ sơ OCR đã lưu từ Backend được xem riêng trong mục «Hồ sơ đã lưu». Chế độ xem trước không gửi tài liệu lên máy chủ."
               />
             )}
           </div>
@@ -685,6 +697,16 @@ export function EirWorkspace() {
                     />
                   )}
                 </div>
+              ) : null}
+              {activeDoc.previewUrl ? (
+                <a
+                  className="field-hint"
+                  href={activeDoc.previewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Mở tệp chứng từ mẫu trong tab mới (nếu khung xem trước không hiển thị)
+                </a>
               ) : (
                 <StateNotice
                   kind="empty"
@@ -738,7 +760,7 @@ export function EirWorkspace() {
 
         <SectionCard
           title="Dữ liệu trích xuất &amp; xác nhận (F3)"
-          description="Sửa trực tiếp các trường ExtractedFields, bấm kiểm tra lại trước khi xác nhận hoặc từ chối."
+          description="Sửa trực tiếp các trường OCR trích xuất, bấm kiểm tra lại trước khi xác nhận hoặc từ chối."
           headerRight={
             activeRecord ? (
               <StatusBadge tone={RECORD_STATUS_TONE[activeRecord.status]} dot>
@@ -759,7 +781,7 @@ export function EirWorkspace() {
               }
               description={
                 dataMode === 'api'
-                  ? 'Tệp chưa được gửi lên Backend. Mở mục EIR live để xem kết quả OCR và lịch sử đã lưu.'
+                  ? 'Tệp chưa được gửi lên Backend. Mở mục «Hồ sơ đã lưu» để xem kết quả OCR và lịch sử đã lưu.'
                   : 'Để xem và kiểm thử trường trích xuất OCR, hãy chọn một mẫu EIR synthetic trong danh sách phiên Mock phía trên.'
               }
             />
@@ -773,7 +795,7 @@ export function EirWorkspace() {
               }
               description={
                 dataMode === 'api'
-                  ? 'Hồ sơ EIR đã lưu và kết quả OCR thật hiển thị trong mục EIR live.'
+                  ? 'Hồ sơ EIR đã lưu và kết quả OCR thật hiển thị trong mục «Hồ sơ đã lưu».'
                   : 'Chọn một phiếu EIR trong hàng đợi phía trên để xem, chỉnh sửa và xác nhận.'
               }
             />
@@ -931,7 +953,7 @@ export function EirWorkspace() {
                   <span className="eir-field-label">
                     <span>Số container (ISO 6346)</span>
                     <span className="eir-conf-pill">
-                      conf:{' '}
+                      Độ tin cậy OCR:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.container_number,
                       )}
@@ -964,9 +986,9 @@ export function EirWorkspace() {
 
                 <label className="form-field">
                   <span className="eir-field-label">
-                    <span>Mã kích cỡ / loại (size_type_code)</span>
+                    <span title="size_type_code">Mã kích cỡ / loại</span>
                     <span className="eir-conf-pill">
-                      conf:{' '}
+                      Độ tin cậy OCR:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.size_type_code,
                       )}
@@ -1008,7 +1030,7 @@ export function EirWorkspace() {
                       )
                     }}
                   >
-                    <option value="">null (Chưa xác định)</option>
+                    <option value="">— Chưa xác định —</option>
                     <option value="1">1 TEU (20 ft)</option>
                     <option value="2">2 TEU (40 ft)</option>
                   </select>
@@ -1016,9 +1038,9 @@ export function EirWorkspace() {
 
                 <label className="form-field">
                   <span className="eir-field-label">
-                    <span>Đơn vị phát hành (issuer_code)</span>
+                    <span title="issuer_code">Đơn vị phát hành</span>
                     <span className="eir-conf-pill">
-                      conf:{' '}
+                      Độ tin cậy OCR:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.issuer_code,
                       )}
@@ -1045,9 +1067,9 @@ export function EirWorkspace() {
 
                 <label className="form-field">
                   <span className="eir-field-label">
-                    <span>Loại giao dịch (transaction_type)</span>
+                    <span title="transaction_type">Loại giao dịch</span>
                     <span className="eir-conf-pill">
-                      conf:{' '}
+                      Độ tin cậy OCR:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.transaction_type,
                       )}
@@ -1067,7 +1089,7 @@ export function EirWorkspace() {
                       )
                     }
                   >
-                    <option value="">null (Chưa xác định)</option>
+                    <option value="">— Chưa xác định —</option>
                     {EIR_TRANSACTION_TYPES.map((t) => (
                       <option key={t} value={t}>
                         {EIR_TRANSACTION_LABELS[t]}
@@ -1078,9 +1100,9 @@ export function EirWorkspace() {
 
                 <label className="form-field">
                   <span className="eir-field-label">
-                    <span>Phương thức (vehicle_mode)</span>
+                    <span title="vehicle_mode">Phương thức</span>
                     <span className="eir-conf-pill">
-                      conf:{' '}
+                      Độ tin cậy OCR:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.vehicle_mode,
                       )}
@@ -1100,7 +1122,7 @@ export function EirWorkspace() {
                       )
                     }
                   >
-                    <option value="">null (Chưa có dữ liệu)</option>
+                    <option value="">— Chưa có dữ liệu —</option>
                     {EIR_VEHICLE_MODES.map((m) => (
                       <option key={m} value={m}>
                         {EIR_VEHICLE_MODE_LABELS[m]}
@@ -1113,7 +1135,7 @@ export function EirWorkspace() {
                   <span className="eir-field-label">
                     <span>Thời điểm thực tế (UTC+7 · Asia/Ho_Chi_Minh)</span>
                     <span className="eir-conf-pill">
-                      conf:{' '}
+                      Độ tin cậy OCR:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.event_time_utc,
                       )}
@@ -1151,7 +1173,7 @@ export function EirWorkspace() {
                 </label>
 
                 <label className="form-field">
-                  <span>Chuỗi ngày giờ gốc (event_time_raw)</span>
+                  <span title="event_time_raw">Chuỗi ngày giờ gốc</span>
                   <input
                     type="text"
                     className="field-input cell-mono"
@@ -1172,9 +1194,9 @@ export function EirWorkspace() {
               </div>
 
               <p className="field-hint">
-                Lưu ý về confidence: đây là điểm thấp nhất của các box OCR trong
-                dòng (hoặc 1.00 với PDF có lớp chữ), không phải độ chính xác đã
-                hiệu chỉnh.
+                Lưu ý về độ tin cậy OCR: đây là điểm thấp nhất của các vùng chữ
+                trong dòng (hoặc 100% với PDF có lớp chữ), không phải độ chính xác
+                đã hiệu chỉnh.
               </p>
 
               <div className="form-grid-2">
@@ -1189,7 +1211,7 @@ export function EirWorkspace() {
                     }
                     onChange={(e) => setDraftShipmentId(e.target.value)}
                   >
-                    <option value="">Chưa gắn lô hàng (nullable)</option>
+                    <option value="">Chưa gắn lô hàng</option>
                     {shipments.map((s) => (
                       <option key={s.id} value={s.id}>
                         {s.referenceCode ?? formatShortEntityId(s.id)} ·{' '}
@@ -1232,7 +1254,7 @@ export function EirWorkspace() {
                       <span>Đang kiểm tra lại…</span>
                     </>
                   ) : (
-                    <span>Kiểm tra lại (/v1/validate)</span>
+                    <span>Kiểm tra lại</span>
                   )}
                 </button>
 
@@ -1244,13 +1266,14 @@ export function EirWorkspace() {
                 >
                   {submittingAction === 'confirm'
                     ? 'Đang xác nhận…'
-                    : 'Xác nhận phiếu (Confirm)'}
+                    : 'Xác nhận phiếu'}
                 </button>
 
                 <button
                   type="button"
                   className="btn btn--danger"
                   disabled={
+                    !canDecideInBrowser ||
                     activeRecord.status !== 'pending' ||
                     submittingAction !== null
                   }
@@ -1258,7 +1281,7 @@ export function EirWorkspace() {
                 >
                   {submittingAction === 'reject'
                     ? 'Đang từ chối…'
-                    : 'Từ chối (Reject)'}
+                    : 'Từ chối phiếu'}
                 </button>
               </div>
 

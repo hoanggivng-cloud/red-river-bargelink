@@ -48,9 +48,19 @@ type EirDetail = {
   audit: Array<{ eventType: string; occurredAt: string; revision: number; resultingStatus: string; reason: string | null }>
 }
 
+
+/** OCR review reason codes (services/ocr validation.py) in business Vietnamese. */
+const REVIEW_REASON_LABELS: Record<string, string> = {
+  NOT_IN_PLAN: 'Số container không có trong kế hoạch',
+  PLAN_UNAVAILABLE: 'Chưa có danh sách container kế hoạch để đối chiếu',
+  SECOND_PASS_READ: 'Đọc được ở lượt OCR thứ hai, cần soát lại',
+  MULTIPLE_CONTAINER_NUMBERS: 'Phiếu có nhiều số container',
+  EVENT_TIME_UNCONFIRMED: 'Thời điểm sự kiện chưa được xác nhận',
+}
+
 function formatError(error: unknown): string {
   if (error instanceof ApiClientError) return error.message
-  return 'Không đọc được dữ liệu EIR từ NestJS.'
+  return 'Không đọc được dữ liệu EIR từ máy chủ Backend.'
 }
 
 const OCR_FIELD_LABELS: Record<keyof OcrFields, string> = {
@@ -137,15 +147,15 @@ export function LiveEirHistory() {
 
   return (
     <div className="page-stack" data-testid="live-eir-history">
-      <SectionCard title="EIR live · Hồ sơ nghiên cứu synthetic">
-        <p role="note">Đang đọc hồ sơ đã lưu qua NestJS. Chỉ bản ghi synthetic được hiển thị; upload và xác nhận yêu cầu quyền vận hành chưa được cấp cho trình duyệt.</p>
+      <SectionCard title="Hồ sơ EIR đã lưu · dữ liệu nghiên cứu synthetic">
+        <p role="note">Hồ sơ đọc từ máy chủ Backend. Chỉ hiển thị bản ghi synthetic; tải lên và xác nhận cần quyền người vận hành, hiện chưa cấp cho trình duyệt.</p>
         <fieldset className="eir-readonly-controls" disabled>
           <legend>Thao tác cần quyền người vận hành</legend>
           <label className="field"><span>Chọn chứng từ PDF/JPEG/PNG</span><input type="file" accept="application/pdf,image/jpeg,image/png" /></label>
           <button type="button">Tải lên và chạy OCR</button>{' '}
           <button type="button">Xác nhận</button>{' '}
           <button type="button">Từ chối</button>
-          <p>Backend hiện chỉ có dev token local, không phải phiên đăng nhập. Không gửi token từ trình duyệt.</p>
+          <p>Ứng dụng chưa có đăng nhập người vận hành, nên các thao tác tải lên và xác nhận bị khóa. Trình duyệt không lưu hay gửi mã truy cập.</p>
         </fieldset>
         {loading && <StateNotice kind="loading" title="Đang tải hồ sơ EIR…" description="Đang lấy lịch sử và kết quả OCR từ API thật." />}
         {error && <StateNotice kind="error" title="Không tải được lịch sử EIR" description={error} actionLabel="Thử lại" onAction={() => { setLoading(true); setError(null); void loadHistory() }} />}
@@ -180,7 +190,17 @@ export function LiveEirDocumentView({ detail: selected }: { detail: EirDetail })
                     {(Object.entries(record.extracted_fields) as Array<[keyof OcrFields, OcrFields[keyof OcrFields]]>).map(([field, value]) => <div className="detail-row" key={field}><dt>{OCR_FIELD_LABELS[field]}</dt><dd>{displayOcrValue(field, value)}</dd></div>)}
                   </dl>
                   {record.validation_errors.length > 0 && <ul aria-label="Lỗi xác thực">{record.validation_errors.map((item, index) => <li key={`${item.field}-${index}`}>{OCR_FIELD_LABELS[item.field as keyof OcrFields] ?? item.field}: {item.message}</li>)}</ul>}
-                  {record.review_reasons.length > 0 && <p>Lý do cần rà soát: {record.review_reasons.join(' · ')}</p>}
+                  {record.review_reasons.length > 0 && (
+                    <p>
+                      Lý do cần rà soát:{' '}
+                      {record.review_reasons.map((code, index) => (
+                        <span key={code} title={code}>
+                          {index > 0 ? ' · ' : ''}
+                          {REVIEW_REASON_LABELS[code] ?? code}
+                        </span>
+                      ))}
+                    </p>
+                  )}
                   <details className="eir-diagnostics">
                     <summary>Chi tiết xử lý và nguồn</summary>
                     <dl className="detail-list">

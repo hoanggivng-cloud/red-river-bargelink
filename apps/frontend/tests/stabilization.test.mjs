@@ -167,3 +167,61 @@ test('AUD-02: printable/PDF report cells use vi-VN notation; Excel keeps machine
   assert.match(archive, /t="n"><v>120<\/v>/)
   assert.doesNotMatch(archive, /<t xml:space="preserve">120\.000<\/t>/)
 })
+
+// AUD-04 — the data-source choice survives a reload but stores nothing privileged.
+test('AUD-04: data-mode preference stores only the UI source and rejects other values', async () => {
+  const store = new Map()
+  const previousWindow = globalThis.window
+  globalThis.window = {
+    sessionStorage: {
+      getItem: (key) => (store.has(key) ? store.get(key) : null),
+      setItem: (key, value) => store.set(key, String(value)),
+      removeItem: (key) => store.delete(key),
+    },
+  }
+  try {
+    const { readStoredDataMode, storeDataMode, clearStoredDataMode } = await load(
+      'context/dataModePreference.ts',
+    )
+    assert.equal(readStoredDataMode(), null)
+    storeDataMode('api')
+    assert.equal(readStoredDataMode(), 'api')
+    assert.deepEqual([...store.values()], ['api'])
+    for (const [key] of store) assert.doesNotMatch(key, /token|auth|session_id|password/i)
+    store.set([...store.keys()][0], 'admin')
+    assert.equal(readStoredDataMode(), null, 'unknown stored values are ignored')
+    clearStoredDataMode()
+    assert.equal(store.size, 0)
+  } finally {
+    globalThis.window = previousWindow
+  }
+})
+
+// AUD-09 — Backend opens the saved records tab; an explicit ?tab= always wins.
+test('AUD-09: EIR default tab follows the data source', async () => {
+  const { resolveEirTab } = await load('utils/eirTab.ts')
+  assert.equal(resolveEirTab(null, 'api'), 'live')
+  assert.equal(resolveEirTab(null, 'mock'), 'digitize')
+  assert.equal(resolveEirTab('digitize', 'api'), 'digitize')
+  assert.equal(resolveEirTab('statistics', 'mock'), 'statistics')
+  assert.equal(resolveEirTab('unknown', 'api'), 'live')
+})
+
+// AUD-03/AUD-11 — planning dependencies are explained in business Vietnamese.
+test('AUD-03/AUD-11: planning blockers carry no file names or developer jargon', async () => {
+  const { validateF5Configuration } = await load('utils/planningHelpers.ts')
+  const { OBJECTIVE_MODE_META } = await load('types/planning.ts')
+  const result = validateF5Configuration({
+    selectedShipments: [],
+    objectiveMode: 'green',
+    riskBetaText: '',
+    emissionLimitText: '',
+    maxCharteredText: '',
+    randomSeedText: '',
+  })
+  assert.ok(result.missingGroupDependencies.length > 0)
+  const text = JSON.stringify([result, OBJECTIVE_MODE_META])
+  for (const jargon of [/\.ts\b/, /\.md\b/, /Decimal\(/, /bản ZIP/, /PlansController/, /f5-input-mapper/, /Chờ TV1/]) {
+    assert.doesNotMatch(text, jargon)
+  }
+})

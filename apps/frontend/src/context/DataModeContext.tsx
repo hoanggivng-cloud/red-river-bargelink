@@ -9,6 +9,7 @@ import {
 } from '../services/mockDataService'
 import { DataModeContext } from './dataModeStore'
 import type { CapabilitiesState } from './writeAccess'
+import { storeDataMode } from './dataModePreference'
 
 export function DataModeProvider({
   children,
@@ -47,6 +48,7 @@ export function DataModeProvider({
   }, [])
 
   const setDataMode = useCallback((mode: DataMode) => {
+    storeDataMode(mode)
     setDataModeState(mode)
   }, [])
 

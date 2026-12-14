@@ -60,7 +60,13 @@ const SOLVER_STATUS_TONE: Record<SolverStatus, BadgeTone> = {
 }
 
 export function WeeklyPlanningPanel() {
-  const { dataService, dataMode, mockSimulation } = useDataMode()
+  const { dataService, dataMode, mockSimulation, capabilities } = useDataMode()
+  // Plan creation runs only when the server reports it (POST /plans does not
+  // exist yet); otherwise the primary action is an input check, never "run".
+  const planCreateAvailable =
+    dataMode === 'api' &&
+    capabilities.kind === 'ready' &&
+    capabilities.capabilities.planCreate
 
   const [executionMode, setExecutionMode] =
     useState<F5ExecutionMode>('input_check')
@@ -329,7 +335,7 @@ export function WeeklyPlanningPanel() {
         missingGroupDependencies: validation.missingGroupDependencies,
       })
 
-      if (dataMode === 'api' && validation.formErrors.length === 0) {
+      if (planCreateAvailable && validation.formErrors.length === 0) {
         setSubmitting(true)
         try {
           await dataService.createWeeklyPlan(
@@ -704,7 +710,7 @@ export function WeeklyPlanningPanel() {
                           <StatusBadge
                             tone={meta.supportedInV1 ? 'success' : 'warning'}
                           >
-                            {meta.supportedInV1 ? 'Hỗ trợ v1' : 'Chờ TV1'}
+                            {meta.supportedInV1 ? 'Đang hỗ trợ' : 'Chờ nhóm mô hình'}
                           </StatusBadge>
                         </div>
                         <p className="field-hint">{meta.note}</p>
@@ -732,7 +738,7 @@ export function WeeklyPlanningPanel() {
                   placeholder="Nhập thủ công, ví dụ 0.1000"
                 />
                 <span className="field-hint">
-                  Decimal(5,4); không tự đặt giá trị mặc định.
+                  Từ 0 đến 1, tối đa 4 chữ số thập phân; hệ thống không tự điền.
                 </span>
               </label>
 
@@ -750,7 +756,7 @@ export function WeeklyPlanningPanel() {
                   placeholder="Để trống nếu chưa xác định"
                 />
                 <span className="field-hint">
-                  Decimal(18,3); bỏ trống giữ null, không biến thành 0.
+                  Bỏ trống nếu chưa xác định (không được hiểu là 0).
                 </span>
               </label>
             </div>
@@ -784,7 +790,7 @@ export function WeeklyPlanningPanel() {
                     clearConfigOutcome()
                     setRandomSeedText(e.target.value)
                   }}
-                  placeholder="0..2147483647 (bỏ trống Backend tự sinh)"
+                  placeholder="Bỏ trống để hệ thống tự sinh"
                 />
               </label>
             </div>
@@ -799,7 +805,7 @@ export function WeeklyPlanningPanel() {
             {dataMode === 'mock' && effectiveMode === 'fixture_preview' && (
               <div className="f4-mock-selector">
                 <label className="form-field">
-                  <span>Kịch bản trạng thái / đầu ra F5 (UI-only shape)</span>
+                  <span>Kịch bản trạng thái mẫu</span>
                   <select
                     className="field-select"
                     value={mockScenario}
@@ -836,7 +842,7 @@ export function WeeklyPlanningPanel() {
                 <div className="f5-status-box">
                   <span className="f5-status-box__label">Tham số của bộ nghiên cứu (chỉ đọc)</span>
                   <div className="cell-secondary cell-mono">
-                    β = 0.1000 · Giới hạn phát thải = 3.024 kgCO₂e · Chuyến nghiên cứu: SYN_J1, SYN_J2
+                    β = 0,1 (10%) · Giới hạn phát thải ε = 3.024 kgCO₂e · Chuyến nghiên cứu: SYN_J1, SYN_J2
                   </div>
                 </div>
               </div>
@@ -855,12 +861,14 @@ export function WeeklyPlanningPanel() {
                   </>
                 ) : dataMode === 'mock' &&
                   effectiveMode === 'fixture_preview' ? (
-                  <span>Xem mẫu hình dạng kết quả F6</span>
+                  <span>Xem kết quả mẫu (không tính từ lô đã chọn)</span>
                 ) : dataMode === 'mock' &&
                   effectiveMode === 'research_base_control' ? (
                   <span>Nạp kết quả nghiên cứu BASE CONTROL (16 lô)</span>
-                ) : (
+                ) : planCreateAvailable ? (
                   <span>Kiểm tra &amp; chạy lập kế hoạch tuần</span>
+                ) : (
+                  <span>Kiểm tra dữ liệu đầu vào</span>
                 )}
               </button>
             </div>
@@ -934,12 +942,13 @@ export function WeeklyPlanningPanel() {
                     <AlertCircleIcon size={18} />
                     <div>
                       <p className="f4-warning-box__title">
-                        Tham số form hợp lệ — nhưng chưa thể tối ưu thật
+                        Dữ liệu đầu vào hợp lệ · chưa thể chạy tối ưu vận hành
                       </p>
                       <p className="f4-warning-box__desc">
-                        Cấu hình lô hàng và tham số đã đủ kiểm tra phía UI,
-                        nhưng còn thiếu các thành phần sau từ nhóm nên không thể
-                        tạo kết quả MILP:
+                        Lô hàng và tham số đã qua kiểm tra. Hệ thống chưa tạo
+                        kế hoạch và không tự sinh kết quả thay thế. Kết quả tối
+                        ưu MILP đã kiểm chứng hiện chỉ có ở mục{' '}
+                        <a href="#/planning?tab=hybrid">Nghiên cứu Hybrid</a>.
                       </p>
                     </div>
                   </div>
@@ -961,7 +970,7 @@ export function WeeklyPlanningPanel() {
 
                 <div className="f4-missing-box" role="status">
                   <strong>
-                    Dữ liệu và API còn thiếu trong repository hiện tại:
+                    Còn thiếu để chạy tối ưu vận hành:
                   </strong>
                   <ul>
                     {preflightResult.missingGroupDependencies.map((dep) => (
@@ -987,7 +996,7 @@ export function WeeklyPlanningPanel() {
                 description={
                   dataMode === 'api'
                     ? 'Chọn một kế hoạch đã lưu bên dưới để xem chi tiết. Kiểm tra cấu hình không ghi kế hoạch.'
-                    : 'Chọn lô hàng & tham số bên trái rồi bấm "Kiểm tra & chạy lập kế hoạch tuần", hoặc chuyển sang tab xem mẫu hình dạng kết quả F6.'
+                    : 'Chọn lô hàng và tham số bên trái rồi bấm "Kiểm tra dữ liệu đầu vào", hoặc chuyển sang "Mẫu trạng thái" để xem hình dạng kết quả mẫu.'
                 }
               />
             )}

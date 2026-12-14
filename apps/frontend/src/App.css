@@ -5889,3 +5889,73 @@ a.overview-attention-item:hover {
     gap: 4px;
   }
 }
+
+/* ── Topbar density & breadcrumb readability (AUD-16) ──
+   The corridor chip repeats the sidebar label; it only shows on wide screens so
+   the breadcrumb is never clipped. On phones the topbar stays one row. */
+.topbar__left {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 1599px) {
+  .topbar__corridor {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .account-menu__name {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    flex-wrap: nowrap;
+    min-height: 56px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .topbar__right {
+    flex: 0 0 auto;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .topbar-health__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .account-menu__tag,
+  .account-menu__chevron {
+    display: none;
+  }
+
+  .mode-switch__btn {
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mode-switch__btn {
+    padding: 5px 6px;
+    font-size: 0.72rem;
+  }
+}
+
+/* Disabled actions must not look clickable (AUD-14). */
+.btn--primary:disabled,
+.btn--primary[aria-disabled='true'] {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+  box-shadow: none;
+  opacity: 1;
+}

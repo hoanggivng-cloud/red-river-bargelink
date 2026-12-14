@@ -194,7 +194,8 @@ export function BargeGanttPanel({
                 </div>
 
                 <div className="f6-gantt-missing">
-                  Chưa đủ lịch chuyến để vẽ thanh Gantt.
+                  Chưa có giờ khởi hành/đến (ETD/ETA) đã xác minh nên không vẽ
+                  thanh Gantt; hệ thống không tự đặt lịch giả định.
                 </div>
               </button>
             )
@@ -204,7 +205,7 @@ export function BargeGanttPanel({
         <StateNotice
           kind="empty"
           title="Kế hoạch không sử dụng chuyến sà lan nào"
-          description="Chưa có chuyến với Barge Trip ID trong danh sách phân bổ."
+          description="Không có lô nào trong kế hoạch được phân cho một chuyến sà lan cụ thể."
         />
       )}
 

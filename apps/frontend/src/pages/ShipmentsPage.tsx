@@ -271,7 +271,7 @@ function ShipmentsWorkspace() {
         title="Quản lý lô hàng"
         subtitle="Nhập và quản lý lô hàng container 20/40 ft theo từng KCN Bắc Ninh, quy đổi TEU và import từ Excel."
         stageLabel={
-          dataMode === 'mock' ? 'Dữ liệu mô phỏng' : 'Đang kết nối dữ liệu'
+          dataMode === 'mock' ? 'Dữ liệu mô phỏng' : 'Dữ liệu Backend'
         }
         stageTone={dataMode === 'mock' ? 'warning' : 'success'}
         actions={

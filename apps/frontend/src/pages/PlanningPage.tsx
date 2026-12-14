@@ -40,7 +40,7 @@ export function PlanningPage() {
               : 'Hòa vốn'
             : dataMode === 'mock'
               ? 'Dữ liệu mô phỏng'
-              : 'Ghi kế hoạch chưa khả dụng'
+              : 'Backend · chỉ đọc'
         }
         stageTone={activeTab === 'hybrid' ? 'info' : dataMode === 'mock' ? 'warning' : 'info'}
         actions={

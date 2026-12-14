@@ -46,12 +46,14 @@ test('P0 direct routes resolve through the App shell and lazy pages', async () =
   for (const [hash, expected] of [
     ['#/overview', /Tổng quan điều phối vận tải/],
     ['#/shipments', /Quản lý lô hàng/],
-    ['#/eir', /Số hóa và đối soát EIR/],
+    ['#/eir?tab=digitize', /Số hóa và đối soát EIR/],
+    // Backend mode opens the saved-records tab by default (AUD-09).
+    ['#/eir', /Lịch sử EIR/],
     ['#/planning?tab=f4', /Đầu vào tính hòa vốn nhanh/],
     ['#/planning?tab=f5', /Cấu hình bài toán tối ưu tuần/],
     ['#/results', /Kết quả vận chuyển/],
     ['#/comparison', /So sánh phương án/],
-    ['#/what-if', /Phân tích độ nhạy/],
+    ['#/what-if', /So sánh kịch bản nghiên cứu/],
     ['#/catalog', /Danh mục và dữ liệu nguồn/],
     ['#/system-status', /Trạng thái hệ thống/],
   ]) {
@@ -59,6 +61,14 @@ test('P0 direct routes resolve through the App shell and lazy pages', async () =
     assert.match(markup, expected, hash)
     assert.doesNotMatch(markup, /class="feature-tag"|TV6-\d{2}/, hash)
   }
+})
+
+test('AUD-03: without server plan-create capability F5 offers an input check, not a run', async () => {
+  const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
+  const markup = await renderRoute(App, '#/planning?tab=f5')
+  assert.match(markup, /Kiểm tra dữ liệu đầu vào/)
+  assert.doesNotMatch(markup, /Kiểm tra &amp; chạy lập kế hoạch tuần/)
+  assert.doesNotMatch(markup, /Decimal\(|f5-input-mapper|Chờ TV1|Hỗ trợ v1/)
 })
 
 test('F1 Mock location CRUD, filtered pagination, empty, error and abort', async () => {
