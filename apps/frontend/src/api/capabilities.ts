@@ -6,6 +6,8 @@ import { apiGet } from './client'
  * implemented). Anything not explicitly `true` is treated as unavailable.
  */
 export type ServerCapabilities = {
+  researchScenarioRead?: boolean
+  researchPlanningWrite?: boolean
   catalogWrites: boolean
   planCreate: boolean
   allocationLocks: boolean
@@ -16,6 +18,8 @@ export type ServerCapabilities = {
 }
 
 export const CLOSED_CAPABILITIES: ServerCapabilities = {
+  researchScenarioRead: false,
+  researchPlanningWrite: false,
   catalogWrites: false,
   planCreate: false,
   allocationLocks: false,
@@ -29,6 +33,8 @@ export function parseServerCapabilities(raw: unknown): ServerCapabilities {
   const source = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
   const flag = (key: keyof ServerCapabilities) => source[key] === true
   return {
+    researchScenarioRead: flag('researchScenarioRead'),
+    researchPlanningWrite: flag('researchPlanningWrite'),
     catalogWrites: flag('catalogWrites'),
     planCreate: flag('planCreate'),
     allocationLocks: flag('allocationLocks'),

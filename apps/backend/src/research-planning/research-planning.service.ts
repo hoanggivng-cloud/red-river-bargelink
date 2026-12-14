@@ -3,6 +3,7 @@ import {
   admissionFingerprint,
   checkGrossAdmission,
   checkStoredAdmission,
+  CONSERVATIVE_GROSS,
   type AdmissionSnapshot,
 } from './gross-admission';
 import {
@@ -14,6 +15,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'node:crypto';
+import { isUUID } from 'class-validator';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PlansService } from '../plans/plans.service';
@@ -55,6 +57,8 @@ import {
 import {
   loadCostRegistry,
   costRegistrySettings,
+  REGISTRY_DIRECTORY,
+  REGISTRY_SHA,
 } from './research-cost-registry';
 
 const json = (value: unknown) =>
@@ -87,6 +91,10 @@ export class ResearchPlanningService {
     if (!snapshot.costAlignment || !output?.cost_comparison)
       throw new NotFoundException(
         'This plan has no experimental TLC comparison; legacy costs are preserved.',
+      );
+    if (snapshot.f5Input?.data_status !== 'synthetic')
+      throw new ConflictException(
+        'Only synthetic research comparisons are readable.',
       );
     if (
       jsonHash(snapshot.f5Input) !== snapshot.inputHash ||
@@ -197,21 +205,139 @@ export class ResearchPlanningService {
 
   async listScenarios() {
     const registry = loadCostRegistry();
+    // Source admission stays separate from the optional experimental TLC policy.
+    const sourceAdmission = loadCostRegistry({
+      directory: REGISTRY_DIRECTORY,
+      sha: REGISTRY_SHA,
+      proposed: false,
+    });
+    const source = loadResearchPackage();
     const records = await this.prisma.researchScenario.findMany({
+      where: { packageId: PACKAGE_ID },
       orderBy: { id: 'asc' },
     });
-    const allIds = records.flatMap((row) =>
-      Object.values((row.uuidBindings as unknown as Bindings).shipments),
+    const seen = new Set<string>();
+    const verified = records.map((row) => {
+      if (!source.ids.includes(row.id))
+        throw new ConflictException('Unknown imported research scenario.');
+      const files = source.readScenario(row.id);
+      if (
+        row.manifestSha256 !== MANIFEST_SHA256 ||
+        jsonHash(row.sourceSnapshot) !== jsonHash(files)
+      )
+        throw new ConflictException(
+          'Research snapshot differs from pinned source.',
+        );
+      const bindings = row.uuidBindings as unknown as Bindings;
+      for (const [kind, ids] of [
+        ['shipments', files.input.model.shipments.map((s) => s.id)],
+        ['trips', files.input.model.trips.map((t) => t.id)],
+      ] as const) {
+        const values = bindings?.[kind];
+        if (
+          !values ||
+          typeof values !== 'object' ||
+          Array.isArray(values) ||
+          Object.keys(values).length !== ids.length
+        )
+          throw new ConflictException('Invalid research UUID bindings.');
+        for (const id of ids) {
+          const uuid = values[id];
+          if (typeof uuid !== 'string' || !isUUID(uuid) || seen.has(uuid))
+            throw new ConflictException(
+              'Invalid or duplicate research UUID binding.',
+            );
+          seen.add(uuid);
+        }
+      }
+      return { row, files, bindings };
+    });
+    const allIds = verified.flatMap(({ bindings }) =>
+      Object.values(bindings.shipments),
     );
     const lots = await this.prisma.loHang.findMany({
-      where: { id: { in: allIds } },
-      include: { originNode: { select: { code: true } } },
+      where: { id: { in: allIds }, dataLabel: 'synthetic' },
+      include: {
+        originNode: { select: { code: true } },
+        destinationNode: { select: { code: true } },
+      },
     });
-    return records.map((row) => {
-      const files = row.sourceSnapshot as unknown as ResearchFiles;
-      const bindings = row.uuidBindings as unknown as Bindings;
+    const trips = await this.prisma.chuyenSaLan.findMany({
+      where: {
+        id: {
+          in: verified.flatMap(({ bindings }) => Object.values(bindings.trips)),
+        },
+        dataLabel: 'synthetic',
+      },
+      include: {
+        route: { include: { originNode: true, destinationNode: true } },
+      },
+    });
+    return verified.map(({ row, files, bindings }) => {
+      const sourceName = `${PACKAGE_ID}/${row.id}; SYNTHETIC; NOT_VERIFIED_RESEARCH_ONLY`;
+      const selectedLots = files.input.model.shipments.map((s) => {
+        const lot = lots.find((l) => l.id === bindings.shipments[s.id]);
+        if (
+          !lot ||
+          lot.dataLabel !== 'synthetic' ||
+          lot.sourceName !== sourceName ||
+          lot.referenceCode !== s.id ||
+          lot.originNode.code !== s.park ||
+          lot.destinationNode.code !== 'PORT001_GATE' ||
+          lot.containers20ft !== s.n20 ||
+          lot.containers40ft !== s.n40 ||
+          lot.readyAt.getTime() !== Date.parse(s.ready_at) ||
+          lot.cutoffAt.getTime() !== Date.parse(s.cutoff_at)
+        )
+          throw new ConflictException(
+            'An imported research lot is missing or changed.',
+          );
+        return lot;
+      });
+      if (
+        files.input.model.trips.some((t) => {
+          const trip = trips.find((r) => r.id === bindings.trips[t.id]);
+          return (
+            !trip ||
+            trip.dataLabel !== 'synthetic' ||
+            trip.sourceName !== sourceName ||
+            trip.code !== t.id ||
+            trip.capacityTeu !== t.capacity_teu ||
+            trip.fullCharter !== t.chartered ||
+            trip.season !== files.scenario.season ||
+            trip.departsAt.getTime() !== Date.parse(t.departure_at) ||
+            trip.arrivesAt.getTime() !== Date.parse(t.arrival_at) ||
+            trip.route.dataLabel !== 'synthetic' ||
+            trip.route.code !== 'HYBRID_RESEARCH_ICD001_PORT001_BERTH' ||
+            trip.route.originNode.code !== 'ICD001_BERTH' ||
+            trip.route.destinationNode.code !== 'PORT001_BERTH'
+          );
+        })
+      )
+        throw new ConflictException(
+          'An imported research trip is missing or changed.',
+        );
+      const rejected = sourceAdmission.rejected.find((s) => s.id === row.id);
+      const admitted = sourceAdmission.scenarios.find((s) => s.id === row.id);
+      if (!rejected && admitted?.sourceInputHash !== jsonHash(files.input))
+        throw new ConflictException(
+          'Source admission metadata is unavailable.',
+        );
       return {
         id: row.id,
+        demandTier: files.scenario.demand_level,
+        seed: files.scenario.random_seed,
+        admission: rejected
+          ? {
+              status: 'REJECTED' as const,
+              reason: rejected.reason,
+              policyVersion: CONSERVATIVE_GROSS,
+            }
+          : {
+              status: 'ADMITTED' as const,
+              reason: null,
+              policyVersion: CONSERVATIVE_GROSS,
+            },
         tlc: {
           available:
             registry.scenarios.some(
@@ -243,17 +369,15 @@ export class ResearchPlanningService {
           capacityTeu: t.capacity_teu,
           fullCharter: t.chartered,
         })),
-        shipments: lots
-          .filter((s) => Object.values(bindings.shipments).includes(s.id))
-          .map((s) => ({
-            id: s.id,
-            referenceCode: s.referenceCode,
-            origin: s.originNode.code,
-            containers20ft: s.containers20ft,
-            containers40ft: s.containers40ft,
-            readyAt: s.readyAt.toISOString(),
-            cutoffAt: s.cutoffAt.toISOString(),
-          })),
+        shipments: selectedLots.map((s) => ({
+          id: s.id,
+          referenceCode: s.referenceCode,
+          origin: s.originNode.code,
+          containers20ft: s.containers20ft,
+          containers40ft: s.containers40ft,
+          readyAt: s.readyAt.toISOString(),
+          cutoffAt: s.cutoffAt.toISOString(),
+        })),
       };
     });
   }

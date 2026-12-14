@@ -2,8 +2,11 @@ import { Controller, Get } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { catalogWritesEnabled } from '../common/catalog-write.guard';
+import { researchAccessEnabled } from '../research-planning/research-access.guard';
 
 export interface ServerCapabilities {
+  researchScenarioRead: boolean;
+  researchPlanningWrite: boolean;
   /** No user authentication exists yet (F14); capabilities are server flags only. */
   authentication: 'none';
   /** POST/PATCH/DELETE on locations, routes, tariffs, shipments and non-dryRun Excel import. */
@@ -40,6 +43,8 @@ export class CapabilitiesController {
   get(): ServerCapabilities {
     const devOrTest = DEV_OR_TEST.has(this.config.get<string>('NODE_ENV', ''));
     return {
+      researchScenarioRead: researchAccessEnabled(this.config),
+      researchPlanningWrite: researchAccessEnabled(this.config, true),
       authentication: 'none',
       catalogWrites: catalogWritesEnabled(this.config),
       importValidation: true,

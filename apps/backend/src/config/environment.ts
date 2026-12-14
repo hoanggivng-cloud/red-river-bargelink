@@ -20,12 +20,16 @@ export function validateEnvironment(env: Record<string, unknown>) {
     'RESEARCH_PLANNING_ENABLED',
     false,
   );
+  const researchScenarioReadEnabled = booleanSetting(
+    'RESEARCH_SCENARIO_READ_ENABLED',
+    false,
+  );
   if (
-    researchPlanningEnabled &&
+    (researchPlanningEnabled || researchScenarioReadEnabled) &&
     !['development', 'test'].includes(String(env.NODE_ENV))
   )
     throw new Error(
-      'RESEARCH_PLANNING_ENABLED is allowed only in development or test.',
+      'Research scenario reads and planning are allowed only in development or test.',
     );
   const integerSetting = (
     key: string,
