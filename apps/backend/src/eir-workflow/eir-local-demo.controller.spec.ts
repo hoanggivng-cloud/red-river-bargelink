@@ -23,6 +23,37 @@ import { EirLocalDemoService } from './eir-local-demo.service';
 import { EirWorkflowService } from './eir-workflow.service';
 import { createHash } from 'node:crypto';
 
+function payload(response: request.Response): {
+  document: { id: string; status: string };
+  snapshot: {
+    latestAttemptNumber: number;
+    snapshotHash: string;
+    reviewRevision: number;
+  };
+  audit: unknown[];
+  data: unknown[];
+} {
+  return response.body as ReturnType<typeof payload>;
+}
+function browserRequest(server: Parameters<typeof request>[0]) {
+  return {
+    get: (url: string) =>
+      request(server).get(url).set('Origin', 'http://127.0.0.1:5173'),
+    post: (url: string) =>
+      request(server).post(url).set('Origin', 'http://127.0.0.1:5173'),
+  };
+}
+function tokens(snapshot: {
+  latestAttemptNumber: number;
+  snapshotHash: string;
+  reviewRevision: number;
+}) {
+  return {
+    sourceAttemptNumber: snapshot.latestAttemptNumber,
+    expectedSnapshotHash: snapshot.snapshotHash,
+    expectedRevision: snapshot.reviewRevision,
+  };
+}
 describe('EirLocalDemoController full local-store lifecycle', () => {
   let app: INestApplication | undefined;
   let tempDir: string;
@@ -101,7 +132,7 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
   };
 
   async function start(enabled: boolean) {
-    const storePath = join(tempDir, 'eir-store.json');
+    const storePath = join(tempDir, 'eir-local-demo', 'eir-store.json');
     const module = await Test.createTestingModule({
       imports: [
         ConfigModule.forRoot({
@@ -111,6 +142,7 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
             validateEnvironment({
               ...env,
               NODE_ENV: 'test',
+              FRONTEND_ORIGIN: 'http://127.0.0.1:5173',
               EIR_LOCAL_DEMO_ENABLED: String(enabled),
               EIR_LOCAL_STORE_PATH: storePath,
             }),
@@ -151,13 +183,17 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
 
   it('returns 404 when EIR_LOCAL_DEMO_ENABLED is false', async () => {
     const server = await start(false);
-    await request(server).get('/api/v1/eirs/local-demo/status').expect(404);
-    await request(server).get('/api/v1/eirs/local-demo/documents').expect(404);
+    await browserRequest(server)
+      .get('/api/v1/eirs/local-demo/status')
+      .expect(404);
+    await browserRequest(server)
+      .get('/api/v1/eirs/local-demo/documents')
+      .expect(404);
   });
 
   it('runs upload -> preview -> validate -> confirm -> travel-times end-to-end on local store', async () => {
     const server = await start(true);
-    const statusRes = await request(server)
+    const statusRes = await browserRequest(server)
       .get('/api/v1/eirs/local-demo/status')
       .expect(200);
     expect(statusRes.body).toMatchObject({
@@ -165,7 +201,7 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
       storageMode: 'local_file',
     });
 
-    const uploadRes = await request(server)
+    const uploadRes = await browserRequest(server)
       .post('/api/v1/eirs/local-demo/documents')
       .field('dataLabel', 'synthetic')
       .attach('file', pdfBytes, {
@@ -180,12 +216,12 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
       document: { status: 'pending', dataLabel: 'synthetic' },
     });
 
-    const fileRes = await request(server)
+    const fileRes = await browserRequest(server)
       .get(`/api/v1/eirs/local-demo/documents/${docId}/file`)
       .expect(200);
     expect(Buffer.from(fileRes.body as Uint8Array).equals(pdfBytes)).toBe(true);
 
-    const valRes = await request(server)
+    const valRes = await browserRequest(server)
       .post(`/api/v1/eirs/local-demo/documents/${docId}/validate`)
       .send({
         pageNumber: 1,
@@ -198,9 +234,10 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
         .can_confirm,
     ).toBe(true);
 
-    const confirmRes = await request(server)
+    const confirmRes = await browserRequest(server)
       .post(`/api/v1/eirs/local-demo/documents/${docId}/confirm`)
       .send({
+        ...tokens(payload(uploadRes).snapshot),
         pages: [
           {
             pageNumber: 1,
@@ -214,7 +251,7 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
       document: { id: docId, status: 'confirmed' },
     });
 
-    const travelRes = await request(server)
+    const travelRes = await browserRequest(server)
       .get('/api/v1/eirs/local-demo/travel-times')
       .expect(200);
     expect(travelTimes.compute).toHaveBeenCalledTimes(1);
@@ -222,5 +259,176 @@ describe('EirLocalDemoController full local-store lifecycle', () => {
       (travelRes.body as { request: { records: Array<{ status: string }> } })
         .request.records[0]?.status,
     ).toBe('confirmed');
+  });
+  async function uploadTest(server: Parameters<typeof request>[0]) {
+    return browserRequest(server)
+      .post('/api/v1/eirs/local-demo/documents')
+      .field('dataLabel', 'synthetic')
+      .attach('file', pdfBytes, {
+        filename: 'synthetic.pdf',
+        contentType: 'application/pdf',
+      })
+      .expect(201);
+  }
+  const pages = [
+    {
+      pageNumber: 1,
+      editedFields: { container_number: 'IBDU1756438' },
+      eventTimeConfirmed: true,
+    },
+  ];
+  it('requires complete snapshot for both review actions', async () => {
+    const server = await start(true),
+      up = await uploadTest(server),
+      base = `/api/v1/eirs/local-demo/documents/${payload(up).document.id}`;
+    for (const action of ['confirm', 'reject'])
+      for (const key of [
+        'sourceAttemptNumber',
+        'expectedRevision',
+        'expectedSnapshotHash',
+      ]) {
+        const requestBody: Record<string, unknown> = {
+          ...tokens(payload(up).snapshot),
+          pages,
+          reason: 'test',
+        };
+        delete requestBody[key];
+        await browserRequest(server)
+          .post(`${base}/${action}`)
+          .send(requestBody)
+          .expect(400);
+      }
+    const read = await browserRequest(server).get(base).expect(200);
+    expect(payload(read).audit).toEqual([]);
+  });
+  it('rejects stale attempt, stale revision and modified hash without terminal changes', async () => {
+    const server = await start(true),
+      up = await uploadTest(server),
+      base = `/api/v1/eirs/local-demo/documents/${payload(up).document.id}`;
+    for (const action of ['confirm', 'reject'])
+      for (const patch of [
+        { sourceAttemptNumber: 2 },
+        { expectedRevision: 1 },
+        { expectedSnapshotHash: 'f'.repeat(64) },
+      ]) {
+        await browserRequest(server)
+          .post(`${base}/${action}`)
+          .send({
+            ...tokens(payload(up).snapshot),
+            ...patch,
+            pages,
+            reason: 'test',
+          })
+          .expect(409);
+      }
+    const read = await browserRequest(server).get(base).expect(200);
+    expect(payload(read).audit).toEqual([]);
+    expect(payload(read).document.status).toBe('pending');
+  });
+  it('persists confirm/reject audit, ignores forged actor and returns 409 for duplicates', async () => {
+    const server = await start(true);
+    for (const action of ['confirm', 'reject']) {
+      const up = await uploadTest(server),
+        base = `/api/v1/eirs/local-demo/documents/${payload(up).document.id}`,
+        body = {
+          ...tokens(payload(up).snapshot),
+          pages,
+          reason: 'synthetic rejection',
+          actorId: 'forged',
+          actorVerification: 'verified',
+          actorSource: 'session',
+        };
+      const result = await browserRequest(server)
+        .post(`${base}/${action}`)
+        .send(body)
+        .expect(200);
+      expect(payload(result).audit).toHaveLength(1);
+      expect(payload(result).audit[0]).toMatchObject({
+        eventType: action === 'confirm' ? 'confirmed' : 'rejected',
+        actorVerification: 'unverified',
+        actorSource: 'local_demo',
+        revision: 1,
+        sourceAttemptNumber: 1,
+      });
+      await browserRequest(server)
+        .post(`${base}/${action}`)
+        .send(body)
+        .expect(409);
+      const read = await browserRequest(server).get(base).expect(200);
+      expect(payload(read).audit).toHaveLength(1);
+    }
+  });
+  it('serializes same-document HTTP confirm/reject and retains different-document reviews', async () => {
+    const server = await start(true),
+      up = await uploadTest(server),
+      base = `/api/v1/eirs/local-demo/documents/${payload(up).document.id}`;
+    const results = await Promise.all(
+      ['confirm', 'reject'].map((action) =>
+        browserRequest(server)
+          .post(`${base}/${action}`)
+          .send({ ...tokens(payload(up).snapshot), pages, reason: 'race' }),
+      ),
+    );
+    expect(results.map((x) => x.status).sort()).toEqual([200, 409]);
+    const docs = await Promise.all([uploadTest(server), uploadTest(server)]);
+    const reviews = await Promise.all(
+      docs.map((d) =>
+        browserRequest(server)
+          .post(
+            `/api/v1/eirs/local-demo/documents/${payload(d).document.id}/reject`,
+          )
+          .send({ ...tokens(payload(d).snapshot), reason: 'different doc' }),
+      ),
+    );
+    expect(reviews.map((x) => x.status)).toEqual([200, 200]);
+    for (const d of docs) {
+      const read = await browserRequest(server)
+        .get(`/api/v1/eirs/local-demo/documents/${payload(d).document.id}`)
+        .expect(200);
+      expect(payload(read).audit).toHaveLength(1);
+    }
+  });
+  it('rejects forged provenance, absent or foreign Origin before writing', async () => {
+    const server = await start(true);
+    for (const label of ['real', 'estimated', 'VERIFIED'])
+      await browserRequest(server)
+        .post('/api/v1/eirs/local-demo/documents')
+        .field('dataLabel', label)
+        .attach('file', pdfBytes, {
+          filename: 'test.pdf',
+          contentType: 'application/pdf',
+        })
+        .expect(400);
+    await request(server)
+      .post('/api/v1/eirs/local-demo/seed-travel-pair')
+      .expect(403);
+    await request(server)
+      .post('/api/v1/eirs/local-demo/seed-travel-pair')
+      .set('Origin', 'https://evil.example')
+      .expect(403);
+    expect(uploads.extract).not.toHaveBeenCalled();
+  });
+  it('does not create false audit on failed OCR and recovers on next request', async () => {
+    const server = await start(true);
+    uploads.extract.mockRejectedValueOnce(new Error('synthetic OCR failure'));
+    await browserRequest(server)
+      .post('/api/v1/eirs/local-demo/documents')
+      .attach('file', pdfBytes, {
+        filename: 'test.pdf',
+        contentType: 'application/pdf',
+      })
+      .expect(500);
+    const list = await browserRequest(server)
+      .get('/api/v1/eirs/local-demo/documents')
+      .expect(200);
+    expect(payload(list).data).toEqual([]);
+    const up = await uploadTest(server);
+    expect(payload(up).audit).toEqual([]);
+    await browserRequest(server)
+      .post(
+        '/api/v1/eirs/local-demo/documents/00000000-0000-4000-8000-000000000001/reject',
+      )
+      .send({ ...tokens(payload(up).snapshot), reason: 'absent' })
+      .expect(404);
   });
 });

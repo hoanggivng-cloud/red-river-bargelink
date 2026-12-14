@@ -86,16 +86,18 @@ describe('validateEnvironment planning worker gates', () => {
     expect(() =>
       validateEnvironment({
         NODE_ENV: 'production',
-        EIR_LOCAL_STORE_PATH: '.cache/eir-store.json',
+        EIR_LOCAL_STORE_PATH: '/private/tmp/eir-local-demo/store.json',
       }),
     ).toThrow(/development or test/);
     const enabled = validateEnvironment({
       NODE_ENV: 'development',
       EIR_LOCAL_DEMO_ENABLED: true,
-      EIR_LOCAL_STORE_PATH: '.cache/eir-store.json',
+      EIR_LOCAL_STORE_PATH: '/private/tmp/eir-local-demo/store.json',
     });
     expect(enabled.EIR_LOCAL_DEMO_ENABLED).toBe(true);
-    expect(enabled.EIR_LOCAL_STORE_PATH).toBe('.cache/eir-store.json');
+    expect(enabled.EIR_LOCAL_STORE_PATH).toBe(
+      '/private/tmp/eir-local-demo/store.json',
+    );
   });
 
   it('uses a separate provisional OCR extraction timeout and validates its bounds', () => {

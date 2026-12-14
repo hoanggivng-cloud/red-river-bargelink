@@ -5,6 +5,7 @@ import {
   Controller,
   ExecutionContext,
   Get,
+  ForbiddenException,
   Header,
   HttpCode,
   HttpStatus,
@@ -33,7 +34,6 @@ import { EirLocalDemoService } from './eir-local-demo.service';
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const DATA_LABELS = new Set<string>(Object.values(DataLabel));
 
 function isLoopback(address: string | undefined): boolean {
   return (
@@ -49,6 +49,27 @@ function assertUuid(value: string): void {
       code: 'EIR_WORKFLOW_REQUEST_INVALID',
       message: 'The EIR document reference is invalid.',
     });
+}
+
+function reviewSnapshot(body: Record<string, unknown>) {
+  if (
+    !Number.isSafeInteger(body?.sourceAttemptNumber) ||
+    Number(body.sourceAttemptNumber) < 1 ||
+    !Number.isSafeInteger(body?.expectedRevision) ||
+    Number(body.expectedRevision) < 0 ||
+    typeof body?.expectedSnapshotHash !== 'string' ||
+    !/^[0-9a-f]{64}$/.test(body.expectedSnapshotHash)
+  )
+    throw new BadRequestException({
+      code: 'EIR_REVIEW_SNAPSHOT_REQUIRED',
+      message:
+        'sourceAttemptNumber, expectedRevision and expectedSnapshotHash are required.',
+    });
+  return {
+    sourceAttemptNumber: body.sourceAttemptNumber as number,
+    expectedRevision: body.expectedRevision as number,
+    expectedSnapshotHash: body.expectedSnapshotHash,
+  };
 }
 
 @Injectable()
@@ -71,6 +92,27 @@ export class EirLocalDemoGuard implements CanActivate {
     }
 
     if (request.method !== 'GET') {
+      const origin = request.headers.origin;
+      const expected = this.config.get<string>('FRONTEND_ORIGIN', '');
+      const expectedUrl = expected ? new URL(expected) : null;
+      if (
+        !expectedUrl ||
+        !['127.0.0.1', 'localhost', '[::1]'].includes(expectedUrl.hostname) ||
+        expectedUrl.origin !== expected
+      )
+        throw new ForbiddenException(
+          'Local demo requires a loopback frontend origin.',
+        );
+      if (
+        !origin ||
+        origin !== expected ||
+        request.headers['sec-fetch-site'] === 'cross-site'
+      )
+        throw new ForbiddenException({
+          code: 'EIR_ORIGIN_DENIED',
+          message:
+            'Only the configured local demo browser origin may mutate EIR.',
+        });
       if (!this.admission.acquire()) {
         throw new ServiceUnavailableException({
           code: 'EIR_WORKFLOW_BUSY',
@@ -179,10 +221,10 @@ export class EirLocalDemoController {
       });
     const rawLabel =
       typeof body?.dataLabel === 'string' ? body.dataLabel : 'synthetic';
-    if (!DATA_LABELS.has(rawLabel))
+    if (rawLabel !== DataLabel.synthetic)
       throw new BadRequestException({
         code: 'EIR_DATA_LABEL_INVALID',
-        message: 'dataLabel must be real, estimated, or synthetic.',
+        message: 'Local demo accepts synthetic data only.',
       });
     const shipmentId =
       typeof body?.shipmentId === 'string' && body.shipmentId.trim().length > 0
@@ -195,7 +237,7 @@ export class EirLocalDemoController {
       });
     return this.demo.uploadAndRead({
       file,
-      dataLabel: rawLabel as DataLabel,
+      dataLabel: rawLabel,
       ...(shipmentId ? { shipmentId } : {}),
     });
   }
@@ -211,15 +253,12 @@ export class EirLocalDemoController {
       });
     const rawLabel =
       typeof body?.dataLabel === 'string' ? body.dataLabel : 'synthetic';
-    if (!DATA_LABELS.has(rawLabel))
+    if (rawLabel !== DataLabel.synthetic)
       throw new BadRequestException({
         code: 'EIR_DATA_LABEL_INVALID',
-        message: 'dataLabel must be real, estimated, or synthetic.',
+        message: 'Local demo accepts synthetic data only.',
       });
-    return this.demo.loadFixtureAndRead(
-      body.scenario.trim(),
-      rawLabel as DataLabel,
-    );
+    return this.demo.loadFixtureAndRead(body.scenario.trim(), rawLabel);
   }
 
   @Post('documents/:documentId/validate')
@@ -275,15 +314,7 @@ export class EirLocalDemoController {
     return this.demo.confirmAndRead({
       documentId,
       pages: body.pages as EirPageCandidateInput[],
-      ...(typeof body.expectedAttemptNumber === 'number'
-        ? { expectedAttemptNumber: body.expectedAttemptNumber }
-        : {}),
-      ...(typeof body.expectedSnapshotHash === 'string'
-        ? { expectedSnapshotHash: body.expectedSnapshotHash }
-        : {}),
-      ...(typeof body.expectedRevision === 'number'
-        ? { expectedRevision: body.expectedRevision }
-        : {}),
+      ...reviewSnapshot(body),
     });
   }
 
@@ -303,15 +334,7 @@ export class EirLocalDemoController {
     return this.demo.rejectAndRead({
       documentId,
       reason: body.reason,
-      ...(typeof body.expectedAttemptNumber === 'number'
-        ? { expectedAttemptNumber: body.expectedAttemptNumber }
-        : {}),
-      ...(typeof body.expectedSnapshotHash === 'string'
-        ? { expectedSnapshotHash: body.expectedSnapshotHash }
-        : {}),
-      ...(typeof body.expectedRevision === 'number'
-        ? { expectedRevision: body.expectedRevision }
-        : {}),
+      ...reviewSnapshot(body),
     });
   }
 

@@ -1,3 +1,4 @@
+import { validateLocalStorePath } from '../eir-persistence/eir-local-file-store';
 export function validateEnvironment(env: Record<string, unknown>) {
   const result = { ...env };
   const booleanSetting = (key: string, fallback: boolean): boolean => {
@@ -122,6 +123,12 @@ export function validateEnvironment(env: Record<string, unknown>) {
     throw new Error(
       'EIR_LOCAL_STORE_PATH is allowed only in development or test.',
     );
+  if (eirLocalDemoEnabled && !eirLocalStorePath.trim())
+    throw new Error(
+      'EIR_LOCAL_STORE_PATH is required when EIR_LOCAL_DEMO_ENABLED=true.',
+    );
+  if (eirLocalStorePath.trim())
+    validateLocalStorePath(eirLocalStorePath.trim());
   result.EIR_LOCAL_STORE_PATH = eirLocalStorePath.trim();
   if (eirUploadEnabled) {
     if (env.NODE_ENV !== 'development' && env.NODE_ENV !== 'test')

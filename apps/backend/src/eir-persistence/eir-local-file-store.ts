@@ -1,12 +1,20 @@
+import { validateOcrExtractResponse } from '../integrations/ocr-extraction.client';
 import { randomUUID } from 'node:crypto';
 import {
   existsSync,
   mkdirSync,
   readFileSync,
   renameSync,
+  lstatSync,
+  realpathSync,
+  unlinkSync,
+  rmdirSync,
+  openSync,
+  closeSync,
+  fsyncSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, parse, resolve } from 'node:path';
 import type {
   BanGhiEir,
   DataLabel,
@@ -129,16 +137,103 @@ function hydrateAudit(raw: StoredAuditJson): EirReviewAudit {
   };
 }
 
+/** Local development storage only. Parent must be a dedicated directory. */
+export function validateLocalStorePath(storePath: string): string {
+  if (
+    !isAbsolute(storePath) ||
+    basename(dirname(storePath)) !== 'eir-local-demo' ||
+    !storePath.endsWith('.json')
+  )
+    throw new Error(
+      'EIR_LOCAL_STORE_PATH must be an absolute .json path in a dedicated eir-local-demo directory.',
+    );
+  const file = resolve(storePath);
+  let part = parse(file).root;
+  for (const name of file.slice(part.length).split(/[/\\]+/)) {
+    part = join(part, name);
+    let info: ReturnType<typeof lstatSync>;
+    try {
+      info = lstatSync(part);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') continue;
+      throw error;
+    }
+    const systemAlias =
+      process.platform === 'darwin' &&
+      ((part === '/tmp' && realpathSync(part) === '/private/tmp') ||
+        (part === '/var' && realpathSync(part) === '/private/var'));
+    if (info.isSymbolicLink() && !systemAlias)
+      throw new Error('EIR local store symlinks are forbidden.');
+    if (part === file && (!info.isFile() || info.nlink !== 1))
+      throw new Error('EIR local store must be a regular, unshared file.');
+  }
+  if (
+    existsSync(dirname(file)) &&
+    (lstatSync(dirname(file)).mode & 0o022) !== 0 &&
+    process.platform !== 'win32'
+  )
+    throw new Error(
+      'EIR local store directory must not be writable by other users.',
+    );
+  return file;
+}
+
 export class EirLocalFileStore {
   private readonly filePath: string;
   private readonly previewsDir: string;
 
+  private readonly lockPath: string;
+  private readonly owner = `${process.pid}:${randomUUID()}`;
+  private closed = false;
+  private readonly exitHandler = () => this.close();
+
   constructor(storePath: string) {
-    this.filePath = resolve(process.cwd(), storePath);
+    this.filePath = validateLocalStorePath(storePath);
+    mkdirSync(dirname(this.filePath), { recursive: true, mode: 0o700 });
+    validateLocalStorePath(this.filePath);
     this.previewsDir = join(dirname(this.filePath), 'eir-previews');
+    this.lockPath = `${this.filePath}.lock`;
+    // mkdir is exclusive across processes. Never guess whether an existing lock is stale.
+    mkdirSync(this.lockPath, { mode: 0o700 });
+    try {
+      writeFileSync(join(this.lockPath, 'owner'), this.owner, {
+        flag: 'wx',
+        mode: 0o600,
+      });
+      this.load();
+      process.once('exit', this.exitHandler);
+    } catch (error) {
+      this.close();
+      throw error;
+    }
+  }
+
+  close(): void {
+    if (this.closed) return;
+    this.closed = true;
+    process.off('exit', this.exitHandler);
+    // Release only our own lock. SIGKILL leaves it locked for manual recovery.
+    try {
+      if (readFileSync(join(this.lockPath, 'owner'), 'utf8') === this.owner) {
+        unlinkSync(join(this.lockPath, 'owner'));
+        rmdirSync(this.lockPath);
+      }
+    } catch {
+      /* Remain fail-closed if release cannot be completed. */
+    }
+  }
+
+  private assertOwner(): void {
+    if (
+      this.closed ||
+      readFileSync(join(this.lockPath, 'owner'), 'utf8') !== this.owner
+    )
+      throw new Error('EIR local store ownership is unavailable.');
+    validateLocalStorePath(this.filePath);
   }
 
   private load(): StoreFileShape {
+    this.assertOwner();
     if (!existsSync(this.filePath)) {
       return {
         schema: 'bargelink.eir-local-store.v1',
@@ -149,24 +244,198 @@ export class EirLocalFileStore {
     }
     const text = readFileSync(this.filePath, 'utf8');
     const parsed = JSON.parse(text) as Partial<StoreFileShape>;
-    return {
-      schema: 'bargelink.eir-local-store.v1',
-      documents: Array.isArray(parsed.documents) ? parsed.documents : [],
-      attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
-      audits: Array.isArray(parsed.audits) ? parsed.audits : [],
+    this.validateState(parsed);
+    return parsed as StoreFileShape;
+  }
+
+  private validateState(state: Partial<StoreFileShape>): void {
+    const fail = () => {
+      throw new Error('EIR local store is corrupt; refusing to overwrite it.');
     };
+    if (
+      !state ||
+      state.schema !== 'bargelink.eir-local-store.v1' ||
+      !Array.isArray(state.documents) ||
+      !Array.isArray(state.attempts) ||
+      !Array.isArray(state.audits)
+    )
+      return fail();
+    const uuid = (v: unknown) =>
+      typeof v === 'string' &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+        v,
+      );
+    const date = (v: unknown) =>
+      typeof v === 'string' && Number.isFinite(Date.parse(v));
+    const positive = (v: number) => Number.isSafeInteger(v) && v > 0;
+    const docs = new Map<string, StoredDocumentJson>();
+    const attemptKeys = new Set<string>();
+    const ids = new Set<string>();
+    for (const d of state.documents) {
+      if (
+        !d ||
+        !uuid(d.id) ||
+        docs.has(d.id) ||
+        d.dataLabel !== 'synthetic' ||
+        !['pending', 'confirmed', 'rejected'].includes(d.status) ||
+        !date(d.uploadedAt) ||
+        !/^[0-9a-f]{64}$/.test(d.sha256) ||
+        !/^\d+$/.test(d.fileSizeBytes) ||
+        !['application/pdf', 'image/png', 'image/jpeg'].includes(d.mimeType) ||
+        (d.shipmentId !== null && !uuid(d.shipmentId)) ||
+        d.storageKey !== null ||
+        (d.originalFilename !== null &&
+          typeof d.originalFilename !== 'string') ||
+        (d.status === 'confirmed'
+          ? !date(d.confirmedAt) || !d.confirmedFields
+          : d.confirmedAt !== null || d.confirmedFields !== null)
+      )
+        return fail();
+      docs.set(d.id, d);
+    }
+    for (const a of state.attempts) {
+      const d = a && docs.get(a.eirId);
+      const key = `${a?.eirId}:${a?.attemptNumber}`;
+      if (
+        !d ||
+        !uuid(a.id) ||
+        ids.has(a.id) ||
+        !positive(a.attemptNumber) ||
+        attemptKeys.has(key) ||
+        !date(a.createdAt)
+      )
+        return fail();
+      const envelope = a.extractedFields as unknown as EirAttemptEnvelopeV1;
+      if (
+        !envelope ||
+        envelope.schema !== 'tv5.eir-extraction-attempt.v1' ||
+        envelope.documentId !== d.id ||
+        envelope.attemptNumber !== a.attemptNumber ||
+        envelope.contentSha256 !== d.sha256 ||
+        !envelope.ocrResponse ||
+        envelope.ocrResponse.content_sha256 !== d.sha256 ||
+        !Array.isArray(envelope.ocrResponse.records)
+      )
+        return fail();
+      try {
+        validateOcrExtractResponse(
+          envelope.ocrResponse,
+          envelope.ocrResponse.file_id,
+          d.sha256,
+        );
+      } catch {
+        return fail();
+      }
+      ids.add(a.id);
+      attemptKeys.add(key);
+    }
+    const auditDocs = new Set<string>();
+    for (const a of state.audits) {
+      const d = a && docs.get(a.eirId);
+      if (
+        !d ||
+        !uuid(a.id) ||
+        ids.has(a.id) ||
+        auditDocs.has(a.eirId) ||
+        a.revision !== 1 ||
+        !positive(a.sourceAttemptNumber) ||
+        !attemptKeys.has(`${a.eirId}:${a.sourceAttemptNumber}`) ||
+        !['confirmed', 'rejected'].includes(a.eventType) ||
+        a.resultingStatus !== a.eventType ||
+        d.status !== a.eventType ||
+        !date(a.occurredAt) ||
+        a.actorId !== null ||
+        a.actorVerification !== 'unverified' ||
+        a.actorSource !== 'local_demo' ||
+        (a.eventType === 'rejected'
+          ? typeof a.reason !== 'string' ||
+            !a.reason.trim() ||
+            [...a.reason].length > 500
+          : a.reason !== null)
+      )
+        return fail();
+      const source = state.attempts.find(
+        (attempt) =>
+          attempt.eirId === a.eirId &&
+          attempt.attemptNumber === a.sourceAttemptNumber,
+      )!;
+      const sourceHash = eirSnapshotHash({
+        documentId: d.id,
+        contentSha256: d.sha256,
+        attemptNumber: a.sourceAttemptNumber,
+        ocrResponse: ocrResponseFromEnvelope(source.extractedFields),
+      });
+      if (
+        !a.safeContext ||
+        typeof a.safeContext !== 'object' ||
+        Array.isArray(a.safeContext)
+      )
+        return fail();
+      if (a.eventType === 'confirmed') {
+        const confirmed = d.confirmedFields as unknown as {
+          schema: string;
+          documentId: string;
+          sourceAttemptNumber: number;
+          sourceSnapshotHash: string;
+          pages: unknown[];
+        };
+        if (
+          confirmed.schema !== 'tv5.eir-confirmed-data.v1' ||
+          confirmed.documentId !== d.id ||
+          confirmed.sourceAttemptNumber !== a.sourceAttemptNumber ||
+          confirmed.sourceSnapshotHash !== sourceHash ||
+          !Array.isArray(confirmed.pages)
+        )
+          return fail();
+      }
+      ids.add(a.id);
+      auditDocs.add(a.eirId);
+    }
+    for (const d of docs.values()) {
+      const attempts = state.attempts
+        .filter((a) => a.eirId === d.id)
+        .sort((a, b) => a.attemptNumber - b.attemptNumber);
+      if (attempts.some((a, i) => a.attemptNumber !== i + 1)) return fail();
+      const audit = state.audits.find((a) => a.eirId === d.id);
+      if (audit && audit.sourceAttemptNumber !== attempts.length) return fail();
+      if (
+        !attemptKeys.has(`${d.id}:1`) ||
+        (d.status === 'pending') === auditDocs.has(d.id)
+      )
+        return fail();
+    }
   }
 
   private save(state: StoreFileShape): void {
-    mkdirSync(dirname(this.filePath), { recursive: true });
-    const tempPath = `${this.filePath}.${process.pid}.${Date.now()}.tmp`;
-    writeFileSync(tempPath, JSON.stringify(state, null, 2), 'utf8');
-    renameSync(tempPath, this.filePath);
+    this.assertOwner();
+    this.validateState(state);
+    const tempPath = `${this.filePath}.${randomUUID()}.tmp`;
+    let fd: number | undefined;
+    try {
+      fd = openSync(tempPath, 'wx', 0o600);
+      writeFileSync(fd, JSON.stringify(state, null, 2), 'utf8');
+      fsyncSync(fd);
+      closeSync(fd);
+      fd = undefined;
+      renameSync(tempPath, this.filePath);
+    } finally {
+      if (fd !== undefined) closeSync(fd);
+      if (existsSync(tempPath)) unlinkSync(tempPath);
+    }
   }
 
   savePreview(documentId: string, buffer: Buffer): void {
-    mkdirSync(this.previewsDir, { recursive: true });
-    writeFileSync(join(this.previewsDir, `${documentId}.bin`), buffer);
+    this.assertOwner();
+    if (
+      existsSync(this.previewsDir) &&
+      lstatSync(this.previewsDir).isSymbolicLink()
+    )
+      throw new Error('EIR preview symlink forbidden.');
+    mkdirSync(this.previewsDir, { recursive: true, mode: 0o700 });
+    writeFileSync(join(this.previewsDir, `${documentId}.bin`), buffer, {
+      flag: 'wx',
+      mode: 0o600,
+    });
   }
 
   readPreview(
@@ -176,7 +445,18 @@ export class EirLocalFileStore {
     const doc = state.documents.find((item) => item.id === documentId);
     if (!doc) return null;
     const binPath = join(this.previewsDir, `${documentId}.bin`);
+    if (
+      existsSync(this.previewsDir) &&
+      lstatSync(this.previewsDir).isSymbolicLink()
+    )
+      throw new Error('EIR preview symlink forbidden.');
     if (!existsSync(binPath)) return null;
+    if (
+      !lstatSync(binPath).isFile() ||
+      lstatSync(binPath).isSymbolicLink() ||
+      lstatSync(binPath).nlink !== 1
+    )
+      throw new Error('EIR preview must be an unshared regular file.');
     return {
       buffer: readFileSync(binPath),
       mimeType: doc.mimeType,

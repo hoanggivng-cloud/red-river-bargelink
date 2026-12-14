@@ -42,11 +42,25 @@ export class EirPersistenceRepository {
     @Optional() private readonly config?: ConfigService,
   ) {}
 
+  onModuleInit(): void {
+    void this.localStore;
+  }
+  onModuleDestroy(): void {
+    this.cachedLocalStore?.close();
+  }
+
   private get localStore(): EirLocalFileStore | null {
     if (this.cachedLocalStore !== undefined) return this.cachedLocalStore;
     const env = this.config?.get<string>('NODE_ENV', '') ?? '';
     const storePath =
       this.config?.get<string>('EIR_LOCAL_STORE_PATH', '') ?? '';
+    if (
+      this.config?.get<boolean>('EIR_LOCAL_DEMO_ENABLED', false) === true &&
+      !storePath.trim()
+    )
+      throw new Error(
+        'EIR_LOCAL_STORE_PATH is required for local demo; PostgreSQL fallback forbidden.',
+      );
     if (
       ['development', 'test'].includes(env) &&
       typeof storePath === 'string' &&

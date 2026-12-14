@@ -60,8 +60,8 @@ export const ALLOWED_OCR_FIXTURES: Record<
 const STRICT_UTC_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 
 function mapDataLabelToTravelStatus(label: DataLabel): OcrTravelDataStatus {
-  if (label === 'real') return 'VERIFIED';
-  if (label === 'estimated') return 'CANDIDATE';
+  if (label !== 'synthetic')
+    throw new BadRequestException('Local demo requires synthetic data.');
   return 'SYNTHETIC';
 }
 
@@ -176,6 +176,12 @@ export class EirLocalDemoService {
     dataLabel: DataLabel;
     shipmentId?: string;
   }) {
+    if (input.dataLabel !== DataLabel.synthetic)
+      throw new BadRequestException('Local demo requires synthetic data.');
+    if (!this.persistence.isUsingLocalStore())
+      throw new BadRequestException(
+        'Local demo requires isolated file storage.',
+      );
     const created = await this.workflow.uploadAndPersist(input);
     return this.readDetailed(created.document.id);
   }
@@ -236,21 +242,15 @@ export class EirLocalDemoService {
   async confirmAndRead(input: {
     documentId: string;
     pages: EirPageCandidateInput[];
-    expectedAttemptNumber?: number;
-    expectedSnapshotHash?: string;
-    expectedRevision?: number;
+    sourceAttemptNumber: number;
+    expectedSnapshotHash: string;
+    expectedRevision: number;
   }) {
-    const history = await this.review.loadPendingHistory({
-      documentId: input.documentId,
-    });
     await this.lifecycle.confirm({
       documentId: input.documentId,
-      expectedAttemptNumber:
-        input.expectedAttemptNumber ?? history.snapshot.latestAttemptNumber,
-      expectedSnapshotHash:
-        input.expectedSnapshotHash ?? history.snapshot.snapshotHash,
-      expectedRevision:
-        input.expectedRevision ?? history.snapshot.reviewRevision,
+      expectedAttemptNumber: input.sourceAttemptNumber,
+      expectedSnapshotHash: input.expectedSnapshotHash,
+      expectedRevision: input.expectedRevision,
       pages: input.pages,
     });
     return this.readDetailed(input.documentId);
@@ -259,21 +259,15 @@ export class EirLocalDemoService {
   async rejectAndRead(input: {
     documentId: string;
     reason: string;
-    expectedAttemptNumber?: number;
-    expectedSnapshotHash?: string;
-    expectedRevision?: number;
+    sourceAttemptNumber: number;
+    expectedSnapshotHash: string;
+    expectedRevision: number;
   }) {
-    const history = await this.review.loadPendingHistory({
-      documentId: input.documentId,
-    });
     await this.lifecycle.reject({
       documentId: input.documentId,
-      expectedAttemptNumber:
-        input.expectedAttemptNumber ?? history.snapshot.latestAttemptNumber,
-      expectedSnapshotHash:
-        input.expectedSnapshotHash ?? history.snapshot.snapshotHash,
-      expectedRevision:
-        input.expectedRevision ?? history.snapshot.reviewRevision,
+      expectedAttemptNumber: input.sourceAttemptNumber,
+      expectedSnapshotHash: input.expectedSnapshotHash,
+      expectedRevision: input.expectedRevision,
       reason: input.reason,
     });
     return this.readDetailed(input.documentId);
@@ -292,6 +286,9 @@ export class EirLocalDemoService {
       });
     const confirmedOrigin = await this.confirmAndRead({
       documentId: origin.document.id,
+      sourceAttemptNumber: origin.snapshot!.latestAttemptNumber,
+      expectedSnapshotHash: origin.snapshot!.snapshotHash,
+      expectedRevision: origin.snapshot!.reviewRevision,
       pages: [
         {
           pageNumber: originRec.page,
@@ -319,6 +316,9 @@ export class EirLocalDemoService {
       .replace('.000Z', 'Z');
     const confirmedDest = await this.confirmAndRead({
       documentId: dest.document.id,
+      sourceAttemptNumber: dest.snapshot!.latestAttemptNumber,
+      expectedSnapshotHash: dest.snapshot!.snapshotHash,
+      expectedRevision: dest.snapshot!.reviewRevision,
       pages: [
         {
           pageNumber: destRec.page,
