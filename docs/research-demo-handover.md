@@ -31,6 +31,7 @@ Các template là `.env.example` ở repo root, `apps/backend/.env.example`, `ap
 - `apps/frontend/.env` đặt `VITE_API_BASE_URL=http://127.0.0.1:3000/api/v1`. Biến `VITE_*` được nhúng lúc chạy/build frontend; khởi động lại Vite sau khi đổi.
 - Dùng URL trình duyệt **`http://127.0.0.1:5173`**. CORS so khớp origin chính xác; `http://localhost:5173` là origin khác.
 - Các gate `OPTIMIZER_RESEARCH_DEMO_ENABLED`, `EIR_UPLOAD_ENABLED`, `EIR_REVIEW_MUTATIONS_ENABLED` mặc định `false`. Đừng bật optimizer hoặc quyền ghi để làm cho một bước demo trông như thành công. `EIR_BROWSER_READ_ENABLED` là cờ đọc hiện có, mặc định `false`; chỉ dùng cấu hình đọc riêng đã duyệt nếu snapshot demo yêu cầu.
+- `CATALOG_WRITES_ENABLED` mặc định `false`: mọi `POST`/`PATCH`/`DELETE` vào địa điểm, tuyến, biểu phí, lô hàng và import Excel không phải `dryRun` đều trả `403 CATALOG_WRITES_DISABLED` (import `dryRun` vẫn kiểm tra được). Backend từ chối khởi động nếu bật cờ này ngoài `NODE_ENV=development|test`; khi bật, chỉ nhận yêu cầu từ loopback. Chỉ bật cho DB kiểm thử dùng một lần (tên DB kết thúc bằng `_test`), không bật cho DB demo. Frontend đọc `GET /api/v1/capabilities` để khóa nút ghi; đây không phải cơ chế xác thực người dùng.
 - Demo login là cổng UI phía trình duyệt, không phát JWT và không xác thực API. Dùng tài khoản Demo được hiển thị trên màn hình; không nhập tài khoản thật.
 
 ## Khởi động với Docker Compose
