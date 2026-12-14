@@ -22,6 +22,7 @@ import {
   ApiParam,
   ApiTags,
 } from '@nestjs/swagger';
+import { CatalogWrite } from '../common/catalog-write.guard';
 import { CreateLocationDto } from './dto/create-location.dto';
 import {
   LocationListResponseDto,
@@ -54,6 +55,7 @@ export class LocationsController {
     return this.locations.findOne(id);
   }
 
+  @CatalogWrite()
   @Post()
   @ApiOperation({ summary: 'Create a logistics location' })
   @ApiCreatedResponse({ type: LocationResponseDto })
@@ -63,6 +65,7 @@ export class LocationsController {
     return this.locations.create(input);
   }
 
+  @CatalogWrite()
   @Patch(':id')
   @ApiOperation({ summary: 'Update a logistics location' })
   @ApiParam({ name: 'id', format: 'uuid' })
@@ -77,6 +80,7 @@ export class LocationsController {
     return this.locations.update(id, input);
   }
 
+  @CatalogWrite()
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete a logistics location' })

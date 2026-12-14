@@ -9,6 +9,7 @@ import { KpiCard } from '../ui/KpiCard'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
+import { formatPercentVi } from '../../utils/numberFormat'
 
 const SOURCE_LABEL: Record<F6PlanDataOrigin, string> = {
   research_base_control: 'TV1 BASE CONTROL · synthetic',
@@ -53,7 +54,7 @@ export function BargeCostTripDetails({ details }: { details: TripDetails }) {
         />
         <KpiCard
           label="Tỷ lệ lấp đầy"
-          value={utilizationPercent === null ? 'Chưa có dữ liệu' : `${utilizationPercent}%`}
+          value={formatPercentVi(utilizationPercent, 1)}
           accent="navy"
           hint={
             utilizationPercent !== null ? (

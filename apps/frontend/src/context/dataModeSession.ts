@@ -1,6 +1,6 @@
 import type { DataMode } from '../services/dataService'
 
-const KEY = 'bargelink.ui_data_mode.v1'
+import { readStoredDataMode, storeDataMode } from './dataModePreference'
 
 export function resolveDataMode(initial: DataMode, hash: string, stored: string | null): DataMode {
   const source = new URLSearchParams(hash.split('?')[1] ?? '').get('source')
@@ -10,11 +10,9 @@ export function resolveDataMode(initial: DataMode, hash: string, stored: string 
 
 export function readDataMode(initial: DataMode): DataMode {
   if (typeof window === 'undefined') return initial
-  let stored: string | null = null
-  try { stored = window.sessionStorage?.getItem(KEY) ?? null } catch { /* storage unavailable */ }
-  return resolveDataMode(initial, window.location.hash, stored)
+  return resolveDataMode(initial, window.location.hash, readStoredDataMode())
 }
 
 export function rememberDataMode(mode: DataMode) {
-  try { window.sessionStorage?.setItem(KEY, mode) } catch { /* keep in-memory mode */ }
+  storeDataMode(mode)
 }

@@ -164,14 +164,14 @@ export function validateF5Configuration(args: {
     )
     if (ineligible.length > 0) {
       formErrors.push(
-        `Có ${ineligible.length} lô hàng đã chọn không thỏa điều kiện F5 hiện tại (ví dụ lô trộn 20 ft + 40 ft chờ TV1 chốt D5 hoặc lệch ready/cutoff). Hãy bỏ chọn trước khi gửi.`,
+        `Có ${ineligible.length} lô hàng đã chọn chưa đủ điều kiện lập kế hoạch (ví dụ lô trộn cả 20 ft và 40 ft, hoặc thời điểm sẵn sàng sau cut-off). Hãy bỏ chọn các lô này.`,
       )
     }
   }
 
   if (args.objectiveMode !== 'cheapest') {
     formErrors.push(
-      `Mục tiêu "${args.objectiveMode}" chưa được TV1/TV5 chốt semantics trong F5 v1 (hiện chỉ hỗ trợ cheapest).`,
+      'Hiện chỉ hỗ trợ mục tiêu "Chi phí kỳ vọng thấp nhất". Mục tiêu cân bằng và xanh nhất đang chờ nhóm mô hình chốt công thức.',
     )
   }
 
@@ -179,11 +179,11 @@ export function validateF5Configuration(args: {
   const betaRaw = args.riskBetaText.trim()
   if (!betaRaw) {
     formErrors.push(
-      'Ngưỡng rủi ro β là bắt buộc (miền 0.0000 – 1.0000, tối đa 4 chữ số thập phân; giao diện không tự đặt mặc định).',
+      'Ngưỡng rủi ro β là bắt buộc: nhập giá trị từ 0 đến 1, tối đa 4 chữ số thập phân (ví dụ 0.1000).',
     )
   } else if (!DECIMAL_4_RE.test(betaRaw)) {
     formErrors.push(
-      'Ngưỡng rủi ro β phải là số thập phân không âm, tối đa 4 chữ số thập phân theo DB Decimal(5,4).',
+      'Ngưỡng rủi ro β phải là số không âm, tối đa 4 chữ số thập phân (ví dụ 0.1000).',
     )
   } else {
     const betaNum = Number(betaRaw)
@@ -199,14 +199,14 @@ export function validateF5Configuration(args: {
   if (emissionRaw) {
     if (!DECIMAL_3_RE.test(emissionRaw)) {
       formErrors.push(
-        'Giới hạn phát thải ε phải là số không âm, tối đa 3 chữ số thập phân theo DB Decimal(18,3).',
+        'Giới hạn phát thải ε phải là số kgCO₂e không âm, tối đa 3 chữ số thập phân.',
       )
     } else {
       normalizedEmissionLimitKg = emissionRaw
     }
   } else {
     contractWarnings.push(
-      'ε đang để trống (null): D6 đề xuất hiểu là "Không giới hạn", nhưng schema f5-offline.1 hiện yêu cầu emission_cap_kgco2e nguyên (đang chờ TV1/TV5 chốt).',
+      'Giới hạn phát thải ε để trống được hiểu là không giới hạn; cách xử lý này còn chờ nhóm mô hình xác nhận.',
     )
   }
 
@@ -227,7 +227,7 @@ export function validateF5Configuration(args: {
     }
   } else {
     contractWarnings.push(
-      'K đang để trống (null): không tự đổi thành 0; chờ TV1/TV5 thống nhất tương thích với schema f5-offline.1.',
+      'Số chuyến thuê nguyên tối đa K để trống: hệ thống không tự đổi thành 0; cách xử lý còn chờ nhóm mô hình xác nhận.',
     )
   }
 
@@ -235,11 +235,11 @@ export function validateF5Configuration(args: {
   const seedRaw = args.randomSeedText.trim()
   if (seedRaw) {
     if (!NON_NEG_INT_RE.test(seedRaw)) {
-      formErrors.push('Random seed phải là số nguyên trong miền 0 .. 2147483647.')
+      formErrors.push('Seed mô phỏng rủi ro phải là số nguyên từ 0 đến 2.147.483.647.')
     } else {
       const parsedSeed = Number(seedRaw)
       if (!Number.isSafeInteger(parsedSeed) || parsedSeed > 2_147_483_647) {
-        formErrors.push('Random seed vượt giới hạn 0 .. 2147483647 của f5-offline.1.')
+        formErrors.push('Seed mô phỏng rủi ro vượt giới hạn 2.147.483.647.')
       } else {
         normalizedRandomSeed = seedRaw
       }
@@ -248,16 +248,16 @@ export function validateF5Configuration(args: {
 
   if (args.selectedShipments.some((s) => s.dataLabel === 'real')) {
     contractWarnings.push(
-      'Tập lô hàng có bản ghi nhãn real: schema f5-offline.1 hiện chỉ nhận synthetic và dữ liệu TV2 đang có logistics_ready = false.',
+      'Tập lô hàng có bản ghi nhãn "real", nhưng bộ tối ưu nghiên cứu hiện chỉ nhận dữ liệu synthetic và dữ liệu nguồn TV2 chưa được duyệt cho vận hành.',
     )
   }
 
   // Group-level blockers / missing inputs verified in workspace vs latest group ZIP:
   missingGroupDependencies.push(
-    'Public API tạo kế hoạch POST /api/v1/plans (PROPOSED) chưa có trong NestJS PlansController (kể cả trong bản ZIP mới của nhóm, PlansController mới chỉ có Read API GET).',
-    'Public API danh mục chuyến sà lan ChuyenSaLan (bargeTripIds) chưa có controller trên Backend và TV2 actual_schedule giữ logistics_ready = false.',
-    'Dữ liệu đầu vào có nguồn của TV2 đang logistics_ready = false (ROADPRICE 32/32 MISSING, thiếu cước thực, sức chứa thực và xác suất vận hành thực).',
-    'Python Optimizer trong snapshot workspace hiện tại mới có /health (milp.py stub); source mới của nhóm (red-river-bargelink-main (2).zip) đã có MILP Core, POST /internal/v1/f5/solve và Planning Worker nội bộ (mặc định tắt, không gọi trực tiếp từ Frontend).',
+    'Máy chủ chưa có chức năng tạo và lưu kế hoạch tuần, nên chưa thể chạy tối ưu vận hành từ trình duyệt.',
+    'Chưa có danh mục chuyến sà lan vận hành; lịch chuyến nghiên cứu của TV2 chưa được duyệt cho vận hành.',
+    'Dữ liệu nguồn TV2 chưa được duyệt cho vận hành: thiếu cước đường bộ thực, cước sà lan thực, sức chứa thực và xác suất vận hành thực.',
+    'Bộ tối ưu MILP chỉ chạy được trên dữ liệu nghiên cứu (BASE CONTROL, Hybrid offline), không chạy trên lô hàng vận hành.',
   )
 
   return {

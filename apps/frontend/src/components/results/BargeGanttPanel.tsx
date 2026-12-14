@@ -7,6 +7,7 @@ import type {
 import { AnchorIcon, InfoIcon } from '../icons/AppIcons'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
+import { formatPercentVi, formatTeu } from '../../utils/numberFormat'
 
 type BargeGanttPanelProps = {
   ganttModel: F6GanttModel
@@ -113,8 +114,8 @@ export function BargeGanttPanel({
                     <strong title={trip.tripId}>{trip.code}</strong>
                     <StatusBadge tone="info">
                       {trip.utilizationPercent !== null
-                        ? `${trip.usedTeu}/${trip.capacityTeu} TEU (${trip.utilizationPercent}%)`
-                        : `Tải ${trip.usedTeu ?? '—'} TEU · Sức chứa ${trip.capacityTeu ?? '—'} TEU`}
+                        ? `${trip.usedTeu}/${trip.capacityTeu} TEU (${formatPercentVi(trip.utilizationPercent, 1)})`
+                        : `Tải ${formatTeu(trip.usedTeu, 'chưa rõ')} · Sức chứa ${formatTeu(trip.capacityTeu, 'chưa có dữ liệu')}`}
                     </StatusBadge>
                   </div>
                   <div className="cell-secondary">
@@ -187,13 +188,14 @@ export function BargeGanttPanel({
                     </StatusBadge>
                   </div>
                   <div className="cell-secondary">
-                    {trip.shipmentCount} lô ghép chuyến · Tải {trip.usedTeu ?? '—'} TEU ·{' '}
-                    Sức chứa {trip.capacityTeu ?? '—'} TEU
+                    {trip.shipmentCount} lô ghép chuyến · Tải {formatTeu(trip.usedTeu, 'chưa rõ')} ·{' '}
+                    Sức chứa {formatTeu(trip.capacityTeu, 'chưa có dữ liệu')}
                   </div>
                 </div>
 
                 <div className="f6-gantt-missing">
-                  Chưa đủ lịch chuyến để vẽ thanh Gantt.
+                  Chưa có giờ khởi hành/đến (ETD/ETA) đã xác minh nên không vẽ
+                  thanh Gantt; hệ thống không tự đặt lịch giả định.
                 </div>
               </button>
             )
@@ -203,7 +205,7 @@ export function BargeGanttPanel({
         <StateNotice
           kind="empty"
           title="Kế hoạch không sử dụng chuyến sà lan nào"
-          description="Chưa có chuyến với Barge Trip ID trong danh sách phân bổ."
+          description="Không có lô nào trong kế hoạch được phân cho một chuyến sà lan cụ thể."
         />
       )}
 

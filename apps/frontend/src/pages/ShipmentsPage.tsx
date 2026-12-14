@@ -41,6 +41,8 @@ import type {
   ExcelImportSuccessResponse,
   ShipmentRecord,
 } from '../types/shipments'
+import { useCatalogWriteAccess } from '../context/useCatalogWriteAccess'
+import { ReadOnlyWriteNotice } from '../components/ui/ReadOnlyWriteNotice'
 import { formatDateTimeVn } from '../utils/formatters'
 
 const DEFAULT_META: PaginationMeta = {
@@ -57,6 +59,7 @@ export function ShipmentsPage() {
 
 function ShipmentsWorkspace() {
   const { dataService, dataMode, mockSimulation } = useDataMode()
+  const writeAccess = useCatalogWriteAccess()
   const [page, setPage] = useState(1)
   const [limit, setLimit] = useState(20)
   const [searchInput, setSearchInput] = useState('')
@@ -268,7 +271,7 @@ function ShipmentsWorkspace() {
         title="Quản lý lô hàng"
         subtitle="Nhập và quản lý lô hàng container 20/40 ft theo từng KCN Bắc Ninh, quy đổi TEU và import từ Excel."
         stageLabel={
-          dataMode === 'mock' ? 'Dữ liệu mô phỏng' : 'Đang kết nối dữ liệu'
+          dataMode === 'mock' ? 'Dữ liệu mô phỏng' : 'Dữ liệu Backend'
         }
         stageTone={dataMode === 'mock' ? 'warning' : 'success'}
         actions={
@@ -281,6 +284,8 @@ function ShipmentsWorkspace() {
               Import Excel (.xlsx)
             </button>
             <button
+              disabled={!writeAccess.canWrite}
+              title={writeAccess.reason ?? undefined}
               type="button"
               className="btn btn--primary"
               onClick={() => {
@@ -294,6 +299,8 @@ function ShipmentsWorkspace() {
           </div>
         }
       />
+
+      <ReadOnlyWriteNotice scope="Lô hàng" />
 
       <FeedbackBanner
         feedback={feedback}
@@ -470,9 +477,11 @@ function ShipmentsWorkspace() {
               description={
                 hasFilters
                   ? 'Thử điều chỉnh từ khóa, điểm đi/đến hoặc nhãn dữ liệu.'
-                  : 'Nhấn "Thêm lô hàng" hoặc dùng "Import Excel (.xlsx)" (kiểm tra dryRun=true trước khi ghi).'
+                  : writeAccess.canWrite
+                    ? 'Nhấn "Thêm lô hàng" hoặc dùng "Import Excel (.xlsx)"; bước kiểm tra trước không ghi dữ liệu.'
+                    : 'Máy chủ đang ở chế độ chỉ đọc nên chưa thể thêm lô hàng.'
               }
-              actionLabel={hasFilters ? 'Xóa bộ lọc' : 'Thêm lô hàng'}
+              actionLabel={hasFilters ? 'Xóa bộ lọc' : writeAccess.canWrite ? 'Thêm lô hàng' : undefined}
               onAction={
                 hasFilters
                   ? resetFilters
@@ -569,7 +578,8 @@ function ShipmentsWorkspace() {
                               <button
                                 type="button"
                                 className="icon-btn"
-                                title="Chỉnh sửa"
+                                disabled={!writeAccess.canWrite}
+                                title={writeAccess.reason ?? 'Chỉnh sửa'}
                                 aria-label={`Chỉnh sửa ${shipment.referenceCode ?? shipment.id}`}
                                 onClick={() => {
                                   setEditingItem(shipment)
@@ -581,7 +591,8 @@ function ShipmentsWorkspace() {
                               <button
                                 type="button"
                                 className="icon-btn icon-btn--danger"
-                                title="Xóa"
+                                disabled={!writeAccess.canWrite}
+                                title={writeAccess.reason ?? 'Xóa'}
                                 aria-label={`Xóa ${shipment.referenceCode ?? shipment.id}`}
                                 onClick={() => {
                                   setDeleteError(null)
@@ -631,6 +642,8 @@ function ShipmentsWorkspace() {
           detailRecord && (
             <div className="dialog-actions">
               <button
+                disabled={!writeAccess.canWrite}
+                title={writeAccess.reason ?? undefined}
                 type="button"
                 className="btn btn--secondary"
                 onClick={() => {

@@ -9,6 +9,7 @@ import {
 } from '../../api/research-optimizer'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
+import { formatKgCo2eValue, formatProbabilityPercent } from '../../utils/numberFormat'
 
 const enabled =
   import.meta.env.DEV &&
@@ -57,8 +58,8 @@ export function ResearchF5Result({ result }: { result: ResearchF5Response }) {
                   <td>{assignment.option === 'MULTIMODAL' ? 'Đa phương thức' : 'Đường bộ'}</td>
                   <td>{assignment.trip_id ?? 'Không áp dụng'}</td>
                   <td className="cell-num">{formatExactInteger(assignment.assignment_cost_vnd)} VND</td>
-                  <td className="cell-num">{assignment.co2e_kg} kgCO₂e</td>
-                  <td className="cell-num">{assignment.miss_probability === null ? '—' : assignment.miss_probability}</td>
+                  <td className="cell-num">{formatKgCo2eValue(assignment.co2e_kg, '—')}</td>
+                  <td className="cell-num">{formatProbabilityPercent(assignment.miss_probability, 2, '—')}</td>
                 </tr>
               ))}
             </tbody>

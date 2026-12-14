@@ -443,7 +443,7 @@ export function BreakevenPanel() {
                 </div>
                 <p className="field-hint">
                   {effectiveMode === 'input_check'
-                    ? 'Kiểm tra đủ/thiếu dữ liệu đầu vào từ lô hàng, biểu phí và tiền phạt π vừa chọn (trả INSUFFICIENT_DATA khi thiếu).'
+                    ? 'Kiểm tra đủ/thiếu dữ liệu đầu vào từ lô hàng, biểu phí và tiền phạt π vừa chọn; báo "Thiếu dữ liệu" nếu còn thiếu.'
                     : 'Hiển thị phản hồi mẫu cố định. Kết quả không được tính từ lô hàng hay biểu phí bạn chọn.'}
                 </p>
               </div>
@@ -509,6 +509,7 @@ export function BreakevenPanel() {
                 </span>
                 <select
                   className="field-select"
+                  aria-label="Lô hàng xuất khẩu (từ F2)"
                   value={selectedShipmentId}
                   disabled={submitting || shipments.length === 0}
                   onChange={(e) => {
@@ -687,7 +688,7 @@ export function BreakevenPanel() {
                     clearPreviousOutcome()
                     setPenaltyText(e.target.value)
                   }}
-                  placeholder="Để trống sẽ trả INSUFFICIENT_DATA"
+                  placeholder="Bỏ trống: kết quả sẽ là Thiếu dữ liệu"
                 />
               </label>
             </div>
@@ -941,7 +942,7 @@ export function BreakevenPanel() {
                   dataMode === 'api'
                     ? 'Phép tính vận hành chưa khả dụng. Dùng bảng Optimizer nghiên cứu bên dưới để chạy phép tính thử trên bộ synthetic riêng.'
                     : effectiveMode === 'input_check'
-                      ? 'Chọn lô hàng, biểu phí và tiền phạt π rồi bấm nút để kiểm tra điều kiện đầu vào (sẽ trả INSUFFICIENT_DATA nếu thiếu dữ liệu bắt buộc).'
+                      ? 'Chọn lô hàng, biểu phí và tiền phạt π rồi bấm nút để kiểm tra điều kiện đầu vào (báo "Thiếu dữ liệu" nếu còn thiếu thông tin bắt buộc).'
                       : 'Chọn lô hàng khớp cỡ container của mẫu rồi xem kết quả mô phỏng.'
                 }
               />

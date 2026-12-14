@@ -1,10 +1,11 @@
-/** Formats an integer VND decimal string without converting to JS Number. */
+import { formatVnd } from './numberFormat'
+
+/**
+ * Formats a VND decimal string without converting to JS Number (vi-VN, whole
+ * đồng). Kept for existing callers; delegates to the shared numberFormat module.
+ */
 export function formatVndString(amountVnd: string): string {
-  const trimmed = amountVnd.trim()
-  if (!/^\d+$/.test(trimmed)) return amountVnd
-  const normalized = trimmed.replace(/^0+(?=\d)/, '')
-  const grouped = normalized.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
-  return `${grouped} VND`
+  return formatVnd(amountVnd, amountVnd)
 }
 
 export function formatNullableMetric(

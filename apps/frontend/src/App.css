@@ -5898,3 +5898,170 @@ a.overview-attention-item:hover {
     gap: 4px;
   }
 }
+
+/* ── Topbar density & breadcrumb readability (AUD-16) ──
+   The corridor chip repeats the sidebar label; it only shows on wide screens so
+   the breadcrumb is never clipped. On phones the topbar stays one row. */
+.topbar__left {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 1599px) {
+  .topbar__corridor {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .account-menu__name {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    flex-wrap: nowrap;
+    min-height: 56px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .topbar__right {
+    flex: 0 0 auto;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .topbar-health__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .account-menu__tag,
+  .account-menu__chevron {
+    display: none;
+  }
+
+  .mode-switch__btn {
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mode-switch__btn {
+    padding: 5px 6px;
+    font-size: 0.72rem;
+  }
+}
+
+/* Disabled actions must not look clickable (AUD-14). */
+.btn--primary:disabled,
+.btn--primary[aria-disabled='true'] {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* Readable identifiers and comfortable touch targets (AUD-19). */
+.entity-id-pill__code {
+  font-size: 0.8rem;
+}
+
+.entity-id-pill__copy {
+  min-height: 28px;
+  min-width: 32px;
+  padding: 0 6px;
+  font-size: 0.78rem;
+}
+
+.f7-denom-tab,
+.code-pill {
+  min-height: 32px;
+}
+
+/* Skip link: hidden until focused by keyboard (AUD-21). */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--navy-900);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.page-content:focus {
+  outline: none;
+}
+
+/* KPI hints wrap instead of hiding text; F6 table keeps the lot code in view (AUD-22). */
+.kpi-card__hint,
+.kpi-tile__hint {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.f6-alloc-table th:first-child,
+.f6-alloc-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.f6-alloc-table :where(td:first-child) {
+  background: var(--bg-surface);
+}
+
+/* EIR Backend mode: steps from local preview to authorised review. */
+.eir-upload-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.eir-upload-stages__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eir-upload-stages__item {
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+
+.eir-upload-stages__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.eir-upload-stages__item p {
+  margin: 4px 0 0;
+}
+
+.eir-upload-stages .btn {
+  align-self: flex-start;
+}

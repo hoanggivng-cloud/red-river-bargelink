@@ -1,5 +1,12 @@
 # Bộ nhớ dự án — Red River BargeLink
 
+## PR consolidation and current-main reconciliation — 2026-12-14
+
+- User explicitly authorized committing/pushing all reviewable source work and creating/updating a PR. Found existing PR #68 for feature/research-tlc-alignment; reuse it, no duplicate or merge to main. Committed all21 expected dirty/new Frontend/AGENTS/memory files as dd9214d, with staged hygiene checks. Ignored gross drafts/DB/cache remain local and unapproved. No changes discarded.
+- Fetched main54a093f and reconciled stabilization/OCR/capability fixes into feature. Four conflicts resolved: DataModeContext keeps server capabilities and explicit source/session selection; session helper delegates to main's preference module; Comparison keeps unified F7; Planning keeps research workflow. P0 covers updated EIR tabs/research routes and tests legacy capability gating directly. Main's catalogue write gates and OCR restrictions retained.
+- Combined-tree checks: Frontend153 PASS/12 opt-in SKIP/0 FAIL; lint and production build PASS (existing chunk-size warning). Backend lint/typecheck PASS. Sandbox spawn failures rerun successfully with authorized access. Two interim P0 failures resolved, targeted10/10 and final full153/0 PASS. No full30-scenario E2E rerun or new deployment certification.
+- PR must distinguish committed conservative19-scenario TLC runtime/unified F4/F7 from ignored gross-allocation.v1 proposal pending TV1. Prior30/30/102-plan evidence belongs to tested copies; focused8+7 supplements belong to TLC-only draft. No production deployment, Hybrid/MILP/TLC price change or policy approval. CI/reviewer/environment configuration required before merge/deployment.
+
 ## F4 final integration verification — 2026-12-14
 
 - Validation-only request on feature/research-tlc-alignment@1bf9fd9; preserved all dirty/untracked F4/F7/docs and concurrent gross-policy draft memory. No application fixes needed/made, Git writes, Docker replacement, algorithm/Hybrid/DB changes or new report documents. Evidence/harness only ignored .cache/f4-final; this existing memory updated.

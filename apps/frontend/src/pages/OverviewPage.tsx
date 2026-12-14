@@ -20,6 +20,7 @@ import {
   type DashboardPlansData,
   type DashboardShipmentData,
 } from '../utils/overviewDashboard'
+import { getHybridPlanningHash } from '../utils/hybridResearch'
 
 type WidgetState<T> = {
   key: string
@@ -174,12 +175,14 @@ export function OverviewPage() {
         <SectionCard title="Tác vụ nhanh" description="Mở các màn hình điều phối thường dùng.">
           <div className="overview-quick-actions">
             {[
-              { id: 'shipments' as const, label: 'Quản lý lô hàng', icon: TruckIcon },
-              { id: 'eir' as const, label: 'Xem chứng từ EIR', icon: ArrowRightIcon },
-              { id: 'planning' as const, label: 'Lập kế hoạch', icon: AnchorIcon },
-              { id: 'results' as const, label: 'Xem kết quả', icon: ArrowRightIcon },
-            ].map(({ id, label, icon: Icon }) => (
-              <a href={getHashForPage(id)} key={id}><Icon size={16} /><span>{label}</span><ArrowRightIcon size={14} /></a>
+              { href: getHashForPage('shipments'), label: 'Quản lý lô hàng', icon: TruckIcon },
+              { href: getHashForPage('eir'), label: 'Xem chứng từ EIR', icon: ArrowRightIcon },
+              { href: getHashForPage('planning'), label: 'Lập kế hoạch', icon: AnchorIcon },
+              { href: getHashForPage('results'), label: 'Xem kết quả', icon: ArrowRightIcon },
+              // AUD-24: entry point to the verified offline research scenarios.
+              { href: getHybridPlanningHash(), label: 'Nghiên cứu Hybrid (offline)', icon: AnchorIcon },
+            ].map(({ href, label, icon: Icon }) => (
+              <a href={href} key={href}><Icon size={16} /><span>{label}</span><ArrowRightIcon size={14} /></a>
             ))}
           </div>
         </SectionCard>

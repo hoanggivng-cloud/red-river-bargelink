@@ -19,13 +19,17 @@ async function bootstrap() {
   const eirBrowserReadEnabled = config.getOrThrow<boolean>(
     'EIR_BROWSER_READ_ENABLED',
   );
+  const catalogWritesEnabled = config.getOrThrow<boolean>(
+    'CATALOG_WRITES_ENABLED',
+  );
   await app.listen(
     app.get(ConfigService).getOrThrow<number>('PORT'),
     backendListenHost(
       uploadEnabled ||
         reviewMutationsEnabled ||
         researchDemoEnabled ||
-        eirBrowserReadEnabled,
+        eirBrowserReadEnabled ||
+        catalogWritesEnabled,
     ),
   );
 }

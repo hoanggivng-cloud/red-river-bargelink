@@ -11,6 +11,7 @@ import {
   getHybridComparisonHash,
   getHybridPlanningHash,
   getHybridResultsHash,
+  getWhatIfResearchHash,
   resolveHybridScenario,
   type HybridFilters,
 } from '../../utils/hybridResearch'
@@ -229,6 +230,13 @@ export function HybridScenarioExplorer() {
                   onClick={() => navigateToHash(getHybridComparisonHash(selected.scenarioId))}
                 >
                   So sánh 3 mode (F7)
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--secondary"
+                  onClick={() => navigateToHash(getWhatIfResearchHash(selected.scenarioId))}
+                >
+                  Đối chiếu với kịch bản khác (F12)
                 </button>
               </div>
             </>
