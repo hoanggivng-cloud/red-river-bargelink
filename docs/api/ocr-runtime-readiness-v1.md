@@ -1,6 +1,6 @@
 # Sẵn sàng runtime OCR v1
 
-Trạng thái: **đề xuất; D9 `PENDING_APPROVAL`**, kiểm tra ngày 14/12/2026. PR #71 không có review/comment và `AGENTS.md` chưa ghi quyết định D9; không có approval evidence tìm thấy. Tài liệu này không đổi code, Dockerfile hay Compose. Không áp dụng endpoint hoặc thay đổi đóng gói OCR trước các phê duyệt tương ứng.
+Trạng thái: **đề xuất; D9 `PENDING_APPROVAL`**, đối chiếu source lại ngày 15/12/2026 trên main `10096208afb26d35b14f1b43f9402e007164233d`. PR #71 không có review/comment và `AGENTS.md` chưa ghi quyết định D9; không có approval evidence tìm thấy. Tài liệu này không đổi code, Dockerfile hay Compose. Không áp dụng endpoint hoặc thay đổi đóng gói OCR trước các phê duyệt tương ứng.
 
 ## 1. Ba mức "OCR chạy được"
 
@@ -18,11 +18,11 @@ Chỉ L3 mới đủ để nói OCR ảnh hoạt động. Khi thiếu engine, �
 - Model mặc định (profile `medium`): `PP-OCRv6_medium_det`, `PP-OCRv6_medium_rec`, chạy trên onnxruntime. Lần chạy đầu tải model về `PADDLE_PDX_CACHE_HOME` (mặc định `~/.paddlex`), nên cần Internet một lần hoặc thư mục cache có sẵn.
 - `Dockerfile`: `ARG INSTALL_OCR=false`. Chỉ khi `INSTALL_OCR=true` mới cài `libgomp1 libglib2.0-0 libgl1`, extra `ocr` và tải model lúc build (runtime chạy mạng nội bộ, không Internet).
 - `docker-compose.yml`: service `ocr` chỉ có `build: ./services/ocr`, **không truyền `INSTALL_OCR`**. Ảnh Compose mặc định vì vậy không có engine OCR ảnh.
-- CI `ocr-docker.yml` build với `INSTALL_OCR=true` và chạy `smoke_test.py` ở chế độ offline và model-missing. Lần chạy gần nhất trên `main` (11/12/2026) thành công.
+- CI `ocr-docker.yml` build với `INSTALL_OCR=true` và chạy `smoke_test.py` ở chế độ offline và model-missing. Bản ghi kiểm chứng trước đây ngày 11/12/2026 báo thành công; đây không phải trạng thái CI mới nhất hoặc chứng minh image Compose hiện đang có engine.
 
-## 3. Vì sao OCR trên cổng 8002 thiếu phụ thuộc
+## 3. Quan sát lịch sử: vì sao OCR trên cổng 8002 từng thiếu phụ thuộc
 
-Quan sát ngày 14/12/2026, chỉ đọc, không gửi tài liệu vào tiến trình này:
+Quan sát ngày 14/12/2026, chỉ đọc, không gửi tài liệu vào tiến trình này. Đây là ảnh chụp môi trường cũ, không khẳng định tiến trình/path này vẫn tồn tại ngày 15/12/2026. Lần đồng bộ chỉ đối chiếu source, không restart hoặc gửi OCR document vào demo:
 
 - Lệnh: Python 3.11 của Homebrew, `-m uvicorn bargelink_ocr.app:app --host 127.0.0.1 --port 8002`, `PYTHONPATH=src`, `BARGELINK_OCR_WARMUP=0`. Tiến trình cha là một phiên agent khác, khởi động ngày 12/12/2026.
 - Thư viện được nạp từ `/private/tmp/bargelink-ocr-f3-real-http-venv`: chỉ có `fastapi`, `uvicorn`, `pdfplumber` và các phụ thuộc gốc. Không có `numpy`, `cv2`, `paddle*`, `onnxruntime`, không có `pyvenv.cfg`.
@@ -32,7 +32,7 @@ Kết luận: môi trường này được dựng cho bài kiểm tra F3 real-HT
 
 ## 4. Cách khởi động tái lập được
 
-Mọi cách đều chạy trên loopback và chỉ được kiểm bằng tài liệu synthetic.
+Mọi cách đều chạy trên loopback và chỉ được kiểm bằng tài liệu synthetic. Các kết quả macOS/Windows/Docker dưới đây là bằng chứng lịch sử được giữ nguyên; chưa cài hoặc chạy lại engine trong lần đồng bộ tài liệu 15/12/2026. Chọn port riêng còn trống nếu demo đang dùng 8002, không thay tiến trình của người khác.
 
 ### macOS (Apple Silicon, Python 3.11)
 
@@ -88,3 +88,12 @@ Không có mục nào dưới đây được phê duyệt trong bằng chứng �
 
 2. **Endpoint mức L2** (TV3 + TV5; một phần của D9): ví dụ `GET /v1/engine` trả `{"pdf_text": true, "image_ocr": true|false, "profile": "medium"}` mà không xử lý tài liệu. NestJS có thể dùng nó để báo năng lực OCR thật cho giao diện thay vì chỉ `/health`.
 3. **Runbook demo**: trước buổi demo chạy `smoke_test.py` (L3) với OCR dùng cho demo; không coi `/health` là bằng chứng OCR ảnh hoạt động. Đây là hướng dẫn vận hành, không tự phê duyệt endpoint hoặc engine packaging.
+
+## 6. Tương thích F14 sau PR #72 và #74
+
+- [PR #72](https://github.com/hoanggivng-cloud/red-river-bargelink/pull/72) đã vào main qua `454e073a21f42d9d7cc09a996c3969aadba274d7`: có NestJS local-demo, OCR attempts, F3 review timeline và F10 travel statistics. Đây là tích hợp workflow, không tự cài extra OCR/model hoặc chứng minh JPEG/text PDF/scanned PDF đã chạy trên mọi môi trường.
+- Source hiện tại vẫn có [health L1](../../services/ocr/src/bargelink_ocr/app.py), [Dockerfile](../../services/ocr/Dockerfile) mặc định `INSTALL_OCR=false`, và [Compose](../../docker-compose.yml) chưa truyền build arg đó. CI image build truyền true chỉ kiểm image của CI. Muốn kết luận lỗi HTTP 502/503 hiện tại cần đọc error code/log và kiểm dependency/model/L3 trên chính runtime tương ứng; không quy mọi 502 thành lỗi thuật toán hoặc coi L1=200 là engine ready.
+- `GET /api/v1/eirs/local-demo/status` và capability `eirLocalDemo` cho biết profile demo được bật; không phải L2 engine readiness, xác thực người dùng hay quyền F14. Trình duyệt local-demo chỉ synthetic, Origin/peer loopback, file store tách biệt, actor unverified. Không đổi hoặc bỏ các ràng buộc ở [eir-local-demo-safety-v1.md](eir-local-demo-safety-v1.md).
+- [PR #74](https://github.com/hoanggivng-cloud/red-river-bargelink/pull/74) tách scenario reads/planning writes, không sửa engine OCR hoặc quyền EIR. F14 phải tách capability, user permission và engine readiness; thiếu một điều kiện thì không báo OCR upload thành công hoặc sẵn sàng giả.
+- D9 vẫn `PENDING_APPROVAL`: chưa có review/comment phê duyệt trong PR #71 hoặc quyết định D9 trong `AGENTS.md`/BA được kiểm tra ngày 15/12/2026. Merge #72/#74 không phải approval cho endpoint L2 hoặc Compose build arg. Endpoint cần TV3+TV5; packaging cần TV3+Infra; ngày approval chưa có. D1–D8 không được suy ra từ một smoke test OCR.
+- M6 của [proposal F14](f14-operator-session-auth-proposal-v1.md) phải có test L3 synthetic qua NestJS → OCR → persistence dùng một lần, kiểm riêng JPEG, PDF có lớp chữ và PDF scan, rồi review snapshot/audit actor từ phiên. Không gửi fixture vào DB nghiệm thu; không mở local-demo để thay thế controller có phiên. Lỗi engine phải giữ error/loading state và không tạo review audit thành công giả.
