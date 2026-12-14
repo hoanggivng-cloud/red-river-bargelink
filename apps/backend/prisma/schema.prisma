@@ -123,6 +123,17 @@ enum EirActorVerification {
   @@map("eir_actor_verification")
 }
 
+model ResearchScenario {
+  id               String   @id @db.VarChar(64)
+  packageId        String   @db.VarChar(100)
+  manifestSha256   String   @db.Char(64)
+  sourceSnapshot   Json     @db.JsonB
+  uuidBindings     Json     @db.JsonB
+  importedAt       DateTime @default(now()) @db.Timestamptz(6)
+
+  @@map("research_scenario")
+}
+
 model DiemNut {
   id                String      @id @default(uuid()) @db.Uuid
   code              String      @unique(map: "diem_nut_ma_key") @map("ma") @db.VarChar(64)

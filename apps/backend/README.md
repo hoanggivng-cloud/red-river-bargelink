@@ -5,6 +5,7 @@ NestJS là API chính của Red River BargeLink: quản lý dữ liệu, gọi P
 ## Hiện có và giới hạn
 
 - CRUD điểm nút, tuyến, biểu phí, lô hàng; import Excel; API đọc kế hoạch/phân bổ.
+- Luồng [lập kế hoạch nghiên cứu có lưu](../../docs/research-planning-flow.md): nhập Hybrid vào DB riêng, chọn lô, gọi solver thật, kiểm kết quả và lưu snapshot/phân bổ. Cần gate development/test riêng; không phải phê duyệt vận hành.
 - Danh mục nguồn và tuyến nghiên cứu TV2 được lưu riêng, không tự kích hoạt thành dữ liệu vận hành.
 - Client F4/F5 v1/v2 và endpoint `optimizer-research` cho demo local. F4 dùng fixture; F5 chỉ nhận BASE đã ghim; không tạo/lưu kế hoạch.
 - Workflow EIR local: upload → extract → persist pending → validate → confirm/reject, có guard và audit. Token operator không gửi sang browser.
