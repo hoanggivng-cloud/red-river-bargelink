@@ -1,0 +1,179 @@
+/* F14 M5.1 session EIR workspace: layout only. Controls reuse the TV6
+   form-field / field-input / field-select / btn / feedback-banner styles. */
+.session-eir__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.session-eir__upload,
+.session-eir__toolbar,
+.session-eir__reject {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.session-eir__upload .form-field,
+.session-eir__toolbar .form-field,
+.session-eir__reject .form-field {
+  min-width: 0;
+}
+
+.session-eir__file {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  cursor: pointer;
+}
+
+.session-eir__file:disabled {
+  cursor: not-allowed;
+}
+
+.session-eir__file::file-selector-button {
+  margin-right: 10px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--navy-900);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: inherit;
+}
+
+.session-eir__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 16px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.session-eir__meta > div {
+  min-width: 0;
+}
+
+.session-eir__meta dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.session-eir__meta dd {
+  margin: 2px 0 0;
+  color: var(--navy-900);
+  overflow-wrap: anywhere;
+}
+
+.session-eir__meta code {
+  font-size: 0.78rem;
+}
+
+.session-eir__page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.session-eir__page legend {
+  padding: 0 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.session-eir__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+
+.session-eir__fields .form-field {
+  min-width: 0;
+}
+
+.session-eir__actions {
+  padding-top: 2px;
+}
+
+.session-eir__reject {
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.session-eir .feedback-banner__text {
+  overflow-wrap: anywhere;
+}
+
+.session-eir__audit {
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.session-eir__audit h3 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  color: var(--navy-900);
+}
+
+.session-eir__audit ol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.session-eir__audit li {
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.session-eir__audit li strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--navy-900);
+}
+
+.session-eir__audit section > p:not(.field-hint) {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 700px) {
+  .session-eir__upload,
+  .session-eir__toolbar,
+  .session-eir__reject {
+    grid-template-columns: 1fr;
+  }
+
+  .session-eir__upload .btn,
+  .session-eir__toolbar .btn,
+  .session-eir__reject .btn,
+  .session-eir__actions .btn {
+    width: 100%;
+  }
+
+  .session-eir__page {
+    padding: 12px;
+  }
+}
