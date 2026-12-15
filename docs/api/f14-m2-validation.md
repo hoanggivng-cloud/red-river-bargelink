@@ -7,10 +7,11 @@ Source branch feature/f14-backend-session-mvp trên main a327fdd59f760f4060a66d7
 | Lượt chạy riêng | PASS | FAIL | SKIP |
 |---|---:|---:|---:|
 | Backend full Jest | 626 | 0 | 98 |
+| Standalone Backend test:e2e (default DB gate) | 1 | 0 | 19 |
 | PostgreSQL auth/planning/EIR suites | 89 | 0 | 0 |
 | Frontend full suite (source main, không sửa frontend) | 175 | 0 | 14 |
 
-Không cộng các lượt chạy chồng lặp. PostgreSQL gồm 31 auth + 42 planning/idempotency + 16 EIR persistence. Full Jest mặc định không opt-in DB/live nên 98 gated skips; CI có step F14 required để không bỏ auth DB tests âm thầm.
+Không cộng các lượt chạy chồng lặp. PostgreSQL gồm 31 auth + 42 planning/idempotency + 16 EIR persistence. Full Jest mặc định không opt-in DB/live nên 98 gated skips; standalone E2E cũng giữ 19 DB-gated skips nguyên trạng; CI có step F14 required để không bỏ auth DB tests âm thầm.
 
 - Backend/Frontend lint, typecheck, build: PASS, lint không warning còn lại. Prisma validate/status và chain 10 migrations vào DB trống: PASS.
 - Applied auth migration checksum khớp file source. Prisma schema introspection không có auth diff; còn hai legacy differences (geometry GiST index không biểu diễn trong schema và tên FK tv2_research_route) từ baseline schema/migrations không thay đổi. Không chạy SQL diff gợi ý DROP/RENAME trên business tables.
@@ -19,7 +20,7 @@ Không cộng các lượt chạy chồng lặp. PostgreSQL gồm 31 auth + 42 p
 - Auth storage only hashed bearer, Argon2 PHC policy, credentials generic 401, quota atomic qua hai service/DB clients, session fixation/expiry/revocation, role/permission denials, rollback khi AuthEvent insert lỗi, bootstrap negative cases và secret-log checks đều được kiểm tra.
 - Anonymous và authenticated ADMIN vẫn không vượt write flags catalog/shipment/research; API đọc không bị global auth guard. Không sửa legacy EIR actors/storage/provenance hoặc dataset.
 
-Có một lượt harness thất bại trước khi sửa: test app thiếu LocationsModule dẫn tới 404 thay vì 403; browser dùng chung DB tạm với fixture dọn session dẫn tới 401. Đã import đúng module, tách browser DB riêng và giữ nguyên assertions, rồi chạy lại đạt kết quả trên. Không skip hoặc làm yếu ca kiểm tra để che lỗi.
+Có một lượt harness thất bại trước khi sửa: test app thiếu LocationsModule dẫn tới 404 thay vì 403; browser dùng chung DB tạm với fixture dọn session dẫn tới 401. Đã import đúng module, tách browser DB riêng và giữ nguyên assertions, rồi chạy lại đạt kết quả trên. Không skip hoặc làm yếu ca kiểm tra để che lỗi. CI đầu tiên còn phát hiện standalone Jest E2E chưa có cookie ESM transform; đã đồng bộ transform actual library với unit runner và chạy lại test:e2e, giữ nguyên assertions/gates.
 
 ## Dependency audit — không PASS sạch
 
