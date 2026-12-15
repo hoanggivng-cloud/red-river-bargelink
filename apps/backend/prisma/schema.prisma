@@ -439,3 +439,94 @@ model BanGhiEir {
   @@index([eirId, createdAt], map: "ban_ghi_eir_phieu_tao_luc_idx")
   @@map("ban_ghi_eir")
 }
+
+// F14 M2: additive auth-only storage. Legacy EIR identity is unchanged.
+enum AuthRole {
+  ADMIN
+  PLANNER
+  OCR_UPLOADER
+  EIR_REVIEWER
+  VIEWER
+}
+
+enum AuthEventType {
+  LOGIN_SUCCESS
+  LOGIN_FAILURE
+  RATE_LIMITED
+  LOGOUT
+  SESSION_REVOKED
+  ACCESS_DENIED
+  USER_PROVISIONED
+}
+
+enum AuthThrottleKind {
+  ACCOUNT
+  PEER
+}
+
+model AuthUser {
+  id                 String        @id @default(uuid()) @db.Uuid
+  usernameNormalized String        @unique @db.VarChar(64)
+  displayName        String        @db.VarChar(100)
+  passwordHash       String        @db.Text
+  roles              AuthRole[]
+  active             Boolean       @default(true)
+  authVersion        Int           @default(1)
+  createdAt          DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt          DateTime      @updatedAt @db.Timestamptz(6)
+  sessions           AuthSession[]
+  actorEvents        AuthEvent[]   @relation("AuthEventActor")
+  targetEvents       AuthEvent[]   @relation("AuthEventTarget")
+
+  @@map("auth_user")
+}
+
+model AuthSession {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @db.Uuid
+  tokenHash         String    @unique @db.Char(64)
+  csrfNonce         String    @db.VarChar(43)
+  csrfHash          String    @db.Char(64)
+  csrfKeyId         String    @db.VarChar(32)
+  userAuthVersion   Int
+  createdAt         DateTime  @default(now()) @db.Timestamptz(6)
+  lastSeenAt        DateTime  @default(now()) @db.Timestamptz(6)
+  absoluteExpiresAt DateTime  @db.Timestamptz(6)
+  revokedAt         DateTime? @db.Timestamptz(6)
+  user              AuthUser  @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, revokedAt])
+  @@index([absoluteExpiresAt])
+  @@index([lastSeenAt])
+  @@index([revokedAt])
+  @@map("auth_session")
+}
+
+model AuthEvent {
+  id             String        @id @default(uuid()) @db.Uuid
+  type           AuthEventType
+  actorUserId    String?       @db.Uuid
+  targetUserId   String?       @db.Uuid
+  occurredAt     DateTime      @default(now()) @db.Timestamptz(6)
+  safeReasonCode String        @db.VarChar(64)
+  requestId      String        @db.Uuid
+  actor          AuthUser?     @relation("AuthEventActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+  target         AuthUser?     @relation("AuthEventTarget", fields: [targetUserId], references: [id], onDelete: Restrict)
+
+  @@index([occurredAt])
+  @@index([targetUserId, occurredAt])
+  @@map("auth_event")
+}
+
+model AuthLoginThrottle {
+  kind            AuthThrottleKind
+  keyHash         String           @db.Char(64)
+  windowStartedAt DateTime         @db.Timestamptz(6)
+  count           Int
+  blockedUntil    DateTime?        @db.Timestamptz(6)
+
+  @@id([kind, keyHash])
+  @@index([windowStartedAt])
+  @@index([blockedUntil])
+  @@map("auth_login_throttle")
+}

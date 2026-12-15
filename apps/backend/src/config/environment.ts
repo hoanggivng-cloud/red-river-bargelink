@@ -1,3 +1,4 @@
+import { validateAuthEnvironment } from '../auth/auth.config';
 import { validateLocalStorePath } from '../eir-persistence/eir-local-file-store';
 import { parseFrontendOrigins } from './cors-origins';
 
@@ -245,5 +246,6 @@ export function validateEnvironment(env: Record<string, unknown>) {
   if (!['postgres:', 'postgresql:'].includes(new URL(database).protocol))
     throw new Error('Invalid DATABASE_URL');
   result.DATABASE_URL = database;
+  Object.assign(result, validateAuthEnvironment(env));
   return result;
 }

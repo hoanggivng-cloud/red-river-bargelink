@@ -34,7 +34,8 @@ async function bootstrap() {
   await app.listen(
     app.get(ConfigService).getOrThrow<number>('PORT'),
     backendListenHost(
-      uploadEnabled ||
+      config.get<boolean>('AUTH_ENABLED', false) ||
+        uploadEnabled ||
         reviewMutationsEnabled ||
         researchDemoEnabled ||
         eirBrowserReadEnabled ||

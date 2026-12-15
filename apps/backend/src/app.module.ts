@@ -1,3 +1,4 @@
+import { AuthModule } from './auth/auth.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
@@ -23,6 +24,7 @@ import { ResearchPlanningModule } from './research-planning/research-planning.mo
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnvironment }),
+    AuthModule,
     HealthModule,
     CapabilitiesModule,
     PlansModule,
