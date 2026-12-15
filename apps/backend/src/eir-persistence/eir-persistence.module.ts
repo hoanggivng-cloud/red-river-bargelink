@@ -1,3 +1,4 @@
+import { AuthModule } from '../auth/auth.module';
 import { Module } from '@nestjs/common';
 import { IntegrationsModule } from '../integrations/integrations.module';
 import { PrismaModule } from '../prisma/prisma.module';
@@ -7,7 +8,7 @@ import { EirPersistenceService } from './eir-persistence.service';
 import { EirLifecycleService } from './eir-lifecycle.service';
 
 @Module({
-  imports: [PrismaModule, IntegrationsModule],
+  imports: [PrismaModule, IntegrationsModule, AuthModule],
   providers: [
     EirPersistenceRepository,
     EirPersistenceService,
