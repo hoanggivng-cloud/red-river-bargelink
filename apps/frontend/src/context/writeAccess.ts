@@ -1,3 +1,4 @@
+import { resolveBusinessAccess } from './businessAccess'
 import type { ServerCapabilities } from '../api/capabilities'
 import type { DataMode } from '../services/dataService'
 
@@ -13,7 +14,7 @@ export type CatalogWriteAccess = {
 }
 
 export const READ_ONLY_REASON =
-  'Máy chủ đang ở chế độ chỉ đọc: chưa có xác thực người dùng nên thêm, sửa, xóa và nhập dữ liệu bị khóa.'
+  'Máy chủ đang ở chế độ chỉ đọc: quyền ghi chưa được cấp nên thêm, sửa, xóa và nhập dữ liệu bị khóa.'
 
 /**
  * Mock mode writes only to the in-browser simulation store. Backend mode
@@ -24,16 +25,5 @@ export function resolveCatalogWriteAccess(
   dataMode: DataMode,
   capabilities: CapabilitiesState,
 ): CatalogWriteAccess {
-  if (dataMode === 'mock') return { canWrite: true, reason: null }
-  if (capabilities.kind === 'loading')
-    return { canWrite: false, reason: 'Đang kiểm tra quyền ghi của máy chủ…' }
-  if (capabilities.kind === 'error')
-    return {
-      canWrite: false,
-      reason:
-        'Không xác định được quyền ghi của máy chủ, nên thao tác ghi tạm khóa để bảo vệ dữ liệu.',
-    }
-  return capabilities.capabilities.catalogWrites
-    ? { canWrite: true, reason: null }
-    : { canWrite: false, reason: READ_ONLY_REASON }
+  return resolveBusinessAccess('catalogWrite', dataMode, capabilities)
 }

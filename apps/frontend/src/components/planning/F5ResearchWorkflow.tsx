@@ -1,3 +1,5 @@
+import { useAuthSession } from '../../context/useAuthSession'
+import { resolveBusinessAccess } from '../../context/businessAccess'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
 import { createResearchPlan, listImportedScenarios, type ImportedScenario, type ResearchPlanRequest } from '../../api/researchPlanning'
 import { formatApiError, isAbortError } from '../../api/client'
@@ -22,7 +24,9 @@ const writePlanId = (id?: string) => window.history.replaceState(null, '', `#/pl
 
 export function F5ResearchWorkflow() {
   const { dataMode, capabilities } = useDataMode()
-  const access = resolveResearchAccess(dataMode, capabilities)
+  const auth = useAuthSession()
+  const access = resolveResearchAccess(dataMode, capabilities, auth)
+  const writeReason = resolveBusinessAccess('researchPlanCreate', dataMode, capabilities, auth).reason
   const savedId = useSyncExternalStore(subscribe, readPlanId, () => null)
   const [scenarios, setScenarios] = useState<ImportedScenario[]>([])
   const [scenarioId, setScenarioId] = useState('')
@@ -213,7 +217,7 @@ export function F5ResearchWorkflow() {
         {capabilities.kind === 'error' && <p role="alert">Không xác định được quyền đọc; chưa tải dữ liệu nghiên cứu.</p>}
         {capabilities.kind === 'ready' && !access.canRead && <p role="status">Máy chủ chưa cho phép đọc kịch bản nghiên cứu. Quyền tạo kế hoạch không được tự bật.</p>}
         {access.canRead && loading && <p role="status">Đang tải kịch bản đã nhập…</p>}{error && <p role="alert" className="form-error-banner">{error}</p>}
-        {access.canRead && !access.canWrite && <p role="status">Chỉ đọc · synthetic. Có thể chọn kịch bản và xem lô hàng; tạo/lưu kế hoạch đang bị khóa. Đây không phải lần chạy solver mới.</p>}
+        {access.canRead && !access.canWrite && <p role="status">{writeReason} Chỉ đọc · synthetic. Có thể chọn kịch bản và xem lô hàng; tạo/lưu kế hoạch đang bị khóa. Đây không phải lần chạy solver mới.</p>}
         {access.canRead && error && !savedId && <button type="button" className="btn btn--secondary" onClick={() => { setError(''); setLoading(true); setReadAttempt(n => n + 1) }}>Thử tải lại danh sách</button>}
         {savedId && error && <button type="button" className="btn btn--secondary" onClick={() => { setError(''); setReadAttempt(n => n + 1) }}>Thử tải lại kế hoạch</button>}
         {access.canRead && !loading && !error && !visibleScenarios.length && <p>Chưa có kịch bản nghiên cứu đã nhập.</p>}

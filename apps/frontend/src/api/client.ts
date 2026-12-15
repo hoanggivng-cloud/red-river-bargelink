@@ -1,5 +1,6 @@
+import { getAuthSnapshot, expireSession, clearCsrf } from '../context/authSession'
 const baseUrl =
-  import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000/api/v1'
+  import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:3000/api/v1'
 
 export function getApiBaseUrl(): string {
   return baseUrl.replace(/\/$/, '')
@@ -109,7 +110,7 @@ function summarizeHttpError(
     ) {
       return {
         message:
-          'Máy chủ đang ở chế độ chỉ đọc: chưa có xác thực người dùng nên thêm, sửa, xóa và nhập dữ liệu bị khóa. Dữ liệu không bị thay đổi.',
+          'Máy chủ đang ở chế độ chỉ đọc: quyền ghi chưa được cấp nên thêm, sửa, xóa và nhập dữ liệu bị khóa. Dữ liệu không bị thay đổi.',
         details: [],
       }
     }
@@ -201,6 +202,11 @@ async function request<T>(
       method,
       headers,
       signal: controller.signal,
+      credentials: path.startsWith('/auth/') || getAuthSnapshot().kind === 'authenticated' ? 'include' : 'same-origin',
+    }
+    if (method !== 'GET') {
+      if (path === '/auth/login') headers['X-F14-Client'] = 'browser-v1'
+      else if (getAuthSnapshot().csrfToken) headers['X-CSRF-Token'] = getAuthSnapshot().csrfToken!
     }
     if (options?.body !== undefined) {
       if (options.body instanceof FormData) {
@@ -214,8 +220,12 @@ async function request<T>(
 
     const response = await fetch(`${getApiBaseUrl()}${path}`, init)
     if (!response.ok) {
-      throw await parseErrorResponse(response)
+      const error = await parseErrorResponse(response)
+      if (path !== '/auth/login' && response.status === 401 && getAuthSnapshot().kind === 'authenticated' && !error.code?.startsWith('EIR_')) expireSession()
+      if (response.status === 403 && error.code === 'AUTH_CSRF_INVALID') clearCsrf()
+      throw error
     }
+    if (method !== 'GET' && !path.startsWith('/auth/') && getAuthSnapshot().kind === 'authenticated' && typeof window.dispatchEvent === 'function') window.dispatchEvent(new Event('bargelink:session-activity'))
     if (response.status === 204) {
       return undefined as T
     }

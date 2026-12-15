@@ -32,7 +32,7 @@ export function resolveEirBrowserUpload(
     return {
       available: false,
       reason:
-        'Máy chủ chưa cho phép trình duyệt gửi chứng từ: ứng dụng chưa có đăng nhập người vận hành được phê duyệt. Theo hợp đồng API hiện tại, chỉ người vận hành gửi được chứng từ qua công cụ tin cậy trên máy chủ.',
+        'Máy chủ chưa cho phép trình duyệt gửi chứng từ: đăng nhập người vận hành không tự cấp quyền tải lên; M5 về danh tính audit và quyền trên hồ sơ chưa được mở. Theo hợp đồng API hiện tại, chỉ người vận hành gửi được chứng từ qua công cụ tin cậy trên máy chủ.',
     }
   }
   return {

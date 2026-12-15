@@ -90,7 +90,7 @@ test('local demo fails closed and actual F3 controls reflect capability', async 
       createElement(EirWorkspace),
     ),
   )
-  assert.doesNotMatch(html, /<fieldset[^>]*disabled/)
+  assert.match(html, /<fieldset[^>]*disabled/) // M3/M5 remains closed even if local-demo reads exist.
   assert.doesNotMatch(html, /<option value="real"|<option value="estimated"/)
   assert.match(html, /synthetic/)
 })

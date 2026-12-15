@@ -1,3 +1,5 @@
+import { useAuthSession } from '../../context/useAuthSession'
+import { resolveBusinessAccess } from '../../context/businessAccess'
 import { useDataMode } from '../../context/useDataMode'
 import { canUseEirLocalDemo } from '../../utils/eirLocalDemoAccess'
 import { useCallback, useEffect, useState } from 'react'
@@ -24,7 +26,10 @@ function seasonLabel(season: string | null): string {
 }
 
 export function LiveEirTravelTimePanel() {
-  const { capabilities } = useDataMode()
+  const { dataMode, capabilities } = useDataMode()
+  const auth = useAuthSession()
+  const seedAccess = resolveBusinessAccess('eirSeed', dataMode, capabilities, auth)
+  const canSeed = dataMode === 'api' && seedAccess.canWrite
   const enabled = canUseEirLocalDemo(capabilities)
   const [minHoursText, setMinHoursText] = useState('0.5')
   const [maxHoursText, setMaxHoursText] = useState('120')
@@ -81,7 +86,7 @@ export function LiveEirTravelTimePanel() {
   }, [loadStats])
 
   const handleSeedPair = async () => {
-    if (!enabled || seeding) return
+    if (!canSeed || seeding) return
     setSeeding(true)
     setError(null)
     setNotice(null)
@@ -102,7 +107,7 @@ export function LiveEirTravelTimePanel() {
     }
   }
 
-  if (!enabled) return <StateNotice kind="empty" title="Thống kê demo chưa được bật" description="F10 cần kho EIR synthetic cô lập; chưa có quyền vận hành hoặc xác thực F14." />
+  if (!enabled) return <StateNotice kind="empty" title="Thống kê demo chưa được bật" description="Kho EIR synthetic cho F10 chưa được bật. Đăng nhập không thay thế gate nghiệp vụ hoặc M5." />
   return (
     <div className="page-stack">
       <SectionCard
@@ -163,7 +168,7 @@ export function LiveEirTravelTimePanel() {
             <button
               type="button"
               className="btn btn--primary btn--sm"
-              disabled={loading || seeding}
+              disabled={!canSeed || loading || seeding}
               onClick={() => void handleSeedPair()}
             >
               {seeding
@@ -172,6 +177,7 @@ export function LiveEirTravelTimePanel() {
             </button>
           </div>
 
+          {!canSeed && <p role="status">{seedAccess.reason} Shortcut tự xác nhận fixture không được cấp quyền trong M3.</p>}
           {notice && (
             <div className="feedback-banner feedback-banner--success" role="status">
               <span>{notice}</span>

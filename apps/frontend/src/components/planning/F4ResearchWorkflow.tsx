@@ -1,3 +1,6 @@
+import { useAuthSession } from '../../context/useAuthSession'
+import { useDataMode } from '../../context/useDataMode'
+import { resolveBusinessAccess } from '../../context/businessAccess'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { checkResearchBreakeven, listBreakevenOptions, listImportedScenarios, type ImportedScenario, type ResearchBreakevenResponse } from '../../api/researchPlanning'
 import { calculateTlc, getTlcOptions, type TlcReply } from '../../api/researchTotalCost'
@@ -14,6 +17,10 @@ import './f4Workflow.css'
 const INITIAL_BETA_BPS = 1000
 
 export function ResearchTotalCostPanel() {
+  const auth = useAuthSession()
+  const {dataMode,capabilities} = useDataMode()
+  const access=resolveBusinessAccess('researchCalculate',dataMode,capabilities,auth)
+  const canCalculate=dataMode==='api' && access.canWrite
   const [scenarios, setScenarios] = useState<ImportedScenario[]>([])
   const [scenarioId, setScenarioId] = useState('')
   const [ids, setIds] = useState<string[]>([])
@@ -54,7 +61,7 @@ export function ResearchTotalCostPanel() {
   }, [])
 
   useEffect(() => {
-    if (!scenarioId || !validSelection || betaBps === null) return
+    if (!scenarioId || !validSelection || betaBps === null || (!sourceOnly && !canCalculate)) return
     const controller = new AbortController()
     const selectedIds = idsKey.split(',')
     const read = async () => {
@@ -75,7 +82,7 @@ export function ResearchTotalCostPanel() {
       if (!controller.signal.aborted && !isAbortError(e)) setOptions({ key: selectionKey, trips: [], raw: null, error: formatApiError(e).message })
     })
     return () => controller.abort()
-  }, [scenarioId, idsKey, betaBps, sourceOnly, validSelection, selectionKey])
+  }, [scenarioId, idsKey, betaBps, sourceOnly, validSelection, selectionKey, canCalculate])
 
   function invalidate() {
     active.current?.abort()
@@ -87,7 +94,7 @@ export function ResearchTotalCostPanel() {
   }
   async function submit(e: FormEvent) {
     e.preventDefault()
-    if (!ready || !trip?.selectable || betaBps === null || pending) return
+    if (!canCalculate || !ready || !trip?.selectable || betaBps === null || pending) return
     active.current?.abort()
     const controller = new AbortController(); active.current = controller
     setPending(true); setResult(null); setError('')
@@ -109,6 +116,7 @@ export function ResearchTotalCostPanel() {
 
   return <form className="f4-workflow page-stack" onSubmit={e => { void submit(e) }}>
     <div className="f4-research-label">Nghiên cứu · Chưa xác minh vận hành</div>
+    {!canCalculate && <p role="status">{access.reason} Tính toán Backend chưa được phép; dữ liệu nghiên cứu vẫn giữ nhãn synthetic.</p>}
     <div className="f4-demo-grid">
       <div className="f4-demo-col page-stack">
         <SectionCard title="1. Chọn hàng cần vận chuyển" description="Chọn kịch bản và đánh dấu các lô muốn so sánh. Hạn giao hiển thị theo giờ Việt Nam.">
@@ -142,7 +150,7 @@ export function ResearchTotalCostPanel() {
             {ready && <details><summary>Kiểm tra ghép chuyến gốc từ Backend</summary><pre>{JSON.stringify(options.raw, null, 2)}</pre></details>}
           </div></details>
           <div className="f4-compare-action f4-compare-action--sticky"><div><strong>{totals.lots} lô · {totals.containers} container · {totals.teu} TEU</strong><p>{trip ? `${trip.fullCharter ? 'Thuê nguyên chuyến' : 'Mua chỗ định kỳ'} · ${trip.code}` : 'Chưa chọn chuyến đáp ứng điều kiện'}</p></div>
-            <button type="submit" className="btn btn--primary f4-compare-button" disabled={!ready || !trip?.selectable || pending}>{pending ? 'Đang so sánh…' : 'SO SÁNH CHI PHÍ'}</button>
+            <button type="submit" className="btn btn--primary f4-compare-button" disabled={!canCalculate || !ready || !trip?.selectable || pending}>{pending ? 'Đang so sánh…' : 'SO SÁNH CHI PHÍ'}</button>
           </div>
         </SectionCard>
       </div>
