@@ -17,6 +17,7 @@ import {
   type OcrExtractResponse,
 } from '../integrations/ocr-extraction.client';
 import { OcrValidationClient } from '../integrations/ocr-validation.client';
+import { OcrTravelTimesClient } from '../integrations/ocr-travel-times.client';
 import { setupApp } from '../setup';
 import { EirPersistenceService } from '../eir-persistence/eir-persistence.service';
 const database = process.env.F14_AUTH_TEST_DATABASE_URL;
@@ -110,6 +111,7 @@ integration(
       review_reasons: ['SYNTHETIC_REVIEW'],
       can_confirm: true,
     });
+    const travel = jest.fn().mockResolvedValue({ summary: [] });
     type Login = { cookie: string; csrf: string };
     let uploader: Login, reviewer: Login, both: Login, viewer: Login;
     async function login(index: number): Promise<Login> {
@@ -160,6 +162,8 @@ integration(
         .useValue({ extract })
         .overrideProvider(OcrValidationClient)
         .useValue({ validate })
+        .overrideProvider(OcrTravelTimesClient)
+        .useValue({ compute: travel })
         .compile();
       app = module.createNestApplication();
       setupApp(app);
@@ -638,6 +642,76 @@ integration(
         .post('/api/v1/eirs/local-demo/documents')
         .set('Origin', origin)
         .expect(404);
+    });
+    test('F10 session statistics use only confirmed session pages, once per SHA-256', async () => {
+      const confirmed = await upload();
+      const pending = await upload();
+      const pages = [1, 2].map((pageNumber) => ({
+        pageNumber,
+        editedFields: {
+          container_number: 'CSQU3054383',
+          issuer_code: 'SYN_F10_ORIGIN',
+          transaction_type: 'GATE_OUT',
+          event_time_utc: '2026-12-10T0' + pageNumber + ':00:00Z',
+          vehicle_mode: 'truck',
+        },
+        eventTimeConfirmed: true,
+      }));
+      await post(base + '/' + confirmed.document.id + '/confirm', reviewer)
+        .send({ ...snapshot(confirmed), pages })
+        .expect(200);
+      travel.mockClear();
+      const stats = '/api/v1/eirs/session/statistics/travel-times';
+      await request(server).get(stats).set('Origin', origin).expect(401);
+      await get(stats, viewer).expect(403);
+      await get(stats + '?minHours=5&maxHours=1', reviewer).expect(400);
+      await get(stats + '?minSamples=0', reviewer).expect(400);
+      expect(travel).not.toHaveBeenCalled();
+      const res = await get(stats + '?minSamples=2', reviewer).expect(200);
+      expect(res.headers['cache-control']).toBe('no-store');
+      const sent = (travel.mock.calls as unknown[][])[0][0] as {
+        records: Array<{
+          record_id: string;
+          status: string;
+          data_status: string;
+        }>;
+        rules: { min_samples: number };
+      };
+      const ids = sent.records.map((r) => r.record_id);
+      expect(ids).toEqual(
+        expect.arrayContaining([
+          confirmed.document.id + ':p1',
+          confirmed.document.id + ':p2',
+        ]),
+      );
+      expect(ids.some((id) => id.startsWith(pending.document.id))).toBe(false);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(
+        sent.records.every(
+          (r) => r.status === 'confirmed' && r.data_status === 'SYNTHETIC',
+        ),
+      ).toBe(true);
+      expect(sent.rules.min_samples).toBe(2);
+      const body = res.body as {
+        provenance: { source: string; confirmedOnly: boolean };
+        counts: { distinctContent: number; confirmedDocuments: number };
+      };
+      expect(body.provenance).toMatchObject({
+        source: 'postgresql_session_workflow',
+        confirmedOnly: true,
+      });
+      const confirmedRows = await db.phieuEir.findMany({
+        where: {
+          status: 'confirmed',
+          dataLabel: 'synthetic',
+          uploaderUserId: { not: null },
+        },
+        select: { sha256: true },
+      });
+      expect(body.counts.confirmedDocuments).toBe(confirmedRows.length);
+      expect(body.counts.distinctContent).toBe(
+        new Set(confirmedRows.map((r) => r.sha256)).size,
+      );
     });
   },
 );
