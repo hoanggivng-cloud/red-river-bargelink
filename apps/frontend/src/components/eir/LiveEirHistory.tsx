@@ -238,7 +238,7 @@ export function LiveEirHistory() {
           <button type="button">Tải lên và chạy OCR</button>{' '}
           <button type="button">Xác nhận</button>{' '}
           <button type="button">Từ chối</button>
-          <p>Ứng dụng chưa có đăng nhập người vận hành, nên các thao tác tải lên và xác nhận tại màn hình lịch sử bị khóa.{demoActive ? ' Dùng tab Số hóa EIR cho phiên demo loopback.' : ''}</p>
+          <p>Đăng nhập không tự mở quyền EIR: tải lên và xác nhận vẫn khóa đến M5 về danh tính audit và quyền trên hồ sơ. Chế độ mô phỏng không ghi Backend.</p>
         </fieldset>
         <div className="catalog-actions">
           <button

@@ -10,25 +10,28 @@ import {
   TruckIcon,
   UserIcon,
 } from '../components/icons/AppIcons'
-import { authenticateDemoAccount, validateLoginInputs } from '../context/authSession'
+import { validateLoginInputs } from '../context/authSession'
 import loginBarge from '../assets/login-container-barge.webp'
 
 type LoginPageProps = {
   onEnterDemo: (rememberMe: boolean) => void
+  onLogin?: (username:string,password:string)=>Promise<void>
+  busy?: boolean
+  sessionMessage?: string|null
+  onRetry?: ()=>void
 }
 
-export function LoginPage({ onEnterDemo }: LoginPageProps) {
+export function LoginPage({ onEnterDemo, onLogin, busy=false, sessionMessage=null, onRetry }: LoginPageProps) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [rememberMe, setRememberMe] = useState(true)
   const [fieldErrors, setFieldErrors] = useState<{
     usernameError: string | null
     passwordError: string | null
   }>({ usernameError: null, passwordError: null })
   const [authError, setAuthError] = useState<string | null>(null)
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const validation = validateLoginInputs(username, password)
     setFieldErrors(validation)
@@ -37,14 +40,12 @@ export function LoginPage({ onEnterDemo }: LoginPageProps) {
       return
     }
 
-    const result = authenticateDemoAccount(username, password)
-    if (!result.ok) {
-      setAuthError(result.error)
-      return
-    }
-
+    if(busy || !onLogin)return
     setAuthError(null)
-    onEnterDemo(rememberMe)
+    try { await onLogin(username,password) }
+    catch { setAuthError('Đăng nhập chưa thành công. Kiểm tra thông báo từ Backend bên dưới.') }
+    finally { setPassword('') }
+
   }
 
   return (
@@ -101,10 +102,10 @@ export function LoginPage({ onEnterDemo }: LoginPageProps) {
       <main className="login-form-pane">
         <div className="login-card">
           <header className="login-card__header">
-            <span className="feature-tag">Cổng truy cập Demo</span>
+            <span className="feature-tag">Cổng truy cập nghiên cứu</span>
             <h2 className="login-card__title">Đăng nhập hệ thống</h2>
             <p className="login-card__subtitle">
-              Đăng nhập bằng tài khoản Demo để mở trang Tổng quan với dữ liệu mô phỏng.
+              Đăng nhập bằng tài khoản Backend. Quyền thao tác vẫn phụ thuộc capability và chính sách nghiệp vụ.
             </p>
           </header>
 
@@ -192,21 +193,11 @@ export function LoginPage({ onEnterDemo }: LoginPageProps) {
               )}
             </div>
 
-            <div className="login-remember-row">
-              <label className="login-remember-check">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                />
-                <span>Ghi nhớ đăng nhập</span>
-              </label>
-              <span className="login-remember-hint">
-                Duy trì phiên Demo khi tải lại trang (không lưu mật khẩu)
-              </span>
-            </div>
+            <p className="login-remember-hint">Phiên được Backend quản lý bằng cookie HttpOnly; không lưu mật khẩu hoặc token vào bộ nhớ trình duyệt lâu dài.</p>
+            {sessionMessage && <div className="login-notice login-notice--error" role="status"><p>{sessionMessage}</p></div>}
+            {onRetry && <button type="button" className="btn btn--secondary" disabled={busy} onClick={onRetry}>Kiểm tra lại phiên</button>}
 
-            {authError && (
+            {authError && !sessionMessage && (
               <div className="login-notice login-notice--error" role="alert">
                 <AlertCircleIcon size={18} />
                 <div>
@@ -217,19 +208,21 @@ export function LoginPage({ onEnterDemo }: LoginPageProps) {
             )}
 
             <div className="login-actions">
-              <button type="submit" className="btn btn--primary login-btn">
+              <button type="submit" className="btn btn--primary login-btn" disabled={busy || !onLogin}>
                 <LogInIcon size={16} />
-                <span>Đăng nhập</span>
+                <span>{busy ? 'Đang xác nhận phiên…' : 'Đăng nhập'}</span>
               </button>
 
               <button
                 type="button"
                 className="btn btn--secondary login-btn"
-                onClick={() => onEnterDemo(rememberMe)}
+                disabled={busy}
+                onClick={() => onEnterDemo(false)}
               >
                 <span>Trải nghiệm bản Demo</span>
               </button>
             </div>
+            <p className="login-remember-hint">Bản Demo chỉ dùng dữ liệu mô phỏng; danh tính chưa xác minh và không cấp quyền Backend.</p>
           </form>
         </div>
       </main>

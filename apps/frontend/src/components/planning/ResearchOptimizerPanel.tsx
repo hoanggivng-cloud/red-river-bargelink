@@ -1,3 +1,6 @@
+import { useAuthSession } from '../../context/useAuthSession'
+import { useDataMode } from '../../context/useDataMode'
+import { resolveBusinessAccess } from '../../context/businessAccess'
 import { useState, type FormEvent } from 'react'
 import { formatApiError } from '../../api/client'
 import {
@@ -110,6 +113,10 @@ export function ResearchF4Result({ result }: { result: ResearchF4Response }) {
 }
 
 export function ResearchOptimizerPanel() {
+  const auth=useAuthSession()
+  const {dataMode,capabilities}=useDataMode()
+  const access=resolveBusinessAccess('optimizerCalculate',dataMode,capabilities,auth)
+  const canCalculate=enabled && dataMode==='api' && access.canWrite
   const [mode, setMode] = useState<ResearchObjective>('cheapest')
   const [epsilon, setEpsilon] = useState('')
   const [delta, setDelta] = useState('')
@@ -118,11 +125,11 @@ export function ResearchOptimizerPanel() {
   const [pending, setPending] = useState<'f4' | 'f5' | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  if (!enabled) {
+  if (!canCalculate) {
     return (
       <SectionCard title="Optimizer nghiên cứu" className="research-optimizer">
         <div className="research-optimizer__notice" role="note">
-          <strong>Đang tắt</strong>
+          <strong>Đang khóa</strong><span>{access.reason}</span>
           <span>Chạy thử F4/F5 trên dữ liệu nghiên cứu chỉ khả dụng khi được bật rõ ràng trong môi trường phát triển. Tạo và lưu kế hoạch vận hành chưa khả dụng.</span>
         </div>
       </SectionCard>

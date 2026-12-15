@@ -1,3 +1,5 @@
+import { useAuthSession } from '../../context/useAuthSession'
+import { resolveBusinessAccess } from '../../context/businessAccess'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { formatApiError, isAbortError } from '../../api/client'
 import {
@@ -64,10 +66,8 @@ export function WeeklyPlanningPanel() {
   const { dataService, dataMode, mockSimulation, capabilities } = useDataMode()
   // Plan creation runs only when the server reports it (POST /plans does not
   // exist yet); otherwise the primary action is an input check, never "run".
-  const planCreateAvailable =
-    dataMode === 'api' &&
-    capabilities.kind === 'ready' &&
-    capabilities.capabilities.planCreate
+  const auth = useAuthSession()
+  const planCreateAvailable = dataMode === 'api' && resolveBusinessAccess('planCreate',dataMode,capabilities,auth).canWrite
 
   const [executionMode, setExecutionMode] =
     useState<F5ExecutionMode>('input_check')

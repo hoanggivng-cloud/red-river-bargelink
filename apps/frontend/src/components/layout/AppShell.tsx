@@ -31,6 +31,8 @@ type AppShellProps = {
   healthState: HealthState
   session?: UiSession | null
   onLogout?: () => void
+  authBusy?: boolean
+  onRefreshSession?: ()=>void
   children: ReactNode
 }
 
@@ -73,6 +75,8 @@ export function AppShell({
   healthState,
   session = null,
   onLogout,
+  authBusy=false,
+  onRefreshSession,
   children,
 }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -287,7 +291,7 @@ export function AppShell({
                 <span className="account-menu__name">
                   {session ? session.displayName : 'Xem trước UI'}
                 </span>
-                <span className="account-menu__tag">Demo</span>
+                <span className="account-menu__tag">{session?.kind==='authenticated' ? 'Backend' : 'Demo'}</span>
                 <ChevronDownIcon size={14} className="account-menu__chevron" />
               </button>
 
@@ -296,16 +300,16 @@ export function AppShell({
                   <div className="account-menu__summary">
                     <strong>{session ? session.displayName : 'Phiên xem trước'}</strong>
                     <span>
-                      {session
-                        ? `Tài khoản Demo (@${session.username}) · Chưa kết nối xác thực TV5`
-                        : 'Chưa kết nối xác thực Backend (F14 chờ triển khai)'}
+                      {session?.kind==='authenticated' ? `Phiên Backend · ${session.roles.join(', ')}` : 'Xem trước Demo · Danh tính chưa xác minh'}
                     </span>
                   </div>
+                  {session?.kind==='authenticated' && <button type="button" role="menuitem" className="account-menu__action" disabled={authBusy} onClick={onRefreshSession}>Kiểm tra phiên</button>}
                   <div className="account-menu__divider" />
                   <button
                     type="button"
                     role="menuitem"
                     className="account-menu__action account-menu__action--danger"
+                    disabled={authBusy}
                     onClick={() => {
                       setAccountMenuOpen(false)
                       if (onLogout) {

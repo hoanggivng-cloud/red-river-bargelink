@@ -21,7 +21,8 @@
     "test:p0": "node --test tests/p0.test.mjs",
     "test:tv2-live-component": "node --test tests/tv2-live-component.test.mjs",
     "test:optimizer-live": "node --test tests/optimizer-live.test.mjs",
-    "test:stabilization": "node --test tests/stabilization.test.mjs"
+    "test:stabilization": "node --test tests/stabilization.test.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@types/three": "0.187.0",

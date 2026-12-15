@@ -1,3 +1,5 @@
+import { useAuthSession } from '../../context/useAuthSession'
+import { resolveBusinessAccess } from '../../context/businessAccess'
 import { canUseEirLocalDemo } from '../../utils/eirLocalDemoAccess'
 import { EirAuditTimeline } from './EirAuditTimeline'
 import { useEffect, useRef, useState } from 'react'
@@ -136,7 +138,10 @@ function buildPageDrafts(
 export function EirWorkspace() {
   const { dataService, dataMode, mockSimulation, capabilities } = useDataMode()
 
-  const canMutate = dataMode === 'mock' || canUseEirLocalDemo(capabilities)
+  const auth = useAuthSession()
+  const canReadWorkspace = dataMode === 'mock' || canUseEirLocalDemo(capabilities)
+  const access = resolveBusinessAccess('eirUpload', dataMode, capabilities, auth)
+  const canMutate = access.canWrite
 
   const [documents, setDocuments] = useState<EirDocumentItem[]>([])
   const [shipments, setShipments] = useState<ShipmentRecord[]>([])
@@ -189,7 +194,7 @@ export function EirWorkspace() {
   } | null>(null)
 
   const depsKey = `${dataMode}-${mockSimulation}-${reloadTick}`
-  const loadingList = canMutate && loadedKey !== depsKey
+  const loadingList = canReadWorkspace && loadedKey !== depsKey
   const uploadSelection = useRef(0)
 
   useEffect(() => {
@@ -230,7 +235,7 @@ export function EirWorkspace() {
 
   useEffect(() => {
     const controller = new AbortController()
-    if (!canMutate) return () => controller.abort()
+    if (!canReadWorkspace) return () => controller.abort()
     const shipmentsPromise = dataService
       .listShipments({ page: 1, limit: 100 }, controller.signal)
       .then((res) => res.data)
@@ -264,7 +269,7 @@ export function EirWorkspace() {
 
     return () => controller.abort()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataMode, dataService, depsKey, canMutate])
+  }, [dataMode, dataService, depsKey, canReadWorkspace])
 
   const activeDoc = documents.find((d) => d.id === selectedDocId) ?? null
   const canReview = canMutate && (dataMode === 'mock' || Boolean(activeDoc?.reviewSnapshot))
@@ -673,7 +678,7 @@ export function EirWorkspace() {
         </div>
       </div>
 
-      {!canMutate && <p role="status">Chưa được phép tải lên hoặc review EIR. Hãy kiểm tra trạng thái Backend; hồ sơ nghiên cứu vẫn đọc ở tab Hồ sơ đã lưu.</p>}
+      {!canMutate && <p role="status">{access.reason} Chưa được phép tải lên hoặc review EIR; hồ sơ nghiên cứu vẫn đọc ở tab Hồ sơ đã lưu.</p>}
       <fieldset className="page-stack" aria-label="Thao tác EIR demo" disabled={!canMutate} style={{minWidth:0, border:0, padding:0, margin:0}}>
       <SectionCard
         title="1. Tiếp nhận chứng từ EIR &amp; chạy OCR"

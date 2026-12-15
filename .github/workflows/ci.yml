@@ -337,8 +337,11 @@ jobs:
           cache: npm
           cache-dependency-path: apps/frontend/package-lock.json
       - run: npm ci
+      - name: Install Backend dependencies used by shared frontend contract tests
+        run: npm ci --prefix ../backend
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build
   python:
     runs-on: ubuntu-latest

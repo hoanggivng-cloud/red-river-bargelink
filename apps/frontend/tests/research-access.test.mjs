@@ -21,8 +21,8 @@ test('research capabilities fail closed independently of operational planCreate'
   }
   const read = parseServerCapabilities({ researchScenarioRead: true, researchPlanningWrite: 'true' })
   assert.deepEqual(resolveResearchAccess('api', { kind: 'ready', capabilities: read }), { canRead: true, canWrite: false })
-  const both = parseServerCapabilities({ researchScenarioRead: true, researchPlanningWrite: true })
-  assert.deepEqual(resolveResearchAccess('api', { kind: 'ready', capabilities: both }), { canRead: true, canWrite: true })
+  const both = parseServerCapabilities({ authentication:'session', researchScenarioRead: true, researchPlanningWrite: true })
+  assert.deepEqual(resolveResearchAccess('api', { kind: 'ready', capabilities: both }), { canRead: true, canWrite: false }) // No authenticated permission.
   assert.deepEqual(resolveResearchAccess('mock', { kind: 'ready', capabilities: both }), { canRead: false, canWrite: false })
   assert.equal(both.planCreate, false)
 })
@@ -126,8 +126,7 @@ test('re-selecting Backend preserves loaded read-only F5 capabilities in Chrome'
       return r.result.value
     }
     for (let n = 0; n < 40 && !await evaluate('!!document.querySelector("#login-username")'); n++) await pause(100)
-    const { DEMO_ACCOUNT } = await load('context/authSession.ts')
-    await evaluate(`(()=>{const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;for(const [id,value] of ${JSON.stringify([['login-username', DEMO_ACCOUNT.username], ['login-password', DEMO_ACCOUNT.password]])}){const e=document.getElementById(id);set.call(e,value);e.dispatchEvent(new Event('input',{bubbles:true}))}document.querySelector('form').requestSubmit()})()`)
+    await evaluate(`([...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Trải nghiệm bản Demo')).click()`)
     await pause(400)
     await evaluate(`(()=>{const button=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Backend');if(button.getAttribute('aria-pressed')!=='true')button.click()})()`)
     await evaluate(`location.hash='#/planning?tab=f5&source=api'`)

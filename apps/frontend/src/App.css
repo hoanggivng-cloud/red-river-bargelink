@@ -7441,3 +7441,6 @@ a.overview-attention-item:hover {
   font-size: 0.8rem;
   color: var(--text-secondary);
 }
+
+.auth-preview-notice { margin: 0; padding: .65rem 1rem; background: var(--color-surface, #fff); color: var(--color-text-muted, #475569); border-bottom: 1px solid var(--color-border, #e2e8f0); font-size: .8125rem; overflow-wrap: anywhere; }
+.account-menu__name { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
