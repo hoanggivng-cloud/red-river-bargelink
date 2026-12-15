@@ -113,6 +113,9 @@ function SessionEirWorkspaceContent() {
     [notice, setNotice] = useState(''),
     [reload, setReload] = useState(0)
   const epoch = useRef(0)
+  // Synchronous in-flight lock: two clicks in the same tick must not send two requests.
+  const inFlight = useRef(false)
+  const fileInput = useRef<HTMLInputElement>(null)
   const detail = documents.find((d) => d.document.id === selected)
   const canReview =
     hasReview &&
@@ -161,7 +164,8 @@ function SessionEirWorkspaceContent() {
     action: () => Promise<SessionEirDetail | void>,
     message: string,
   ) {
-    if (busy) return
+    if (busy || inFlight.current) return
+    inFlight.current = true
     const version = epoch.current
     setBusy(true)
     setError('')
@@ -183,6 +187,7 @@ function SessionEirWorkspaceContent() {
         setValidated(false)
       }
     } finally {
+      inFlight.current = false
       if (epoch.current === version) setBusy(false)
     }
   }
@@ -250,6 +255,7 @@ function SessionEirWorkspaceContent() {
           <div className="eir-upload-panel">
             <label className="eir-dropzone session-eir__dropzone">
               <input
+                ref={fileInput}
                 aria-label="Tệp EIR xác thực"
                 type="file"
                 accept="application/pdf,image/jpeg,image/png"
@@ -291,7 +297,14 @@ function SessionEirWorkspaceContent() {
                   onClick={() => {
                     if (canUpload && file)
                       void execute(
-                        () => uploadSessionEir(file),
+                        () =>
+                          uploadSessionEir(file).then((saved) => {
+                            // A stored upload clears the picker, so a late second
+                            // click cannot send the same file again.
+                            setFile(null)
+                            if (fileInput.current) fileInput.current.value = ''
+                            return saved
+                          }),
                         'Đã lưu hồ sơ pending và uploader từ session PostgreSQL.',
                       )
                   }}
