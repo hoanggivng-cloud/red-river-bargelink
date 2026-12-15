@@ -192,3 +192,15 @@ test('400/401/403/404/409/500 cannot return a successful decision', async () => 
     delete globalThis.window
   }
 })
+
+
+test('M5 verified audit requires session source and never promotes synthetic provenance', async () => {
+  const { EirAuditTimeline } = await vite.ssrLoadModule('/src/components/eir/EirAuditTimeline.tsx')
+  const base = { eventType: 'confirmed', occurredAt: '2026-12-15T08:00:00Z', revision: 1, resultingStatus: 'confirmed', sourceAttemptNumber: 1, reason: null, actorVerification: 'verified' }
+  const render = source => renderToStaticMarkup(createElement(EirAuditTimeline, { events: [{...base, actorSource: source}] })).replaceAll('<!-- -->', '')
+  assert.match(render('session'), /Đã xác minh bởi Backend/)
+  assert.match(render('session'), /15:00/)
+  assert.match(render('session'), /không xác minh dữ liệu synthetic/)
+  assert.doesNotMatch(render('local_demo'), /Người thao tác: Đã xác minh/)
+  assert.doesNotMatch(render(undefined), /Người thao tác: Đã xác minh/)
+})

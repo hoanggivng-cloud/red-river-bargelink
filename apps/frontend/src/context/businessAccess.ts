@@ -103,7 +103,7 @@ export function resolveBusinessAccess(
     return {
       canWrite: false,
       reason: action.startsWith('eir')
-        ? 'EIR vẫn chỉ đọc: chờ M5 về danh tính audit và quyền trên hồ sơ.'
+        ? 'EIR vẫn chỉ đọc: luồng review có xác minh chưa mở cho trình duyệt; cần gate nghiệp vụ và uploader hợp lệ.'
         : 'Chức năng ghi này chưa được cấp quyền theo hợp đồng M3.',
     }
   if (
