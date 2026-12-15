@@ -35,6 +35,7 @@ Mỗi hàng cùng author/date ở đầu record. Cột reviewer/owner là ngư�
 | Ngày | D | Thay đổi | Trạng thái |
 |---|---|---|---|
 | 16/12/2026 | D4 | Throttle ACCOUNT chỉ giữ lượt của lần đăng nhập thất bại: lượt reserve của request đã xác minh mật khẩu được hoàn trong transaction tạo session. Không reset lần sai trước đó; bucket PEER 20/60 s vẫn tính cả thành công; reserve atomic trước hash giữ nguyên. Nguyên nhân: nghiệm thu M6 xác nhận 5 lần đăng nhập hợp lệ/15 phút khóa tài khoản demo. | IMPLEMENTER_DECIDED |
+| 16/12/2026 | D10 (mới) | Ghi F1/F2 synthetic có xác thực: thêm hai vai trò chuyên biệt `CATALOG_EDITOR` (catalog:write) và `SHIPMENT_EDITOR` (shipment:write, shipment:import); ADMIN/PLANNER/VIEWER không đổi, không wildcard. Permission map `f14-mvp-rbac.v2`. `CATALOG_WRITES_ENABLED` chỉ hợp lệ cùng auth ở `loopback_http` + development/test. Mỗi ghi chạy trong một transaction Serializable gồm kiểm lại session/quyền, thao tác nghiệp vụ và một dòng `business_write_audit` (append-only với UPDATE). 671 lô nghiên cứu (theo `research_scenario.uuidBindings`) và địa điểm TV2/nghiên cứu không sửa/xóa được qua API. Không đổi dữ liệu có sẵn, không backfill. Chi tiết: `docs/api/f14-business-rbac-mvp-v1.md` mục D10. | IMPLEMENTER_DECIDED |
 
 ## Dependency và advisory snapshot
 

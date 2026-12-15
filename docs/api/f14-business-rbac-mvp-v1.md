@@ -46,3 +46,24 @@ Positive permission admission có unit test và HTTP probe test-only dùng sessi
 Không có schema/migration/dependency upgrade trong M3. Advisory nền của M2, đặc biệt body-parser HIGH, vẫn cần remediation/security review riêng; không coi CI xanh là npm audit sạch hoặc production readiness. Các bản vá dependency chưa commit trong clone security-review trước không được nhập âm thầm vào PR M3.
 
 M4: frontend session/cookie/CSRF, timeout/multi-tab, capabilities giao với permissions, trình bày lỗi 401/403. M5: verified EIR actors từ session, transaction review+audit, uploader/resource/self-review policy; không backfill actor cũ hoặc dùng dev-token trong browser. M3 không giải quyết OCR engine readiness.
+
+## D10 — Ghi F1/F2 có xác thực (16/12/2026)
+
+Trạng thái: IMPLEMENTER_DECIDED, chỉ cho môi trường synthetic cô lập. Bảng inventory M3 ở trên giữ nguyên làm lịch sử; D10 thay đổi các hàng locations/routes/tariffs/shipments/imports như sau.
+
+| Endpoint | Permission | Vai trò được gán | Ghi chú |
+|---|---|---|---|
+| POST/PATCH/DELETE locations, routes, tariffs | catalog:write | CATALOG_EDITOR | Địa điểm có `tv2_provenance` → 409 `LOCATION_TV2_PROVENANCE_IMMUTABLE`; địa điểm dùng bởi lô nghiên cứu → 409 `LOCATION_RESEARCH_BOUND_IMMUTABLE` |
+| POST/PATCH/DELETE shipments | shipment:write | SHIPMENT_EDITOR | Lô nằm trong `research_scenario.uuidBindings.shipments` → 409 `RESEARCH_SHIPMENT_IMMUTABLE` |
+| POST imports/excel (dryRun=false) | shipment:import (+ catalog:write nếu workbook có dòng Locations/Routes/Tariffs) | SHIPMENT_EDITOR (+ CATALOG_EDITOR) | `referenceCode` trùng trong file → 400; đã tồn tại trong DB → 409, không ghi đè |
+
+- Permission version: `f14-mvp-rbac.v2`. ADMIN, PLANNER, OCR_UPLOADER, EIR_REVIEWER, VIEWER không đổi; ADMIN không có quyền ghi nghiệp vụ. Vai trò phải được gán rõ (bootstrap `AUTH_BOOTSTRAP_ROLES=CATALOG_EDITOR` hoặc `SHIPMENT_EDITOR`).
+- Gate: `AUTH_ENABLED` + `CATALOG_WRITES_ENABLED` + profile `loopback_http` + NODE_ENV development/test + peer loopback + Origin chính xác + CSRF. Cấu hình HTTPS/production bật `CATALOG_WRITES_ENABLED` cùng auth bị từ chối khi khởi động.
+- `GET /capabilities` báo `catalogWrites=true` chỉ khi gate bật **và** auth bật. Frontend chỉ bật nút khi capability ∩ permission của phiên: tab Danh mục cần catalog:write, trang Lô hàng cần shipment:write, nhập Excel thật cần shipment:import.
+- Atomic: `BusinessWriteAuditService.run` mở transaction Serializable, `authorizeInTransaction` (session/user/permission kiểm lại), chạy ghi nghiệp vụ, rồi chèn `business_write_audit` (actor_user_id, action, resource_type, resource_id, permission, permission_version, occurred_at, context). Lỗi ở bất kỳ bước nào → không có dữ liệu và không có audit. Xung đột serialization → 409 `BUSINESS_WRITE_CONFLICT`. Import Excel ghi audit trong chính transaction import, context gồm SHA-256 file, tên, kích thước, số dòng theo sheet.
+- Audit chặn UPDATE bằng trigger. DELETE không bị trigger chặn (giống `eir_review_audit`); quyền DB ở môi trường dùng chung là việc của owner hạ tầng.
+- Migrations: `20261216100000_business_write_roles` (enum), `20261216100100_business_write_audit` (check vai trò, bảng audit). Không backfill, không đổi dữ liệu có sẵn.
+
+Kiểm thử: `src/auth/business-writes.integration.spec.ts` trên PostgreSQL disposable (F14_AUTH_TEST_DATABASE_URL) — tạo/sửa/xóa với vai trò đúng và audit, từ chối 6 vai trò khác, thiếu CSRF/Origin sai/không phiên/gate tắt, đổi vai trò giữa phiên, ghi thất bại không để lại audit, lô và địa điểm nghiên cứu/TV2 bất biến, import có provenance, trùng `referenceCode`. Không chạm 671 lô nghiên cứu của DB nghiệm thu.
+
+Giới hạn: không có phê duyệt owner TV5/TV4 cho vai trò mới; không phải quyền vận hành thật; HTTPS/shared deployment chưa được kiểm.
