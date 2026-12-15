@@ -21,7 +21,6 @@ import {
   EIR_VEHICLE_MODES,
   type EirDocumentItem,
   type EirExtractedFields,
-  type EirRecord,
   type LiveOcrFixtureKey,
   type MockEirScenarioKey,
 } from '../../types/eir'
@@ -33,7 +32,6 @@ import {
   formatShortEntityId,
   isoToDatetimeLocalVn,
 } from '../../utils/formatters'
-import { formatPercentVi } from '../../utils/numberFormat'
 import {
   AlertCircleIcon,
   CheckCircleIcon,
@@ -43,13 +41,10 @@ import {
 } from '../icons/AppIcons'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
-import { StatusBadge, type BadgeTone } from '../ui/StatusBadge'
+import { StatusBadge } from '../ui/StatusBadge'
+import { EIR_RECORD_STATUS_TONE, formatEirConfidence } from './eirPresentation'
 
-const RECORD_STATUS_TONE: Record<EirRecord['status'], BadgeTone> = {
-  pending: 'warning',
-  confirmed: 'success',
-  rejected: 'danger',
-}
+const RECORD_STATUS_TONE = EIR_RECORD_STATUS_TONE
 
 const FIELD_LABELS: Record<string, string> = {
   container_number: 'Số container (ISO 6346)',
@@ -121,10 +116,7 @@ function toStrictUtcSeconds(localValue: string): string | null {
   return iso.replace(/\.\d{3}Z$/, 'Z')
 }
 
-function formatConfidence(score: number | undefined): string {
-  if (score === undefined || !Number.isFinite(score)) return 'không có'
-  return formatPercentVi(Math.max(0, Math.min(1, score)) * 100, 0)
-}
+const formatConfidence = formatEirConfidence
 
 function buildPageDrafts(
   doc: EirDocumentItem,
