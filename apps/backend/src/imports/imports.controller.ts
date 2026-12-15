@@ -1,3 +1,5 @@
+import { BusinessMutation } from '../auth/business-policy';
+import { ExcelImportAuthorizationInterceptor } from '../auth/business-authorization.guard';
 import {
   BadRequestException,
   Controller,
@@ -33,6 +35,10 @@ export class ImportsController {
   ) {}
 
   @Post('excel')
+  @BusinessMutation(null, {
+    flag: 'CATALOG_WRITES_ENABLED',
+    deferredImport: true,
+  })
   @ApiOperation({
     summary:
       'Validate or import an XLSX workbook (assumption pending contract approval).',
@@ -74,6 +80,7 @@ export class ImportsController {
         callback(null, true);
       },
     }),
+    ExcelImportAuthorizationInterceptor,
   )
   async upload(
     @UploadedFile() file: Express.Multer.File | undefined,

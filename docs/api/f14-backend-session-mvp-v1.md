@@ -1,5 +1,7 @@
 # F14 M2 — Backend Session Authentication MVP
 
+> Đây là baseline M2. [M3 Business Authorization](f14-business-rbac-mvp-v1.md) bổ sung guard trên business routes và chỉ cho phép explicit research opt-in ở profile HTTP loopback; không mở EIR/Catalog hoặc thay ma trận quyền.
+
 Baseline triển khai: main `a0de9336802db738643c747df313f7e924662a2a`; đã fast-forward lên `a327fdd59f760f4060a66d7a07eb92b6ed5bba5c` (hai commit frontend, không overlap Backend). Main đã merge PR #71 với [D1–D9 IMPLEMENTER_DECIDED](../decisions/f14-mvp-implementer-decisions-v1.md). M2 thực thi [contract](f14-operator-session-auth-proposal-v1.md), không tự biến quyết định implementer thành owner/team approval. Đây là backend foundation, không F14 hoàn chỉnh hoặc production readiness.
 
 ## Phạm vi

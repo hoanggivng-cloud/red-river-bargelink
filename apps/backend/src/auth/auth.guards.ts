@@ -12,7 +12,7 @@ import { AuthService } from './auth.service';
 import { authError, readSessionToken, validCsrf } from './auth.security';
 import type { AuthRequest } from './auth.types';
 import type { Permission } from './auth.permissions';
-const PERMISSION = 'f14:permission';
+export const PERMISSION = 'f14:permission';
 export const RequirePermission = (permission: Permission) =>
   SetMetadata(PERMISSION, permission);
 @Injectable()

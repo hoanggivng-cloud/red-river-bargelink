@@ -281,6 +281,17 @@ export class AuthService {
       return this.response(session.user, updated, csrf);
     });
   }
+  /** Recheck live permission and session at business admission, before dispatch. */
+  async authorizeBusiness(context: AuthContext, permission: Permission) {
+    await this.transaction(async (tx, now) => {
+      const { session } = await this.validSession(tx, context.tokenHash, now);
+      this.requirePermission(session.user.roles, permission);
+      await tx.authSession.update({
+        where: { id: session.id },
+        data: { lastSeenAt: now },
+      });
+    });
+  }
   async logout(context: AuthContext) {
     await this.transaction(async (tx, now) => {
       const { session } = await this.validSession(tx, context.tokenHash, now);

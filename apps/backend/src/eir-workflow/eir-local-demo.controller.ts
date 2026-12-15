@@ -1,3 +1,4 @@
+import { BusinessMutation } from '../auth/business-policy';
 import { isApprovedLocalDemoOrigin } from '../config/cors-origins';
 import {
   BadRequestException,
@@ -168,6 +169,10 @@ export class EirLocalDemoController {
   }
 
   @Post('documents')
+  @BusinessMutation('eir:upload', {
+    flag: 'EIR_LOCAL_DEMO_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.CREATED)
   @UseInterceptors(
     FileInterceptor('file', {
@@ -231,6 +236,7 @@ export class EirLocalDemoController {
   }
 
   @Post('fixtures')
+  @BusinessMutation(null, { flag: 'EIR_LOCAL_DEMO_ENABLED', requiresM5: true })
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({ summary: 'Run real Python OCR on a bundled test fixture.' })
   loadFixture(@Body() body: Record<string, unknown>) {
@@ -250,6 +256,10 @@ export class EirLocalDemoController {
   }
 
   @Post('documents/:documentId/validate')
+  @BusinessMutation('eir:validate', {
+    flag: 'EIR_LOCAL_DEMO_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Validate edited fields via Python /v1/validate.' })
   validate(
@@ -287,6 +297,10 @@ export class EirLocalDemoController {
   }
 
   @Post('documents/:documentId/confirm')
+  @BusinessMutation('eir:review', {
+    flag: 'EIR_LOCAL_DEMO_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Revalidate all pages and confirm EIR document.' })
   confirm(
@@ -307,6 +321,10 @@ export class EirLocalDemoController {
   }
 
   @Post('documents/:documentId/reject')
+  @BusinessMutation('eir:review', {
+    flag: 'EIR_LOCAL_DEMO_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Reject a pending EIR document with reason.' })
   reject(
@@ -327,6 +345,7 @@ export class EirLocalDemoController {
   }
 
   @Post('seed-travel-pair')
+  @BusinessMutation(null, { flag: 'EIR_LOCAL_DEMO_ENABLED', requiresM5: true })
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({
     summary: 'Extract and confirm a matched synthetic GATE_OUT/GATE_IN pair.',

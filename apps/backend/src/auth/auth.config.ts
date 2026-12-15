@@ -55,13 +55,21 @@ export function validateAuthEnvironment(env: Record<string, unknown>) {
   )
     throw new Error('F14 public origin must match the explicit allowlist');
   for (const flag of [
+    'RESEARCH_PLANNING_ENABLED',
+    'OPTIMIZER_RESEARCH_DEMO_ENABLED',
+  ])
+    if (
+      (env[flag] === true || env[flag] === 'true') &&
+      (profile !== 'loopback_http' ||
+        !['development', 'test'].includes(String(env.NODE_ENV)))
+    )
+      throw new Error(`F14 M3 requires isolated loopback research for ${flag}`);
+  for (const flag of [
     'CATALOG_WRITES_ENABLED',
     'EIR_UPLOAD_ENABLED',
     'EIR_REVIEW_MUTATIONS_ENABLED',
     'EIR_LOCAL_DEMO_ENABLED',
-    'RESEARCH_PLANNING_ENABLED',
     'PLANNING_WORKER_ENABLED',
-    'OPTIMIZER_RESEARCH_DEMO_ENABLED',
   ])
     if (env[flag] === true || env[flag] === 'true')
       throw new Error(`F14 M2 does not allow ${flag}`);

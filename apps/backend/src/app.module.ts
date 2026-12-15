@@ -1,7 +1,8 @@
+import { BusinessAuthorizationGuard } from './auth/business-authorization.guard';
 import { AuthModule } from './auth/auth.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
+import { APP_FILTER, APP_INTERCEPTOR, APP_GUARD } from '@nestjs/core';
 import { validateEnvironment } from './config/environment';
 import { HealthModule } from './health/health.module';
 import { CapabilitiesModule } from './capabilities/capabilities.module';
@@ -42,6 +43,7 @@ import { ResearchPlanningModule } from './research-planning/research-planning.mo
     ResearchPlanningModule,
   ],
   providers: [
+    { provide: APP_GUARD, useExisting: BusinessAuthorizationGuard },
     { provide: APP_FILTER, useClass: HttpExceptionFilter },
     { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
   ],

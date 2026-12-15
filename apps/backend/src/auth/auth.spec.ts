@@ -34,17 +34,33 @@ describe('F14 configuration and cryptographic boundary', () => {
   });
   it.each([
     'CATALOG_WRITES_ENABLED',
-    'RESEARCH_PLANNING_ENABLED',
     'EIR_LOCAL_DEMO_ENABLED',
     'EIR_UPLOAD_ENABLED',
     'EIR_REVIEW_MUTATIONS_ENABLED',
     'PLANNING_WORKER_ENABLED',
-    'OPTIMIZER_RESEARCH_DEMO_ENABLED',
   ])('does not enable legacy %s with auth', (flag) => {
     expect(() =>
       validateAuthEnvironment({ ...testAuthConfig(), [flag]: 'true' }),
     ).toThrow();
   });
+  it.each(['RESEARCH_PLANNING_ENABLED', 'OPTIMIZER_RESEARCH_DEMO_ENABLED'])(
+    'allows explicit isolated M3 %s but never shared/production writes',
+    (flag) => {
+      expect(
+        validateAuthEnvironment({ ...testAuthConfig(), [flag]: 'true' })
+          .AUTH_ENABLED,
+      ).toBe(true);
+      expect(() =>
+        validateAuthEnvironment({
+          ...testAuthConfig(),
+          AUTH_COOKIE_PROFILE: 'https',
+          AUTH_PUBLIC_ORIGIN: 'https://demo.example',
+          FRONTEND_ORIGINS: 'https://demo.example',
+          [flag]: 'true',
+        }),
+      ).toThrow();
+    },
+  );
   it('rejects noncanonical/shared keys, local store, insecure production and foreign origins', () => {
     const env = testAuthConfig();
     for (const override of [
