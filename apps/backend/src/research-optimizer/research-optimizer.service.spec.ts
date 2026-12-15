@@ -1,6 +1,13 @@
 import { BadRequestException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { BreakEvenOptimizerClient } from '../integrations/breakeven-optimizer.client';
+import {
+  BreakEvenInvalidResponseError,
+  BreakEvenNetworkError,
+  BreakEvenOptimizerClient,
+  BreakEvenTimeoutError,
+  BreakEvenUpstreamError,
+} from '../integrations/breakeven-optimizer.client';
+import type { F4ErrorResponse } from '../integrations/f4-wire';
 import { F5V2OptimizerClient } from '../integrations/f5-v2-optimizer.client';
 import type { F5V2SolveInput } from '../integrations/f5-v2-optimizer.client';
 import { ResearchOptimizerService } from './research-optimizer.service';
@@ -81,4 +88,31 @@ describe('ResearchOptimizerService', () => {
     ).rejects.toThrow(/disabled/);
     expect(f5.solve).not.toHaveBeenCalled();
   });
+
+  const upstream = (code: string) =>
+    new BreakEvenUpstreamError(422, {
+      contract_version: 'f4.1',
+      request_id: 'r',
+      status: 'ERROR',
+      code,
+      message: 'x',
+      missing_inputs: [],
+      details: {},
+    } as unknown as F4ErrorResponse);
+  it.each([
+    [upstream('SYNTHETIC_NOT_ALLOWED'), 503, 'OPTIMIZER_SYNTHETIC_NOT_ALLOWED'],
+    [upstream('INVALID_INPUT'), 502, 'OPTIMIZER_REJECTED'],
+    [new BreakEvenTimeoutError('t'), 503, 'OPTIMIZER_TIMEOUT'],
+    [new BreakEvenNetworkError('n', true), 503, 'OPTIMIZER_UNAVAILABLE'],
+    [new BreakEvenInvalidResponseError('i'), 502, 'OPTIMIZER_INVALID_RESPONSE'],
+  ])(
+    'maps F4 failure %#/%s to %s with an explicit code',
+    async (error, status, code) => {
+      f4.calculate.mockRejectedValueOnce(error);
+      await expect(service.calculateF4()).rejects.toMatchObject({
+        status,
+        response: { code },
+      });
+    },
+  );
 });
