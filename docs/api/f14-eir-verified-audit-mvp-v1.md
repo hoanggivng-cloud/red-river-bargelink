@@ -3,6 +3,8 @@
 Baseline main: `2da0dc6c441286312c75cfaef0a808da4901280a` (#78 đã merge).
 Ngày kiểm chứng: 15/12/2026, Asia/Ho_Chi_Minh. [D1–D9](../decisions/f14-mvp-implementer-decisions-v1.md) vẫn `IMPLEMENTER_DECIDED`; không ghi nhận approval nhóm mới.
 
+> M5.1: [contract session workflow](f14-eir-session-workflow-v1.md) bổ sung gate riêng, mặc định tắt. Các giới hạn HTTP dưới đây là baseline M5; route legacy vẫn giữ nguyên.
+
 ## Phạm vi và gate còn đóng
 
 M5 cung cấp đường service/repository cho uploader và reviewer từ session thật, transactional review trên PostgreSQL disposable và hiển thị audit qua F3. **Chưa cung cấp verified browser review HTTP có thể sử dụng.** Không bật flag hay sửa guard M3, dev-token, Origin, CSRF, loopback, local-store hoặc capability. `requiresM5` trên các route legacy vẫn đóng; không suy từ tên milestone rằng HTTP route đã được phép.
