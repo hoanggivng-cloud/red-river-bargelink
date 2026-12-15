@@ -61,6 +61,7 @@ describe('EirWorkflowService', () => {
         shipmentId: 'shipment-uuid',
       },
       undefined,
+      undefined,
     );
     expect(review.loadPendingHistory).toHaveBeenCalledWith({
       documentId: document.id,
@@ -70,6 +71,7 @@ describe('EirWorkflowService', () => {
       attemptNumber: 1,
       ocrResult: ocr,
       snapshot,
+      replayed: false,
     });
   });
 

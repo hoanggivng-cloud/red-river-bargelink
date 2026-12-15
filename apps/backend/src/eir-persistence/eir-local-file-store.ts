@@ -89,6 +89,9 @@ interface StoreFileShape {
 function hydrateDocument(raw: StoredDocumentJson): PhieuEir {
   return {
     uploaderUserId: null,
+    idempotencyKeySha256: null,
+    requestFingerprint: null,
+    duplicateOfId: null,
     id: raw.id,
     shipmentId: raw.shipmentId,
     storageKey: raw.storageKey,
