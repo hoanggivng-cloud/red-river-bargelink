@@ -52,8 +52,10 @@ describe('ShipmentsService', () => {
       create: jest.Mock;
       update: jest.Mock;
       delete: jest.Mock;
+      aggregate: jest.Mock;
     };
     diemNut: { findMany: jest.Mock };
+    $transaction: jest.Mock;
   };
   let service: ShipmentsService;
 
@@ -66,8 +68,12 @@ describe('ShipmentsService', () => {
         create: jest.fn(),
         update: jest.fn(),
         delete: jest.fn(),
+        aggregate: jest.fn().mockResolvedValue({
+          _sum: { containers20ft: null, containers40ft: null },
+        }),
       },
       diemNut: { findMany: jest.fn() },
+      $transaction: jest.fn((ops: Array<Promise<unknown>>) => Promise.all(ops)),
     };
     service = new ShipmentsService(prisma as unknown as PrismaService);
   });
@@ -75,6 +81,9 @@ describe('ShipmentsService', () => {
   it('lists with stable pagination, search and supported filters', async () => {
     prisma.loHang.findMany.mockResolvedValueOnce([shipment]);
     prisma.loHang.count.mockResolvedValueOnce(21);
+    prisma.loHang.aggregate.mockResolvedValueOnce({
+      _sum: { containers20ft: 33, containers40ft: 20 },
+    });
     const query = Object.assign(new ListShipmentsQueryDto(), {
       page: 2,
       limit: 10,
@@ -92,12 +101,26 @@ describe('ShipmentsService', () => {
       originNode: origin,
       destinationNode: destination,
     });
+    // Filter totals cover every matching row, not only the returned page.
     expect(result.meta).toEqual({
       page: 2,
       limit: 10,
       total: 21,
       totalPages: 3,
+      filteredTotals: {
+        containers20ft: 33,
+        containers40ft: 20,
+        containerCount: 53,
+        teuTotal: 73,
+      },
     });
+    const aggregate = prisma.loHang.aggregate.mock.calls as unknown as Array<
+      [Prisma.LoHangAggregateArgs]
+    >;
+    expect(aggregate[0][0].where).toEqual(
+      (prisma.loHang.findMany.mock.calls[0] as [Prisma.LoHangFindManyArgs])[0]
+        .where,
+    );
     const calls = prisma.loHang.findMany.mock.calls as unknown as Array<
       [Prisma.LoHangFindManyArgs]
     >;

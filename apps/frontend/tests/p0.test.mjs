@@ -174,6 +174,25 @@ test('F2 Mock validates container counts and cutoff; CRUD and Excel dry-run pres
   }
 })
 
+test('F2 filtered totals cover every page, while page totals stay separate', async () => {
+  const service = mock.mockDataService
+  const all = await service.listShipments({ page: 1, limit: 100 })
+  const first = await service.listShipments({ page: 1, limit: 2 })
+  const containers = all.data.reduce((n, s) => n + s.containers20ft + s.containers40ft, 0)
+  const teu = all.data.reduce((n, s) => n + s.containers20ft + 2 * s.containers40ft, 0)
+  assert.ok(all.meta.total > 2, 'mock needs more than one page')
+  assert.deepEqual(
+    [first.meta.filteredTotals.containerCount, first.meta.filteredTotals.teuTotal],
+    [containers, teu],
+  )
+  const pageContainers = first.data.reduce((n, s) => n + s.containers20ft + s.containers40ft, 0)
+  assert.ok(pageContainers < containers)
+  const source = readFileSync(new URL('../src/pages/ShipmentsPage.tsx', import.meta.url), 'utf8')
+  assert.match(source, /lô khớp bộ lọc/)
+  assert.match(source, /tổng mọi trang: \$\{meta\.filteredTotals\.containerCount\} container/)
+  assert.match(source, /trang \$\{meta\.page\}\/\$\{Math\.max\(1, meta\.totalPages\)\}: \$\{items\.length\} lô/)
+})
+
 test('F3 accepts a local PDF and reports empty, unsupported and unreadable files', async () => {
   const { validateClientEirUpload } = await vite.ssrLoadModule('/src/utils/eirValidation.ts')
   const bytes = readFileSync(new URL('../public/eir-fixtures/icd_valid_barge.pdf', import.meta.url))

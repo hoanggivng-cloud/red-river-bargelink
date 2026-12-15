@@ -89,7 +89,7 @@ export class ShipmentsService {
         : {}),
     };
 
-    const [shipments, total] = await Promise.all([
+    const [shipments, total, sums] = await this.prisma.$transaction([
       this.prisma.loHang.findMany({
         where,
         include: shipmentRelations,
@@ -98,7 +98,14 @@ export class ShipmentsService {
         take: query.limit,
       }),
       this.prisma.loHang.count({ where }),
+      this.prisma.loHang.aggregate({
+        where,
+        _sum: { containers20ft: true, containers40ft: true },
+      }),
     ]);
+    // Totals over every row matching the filter (all pages), not the page.
+    const containers20ft = sums._sum.containers20ft ?? 0;
+    const containers40ft = sums._sum.containers40ft ?? 0;
 
     return {
       data: shipments.map((shipment) => this.serialize(shipment)),
@@ -107,6 +114,12 @@ export class ShipmentsService {
         limit: query.limit,
         total,
         totalPages: Math.ceil(total / query.limit),
+        filteredTotals: {
+          containers20ft,
+          containers40ft,
+          containerCount: containers20ft + containers40ft,
+          teuTotal: containers20ft + 2 * containers40ft,
+        },
       },
     };
   }

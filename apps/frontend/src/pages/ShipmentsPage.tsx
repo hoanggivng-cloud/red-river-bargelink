@@ -350,7 +350,11 @@ function ShipmentsWorkspace() {
         description={
           loading || loadError
             ? 'Giờ hiển thị theo giờ Việt Nam (UTC+7).'
-            : `${meta.total} lô · trang này ${pageContainerTotal} container, ${pageTeuTotal} TEU · giờ Việt Nam (UTC+7).`
+            : `${meta.total} lô khớp bộ lọc${
+                meta.filteredTotals
+                  ? ` · tổng mọi trang: ${meta.filteredTotals.containerCount} container / ${meta.filteredTotals.teuTotal} TEU`
+                  : ''
+              } · trang ${meta.page}/${Math.max(1, meta.totalPages)}: ${items.length} lô, ${pageContainerTotal} container / ${pageTeuTotal} TEU · giờ Việt Nam (UTC+7).`
         }
       >
         <div className="catalog-toolbar">
