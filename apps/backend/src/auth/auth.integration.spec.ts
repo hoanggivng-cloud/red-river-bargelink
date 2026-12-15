@@ -193,27 +193,44 @@ integration('F14 real PostGIS sessions and HTTP boundary', () => {
       ).toBe(1);
     },
   );
-  it('enforces account quota and Retry-After without success resetting the bucket', async () => {
-    await login();
-    for (let i = 0; i < 4; i++)
-      await request(server)
-        .post('/api/v1/auth/login')
-        .set('Origin', origin)
-        .set('X-F14-Client', 'browser-v1')
-        .send({ username: names.viewer, password: 'wrong' })
-        .expect(401);
-    const r = await request(server)
+  const attempt = (username: string, pass: string) =>
+    request(server)
       .post('/api/v1/auth/login')
       .set('Origin', origin)
       .set('X-F14-Client', 'browser-v1')
-      .send({ username: names.viewer, password })
-      .expect(429);
+      .send({ username, password: pass });
+  it('enforces account quota on failures and Retry-After; a success does not reset earlier failures', async () => {
+    await login();
+    for (let i = 0; i < 4; i++)
+      await attempt(names.viewer, 'wrong').expect(401);
+    // The verified success returns only its own reservation (4 failures remain).
+    await login();
+    await attempt(names.viewer, 'wrong').expect(401);
+    const r = await attempt(names.viewer, password).expect(429);
     expect(Number(r.headers['retry-after'])).toBeGreaterThan(0);
     expect(await db.authEvent.count({ where: { type: 'RATE_LIMITED' } })).toBe(
       1,
     );
   });
-  it('shares atomic quota across independent service/database clients', async () => {
+  it('does not lock out repeated legitimate logins, logout and re-login', async () => {
+    for (let i = 0; i < 8; i++) {
+      const s = await login();
+      await request(server)
+        .post('/api/v1/auth/logout')
+        .set('Origin', origin)
+        .set('X-F14-Client', 'browser-v1')
+        .set('Cookie', s.cookie)
+        .set('X-CSRF-Token', s.csrf)
+        .expect(204);
+    }
+    expect(await db.authEvent.count({ where: { type: 'LOGIN_SUCCESS' } })).toBe(
+      8,
+    );
+    expect(await db.authEvent.count({ where: { type: 'RATE_LIMITED' } })).toBe(
+      0,
+    );
+  });
+  it('shares atomic failure quota across independent service/database clients', async () => {
     const second = new PrismaService(app.get(ConfigService));
     try {
       const other = new AuthService(
@@ -224,19 +241,47 @@ integration('F14 real PostGIS sessions and HTTP boundary', () => {
       const responses = await Promise.all(
         Array.from({ length: 7 }, (_, i) =>
           (i % 2 ? auth : other)
-            .login(names.viewer, password, 'quota-peer')
+            .login(names.viewer, 'wrong-' + i, 'quota-peer')
             .then(
               () => 200,
               (e) => (e as { getStatus(): number }).getStatus(),
             ),
         ),
       );
-      expect(responses.filter((s) => s === 200)).toHaveLength(5);
+      expect(responses.filter((s) => s === 401)).toHaveLength(5);
       expect(responses.filter((s) => s === 429)).toHaveLength(2);
-      expect(await db.authSession.count()).toBe(5);
+      expect(await db.authSession.count()).toBe(0);
+      // Locked account stays locked for the correct password too.
+      await expect(
+        auth.login(names.viewer, password, 'quota-peer'),
+      ).rejects.toMatchObject({ status: 429 });
     } finally {
       await second.$disconnect();
     }
+  });
+  it('bounds in-flight account attempts and still applies the peer quota to successes', async () => {
+    // Reservations precede hashing, so at most 5 attempts per account are in flight.
+    const burst = await Promise.all(
+      Array.from({ length: 7 }, () =>
+        auth.login(names.viewer, password, 'peer-burst').then(
+          () => 200,
+          (e) => (e as { getStatus(): number }).getStatus(),
+        ),
+      ),
+    );
+    expect(burst.filter((s) => s === 200).length).toBeGreaterThanOrEqual(5);
+    expect(burst.every((s) => s === 200 || s === 429)).toBe(true);
+    await db.authLoginThrottle.deleteMany();
+    const sequential: number[] = [];
+    for (let i = 0; i < 22; i++)
+      sequential.push(
+        await auth.login(names.viewer, password, 'peer-seq').then(
+          () => 200,
+          (e) => (e as { getStatus(): number }).getStatus(),
+        ),
+      );
+    expect(sequential.slice(0, 20).every((s) => s === 200)).toBe(true);
+    expect(sequential.slice(20)).toEqual([429, 429]);
   });
   it('enforces peer quota across distinct unknown accounts and resets expired windows', async () => {
     for (let i = 0; i < 20; i++)
