@@ -85,3 +85,29 @@ test('M5.1 snapshot adapter rejects absent evidence and keeps exact displayed sn
     },
   )
 })
+test('M5.1 session EIR workspace only uses CSS classes that the TV6 styles define', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const source = await readFile(
+    new URL('../src/components/eir/SessionEirWorkspace.tsx', import.meta.url),
+    'utf8',
+  )
+  const css = (
+    await Promise.all(
+      ['../src/App.css', '../src/components/eir/sessionEirWorkspace.css'].map(
+        (path) => readFile(new URL(path, import.meta.url), 'utf8'),
+      ),
+    )
+  ).join('\n')
+  const classes = new Set(
+    [...source.matchAll(/className="([^"]+)"/g)].flatMap((m) =>
+      m[1].split(/\s+/).filter(Boolean),
+    ),
+  )
+  assert.ok(classes.size > 10)
+  assert.ok(!/className=\{/.test(source), 'dynamic classes are not checked')
+  const missing = [...classes].filter(
+    (name) =>
+      !new RegExp(`\\.${name.replace(/[-_]/g, '\\$&')}(?![\\w-])`).test(css),
+  )
+  assert.deepEqual(missing, [])
+})
