@@ -22,17 +22,17 @@ const policies = {
   catalogWrite: {
     permission: 'catalog:write',
     capability: 'catalogWrites',
-    gate: false,
+    gate: true,
   },
   shipmentWrite: {
     permission: 'shipment:write',
     capability: 'catalogWrites',
-    gate: false,
+    gate: true,
   },
   shipmentImport: {
     permission: 'shipment:import',
     capability: 'catalogWrites',
-    gate: false,
+    gate: true,
   },
   planCreate: {
     permission: 'plan:create',
