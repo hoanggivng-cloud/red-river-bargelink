@@ -11,10 +11,24 @@ import {
   validateSessionEir,
   type SessionEirDetail,
 } from '../../api/eirSession'
-import type { EirExtractedFields } from '../../types/eir'
+import {
+  EIR_SOURCE_KIND_LABELS,
+  EIR_STATUS_LABELS,
+  type EirExtractedFields,
+} from '../../types/eir'
+import { DATA_LABEL_META } from '../../types/catalog'
 import { SectionCard } from '../ui/SectionCard'
+import { StateNotice } from '../ui/StateNotice'
+import { StatusBadge } from '../ui/StatusBadge'
 import { EirAuditTimeline } from './EirAuditTimeline'
-import { AlertCircleIcon, CheckCircleIcon } from '../icons/AppIcons'
+import { EIR_RECORD_STATUS_TONE, formatEirConfidence } from './eirPresentation'
+import {
+  AlertCircleIcon,
+  CheckCircleIcon,
+  InfoIcon,
+  RefreshIcon,
+  ScanIcon,
+} from '../icons/AppIcons'
 import './sessionEirWorkspace.css'
 import {
   formatDateTimeVn,
@@ -32,6 +46,34 @@ const labels: Record<string, string> = {
   event_time_utc: 'Thời điểm sự kiện (UTC+7)',
   event_time_raw: 'Thời điểm trên phiếu',
   vehicle_mode: 'Phương thức vận tải',
+}
+type FieldHealth = 'valid' | 'review' | 'empty'
+// Presentation only: the same field-card tones as the TV6 F3 workspace.
+// Confirmation is still decided by the Backend validator, never by these tones.
+const FIELD_CARD_CLASS: Record<FieldHealth, string> = {
+  valid: 'form-field eir-field-card eir-field-card--valid',
+  review: 'form-field eir-field-card eir-field-card--review',
+  empty: 'form-field eir-field-card eir-field-card--empty',
+}
+const STATUS_DOT_CLASS: Record<FieldHealth, string> = {
+  valid: 'eir-status-dot eir-status-dot--valid',
+  review: 'eir-status-dot eir-status-dot--review',
+  empty: 'eir-status-dot eir-status-dot--empty',
+}
+const FIELD_HEALTH_LABEL: Record<FieldHealth, string> = {
+  valid: 'OCR không gắn cờ',
+  review: 'Cần kiểm tra',
+  empty: 'Chưa nhận dạng',
+}
+function fieldHealth(
+  value: unknown,
+  flagged: boolean,
+  confidence: number | undefined,
+): FieldHealth {
+  if (value === null || value === undefined || value === '') return 'empty'
+  if (flagged || (confidence !== undefined && confidence < 0.85))
+    return 'review'
+  return 'valid'
 }
 export function SessionEirWorkspace() {
   const auth = useAuthSession()
@@ -169,226 +211,440 @@ function SessionEirWorkspaceContent() {
       ),
     )
   }
+  const latestOcr = detail?.attempts.at(-1)?.ocrResult
+  const statusCount = (status: string) =>
+    documents.filter((d) => d.document.status === status).length
   return (
-    <div className="page-stack session-eir" data-testid="session-eir-workspace">
-      <SectionCard title="EIR PostgreSQL · Phiên xác thực · synthetic">
-        <div className="session-eir__body">
-          <p className="field-hint">
-            Luồng kiểm thử riêng: tài khoản tải lên và reviewer tách quyền.
-            OCR/validator phải xử lý thành công; đăng nhập không xác minh dữ liệu
-            hay phê duyệt vận hành. JSON local-demo vẫn tách biệt, chưa xác minh.
-          </p>
-          {!canRead && (
-            <p className="form-note" role="status">
-              Cần phiên Backend có quyền đọc EIR. Luồng này không dùng danh tính
-              Demo hoặc dev-token.
-            </p>
-          )}
-          {error && (
-            <div
-              className="feedback-banner feedback-banner--error"
-              role="alert"
-            >
-              <span className="feedback-banner__icon" aria-hidden="true">
-                <AlertCircleIcon size={18} />
-              </span>
-              <p className="feedback-banner__text">
-                {error} Hãy tải lại hồ sơ khi có xung đột; hệ thống không tự gửi
-                lại quyết định.
-              </p>
-            </div>
-          )}
-          {notice && (
-            <div
-              className="feedback-banner feedback-banner--success"
-              role="status"
-            >
-              <span className="feedback-banner__icon" aria-hidden="true">
-                <CheckCircleIcon size={18} />
-              </span>
-              <p className="feedback-banner__text">{notice}</p>
-            </div>
-          )}
-          <div className="session-eir__upload">
-            <label className="form-field">
-              <span>Chọn chứng từ synthetic PDF/JPEG/PNG</span>
+    <div
+      className="page-stack eir-workspace session-eir"
+      data-testid="session-eir-workspace"
+    >
+      <div className="f4-contract-notice" role="note">
+        <InfoIcon size={18} />
+        <div>
+          <strong>EIR PostgreSQL · phiên xác thực (F14) · synthetic:</strong>{' '}
+          Luồng kiểm thử riêng: tài khoản tải lên và reviewer tách quyền.
+          OCR/validator phải xử lý thành công; đăng nhập không xác minh dữ liệu
+          hay phê duyệt vận hành. JSON local-demo vẫn tách biệt, chưa xác minh.
+        </div>
+      </div>
+      {!canRead && (
+        <p className="form-note" role="status">
+          Cần phiên Backend có quyền đọc EIR. Luồng này không dùng danh tính
+          Demo hoặc dev-token.
+        </p>
+      )}
+
+      <SectionCard
+        title="1. Tiếp nhận chứng từ EIR &amp; chạy OCR"
+        description="Chọn chứng từ synthetic PDF/JPEG/PNG. NestJS gọi OCR và chỉ lưu hồ sơ pending khi OCR/validator xử lý thành công."
+        headerRight={
+          <StatusBadge tone={canUpload ? 'info' : 'neutral'} dot>
+            {canUpload
+              ? 'Phiên xác thực · được tải lên'
+              : 'Phiên xác thực · không có quyền tải lên'}
+          </StatusBadge>
+        }
+      >
+        <div className="eir-intake-grid">
+          <div className="eir-upload-panel">
+            <label className="eir-dropzone session-eir__dropzone">
               <input
                 aria-label="Tệp EIR xác thực"
-                className="field-input session-eir__file"
                 type="file"
                 accept="application/pdf,image/jpeg,image/png"
+                className="eir-dropzone__input"
                 disabled={!canUpload || busy}
                 onChange={(e) => {
                   setFile(e.target.files?.[0] ?? null)
                   setNotice('')
                 }}
               />
+              <ScanIcon size={22} />
+              <span className="dropzone-skeleton__title">
+                Kéo thả hoặc chọn chứng từ synthetic PDF/JPEG/PNG
+              </span>
+              <span className="dropzone-skeleton__desc">
+                Tệp được gửi qua NestJS cùng phiên đăng nhập; người tải lên
+                không thể tự review hồ sơ của mình.
+              </span>
             </label>
-            <button
-              type="button"
-              className="btn btn--primary"
-              disabled={!canUpload || !file || busy}
-              onClick={() => {
-                if (canUpload && file)
-                  void execute(
-                    () => uploadSessionEir(file),
-                    'Đã lưu hồ sơ pending và uploader từ session PostgreSQL.',
-                  )
-              }}
-            >
-              Tải lên EIR xác thực
-            </button>
-          </div>
-          {!canUpload && (
+            <div className="eir-local-file-box">
+              <div>
+                {file ? (
+                  <>
+                    <strong>Tệp đã chọn:</strong> <span>{file.name}</span>
+                    <div className="cell-secondary">
+                      {file.type || 'Chưa rõ định dạng'} ·{' '}
+                      {(file.size / 1024).toFixed(1)} KB
+                    </div>
+                  </>
+                ) : (
+                  <span className="cell-secondary">Chưa chọn tệp.</span>
+                )}
+              </div>
+              <div className="eir-local-file-box__actions">
+                <button
+                  type="button"
+                  className="btn btn--primary btn--sm"
+                  disabled={!canUpload || !file || busy}
+                  onClick={() => {
+                    if (canUpload && file)
+                      void execute(
+                        () => uploadSessionEir(file),
+                        'Đã lưu hồ sơ pending và uploader từ session PostgreSQL.',
+                      )
+                  }}
+                >
+                  Tải lên EIR xác thực
+                </button>
+              </div>
+            </div>
             <p className="field-hint">
-              Chỉ OCR_UPLOADER có quyền tải lên; EIR_REVIEWER có quyền review
-              riêng.
+              Nhãn dữ liệu: synthetic · chỉ dùng trong môi trường kiểm thử cô
+              lập.
             </p>
-          )}
+            {!canUpload && (
+              <p className="form-note">
+                Chỉ OCR_UPLOADER có quyền tải lên; EIR_REVIEWER có quyền review
+                riêng.
+              </p>
+            )}
+          </div>
+
+          <div className="eir-fixture-panel">
+            <div className="eir-queue-bar">
+              <div className="eir-queue-bar__head">
+                <strong>Hồ sơ PostgreSQL ({documents.length})</strong>
+                <span>
+                  Chờ duyệt: {statusCount('pending')} · Đã xác nhận:{' '}
+                  {statusCount('confirmed')} · Từ chối:{' '}
+                  {statusCount('rejected')}
+                </span>
+              </div>
+              <div className="action-row">
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
+                  disabled={!canRead || busy || loading}
+                  onClick={() => {
+                    setError('')
+                    setLoading(true)
+                    setReload((n) => n + 1)
+                  }}
+                >
+                  <RefreshIcon size={14} />
+                  <span>Tải lại hồ sơ EIR</span>
+                </button>
+              </div>
+              {!canRead ? (
+                <StateNotice
+                  kind="empty"
+                  title="Chưa có quyền đọc hồ sơ EIR"
+                  description="Đăng nhập bằng tài khoản có quyền eir:read để xem danh sách hồ sơ PostgreSQL."
+                />
+              ) : loading ? (
+                <StateNotice
+                  kind="loading"
+                  title="Đang tải hồ sơ PostgreSQL…"
+                  description="Đang đồng bộ hồ sơ EIR của phiên xác thực từ NestJS Backend."
+                />
+              ) : !documents.length ? (
+                <StateNotice
+                  kind="empty"
+                  title="Chưa có hồ sơ từ uploader xác thực"
+                  description="Hồ sơ JSON hoặc legacy không được đưa vào luồng này."
+                />
+              ) : (
+                <div
+                  className="eir-queue-list"
+                  role="group"
+                  aria-label="Hồ sơ EIR xác thực"
+                >
+                  {documents.map((d) => (
+                    <button
+                      key={d.document.id}
+                      type="button"
+                      data-document-id={d.document.id}
+                      aria-pressed={d.document.id === selected}
+                      className={
+                        d.document.id === selected
+                          ? 'eir-queue-item eir-queue-item--active'
+                          : 'eir-queue-item'
+                      }
+                      disabled={busy}
+                      onClick={() => choose(d)}
+                    >
+                      <span className="session-eir__queue-text">
+                        <span className="eir-queue-item__title">
+                          {d.document.originalFilename ?? 'Không có tên tệp'}
+                        </span>
+                        <span className="cell-secondary">
+                          {formatDateTimeVn(d.document.uploadedAt)} (UTC+7)
+                        </span>
+                      </span>
+                      <StatusBadge
+                        tone={EIR_RECORD_STATUS_TONE[d.document.status]}
+                      >
+                        {d.document.status}
+                      </StatusBadge>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </SectionCard>
-      <SectionCard title="Hồ sơ chờ review và nhật ký">
-        <div className="session-eir__body">
-          <p className="field-hint">
-            Bản gốc không được lưu để tải lại trong luồng kiểm thử này. Hãy đối
-            chiếu chứng từ gốc riêng; các trường bên dưới là snapshot OCR của
-            đúng SHA-256 đã lưu.
-          </p>
-          <div className="session-eir__toolbar">
-            <label className="form-field">
-              <span>Hồ sơ PostgreSQL</span>
-              <select
-                aria-label="Hồ sơ EIR xác thực"
-                className="field-select"
-                value={selected}
-                disabled={busy || !canRead}
-                onChange={(e) =>
-                  choose(documents.find((d) => d.document.id === e.target.value))
-                }
+
+      {error && (
+        <div className="feedback-banner feedback-banner--error" role="alert">
+          <AlertCircleIcon size={18} className="feedback-banner__icon" />
+          <span className="feedback-banner__text">
+            {error} Hãy tải lại hồ sơ khi có xung đột; hệ thống không tự gửi lại
+            quyết định.
+          </span>
+        </div>
+      )}
+      {notice && (
+        <div className="feedback-banner feedback-banner--success" role="status">
+          <CheckCircleIcon size={18} className="feedback-banner__icon" />
+          <span className="feedback-banner__text">{notice}</span>
+        </div>
+      )}
+
+      <div className="eir-demo-grid">
+        <SectionCard
+          title="2. Xem trước chứng từ gốc"
+          description="Đối chiếu số container, giờ sự kiện và loại giao dịch với chứng từ gốc trước khi review."
+          headerRight={
+            detail ? (
+              <StatusBadge tone={DATA_LABEL_META[detail.document.dataLabel].tone}>
+                {detail.document.dataLabel}
+              </StatusBadge>
+            ) : (
+              <StatusBadge tone="neutral">Chưa chọn</StatusBadge>
+            )
+          }
+        >
+          {!detail ? (
+            <StateNotice
+              kind="empty"
+              title="Chưa chọn hồ sơ EIR"
+              description="Chọn một hồ sơ trong danh sách Hồ sơ PostgreSQL ở thẻ 1."
+            />
+          ) : (
+            <div className="eir-preview-stack">
+              <StateNotice
+                kind="empty"
+                title="Bản gốc không được lưu để xem lại"
+                description="Bản gốc không được lưu để tải lại trong luồng kiểm thử này. Hãy đối chiếu chứng từ gốc riêng; các trường ở thẻ 3 là snapshot OCR của đúng SHA-256 đã lưu."
+              />
+              <details className="eir-diagnostics" open>
+                <summary>Thông tin hồ sơ &amp; lần OCR đã lưu</summary>
+                <dl className="detail-list">
+                  <div className="detail-row">
+                    <dt>Mã hồ sơ</dt>
+                    <dd>
+                      <code>{detail.document.id}</code>
+                    </dd>
+                  </div>
+                  <div className="detail-row">
+                    <dt>Trạng thái</dt>
+                    <dd>
+                      <strong>{detail.document.status}</strong>
+                    </dd>
+                  </div>
+                  <div className="detail-row">
+                    <dt>Tệp gốc</dt>
+                    <dd>
+                      {detail.document.originalFilename ?? 'Không có tên tệp'}
+                    </dd>
+                  </div>
+                  <div className="detail-row">
+                    <dt>Nguồn</dt>
+                    <dd>{detail.document.dataLabel}</dd>
+                  </div>
+                  <div className="detail-row">
+                    <dt>Tải lên (UTC+7)</dt>
+                    <dd>{formatDateTimeVn(detail.document.uploadedAt)}</dd>
+                  </div>
+                  <div className="detail-row">
+                    <dt>SHA-256</dt>
+                    <dd className="cell-mono">{detail.document.sha256}</dd>
+                  </div>
+                  {latestOcr && (
+                    <div className="detail-row">
+                      <dt>Engine &amp; số trang</dt>
+                      <dd>
+                        {latestOcr.engine.name} {latestOcr.engine.version} ·{' '}
+                        {latestOcr.page_count} trang ·{' '}
+                        {EIR_SOURCE_KIND_LABELS[latestOcr.source_kind] ??
+                          latestOcr.source_kind}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              </details>
+            </div>
+          )}
+        </SectionCard>
+
+        <SectionCard
+          title="3. Kết quả đọc OCR, đối soát &amp; xác nhận (F3)"
+          description="Sửa trường nếu cần, xác nhận thời điểm trên phiếu, bấm Kiểm tra trước khi Xác nhận hoặc Từ chối."
+          headerRight={
+            detail ? (
+              <StatusBadge
+                tone={EIR_RECORD_STATUS_TONE[detail.document.status]}
+                dot
               >
-                <option value="">Chọn hồ sơ</option>
-                {documents.map((d) => (
-                  <option key={d.document.id} value={d.document.id}>
-                    {d.document.originalFilename} · {d.document.status}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              type="button"
-              className="btn btn--secondary"
-              disabled={!canRead || busy || loading}
-              onClick={() => {
-                setError('')
-                setLoading(true)
-                setReload((n) => n + 1)
-              }}
-            >
-              Tải lại hồ sơ EIR
-            </button>
-          </div>
-          {canRead && loading && (
-            <p className="field-hint" role="status">
-              Đang tải hồ sơ PostgreSQL…
-            </p>
-          )}
-          {!loading && canRead && !documents.length && (
-            <p className="form-note">
-              Chưa có hồ sơ từ uploader xác thực. Hồ sơ JSON hoặc legacy không
-              được đưa vào luồng này.
-            </p>
-          )}
-          {detail && (
-            <>
-              <dl className="session-eir__meta">
-                <div>
-                  <dt>Mã hồ sơ</dt>
-                  <dd>
-                    <code>{detail.document.id}</code>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Trạng thái</dt>
-                  <dd>
-                    <strong>{detail.document.status}</strong>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Nguồn</dt>
-                  <dd>{detail.document.dataLabel}</dd>
-                </div>
-                <div>
-                  <dt>Tải lên</dt>
-                  <dd>{formatDateTimeVn(detail.document.uploadedAt)} (UTC+7)</dd>
-                </div>
-              </dl>
+                {EIR_STATUS_LABELS[detail.document.status]}
+              </StatusBadge>
+            ) : (
+              <StatusBadge tone="neutral">Chưa có hồ sơ</StatusBadge>
+            )
+          }
+        >
+          {!detail ? (
+            <StateNotice
+              kind="empty"
+              title="Chưa chọn bản ghi EIR"
+              description="Tải lên chứng từ mới hoặc chọn một hồ sơ trong danh sách ở thẻ 1."
+            />
+          ) : (
+            <div className="eir-review-stack">
+              <div className="f4-result-badges">
+                <StatusBadge tone={canReview ? 'success' : 'neutral'}>
+                  {canReview ? 'Phiên được phép review' : 'Chỉ xem'}
+                </StatusBadge>
+                {validated && (
+                  <StatusBadge tone="success">
+                    Validator cho phép xác nhận
+                  </StatusBadge>
+                )}
+                {latestOcr?.synthetic_marker_detected && (
+                  <StatusBadge tone="warning" dot>
+                    SYNTHETIC
+                  </StatusBadge>
+                )}
+              </div>
               {!canReview && (
                 <p className="form-note" role="status">
                   {detail.reviewEligibility.reason ??
                     'Phiên hiện tại không có quyền review.'}
                 </p>
               )}
-              {draft.map((page) => (
-                <fieldset
-                  key={page.pageNumber}
-                  className="session-eir__page"
-                  disabled={!canReview || busy}
-                >
-                  <legend>Trang {page.pageNumber}</legend>
-                  <div className="session-eir__fields">
-                    {Object.entries(page.editedFields).map(([key, value]) => (
-                      <label className="form-field" key={key}>
-                        <span>{labels[key] ?? key}</span>
-                        <input
-                          aria-label={`${labels[key] ?? key} trang ${page.pageNumber}`}
-                          className="field-input"
-                          type={
-                            key === 'event_time_utc'
-                              ? 'datetime-local'
-                              : key === 'teu'
-                                ? 'number'
-                                : 'text'
-                          }
-                          value={
-                            key === 'event_time_utc'
-                              ? value
-                                ? isoToDatetimeLocalVn(String(value))
-                                : ''
-                              : (value ?? '')
-                          }
-                          onChange={(e) =>
-                            edit(
-                              page.pageNumber,
-                              key as keyof EirExtractedFields,
-                              e.target.value,
-                            )
-                          }
-                        />
-                      </label>
-                    ))}
-                  </div>
-                  <label className="checkbox-field">
-                    <input
-                      type="checkbox"
-                      checked={page.eventTimeConfirmed}
-                      onChange={(e) => {
-                        setValidated(false)
-                        setDraft((ds) =>
-                          ds.map((p) =>
-                            p.pageNumber === page.pageNumber
-                              ? { ...p, eventTimeConfirmed: e.target.checked }
-                              : p,
-                          ),
+              {draft.map((page) => {
+                const record = latestOcr?.records.find(
+                  (r) => r.page === page.pageNumber,
+                )
+                return (
+                  <fieldset
+                    key={page.pageNumber}
+                    className="session-eir__page"
+                    disabled={!canReview || busy}
+                  >
+                    <legend>Trang {page.pageNumber}</legend>
+                    <div className="eir-form-grid">
+                      {Object.entries(page.editedFields).map(([key, value]) => {
+                        const health = fieldHealth(
+                          value,
+                          record?.needs_review_fields.includes(key) === true,
+                          record?.confidence_by_field[key],
                         )
-                      }}
-                    />
-                    <span>
-                      Đã kiểm tra thời điểm trên phiếu trang {page.pageNumber}
-                    </span>
-                  </label>
-                </fieldset>
-              ))}
-              <div className="action-row session-eir__actions">
+                        return (
+                          <label className={FIELD_CARD_CLASS[health]} key={key}>
+                            <span className="eir-field-label">
+                              <span className="eir-field-title">
+                                <i
+                                  className={STATUS_DOT_CLASS[health]}
+                                  aria-hidden="true"
+                                />
+                                {labels[key] ?? key}
+                              </span>
+                              <span
+                                className="eir-conf-pill"
+                                title={`Trạng thái: ${FIELD_HEALTH_LABEL[health]}`}
+                              >
+                                conf:{' '}
+                                {formatEirConfidence(
+                                  record?.confidence_by_field[key],
+                                )}
+                              </span>
+                            </span>
+                            <input
+                              aria-label={`${labels[key] ?? key} trang ${page.pageNumber}`}
+                              className="field-input"
+                              type={
+                                key === 'event_time_utc'
+                                  ? 'datetime-local'
+                                  : key === 'teu'
+                                    ? 'number'
+                                    : 'text'
+                              }
+                              value={
+                                key === 'event_time_utc'
+                                  ? value
+                                    ? isoToDatetimeLocalVn(String(value))
+                                    : ''
+                                  : (value ?? '')
+                              }
+                              onChange={(e) =>
+                                edit(
+                                  page.pageNumber,
+                                  key as keyof EirExtractedFields,
+                                  e.target.value,
+                                )
+                              }
+                            />
+                          </label>
+                        )
+                      })}
+                    </div>
+                    <div className="f4-stale-banner session-eir__confirm">
+                      <label className="checkbox-field">
+                        <input
+                          type="checkbox"
+                          checked={page.eventTimeConfirmed}
+                          onChange={(e) => {
+                            setValidated(false)
+                            setDraft((ds) =>
+                              ds.map((p) =>
+                                p.pageNumber === page.pageNumber
+                                  ? { ...p, eventTimeConfirmed: e.target.checked }
+                                  : p,
+                              ),
+                            )
+                          }}
+                        />
+                        <span>
+                          Đã kiểm tra thời điểm trên phiếu trang{' '}
+                          {page.pageNumber}
+                        </span>
+                      </label>
+                    </div>
+                  </fieldset>
+                )
+              })}
+              <p className="field-hint">
+                Lưu ý về confidence: đây là điểm thấp nhất của các box OCR trong
+                dòng (hoặc 1.00 với PDF có lớp chữ), không phải độ chính xác đã
+                hiệu chỉnh.
+              </p>
+              <label className="form-field">
+                <span>Lý do từ chối</span>
+                <input
+                  aria-label="Lý do từ chối EIR xác thực"
+                  className="field-input"
+                  value={reason}
+                  maxLength={500}
+                  disabled={!canReview || busy}
+                  placeholder="Ví dụ: ảnh mờ, phiếu sai lô…"
+                  onChange={(e) => setReason(e.target.value)}
+                />
+              </label>
+              <div className="eir-actions-bar">
                 <button
                   type="button"
                   className="btn btn--secondary"
@@ -439,22 +695,9 @@ function SessionEirWorkspaceContent() {
                 >
                   Xác nhận EIR xác thực
                 </button>
-              </div>
-              <div className="session-eir__reject">
-                <label className="form-field">
-                  <span>Lý do từ chối</span>
-                  <input
-                    aria-label="Lý do từ chối EIR xác thực"
-                    className="field-input"
-                    value={reason}
-                    maxLength={500}
-                    disabled={!canReview || busy}
-                    onChange={(e) => setReason(e.target.value)}
-                  />
-                </label>
                 <button
                   type="button"
-                  className="btn btn--secondary"
+                  className="btn btn--danger"
                   disabled={!canReview || busy || !reason.trim()}
                   onClick={() => {
                     if (canReview && reason.trim())
@@ -467,13 +710,11 @@ function SessionEirWorkspaceContent() {
                   Từ chối EIR xác thực
                 </button>
               </div>
-              <div className="session-eir__audit">
-                <EirAuditTimeline events={detail.audit} />
-              </div>
-            </>
+              <EirAuditTimeline events={detail.audit} />
+            </div>
           )}
-        </div>
-      </SectionCard>
+        </SectionCard>
+      </div>
     </div>
   )
 }

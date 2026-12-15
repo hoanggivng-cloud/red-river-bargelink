@@ -1,8 +1,9 @@
 import type { EirAuditItem } from '../../types/eir'
 import { formatDateTimeVn } from '../../utils/formatters'
+import './eirAuditTimeline.css'
 export function EirAuditTimeline({ events }: { events: EirAuditItem[] }) {
   return (
-    <section aria-label="Nhật ký quyết định EIR">
+    <section className="eir-audit" aria-label="Nhật ký quyết định EIR">
       <h3>Nhật ký quyết định review</h3>
       {!events.length ? (
         <p>Chưa có sự kiện xác nhận hoặc từ chối.</p>
