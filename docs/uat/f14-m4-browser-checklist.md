@@ -1,6 +1,6 @@
-# F14 M4 — Browser integration checklist (chưa triển khai)
+# F14 M4 — Browser integration checklist
 
-M2 chỉ cung cấp Backend foundation; [API/runbook](../api/f14-backend-session-mvp-v1.md). Các ca dưới đây chưa được đánh UAT PASS bởi unit/HTTP probe của M2.
+M4 đã được triển khai trên baseline TV6/main; kết quả local và giới hạn nằm trong [validation M4](../api/f14-m4-validation.md). M2 cung cấp Backend foundation; [API/runbook](../api/f14-backend-session-mvp-v1.md). Checklist không phải production approval; chỉ đánh PASS theo bằng chứng M4 thực chạy, không suy từ probe M2.
 
 - Tách demo_preview khỏi anonymous/loading/authenticated/expired/error state; demo login không cấp quyền server.
 - API client credentials=include; CSRF chỉ memory từng tab; không secret trong localStorage/sessionStorage/VITE_*.
@@ -15,4 +15,4 @@ M2 chỉ cung cấp Backend foundation; [API/runbook](../api/f14-backend-session
 - EIR actor verified chỉ sau M5; trước đó giữ local_demo/unverified, không đổi nhãn hoặc hiện operator giả.
 - Kiểm network/console/keyboard/session expiry, desktop/mobile; mọi DB test dùng disposable, không accepted/demo DB.
 
-M3 cần hoàn tất resource authorization và endpoint policy; M5 cần session actor trong EIR transaction, uploader identity và cấm tự review theo contract. M4 không thể tự mở những quyền này từ giao diện.
+M3 đã có endpoint policy và research synthetic scope; M5 cần session actor trong EIR transaction, uploader identity và cấm tự review theo contract. M4 không thể tự mở những quyền này từ giao diện.

@@ -8,7 +8,7 @@ React, TypeScript, Vite và Leaflet cho giao diện điều phối Red River Bar
 |---|---|
 | Danh mục/lô/Excel | Đã có client NestJS và giao diện |
 | Kế hoạch/kết quả | Đọc kế hoạch, phân bổ; có bảng/bản đồ/Gantt; chưa có API tạo kế hoạch vận hành |
-| Kế hoạch nghiên cứu từ DB | Chọn scenario/lô đã nhập, chạy ba mode qua NestJS, lưu và mở lại F6; cần bật gate nghiên cứu riêng, không vẽ Gantt giả định như lịch chạy thật |
+| Kế hoạch nghiên cứu từ DB | Chọn scenario/lô đã nhập, chạy ba mode qua NestJS, lưu và mở lại F6; cần phiên PLANNER, CSRF và gate nghiên cứu riêng; không vẽ Gantt giả định như lịch chạy thật |
 | F4/F5 HTTP | Panel research BASE riêng gọi NestJS, tắt mặc định; F4 fixture, F5 chỉ BASE đã ghim, không lưu kế hoạch |
 | EIR browser read | Có thể đọc hồ sơ synthetic qua NestJS khi read gate riêng được bật; upload/review/confirm browser vẫn disabled |
 | F5/F6/F7/F12/F13 Hybrid | Explorer, phân bổ, so sánh, F12 scenario A/B và báo cáo dùng evidence offline đã ghim trong frontend; không gọi Hybrid HTTP solver |
@@ -42,3 +42,10 @@ Các script `test:f6`…`test:f13`, `test:read-api`, `test:tv2-live-component`, 
 Xem [demo optimizer](../../docs/optimizer-research-demo.md), [bằng chứng browser theo phiên](../../docs/evidence/optimizer-live-browser/README.md), [BA](../../docs/ba/BA-TV4.md) và [UAT](../../docs/uat/README.md).
 
 Hướng dẫn bàn giao demo research, setup macOS/Windows, phân loại dữ liệu và runbook: [Research Demo Handover](../../docs/research-demo-handover.md). Checkout mới không có snapshot DB integration hoặc domain seed; các số liệu Backend trong báo cáo nghiệm thu không mặc định xuất hiện sau clone.
+
+
+## F14 M4 — đăng nhập Backend
+
+[Giao thức và cấu hình M4](../../docs/api/f14-frontend-session-mvp-v1.md), [kết quả kiểm thử](../../docs/api/f14-m4-validation.md). Dùng tài khoản synthetic được bootstrap rõ ràng trên DB test riêng theo M2; không có mật khẩu mặc định. Frontend mặc định gọi `http://127.0.0.1:3000/api/v1`, Vite bind `127.0.0.1`, không proxy. Backend phải cho phép exact Origin của Vite và cookie profile loopback HTTP riêng. Nếu Backend chưa bật authentication, dùng nút xem trước Demo; đây không phải danh tính đã xác thực hoặc quyền ghi.
+
+Chạy `npm test` sau khi cài dependency Frontend và Backend (contract tests hiện có dùng Backend `pg`). Không bật write flags để kiểm thử login; M5 EIR và M6 security E2E vẫn là các milestone riêng.
