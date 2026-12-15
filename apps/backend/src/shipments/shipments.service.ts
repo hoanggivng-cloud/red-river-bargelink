@@ -1,3 +1,5 @@
+import type { BusinessDb } from '../auth/business-write-audit.service';
+import { assertShipmentNotResearchBound } from '../common/research-protection';
 import {
   BadRequestException,
   ConflictException,
@@ -133,7 +135,7 @@ export class ShipmentsService {
     return this.serialize(shipment);
   }
 
-  async create(input: CreateShipmentDto) {
+  async create(input: CreateShipmentDto, db: BusinessDb = this.prisma) {
     this.validateDistinctEndpoints(input.originNodeId, input.destinationNodeId);
     this.validateContainerCounts(input.containers20ft, input.containers40ft);
     const readyAt = new Date(input.readyAt);
@@ -142,7 +144,7 @@ export class ShipmentsService {
     await this.assertNodesExist(input.originNodeId, input.destinationNodeId);
 
     try {
-      const shipment = await this.prisma.loHang.create({
+      const shipment = await db.loHang.create({
         data: {
           referenceCode: input.referenceCode,
           originNode: { connect: { id: input.originNodeId } },
@@ -166,10 +168,15 @@ export class ShipmentsService {
     }
   }
 
-  async update(id: string, input: UpdateShipmentDto) {
+  async update(
+    id: string,
+    input: UpdateShipmentDto,
+    db: BusinessDb = this.prisma,
+  ) {
     this.validateUpdateInput(input);
+    await assertShipmentNotResearchBound(db, id);
 
-    const current = await this.prisma.loHang.findUnique({
+    const current = await db.loHang.findUnique({
       where: { id },
       select: {
         originNodeId: true,
@@ -228,7 +235,7 @@ export class ShipmentsService {
     }
 
     try {
-      const shipment = await this.prisma.loHang.update({
+      const shipment = await db.loHang.update({
         where: { id },
         data,
         include: shipmentRelations,
@@ -239,9 +246,10 @@ export class ShipmentsService {
     }
   }
 
-  async remove(id: string): Promise<void> {
+  async remove(id: string, db: BusinessDb = this.prisma): Promise<void> {
+    await assertShipmentNotResearchBound(db, id);
     try {
-      await this.prisma.loHang.delete({ where: { id } });
+      await db.loHang.delete({ where: { id } });
     } catch (error) {
       this.throwMappedDatabaseError(error, 'delete');
     }

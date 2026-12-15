@@ -56,6 +56,7 @@ describe('ShipmentsService', () => {
     };
     diemNut: { findMany: jest.Mock };
     $transaction: jest.Mock;
+    $queryRaw: jest.Mock;
   };
   let service: ShipmentsService;
 
@@ -74,6 +75,7 @@ describe('ShipmentsService', () => {
       },
       diemNut: { findMany: jest.fn() },
       $transaction: jest.fn((ops: Array<Promise<unknown>>) => Promise.all(ops)),
+      $queryRaw: jest.fn().mockResolvedValue([{ bound: false }]),
     };
     service = new ShipmentsService(prisma as unknown as PrismaService);
   });
@@ -335,5 +337,19 @@ describe('ShipmentsService', () => {
     await expect(service.remove(shipment.id)).rejects.toBeInstanceOf(
       ConflictException,
     );
+  });
+
+  it('refuses to change or delete a research-bound shipment (D10)', async () => {
+    prisma.$queryRaw.mockResolvedValue([{ bound: true }]);
+    await expect(
+      service.update(shipment.id, { containers20ft: 1 }),
+    ).rejects.toMatchObject({
+      response: { code: 'RESEARCH_SHIPMENT_IMMUTABLE' },
+    });
+    await expect(service.remove(shipment.id)).rejects.toMatchObject({
+      response: { code: 'RESEARCH_SHIPMENT_IMMUTABLE' },
+    });
+    expect(prisma.loHang.update).not.toHaveBeenCalled();
+    expect(prisma.loHang.delete).not.toHaveBeenCalled();
   });
 });

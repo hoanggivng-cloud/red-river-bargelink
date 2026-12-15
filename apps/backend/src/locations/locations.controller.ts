@@ -10,6 +10,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
 } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
@@ -23,6 +24,8 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { CatalogWrite } from '../common/catalog-write.guard';
+import { BusinessWriteAuditService } from '../auth/business-write-audit.service';
+import type { AuthRequest } from '../auth/auth.types';
 import { CreateLocationDto } from './dto/create-location.dto';
 import {
   LocationListResponseDto,
@@ -35,7 +38,10 @@ import { LocationsService } from './locations.service';
 @ApiTags('locations')
 @Controller('locations')
 export class LocationsController {
-  constructor(private readonly locations: LocationsService) {}
+  constructor(
+    private readonly locations: LocationsService,
+    private readonly audit: BusinessWriteAuditService,
+  ) {}
 
   @Get()
   @ApiOperation({ summary: 'List logistics locations' })
@@ -55,17 +61,26 @@ export class LocationsController {
     return this.locations.findOne(id);
   }
 
-  @CatalogWrite()
+  @CatalogWrite('catalog:write')
   @Post()
   @ApiOperation({ summary: 'Create a logistics location' })
   @ApiCreatedResponse({ type: LocationResponseDto })
   @ApiBadRequestResponse({ description: 'Invalid location fields.' })
   @ApiConflictResponse({ description: 'Location code already exists.' })
-  create(@Body() input: CreateLocationDto) {
-    return this.locations.create(input);
+  create(@Req() request: AuthRequest, @Body() input: CreateLocationDto) {
+    return this.audit.run(
+      request.auth,
+      {
+        permission: 'catalog:write',
+        action: 'location.create',
+        resourceType: 'location',
+      },
+      (db) => this.locations.create(input, db),
+      (created) => ({ resourceId: created.id }),
+    );
   }
 
-  @CatalogWrite()
+  @CatalogWrite('catalog:write')
   @Patch(':id')
   @ApiOperation({ summary: 'Update a logistics location' })
   @ApiParam({ name: 'id', format: 'uuid' })
@@ -74,13 +89,26 @@ export class LocationsController {
   @ApiConflictResponse({ description: 'Location code already exists.' })
   @ApiNotFoundResponse({ description: 'Location not found.' })
   update(
+    @Req() request: AuthRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() input: UpdateLocationDto,
   ) {
-    return this.locations.update(id, input);
+    return this.audit.run(
+      request.auth,
+      {
+        permission: 'catalog:write',
+        action: 'location.update',
+        resourceType: 'location',
+      },
+      (db) => this.locations.update(id, input, db),
+      () => ({
+        resourceId: id,
+        context: { fields: Object.keys(input).sort() },
+      }),
+    );
   }
 
-  @CatalogWrite()
+  @CatalogWrite('catalog:write')
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete a logistics location' })
@@ -91,7 +119,16 @@ export class LocationsController {
     description: 'Location is referenced by other records.',
   })
   @ApiNotFoundResponse({ description: 'Location not found.' })
-  remove(@Param('id', ParseUUIDPipe) id: string) {
-    return this.locations.remove(id);
+  remove(@Req() request: AuthRequest, @Param('id', ParseUUIDPipe) id: string) {
+    return this.audit.run(
+      request.auth,
+      {
+        permission: 'catalog:write',
+        action: 'location.delete',
+        resourceType: 'location',
+      },
+      (db) => this.locations.remove(id, db),
+      () => ({ resourceId: id }),
+    );
   }
 }
