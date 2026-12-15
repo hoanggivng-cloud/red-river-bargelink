@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { CloseIcon } from '../icons/AppIcons'
 
 type ModalDialogProps = {
@@ -20,6 +20,15 @@ export function ModalDialog({
   children,
   footer,
 }: ModalDialogProps) {
+  const panelRef = useRef<HTMLDivElement>(null)
+  // Move focus into the dialog when it opens and give it back when it closes.
+  useEffect(() => {
+    if (!open) return
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    panelRef.current?.focus()
+    return () => previous?.focus()
+  }, [open])
+
   useEffect(() => {
     if (!open) return
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -42,6 +51,8 @@ export function ModalDialog({
         onClick={onClose}
       />
       <div
+        ref={panelRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="dialog-title"

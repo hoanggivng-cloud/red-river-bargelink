@@ -1887,6 +1887,10 @@ a.overview-attention-item:hover {
   color: var(--navy-900);
 }
 
+.system-status-boundaries + .integration-diagnostics {
+  margin-top: 14px;
+}
+
 @media (max-width: 1100px) {
   .overview-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2316,6 +2320,10 @@ a.overview-attention-item:hover {
   backdrop-filter: blur(4px);
 }
 
+.dialog-panel:focus {
+  outline: none;
+}
+
 .dialog-panel {
   position: relative;
   z-index: 1;
@@ -2435,6 +2443,50 @@ a.overview-attention-item:hover {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--navy-900);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--navy-900);
+  cursor: pointer;
+}
+
+.checkbox-row input[type='checkbox'] {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Semantic status text without its own class (role=status/note/alert) gets the
+   TV6 inline-notice look, so short messages match form-note and form-error-banner. */
+main p[role='status']:not([class]),
+main p[role='note']:not([class]),
+main div[role='status']:not([class]),
+[role='dialog'] p[role='status']:not([class]) {
+  padding: 10px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+main p[role='alert']:not([class]),
+main div[role='alert']:not([class]),
+[role='dialog'] p[role='alert']:not([class]) {
+  padding: 10px 14px;
+  border: 1px solid rgba(198, 93, 96, 0.3);
+  border-radius: var(--radius-md);
+  background: var(--accent-red-soft);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .form-note {
@@ -2674,6 +2726,31 @@ a.overview-attention-item:hover {
   border-radius: var(--radius-md);
   background: var(--bg-canvas);
   font-size: 0.84rem;
+}
+
+/* Native file pickers share one TV6 button look. */
+.file-input::file-selector-button,
+.field-input[type='file']::file-selector-button {
+  margin-right: 10px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--navy-900);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.file-input:disabled::file-selector-button,
+.field-input[type='file']:disabled::file-selector-button {
+  cursor: not-allowed;
+}
+
+.field-input[type='file'] {
+  padding-top: 6px;
+  padding-bottom: 6px;
 }
 
 .import-error-panel,
@@ -4292,6 +4369,15 @@ a.overview-attention-item:hover {
 .f6-map-lot-select select {
   min-width: 0;
   max-width: 100%;
+}
+
+.f6-map-lot-select__control {
+  width: auto;
+  min-width: min(100%, 320px);
+  min-height: 34px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  font-size: 0.84rem;
 }
 
 .f6-map-layout {

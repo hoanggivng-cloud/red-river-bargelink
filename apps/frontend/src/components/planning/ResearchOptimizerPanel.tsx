@@ -179,9 +179,10 @@ export function ResearchOptimizerPanel() {
         <span>Không dùng tuyến PENDING, biểu phí thiếu hoặc tham số chưa xác minh của TV2.</span>
       </div>
       <form className="research-optimizer__form" onSubmit={solve}>
-        <label>
-          Mục tiêu F5 v2
+        <label className="form-field">
+          <span>Mục tiêu F5 v2</span>
           <select
+            className="field-select"
             value={mode}
             onChange={(event) => { setMode(event.target.value as ResearchObjective); setResult(null) }}
             disabled={pending !== null}
@@ -192,15 +193,15 @@ export function ResearchOptimizerPanel() {
           </select>
         </label>
         {mode === 'balanced' && (
-          <label>
-            Giới hạn epsilon (kgCO₂e)
-            <input type="number" min="0" step="1" required value={epsilon} onChange={(event) => setEpsilon(event.target.value)} />
+          <label className="form-field">
+            <span>Giới hạn epsilon (kgCO₂e)</span>
+            <input className="field-input" type="number" min="0" step="1" required value={epsilon} onChange={(event) => setEpsilon(event.target.value)} />
           </label>
         )}
         {mode === 'green' && (
-          <label>
-            Mức tăng chi phí tối đa delta (VND)
-            <input type="number" min="0" step="1" required value={delta} onChange={(event) => setDelta(event.target.value)} />
+          <label className="form-field">
+            <span>Mức tăng chi phí tối đa delta (VND)</span>
+            <input className="field-input" type="number" min="0" step="1" required value={delta} onChange={(event) => setDelta(event.target.value)} />
           </label>
         )}
         <button type="submit" className="btn btn--primary" disabled={pending !== null}>

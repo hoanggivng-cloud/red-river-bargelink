@@ -82,6 +82,9 @@ export function AppShell({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [accountMenuOpen, setAccountMenuOpen] = useState(false)
   const accountMenuRef = useRef<HTMLDivElement | null>(null)
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null)
+  const drawerCloseRef = useRef<HTMLButtonElement | null>(null)
+  const drawerWasOpen = useRef(false)
   const {
     dataMode,
     setDataMode,
@@ -89,6 +92,17 @@ export function AppShell({
     setMockSimulation,
     resetMockData,
   } = useDataMode()
+
+  // Mobile drawer: move focus into it on open and back to the menu button on close.
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      drawerWasOpen.current = true
+      drawerCloseRef.current?.focus()
+    } else if (drawerWasOpen.current) {
+      drawerWasOpen.current = false
+      menuButtonRef.current?.focus()
+    }
+  }, [mobileMenuOpen])
 
   useEffect(() => {
     if (!mobileMenuOpen && !accountMenuOpen) return
@@ -158,6 +172,7 @@ export function AppShell({
           </a>
 
           <button
+            ref={drawerCloseRef}
             type="button"
             className="sidebar__close"
             aria-label="Đóng menu"
@@ -218,6 +233,7 @@ export function AppShell({
         <header className="topbar">
           <div className="topbar__left">
             <button
+              ref={menuButtonRef}
               type="button"
               className="topbar__menu-btn"
               aria-label="Mở menu điều hướng"
