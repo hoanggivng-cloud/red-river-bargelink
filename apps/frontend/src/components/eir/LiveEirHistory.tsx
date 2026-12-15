@@ -115,6 +115,7 @@ function writeSelectedDocumentId(id: string) {
 export function LiveEirHistory() {
   const { capabilities } = useDataMode()
   const localDemo = canUseEirLocalDemo(capabilities)
+  const sessionWorkflow = capabilities.kind === 'ready' && capabilities.capabilities.eirSessionWorkflow === true
   const [documents, setDocuments] = useState<EirSummary[]>([])
   const [selected, setSelected] = useState<EirDetail | null>(null)
   const [demoActive, setDemoActive] = useState(false)
@@ -126,9 +127,9 @@ export function LiveEirHistory() {
     try {
       const wanted = preferredId ?? readRequestedDocumentId()
       try {
-        if (!localDemo) throw new Error('Local demo unavailable');
-        const demoRes = await apiGet<{ data: EirDetail[] }>('/eirs/local-demo/documents', signal)
-        setDemoActive(true)
+        if (!localDemo && !sessionWorkflow) throw new Error('Local demo unavailable');
+        const demoRes = await apiGet<{ data: EirDetail[] }>(sessionWorkflow ? '/eirs/session/documents' : '/eirs/local-demo/documents', signal)
+        setDemoActive(!sessionWorkflow)
         const summaries: EirSummary[] = demoRes.data.map((item) => ({
           id: item.document.id,
           originalFilename: item.document.originalFilename,
@@ -148,6 +149,7 @@ export function LiveEirHistory() {
         setSelected(match ?? demoRes.data[0] ?? null)
         return
       } catch (demoErr) {
+        if (sessionWorkflow) throw demoErr
         if (demoErr instanceof DOMException && demoErr.name === 'AbortError') return
         setDemoActive(false)
       }
@@ -173,7 +175,7 @@ export function LiveEirHistory() {
     } finally {
       if (!signal?.aborted) setLoading(false)
     }
-  }, [localDemo])
+  }, [localDemo, sessionWorkflow])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -209,7 +211,7 @@ export function LiveEirHistory() {
     setError(null)
     setNotice(null)
     try {
-      const endpoint = demoActive
+      const endpoint = sessionWorkflow ? `/eirs/session/documents/${encodeURIComponent(id)}` : demoActive
         ? `/eirs/local-demo/documents/${encodeURIComponent(id)}`
         : `/eirs/research-read/documents/${encodeURIComponent(id)}`
       setSelected(await apiGet<EirDetail>(endpoint))
@@ -224,7 +226,7 @@ export function LiveEirHistory() {
   return (
     <div className="page-stack" data-testid="live-eir-history">
       <SectionCard title="Hồ sơ EIR đã lưu · dữ liệu nghiên cứu synthetic">
-        {demoActive ? (
+        {sessionWorkflow ? <p role="note">Hồ sơ PostgreSQL từ uploader xác thực, vẫn là synthetic. Mở <a href="#/eir?tab=digitize">Số hóa EIR</a> để review theo quyền phiên; hồ sơ JSON không thuộc luồng này.</p> : demoActive ? (
           <p role="note">
             Đang đọc toàn bộ hồ sơ OCR đã lưu qua máy chủ Backend local. Mở mục{' '}
             <a href="#/eir?tab=digitize"><strong>Số hóa EIR</strong></a> để tải ảnh/PDF mới, chỉnh sửa, kiểm tra lại và xác nhận/từ chối.
@@ -238,7 +240,7 @@ export function LiveEirHistory() {
           <button type="button">Tải lên và chạy OCR</button>{' '}
           <button type="button">Xác nhận</button>{' '}
           <button type="button">Từ chối</button>
-          <p>Đăng nhập không tự mở quyền EIR: tải lên và xác nhận vẫn khóa đến M5 về danh tính audit và quyền trên hồ sơ. Chế độ mô phỏng không ghi Backend.</p>
+          <p>{sessionWorkflow ? 'Thao tác xác thực ở tab Số hóa EIR; vẫn cần permission, snapshot và gate riêng.' : 'Đăng nhập không tự mở quyền EIR: tải lên và xác nhận vẫn khóa đến M5 về danh tính audit và quyền trên hồ sơ. Chế độ mô phỏng không ghi Backend.'}</p>
         </fieldset>
         <div className="catalog-actions">
           <button

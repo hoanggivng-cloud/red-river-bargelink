@@ -1,3 +1,4 @@
+import { SessionEirWorkspace } from './SessionEirWorkspace'
 import { useAuthSession } from '../../context/useAuthSession'
 import { resolveBusinessAccess } from '../../context/businessAccess'
 import { canUseEirLocalDemo } from '../../utils/eirLocalDemoAccess'
@@ -136,6 +137,12 @@ function buildPageDrafts(
 }
 
 export function EirWorkspace() {
+  const { dataMode, capabilities } = useDataMode()
+  if(dataMode === 'api' && capabilities?.kind === 'ready' && capabilities.capabilities.eirSessionWorkflow === true) return <SessionEirWorkspace />
+  return <LegacyEirWorkspace />
+}
+
+function LegacyEirWorkspace() {
   const { dataService, dataMode, mockSimulation, capabilities } = useDataMode()
 
   const auth = useAuthSession()
