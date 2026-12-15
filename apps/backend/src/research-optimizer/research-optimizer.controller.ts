@@ -1,3 +1,4 @@
+import { BusinessMutation } from '../auth/business-policy';
 import {
   Controller,
   ForbiddenException,
@@ -44,6 +45,9 @@ export class ResearchOptimizerController {
   }
 
   @Post('f5/solve')
+  @BusinessMutation('research:calculate', {
+    flag: 'OPTIMIZER_RESEARCH_DEMO_ENABLED',
+  })
   @HttpCode(200)
   solveF5(@Req() request: Request, @Body() dto: ResearchF5SolveDto) {
     this.assertLocalDemo(request);
@@ -51,6 +55,9 @@ export class ResearchOptimizerController {
   }
 
   @Post('f4/breakeven')
+  @BusinessMutation('research:calculate', {
+    flag: 'OPTIMIZER_RESEARCH_DEMO_ENABLED',
+  })
   @HttpCode(200)
   calculateF4(@Req() request: Request, @Body() dto: ResearchF4RequestDto) {
     void dto;

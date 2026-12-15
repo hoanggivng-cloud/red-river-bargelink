@@ -1,3 +1,4 @@
+import { BusinessMutation } from '../auth/business-policy';
 import {
   BadRequestException,
   Body,
@@ -76,6 +77,10 @@ export class EirWorkflowController {
   ) {}
 
   @Post()
+  @BusinessMutation('eir:upload', {
+    flag: 'EIR_UPLOAD_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.CREATED)
   @UseInterceptors(
     FileInterceptor('file', {
@@ -174,6 +179,10 @@ export class EirWorkflowController {
   }
 
   @Post(':documentId/validate')
+  @BusinessMutation('eir:validate', {
+    flag: 'EIR_REVIEW_MUTATIONS_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Validate a page-scoped edited candidate.' })
   async validate(
@@ -192,6 +201,10 @@ export class EirWorkflowController {
   }
 
   @Post(':documentId/confirm')
+  @BusinessMutation('eir:review', {
+    flag: 'EIR_REVIEW_MUTATIONS_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Revalidate all pages and confirm atomically.' })
   async confirm(
@@ -209,6 +222,10 @@ export class EirWorkflowController {
   }
 
   @Post(':documentId/reject')
+  @BusinessMutation('eir:review', {
+    flag: 'EIR_REVIEW_MUTATIONS_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Reject a pending document with a reason.' })
   async reject(@Param('documentId') documentId: string, @Body() body: unknown) {

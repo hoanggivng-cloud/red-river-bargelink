@@ -1,3 +1,4 @@
+import { AuthModule } from '../auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ForbiddenException, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -54,6 +55,7 @@ describe('Catalogue/shipment write protection (server-side, default deny)', () =
   async function start(env: Record<string, unknown>) {
     const module = await Test.createTestingModule({
       imports: [
+        AuthModule,
         ConfigModule.forRoot({
           isGlobal: true,
           ignoreEnvFile: true,
@@ -232,7 +234,7 @@ describe('Catalogue/shipment write protection (server-side, default deny)', () =
     );
   });
 
-  it('allows loopback writes only in an explicitly enabled isolated test process', async () => {
+  it('legacy catalog gate alone admits explicit loopback; root M3 authorization is tested separately', async () => {
     const server = httpServer(await start({ CATALOG_WRITES_ENABLED: 'true' }));
     const response = await request(server).delete(`/api/v1/shipments/${ID}`);
     expect(response.status).toBe(204);

@@ -1,3 +1,4 @@
+import { BusinessMutation } from '../auth/business-policy';
 import {
   applyDecorators,
   CanActivate,
@@ -25,8 +26,8 @@ export function isLoopbackAddress(address: string | undefined): boolean {
 
 /**
  * True only when catalogue/shipment writes were explicitly enabled for an
- * isolated development or test process. There is no user authentication
- * (F14), so this is the only server-side switch: default deny.
+ * isolated development or test process. F14 M3 additionally denies unassigned
+ * catalog/shipment permissions; this switch never grants operator authority.
  */
 export function catalogWritesEnabled(config: ConfigService): boolean {
   return (
@@ -73,6 +74,7 @@ export class CatalogWriteGuard implements CanActivate {
 /** Marks a catalogue/shipment write route: server-side default deny. */
 export function CatalogWrite() {
   return applyDecorators(
+    BusinessMutation(null, { flag: 'CATALOG_WRITES_ENABLED' }),
     UseGuards(CatalogWriteGuard),
     ApiForbiddenResponse({
       description:

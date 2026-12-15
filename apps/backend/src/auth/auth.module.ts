@@ -1,3 +1,7 @@
+import {
+  BusinessAuthorizationGuard,
+  ExcelImportAuthorizationInterceptor,
+} from './business-authorization.guard';
 import { Module } from '@nestjs/common';
 import { PrismaModule } from '../prisma/prisma.module';
 import { AuthController } from './auth.controller';
@@ -14,12 +18,21 @@ import {
   controllers: [AuthController],
   providers: [
     AuthService,
+    BusinessAuthorizationGuard,
+    ExcelImportAuthorizationInterceptor,
     PasswordHasher,
     AuthBoundaryGuard,
     CsrfGuard,
     SessionAuthGuard,
     PermissionGuard,
   ],
-  exports: [SessionAuthGuard, CsrfGuard, PermissionGuard, AuthService],
+  exports: [
+    BusinessAuthorizationGuard,
+    ExcelImportAuthorizationInterceptor,
+    SessionAuthGuard,
+    CsrfGuard,
+    PermissionGuard,
+    AuthService,
+  ],
 })
 export class AuthModule {}

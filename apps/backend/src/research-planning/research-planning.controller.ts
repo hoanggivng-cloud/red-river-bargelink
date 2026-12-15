@@ -1,3 +1,4 @@
+import { BusinessMutation } from '../auth/business-policy';
 import {
   Body,
   Controller,
@@ -38,6 +39,9 @@ export class ResearchPlanningController {
     return this.service.costComparison(id);
   }
   @Post('plans')
+  @BusinessMutation('research:plan:create', {
+    flag: 'RESEARCH_PLANNING_ENABLED',
+  })
   @UseGuards(ResearchPlanningWriteGuard)
   @ApiOperation({
     summary:
@@ -47,6 +51,7 @@ export class ResearchPlanningController {
     return this.service.create(dto);
   }
   @Post('breakeven')
+  @BusinessMutation('research:calculate', { flag: 'RESEARCH_PLANNING_ENABLED' })
   @UseGuards(ResearchPlanningWriteGuard)
   @ApiOperation({
     summary:
