@@ -1,88 +1,55 @@
-/* F14 M5.1 session EIR workspace: layout only. Controls reuse the TV6
-   form-field / field-input / field-select / btn / feedback-banner styles. */
-.session-eir__body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
+/* F14 session EIR workspace: only what the TV6 F3 classes do not cover.
+   Layout, cards, queue, field cards and actions reuse the TV6 eir-* styles. */
+.session-eir__dropzone:focus-within {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 
-.session-eir__upload,
-.session-eir__toolbar,
-.session-eir__reject {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 12px;
-}
-
-.session-eir__upload .form-field,
-.session-eir__toolbar .form-field,
-.session-eir__reject .form-field {
-  min-width: 0;
-}
-
-.session-eir__file {
-  padding-top: 6px;
-  padding-bottom: 6px;
-  cursor: pointer;
-}
-
-.session-eir__file:disabled {
+.session-eir__dropzone:has(.eir-dropzone__input:disabled) {
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
-.session-eir__file::file-selector-button {
-  margin-right: 10px;
-  padding: 5px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  color: var(--navy-900);
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: inherit;
+.session-eir__dropzone:has(.eir-dropzone__input:disabled) .eir-dropzone__input {
+  cursor: not-allowed;
 }
 
-.session-eir__meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 10px 16px;
-  margin: 0;
-  padding: 12px 14px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--bg-subtle);
+/* A session queue can hold many saved documents; keep card 1 compact. */
+.session-eir .eir-queue-list {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
-.session-eir__meta > div {
+.session-eir__queue-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
-}
-
-.session-eir__meta dt {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.session-eir__meta dd {
-  margin: 2px 0 0;
-  color: var(--navy-900);
   overflow-wrap: anywhere;
 }
 
-.session-eir__meta code {
-  font-size: 0.78rem;
+.session-eir .eir-queue-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.session-eir .detail-row dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.session-eir .feedback-banner__text {
+  overflow-wrap: anywhere;
 }
 
 .session-eir__page {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
   margin: 0;
-  padding: 14px 16px 16px;
+  padding: 12px 14px 14px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
 }
@@ -94,86 +61,18 @@
   color: var(--navy-900);
 }
 
-.session-eir__fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
-  gap: 12px;
-}
-
-.session-eir__fields .form-field {
-  min-width: 0;
-}
-
-.session-eir__actions {
-  padding-top: 2px;
-}
-
-.session-eir__reject {
-  padding-top: 14px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.session-eir .feedback-banner__text {
-  overflow-wrap: anywhere;
-}
-
-.session-eir__audit {
-  padding-top: 14px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.session-eir__audit h3 {
-  margin: 0 0 10px;
-  font-size: 0.95rem;
-  color: var(--navy-900);
-}
-
-.session-eir__audit ol {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0 0 10px;
-  padding: 0;
-  list-style: none;
-}
-
-.session-eir__audit li {
-  padding: 10px 12px;
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--accent-primary);
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  font-size: 0.84rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.session-eir__audit li strong {
-  display: block;
-  margin-bottom: 2px;
-  color: var(--navy-900);
-}
-
-.session-eir__audit section > p:not(.field-hint) {
-  font-size: 0.84rem;
-  color: var(--text-secondary);
+.session-eir__confirm .checkbox-field {
+  align-items: flex-start;
 }
 
 @media (max-width: 700px) {
-  .session-eir__upload,
-  .session-eir__toolbar,
-  .session-eir__reject {
-    grid-template-columns: 1fr;
-  }
-
-  .session-eir__upload .btn,
-  .session-eir__toolbar .btn,
-  .session-eir__reject .btn,
-  .session-eir__actions .btn {
+  .session-eir .eir-actions-bar .btn,
+  .session-eir .eir-local-file-box__actions,
+  .session-eir .eir-local-file-box__actions .btn {
     width: 100%;
   }
 
   .session-eir__page {
-    padding: 12px;
+    padding: 10px;
   }
 }
