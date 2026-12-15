@@ -7,8 +7,8 @@ import { researchAccessEnabled } from '../research-planning/research-access.guar
 export interface ServerCapabilities {
   researchScenarioRead: boolean;
   researchPlanningWrite: boolean;
-  /** No user authentication exists yet (F14); capabilities are server flags only. */
-  authentication: 'none';
+  /** F14 session availability is not a grant of business permissions. */
+  authentication: 'none' | 'session';
   /** POST/PATCH/DELETE on locations, routes, tariffs, shipments and non-dryRun Excel import. */
   catalogWrites: boolean;
   /** Excel dryRun validation never writes and is always available. */
@@ -45,7 +45,10 @@ export class CapabilitiesController {
     return {
       researchScenarioRead: researchAccessEnabled(this.config),
       researchPlanningWrite: researchAccessEnabled(this.config, true),
-      authentication: 'none',
+      authentication:
+        this.config.get<boolean>('AUTH_ENABLED', false) === true
+          ? 'session'
+          : 'none',
       catalogWrites: catalogWritesEnabled(this.config),
       importValidation: true,
       planCreate: false,

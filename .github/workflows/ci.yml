@@ -228,6 +228,14 @@ jobs:
           npm test -- --runTestsByPath
           src/eir-persistence/eir-persistence.integration.spec.ts
           --runInBand
+      - name: Run required F14 authentication PostgreSQL integration tests
+        env:
+          F14_AUTH_TEST_DATABASE_URL: ${{ env.DATABASE_URL }}
+          F14_AUTH_TEST_REQUIRED: "1"
+        run: >-
+          npm test -- --runTestsByPath
+          src/auth/auth.integration.spec.ts
+          --runInBand
       - name: Verify F3.5 upgrade preserves a legacy EIR row
         run: |
           createdb -h 127.0.0.1 -U postgres bargelink_eir_upgrade_test
