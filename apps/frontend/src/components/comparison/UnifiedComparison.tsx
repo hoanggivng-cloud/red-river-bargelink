@@ -28,26 +28,37 @@ export function UnifiedComparison({ view, children }: { view: ComparisonView; ch
     </section>
     <p className="cell-secondary">{view.costNote}</p>
     {invalid && <div className="f7-reference-notice" role="status"><strong>{invalid.violations.some(v => /^R7\b/.test(v)) ? 'Không đáp ứng giới hạn phát thải' : 'ALL_ROAD không khả thi'}</strong><p>ALL_ROAD là phương án tham chiếu không khả thi. Đây không phải so sánh hai phương án đều hợp lệ. Chênh lệch chi phí chỉ giữ khi có dữ liệu cùng phạm vi.</p></div>}
-    <div className="f7-charts-two-col">
-      {(['cost', 'co2'] as const).map(metric => <SingleMetricColumnChart key={metric} compact
-        title={metric === 'cost' ? view.costLabel === 'Tổng chi phí TLC' ? 'Tổng chi phí logistics (VND)' : 'Tổng chi phí theo nguồn (VND)' : 'Phát thải vận chuyển (kg CO₂e)'}
-        subtitle="Các phương án trên cùng phạm vi kế hoạch." unitLabel={metric === 'cost' ? 'VND' : 'kg CO₂e'}
-        items={view.rows.map(row => ({ alt: { key: row.key, label: row.label, shortLabel: row.key === 'all_road' ? 'ALL_ROAD' : row.key === 'milp' ? 'MILP' : 'Luật kinh nghiệm', accentColor: row.key === 'milp' ? '#17375e' : '#94a3b8', availability: 'available', availabilityReason: row.referenceInvalid ? 'Phương án tham chiếu không khả thi' : null },
-          numericValue: row[metric] != null && row[metric]!.trim() !== '' && Number.isFinite(Number(row[metric])) ? Number(row[metric]) : null,
-          displayValue: displayMetric(row[metric]), subValue: row.referenceInvalid ? 'Tham chiếu không khả thi' : '', referenceInvalid: row.referenceInvalid }))} />)}
-    </div>
+    <section className="f7-charts-showcase" aria-label="Biểu đồ so sánh chi phí và phát thải">
+      <div className="f7-charts-showcase__head">
+        <div>
+          <h2 className="f7-charts-showcase__title">Biểu đồ so sánh phương án</h2>
+          <p className="f7-charts-showcase__sub">Các phương án trên cùng phạm vi kế hoạch · Di chuột vào trụ để xem chi tiết</p>
+        </div>
+      </div>
+      <div className="f7-charts-two-col">
+        {(['cost', 'co2'] as const).map(metric => <SingleMetricColumnChart key={metric} compact variant="neon3d"
+          title={metric === 'cost' ? view.costLabel === 'Tổng chi phí TLC' ? 'Tổng chi phí logistics (VND)' : 'Tổng chi phí theo nguồn (VND)' : 'Phát thải vận chuyển (kg CO₂e)'}
+          subtitle="Các phương án trên cùng phạm vi kế hoạch." unitLabel={metric === 'cost' ? 'VND' : 'kg CO₂e'}
+          items={view.rows.map(row => ({ alt: { key: row.key, label: row.label, shortLabel: row.key === 'all_road' ? 'ALL_ROAD' : row.key === 'milp' ? 'MILP' : 'Luật kinh nghiệm', accentColor: row.key === 'milp' ? 'var(--alternative-milp)' : row.key === 'all_road' ? 'var(--alternative-reference)' : 'var(--alternative-heuristic)', availability: 'available', availabilityReason: row.referenceInvalid ? 'Phương án tham chiếu không khả thi' : null },
+            numericValue: row[metric] != null && row[metric]!.trim() !== '' && Number.isFinite(Number(row[metric])) ? Number(row[metric]) : null,
+            displayValue: displayMetric(row[metric]), subValue: row.referenceInvalid ? 'Tham chiếu không khả thi' : '', referenceInvalid: row.referenceInvalid }))} />)}
+      </div>
+    </section>
     {view.heuristicNote && <p className="cell-secondary">Luật kinh nghiệm: {view.heuristicNote}</p>}
-    <SectionCard title="Cơ cấu vận tải" description="Đường bộ trực tiếp (ROAD) và đa phương thức (MULTIMODAL)." headerRight={<div className="f7-denom-tabs" role="group" aria-label="Đơn vị cơ cấu vận tải">{(['shipments', 'containers', 'teu'] as const).map(u => <button type="button" className={`f7-denom-tab${u === unit ? ' f7-denom-tab--active' : ''}`} key={u} aria-pressed={u === unit} onClick={() => setUnit(u)}>{labels[u]}</button>)}</div>}>
+    <SectionCard className="f7-split-card" title="Cơ cấu vận tải" description="Đường bộ trực tiếp (ROAD) và đa phương thức (MULTIMODAL)." headerRight={<div className="f7-denom-tabs" role="group" aria-label="Đơn vị cơ cấu vận tải">{(['shipments', 'containers', 'teu'] as const).map(u => <button type="button" className={`f7-denom-tab${u === unit ? ' f7-denom-tab--active' : ''}`} key={u} aria-pressed={u === unit} onClick={() => setUnit(u)}>{labels[u]}</button>)}</div>}>
       <div className="f7-stacked-list">{view.rows.map(row => {
         const { road, multimodal } = row.splits[unit]
         const ready = road != null && multimodal != null
         const total = ready ? road + multimodal : null
         return <div className="f7-stacked-row" key={row.key}>
-          <div className="f7-stacked-row__meta"><strong>{row.label}</strong><span className="f7-split-numbers">{ready ? `ROAD: ${displayMetric(road)} · MULTIMODAL: ${displayMetric(multimodal)} ${unitLabel}` : `Chưa có dữ liệu theo ${unitLabel}`}</span></div>
-          {ready && <ModalSplitTrack roadPct={total ? road / total * 100 : 0} bargePct={total ? multimodal / total * 100 : 0} roadValue={road} multimodalValue={multimodal} unitLabel={unitLabel} />}
+          <div className="f7-stacked-row__meta"><strong>{row.label}</strong><span className="f7-split-numbers">{ready ? `MULTIMODAL: ${displayMetric(multimodal)} · ROAD: ${displayMetric(road)} ${unitLabel}` : `Chưa có dữ liệu theo ${unitLabel}`}</span></div>
+          {ready && <ModalSplitTrack variant="neon3d" roadPct={total ? road / total * 100 : 0} bargePct={total ? multimodal / total * 100 : 0} roadValue={road} multimodalValue={multimodal} unitLabel={unitLabel} />}
         </div>
       })}</div>
-      <p className="cell-secondary">ROAD: đường bộ trực tiếp · MULTIMODAL: qua ICD và sà lan</p>
+      <div className="f7-split-legend">
+        <span><i className="f7-split-dot f7-split-dot--barge" /> MULTIMODAL (qua ICD và sà lan)</span>
+        <span><i className="f7-split-dot f7-split-dot--road" /> ROAD (đường bộ trực tiếp)</span>
+      </div>
     </SectionCard>
     <SectionCard title="Bảng đối chiếu">
       <div className="table-wrap"><table className="data-table"><thead><tr><th>Chỉ tiêu</th>{view.rows.map(r => <th key={r.key}>{r.label}</th>)}</tr></thead><tbody>

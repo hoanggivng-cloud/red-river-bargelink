@@ -32,7 +32,13 @@ export function PlanningPage() {
     <div className="page-stack">
       <PageHeader
         title="Lập kế hoạch vận tải"
-        subtitle="Tính hòa vốn nhanh hoặc cấu hình phương án vận tải tuần theo chi phí, rủi ro và phát thải."
+        subtitle={
+          activeTab === 'f4'
+            ? 'Tính sản lượng hòa vốn giữa xe tải và sà lan.'
+            : activeTab === 'hybrid'
+              ? 'Duyệt các kịch bản nghiên cứu Hybrid đã kiểm chứng.'
+              : 'Chọn lô hàng và cấu hình tối ưu.'
+        }
         stageLabel={
           activeTab === 'hybrid'
             ? 'Nghiên cứu offline'

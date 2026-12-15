@@ -949,7 +949,7 @@ export function BreakevenPanel() {
             )}
 
           {!submitting && !submitError && result && (
-            <div className="f4-result-stack">
+            <div className="f4-result-stack f4-result-reveal">
               <div className="f4-result-badges">
                 {result.data_status === 'synthetic' && (
                   <StatusBadge tone="warning" dot>
@@ -1000,10 +1000,11 @@ export function BreakevenPanel() {
                   label="Chi phí Đường bộ (tham chiếu)"
                   value={
                     result.road_total_vnd !== null
-                      ? formatVndString(result.road_total_vnd)
+                      ? formatVndString(result.road_total_vnd).replace(/ VND$/, '')
                       : 'Chưa có dữ liệu'
                   }
-                  accent="amber"
+                  unit={result.road_total_vnd !== null ? 'VND' : undefined}
+                  accent="road"
                   hint="Không quy đổi null thành 0"
                 />
 
@@ -1011,10 +1012,11 @@ export function BreakevenPanel() {
                   label="Chi phí Đa phương thức (tham chiếu)"
                   value={
                     result.multimodal_total_vnd !== null
-                      ? formatVndString(result.multimodal_total_vnd)
+                      ? formatVndString(result.multimodal_total_vnd).replace(/ VND$/, '')
                       : 'Chưa có dữ liệu'
                   }
-                  accent="teal"
+                  unit={result.multimodal_total_vnd !== null ? 'VND' : undefined}
+                  accent="barge"
                   hint="Không quy đổi null thành 0"
                 />
               </div>

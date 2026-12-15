@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { apiGet, formatApiError, isAbortError } from '../api/client'
 import { ContainerMix, CutoffTimeline, LocationBars } from '../components/overview/OverviewCharts'
-import { ClockIcon, NavIcon, TruckIcon } from '../components/icons/AppIcons'
 import { PageHeader } from '../components/ui/PageHeader'
 import { SectionCard } from '../components/ui/SectionCard'
 import { StateNotice } from '../components/ui/StateNotice'
@@ -162,10 +161,10 @@ export function OverviewPage() {
     null,
   )
   const stats = [
-    { label: 'Lô hàng', tone: 'teal', icon: <NavIcon pageId="shipments" size={20} />, value: shipmentReady ? numberFormat.format(shipmentTotal) : '—', hint: 'Tổng số lô đã nhập', alert: false },
-    { label: 'Container', tone: 'cyan', icon: <TruckIcon size={20} />, value: shipmentReady ? numberFormat.format(shipmentState.data?.containers ?? 0) : '—', hint: shipmentReady ? `${numberFormat.format(shipmentState.data?.teu ?? 0)} TEU · ${shipmentState.data?.containers20ft ?? 0} cont 20 ft, ${shipmentState.data?.containers40ft ?? 0} cont 40 ft` : '', alert: false },
-    { label: 'Kế hoạch đã lưu', tone: 'green', icon: <NavIcon pageId="planning" size={20} />, value: planState.loading || planState.error ? '—' : numberFormat.format(planTotal), hint: 'Phương án phân bổ xe tải / sà lan', alert: false },
-    { label: 'Tới hạn chốt trong 48 giờ', tone: shipmentReady && dueSoon > 0 ? 'amber' : 'navy', icon: <ClockIcon size={20} />, value: shipmentReady ? numberFormat.format(dueSoon) : '—', hint: shipmentReady ? `${numberFormat.format(overdue)} lô đã qua hạn` : '', alert: shipmentReady && overdue > 0 },
+    { label: 'Lô hàng', tone: 'teal', value: shipmentReady ? numberFormat.format(shipmentTotal) : '—', hint: 'Tổng số lô đã nhập', alert: false },
+    { label: 'Container', tone: 'cyan', value: shipmentReady ? numberFormat.format(shipmentState.data?.containers ?? 0) : '—', hint: shipmentReady ? `${numberFormat.format(shipmentState.data?.teu ?? 0)} TEU · ${shipmentState.data?.containers20ft ?? 0} cont 20 ft, ${shipmentState.data?.containers40ft ?? 0} cont 40 ft` : '', alert: false },
+    { label: 'Kế hoạch đã lưu', tone: 'green', value: planState.loading || planState.error ? '—' : numberFormat.format(planTotal), hint: 'Phương án phân bổ xe tải / sà lan', alert: false },
+    { label: 'Tới hạn chốt trong 48 giờ', tone: shipmentReady && dueSoon > 0 ? 'amber' : 'navy', value: shipmentReady ? numberFormat.format(dueSoon) : '—', hint: shipmentReady ? `${numberFormat.format(overdue)} lô đã qua hạn` : '', alert: shipmentReady && overdue > 0 },
   ]
 
   return (    <div className="page-stack overview-dashboard">
@@ -197,7 +196,7 @@ export function OverviewPage() {
       <dl className="overview-stats" aria-label="Tình hình lô hàng và điều phối">
         {stats.map((s) => (
           <div key={s.label} className={`overview-stat overview-stat--${s.tone}`}>
-            <dt><span className="overview-stat__icon">{s.icon}</span>{s.label}</dt>
+            <dt>{s.label}</dt>
             <dd className="overview-stat__value">{s.value}</dd>
             <dd className={s.alert ? 'overview-stat__hint overview-stat__hint--alert' : 'overview-stat__hint'}>{s.hint}</dd>
           </div>

@@ -60,7 +60,7 @@ test('validateLoginInputs and authenticateDemoAccount validate Demo credentials 
   assert.equal('password' in session, false)
 })
 
-test('LoginPage renders split CSS barge hero, Demo test account details, and honest F14 note without fake JWT', async () => {
+test('LoginPage keeps the Demo entry and barge hero without exposing sample account details', async () => {
   const { LoginPage } = await vite.ssrLoadModule('/src/pages/LoginPage.tsx')
   const html = renderToStaticMarkup(createElement(LoginPage, { onEnterDemo: () => {} }))
 
@@ -68,17 +68,14 @@ test('LoginPage renders split CSS barge hero, Demo test account details, and hon
   assert.match(html, /Container đa phương thức/)
   assert.match(html, /Kết nối vận tải\./)
   assert.match(html, /Tối ưu hành trình\./)
-  assert.match(html, /class="login-hero__scene" role="img" aria-label="Minh họa sà lan chở container/)
-  assert.equal((html.match(/login-scene__container--/g) ?? []).length, 12)
-  // The unverified raster hero must not ship: no <img>, no bundled image asset.
-  assert.doesNotMatch(html, /<img|login-barge-hero|\.webp/)
+  assert.match(html, /<img[^>]*class="login-hero__image"[^>]*src="[^"]*login-container-barge\.webp"[^>]*alt="Sà lan thân xanh navy/)
+  assert.doesNotMatch(html, /login-scene__|login-hero__scene/)
   assert.match(html, /Tên đăng nhập/)
   assert.match(html, /Mật khẩu/)
-  assert.match(html, /admin/)
-  assert.match(html, /BargeLink123/)
-  assert.match(html, /Điều phối viên/)
+  assert.match(html, /Cổng truy cập Demo/)
+  assert.match(html, /dữ liệu mô phỏng/)
+  assert.doesNotMatch(html, /\badmin\b|BargeLink123|Điều phối viên|Tài khoản Demo kiểm thử|JWT|TV5/)
   assert.match(html, /Trải nghiệm bản Demo/)
-  assert.match(html, /xác thực mô phỏng phục vụ Demo/i)
   assert.doesNotMatch(html, /<svg[^>]*role="img"/)
 })
 
@@ -88,7 +85,8 @@ test('App renders LoginPage for #/login and renders Account Menu in AppShell', a
   window.location.hash = '#/login'
   const loginHtml = await renderStream(createElement(App))
   assert.match(loginHtml, /Đăng nhập hệ thống/)
-  assert.match(loginHtml, /Tài khoản Demo kiểm thử/)
+  assert.match(loginHtml, /Cổng truy cập Demo/)
+  assert.doesNotMatch(loginHtml, /login-demo-credentials/)
 
   window.location.hash = '#/overview'
   const overviewHtml = await renderStream(createElement(App))

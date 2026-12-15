@@ -41,6 +41,7 @@ import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge, type BadgeTone } from '../ui/StatusBadge'
 import { PlanningAllocations } from './PlanningAllocations'
+import { PlanningStepper, type PlanningStepItem } from './PlanningStepper'
 
 const PLAN_STATUS_TONE: Record<PlanStatus, BadgeTone> = {
   queued: 'info',
@@ -100,6 +101,10 @@ export function WeeklyPlanningPanel() {
   const [reloadTick, setReloadTick] = useState(0)
 
   const [shipmentSearch, setShipmentSearch] = useState('')
+  const [originFilter, setOriginFilter] = useState('all')
+  const [eligibilityFilter, setEligibilityFilter] = useState<
+    'all' | 'eligible' | 'mixed'
+  >('all')
   const [selectedShipmentIds, setSelectedShipmentIds] = useState<string[]>([])
   const [objectiveMode, setObjectiveMode] = useState<ObjectiveMode>('cheapest')
   // Intentionally empty by default: never invent beta, K, epsilon, or randomSeed defaults.
@@ -202,7 +207,17 @@ export function WeeklyPlanningPanel() {
   const effectiveMode: F5ExecutionMode =
     dataMode === 'mock' ? executionMode : 'input_check'
 
+  const originOptions = Array.from(
+    new Set(shipments.map((s) => s.originNode.code)),
+  ).sort()
+
   const filteredShipments = shipments.filter((s) => {
+    if (originFilter !== 'all' && s.originNode.code !== originFilter) {
+      return false
+    }
+    const elig = evaluateShipmentF5Eligibility(s)
+    if (eligibilityFilter === 'eligible' && !elig.eligible) return false
+    if (eligibilityFilter === 'mixed' && elig.eligible) return false
     const q = shipmentSearch.trim().toLowerCase()
     if (!q) return true
     const text =
@@ -214,6 +229,57 @@ export function WeeklyPlanningPanel() {
     selectedShipmentIds.includes(s.id),
   )
   const aggregate = summarizeSelectedShipments(selectedShipments)
+  const selectedOriginCodes = Array.from(
+    new Set(selectedShipments.map((s) => s.originNode.code)),
+  ).sort()
+
+  const f6Bundle: F6PlanResultBundle | null =
+    activePlanOrigin === 'research_base_control'
+      ? loadedResearchBundle
+      : activePlanDetail && activePlanOrigin
+        ? buildF6PlanBundle(activePlanDetail, shipments, activePlanOrigin)
+        : null
+
+  const step1Done =
+    effectiveMode === 'research_base_control'
+      ? Boolean(f6Bundle)
+      : aggregate.selectedCount > 0
+  const step2Done =
+    Boolean(f6Bundle) ||
+    Boolean(preflightResult?.readyToDispatchIfApiExisted)
+  const step3State: PlanningStepItem['state'] = f6Bundle
+    ? 'completed'
+    : submitting || loadingPlanDetail || preflightResult !== null
+      ? 'active'
+      : 'pending'
+
+  const stepperSteps: PlanningStepItem[] = [
+    {
+      number: 1,
+      title: 'Chọn lô hàng',
+      detail:
+        effectiveMode === 'research_base_control'
+          ? 'Bộ nghiên cứu 16 lô'
+          : `${aggregate.selectedCount}/${shipments.length} lô`,
+      state: step1Done ? 'completed' : 'active',
+    },
+    {
+      number: 2,
+      title: 'Thiết lập tham số',
+      detail: `${OBJECTIVE_MODE_META[objectiveMode].shortLabel}${riskBetaText.trim() ? ` · β=${riskBetaText.trim()}` : ''}`,
+      state: step2Done ? 'completed' : step1Done ? 'active' : 'pending',
+    },
+    {
+      number: 3,
+      title: 'Tạo kế hoạch',
+      detail: f6Bundle
+        ? `Sẵn sàng F6 (${f6Bundle.allocations.length} phân bổ)`
+        : dataMode === 'api' && !planCreateAvailable
+          ? 'Kiểm tra đầu vào / đọc kế hoạch'
+          : 'Tối ưu & lưu',
+      state: step3State,
+    },
+  ]
 
   const clearConfigOutcome = () => {
     actionControllerRef.current?.abort()
@@ -405,27 +471,293 @@ export function WeeklyPlanningPanel() {
     void runPlanningAction()
   }
 
-  const f6Bundle: F6PlanResultBundle | null =
-    activePlanOrigin === 'research_base_control'
-      ? loadedResearchBundle
-      : activePlanDetail && activePlanOrigin
-        ? buildF6PlanBundle(activePlanDetail, shipments, activePlanOrigin)
-        : null
-
   return (
     <div className="page-stack">
-      <details className="integration-diagnostics">
-        <summary>Giới hạn lập kế hoạch vận hành</summary>
-        <div className="integration-diagnostics__content">
-          <p>Đọc kế hoạch đã lưu được hỗ trợ. Tạo và lưu kế hoạch vận hành chưa khả dụng nên nút ghi vẫn bị khóa.</p>
-          <p>Optimizer nghiên cứu chạy riêng trên bộ BASE CONTROL synthetic; không thay thế các lô hàng F2 đang chọn và không nhận tuyến TV2 chưa xác minh.</p>
-        </div>
-      </details>
+      <div className="f5-kpi-grid" aria-label="Tổng hợp lô hàng đang chọn">
+        <KpiCard
+          label="Lô hàng đã chọn"
+          value={aggregate.selectedCount}
+          unit="lô"
+          accent="blue"
+          hint={`${aggregate.eligibleCount} hợp lệ · ${shipments.length} lô khả dụng`}
+        />
+        <KpiCard
+          label="Container"
+          value={aggregate.totalContainers}
+          unit="cont"
+          accent="navy"
+          hint={`${aggregate.total20ft}×20ft · ${aggregate.total40ft}×40ft`}
+        />
+        <KpiCard
+          label="Tổng TEU"
+          value={aggregate.totalTeu}
+          unit="TEU"
+          accent="barge"
+          hint={
+            aggregate.windowStartUtc && aggregate.windowEndUtc
+              ? `${formatDateTimeVn(aggregate.windowStartUtc)} → ${formatDateTimeVn(aggregate.windowEndUtc)}`
+              : 'Chưa xác định cửa sổ kế hoạch'
+          }
+        />
+        <KpiCard
+          label="Số khu công nghiệp"
+          value={selectedOriginCodes.length}
+          unit="KCN"
+          accent="road"
+          hint={
+            selectedOriginCodes.length > 0
+              ? selectedOriginCodes.join(', ')
+              : 'Chọn lô hàng để thống kê KCN'
+          }
+        />
+      </div>
 
-      <div className="two-col-grid">
+      <PlanningStepper steps={stepperSteps} />
+
+      <div className="f5-workspace-grid">
         <SectionCard
-          title="Cấu hình bài toán tối ưu tuần (F5)"
-          description="Chọn lô hàng đủ điều kiện, nhập tham số và kiểm tra các dữ liệu còn thiếu trước khi lập kế hoạch."
+          title="1. Danh sách lô hàng"
+          description={
+            effectiveMode === 'research_base_control'
+              ? 'Đang mở chế độ BASE CONTROL (16 lô nghiên cứu cố định, không lấy từ bảng lô dưới đây).'
+              : `Đã tải ${shipments.length}/${shipmentsPaginationInfo.totalAvailable} lô · ${locations.length} địa điểm · ${routes.length} tuyến.`
+          }
+          headerRight={
+            <div className="catalog-actions">
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                disabled={loadingDeps || filteredShipments.length === 0 || submitting}
+                title="Chọn tất cả lô đủ điều kiện F5 đang hiển thị"
+                onClick={selectAllEligible}
+              >
+                Chọn tất cả
+              </button>
+              <button
+                type="button"
+                className="btn btn--ghost btn--sm"
+                disabled={selectedShipmentIds.length === 0 || submitting}
+                onClick={clearSelection}
+              >
+                Bỏ chọn
+              </button>
+            </div>
+          }
+        >
+          <div className="f5-shipment-picker">
+            {effectiveMode === 'research_base_control' && (
+              <div className="f4-stale-banner" role="note">
+                <InfoIcon size={16} />
+                <span>
+                  Chế độ <strong>Nghiên cứu TV1 (BASE CONTROL)</strong> nạp bộ 16 lô synthetic chuẩn, tách biệt với danh sách chọn lô F2.
+                </span>
+              </div>
+            )}
+
+            {loadingDeps && (
+              <StateNotice
+                kind="loading"
+                title="Đang tải danh sách lô hàng & danh mục…"
+                description={
+                  dataMode === 'mock'
+                    ? 'Đang đọc dữ liệu mô phỏng (synthetic).'
+                    : 'Đang tải lô hàng và danh mục đã lưu.'
+                }
+              />
+            )}
+
+            {!loadingDeps && depsError && (
+              <StateNotice
+                kind="error"
+                title={depsError.title}
+                description={depsError.message}
+                actionLabel="Thử lại"
+                onAction={() => setReloadTick((t) => t + 1)}
+              />
+            )}
+
+            {!loadingDeps && !depsError && shipments.length === 0 && (
+              <StateNotice
+                kind="empty"
+                title="Chưa có lô hàng nào để lập kế hoạch"
+                description="Hãy thêm lô hàng ở màn hình Lô hàng hoặc chuyển Mock Simulation khỏi trạng thái rỗng."
+              />
+            )}
+
+            {!loadingDeps && !depsError && shipments.length > 0 && (
+              <>
+                <div className="f5-table-toolbar">
+                  <input
+                    type="search"
+                    className="field-input"
+                    value={shipmentSearch}
+                    onChange={(e) => setShipmentSearch(e.target.value)}
+                    placeholder="Tìm mã lô, KCN hoặc cảng…"
+                    aria-label="Lọc lô hàng lập kế hoạch"
+                  />
+                  <select
+                    className="field-select"
+                    aria-label="Lọc theo KCN"
+                    value={originFilter}
+                    onChange={(e) => setOriginFilter(e.target.value)}
+                  >
+                    <option value="all">Tất cả KCN ({originOptions.length})</option>
+                    {originOptions.map((code) => (
+                      <option key={code} value={code}>
+                        {code}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    className="field-select"
+                    aria-label="Lọc theo điều kiện F5"
+                    value={eligibilityFilter}
+                    onChange={(e) =>
+                      setEligibilityFilter(
+                        e.target.value as 'all' | 'eligible' | 'mixed',
+                      )
+                    }
+                  >
+                    <option value="all">Tất cả trạng thái ({shipments.length})</option>
+                    <option value="eligible">Đủ điều kiện F5</option>
+                    <option value="mixed">Cần tách cỡ (20+40ft)</option>
+                  </select>
+                </div>
+
+                {filteredShipments.length === 0 ? (
+                  <StateNotice
+                    kind="empty"
+                    title="Không có lô hàng khớp bộ lọc"
+                    description="Thay đổi từ khóa tìm kiếm hoặc bộ lọc KCN để xem lại danh sách."
+                  />
+                ) : (
+                  <div
+                    className="table-wrap f5-shipment-table-wrap"
+                    tabIndex={0}
+                    role="region"
+                    aria-label="Bảng chọn lô hàng lập kế hoạch"
+                  >
+                    <table className="data-table f5-shipment-table">
+                      <thead>
+                        <tr>
+                          <th scope="col" className="f5-col-check">
+                            <input
+                              type="checkbox"
+                              aria-label="Chọn tất cả lô hợp lệ đang hiển thị"
+                              disabled={submitting}
+                              checked={
+                                filteredShipments.some(
+                                  (s) => evaluateShipmentF5Eligibility(s).eligible,
+                                ) &&
+                                filteredShipments
+                                  .filter((s) => evaluateShipmentF5Eligibility(s).eligible)
+                                  .every((s) => selectedShipmentIds.includes(s.id))
+                              }
+                              onChange={(e) => {
+                                if (e.target.checked) {
+                                  selectAllEligible()
+                                } else {
+                                  clearSelection()
+                                }
+                              }}
+                            />
+                          </th>
+                          <th scope="col">Mã lô</th>
+                          <th scope="col">KCN → Cảng</th>
+                          <th scope="col" className="f5-col-num">
+                            20ft / 40ft
+                          </th>
+                          <th scope="col" className="f5-col-num">
+                            TEU
+                          </th>
+                          <th scope="col">Cut-off &amp; điều kiện</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredShipments.map((s) => {
+                          const elig = evaluateShipmentF5Eligibility(s)
+                          const checked = selectedShipmentIds.includes(s.id)
+                          const labelMeta = DATA_LABEL_META[s.dataLabel]
+                          return (
+                            <tr
+                              key={s.id}
+                              className={
+                                checked
+                                  ? 'f5-shipment-row f5-shipment-row--selected'
+                                  : 'f5-shipment-row'
+                              }
+                              onClick={() => {
+                                if (!submitting) toggleShipment(s.id)
+                              }}
+                            >
+                              <td
+                                className="f5-col-check"
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <input
+                                  type="checkbox"
+                                  aria-label={`Chọn ${s.referenceCode ?? s.id}`}
+                                  checked={checked}
+                                  disabled={submitting}
+                                  onChange={() => toggleShipment(s.id)}
+                                />
+                              </td>
+                              <td>
+                                <div className="cell-primary">
+                                  {s.referenceCode ?? `Lô ${formatPlanShortId(s.id)}`}
+                                </div>
+                                <div className="f5-row-meta">
+                                  <StatusBadge tone={labelMeta.tone}>
+                                    {s.dataLabel}
+                                  </StatusBadge>
+                                  <EntityIdPill id={s.id} label="ID" />
+                                </div>
+                              </td>
+                              <td>
+                                <div className="f5-route-cell">
+                                  <strong>{s.originNode.code}</strong>
+                                  <span> → {s.destinationNode.code}</span>
+                                </div>
+                                <div className="cell-secondary">
+                                  {s.originNode.name}
+                                </div>
+                              </td>
+                              <td className="f5-col-num">
+                                {s.containers20ft} / {s.containers40ft}
+                              </td>
+                              <td className="f5-col-num">
+                                <strong>{s.teuTotal}</strong>
+                              </td>
+                              <td>
+                                <div className="f5-cutoff-cell">
+                                  <span>{formatDateTimeVn(s.cutoffAt)}</span>
+                                  <StatusBadge
+                                    tone={elig.eligible ? 'success' : 'warning'}
+                                  >
+                                    {elig.eligible ? 'Đủ ĐK' : 'Trộn cỡ'}
+                                  </StatusBadge>
+                                </div>
+                                {!elig.eligible && (
+                                  <div className="f5-row-warning">
+                                    {elig.reasons[0]}
+                                  </div>
+                                )}
+                              </td>
+                            </tr>
+                          )
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        </SectionCard>
+
+        <SectionCard
+          title="2. Cấu hình tối ưu &amp; Tóm tắt"
+          description="Thiết lập mục tiêu, ngưỡng rủi ro và điều kiện biên."
           headerRight={
             dataMode === 'mock' ? (
               <StatusBadge
@@ -435,24 +767,22 @@ export function WeeklyPlanningPanel() {
                 dot
               >
                 {effectiveMode === 'research_base_control'
-                  ? 'NGHIÊN CỨU · synthetic'
+                  ? 'Nghiên cứu · synthetic'
                   : effectiveMode === 'fixture_preview'
-                    ? 'Mẫu trạng thái · mô phỏng'
-                    : 'Kiểm tra đầu vào · mô phỏng'}
+                    ? 'Mẫu · mô phỏng'
+                    : 'Mô phỏng · synthetic'}
               </StatusBadge>
             ) : (
-              <StatusBadge tone="warning">Ghi kế hoạch chưa khả dụng</StatusBadge>
+              <StatusBadge tone="warning">Kiểm tra đầu vào</StatusBadge>
             )
           }
         >
           <form className="catalog-form" noValidate onSubmit={handleSubmit}>
             {dataMode === 'mock' && (
               <div className="f4-mode-box">
-                <span className="f4-mode-box__label">
-                  Chế độ xem trước:
-                </span>
+                <span className="f4-mode-box__label">Nguồn chạy F5:</span>
                 <div
-                  className="segmented"
+                  className="segmented f5-mode-segmented"
                   role="tablist"
                   aria-label="Chế độ kiểm thử F5"
                 >
@@ -502,304 +832,154 @@ export function WeeklyPlanningPanel() {
                       setExecutionMode('research_base_control')
                     }}
                   >
-                    Nghiên cứu TV1 (BASE CONTROL)
+                    BASE CONTROL
                   </button>
                 </div>
                 <p className="field-hint">
                   {effectiveMode === 'input_check'
-                    ? 'Kiểm tra lô hàng đã chọn, ngưỡng rủi ro và các thông tin còn thiếu. Chưa tạo kế hoạch.'
+                    ? 'Kiểm tra lô hàng đã chọn, ngưỡng rủi ro β và tham số đầu vào.'
                     : effectiveMode === 'fixture_preview'
-                      ? 'Chỉ hiển thị trạng thái mô phỏng; không tính kết quả từ lô hàng bạn vừa chọn.'
-                      : 'Hiển thị kết quả BASE CONTROL synthetic đã lưu để tham khảo; đây không phải lần chạy optimizer mới và không dùng lô hàng F2 đang chọn.'}
+                      ? 'Mở mẫu trạng thái mô phỏng; không tính từ lô hàng vừa chọn.'
+                      : 'Xem nghiệm nghiên cứu BASE CONTROL đã lưu (16 lô synthetic, không chạy lại solver).'}
                 </p>
               </div>
             )}
 
+            <div className="f5-window-summary">
+              <div>
+                <span>Lô đã chọn / hợp lệ</span>
+                <strong>
+                  {aggregate.selectedCount} ({aggregate.eligibleCount} hợp lệ) ·{' '}
+                  {aggregate.totalTeu} TEU
+                </strong>
+              </div>
+              <div>
+                <span>Cửa sổ kế hoạch</span>
+                <strong>
+                  {aggregate.windowStartUtc && aggregate.windowEndUtc
+                    ? `${formatDateTimeVn(aggregate.windowStartUtc)} → ${formatDateTimeVn(aggregate.windowEndUtc)}`
+                    : 'Chọn ít nhất 1 lô hàng'}
+                </strong>
+              </div>
+            </div>
+
             {effectiveMode !== 'research_base_control' && (
               <>
-                <div className="f5-shipment-picker">
-              <div className="f5-shipment-picker__head">
-                <div>
-                  <strong>1. Chọn lô hàng xuất khẩu (F2)</strong>
-                  <div className="cell-secondary">
-                    Đã tải {shipments.length}/{shipmentsPaginationInfo.totalAvailable}{' '}
-                    lô hàng{shipmentsPaginationInfo.truncated ? ' (còn trang tiếp)' : ''} ·{' '}
-                    F1 hiện có: {locations.length} địa điểm · {routes.length} tuyến ·{' '}
-                    {tariffs.length} biểu phí (đều chờ TV2 xác minh nguồn thật)
-                  </div>
-                </div>
-                <div className="catalog-actions">
-                  <button
-                    type="button"
-                    className="btn btn--secondary btn--sm"
-                    disabled={loadingDeps || shipments.length === 0}
-                    onClick={selectAllEligible}
-                  >
-                    Chọn lô hợp lệ
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn--secondary btn--sm"
-                    disabled={selectedShipmentIds.length === 0}
-                    onClick={clearSelection}
-                  >
-                    Bỏ chọn
-                  </button>
-                </div>
-              </div>
-
-              {loadingDeps && (
-                <StateNotice
-                  kind="loading"
-                  title="Đang tải danh sách lô hàng & danh mục…"
-                  description={
-                    dataMode === 'mock'
-                      ? 'Đang đọc dữ liệu mô phỏng (synthetic).'
-                    : 'Đang tải lô hàng và danh mục đã lưu.'
-                  }
-                />
-              )}
-
-              {!loadingDeps && depsError && (
-                <StateNotice
-                  kind="error"
-                  title={depsError.title}
-                  description={depsError.message}
-                  actionLabel="Thử lại"
-                  onAction={() => setReloadTick((t) => t + 1)}
-                />
-              )}
-
-              {!loadingDeps && !depsError && shipments.length === 0 && (
-                <StateNotice
-                  kind="empty"
-                  title="Chưa có lô hàng nào để lập kế hoạch"
-                  description="Hãy thêm lô hàng ở màn hình Lô hàng (F2) hoặc chuyển Mock Simulation khỏi trạng thái empty."
-                />
-              )}
-
-              {!loadingDeps && !depsError && shipments.length > 0 && (
-                <>
-                  <input
-                    type="search"
-                    className="field-input"
-                    value={shipmentSearch}
-                    onChange={(e) => setShipmentSearch(e.target.value)}
-                    placeholder="Lọc nhanh theo mã lô, KCN hoặc cảng…"
-                    aria-label="Lọc lô hàng lập kế hoạch"
-                  />
-
-                  <div className="f5-shipment-list">
-                    {filteredShipments.map((s) => {
-                      const elig = evaluateShipmentF5Eligibility(s)
-                      const checked = selectedShipmentIds.includes(s.id)
-                      const labelMeta = DATA_LABEL_META[s.dataLabel]
+                <div className="form-field">
+                  <span>Mục tiêu tối ưu</span>
+                  <div className="f5-objective-grid" role="radiogroup">
+                    {OBJECTIVE_MODES.map((mode) => {
+                      const meta = OBJECTIVE_MODE_META[mode]
                       return (
                         <label
-                          key={s.id}
+                          key={mode}
                           className={
-                            checked
-                              ? 'f5-shipment-item f5-shipment-item--selected'
-                              : 'f5-shipment-item'
+                            objectiveMode === mode
+                              ? 'f5-objective-card f5-objective-card--active'
+                              : 'f5-objective-card'
                           }
                         >
                           <input
-                            type="checkbox"
-                            checked={checked}
+                            type="radio"
+                            name="objectiveMode"
+                            value={mode}
+                            checked={objectiveMode === mode}
                             disabled={submitting}
-                            onChange={() => toggleShipment(s.id)}
+                            onChange={() => {
+                              clearConfigOutcome()
+                              setObjectiveMode(mode)
+                            }}
                           />
-                          <div className="f5-shipment-item__body">
-                            <div className="f5-shipment-item__top">
-                              <strong>
-                                {s.referenceCode ??
-                                  `Lô ${formatPlanShortId(s.id)}`}{' '}
-                                · {s.originNode.name} → {s.destinationNode.name}
-                              </strong>
-                              <span className="cell-mono">
-                                {s.containers20ft}×20ft · {s.containers40ft}
-                                ×40ft ({s.teuTotal} TEU)
-                              </span>
-                            </div>
-                            <div className="cell-secondary">
-                              {/* Business code above; the system id stays copyable (AUD-18). */}
-                              <EntityIdPill id={s.id} label="Mã hệ thống" />
-                            </div>
-                            <div className="f5-shipment-item__meta">
-                              <span>
-                                Sẵn sàng: {formatDateTimeVn(s.readyAt)} →
-                                Cut-off: {formatDateTimeVn(s.cutoffAt)}
-                              </span>
-                              <StatusBadge tone={labelMeta.tone}>
-                                {s.dataLabel}
-                              </StatusBadge>
+                          <div>
+                            <div className="f5-objective-card__head">
+                              <strong>{meta.label}</strong>
                               <StatusBadge
-                                tone={elig.eligible ? 'success' : 'warning'}
+                                tone={meta.supportedInV1 ? 'success' : 'warning'}
                               >
-                                {elig.eligible
-                                  ? 'Đủ ĐK cơ cấu F5'
-                                  : 'Bị chặn F5 v1 (trộn cỡ)'}
+                                {meta.supportedInV1 ? 'Đang hỗ trợ' : 'Chờ nhóm mô hình'}
                               </StatusBadge>
                             </div>
-                            {!elig.eligible && (
-                              <div className="f4-tariff-item__note">
-                                {elig.reasons.join(' ')}
-                              </div>
-                            )}
+                            <p className="field-hint">{meta.note}</p>
                           </div>
                         </label>
                       )
                     })}
                   </div>
-                </>
-              )}
-            </div>
-
-            <div className="f5-summary-grid">
-              <div className="teu-preview-bar">
-                <div>
-                  <span>Lô đã chọn / đủ ĐK</span>
-                  <strong>
-                    {aggregate.selectedCount} lô ({aggregate.eligibleCount} hợp
-                    lệ)
-                  </strong>
                 </div>
-                <div>
-                  <span>Tổng 20 ft · 40 ft · TEU</span>
-                  <strong>
-                    {aggregate.total20ft} · {aggregate.total40ft} ·{' '}
-                    {aggregate.totalTeu} TEU
-                  </strong>
+
+                <div className="form-grid-2">
+                  <label className="form-field">
+                    <span>
+                      Ngưỡng rủi ro β ([0, 1]) <abbr title="Bắt buộc">*</abbr>
+                    </span>
+                    <input
+                      type="text"
+                      className="field-input"
+                      value={riskBetaText}
+                      disabled={submitting}
+                      onChange={(e) => {
+                        clearConfigOutcome()
+                        setRiskBetaText(e.target.value)
+                      }}
+                      placeholder="Ví dụ 0.1000"
+                    />
+                    <span className="field-hint">
+                      Từ 0 đến 1, tối đa 4 chữ số thập phân.
+                    </span>
+                  </label>
+
+                  <label className="form-field">
+                    <span>Giới hạn phát thải ε (kgCO₂e)</span>
+                    <input
+                      type="text"
+                      className="field-input"
+                      value={emissionLimitText}
+                      disabled={submitting}
+                      onChange={(e) => {
+                        clearConfigOutcome()
+                        setEmissionLimitText(e.target.value)
+                      }}
+                      placeholder="Để trống nếu chưa đặt"
+                    />
+                    <span className="field-hint">
+                      Ràng buộc R7; bỏ trống nếu không giới hạn.
+                    </span>
+                  </label>
                 </div>
-              </div>
-              <div className="f4-scope-note">
-                <strong>Cửa sổ thời gian lập kế hoạch (tính từ lô chọn):</strong>{' '}
-                {aggregate.windowStartUtc && aggregate.windowEndUtc
-                  ? `${formatDateTimeVn(aggregate.windowStartUtc)} → ${formatDateTimeVn(aggregate.windowEndUtc)} (UTC: ${aggregate.windowStartUtc} .. ${aggregate.windowEndUtc})`
-                  : 'Chưa xác định (chọn ít nhất 1 lô hàng)'}
-              </div>
-            </div>
 
-            <div className="form-field">
-              <span>2. Mục tiêu tối ưu (Objective Mode)</span>
-              <div className="f5-objective-grid" role="radiogroup">
-                {OBJECTIVE_MODES.map((mode) => {
-                  const meta = OBJECTIVE_MODE_META[mode]
-                  return (
-                    <label
-                      key={mode}
-                      className={
-                        objectiveMode === mode
-                          ? 'f5-objective-card f5-objective-card--active'
-                          : 'f5-objective-card'
-                      }
-                    >
-                      <input
-                        type="radio"
-                        name="objectiveMode"
-                        value={mode}
-                        checked={objectiveMode === mode}
-                        disabled={submitting}
-                        onChange={() => {
-                          clearConfigOutcome()
-                          setObjectiveMode(mode)
-                        }}
-                      />
-                      <div>
-                        <div className="f5-objective-card__head">
-                          <strong>{meta.label}</strong>
-                          <StatusBadge
-                            tone={meta.supportedInV1 ? 'success' : 'warning'}
-                          >
-                            {meta.supportedInV1 ? 'Đang hỗ trợ' : 'Chờ nhóm mô hình'}
-                          </StatusBadge>
-                        </div>
-                        <p className="field-hint">{meta.note}</p>
-                      </div>
-                    </label>
-                  )
-                })}
-              </div>
-            </div>
+                <div className="form-grid-2">
+                  <label className="form-field">
+                    <span>Số chuyến thuê nguyên tối đa K</span>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      className="field-input"
+                      value={maxCharteredText}
+                      disabled={submitting}
+                      onChange={(e) => {
+                        clearConfigOutcome()
+                        setMaxCharteredText(e.target.value)
+                      }}
+                      placeholder="Để trống nếu chưa đặt"
+                    />
+                  </label>
 
-            <div className="form-grid-2">
-              <label className="form-field">
-                <span>
-                  3. Ngưỡng rủi ro lỡ tàu β ([0, 1]) <abbr title="Bắt buộc">*</abbr>
-                </span>
-                <input
-                  type="text"
-                  className="field-input cell-mono"
-                  value={riskBetaText}
-                  disabled={submitting}
-                  onChange={(e) => {
-                    clearConfigOutcome()
-                    setRiskBetaText(e.target.value)
-                  }}
-                  placeholder="Nhập thủ công, ví dụ 0.1000"
-                />
-                <span className="field-hint">
-                  Từ 0 đến 1, tối đa 4 chữ số thập phân; hệ thống không tự điền.
-                </span>
-              </label>
-
-              <label className="form-field">
-                <span>Giới hạn phát thải ε (kgCO₂e, R7)</span>
-                <input
-                  type="text"
-                  className="field-input cell-mono"
-                  value={emissionLimitText}
-                  disabled={submitting}
-                  onChange={(e) => {
-                    clearConfigOutcome()
-                    setEmissionLimitText(e.target.value)
-                  }}
-                  placeholder="Để trống nếu chưa xác định"
-                />
-                <span className="field-hint">
-                  Bỏ trống nếu chưa xác định (không được hiểu là 0).
-                </span>
-              </label>
-            </div>
-
-            <div className="form-grid-2">
-              <label className="form-field">
-                <span>Số chuyến thuê nguyên tối đa K (R5)</span>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  className="field-input cell-mono"
-                  value={maxCharteredText}
-                  disabled={submitting}
-                  onChange={(e) => {
-                    clearConfigOutcome()
-                    setMaxCharteredText(e.target.value)
-                  }}
-                  placeholder="Để trống nếu chưa xác định"
-                />
-              </label>
-
-              <label className="form-field">
-                <span>Seed mô phỏng rủi ro (tùy chọn)</span>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  className="field-input cell-mono"
-                  value={randomSeedText}
-                  disabled={submitting}
-                  onChange={(e) => {
-                    clearConfigOutcome()
-                    setRandomSeedText(e.target.value)
-                  }}
-                  placeholder="Bỏ trống để hệ thống tự sinh"
-                />
-              </label>
-            </div>
-
-            <div className="f4-scope-note">
-              <strong>Chuyến sà lan (R2–R4) và khóa phân bổ (R6)</strong>{' '}
-              Danh mục chuyến sà lan và thao tác khóa phân bổ chưa khả dụng. Lịch chạy TV2 vẫn chưa được xác minh và không được dùng để lập kế hoạch vận hành.
-            </div>
+                  <label className="form-field">
+                    <span>Seed mô phỏng rủi ro</span>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      className="field-input"
+                      value={randomSeedText}
+                      disabled={submitting}
+                      onChange={(e) => {
+                        clearConfigOutcome()
+                        setRandomSeedText(e.target.value)
+                      }}
+                      placeholder="Tự sinh nếu để trống"
+                    />
+                  </label>
+                </div>
               </>
             )}
 
@@ -834,25 +1014,33 @@ export function WeeklyPlanningPanel() {
 
             {dataMode === 'mock' && effectiveMode === 'research_base_control' && (
               <div className="f4-result-stack">
-                <div className="f4-stale-banner" role="note">
-                  <InfoIcon size={16} />
-                  <span>
-                    Dùng bộ 16 lô nghiên cứu BASE CONTROL synthetic, tách biệt với các lô hàng F2 đang chọn và danh sách kế hoạch đã lưu.
-                  </span>
-                </div>
                 <div className="f5-status-box">
-                  <span className="f5-status-box__label">Tham số của bộ nghiên cứu (chỉ đọc)</span>
-                  <div className="cell-secondary cell-mono">
-                    β = 0,1 (10%) · Giới hạn phát thải ε = 3.024 kgCO₂e · Chuyến nghiên cứu: SYN_J1, SYN_J2
+                  <span className="f5-status-box__label">
+                    Tham số bộ nghiên cứu đã lưu (chỉ đọc)
+                  </span>
+                  <div className="cell-secondary">
+                    β = 0,1 (10%) · ε = 3.024 kgCO₂e · Chuyến: SYN_J1, SYN_J2
                   </div>
                 </div>
               </div>
             )}
 
+            <details className="integration-diagnostics">
+              <summary>Giới hạn vận hành &amp; nguồn dữ liệu F5</summary>
+              <div className="integration-diagnostics__content">
+                <p>
+                  Danh mục chuyến sà lan (R2–R4), khóa phân bổ (R6) và lịch chạy TV2 chưa có nguồn vận hành nên chỉ chạy kiểm tra đầu vào hoặc xem nghiệm nghiên cứu.
+                </p>
+                <p>
+                  Tài nguyên danh mục F1 hiện tải: {locations.length} địa điểm · {routes.length} tuyến · {tariffs.length} biểu phí.
+                </p>
+              </div>
+            </details>
+
             <div className="form-skeleton__actions">
               <button
                 type="submit"
-                className="btn btn--primary"
+                className="btn btn--primary f5-primary-cta"
                 disabled={submitting}
               >
                 {submitting ? (
@@ -875,22 +1063,23 @@ export function WeeklyPlanningPanel() {
             </div>
           </form>
         </SectionCard>
+      </div>
 
-        <div className="page-stack">
+      <div className="f5-results-stack">
           <SectionCard
             title="Trạng thái chạy & chuẩn bị đầu ra cho F6"
             description="Hiển thị kết quả kiểm tra cấu hình, trạng thái bất đồng bộ và cấu trúc dữ liệu sẵn sàng truyền sang F6."
             headerRight={
-              activePlanDetail ? (
+              activePlanDetail && !f6Bundle ? (
                 <StatusBadge
                   tone={PLAN_STATUS_TONE[activePlanDetail.status]}
                   dot
                 >
                   {PLAN_LIFECYCLE_META[activePlanDetail.status].label}
                 </StatusBadge>
-              ) : (
+              ) : !activePlanDetail ? (
                 <StatusBadge tone="neutral">Chưa chạy</StatusBadge>
-              )
+              ) : null
             }
           >
             {staleNotice && !submitting && !loadingPlanDetail && (
@@ -1021,13 +1210,11 @@ export function WeeklyPlanningPanel() {
                         ? 'NGHIÊN CỨU · BASE CONTROL · synthetic'
                         : 'DỮ LIỆU MÔ PHỎNG · synthetic'}
                   </StatusBadge>
-                  <StatusBadge
-                    tone={
-                      f6Bundle.domainDataStatus === 'real' ? 'success' : 'neutral'
-                    }
-                  >
-                    {DOMAIN_DATA_STATUS_LABELS[f6Bundle.domainDataStatus]}
-                  </StatusBadge>
+                  {(f6Bundle.dataOrigin === 'real_read_api' || f6Bundle.domainDataStatus !== 'synthetic') && (
+                    <StatusBadge tone={f6Bundle.domainDataStatus === 'real' ? 'success' : 'neutral'}>
+                      {DOMAIN_DATA_STATUS_LABELS[f6Bundle.domainDataStatus]}
+                    </StatusBadge>
+                  )}
                   <StatusBadge tone="info">
                     Mục tiêu: {OBJECTIVE_MODE_META[f6Bundle.objectiveMode].shortLabel}{' '}
                     · β = {f6Bundle.riskBeta}
@@ -1154,9 +1341,10 @@ export function WeeklyPlanningPanel() {
                     label="Chi phí vận tải"
                     value={
                       f6Bundle.totalCostVnd !== null
-                        ? formatVndString(f6Bundle.totalCostVnd)
+                        ? formatVndString(f6Bundle.totalCostVnd).replace(/ VND$/, '')
                         : 'Chưa có dữ liệu'
                     }
+                    unit={f6Bundle.totalCostVnd !== null ? 'VND' : undefined}
                     accent="teal"
                   />
                   <KpiCard
@@ -1309,6 +1497,5 @@ export function WeeklyPlanningPanel() {
           </SectionCard>
         </div>
       </div>
-    </div>
   )
 }

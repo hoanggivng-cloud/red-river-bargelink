@@ -21,19 +21,19 @@ export const F7_ALTERNATIVE_META: Record<
     label: 'Phương án tối ưu (MILP)',
     shortLabel: 'Tối ưu (MILP)',
     badgeText: 'MILP F5',
-    accentColor: '#0d9488',
+    accentColor: 'var(--alternative-milp)',
   },
   all_truck: {
     label: 'Toàn bộ xe tải (All-Truck)',
     shortLabel: 'Toàn bộ xe tải',
     badgeText: 'Đối chứng 1',
-    accentColor: '#64748b',
+    accentColor: 'var(--alternative-reference)',
   },
   heuristic: {
     label: 'Luật kinh nghiệm (Heuristic)',
     shortLabel: 'Luật kinh nghiệm',
     badgeText: 'Đối chứng 2',
-    accentColor: '#94a3b8',
+    accentColor: 'var(--alternative-heuristic)',
   },
 }
 

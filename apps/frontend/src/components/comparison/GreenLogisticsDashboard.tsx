@@ -28,7 +28,7 @@ export function GreenEmissionsByWindow({ windows, scope }: {
       key: window.planId,
       label: `${formatDateTimeVn(window.windowStart)} → ${formatDateTimeVn(window.windowEnd)}`,
       shortLabel: isoToDatetimeLocalVn(window.windowStart).slice(0, 10).split('-').reverse().join('/'),
-      accentColor: '#0f766e',
+      accentColor: 'var(--accent-primary)',
       availability: 'available' as const,
       availabilityReason: null,
     },

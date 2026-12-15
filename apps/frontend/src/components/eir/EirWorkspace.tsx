@@ -170,6 +170,12 @@ export function EirWorkspace() {
 
   const [localUpload, setLocalUpload] = useState<LocalUploadState | null>(null)
   const [uploadError, setUploadError] = useState<string | null>(null)
+  const [isDraggingFile, setIsDraggingFile] = useState(false)
+  const [docZoom, setDocZoom] = useState(1)
+  const [docRotation, setDocRotation] = useState<0 | 90 | 180 | 270>(0)
+  const [docPan, setDocPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 })
+  const panDragRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null)
+  const [activeFieldKey, setActiveFieldKey] = useState<keyof EirExtractedFields | null>(null)
   const [submittingAction, setSubmittingAction] = useState<
     'fixture' | 'upload' | 'validate' | 'confirm' | 'reject' | null
   >(null)
@@ -274,12 +280,19 @@ export function EirWorkspace() {
   const multiContainerResolved =
     multiContainerResolvedByPage[activePageNum] ?? false
 
+  const resetDocViewport = () => {
+    setDocZoom(1)
+    setDocRotation(0)
+    setDocPan({ x: 0, y: 0 })
+  }
+
   const selectDocument = (doc: EirDocumentItem, page = 1) => {
     uploadSelection.current += 1
     setLocalUpload(null)
     setUploadError(null)
     setActionError(null)
     setActionNotice(null)
+    resetDocViewport()
     if (doc.id !== selectedDocId) {
       initDocSelectionState(doc, page)
     } else {
@@ -310,6 +323,7 @@ export function EirWorkspace() {
   const handleLocalFileChange = async (file: File | null) => {
     if (!file) return
     const selection = ++uploadSelection.current
+    resetDocViewport()
     setLocalUpload(null)
     setUploadError(null)
     setActionError(null)
@@ -583,6 +597,57 @@ export function EirWorkspace() {
     d.extract.records.some((r) => r.status === 'rejected'),
   ).length
 
+  const isScanningOcr = dataMode === 'api' && (submittingAction === 'fixture' || submittingAction === 'upload')
+
+  const getFieldHealth = (
+    field: keyof EirExtractedFields,
+  ): { tone: 'valid' | 'review' | 'error' | 'empty'; label: string } => {
+    if (!activeRecord || !draftFields) return { tone: 'empty', label: 'Chưa nhận dạng' }
+    if (blockingErrors.some((e) => e.field === field)) {
+      return { tone: 'error', label: 'Lỗi cần sửa' }
+    }
+    const rawVal = draftFields[field]
+    const conf = activeRecord.confidence_by_field[field]
+    if (
+      activeRecord.needs_review_fields.includes(field) ||
+      warningItems.some((w) => w.field === field) ||
+      (conf !== undefined && conf < 0.85)
+    ) {
+      return { tone: 'review', label: 'Cần kiểm tra' }
+    }
+    if (rawVal === null || rawVal === undefined || rawVal === '') {
+      return { tone: 'empty', label: 'Chưa nhận dạng' }
+    }
+    return { tone: 'valid', label: 'Hợp lệ' }
+  }
+
+  const fieldCardClass = (field: keyof EirExtractedFields) => {
+    const health = getFieldHealth(field)
+    const isFocused = activeFieldKey === field
+    const isDimmed = activeFieldKey !== null && activeFieldKey !== field
+    return [
+      'form-field',
+      'eir-field-card',
+      `eir-field-card--${health.tone}`,
+      isFocused ? 'eir-field-card--focused' : '',
+      isDimmed ? 'eir-field-card--dimmed' : '',
+    ]
+      .filter(Boolean)
+      .join(' ')
+  }
+
+  const activeFieldInspect = activeFieldKey && activeRecord && draftFields
+    ? {
+        key: activeFieldKey,
+        label: FIELD_LABELS[activeFieldKey] ?? activeFieldKey,
+        value: draftFields[activeFieldKey] === null || draftFields[activeFieldKey] === undefined || draftFields[activeFieldKey] === ''
+          ? 'Chưa nhận dạng'
+          : String(draftFields[activeFieldKey]),
+        confidence: activeRecord.confidence_by_field[activeFieldKey],
+        health: getFieldHealth(activeFieldKey),
+      }
+    : null
+
   return (
     <div className="page-stack eir-workspace">
       <div className="f4-contract-notice" role="note">
@@ -627,7 +692,21 @@ export function EirWorkspace() {
       >
         <div className="eir-intake-grid">
           <div className="eir-upload-panel">
-            <label className="eir-dropzone">
+            <label
+              className={`eir-dropzone${isDraggingFile ? ' eir-dropzone--dragging' : ''}`}
+              onDragOver={(e) => {
+                e.preventDefault()
+                if (!isDraggingFile) setIsDraggingFile(true)
+              }}
+              onDragLeave={() => setIsDraggingFile(false)}
+              onDrop={(e) => {
+                e.preventDefault()
+                setIsDraggingFile(false)
+                if (submittingAction !== null) return
+                const file = e.dataTransfer.files?.[0] ?? null
+                void handleLocalFileChange(file)
+              }}
+            >
               <input
                 type="file"
                 accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
@@ -641,7 +720,7 @@ export function EirWorkspace() {
               />
               <ScanIcon size={22} />
               <span className="dropzone-skeleton__title">
-                Chọn ảnh hoặc PDF phiếu EIR từ máy (JPEG, PNG, PDF)
+                Kéo thả hoặc chọn ảnh / PDF phiếu EIR (JPEG, PNG, PDF)
               </span>
               <span className="dropzone-skeleton__desc">
                 {dataMode === 'api'
@@ -864,7 +943,7 @@ export function EirWorkspace() {
         />
       )}
 
-      <div className="two-col-grid">
+      <div className="eir-demo-grid">
         <SectionCard
           title="2. Xem trước chứng từ gốc"
           description="Hiển thị song song bên trái để đối chiếu trực quan số container, giờ sự kiện và loại giao dịch."
@@ -880,21 +959,105 @@ export function EirWorkspace() {
             )
           }
         >
+          {(localUpload || activeDoc?.previewUrl) && (
+            <div className="eir-doc-toolbar" role="toolbar" aria-label="Điều khiển xem chứng từ">
+              <div className="eir-doc-toolbar__group">
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
+                  disabled={docZoom <= 0.75}
+                  onClick={() => setDocZoom((z) => Math.max(0.75, Number((z - 0.25).toFixed(2))))}
+                >
+                  Thu nhỏ
+                </button>
+                <span className="eir-doc-zoom-pill">{Math.round(docZoom * 100)}%</span>
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
+                  disabled={docZoom >= 2.5}
+                  onClick={() => setDocZoom((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))))}
+                >
+                  Phóng to
+                </button>
+              </div>
+              <div className="eir-doc-toolbar__group">
+                {(localUpload?.mimeType !== 'application/pdf' && activeDoc?.previewMimeType !== 'application/pdf') && (
+                  <button
+                    type="button"
+                    className="btn btn--secondary btn--sm"
+                    onClick={() => setDocRotation((r) => ((r + 90) % 360) as 0 | 90 | 180 | 270)}
+                  >
+                    Xoay 90°
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="btn btn--ghost btn--sm"
+                  disabled={docZoom === 1 && docRotation === 0 && docPan.x === 0 && docPan.y === 0}
+                  onClick={resetDocViewport}
+                >
+                  Đặt lại
+                </button>
+              </div>
+            </div>
+          )}
+
+          {activeFieldInspect && !isScanningOcr && (
+            <div className={`eir-inspect-banner eir-inspect-banner--${activeFieldInspect.health.tone}`} role="status">
+              <span className="eir-inspect-banner__dot" aria-hidden="true" />
+              <div className="eir-inspect-banner__body">
+                <strong>Đang đối chiếu: {activeFieldInspect.label}</strong>
+                <span>
+                  Giá trị: <code>{activeFieldInspect.value}</code>
+                  {activeFieldInspect.confidence !== undefined
+                    ? ` · Độ tin cậy OCR: ${formatConfidence(activeFieldInspect.confidence)}`
+                    : ''}
+                  {' · '}Trạng thái: {activeFieldInspect.health.label}
+                </span>
+              </div>
+            </div>
+          )}
+
           {localUpload ? (
             <div className="eir-preview-stack">
-              <div className="eir-preview-frame">
-                {localUpload.mimeType === 'application/pdf' ? (
-                  <iframe
-                    src={localUpload.previewUrl}
-                    title={`Xem trước PDF ${localUpload.filename}`}
-                    className="eir-preview-frame__pdf"
-                  />
-                ) : (
-                  <img
-                    src={localUpload.previewUrl}
-                    alt={`Xem trước ảnh ${localUpload.filename}`}
-                    className="eir-preview-frame__img"
-                  />
+              <div
+                className={`eir-preview-frame${docZoom > 1 ? ' eir-preview-frame--pannable' : ''}`}
+                onPointerDown={(e) => {
+                  if (localUpload.mimeType === 'application/pdf' || docZoom <= 1) return
+                  panDragRef.current = { startX: e.clientX, startY: e.clientY, origX: docPan.x, origY: docPan.y }
+                }}
+                onPointerMove={(e) => {
+                  if (!panDragRef.current) return
+                  setDocPan({
+                    x: panDragRef.current.origX + (e.clientX - panDragRef.current.startX),
+                    y: panDragRef.current.origY + (e.clientY - panDragRef.current.startY),
+                  })
+                }}
+                onPointerUp={() => { panDragRef.current = null }}
+                onPointerLeave={() => { panDragRef.current = null }}
+              >
+                <div className="eir-paper-sheet">
+                  {localUpload.mimeType === 'application/pdf' ? (
+                    <iframe
+                      src={localUpload.previewUrl}
+                      title={`Xem trước PDF ${localUpload.filename}`}
+                      className="eir-preview-frame__pdf"
+                    />
+                  ) : (
+                    <img
+                      src={localUpload.previewUrl}
+                      alt={`Xem trước ảnh ${localUpload.filename}`}
+                      className="eir-preview-frame__img"
+                      draggable={false}
+                      style={{ transform: `translate(${docPan.x}px, ${docPan.y}px) scale(${docZoom}) rotate(${docRotation}deg)` }}
+                    />
+                  )}
+                </div>
+                {isScanningOcr && (
+                  <div className="eir-ocr-scanner" role="status" aria-live="polite">
+                    <div className="eir-ocr-scanner__beam" />
+                    <div className="eir-ocr-scanner__pill">Đang nhận dạng chứng từ bằng OCR…</div>
+                  </div>
                 )}
               </div>
               <p className="field-hint">
@@ -906,19 +1069,44 @@ export function EirWorkspace() {
           ) : activeDoc ? (
             <div className="eir-preview-stack">
               {activeDoc.previewUrl ? (
-                <div className="eir-preview-frame">
-                  {activeDoc.previewMimeType === 'application/pdf' ? (
-                    <iframe
-                      src={activeDoc.previewUrl}
-                      title={`Xem trước ${activeDoc.originalFilename ?? activeDoc.title}`}
-                      className="eir-preview-frame__pdf"
-                    />
-                  ) : (
-                    <img
-                      src={activeDoc.previewUrl}
-                      alt={`Xem trước ${activeDoc.originalFilename ?? activeDoc.title}`}
-                      className="eir-preview-frame__img"
-                    />
+                <div
+                  className={`eir-preview-frame${docZoom > 1 ? ' eir-preview-frame--pannable' : ''}`}
+                  onPointerDown={(e) => {
+                    if (activeDoc.previewMimeType === 'application/pdf' || docZoom <= 1) return
+                    panDragRef.current = { startX: e.clientX, startY: e.clientY, origX: docPan.x, origY: docPan.y }
+                  }}
+                  onPointerMove={(e) => {
+                    if (!panDragRef.current) return
+                    setDocPan({
+                      x: panDragRef.current.origX + (e.clientX - panDragRef.current.startX),
+                      y: panDragRef.current.origY + (e.clientY - panDragRef.current.startY),
+                    })
+                  }}
+                  onPointerUp={() => { panDragRef.current = null }}
+                  onPointerLeave={() => { panDragRef.current = null }}
+                >
+                  <div className="eir-paper-sheet">
+                    {activeDoc.previewMimeType === 'application/pdf' ? (
+                      <iframe
+                        src={activeDoc.previewUrl}
+                        title={`Xem trước ${activeDoc.originalFilename ?? activeDoc.title}`}
+                        className="eir-preview-frame__pdf"
+                      />
+                    ) : (
+                      <img
+                        src={activeDoc.previewUrl}
+                        alt={`Xem trước ${activeDoc.originalFilename ?? activeDoc.title}`}
+                        className="eir-preview-frame__img"
+                        draggable={false}
+                        style={{ transform: `translate(${docPan.x}px, ${docPan.y}px) scale(${docZoom}) rotate(${docRotation}deg)` }}
+                      />
+                    )}
+                  </div>
+                  {isScanningOcr && (
+                    <div className="eir-ocr-scanner" role="status" aria-live="polite">
+                      <div className="eir-ocr-scanner__beam" />
+                      <div className="eir-ocr-scanner__pill">Đang nhận dạng chứng từ bằng OCR…</div>
+                    </div>
                   )}
                 </div>
               ) : (
@@ -1041,8 +1229,8 @@ export function EirWorkspace() {
                   tone={activeRecord.can_confirm ? 'success' : 'warning'}
                 >
                   {activeRecord.can_confirm
-                    ? 'can_confirm = true (Sẵn sàng xác nhận)'
-                    : 'can_confirm = false (Cần rà soát & Kiểm tra lại)'}
+                    ? 'Sẵn sàng xác nhận'
+                    : 'Cần rà soát và kiểm tra lại'}
                 </StatusBadge>
                 {draftFields.node_id && (
                   <StatusBadge tone="info">
@@ -1184,10 +1372,19 @@ export function EirWorkspace() {
               )}
 
               <div className="eir-form-grid">
-                <label className="form-field">
+                <label
+                  className={fieldCardClass('container_number')}
+                  onMouseEnter={() => setActiveFieldKey('container_number')}
+                  onMouseLeave={() => setActiveFieldKey(null)}
+                  onFocus={() => setActiveFieldKey('container_number')}
+                  onBlur={() => setActiveFieldKey(null)}
+                >
                   <span className="eir-field-label">
-                    <span>Số container (ISO 6346)</span>
-                    <span className="eir-conf-pill">
+                    <span className="eir-field-title">
+                      <i className={`eir-status-dot eir-status-dot--${getFieldHealth('container_number').tone}`} aria-hidden="true" />
+                      Số container (ISO 6346)
+                    </span>
+                    <span className="eir-conf-pill" title={`Trạng thái: ${getFieldHealth('container_number').label}`}>
                       conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.container_number,
@@ -1219,10 +1416,19 @@ export function EirWorkspace() {
                   />
                 </label>
 
-                <label className="form-field">
+                <label
+                  className={fieldCardClass('size_type_code')}
+                  onMouseEnter={() => setActiveFieldKey('size_type_code')}
+                  onMouseLeave={() => setActiveFieldKey(null)}
+                  onFocus={() => setActiveFieldKey('size_type_code')}
+                  onBlur={() => setActiveFieldKey(null)}
+                >
                   <span className="eir-field-label">
-                    <span>Mã kích cỡ / loại (size_type_code)</span>
-                    <span className="eir-conf-pill">
+                    <span className="eir-field-title">
+                      <i className={`eir-status-dot eir-status-dot--${getFieldHealth('size_type_code').tone}`} aria-hidden="true" />
+                      Mã kích cỡ / loại (size_type_code)
+                    </span>
+                    <span className="eir-conf-pill" title={`Trạng thái: ${getFieldHealth('size_type_code').label}`}>
                       conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.size_type_code,
@@ -1248,8 +1454,22 @@ export function EirWorkspace() {
                   />
                 </label>
 
-                <label className="form-field">
-                  <span>TEU (1 hoặc 2)</span>
+                <label
+                  className={fieldCardClass('teu')}
+                  onMouseEnter={() => setActiveFieldKey('teu')}
+                  onMouseLeave={() => setActiveFieldKey(null)}
+                  onFocus={() => setActiveFieldKey('teu')}
+                  onBlur={() => setActiveFieldKey(null)}
+                >
+                  <span className="eir-field-label">
+                    <span className="eir-field-title">
+                      <i className={`eir-status-dot eir-status-dot--${getFieldHealth('teu').tone}`} aria-hidden="true" />
+                      TEU (1 hoặc 2)
+                    </span>
+                    <span className={`eir-health-pill eir-health-pill--${getFieldHealth('teu').tone}`}>
+                      {getFieldHealth('teu').label}
+                    </span>
+                  </span>
                   <select
                     className="field-select"
                     value={
@@ -1273,10 +1493,19 @@ export function EirWorkspace() {
                   </select>
                 </label>
 
-                <label className="form-field">
+                <label
+                  className={fieldCardClass('issuer_code')}
+                  onMouseEnter={() => setActiveFieldKey('issuer_code')}
+                  onMouseLeave={() => setActiveFieldKey(null)}
+                  onFocus={() => setActiveFieldKey('issuer_code')}
+                  onBlur={() => setActiveFieldKey(null)}
+                >
                   <span className="eir-field-label">
-                    <span>Đơn vị phát hành (issuer_code)</span>
-                    <span className="eir-conf-pill">
+                    <span className="eir-field-title">
+                      <i className={`eir-status-dot eir-status-dot--${getFieldHealth('issuer_code').tone}`} aria-hidden="true" />
+                      Đơn vị phát hành (issuer_code)
+                    </span>
+                    <span className="eir-conf-pill" title={`Trạng thái: ${getFieldHealth('issuer_code').label}`}>
                       conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.issuer_code,
@@ -1302,10 +1531,19 @@ export function EirWorkspace() {
                   />
                 </label>
 
-                <label className="form-field">
+                <label
+                  className={fieldCardClass('transaction_type')}
+                  onMouseEnter={() => setActiveFieldKey('transaction_type')}
+                  onMouseLeave={() => setActiveFieldKey(null)}
+                  onFocus={() => setActiveFieldKey('transaction_type')}
+                  onBlur={() => setActiveFieldKey(null)}
+                >
                   <span className="eir-field-label">
-                    <span>Loại giao dịch (transaction_type)</span>
-                    <span className="eir-conf-pill">
+                    <span className="eir-field-title">
+                      <i className={`eir-status-dot eir-status-dot--${getFieldHealth('transaction_type').tone}`} aria-hidden="true" />
+                      Loại giao dịch (transaction_type)
+                    </span>
+                    <span className="eir-conf-pill" title={`Trạng thái: ${getFieldHealth('transaction_type').label}`}>
                       conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.transaction_type,
@@ -1336,10 +1574,19 @@ export function EirWorkspace() {
                   </select>
                 </label>
 
-                <label className="form-field">
+                <label
+                  className={fieldCardClass('vehicle_mode')}
+                  onMouseEnter={() => setActiveFieldKey('vehicle_mode')}
+                  onMouseLeave={() => setActiveFieldKey(null)}
+                  onFocus={() => setActiveFieldKey('vehicle_mode')}
+                  onBlur={() => setActiveFieldKey(null)}
+                >
                   <span className="eir-field-label">
-                    <span>Phương thức (vehicle_mode)</span>
-                    <span className="eir-conf-pill">
+                    <span className="eir-field-title">
+                      <i className={`eir-status-dot eir-status-dot--${getFieldHealth('vehicle_mode').tone}`} aria-hidden="true" />
+                      Phương thức (vehicle_mode)
+                    </span>
+                    <span className="eir-conf-pill" title={`Trạng thái: ${getFieldHealth('vehicle_mode').label}`}>
                       conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.vehicle_mode,
@@ -1370,10 +1617,19 @@ export function EirWorkspace() {
                   </select>
                 </label>
 
-                <label className="form-field">
+                <label
+                  className={fieldCardClass('event_time_utc')}
+                  onMouseEnter={() => setActiveFieldKey('event_time_utc')}
+                  onMouseLeave={() => setActiveFieldKey(null)}
+                  onFocus={() => setActiveFieldKey('event_time_utc')}
+                  onBlur={() => setActiveFieldKey(null)}
+                >
                   <span className="eir-field-label">
-                    <span>Thời điểm thực tế (UTC+7 · Asia/Ho_Chi_Minh)</span>
-                    <span className="eir-conf-pill">
+                    <span className="eir-field-title">
+                      <i className={`eir-status-dot eir-status-dot--${getFieldHealth('event_time_utc').tone}`} aria-hidden="true" />
+                      Thời điểm thực tế (UTC+7 · Asia/Ho_Chi_Minh)
+                    </span>
+                    <span className="eir-conf-pill" title={`Trạng thái: ${getFieldHealth('event_time_utc').label}`}>
                       conf:{' '}
                       {formatConfidence(
                         activeRecord.confidence_by_field.event_time_utc,
@@ -1411,8 +1667,22 @@ export function EirWorkspace() {
                   </span>
                 </label>
 
-                <label className="form-field">
-                  <span>Chuỗi ngày giờ gốc (event_time_raw)</span>
+                <label
+                  className={fieldCardClass('event_time_raw')}
+                  onMouseEnter={() => setActiveFieldKey('event_time_raw')}
+                  onMouseLeave={() => setActiveFieldKey(null)}
+                  onFocus={() => setActiveFieldKey('event_time_raw')}
+                  onBlur={() => setActiveFieldKey(null)}
+                >
+                  <span className="eir-field-label">
+                    <span className="eir-field-title">
+                      <i className={`eir-status-dot eir-status-dot--${getFieldHealth('event_time_raw').tone}`} aria-hidden="true" />
+                      Chuỗi ngày giờ gốc (event_time_raw)
+                    </span>
+                    <span className={`eir-health-pill eir-health-pill--${getFieldHealth('event_time_raw').tone}`}>
+                      {getFieldHealth('event_time_raw').label}
+                    </span>
+                  </span>
                   <input
                     type="text"
                     className="field-input cell-mono"

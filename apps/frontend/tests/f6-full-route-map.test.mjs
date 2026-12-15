@@ -7,6 +7,7 @@ let vite
 let results
 let fullRouteMap
 let nodeEvidence
+let isoVehicles
 
 before(async () => {
   globalThis.window = { setTimeout, clearTimeout }
@@ -16,14 +17,16 @@ before(async () => {
     appType: 'custom',
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   })
-  const [resultsMod, fullMapMod, nodesMod] = await Promise.all([
+  const [resultsMod, fullMapMod, nodesMod, vehMod] = await Promise.all([
     vite.ssrLoadModule('/src/utils/resultsViewHelpers.ts'),
     vite.ssrLoadModule('/src/utils/f6FullRouteMap.ts'),
     vite.ssrLoadModule('/src/data/researchNodes.ts'),
+    vite.ssrLoadModule('/src/components/results/IsometricVehicles.ts'),
   ])
   results = resultsMod
   fullRouteMap = fullMapMod
   nodeEvidence = nodesMod.TV2_RESEARCH_NODES
+  isoVehicles = vehMod
 })
 
 after(async () => {
@@ -147,4 +150,60 @@ test('F6 Full Route Map renders all 26 lots (8 ROAD + 18 MULTIMODAL on J1/J2) of
     fullRouteMap.isSegmentHighlighted(s, { kind: 'all' }, sampleRoad.shipmentId, null),
   )
   assert.equal(highlightedRoad.length, 1)
+
+  // Selecting multiple multimodal lots sharing a waterway leg keeps shared segment active while any related lot remains selected
+  const multiLots = allocations.filter((a) => a.mode === 'barge' && a.bargeTripId === sampleMulti.bargeTripId)
+  if (multiLots.length >= 2) {
+    const lotA = multiLots[0].shipmentId
+    const lotB = multiLots[1].shipmentId
+    const sharedWaterway = net.segments.find(
+      (s) => s.segmentKind === 'barge_waterway' && s.shipmentIds.includes(lotA) && s.shipmentIds.includes(lotB),
+    )
+    assert.ok(sharedWaterway, 'Expected a shared waterway segment across lots on the same trip')
+    assert.equal(
+      fullRouteMap.isSegmentHighlighted(sharedWaterway, { kind: 'none' }, [lotA, lotB], null),
+      true,
+    )
+    assert.equal(
+      fullRouteMap.isSegmentHighlighted(sharedWaterway, { kind: 'none' }, [lotB], null),
+      true,
+    )
+    assert.equal(
+      fullRouteMap.isSegmentHighlighted(sharedWaterway, { kind: 'none' }, [], null),
+      false,
+    )
+  }
+})
+
+test('F6 Isometric 3D vehicles render sculpted perspective polygons and stay upright on Westbound headings', () => {
+  const truckEast = isoVehicles.buildIsometricTruckSvg(52, false, 20)
+  const truckWest = isoVehicles.buildIsometricTruckSvg(52, true, 160)
+  assert.match(truckEast, /<polygon/)
+  assert.match(truckEast, /#2563eb/)
+  assert.match(truckEast, /#f8fafc/)
+  assert.match(truckEast, /rotate\(20\.0deg\)/)
+  assert.match(truckWest, /rotate\(160\.0deg\) scaleY\(-1\)/)
+
+  const barge = isoVehicles.buildIsometricBargeSvg(60, false, -140)
+  assert.match(barge, /#0f294a/)
+  assert.match(barge, /#ea580c/)
+  assert.match(barge, /#2563eb/)
+  assert.match(barge, /rotate\(-140\.0deg\) scaleY\(-1\)/)
+})
+
+test('F6 samples the selected route leg with its map projection', () => {
+  const route = [[10, 20], [10, 21], [12, 21]]
+  let sampledLeg
+  const projectedPosition = [11.1, 21]
+  const sample = isoVehicles.samplePolylineAtProgress(route, 0.65, (from, to, fraction) => {
+    sampledLeg = { from, to, fraction }
+    return projectedPosition
+  })
+
+  assert.deepEqual(sampledLeg.from, route[1])
+  assert.deepEqual(sampledLeg.to, route[2])
+  assert.ok(sampledLeg.fraction > 0 && sampledLeg.fraction < 1)
+  assert.deepEqual(sample.latLng, projectedPosition)
+  assert.deepEqual(isoVehicles.samplePolylineAtProgress(route, 0).latLng, route[0])
+  assert.deepEqual(isoVehicles.samplePolylineAtProgress(route, 1).latLng, route[2])
 })
