@@ -121,23 +121,9 @@
   margin: 16px 0;
 }
 
-.research-optimizer__form label {
-  display: grid;
-  gap: 6px;
-  min-width: 210px;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
-
-.research-optimizer__form input,
-.research-optimizer__form select {
-  min-height: 40px;
-  padding: 8px 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  background: var(--bg-surface);
-  font: inherit;
+.research-optimizer__form .form-field {
+  flex: 1 1 210px;
+  min-width: 0;
 }
 
 .research-optimizer__metrics {

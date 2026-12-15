@@ -1049,7 +1049,7 @@ function PlanResultsPage() {
                   <label className="f6-map-lot-select">
                     <span className="cell-secondary">Theo lô:</span>
                     <select
-                      className="select-input select-input--sm"
+                      className="field-select f6-map-lot-select__control"
                       value={selectedAllocations.length === 1 ? selectedAllocations[0].shipmentId : ''}
                       onChange={(e) => {
                         const val = e.target.value
