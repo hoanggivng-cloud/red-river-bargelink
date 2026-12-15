@@ -1,3 +1,4 @@
+import type { BusinessDb } from '../auth/business-write-audit.service';
 import {
   BadRequestException,
   ConflictException,
@@ -107,12 +108,12 @@ export class RoutesService {
     return this.serialize(route);
   }
 
-  async create(input: CreateRouteDto) {
+  async create(input: CreateRouteDto, db: BusinessDb = this.prisma) {
     this.validateDistinctEndpoints(input.originNodeId, input.destinationNodeId);
     await this.assertNodesExist(input.originNodeId, input.destinationNodeId);
 
     try {
-      const route = await this.prisma.tuyen.create({
+      const route = await db.tuyen.create({
         data: {
           code: input.code,
           mode: input.mode,
@@ -133,10 +134,14 @@ export class RoutesService {
     }
   }
 
-  async update(id: string, input: UpdateRouteDto) {
+  async update(
+    id: string,
+    input: UpdateRouteDto,
+    db: BusinessDb = this.prisma,
+  ) {
     this.validateUpdateInput(input);
 
-    const current = await this.prisma.tuyen.findUnique({
+    const current = await db.tuyen.findUnique({
       where: { id },
       select: { originNodeId: true, destinationNodeId: true },
     });
@@ -170,7 +175,7 @@ export class RoutesService {
     }
 
     try {
-      const route = await this.prisma.tuyen.update({
+      const route = await db.tuyen.update({
         where: { id },
         data,
         include: routeRelations,
@@ -181,9 +186,9 @@ export class RoutesService {
     }
   }
 
-  async remove(id: string): Promise<void> {
+  async remove(id: string, db: BusinessDb = this.prisma): Promise<void> {
     try {
-      await this.prisma.tuyen.delete({ where: { id } });
+      await db.tuyen.delete({ where: { id } });
     } catch (error) {
       this.throwMappedDatabaseError(error, 'delete');
     }

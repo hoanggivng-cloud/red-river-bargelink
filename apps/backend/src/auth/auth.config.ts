@@ -57,6 +57,8 @@ export function validateAuthEnvironment(env: Record<string, unknown>) {
   for (const flag of [
     'RESEARCH_PLANNING_ENABLED',
     'OPTIMIZER_RESEARCH_DEMO_ENABLED',
+    // D10: authenticated synthetic F1/F2 writes, isolated loopback only.
+    'CATALOG_WRITES_ENABLED',
   ])
     if (
       (env[flag] === true || env[flag] === 'true') &&
@@ -65,7 +67,6 @@ export function validateAuthEnvironment(env: Record<string, unknown>) {
     )
       throw new Error(`F14 M3 requires isolated loopback research for ${flag}`);
   for (const flag of [
-    'CATALOG_WRITES_ENABLED',
     'EIR_UPLOAD_ENABLED',
     'EIR_REVIEW_MUTATIONS_ENABLED',
     'EIR_LOCAL_DEMO_ENABLED',

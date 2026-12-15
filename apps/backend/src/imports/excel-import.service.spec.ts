@@ -79,7 +79,10 @@ describe('ExcelImportService', () => {
       },
       tuyen: { findMany: jest.fn().mockResolvedValue([]) },
       bieuPhi: { findMany: jest.fn().mockResolvedValue([]) },
-      loHang: { create: jest.fn() },
+      loHang: {
+        findMany: jest.fn().mockResolvedValue([]),
+        create: jest.fn(),
+      },
       $transaction: jest.fn(),
     };
     const prisma = prismaMock as unknown as PrismaService;
@@ -118,6 +121,7 @@ describe('ExcelImportService', () => {
       diemNut: { findMany: jest.fn().mockResolvedValue([]) },
       tuyen: { findMany: jest.fn().mockResolvedValue([]) },
       bieuPhi: { findMany: jest.fn().mockResolvedValue([]) },
+      loHang: { findMany: jest.fn().mockResolvedValue([]) },
       $transaction: jest.fn(),
     };
     const service = new ExcelImportService(
@@ -184,7 +188,10 @@ describe('ExcelImportService', () => {
       tuyen: { findMany: jest.fn().mockResolvedValue([]) },
       bieuPhi: { findMany: jest.fn().mockResolvedValue([]) },
       $queryRaw: jest.fn().mockResolvedValue([]),
-      loHang: { create: jest.fn().mockRejectedValue(writeFailure) },
+      loHang: {
+        findMany: jest.fn().mockResolvedValue([]),
+        create: jest.fn().mockRejectedValue(writeFailure),
+      },
     };
     const prismaMock = {
       diemNut: {
@@ -204,6 +211,7 @@ describe('ExcelImportService', () => {
       },
       tuyen: { findMany: jest.fn().mockResolvedValue([]) },
       bieuPhi: { findMany: jest.fn().mockResolvedValue([]) },
+      loHang: { findMany: jest.fn().mockResolvedValue([]) },
       $transaction: jest.fn(
         (callback: (client: typeof tx) => Promise<unknown>) => callback(tx),
       ),
@@ -235,6 +243,7 @@ describe('ExcelImportService', () => {
       diemNut: { findMany: jest.fn().mockResolvedValue([]) },
       tuyen: { findMany: jest.fn().mockResolvedValue([]) },
       bieuPhi: { findMany: jest.fn().mockResolvedValue([]) },
+      loHang: { findMany: jest.fn().mockResolvedValue([]) },
       $transaction: jest.fn().mockRejectedValue(error),
     };
     const service = new ExcelImportService(
@@ -277,6 +286,7 @@ describe('ExcelImportService', () => {
       diemNut: { findMany: jest.fn().mockResolvedValue([]) },
       tuyen: { findMany: jest.fn().mockResolvedValue([]) },
       bieuPhi: { findMany: jest.fn().mockResolvedValue([]) },
+      loHang: { findMany: jest.fn().mockResolvedValue([]) },
     } as unknown as PrismaService;
     const service = new ExcelImportService(prisma);
     let caught: unknown;
@@ -324,6 +334,7 @@ describe('ExcelImportService', () => {
       },
       tuyen: { findMany: jest.fn().mockResolvedValue([]) },
       bieuPhi: { findMany: jest.fn().mockResolvedValue([]) },
+      loHang: { findMany: jest.fn().mockResolvedValue([]) },
       $transaction: transactionMock,
     };
     const service = new ExcelImportService(
