@@ -1,3 +1,5 @@
+import { AuthModule } from '../auth/auth.module';
+import { EirSessionController, EirSessionGate } from './eir-session.controller';
 import { Module } from '@nestjs/common';
 import { EirPersistenceModule } from '../eir-persistence/eir-persistence.module';
 import { EirUploadModule } from '../eir-upload/eir-upload.module';
@@ -19,13 +21,20 @@ import { EirLocalDemoService } from './eir-local-demo.service';
 import { EirWorkflowService } from './eir-workflow.service';
 
 @Module({
-  imports: [EirUploadModule, EirPersistenceModule, IntegrationsModule],
+  imports: [
+    AuthModule,
+    EirUploadModule,
+    EirPersistenceModule,
+    IntegrationsModule,
+  ],
   controllers: [
+    EirSessionController,
     EirWorkflowController,
     EirBrowserReadController,
     EirLocalDemoController,
   ],
   providers: [
+    EirSessionGate,
     EirWorkflowAdmission,
     EirWorkflowAccessGuard,
     EirBrowserReadGuard,

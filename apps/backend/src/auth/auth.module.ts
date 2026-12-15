@@ -27,6 +27,7 @@ import {
     PermissionGuard,
   ],
   exports: [
+    AuthBoundaryGuard,
     BusinessAuthorizationGuard,
     ExcelImportAuthorizationInterceptor,
     SessionAuthGuard,

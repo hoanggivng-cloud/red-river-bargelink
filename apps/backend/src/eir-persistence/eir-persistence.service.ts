@@ -53,6 +53,10 @@ function validateEnvelope(
 export class EirPersistenceService {
   constructor(private readonly repository: EirPersistenceRepository) {}
 
+  listRecentSessionDocuments(limit: number) {
+    return this.repository.findRecentSessionDocuments(limit);
+  }
+
   async createPending(
     input: PersistPendingEirInput,
     context?: AuthContext,

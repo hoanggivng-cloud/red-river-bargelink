@@ -17,8 +17,10 @@ export interface ServerCapabilities {
   planCreate: false;
   /** F8 allocation locks have no API. */
   allocationLocks: false;
-  /** EIR upload/confirm/reject require a local workflow token the browser never holds. */
+  /** Legacy dev-token routes never become browser mutation capabilities. */
   eirBrowserMutations: false;
+  /** Dedicated synthetic PostgreSQL session workflow, not image-engine readiness. */
+  eirSessionWorkflow: boolean;
   /** Read-only synthetic EIR research documents. */
   eirResearchRead: boolean;
   /** Local loopback development EIR full-stack workflow (/api/v1/eirs/local-demo). */
@@ -54,6 +56,11 @@ export class CapabilitiesController {
       planCreate: false,
       allocationLocks: false,
       eirBrowserMutations: false,
+      eirSessionWorkflow:
+        devOrTest &&
+        this.config.get<boolean>('AUTH_ENABLED', false) === true &&
+        this.config.get<boolean>('EIR_SESSION_WORKFLOW_ENABLED', false) ===
+          true,
       eirResearchRead:
         devOrTest &&
         this.config.get<boolean>('EIR_BROWSER_READ_ENABLED', false) === true,

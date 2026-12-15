@@ -192,6 +192,15 @@ export class EirPersistenceRepository {
     return this.prisma.phieuEir.findUnique({ where: { id: documentId } });
   }
 
+  findRecentSessionDocuments(limit: number): Promise<PhieuEir[]> {
+    this.assertVerifiedStorage();
+    return this.prisma.phieuEir.findMany({
+      where: { dataLabel: 'synthetic', uploaderUserId: { not: null } },
+      take: limit,
+      orderBy: [{ uploadedAt: 'desc' }, { id: 'asc' }],
+    });
+  }
+
   findRecentSyntheticDocuments(limit: number): Promise<PhieuEir[]> {
     if (this.localStore)
       return Promise.resolve(

@@ -476,7 +476,8 @@ export class EirLifecycleService {
         this.config.get<boolean>('EIR_BROWSER_READ_ENABLED', false) === true ||
         this.config.get<boolean>('EIR_REVIEW_MUTATIONS_ENABLED', false) ===
           true ||
-        this.config.get<boolean>('EIR_LOCAL_DEMO_ENABLED', false) === true
+        this.config.get<boolean>('EIR_LOCAL_DEMO_ENABLED', false) === true ||
+        this.config.get<boolean>('EIR_SESSION_WORKFLOW_ENABLED', false) === true
       )
     )
       throw new NotFoundException({
@@ -490,7 +491,8 @@ export class EirLifecycleService {
       !(
         this.config.get<boolean>('EIR_REVIEW_MUTATIONS_ENABLED', false) ===
           true ||
-        this.config.get<boolean>('EIR_LOCAL_DEMO_ENABLED', false) === true
+        this.config.get<boolean>('EIR_LOCAL_DEMO_ENABLED', false) === true ||
+        this.config.get<boolean>('EIR_SESSION_WORKFLOW_ENABLED', false) === true
       ) ||
       !['development', 'test'].includes(this.config.get<string>('NODE_ENV', ''))
     )

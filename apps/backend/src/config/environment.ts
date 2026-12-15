@@ -246,6 +246,20 @@ export function validateEnvironment(env: Record<string, unknown>) {
   if (!['postgres:', 'postgresql:'].includes(new URL(database).protocol))
     throw new Error('Invalid DATABASE_URL');
   result.DATABASE_URL = database;
+  const sessionEir = booleanSetting('EIR_SESSION_WORKFLOW_ENABLED', false);
   Object.assign(result, validateAuthEnvironment(env));
+  if (
+    sessionEir &&
+    (result.AUTH_ENABLED !== true ||
+      result.AUTH_COOKIE_PROFILE !== 'loopback_http' ||
+      !['development', 'test'].includes(String(env.NODE_ENV)) ||
+      eirUploadEnabled ||
+      eirReviewMutationsEnabled ||
+      eirLocalDemoEnabled ||
+      eirLocalStorePath.trim())
+  )
+    throw new Error(
+      'EIR session workflow requires isolated loopback auth without legacy EIR gates/storage.',
+    );
   return result;
 }
