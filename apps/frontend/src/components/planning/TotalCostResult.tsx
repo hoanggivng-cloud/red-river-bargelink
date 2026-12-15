@@ -78,12 +78,12 @@ export function TotalCostResult({ reply, hideSensitivity = false }: { reply: Tlc
       {bars && <div className="f4-cost-bars" aria-label="Biểu đồ tỷ lệ chi phí hai phương án">
         <div className="f4-cost-bar-row">
           <span className="f4-cost-bar-label">Xe tải</span>
-          <div className="f4-cost-bar-track"><div className={`f4-cost-bar-fill${a.recommendation === 'ROAD' ? ' f4-cost-bar-fill--best' : ' f4-cost-bar-fill--road'}`} style={{ width: `${bars.roadPct}%` }} /></div>
+          <div className="f4-cost-bar-track"><div className={`f4-cost-bar-fill f4-cost-bar-fill--road${a.recommendation === 'ROAD' ? ' f4-cost-bar-fill--best' : ''}`} style={{ width: `${bars.roadPct}%` }} /></div>
           <span className="f4-cost-bar-value">{money(a.roadCostVnd)}</span>
         </div>
         <div className="f4-cost-bar-row">
           <span className="f4-cost-bar-label">Đa phương thức</span>
-          <div className="f4-cost-bar-track"><div className={`f4-cost-bar-fill${a.recommendation === 'MULTIMODAL' ? ' f4-cost-bar-fill--best' : ' f4-cost-bar-fill--multi'}`} style={{ width: `${bars.multiPct}%` }} /></div>
+          <div className="f4-cost-bar-track"><div className={`f4-cost-bar-fill f4-cost-bar-fill--multi${a.recommendation === 'MULTIMODAL' ? ' f4-cost-bar-fill--best' : ''}`} style={{ width: `${bars.multiPct}%` }} /></div>
           <span className="f4-cost-bar-value">{money(a.multimodalCostVnd)}</span>
         </div>
       </div>}

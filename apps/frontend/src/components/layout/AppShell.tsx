@@ -183,6 +183,7 @@ export function AppShell({
                           className={
                             isActive ? 'nav-item nav-item--active' : 'nav-item'
                           }
+                          title={`${page.name} · ${page.stageLabel}`}
                           aria-current={isActive ? 'page' : undefined}
                           onClick={() => setMobileMenuOpen(false)}
                         >

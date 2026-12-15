@@ -5,26 +5,13 @@ import {
   BrandMarkIcon,
   EyeIcon,
   EyeOffIcon,
-  InfoIcon,
   LockIcon,
   LogInIcon,
   TruckIcon,
   UserIcon,
 } from '../components/icons/AppIcons'
-import {
-  authenticateDemoAccount,
-  DEMO_ACCOUNT,
-  validateLoginInputs,
-} from '../context/authSession'
-
-/**
- * Container tones for the CSS-only barge scene (two tiers × six bays).
- * The scene replaces a raster hero whose redistribution rights were not verified.
- */
-const SCENE_CONTAINER_TONES = [
-  'teal', 'navy', 'amber', 'cyan', 'navy', 'teal',
-  'navy', 'cyan', 'teal', 'amber', 'slate', 'cyan',
-] as const
+import { authenticateDemoAccount, validateLoginInputs } from '../context/authSession'
+import loginBarge from '../assets/login-container-barge.webp'
 
 type LoginPageProps = {
   onEnterDemo: (rememberMe: boolean) => void
@@ -86,28 +73,14 @@ export function LoginPage({ onEnterDemo }: LoginPageProps) {
         </div>
 
         <div className="login-hero__stage">
-          <div
-            className="login-hero__scene"
-            role="img"
-            aria-label="Minh họa sà lan chở container trên tuyến đường thủy nội địa Bắc Ninh – Hải Phòng"
-          >
-            <div className="login-scene__horizon" aria-hidden="true" />
-            <div className="login-scene__water" aria-hidden="true" />
-            <div className="login-scene__barge" aria-hidden="true">
-              <span className="login-scene__wake" />
-              <div className="login-scene__stack">
-                {SCENE_CONTAINER_TONES.map((tone, index) => (
-                  <span
-                    key={index}
-                    className={`login-scene__container login-scene__container--${tone}`}
-                  />
-                ))}
-              </div>
-              <span className="login-scene__cabin" />
-              <span className="login-scene__hull" />
-            </div>
-          </div>
-          <div className="login-hero__ripple" aria-hidden="true" />
+          <img
+            className="login-hero__image"
+            src={loginBarge}
+            alt="Sà lan thân xanh navy chở container nhiều màu trên sông"
+            width={2172}
+            height={724}
+            fetchPriority="high"
+          />
         </div>
 
         <div className="login-hero__highlights">
@@ -258,30 +231,6 @@ export function LoginPage({ onEnterDemo }: LoginPageProps) {
               </button>
             </div>
           </form>
-
-          <section className="login-demo-credentials" aria-label="Thông tin tài khoản Demo">
-            <div className="login-demo-credentials__head">
-              <InfoIcon size={16} />
-              <strong>Tài khoản Demo kiểm thử</strong>
-            </div>
-            <dl className="login-demo-credentials__list">
-              <div>
-                <dt>Tên đăng nhập</dt>
-                <dd><code>{DEMO_ACCOUNT.username}</code></dd>
-              </div>
-              <div>
-                <dt>Mật khẩu</dt>
-                <dd><code>{DEMO_ACCOUNT.password}</code></dd>
-              </div>
-              <div>
-                <dt>Tên hiển thị</dt>
-                <dd>{DEMO_ACCOUNT.displayName}</dd>
-              </div>
-            </dl>
-            <p className="login-demo-credentials__note">
-              Xác thực mô phỏng phục vụ Demo, không cấp quyền truy cập API thật hoặc giả lập JWT; xác thực chính thức sẽ tích hợp cùng TV5.
-            </p>
-          </section>
         </div>
       </main>
     </div>

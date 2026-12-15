@@ -147,8 +147,9 @@ test('Overview first render has business KPIs and no service-health/navigation d
   const { DataModeProvider } = await vite.ssrLoadModule('/src/context/DataModeContext.tsx')
   const markup = renderToStaticMarkup(createElement(DataModeProvider, { initialMode: 'api' }, createElement(overview.OverviewPage)))
   for (const label of ['Lô hàng', 'Container', 'Kế hoạch đã lưu', 'Tới hạn chốt trong 48 giờ']) {
-    assert.ok(markup.includes(`</span>${label}</dt>`), `missing KPI ${label}`)
+    assert.ok(markup.includes(`<dt>${label}</dt>`), `missing KPI ${label}`)
   }
+  assert.doesNotMatch(markup, /overview-stat__icon/)
   for (const step of ['Nhập lô hàng', 'Lập kế hoạch', 'Xem kết quả']) {
     assert.ok(markup.includes(step), `missing step ${step}`)
   }

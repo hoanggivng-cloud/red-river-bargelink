@@ -66,6 +66,7 @@ export type F6FullRouteNetwork = {
 
 export type F6MapFilterState =
   | { kind: 'all' }
+  | { kind: 'none' }
   | { kind: 'truck' }
   | { kind: 'barge' }
   | { kind: 'trip'; tripId: string }
@@ -313,14 +314,22 @@ export function buildF6FullRouteNetwork(
 export function isSegmentHighlighted(
   segment: F6AggregatedRouteSegment,
   filter: F6MapFilterState,
-  selectedShipmentId: string | null,
+  selectedShipmentIdOrIds: string | readonly string[] | null,
   selectedSegmentId: string | null,
 ): boolean {
   if (selectedSegmentId) {
     return segment.id === selectedSegmentId
   }
-  if (selectedShipmentId) {
-    return segment.shipmentIds.includes(selectedShipmentId)
+  const selectedIds = Array.isArray(selectedShipmentIdOrIds)
+    ? selectedShipmentIdOrIds
+    : selectedShipmentIdOrIds
+      ? [selectedShipmentIdOrIds]
+      : []
+  if (selectedIds.length > 0) {
+    return segment.shipmentIds.some((id) => selectedIds.includes(id))
+  }
+  if (filter.kind === 'none') {
+    return false
   }
   if (filter.kind === 'truck') {
     return segment.segmentKind === 'road_direct'
