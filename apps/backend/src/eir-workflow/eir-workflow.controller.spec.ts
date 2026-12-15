@@ -146,6 +146,7 @@ describe('EirWorkflowController local HTTP boundary', () => {
       .expect(201);
     expect(workflow.uploadAndPersist).toHaveBeenCalledWith(
       expect.objectContaining({ dataLabel: 'synthetic' }),
+      undefined,
     );
     const responseBody = response.body as {
       document: { fileSizeBytes: string; status: string };
@@ -219,9 +220,11 @@ describe('EirWorkflowController local HTTP boundary', () => {
     );
     expect(lifecycle.confirm).toHaveBeenCalledWith(
       expect.objectContaining({ documentId: ID }),
+      undefined,
     );
     expect(lifecycle.reject).toHaveBeenCalledWith(
       expect.objectContaining({ documentId: ID }),
+      undefined,
     );
   });
 });

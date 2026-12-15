@@ -392,10 +392,13 @@ model PhieuEir {
   uploadedAt        DateTime      @default(now()) @map("tai_len_luc") @db.Timestamptz(6)
   confirmedAt       DateTime?     @map("xac_nhan_luc") @db.Timestamptz(6)
   confirmedFields   Json?         @map("du_lieu_da_xac_nhan") @db.JsonB
+  uploaderUserId    String?       @map("uploader_user_id") @db.Uuid
+  uploader          AuthUser?     @relation("EirUploader", fields: [uploaderUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   shipment          LoHang?       @relation(fields: [shipmentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   records           BanGhiEir[]
   reviewAudits      EirReviewAudit[]
 
+  @@index([uploaderUserId], map: "phieu_eir_uploader_idx")
   @@index([shipmentId, status], map: "phieu_eir_lo_hang_status_idx")
   @@map("phieu_eir")
 }
@@ -410,11 +413,14 @@ model EirReviewAudit {
   resultingStatus     EirStatus            @map("resulting_status")
   reason              String?              @db.VarChar(500)
   safeContext         Json                 @map("safe_context") @db.JsonB
+  reviewerUserId      String?              @map("reviewer_user_id") @db.Uuid
+  reviewer            AuthUser?            @relation("EirReviewer", fields: [reviewerUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   actorId             String?              @map("actor_id") @db.VarChar(100)
   actorVerification   EirActorVerification @default(unverified) @map("actor_verification")
   actorSource         String               @default("local_demo") @map("actor_source") @db.VarChar(50)
   eir                 PhieuEir             @relation(fields: [eirId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
+  @@index([reviewerUserId], map: "eir_review_audit_reviewer_idx")
   @@unique([eirId, revision], map: "eir_review_audit_document_revision_key")
   @@index([eirId, occurredAt], map: "eir_review_audit_document_time_idx")
   @@map("eir_review_audit")
@@ -474,6 +480,8 @@ model AuthUser {
   authVersion        Int           @default(1)
   createdAt          DateTime      @default(now()) @db.Timestamptz(6)
   updatedAt          DateTime      @updatedAt @db.Timestamptz(6)
+  uploadedEirs       PhieuEir[]       @relation("EirUploader")
+  reviewedEirs       EirReviewAudit[] @relation("EirReviewer")
   sessions           AuthSession[]
   actorEvents        AuthEvent[]   @relation("AuthEventActor")
   targetEvents       AuthEvent[]   @relation("AuthEventTarget")

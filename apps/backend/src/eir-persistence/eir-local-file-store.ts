@@ -88,6 +88,7 @@ interface StoreFileShape {
 
 function hydrateDocument(raw: StoredDocumentJson): PhieuEir {
   return {
+    uploaderUserId: null,
     id: raw.id,
     shipmentId: raw.shipmentId,
     storageKey: raw.storageKey,
@@ -122,6 +123,7 @@ function hydrateAttempt(raw: StoredAttemptJson): BanGhiEir {
 
 function hydrateAudit(raw: StoredAuditJson): EirReviewAudit {
   return {
+    reviewerUserId: null,
     id: raw.id,
     eirId: raw.eirId,
     eventType: raw.eventType,

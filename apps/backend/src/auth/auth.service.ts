@@ -13,7 +13,11 @@ import {
   randomToken,
   sha256,
 } from './auth.security';
-import { verifiedActor, type AuthContext } from './auth.types';
+import {
+  verifiedActor,
+  type AuthContext,
+  type VerifiedActorContext,
+} from './auth.types';
 
 type Tx = Prisma.TransactionClient;
 @Injectable()
@@ -291,6 +295,31 @@ export class AuthService {
         data: { lastSeenAt: now },
       });
     });
+  }
+  /** M5: caller owns the SAME PostgreSQL transaction as review/audit.
+   * Uses the auth revocation fence before any business row lock. Context actor
+   * fields are never trusted: identity and permission are re-derived from DB.
+   */
+  async authorizeInTransaction(
+    tx: Tx,
+    context: AuthContext,
+    permission: Permission,
+  ): Promise<VerifiedActorContext> {
+    if (this.config.get<boolean>('AUTH_ENABLED', false) !== true)
+      throw authError(HttpStatus.FORBIDDEN, 'AUTH_DISABLED');
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(140020261215::bigint)`;
+    const [{ now }] = await tx.$queryRaw<
+      Array<{ now: Date }>
+    >`SELECT clock_timestamp() AS now`;
+    const { session } = await this.validSession(tx, context.tokenHash, now);
+    if (context.sessionId !== session.id || context.userId !== session.userId)
+      throw authError(HttpStatus.UNAUTHORIZED, 'AUTH_REQUIRED');
+    this.requirePermission(session.user.roles, permission);
+    await tx.authSession.update({
+      where: { id: session.id },
+      data: { lastSeenAt: now },
+    });
+    return verifiedActor(session.userId);
   }
   async logout(context: AuthContext) {
     await this.transaction(async (tx, now) => {

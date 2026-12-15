@@ -1,3 +1,4 @@
+import type { AuthContext } from '../auth/auth.types';
 import {
   BadRequestException,
   Injectable,
@@ -33,23 +34,29 @@ export class EirWorkflowService {
     private readonly lifecycle: EirLifecycleService,
   ) {}
 
-  async uploadAndPersist(input: {
-    file: Express.Multer.File;
-    dataLabel: unknown;
-    shipmentId?: string;
-  }): Promise<CreatedEirWorkflowDocument> {
+  async uploadAndPersist(
+    input: {
+      file: Express.Multer.File;
+      dataLabel: unknown;
+      shipmentId?: string;
+    },
+    context?: AuthContext,
+  ): Promise<CreatedEirWorkflowDocument> {
     if (!validDataLabel(input.dataLabel))
       throw new BadRequestException({
         code: 'EIR_DATA_LABEL_INVALID',
         message: 'A valid EIR dataLabel is required.',
       });
     const ocrResult = await this.uploads.extract(input.file);
-    const created = await this.persistence.createPending({
-      file: input.file,
-      ocrResult,
-      dataLabel: input.dataLabel,
-      ...(input.shipmentId ? { shipmentId: input.shipmentId } : {}),
-    });
+    const created = await this.persistence.createPending(
+      {
+        file: input.file,
+        ocrResult,
+        dataLabel: input.dataLabel,
+        ...(input.shipmentId ? { shipmentId: input.shipmentId } : {}),
+      },
+      context,
+    );
     const history = await this.review.loadPendingHistory({
       documentId: created.document.id,
     });

@@ -272,7 +272,8 @@ export function EirWorkspace() {
   }, [dataMode, dataService, depsKey, canReadWorkspace])
 
   const activeDoc = documents.find((d) => d.id === selectedDocId) ?? null
-  const canReview = canMutate && (dataMode === 'mock' || Boolean(activeDoc?.reviewSnapshot))
+  const reviewAccess = resolveBusinessAccess('eirReview', dataMode, capabilities, auth)
+  const canReview = reviewAccess.canWrite && (dataMode === 'mock' || Boolean(activeDoc?.reviewSnapshot))
   const activeRecord =
     activeDoc?.extract.records.find((r) => r.page === selectedPage) ??
     activeDoc?.extract.records[0] ??

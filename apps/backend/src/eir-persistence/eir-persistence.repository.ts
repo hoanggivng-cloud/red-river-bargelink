@@ -1,4 +1,6 @@
-import { Injectable, Optional } from '@nestjs/common';
+import { ForbiddenException, Injectable, Optional } from '@nestjs/common';
+import { AuthService } from '../auth/auth.service';
+import type { AuthContext } from '../auth/auth.types';
 import { ConfigService } from '@nestjs/config';
 import {
   Prisma,
@@ -40,6 +42,7 @@ export class EirPersistenceRepository {
   constructor(
     private readonly prisma: PrismaService,
     @Optional() private readonly config?: ConfigService,
+    @Optional() private readonly auth?: AuthService,
   ) {}
 
   onModuleInit(): void {
@@ -87,19 +90,26 @@ export class EirPersistenceRepository {
     return this.localStore?.readPreview(documentId) ?? null;
   }
 
-  async createPendingDocument(input: {
-    shipmentId?: string;
-    originalFilename: string | null;
-    mimeType: string;
-    fileSizeBytes: bigint;
-    sha256: string;
-    dataLabel: DataLabel;
-    envelope: EirAttemptEnvelopeV1;
-  }): Promise<{ document: PhieuEir; attemptNumber: number }> {
+  async createPendingDocument(
+    input: {
+      shipmentId?: string;
+      originalFilename: string | null;
+      mimeType: string;
+      fileSizeBytes: bigint;
+      sha256: string;
+      dataLabel: DataLabel;
+      envelope: EirAttemptEnvelopeV1;
+    },
+    context?: AuthContext,
+  ): Promise<{ document: PhieuEir; attemptNumber: number }> {
+    if (context) this.assertVerifiedStorage(input.dataLabel);
     if (this.localStore) return this.localStore.createPendingDocument(input);
     return this.withSerializableRetry(async () =>
       this.prisma.$transaction(
         async (tx) => {
+          const uploader = context
+            ? await this.auth!.authorizeInTransaction(tx, context, 'eir:upload')
+            : null;
           const document = await tx.phieuEir.create({
             data: {
               shipmentId: input.shipmentId,
@@ -110,6 +120,7 @@ export class EirPersistenceRepository {
               sha256: input.sha256,
               dataLabel: input.dataLabel,
               status: 'pending',
+              uploaderUserId: uploader?.actorId ?? null,
             },
           });
           const envelope = { ...input.envelope, documentId: document.id };
@@ -248,10 +259,56 @@ export class EirPersistenceRepository {
     return this.writeTerminalTransition(input, 'rejected');
   }
 
+  confirmVerifiedDocument(input: EirLifecycleWriteInput, context: AuthContext) {
+    if (!context) throw new ForbiddenException('Session context required');
+    return this.writeTerminalTransition(input, 'confirmed', context);
+  }
+
+  rejectVerifiedDocument(input: EirLifecycleWriteInput, context: AuthContext) {
+    if (!context) throw new ForbiddenException('Session context required');
+    return this.writeTerminalTransition(input, 'rejected', context);
+  }
+
+  private assertVerifiedStorage(dataLabel = 'synthetic'): void {
+    const database = new URL(
+      this.config?.get<string>(
+        'DATABASE_URL',
+        'postgresql://invalid/disabled',
+      ) ?? 'postgresql://invalid/disabled',
+    );
+    if (
+      !['127.0.0.1', 'localhost', '[::1]'].includes(database.hostname) ||
+      !decodeURIComponent(database.pathname).endsWith('_test') ||
+      ['55434', '55439'].includes(database.port)
+    )
+      throw new ForbiddenException({
+        code: 'EIR_VERIFIED_STORAGE_REQUIRED',
+        message:
+          'Verified workflow is limited to disposable loopback test databases.',
+      });
+    if (
+      !this.auth ||
+      this.config?.get<boolean>('AUTH_ENABLED', false) !== true ||
+      !['development', 'test'].includes(
+        this.config?.get<string>('NODE_ENV', '') ?? '',
+      ) ||
+      this.config?.get<string>('EIR_LOCAL_STORE_PATH', '').trim() ||
+      this.localStore ||
+      dataLabel !== 'synthetic'
+    )
+      throw new ForbiddenException({
+        code: 'EIR_VERIFIED_STORAGE_REQUIRED',
+        message:
+          'Verified EIR review requires isolated synthetic PostgreSQL persistence.',
+      });
+  }
+
   private async writeTerminalTransition(
     input: EirLifecycleWriteInput,
     eventType: 'confirmed' | 'rejected',
+    context?: AuthContext,
   ): Promise<EirLifecycleWriteResult> {
+    if (context) this.assertVerifiedStorage();
     if (this.localStore)
       return this.localStore.writeTerminalTransition(input, eventType);
     let rejectionReason: string | null = null;
@@ -273,6 +330,9 @@ export class EirPersistenceRepository {
     try {
       return await this.prisma.$transaction(
         async (tx) => {
+          const actor = context
+            ? await this.auth!.authorizeInTransaction(tx, context, 'eir:review')
+            : null;
           const locked = await tx.$queryRaw<Array<{ id: string }>>`
             SELECT "id" FROM "phieu_eir" WHERE "id" = ${input.documentId}::uuid FOR UPDATE
           `;
@@ -284,6 +344,25 @@ export class EirPersistenceRepository {
           });
           if (!document)
             throw new EirLifecyclePersistenceError('EIR_DOCUMENT_NOT_FOUND');
+          if (context) {
+            this.assertVerifiedStorage(document.dataLabel);
+            if (!document.uploaderUserId)
+              throw new ForbiddenException({
+                code: 'EIR_UPLOADER_UNKNOWN',
+                message:
+                  'Verified uploader is required; legacy identity cannot be inferred.',
+              });
+            if (document.uploaderUserId === actor!.actorId)
+              throw new ForbiddenException({
+                code: 'EIR_SELF_REVIEW_DENIED',
+                message: 'A different verified uploader is required.',
+              });
+          } else if (document.uploaderUserId) {
+            throw new ForbiddenException({
+              code: 'EIR_VERIFIED_REVIEW_REQUIRED',
+              message: 'Session-bound documents cannot use legacy review.',
+            });
+          }
           if (document.status !== 'pending')
             throw new EirLifecyclePersistenceError('EIR_DOCUMENT_NOT_PENDING');
 
@@ -313,7 +392,13 @@ export class EirPersistenceRepository {
           if (currentRevision !== input.expectedRevision)
             throw new EirLifecyclePersistenceError('EIR_REVIEW_SNAPSHOT_STALE');
 
-          const now = new Date();
+          const now = context
+            ? (
+                await tx.$queryRaw<
+                  Array<{ now: Date }>
+                >`SELECT clock_timestamp() AS now`
+              )[0].now
+            : new Date();
           const updated = await tx.phieuEir.updateMany({
             where: { id: input.documentId, status: 'pending' },
             data: {
@@ -332,14 +417,16 @@ export class EirPersistenceRepository {
             data: {
               eirId: input.documentId,
               eventType,
+              occurredAt: context ? now : undefined,
               sourceAttemptNumber: latest.attemptNumber,
               revision: currentRevision + 1,
               resultingStatus: eventType,
               reason: rejectionReason,
               safeContext: input.safeContext,
-              actorId: null,
-              actorVerification: 'unverified',
-              actorSource: 'local_demo',
+              reviewerUserId: actor?.actorId ?? null,
+              actorId: actor?.actorId ?? null,
+              actorVerification: actor?.actorVerification ?? 'unverified',
+              actorSource: actor?.actorSource ?? 'local_demo',
             },
             select: { revision: true, occurredAt: true },
           });

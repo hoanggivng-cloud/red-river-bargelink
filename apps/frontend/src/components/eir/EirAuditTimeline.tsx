@@ -33,7 +33,7 @@ export function EirAuditTimeline({ events }: { events: EirAuditItem[] }) {
                 Người thao tác:{' '}
                 {event.actorVerification === 'unverified'
                   ? 'Chưa xác minh'
-                  : event.actorVerification === 'verified'
+                  : event.actorVerification === 'verified' && event.actorSource === 'session'
                     ? 'Đã xác minh bởi Backend (danh tính không được công bố)'
                     : 'Chưa có thông tin xác minh'}
               </p>
@@ -44,6 +44,7 @@ export function EirAuditTimeline({ events }: { events: EirAuditItem[] }) {
         </ol>
       )}
       <p className="field-hint">
+        Xác minh danh tính không xác minh dữ liệu synthetic. Hồ sơ local_demo vẫn chưa xác minh.
         Chỉ ghi quyết định xác nhận/từ chối; chưa phải nhật ký toàn bộ vòng đời
         OCR.
       </p>

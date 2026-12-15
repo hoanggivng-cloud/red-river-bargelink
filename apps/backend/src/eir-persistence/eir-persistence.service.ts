@@ -1,4 +1,5 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import type { AuthContext } from '../auth/auth.types';
+import { BadRequestException, HttpException, Injectable } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client';
 import {
@@ -54,6 +55,7 @@ export class EirPersistenceService {
 
   async createPending(
     input: PersistPendingEirInput,
+    context?: AuthContext,
   ): Promise<PendingEirReadback> {
     validateEirUpload(input.file);
     if (!DATA_LABELS.has(input.dataLabel))
@@ -80,15 +82,18 @@ export class EirPersistenceService {
       ocrResponse: ocrResult,
     };
     try {
-      const created = await this.repository.createPendingDocument({
-        shipmentId: input.shipmentId,
-        originalFilename: metadataFilename(input.file),
-        mimeType: input.file.mimetype,
-        fileSizeBytes: BigInt(input.file.buffer.length),
-        sha256,
-        dataLabel: input.dataLabel,
-        envelope,
-      });
+      const created = await this.repository.createPendingDocument(
+        {
+          shipmentId: input.shipmentId,
+          originalFilename: metadataFilename(input.file),
+          mimeType: input.file.mimetype,
+          fileSizeBytes: BigInt(input.file.buffer.length),
+          sha256,
+          dataLabel: input.dataLabel,
+          envelope,
+        },
+        context,
+      );
       this.repository.saveLocalPreview?.(
         created.document.id,
         input.file.buffer,
@@ -99,6 +104,7 @@ export class EirPersistenceService {
         ocrResult,
       };
     } catch (error) {
+      if (error instanceof HttpException) throw error;
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
         if (error.code === 'P2003')
           throw new BadRequestException({
