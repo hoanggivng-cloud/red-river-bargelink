@@ -9,6 +9,8 @@ import { resolveEirTab, type EirTab } from '../utils/eirTab'
 
 const MockEirTravelTimePanel = lazy(() => import('../components/eir/MockEirTravelTimePanel')
   .then(({ MockEirTravelTimePanel }) => ({ default: MockEirTravelTimePanel })))
+const SessionEirTravelTimePanel = lazy(() => import('../components/eir/SessionEirTravelTimePanel')
+  .then(({ SessionEirTravelTimePanel }) => ({ default: SessionEirTravelTimePanel })))
 const LiveEirTravelTimePanel = lazy(() => import('../components/eir/LiveEirTravelTimePanel')
   .then(({ LiveEirTravelTimePanel }) => ({ default: LiveEirTravelTimePanel })))
 
@@ -72,6 +74,7 @@ export function EirPage() {
         </Suspense>
       ) : (
         <Suspense fallback={<StateNotice kind="loading" title="Đang tải thống kê F10…" description="Đang kết nối NestJS Backend." />}>
+          <SessionEirTravelTimePanel />
           <LiveEirTravelTimePanel />
         </Suspense>
       ))}
