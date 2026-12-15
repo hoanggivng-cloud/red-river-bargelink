@@ -114,6 +114,7 @@ function SessionEirWorkspaceContent() {
     [busy, setBusy] = useState(false),
     [loading, setLoading] = useState(true),
     [error, setError] = useState(''),
+    [errorIsConflict, setErrorIsConflict] = useState(false),
     [notice, setNotice] = useState(''),
     [reload, setReload] = useState(0),
     [inspected, setInspected] = useState<ReadonlySet<string>>(new Set()),
@@ -236,6 +237,7 @@ function SessionEirWorkspaceContent() {
     } catch (e) {
       if (epoch.current === version) {
         setError(formatApiError(e).message)
+        setErrorIsConflict(e instanceof ApiClientError && e.statusCode === 409)
         setValidated(false)
       }
     } finally {
@@ -483,8 +485,9 @@ function SessionEirWorkspaceContent() {
         <div className="feedback-banner feedback-banner--error" role="alert">
           <AlertCircleIcon size={18} className="feedback-banner__icon" />
           <span className="feedback-banner__text">
-            {error} Hãy tải lại hồ sơ khi có xung đột; hệ thống không tự gửi lại
-            quyết định.
+            {error}
+            {errorIsConflict &&
+              ' Hãy tải lại hồ sơ để xem trạng thái mới nhất; hệ thống không tự gửi lại quyết định.'}
           </span>
         </div>
       )}
