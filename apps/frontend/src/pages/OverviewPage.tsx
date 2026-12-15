@@ -6,6 +6,9 @@ import { SectionCard } from '../components/ui/SectionCard'
 import { StateNotice } from '../components/ui/StateNotice'
 import { StatusBadge, type BadgeTone } from '../components/ui/StatusBadge'
 import { getHashForPage, getResultsHash } from '../config/navigation'
+import { useAuthSession } from '../context/useAuthSession'
+import { sessionEirAccess } from '../context/eirSessionAccess'
+import { listSessionEirs } from '../api/eirSession'
 import { useDataMode } from '../context/useDataMode'
 import { OBJECTIVE_MODE_META, PLAN_STATUS_LABELS, type PlanStatus } from '../types/planning'
 import { formatDateTimeVn, formatVndString } from '../utils/formatters'
@@ -57,7 +60,10 @@ function emptyWidget<T>(): WidgetState<T> {
 }
 
 export function OverviewPage() {
-  const { dataService, dataMode, mockVersion } = useDataMode()
+  const { dataService, dataMode, mockVersion, capabilities } = useDataMode()
+  const auth = useAuthSession()
+  const sessionWorkflow = capabilities.kind === 'ready' && capabilities.capabilities.eirSessionWorkflow === true
+  const canReadSession = sessionEirAccess(capabilities, auth).canRead
   const [reloadKey, setReloadKey] = useState(0)
   const requestKey = `${dataMode}-${mockVersion}-${reloadKey}`
   const [shipments, setShipments] = useState<WidgetState<DashboardShipmentData>>(emptyWidget)
@@ -95,7 +101,11 @@ export function OverviewPage() {
   useEffect(() => {
     const controller = new AbortController()
     const loadEir: Promise<DashboardEirData> = dataMode === 'api'
-      ? apiGet<EirApiResponse>('/eirs/research-read/documents', controller.signal).then((response) => summarizeEir(response.data, response.data.length))
+      ? sessionWorkflow
+        ? canReadSession
+          ? listSessionEirs(controller.signal).then(response => summarizeEir(response.data.map(d => d.document), response.data.length))
+          : Promise.reject(new Error('Cần phiên Backend có quyền đọc EIR.'))
+        : apiGet<EirApiResponse>('/eirs/research-read/documents', controller.signal).then((response) => summarizeEir(response.data, response.data.length))
       : dataService.listEirDocuments(controller.signal).then(summarizeMockEirDocuments)
     void loadEir.then((summarized) => {
       if (!controller.signal.aborted) {
@@ -114,7 +124,7 @@ export function OverviewPage() {
       }
     })
     return () => controller.abort()
-  }, [dataMode, dataService, requestKey])
+  }, [dataMode, dataService, requestKey, sessionWorkflow, canReadSession])
 
   const shipmentState = shipments.key === requestKey ? shipments : emptyWidget<DashboardShipmentData>()
   const planState = plans.key === requestKey ? plans : emptyWidget<DashboardPlansData>()

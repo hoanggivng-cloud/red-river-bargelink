@@ -1,6 +1,7 @@
 import type { AuthContext } from '../auth/auth.types';
 import {
   BadRequestException,
+  UnprocessableEntityException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -47,7 +48,18 @@ export class EirWorkflowService {
         code: 'EIR_DATA_LABEL_INVALID',
         message: 'A valid EIR dataLabel is required.',
       });
+    if (context && input.dataLabel !== 'synthetic')
+      throw new BadRequestException({
+        code: 'EIR_SYNTHETIC_REQUIRED',
+        message: 'Session testing accepts only synthetic provenance.',
+      });
     const ocrResult = await this.uploads.extract(input.file);
+    if (context && ocrResult.synthetic_marker_detected !== true)
+      throw new UnprocessableEntityException({
+        code: 'EIR_SYNTHETIC_MARKER_REQUIRED',
+        message:
+          'A synthetic document marker must be detected before persistence.',
+      });
     const created = await this.persistence.createPending(
       {
         file: input.file,

@@ -13,6 +13,7 @@ export type ServerCapabilities = {
   allocationLocks: boolean
   eirBrowserMutations: boolean
   eirResearchRead: boolean
+  eirSessionWorkflow?: boolean
   eirLocalDemo?: boolean
   optimizerResearchDemo: boolean
 }
@@ -41,6 +42,7 @@ export function parseServerCapabilities(raw: unknown): ServerCapabilities {
     planCreate: flag('planCreate'),
     allocationLocks: flag('allocationLocks'),
     eirBrowserMutations: flag('eirBrowserMutations'),
+    ...(source.eirSessionWorkflow === true ? {eirSessionWorkflow: true} : {}),
     eirResearchRead: flag('eirResearchRead'),
     ...(source.eirLocalDemo === true ? { eirLocalDemo: true } : {}),
     optimizerResearchDemo: flag('optimizerResearchDemo'),

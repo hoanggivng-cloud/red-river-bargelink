@@ -236,6 +236,7 @@ jobs:
           npm test -- --runTestsByPath
           src/auth/auth.integration.spec.ts
           src/auth/business-authorization.integration.spec.ts
+          src/eir-workflow/eir-session.integration.spec.ts
           src/eir-persistence/eir-verified.integration.spec.ts
           --runInBand
       - name: Verify F3.5 upgrade preserves a legacy EIR row
