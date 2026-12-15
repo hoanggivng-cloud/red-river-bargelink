@@ -97,7 +97,7 @@ export function ShipmentsPage() {
 
 function ShipmentsWorkspace() {
   const { dataService, dataMode, mockSimulation } = useDataMode()
-  const writeAccess = useCatalogWriteAccess()
+  const writeAccess = useCatalogWriteAccess('shipmentWrite')
   const [page, setPage] = useState(1)
   const [limit, setLimit] = useState(20)
   const [searchInput, setSearchInput] = useState('')
@@ -338,7 +338,7 @@ function ShipmentsWorkspace() {
         }
       />
 
-      <ReadOnlyWriteNotice scope="Lô hàng" />
+      <ReadOnlyWriteNotice scope="Lô hàng" action="shipmentWrite" />
 
       <FeedbackBanner
         feedback={feedback}
