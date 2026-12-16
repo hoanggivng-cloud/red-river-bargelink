@@ -3,15 +3,6 @@
 .f5-workflow .btn--primary { background:var(--accent-primary); }
 .f5-workflow .btn--primary:hover:not(:disabled) { background:var(--accent-primary-hover); }
 .f5-fieldset { border:0; padding:0; margin:0; min-width:0; }
-.f5-start-guide { border:1px solid var(--border-subtle); border-radius:var(--radius-md,12px); background:var(--bg-surface); padding:18px 20px; }
-.f5-start-guide h2 { margin:0 0 8px; font-size:18px; color:var(--text-primary); }
-.f5-start-guide p { margin:8px 0 0; overflow-wrap:anywhere; }
-.f5-scenario-picker { margin-bottom:14px; min-width:0; }
-.f5-scenario-picker select { width:100%; min-width:0; }
-.f5-objective-help,.f5-review { padding:12px 14px; background:var(--bg-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-sm,8px); overflow-wrap:anywhere; }
-.f5-review h3 { font-size:16px; margin:0 0 8px; }
-.f5-review p { margin:8px 0 0; }
-.f5-blocked-reason { color:var(--accent-amber); }
 .f5-setup-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) minmax(130px,.7fr); gap:18px; }
 .f5-setup-grid select,.f5-setup-grid input { width:100%; min-width:0; }
 .f5-bound { max-width:430px; margin-top:16px; }
