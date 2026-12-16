@@ -47,6 +47,9 @@ class ReviewConfig:
     future_tolerance: timedelta = timedelta(days=30)
 
 
+_DEFAULT_REVIEW_CONFIG = ReviewConfig()
+
+
 @dataclass
 class ValidationResult:
     errors: list[FieldError] = field(default_factory=list)
@@ -95,7 +98,7 @@ def validate_fields(
     extraction_errors: Iterable[FieldError] = (),
     confidence: dict[str, float] | None = None,
     now: datetime | None = None,
-    config: ReviewConfig = ReviewConfig(),
+    config: ReviewConfig = _DEFAULT_REVIEW_CONFIG,
     event_time_confirmed: bool = False,
     raw_container: str | None = None,
     second_pass: bool = False,
