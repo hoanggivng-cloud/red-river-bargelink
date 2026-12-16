@@ -47,13 +47,10 @@ test('AUD-01: Backend write access is closed while loading, on error and when th
     assert.equal(access.canWrite, false)
     assert.match(access.reason, /khóa|chỉ đọc|Đang kiểm tra/)
   }
-  assert.deepEqual(
-    resolveCatalogWriteAccess('api', {
-      kind: 'ready',
-      capabilities: { ...CLOSED_CAPABILITIES, catalogWrites: true },
-    }),
-    { canWrite: true, reason: null },
-  )
+  assert.equal(resolveCatalogWriteAccess('api', {
+    kind:'ready',capabilities:{...CLOSED_CAPABILITIES,catalogWrites:true}
+  }).canWrite,false) // Capability alone cannot grant M3-unassigned permissions.
+
   // Mock mode only touches the in-browser simulation store.
   assert.equal(resolveCatalogWriteAccess('mock', { kind: 'error' }).canWrite, true)
 })

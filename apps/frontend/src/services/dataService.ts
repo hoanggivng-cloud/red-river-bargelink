@@ -130,12 +130,26 @@ export interface CatalogAndShipmentDataService {
     page: number,
     fields: EirExtractedFields,
     signal?: AbortSignal,
+    options?: { eventTimeConfirmed?: boolean },
   ): Promise<EirValidateResponse>
   decideEirRecord(
     eirId: string,
     page: number,
     decision: 'confirmed' | 'rejected',
-    options?: { shipmentId?: string | null; reason?: string | null },
+    options?: {
+      reviewSnapshot?: import('../types/eir').EirReviewSnapshot | null
+      shipmentId?: string | null
+      reason?: string | null
+      editedFields?: EirExtractedFields
+      allPages?: Array<{
+        pageNumber: number
+        editedFields: EirExtractedFields
+        eventTimeConfirmed: boolean
+        multiContainerResolved?: boolean
+      }>
+      eventTimeConfirmed?: boolean
+      multiContainerResolved?: boolean
+    },
     signal?: AbortSignal,
   ): Promise<EirDocumentItem>
 

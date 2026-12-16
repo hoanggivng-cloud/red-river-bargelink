@@ -1,0 +1,56 @@
+% vietnamese.lbx – chuỗi tiếng Việt cho biblatex (biblatex không có sẵn tiếng Việt).
+% Kế thừa cấu trúc của english.lbx, chỉ thay các chuỗi hiển thị và định dạng ngày.
+\ProvidesFile{vietnamese.lbx}[2026/12/12 Red River BargeLink: chuoi tieng Viet cho biblatex]
+
+\InheritBibliographyExtras{english}
+
+\DeclareBibliographyExtras{%
+  % Ngày dạng dài: "ngày 12 tháng 12 năm 2026"
+  \protected\def\mkbibdatelong#1#2#3{%
+    \iffieldundef{#3}{}{ngày~\stripzeros{\thefield{#3}}\space}%
+    \iffieldundef{#2}{}{tháng~\stripzeros{\thefield{#2}}\space}%
+    \iffieldbibstring{#1}
+      {\bibstring{\thefield{#1}}}
+      {\iffieldundef{#2}{}{năm~}\dateeraprintpre{#1}\mkyearzeros{\thefield{#1}}}}%
+  % Ngày dạng ngắn: "12/12/2026"
+  \protected\def\mkbibdateshort#1#2#3{%
+    \iffieldundef{#3}{}{\mkdayzeros{\thefield{#3}}/}%
+    \iffieldundef{#2}{}{\mkmonthzeros{\thefield{#2}}/}%
+    \iffieldbibstring{#1}
+      {\bibstring{\thefield{#1}}}
+      {\dateeraprintpre{#1}\mkyearzeros{\thefield{#1}}}}%
+  \protected\def\mkbibordinal#1{#1}%
+}
+
+\InheritBibliographyStrings{english}
+
+\DeclareBibliographyStrings{%
+  and              = {{và}{và}},
+  andothers        = {{và cộng sự}{và cs\adddot}},
+  andmore          = {{và các tác giả khác}{và cs\adddot}},
+  in               = {{trong}{trong}},
+  page             = {{trang}{tr\adddot}},
+  pages            = {{trang}{tr\adddot}},
+  edition          = {{ấn bản}{ấn bản}},
+  volume           = {{tập}{t\adddot}},
+  number           = {{số}{số}},
+  urlseen          = {{truy cập}{truy cập}},
+  urlfrom          = {{từ}{từ}},
+  references       = {{Tài liệu tham khảo}{Tài liệu tham khảo}},
+  bibliography     = {{Tài liệu tham khảo}{Tài liệu tham khảo}},
+  january          = {{tháng 1}{th\adddot 1}},
+  february         = {{tháng 2}{th\adddot 2}},
+  march            = {{tháng 3}{th\adddot 3}},
+  april            = {{tháng 4}{th\adddot 4}},
+  may              = {{tháng 5}{th\adddot 5}},
+  june             = {{tháng 6}{th\adddot 6}},
+  july             = {{tháng 7}{th\adddot 7}},
+  august           = {{tháng 8}{th\adddot 8}},
+  september        = {{tháng 9}{th\adddot 9}},
+  october          = {{tháng 10}{th\adddot 10}},
+  november         = {{tháng 11}{th\adddot 11}},
+  december         = {{tháng 12}{th\adddot 12}},
+  nodate           = {{không rõ năm}{k\adddot r\adddot n\adddot}},
+}
+
+\endinput

@@ -7,7 +7,6 @@ import {
 import { useDataMode } from '../../context/useDataMode'
 import { useRecordDetail } from '../../hooks/useRecordDetail'
 import {
-  DATA_LABEL_META,
   NODE_TYPE_LABELS,
   NODE_TYPES,
   type LocationRecord,
@@ -25,6 +24,7 @@ import { ConfirmDeleteDialog } from '../ui/ConfirmDeleteDialog'
 import type { FeedbackMessage } from '../ui/FeedbackBanner'
 import { ModalDialog } from '../ui/ModalDialog'
 import { PaginationBar } from '../ui/PaginationBar'
+import { CopyErrorButton } from '../ui/CopyErrorButton'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
 import { LocationFormModal } from './LocationFormModal'
@@ -276,17 +276,17 @@ export function LocationsTab({
       {!loading && loadError && (
         <StateNotice
           kind="error"
-          title={loadError.title}
+          title={loadError.isOffline ? 'Không tải được dữ liệu' : loadError.title}
           description={
             loadError.isOffline
-              ? `${loadError.message} Bạn vẫn có thể chuyển tab hoặc bấm Thử lại khi Backend sẵn sàng.`
+              ? 'Không kết nối được máy chủ. Kiểm tra kết nối rồi bấm Thử lại.'
               : loadError.message
           }
           actionLabel="Thử lại"
           onAction={triggerReload}
           meta={
             loadError.details.length > 0 ? (
-              <span>{loadError.details.join(' · ')}</span>
+              <CopyErrorButton details={loadError.details} />
             ) : undefined
           }
         />
@@ -298,7 +298,7 @@ export function LocationsTab({
           title={
             hasFilters
               ? 'Không tìm thấy địa điểm khớp bộ lọc'
-              : 'Chưa có địa điểm nào trong cơ sở dữ liệu'
+              : 'Chưa có địa điểm nào'
           }
           description={
             hasFilters
@@ -325,13 +325,10 @@ export function LocationsTab({
             <table className="data-table">
               <thead>
                 <tr>
-                  <th scope="col">Mã</th>
-                  <th scope="col">Tên địa điểm</th>
+                  <th scope="col">Địa điểm</th>
                   <th scope="col">Loại</th>
                   <th scope="col">Tỉnh / Thành</th>
-                  <th scope="col">Tọa độ (WGS84)</th>
-                  <th scope="col">Danh mục (isActive)</th>
-                  <th scope="col">Nhãn &amp; Nguồn</th>
+                  <th scope="col">Tọa độ</th>
                   <th scope="col" className="col-actions">
                     Thao tác
                   </th>
@@ -339,17 +336,11 @@ export function LocationsTab({
               </thead>
               <tbody>
                 {items.map((loc) => {
-                  const labelMeta = DATA_LABEL_META[loc.dataLabel]
                   return (
                     <tr key={loc.id}>
                       <td>
-                        <code className="code-pill">{loc.code}</code>
-                      </td>
-                      <td>
                         <div className="cell-primary">{loc.name}</div>
-                        {loc.address && (
-                          <div className="cell-secondary">{loc.address}</div>
-                        )}
+                        <div className="cell-secondary">{loc.code}</div>
                       </td>
                       <td>{NODE_TYPE_LABELS[loc.nodeType]}</td>
                       <td>
@@ -360,31 +351,12 @@ export function LocationsTab({
                       <td className="cell-mono">
                         {formatCoordinates(loc.latitude, loc.longitude)}
                       </td>
-                      <td>
-                        <StatusBadge tone={loc.isActive ? 'success' : 'neutral'}>
-                          {loc.isActive ? 'Đang bật' : 'Tạm ngưng'}
-                        </StatusBadge>
-                        <div className="cell-secondary">
-                          Chưa xác minh logistics_ready
-                        </div>
-                      </td>
-                      <td>
-                        <StatusBadge tone={labelMeta.tone}>
-                          {loc.dataLabel}
-                        </StatusBadge>
-                        <div className="cell-secondary">{loc.sourceName}</div>
-                        {loc.tv2Provenance && (
-                          <div className="cell-secondary">
-                            TV2 {loc.tv2Provenance.researchApprovalStatus} · {loc.tv2Provenance.verificationStatus}
-                          </div>
-                        )}
-                      </td>
                       <td className="col-actions">
                         <div className="row-actions">
                           <button
                             type="button"
                             className="icon-btn"
-                            title="Xem chi tiết"
+                            data-tip="Xem chi tiết"
                             aria-label={`Xem chi tiết ${loc.code}`}
                             onClick={() => detail.open(loc.id)}
                           >
@@ -394,7 +366,8 @@ export function LocationsTab({
                             type="button"
                             className="icon-btn"
                             disabled={!writeAccess.canWrite}
-                            title={writeAccess.reason ?? 'Chỉnh sửa'}
+                            data-tip="Chỉnh sửa"
+                            title={writeAccess.reason ?? undefined}
                             aria-label={`Chỉnh sửa ${loc.code}`}
                             onClick={() => {
                               setEditingItem(loc)
@@ -407,7 +380,8 @@ export function LocationsTab({
                             type="button"
                             className="icon-btn icon-btn--danger"
                             disabled={!writeAccess.canWrite}
-                            title={writeAccess.reason ?? 'Xóa'}
+                            data-tip="Xóa"
+                            title={writeAccess.reason ?? undefined}
                             aria-label={`Xóa ${loc.code}`}
                             onClick={() => {
                               setDeleteError(null)
@@ -587,7 +561,7 @@ export function LocationsTab({
         itemLabel={
           deleteTarget ? `${deleteTarget.code} (${deleteTarget.name})` : ''
         }
-        warningNote="Nếu địa điểm đang được tham chiếu bởi Tuyến vận tải hoặc Lô hàng, Backend sẽ từ chối xóa (HTTP 409 Conflict)."
+        warningNote="Địa điểm đang dùng trong tuyến hoặc lô hàng thì không xóa được."
         errorMessage={deleteError}
         deleting={deleting}
         onCancel={() => {

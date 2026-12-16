@@ -1,0 +1,57 @@
+% !TEX program = xelatex
+% !TEX root = main.tex
+% Báo cáo đồ án Smart Logistics – Red River BargeLink
+% Biên dịch: cd report && latexmk   (xem README.md)
+%
+% Ghi chú: extreport không có tuỳ chọn 13pt (chỉ 8/9/10/11/12/14/17/20pt).
+% Class nạp ở 12pt, preamble.tex đổi cỡ chữ cơ sở thành 13pt bằng scrextend.
+\RequirePackage{fix-cm} % cỡ chữ toán Computer Modern ở 13pt
+\documentclass[12pt,a4paper,oneside]{extreport}
+\input{preamble}
+
+% Cờ bản nháp: \drafttrue hiện \todo, tô nền \chuaxacminh và in danh sách nguồn chưa xác minh.
+% Đổi thành \draftfalse khi in bản nộp.
+\draftfalse
+
+\begin{document}
+
+% ---------- Trang bìa ----------
+\pagenumbering{gobble}
+\input{frontmatter/title}
+
+% ---------- Phần đầu: số La Mã ----------
+\cleardoublepage
+\pagenumbering{roman}
+% \input{frontmatter/abstract} % bật lại khi có kết quả
+
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình}
+\renewcommand{\listtablename}{Danh mục bảng}
+
+\tableofcontents
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+
+\input{frontmatter/abbreviations}
+
+% ---------- Nội dung chính: số Ả Rập ----------
+\cleardoublepage
+\pagenumbering{arabic}
+
+\include{chapters/01-gioi-thieu}
+\include{chapters/02-co-so-ly-thuyet-va-tong-quan}
+
+% ---------- Tài liệu tham khảo ----------
+\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
+
+\ifdraft
+  \printbibliography[keyword=chua-xac-minh,heading=bibintoc,title={[Nháp] Nguồn chưa xác minh}]
+\fi
+
+\end{document}

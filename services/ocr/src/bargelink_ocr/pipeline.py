@@ -22,7 +22,7 @@ from bargelink_ocr.detect import Detected, detect
 from bargelink_ocr.engine import OcrEngine, PageOcr, ReadHints, get_engine
 from bargelink_ocr.errors import ErrorCode, OcrServiceError
 from bargelink_ocr.extract import ExtractionResult, extract_fields
-from bargelink_ocr.extract.fields import CONTAINER_TOKEN, LABELS
+from bargelink_ocr.extract.fields import CONTAINER_TOKEN, INLINE_LABELS, LABELS
 from bargelink_ocr.extract.normalize import norm
 from bargelink_ocr.iso6346 import validate_container_number
 from bargelink_ocr.limits import MAX_IMAGE_PIXELS
@@ -91,13 +91,33 @@ def _render_pages(
     return out
 
 
+UPRIGHT_HEADERS = (
+    "PHIEU GIAO NHAN",
+    "EQUIPMENT INTERCHANGE",
+    "CANG HAI PHONG",
+    "ICD QUE VO",
+    "TAN VU",
+    "LACH HUYEN",
+)
+
+
 def _looks_upright(text: str) -> bool:
-    """At least two field labels are recognisable."""
+    """At least two upright EIR cues (line-start/inline field labels or headers)."""
     lines = [norm(line) for line in text.splitlines()]
-    found = sum(
-        any(line.startswith(s) for line in lines for s in synonyms)
-        for synonyms in LABELS.values()
-    )
+    found = 0
+    for key, synonyms in LABELS.items():
+        if any(line.startswith(s) for line in lines for s in synonyms):
+            found += 1
+            continue
+        inline = INLINE_LABELS.get(key, ())
+        if any(
+            re.search(rf"(?<![A-Z0-9]){re.escape(s)}(?![A-Z0-9])", line)
+            for line in lines
+            for s in inline
+        ):
+            found += 1
+    joined = "\n".join(lines)
+    found += sum(1 for header in UPRIGHT_HEADERS if header in joined)
     return found >= 2
 
 

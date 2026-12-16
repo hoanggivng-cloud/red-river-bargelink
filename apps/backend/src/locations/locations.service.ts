@@ -1,3 +1,5 @@
+import type { BusinessDb } from '../auth/business-write-audit.service';
+import { assertLocationMutable } from '../common/research-protection';
 import {
   BadRequestException,
   ConflictException,
@@ -116,9 +118,12 @@ export class LocationsService {
     return rows[0];
   }
 
-  async create(input: CreateLocationDto): Promise<LocationRecord> {
+  async create(
+    input: CreateLocationDto,
+    db: BusinessDb = this.prisma,
+  ): Promise<LocationRecord> {
     try {
-      const rows = await this.prisma.$queryRaw<LocationRecord[]>(Prisma.sql`
+      const rows = await db.$queryRaw<LocationRecord[]>(Prisma.sql`
         INSERT INTO "diem_nut" (
           "id", "ma", "ten", "loai", "tinh_thanh", "dia_chi", "geom",
           "dang_hoat_dong", "nhan_du_lieu", "ten_nguon", "url_nguon",
@@ -148,7 +153,11 @@ export class LocationsService {
     }
   }
 
-  async update(id: string, input: UpdateLocationDto): Promise<LocationRecord> {
+  async update(
+    id: string,
+    input: UpdateLocationDto,
+    db: BusinessDb = this.prisma,
+  ): Promise<LocationRecord> {
     this.validateUpdateInput(input);
 
     const updates: Prisma.Sql[] = [];
@@ -186,10 +195,11 @@ export class LocationsService {
     if (!updates.length) {
       throw new BadRequestException('At least one field must be provided.');
     }
+    await assertLocationMutable(db, id);
     updates.push(Prisma.sql`"cap_nhat_luc" = CURRENT_TIMESTAMP`);
 
     try {
-      const rows = await this.prisma.$queryRaw<LocationRecord[]>(Prisma.sql`
+      const rows = await db.$queryRaw<LocationRecord[]>(Prisma.sql`
         UPDATE "diem_nut"
         SET ${Prisma.join(updates, ', ')}
         WHERE "id" = ${id}::uuid
@@ -203,9 +213,10 @@ export class LocationsService {
     }
   }
 
-  async remove(id: string): Promise<void> {
+  async remove(id: string, db: BusinessDb = this.prisma): Promise<void> {
+    await assertLocationMutable(db, id);
     try {
-      const rows = await this.prisma.$queryRaw<{ id: string }[]>(Prisma.sql`
+      const rows = await db.$queryRaw<{ id: string }[]>(Prisma.sql`
         DELETE FROM "diem_nut"
         WHERE "id" = ${id}::uuid
         RETURNING "id"

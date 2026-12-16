@@ -21,6 +21,7 @@ describe('research planning HTTP boundary', () => {
       validateEnvironment({
         NODE_ENV: 'test',
         RESEARCH_PLANNING_ENABLED: true,
+        RESEARCH_SCENARIO_READ_ENABLED: true,
       }),
     );
     const module = await Test.createTestingModule({
@@ -46,6 +47,7 @@ describe('research planning HTTP boundary', () => {
   it('validates lot IDs, unique selection, mode and beta before calling the service', async () => {
     await request(app.getHttpServer())
       .post('/api/v1/research-planning/plans')
+      .set('Origin', 'http://127.0.0.1:5173')
       .send({
         scenarioId: 'HYB_MEDIUM_WET_R3',
         shipmentIds: ['invalid'],
@@ -66,13 +68,16 @@ describe('research planning HTTP boundary', () => {
       }),
     ).toThrow();
     config.set('RESEARCH_PLANNING_ENABLED', false);
+    config.set('RESEARCH_SCENARIO_READ_ENABLED', false);
     await request(app.getHttpServer())
       .get('/api/v1/research-planning/scenarios')
       .expect(403);
-    config.set('RESEARCH_PLANNING_ENABLED', true);
+    config.set('RESEARCH_SCENARIO_READ_ENABLED', true);
     await request(app.getHttpServer())
       .get('/api/v1/research-planning/scenarios')
       .expect(200, []);
+    expect(config.get('RESEARCH_PLANNING_ENABLED')).toBe(false);
+    config.set('RESEARCH_PLANNING_ENABLED', true);
   });
   it('F4 accepts IDs only, blocks arbitrary prices and validates options queries', async () => {
     const body = {
@@ -83,11 +88,13 @@ describe('research planning HTTP boundary', () => {
     };
     await request(app.getHttpServer())
       .post('/api/v1/research-planning/breakeven')
+      .set('Origin', 'http://127.0.0.1:5173')
       .send({ ...body, cost_items: [] })
       .expect(400);
     expect(breakeven).not.toHaveBeenCalled();
     await request(app.getHttpServer())
       .post('/api/v1/research-planning/breakeven')
+      .set('Origin', 'http://127.0.0.1:5173')
       .send(body)
       .expect(201);
     const query = {
@@ -107,6 +114,7 @@ describe('research planning HTTP boundary', () => {
       .query({ ...query, betaBps: '10001' })
       .expect(400);
     config.set('RESEARCH_PLANNING_ENABLED', false);
+    config.set('RESEARCH_SCENARIO_READ_ENABLED', false);
     await request(app.getHttpServer())
       .post('/api/v1/research-planning/breakeven')
       .send(body)
@@ -116,5 +124,6 @@ describe('research planning HTTP boundary', () => {
       .query(query)
       .expect(403);
     config.set('RESEARCH_PLANNING_ENABLED', true);
+    config.set('RESEARCH_SCENARIO_READ_ENABLED', true);
   });
 });

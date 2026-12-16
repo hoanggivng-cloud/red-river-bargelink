@@ -1,0 +1,22 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=1.4cm, text width=3.3cm, fill=white},
+  truck/.style={-{Stealth[length=2.5mm]}, line width=1pt},
+  barge/.style={-{Stealth[length=2.5mm]}, line width=1.4pt, densely dashed},
+  lab/.style={font=\footnotesize, align=center, inner sep=2pt}
+]
+\node[box] (kcn)  at (0,0)    {\textbf{8 KCN Bắc Ninh cũ}\\(KCN001--KCN008)\\điểm sẵn sàng của lô};
+\node[box] (icd)  at (5.6,-3) {\textbf{ICD Tân Cảng Quế Võ}\\điểm trung chuyển};
+\node[box] (port) at (11.2,0) {\textbf{Cảng Hải Phòng}\\TC-HICT (Lạch Huyện)\\hạn cut-off tàu biển};
+\draw[truck] (kcn.east) -- node[lab, above]{\textbf{Phương án A}: xe tải trực tiếp} (port.west);
+\draw[truck] (kcn.south) |- node[lab, pos=0.75, above]{xe tải} (icd.west);
+\draw[barge] (icd.east) -| node[lab, pos=0.3, above]{sà lan $\approx$120 km} (port.south);
+\node[lab, font=\footnotesize\bfseries] at (5.6,-4.25) {Phương án B: xe tải $\rightarrow$ ICD $\rightarrow$ sà lan};
+\draw[truck] (1.6,-5.2) -- (2.6,-5.2) node[right, lab]{Đường bộ (xe tải)};
+\draw[barge] (6.2,-5.2) -- (7.2,-5.2) node[right, lab]{Đường thủy nội địa (sà lan)};
+\end{tikzpicture}
+\caption{Phạm vi không gian và hai phương án vận chuyển của đề tài}\label{fig:pham-vi}
+\par\smallskip{\footnotesize Nguồn: Nhóm thực hiện đề tài xây dựng; chiều dài tuyến sà lan theo \parencite{hung2025lachhuyen}.}
+\end{figure}

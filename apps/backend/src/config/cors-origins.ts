@@ -24,3 +24,18 @@ export function parseFrontendOrigins(env: Record<string, unknown>): string[] {
   }
   return [...new Set(origins)];
 }
+
+/** EIR demo mutations additionally require a loopback browser origin.
+ * Uses the already parsed CORS allowlist, including legacy configuration.
+ * General CORS support for LAN/staging does not grant EIR mutation permission.
+ */
+export function isApprovedLocalDemoOrigin(
+  origin: string | undefined,
+  approvedOrigins: readonly string[],
+): boolean {
+  return Boolean(
+    origin &&
+    approvedOrigins.includes(origin) &&
+    ['localhost', '127.0.0.1', '[::1]'].includes(new URL(origin).hostname),
+  );
+}

@@ -5,6 +5,18 @@ import { createServer } from 'vite'
 
 const apiBaseUrl = process.env.BARGELINK_RESEARCH_PLANNING_LIVE_API_URL
 
+// Node fetch does not add the browser Origin header. Supply it explicitly only
+// for these opt-in isolated HTTP tests; the production browser adds its own.
+function installResearchOrigin() {
+  const original = globalThis.fetch
+  globalThis.fetch = (url, options = {}) => {
+    const headers = new Headers(options.headers)
+    headers.set('Origin', process.env.BARGELINK_RESEARCH_PLANNING_LIVE_ORIGIN ?? 'http://127.0.0.1:5173')
+    return original(url, { ...options, headers })
+  }
+  return () => { globalThis.fetch = original }
+}
+
 test('saved API links and explicit source selection survive reload without mock substitution', async () => {
   const vite = await createServer({ configFile: false, root: process.cwd(), envDir: false,
     appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null } })
@@ -20,6 +32,7 @@ test('saved API links and explicit source selection survive reload without mock 
 test('F4 checks only one DB lot and trip and keeps unresolved fees missing', {
   skip: !apiBaseUrl,
 }, async () => {
+  const restoreFetch = installResearchOrigin()
   const vite = await createServer({ configFile: false, root: process.cwd(), envDir: false, appType: 'custom',
     define: { 'import.meta.env.VITE_API_BASE_URL': JSON.stringify(apiBaseUrl) },
     server: { middlewareMode: true, hmr: false, ws: false, watch: null } })
@@ -47,12 +60,13 @@ test('F4 checks only one DB lot and trip and keeps unresolved fees missing', {
     }
     const foreign = scenarios.find((s) => s.id !== scenario.id).trips[0].id
     await assert.rejects(api.checkResearchBreakeven({ scenarioId: scenario.id, shipmentId: scenario.shipments[0].id, tripId: foreign, betaBps: 1000 }), (e) => e.statusCode === 400)
-  } finally { await vite.close() }
+  } finally { restoreFetch(); await vite.close() }
 })
 
 test('selected DB research lots are solved, persisted, replayed and read by F6', {
   skip: !apiBaseUrl,
 }, async () => {
+  const restoreFetch = installResearchOrigin()
   const vite = await createServer({
     configFile: false, root: process.cwd(), envDir: false, appType: 'custom',
     define: { 'import.meta.env.VITE_API_BASE_URL': JSON.stringify(apiBaseUrl) },
@@ -111,5 +125,5 @@ test('selected DB research lots are solved, persisted, replayed and read by F6',
     await assert.rejects(api.createResearchPlan({ scenarioId: scenario.id,
       shipmentIds: [foreign], mode: 'cheapest', betaBps: 1000, idempotencyKey: randomUUID() }), (e) => e.statusCode === 400)
     console.log(JSON.stringify({ liveResearchPlans: summary, subsetPlan: subset.id, infeasiblePlan: infeasible.id }))
-  } finally { await vite.close() }
+  } finally { restoreFetch(); await vite.close() }
 })

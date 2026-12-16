@@ -43,3 +43,7 @@ Một số test cần service/DB và cờ opt-in; xem tiền điều kiện từ
 - [BA](../../docs/ba/BA-TV4.md), [dữ liệu nghiên cứu](../../docs/data/README.md).
 
 Các tài liệu client ghi phạm vi lúc chúng được tạo; hiện đã có controller demo riêng. API nghiên cứu không thay API lập kế hoạch vận hành hoặc phê duyệt dữ liệu.
+
+## F14 M2 (opt-in, backend only)
+
+[Session API, isolated bootstrap, migration rollback and security limits](../../docs/api/f14-backend-session-mvp-v1.md). `AUTH_ENABLED=false` remains the default; this foundation does not enable F1–F13 writes or frontend login. [Validation snapshot](../../docs/api/f14-m2-validation.md) and [M4 browser checklist](../../docs/uat/f14-m4-browser-checklist.md).

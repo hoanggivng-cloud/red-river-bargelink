@@ -80,7 +80,20 @@ describe('EirBrowserReadController', () => {
         sha256: 'a'.repeat(64),
       },
       attempts: [{ attemptNumber: 1, ocrResult: { records: [{ page: 1 }] } }],
-      audit: [],
+      audit: [
+        {
+          eventType: 'rejected',
+          occurredAt: new Date('2026-12-15T08:00:00Z'),
+          revision: 1,
+          resultingStatus: 'rejected',
+          reason: 'Synthetic fixture',
+          sourceAttemptNumber: 3,
+          actorVerification: 'verified',
+          actorSource: 'session',
+          actorId: ID,
+          reviewerUserId: ID,
+        },
+      ],
     });
 
     const server = app.getHttpServer() as Parameters<typeof request>[0];
@@ -95,10 +108,18 @@ describe('EirBrowserReadController', () => {
     expect(detail.headers['cache-control']).toBe('no-store');
     const detailBody = detail.body as {
       document: { dataLabel: string };
+      audit: Array<Record<string, unknown>>;
       attempts: Array<{ ocrResult: { records: unknown[] } }>;
     };
     expect(detailBody.attempts[0].ocrResult.records).toHaveLength(1);
     expect(detailBody.document.dataLabel).toBe('synthetic');
+    expect(detailBody.audit[0]).toMatchObject({
+      sourceAttemptNumber: 3,
+      actorVerification: 'verified',
+      actorSource: 'session',
+    });
+    expect(detailBody.audit[0]).not.toHaveProperty('actorId');
+    expect(detailBody.audit[0]).not.toHaveProperty('reviewerUserId');
     expect(workflow.readDocument).toHaveBeenCalledWith(ID);
   });
 

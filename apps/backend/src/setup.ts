@@ -13,6 +13,9 @@ export function setupApp(app: INestApplication) {
   );
   app.enableCors({
     origin: app.get(ConfigService).getOrThrow<string[]>('FRONTEND_ORIGINS'),
+    ...(app.get(ConfigService).get<boolean>('AUTH_ENABLED', false)
+      ? { credentials: true }
+      : {}),
   });
   SwaggerModule.setup(
     'api/docs',

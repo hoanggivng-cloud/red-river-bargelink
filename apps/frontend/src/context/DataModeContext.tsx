@@ -49,9 +49,12 @@ export function DataModeProvider({
   }, [])
 
   const setDataMode = useCallback((mode: DataMode) => {
+    // Re-selecting Backend must not strand capabilities in loading: the fetch
+    // effect only reruns when the actual mode changes (or on explicit refresh).
+    if (mode === 'api' && mode !== dataMode) setCapabilities({ kind: 'loading' })
     storeDataMode(mode)
     setDataModeState(mode)
-  }, [])
+  }, [dataMode])
 
   const setMockSimulation = useCallback((behavior: MockSimulationBehavior) => {
     setMockSimulationBehavior(behavior)

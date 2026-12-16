@@ -1,5 +1,6 @@
+import { getAuthSnapshot, expireSession, clearCsrf } from '../context/authSession'
 const baseUrl =
-  import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000/api/v1'
+  import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:3000/api/v1'
 
 export function getApiBaseUrl(): string {
   return baseUrl.replace(/\/$/, '')
@@ -10,6 +11,13 @@ export type PaginationMeta = {
   limit: number
   total: number
   totalPages: number
+  /** Shipments only: sums over every row matching the filter (all pages). */
+  filteredTotals?: {
+    containers20ft: number
+    containers40ft: number
+    containerCount: number
+    teuTotal: number
+  }
 }
 
 export type PaginatedResponse<T> = {
@@ -101,6 +109,7 @@ function summarizeHttpError(
       details,
     }
   }
+  if (statusCode === 401) return { message: 'Phiên truy cập không hợp lệ hoặc chưa được xác thực. Thao tác chưa hoàn tất.', details: [] }
   if (statusCode === 403) {
     if (
       payload?.code === 'CATALOG_WRITES_DISABLED' ||
@@ -108,7 +117,7 @@ function summarizeHttpError(
     ) {
       return {
         message:
-          'Máy chủ đang ở chế độ chỉ đọc: chưa có xác thực người dùng nên thêm, sửa, xóa và nhập dữ liệu bị khóa. Dữ liệu không bị thay đổi.',
+          'Máy chủ đang ở chế độ chỉ đọc: quyền ghi chưa được cấp nên thêm, sửa, xóa và nhập dữ liệu bị khóa. Dữ liệu không bị thay đổi.',
         details: [],
       }
     }
@@ -177,6 +186,8 @@ async function request<T>(
     body?: unknown
     signal?: AbortSignal
     timeoutMs?: number
+    headers?: Record<string, string>
+    responseType?: 'json' | 'blob'
   },
 ): Promise<T> {
   const timeoutMs = options?.timeoutMs ?? 10000
@@ -194,12 +205,18 @@ async function request<T>(
   try {
     externalSignal?.throwIfAborted()
     const headers: Record<string, string> = {
-      Accept: 'application/json',
+      Accept: options?.responseType === 'blob' ? '*/*' : 'application/json',
+      ...(options?.headers ?? {}),
     }
     const init: RequestInit = {
       method,
       headers,
       signal: controller.signal,
+      credentials: path.startsWith('/auth/') || getAuthSnapshot().kind === 'authenticated' ? 'include' : 'same-origin',
+    }
+    if (method !== 'GET') {
+      if (path === '/auth/login') headers['X-F14-Client'] = 'browser-v1'
+      else if (getAuthSnapshot().csrfToken) headers['X-CSRF-Token'] = getAuthSnapshot().csrfToken!
     }
     if (options?.body !== undefined) {
       if (options.body instanceof FormData) {
@@ -213,10 +230,20 @@ async function request<T>(
 
     const response = await fetch(`${getApiBaseUrl()}${path}`, init)
     if (!response.ok) {
-      throw await parseErrorResponse(response)
+      const error = await parseErrorResponse(response)
+      if (path !== '/auth/login' && response.status === 401 && getAuthSnapshot().kind === 'authenticated' && !error.code?.startsWith('EIR_')) expireSession()
+      if (response.status === 403 && error.code === 'AUTH_CSRF_INVALID') clearCsrf()
+      throw error
     }
+    if (method !== 'GET' && !path.startsWith('/auth/') && getAuthSnapshot().kind === 'authenticated' && typeof window.dispatchEvent === 'function') window.dispatchEvent(new Event('bargelink:session-activity'))
     if (response.status === 204) {
       return undefined as T
+    }
+    if (options?.responseType === 'blob') {
+      return {
+        blob: await response.blob(),
+        headers: response.headers,
+      } as T
     }
     const text = await response.text()
     if (!text) {
@@ -271,11 +298,25 @@ export async function apiPostFormData<TResponse>(
   path: string,
   formData: FormData,
   signal?: AbortSignal,
+  headers?: Record<string, string>,
 ): Promise<TResponse> {
   return request<TResponse>('POST', path, {
     body: formData,
     signal,
     timeoutMs: 45000,
+    headers,
+  })
+}
+
+/** Authenticated binary GET (same credentials, CSRF-free, error parsing as JSON calls). */
+export async function apiGetBlob(
+  path: string,
+  signal?: AbortSignal,
+): Promise<{ blob: Blob; headers: Headers }> {
+  return request<{ blob: Blob; headers: Headers }>('GET', path, {
+    signal,
+    timeoutMs: 30000,
+    responseType: 'blob',
   })
 }
 

@@ -1,0 +1,61 @@
+{
+  "status": "PASS_NOTEBOOK_EXECUTION_AND_STRUCTURE",
+  "notebooks": 14,
+  "code_cells": 119,
+  "checks": 101,
+  "findings": [
+    {
+      "finding": "Current Source Lock v2",
+      "status": "NOT_VERIFIED",
+      "detail": "Có pin thiếu/lệch; không sửa pin/nguồn hoặc tính notebook execution là source PASS."
+    },
+    {
+      "finding": "External graph",
+      "status": "NOT_RUN",
+      "detail": "Không tải hoặc đọc lại graph; không suy hash graph từ proof route."
+    },
+    {
+      "finding": "Historical private-worktree pins",
+      "status": "HISTORICAL_ONLY",
+      "detail": "Không yêu cầu private checkout tồn tại; không suy các pin này đã khớp main."
+    },
+    {
+      "finding": "Legacy rd.verify_contract",
+      "status": "BLOCKED",
+      "detail": "[Errno 2] No such file or directory: 'E:\\\\DATTSM\\\\.cache\\\\worktrees\\\\ba-current-main-alignment\\\\.cache\\\\worktrees\\\\f5-offline\\\\services\\\\optimizer\\\\src\\\\bargelink_optimizer\\\\f5_models.py'"
+    },
+    {
+      "finding": "Legacy root source loader",
+      "status": "BLOCKED",
+      "detail": "[Errno 2] No such file or directory: 'E:\\\\DATTSM\\\\.cache\\\\worktrees\\\\ba-current-main-alignment\\\\.cache\\\\worktrees\\\\f5-offline\\\\services\\\\optimizer\\\\src\\\\bargelink_optimizer\\\\f5_models.py'"
+    },
+    {
+      "finding": "Fresh URL/quote/visual recheck",
+      "status": "NOT_RUN",
+      "detail": "Không gọi mạng, không render lại PDF scan hoặc xác nhận kiểm bằng mắt trong lần chạy notebook này."
+    },
+    {
+      "finding": "Visual approval",
+      "status": "PENDING_HUMAN_REVIEW",
+      "detail": "Các nhận xét AI trong ledger cũ không phải xác nhận reviewer/nghiệm thu mới."
+    },
+    {
+      "finding": "Registry scope",
+      "status": "VERSIONED",
+      "detail": "Ledger 04/12 không bao phủ toàn bộ registry hiện tại/Hybrid/TLC. Chưa có báo giá đúng OD hoặc phê duyệt vận hành."
+    }
+  ],
+  "source_integrity": "See explicit source-pin/legacy-loader findings; not an all-source PASS",
+  "network_graph_solver_DB_UAT": "NOT_RUN",
+  "verification": "notebooks/tv2_research_workflow/qa/runs/20261216T062635547824Z/verification.json",
+  "integrity": {
+    "protected_files": 2237,
+    "changed_or_missing": [],
+    "added_outside_scope": [],
+    "status": "PASS",
+    "authorized_documentation_updates": [
+      "notebooks/README.md",
+      "PROJECT_MEMORY.md"
+    ]
+  }
+}

@@ -44,7 +44,7 @@ function renderRoute(App, hash) {
 test('P0 direct routes resolve through the App shell and lazy pages', async () => {
   const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
   for (const [hash, expected] of [
-    ['#/overview', /Tổng quan điều phối vận tải/],
+    ['#/overview', /page-header__title">Tổng quan<\/h1>/],
     ['#/shipments', /Quản lý lô hàng/],
     ['#/eir?tab=digitize', /Số hóa và đối soát EIR/],
     ['#/eir', /Lịch sử EIR/],
@@ -53,7 +53,7 @@ test('P0 direct routes resolve through the App shell and lazy pages', async () =
     ['#/results', /Kết quả vận chuyển/],
     ['#/comparison', /So sánh phương án/],
     ['#/what-if', /So sánh kịch bản nghiên cứu/],
-    ['#/catalog', /Danh mục và dữ liệu nguồn/],
+    ['#/catalog', /page-header__title">Danh mục<\/h1>/],
     ['#/system-status', /Trạng thái hệ thống/],
   ]) {
     const markup = await renderRoute(App, hash)
@@ -172,6 +172,25 @@ test('F2 Mock validates container counts and cutoff; CRUD and Excel dry-run pres
   } finally {
     resetMockStore()
   }
+})
+
+test('F2 filtered totals cover every page, while page totals stay separate', async () => {
+  const service = mock.mockDataService
+  const all = await service.listShipments({ page: 1, limit: 100 })
+  const first = await service.listShipments({ page: 1, limit: 2 })
+  const containers = all.data.reduce((n, s) => n + s.containers20ft + s.containers40ft, 0)
+  const teu = all.data.reduce((n, s) => n + s.containers20ft + 2 * s.containers40ft, 0)
+  assert.ok(all.meta.total > 2, 'mock needs more than one page')
+  assert.deepEqual(
+    [first.meta.filteredTotals.containerCount, first.meta.filteredTotals.teuTotal],
+    [containers, teu],
+  )
+  const pageContainers = first.data.reduce((n, s) => n + s.containers20ft + s.containers40ft, 0)
+  assert.ok(pageContainers < containers)
+  const source = readFileSync(new URL('../src/pages/ShipmentsPage.tsx', import.meta.url), 'utf8')
+  assert.match(source, /lô khớp bộ lọc/)
+  assert.match(source, /tổng mọi trang: \$\{meta\.filteredTotals\.containerCount\} container/)
+  assert.match(source, /trang \$\{meta\.page\}\/\$\{Math\.max\(1, meta\.totalPages\)\}: \$\{items\.length\} lô/)
 })
 
 test('F3 accepts a local PDF and reports empty, unsupported and unreadable files', async () => {

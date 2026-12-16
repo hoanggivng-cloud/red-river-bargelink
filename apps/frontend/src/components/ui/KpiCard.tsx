@@ -1,6 +1,14 @@
 import type { ReactNode } from 'react'
 
-export type KpiAccent = 'teal' | 'navy' | 'cyan' | 'amber' | 'green'
+export type KpiAccent =
+  | 'blue'
+  | 'teal'
+  | 'navy'
+  | 'cyan'
+  | 'amber'
+  | 'green'
+  | 'road'
+  | 'barge'
 
 type KpiCardProps = {
   label: string

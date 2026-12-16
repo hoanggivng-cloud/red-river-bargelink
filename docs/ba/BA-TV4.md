@@ -2,12 +2,12 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Phiên bản | TV4-BA / 0.4-review |
-| Ngày đối chiếu | 11/12/2026 |
-| Mã nguồn đối chiếu | `main@60902e9` |
+| Phiên bản | TV4-BA / 0.5-main-alignment |
+| Ngày đối chiếu | 16/12/2026 |
+| Mã nguồn đối chiếu | `origin/main@18cb942` (đã fetch ngày 16/12/2026) |
 | Trạng thái | DRAFT; nguyên tắc không áp ngưỡng container cứng đã được người dùng thống nhất; các phê duyệt khác giữ riêng |
 
-Mục lục: [tổng quan](#overview) · [bài toán](#problem) · [phạm vi](#scope) · [quy trình](#workflows) · [quy tắc/công thức](#business-rules) · [chức năng](#srs) · [NFR](#non-functional) · [UC](#use-cases) · [dữ liệu](#research-data) · [giới hạn](#limits) · [nghiệm thu](#acceptance) · [vấn đề mở](#open-questions).
+Mục lục: [tổng quan](#overview) · [bài toán](#problem) · [phạm vi](#scope) · [quy trình](#workflows) · [quy tắc/công thức](#business-rules) · [chức năng](#srs) · [NFR](#non-functional) · [UC](#use-cases) · [dữ liệu](#research-data) · [giới hạn](#limits) · [nghiệm thu](#acceptance) · [vấn đề mở](#open-questions) · [RBAC](#rbac) · [UAT](#uat) · [RTM](#rtm) · [tổng quan đề án](RED-RIVER-BARGELINK-PROJECT-OVERVIEW.md).
 
 <a id="overview"></a>
 
@@ -25,7 +25,7 @@ Lô hàng có điểm đi, số lượng, thời điểm sẵn sàng và hạn h
 
 Hệ thống giải quyết hai câu hỏi:
 
-- **F4:** với một lô và bộ chi phí cụ thể, phương án nào kinh tế và điểm hòa vốn được xác định thế nào?
+- **F4:** với một lô hoặc tập lô đủ điều kiện và bộ chi phí cụ thể, phương án nào kinh tế và điểm hòa vốn được xác định thế nào?
 - **F5:** với toàn bộ lô/chuyến trong tuần, phân bổ thế nào để đạt mục tiêu đã chọn và đáp ứng ràng buộc?
 
 Không áp số container tối thiểu chung để ép chọn sà lan. Điểm hòa vốn là kết quả phân tích F4; F5 quyết định từ chi phí và các điều kiện của cả kế hoạch. Không cam kết trước mức tiết kiệm hoặc mặc định sà lan luôn tốt hơn xe tải.
@@ -38,31 +38,48 @@ Container khô 20/40 ft, chiều xuất khẩu KCN → cảng, hành lang Bắc 
 
 Hai lựa chọn vật lý là xe tải trực tiếp KCN → cảng và xe tải KCN → ICD → sà lan → cảng. Phương án mua chỗ định kỳ và thuê nguyên chuyến được biểu diễn theo dữ liệu của từng chuyến; chưa chốt mọi chuyến mua chỗ phải tính /TEU hoặc miễn mọi phí cố định.
 
-F1–F7 là P0; F8–F13 là P1 sau khi P0 đạt; F14 tùy chọn; F15 ePort ngoài phạm vi. Không mở rộng sang GPS/IoT trực tiếp, đường sắt, hàng lạnh/rời, tự huấn luyện OCR, xe cứu hộ từ ICD, tối ưu lại theo thời gian thực hoặc dự báo ùn tắc xe tải.
+F1–F7 là P0; F8–F13 là P1 sau khi P0 đạt; F14 là hạng mục tùy chọn trong phạm vi gốc nhưng đã có MVP kỹ thuật; chưa được phê duyệt nghiệp vụ toàn nhóm. F15 ePort ngoài phạm vi. Không mở rộng sang GPS/IoT trực tiếp, đường sắt, hàng lạnh/rời, tự huấn luyện OCR, xe cứu hộ từ ICD, tối ưu lại theo thời gian thực hoặc dự báo ùn tắc xe tải.
 
 | Mã | Actor | Vai trò | Nguồn / trạng thái |
 |---|---|---|---|
-| A1 | Điều phối viên forwarder (Forwarder Coordinator) | Người dùng chính: nhập lô, số hóa EIR, lập và xem kế hoạch, so sánh, xuất báo cáo | README, AGENTS |
+| A1 | Điều phối viên forwarder | Nhu cầu: nhập lô, xử lý EIR, lập/xem kế hoạch và xuất; mỗi hành động cần role riêng, không mặc định PLANNER làm tất cả | AGENTS; ma trận RBAC mục 6.14 |
 | A2 | Đại diện ICD/sà lan (ICD/Barge Representative) | Đại diện nguồn lịch/sức chở; thao tác và quyền hệ thống chưa được duyệt | README, sơ đồ UC cũ; PENDING_APPROVAL |
-| A3 | Quản trị viên (Admin) | Duy trì danh mục; quyền chi tiết PENDING_APPROVAL (F14 Optional) | README; PENDING_APPROVAL |
+| A3 | Quản trị hệ thống | ADMIN hiện đọc dữ liệu và thu hồi phiên; người duy trì danh mục nghiệp vụ chưa được gán role | auth.permissions.ts; PENDING_APPROVAL cho quyền danh mục |
 | A4 | Cán bộ quản lý what-if (Management Staff) | Xem kết quả, so sánh, what-if, CO₂e và báo cáo theo quyền sẽ được duyệt | README, sơ đồ UC cũ; PENDING_APPROVAL |
 
-Optimizer/OCR là thành phần nội bộ, không phải người dùng hoặc actor kinh doanh độc lập. Vai trò module giữ theo AGENTS.md; quyền chi tiết chưa duyệt vẫn ghi PENDING_APPROVAL.
+Optimizer/OCR là thành phần nội bộ, không phải người dùng hoặc actor kinh doanh độc lập. Vai trò module giữ theo AGENTS.md; actor nghiệp vụ không đồng nhất với role RBAC. Quyền thực thi lấy từ mục 6.14; mapping actor chưa được duyệt giữ PENDING_APPROVAL.
 
 <a id="workflows"></a>
 
 ## 4. Quy trình nghiệp vụ
 
-| Bước | Đầu vào và xử lý | Đầu ra / điều kiện |
-|---|---|---|
-| WF01 — Nhập lô | Chọn điểm đi/đến, số 20/40ft, ready/cut-off và nguồn; nhập form/Excel | Lô hợp lệ, TEU suy ra; lỗi import không ghi một phần |
-| WF02 — Số hóa EIR | OCR trích xuất; người dùng rà/sửa; Backend validate và confirm/reject theo baseline | Original evidence giữ riêng; chỉ confirmed mới dùng thống kê |
-| WF03 — Chuẩn bị/lập kế hoạch | Nạp tuyến/phí/lịch/sức chở/rủi ro/phát thải, chọn mục tiêu, kiểm input; giải F5 | Phương án đầy đủ đã kiểm hoặc trạng thái lỗi/không khả thi; F4 không phải bước bắt buộc |
-| WF04 — Đọc kết quả | Đối chiếu phân bổ, chi phí, phát thải, lịch và cảnh báo | Bảng/bản đồ/Gantt theo dữ liệu có; không tạo duration hoặc tuyến VERIFIED giả |
-| WF05 — Đánh giá kinh tế/so sánh | F4 đánh giá riêng một lô; F7 so phương án trên cùng snapshot | Chi phí, hòa vốn và mức chênh lệch có nguồn; không dùng ngưỡng cứng hoặc baseline khác điều kiện |
-| WF06 — Quản lý/phân tích | Khóa/chạy lại, chia phí, thống kê EIR, CO₂e, what-if, xuất theo chức năng được triển khai | Giữ dữ liệu gốc, nhãn nguồn và phạm vi P1; chức năng chưa có phải báo chưa khả dụng |
+```mermaid
+flowchart TD
+  H[Hybrid + nguồn và manifest đã ghim] --> I[Importer kiểm hash và bindings]
+  I --> DB[(PostgreSQL / PostGIS)]
+  DB --> N[NestJS kiểm snapshot và dữ liệu DB]
+  U[PLANNER chọn scenario / lô / tham số] --> N
+  N --> F4[F4 TLC / hòa vốn: tính riêng, không lưu plan]
+  N --> F5[F5 Python MILP OR-Tools / SCIP]
+  F5 --> V[Validator độc lập + NestJS đối soát]
+  V --> P[Lưu kế hoạch / phân bổ / attempt]
+  P --> F6[F6 bảng / bản đồ / chi tiết]
+  P --> F7[F7 TLC: MILP và ALL_ROAD]
+  F6 --> R[F13 Excel / bản in PDF]
+```
 
-Chỉ ghép lô vào chuyến phù hợp lịch, cảng đích và hạn giao. Có thể chọn chuyến muộn hơn trong tuần khi input và cut-off cho phép; không mô tả chức năng lưu bãi có tính phí hoặc chuyển chuyến cứu hộ khi chưa có mapping/model. Lô hàng không gấp vẫn có cut-off tàu biển.
+F4 là nhánh phân tích, không phải bước bắt buộc trước F5. Frontend chỉ gọi NestJS; Python không truy cập DB. Browser gửi ID và tham số, không tự khai hệ số giá/phát thải.
+
+| Luồng | Xử lý và đầu ra | Giới hạn |
+|---|---|---|
+| WF01 — Danh mục/lô | F1/F2 có CRUD và Excel dry-run/import ở Backend | Không role nào được cấp quyền ghi danh mục/lô/import; dữ liệu lô nhập tùy ý chưa tự được admission vào ResearchScenario |
+| WF02 — EIR session | OCR_UPLOADER upload synthetic → NestJS → OCR → pending; EIR_REVIEWER khác người upload validate và confirm/reject; lưu audit verified từ session | Gate riêng, DB test cô lập; không nâng synthetic thành real; không tự cập nhật thời gian/rủi ro F5 |
+| WF03 — Kế hoạch | PLANNER chọn scenario đã nhập, lô, beta và mode; NestJS kiểm source/DB → Python giải → validator → transaction lưu → GET đọc lại | LEGACY mặc định; TLC opt-in; rejected không thay bằng BASE; cùng idempotency key/input trả plan cũ |
+| WF04 — Kết quả | F6 đọc đúng Plan ID; bảng phân bổ ROAD/MULTIMODAL, bản đồ và thông tin chuyến | Hình học OSM khác đoạn minh họa; lịch nghiên cứu không hiển thị Gantt như lịch vận hành |
+| WF05 — Kinh tế | F4 so chi phí/hòa vốn; F7 TLC so ALL_ROAD cùng snapshot và phạm vi phí | Baseline vi phạm R7 chỉ là tham chiếu có cảnh báo; chưa có heuristic runtime tổng quát |
+| WF06 — Phân tích/xuất | F9/F11 theo dữ liệu hiện có; F12 đối chiếu evidence offline; F13 xuất từ kết quả đang xem | F8 API và chạy/lưu What-if mới chưa có; không thay dữ liệu thiếu bằng số giả |
+
+Ngoài Backend còn có Mock trên giao diện và Hybrid offline đọc bằng chứng đã ghim. Hai luồng này không chứng minh đã chạy solver mới hoặc lưu PostgreSQL. Chỉ ghép lô–chuyến thỏa lịch, cảng, cut-off, rủi ro và sức chở; không dùng ngưỡng container cứng.
 
 ### 4.1 Điểm kiểm soát dữ liệu
 
@@ -105,7 +122,7 @@ Chỉ ghép lô vào chuyến phù hợp lịch, cảng đích và hạn giao. C
 
 ### 5.2 F4 — Hòa vốn theo chi phí, không theo ngưỡng cứng
 
-F4 so xe tải trực tiếp với phương án kết hợp xe tải–ICD–sà lan của một lô. Các khoản /container, /TEU, /lot, /trip phải được đổi đúng cơ sở tính; không dùng TEU thay số container mà giữ nguyên đơn giá.
+F4 so xe tải trực tiếp với phương án xe tải–ICD–sà lan. Lõi một lô vẫn giữ nguyên; overlay TLC hỗ trợ tập lô đủ điều kiện, phí charter một lần cho tập lô và không chia xuống lô. Các khoản /container, /TEU, /lot, /trip phải được đổi đúng cơ sở tính; không dùng TEU thay số container mà giữ nguyên đơn giá.
 
 Với **một loại container**, đặt n là số container; L_R và L_M là phí theo lô; c_R và c_M là biến phí quy về mỗi container; F là phí cố định mỗi chuyến; π là tiền phạt mỗi container; p là xác suất trễ đã cung cấp. Gọi k(n) là số chuyến cần theo sức chở. Bỏ qua khoản COMMON trả như nhau ở hai phương án:
 
@@ -170,6 +187,8 @@ z_j không phải ngưỡng hòa vốn và không có nghĩa hệ thống tự t
 
 ## 6. Yêu cầu chức năng
 
+Các trạng thái DRAFT/TBD_CONTRACT/PENDING_APPROVAL trong FR là trạng thái yêu cầu/phê duyệt. Mục 10 ghi mức triển khai đã đối chiếu code; hai chiều này độc lập. Tiêu chí của chức năng chưa mở là yêu cầu đích, không phải kết quả đã đạt. Quyền tại mục 6.14 áp dụng cho mọi FR, không tự cấp quyền từ tên actor.
+
 Các FR mô tả yêu cầu đích; phần [hiện trạng](#implementation-status) ghi mức có mã/API/tích hợp. DRAFT/TBD_CONTRACT/PENDING_APPROVAL không đổi thành APPROVED do tồn tại code. NEEDS_CONFIRMATION là thiếu căn cứ kết luận; TARGET là chỉ tiêu chưa nghiệm thu.
 
 | F | Chức năng | Mức | Số FR | UC liên quan |
@@ -187,7 +206,7 @@ Các FR mô tả yêu cầu đích; phần [hiện trạng](#implementation-stat
 | F11 | Dashboard CO₂e | P1 – Nên có | 3 | UC-10 |
 | F12 | What-if | P1 – Nên có | 3 | UC-09 |
 | F13 | Xuất Excel / PDF | P1 – Nên có | 3 | UC-11 |
-| F14 | Phân quyền | Có thể có (Optional) | 1 | — |
+| F14 | Phiên đăng nhập và phân quyền | Optional gốc; MVP đã có code | 1 | UC-F14-01 |
 | F15 | Kết nối ePort | Ngoài phạm vi | 1 | — |
 
 ### 6.1 F1 — Quản lý danh mục (P0 – Bắt buộc)
@@ -195,19 +214,19 @@ Các FR mô tả yêu cầu đích; phần [hiện trạng](#implementation-stat
 **FR-F1-01 — Tạo điểm nút (KCN, ICD, cảng)**
 
 - Trạng thái: `DRAFT; TBD_CONTRACT`
-- Kích hoạt: Quản trị viên chọn «Thêm địa điểm» ở màn hình Danh mục.
+- Kích hoạt: Người duy trì danh mục nghiệp vụ theo phân công cần được duyệt; hiện không role nào được quyền ghi (PENDING_APPROVAL).
 - Input: code, name, nodeType (industrial_cluster | icd | seaport | inland_port | other), province?, address?, longitude, latitude (WGS84), isActive, dataLabel, sourceName, sourceUrl?, sourceRetrievedAt?.
 - Kiểm tra/xử lý: code duy nhất; nodeType thuộc enum; longitude/latitude nằm trong miền WGS84; dataLabel và sourceName bắt buộc.
 - Output: Bản ghi mới xuất hiện trong danh mục, hiển thị nhãn dữ liệu.
 - Lỗi: Mã trùng, enum sai, tọa độ ngoài WGS84, thiếu nguồn → từ chối, báo lỗi đúng trường, không lưu.
 - Tiêu chí đạt: Đầu vào hợp lệ → bản ghi được lưu và hiển thị; mỗi trường hợp lỗi trong cột Lỗi đều bị từ chối với thông báo nêu đúng trường.
-- Nguồn: DB (diem_nut), XLS; endpoint CRUD chưa có (ARCH)
+- Nguồn: Prisma DiemNut; locations.controller.ts/service.ts và CatalogWriteGuard; CRUD đã có, quyền ghi chưa cấp.
 - UC: UC-01
 
 **FR-F1-02 — Sửa / ngừng hoạt động điểm nút**
 
 - Trạng thái: `DRAFT; PENDING_APPROVAL`
-- Kích hoạt: Quản trị viên chọn một điểm nút → Sửa hoặc Ngừng hoạt động.
+- Kích hoạt: Người duy trì danh mục nghiệp vụ theo phân công cần được duyệt; hiện không role nào được quyền ghi (PENDING_APPROVAL).
 - Input: Các trường của FR-F1-01; isActive.
 - Kiểm tra/xử lý: Dùng isActive thay cho xóa cứng; bản ghi đang được tuyến/lô tham chiếu không bị xóa. Việc có cho phép xóa cứng hay không chưa có nguồn.
 - Output: Bản ghi cập nhật; điểm ngừng hoạt động không còn là lựa chọn khi nhập lô mới.
@@ -219,7 +238,7 @@ Các FR mô tả yêu cầu đích; phần [hiện trạng](#implementation-stat
 **FR-F1-03 — Quản lý tuyến (đường bộ / đường thủy)**
 
 - Trạng thái: `DRAFT; TBD_CONTRACT`
-- Kích hoạt: Quản trị viên thêm hoặc sửa tuyến ở màn hình Danh mục.
+- Kích hoạt: Người duy trì danh mục nghiệp vụ theo phân công cần được duyệt; hiện không role nào được quyền ghi (PENDING_APPROVAL).
 - Input: code, originCode, destinationCode, mode (road | waterway), distanceKm?, durationHours?, dataLabel, sourceName, sourceUrl?, sourceRetrievedAt?.
 - Kiểm tra/xử lý: originCode và destinationCode phải tồn tại; distanceKm ≥ 0; durationHours > 0; để trống (null) nếu chưa có nguồn đáng tin; cho phép nhiều tuyến giữa cùng một cặp điểm.
 - Output: Tuyến được lưu, liên kết hai điểm nút.
@@ -243,7 +262,7 @@ Các FR mô tả yêu cầu đích; phần [hiện trạng](#implementation-stat
 **FR-F1-05 — Quản lý biểu phí có hiệu lực**
 
 - Trạng thái: `DRAFT; TBD_CONTRACT`
-- Kích hoạt: Quản trị viên thêm hoặc sửa biểu phí.
+- Kích hoạt: Người duy trì danh mục nghiệp vụ theo phân công cần được duyệt; hiện không role nào được quyền ghi (PENDING_APPROVAL).
 - Input: code, name, mode, feeKind (linehaul | fixed_trip | variable | first_mile | last_mile | handling | other), basis (per_container | per_teu | per_trip), amountVnd, routeCode?, validFrom, validTo?, dataLabel, sourceName, sourceUrl?, sourceRetrievedAt?.
 - Kiểm tra/xử lý: amountVnd là số nguyên không âm, tối đa 18 chữ số, không dùng số thực; routeCode nếu có phải tồn tại; khoảng hiệu lực [validFrom, validTo) không chồng lấn với cùng code và cùng tuyến (quy tắc đang chờ Technical Lead xác nhận).
 - Output: Biểu phí được lưu theo phiên bản hiệu lực.
@@ -255,7 +274,7 @@ Các FR mô tả yêu cầu đích; phần [hiện trạng](#implementation-stat
 **FR-F1-06 — Quản lý chuyến sà lan**
 
 - Trạng thái: `DRAFT; PENDING_APPROVAL`
-- Kích hoạt: Quản trị viên (hoặc đại diện ICD/sà lan, nếu được phê duyệt) thêm hoặc sửa chuyến sà lan.
+- Kích hoạt: Người duy trì danh mục nghiệp vụ theo phân công cần được duyệt; hiện không role nào được quyền ghi (PENDING_APPROVAL).
 - Input: code, tuyến đường thủy, sức chở TEU, mùa, cờ thuê nguyên chuyến.
 - Kiểm tra/xử lý: Tuyến phải là đường thủy; sức chở là số nguyên ≥ 1; enum mùa hiện chưa thống nhất (DB: dry/wet/all_year; D4: DRY/FLOOD); ràng buộc 40ft ≤ ⌊Q/2⌋ đang chờ TV1 (D12).
 - Output: Chuyến sà lan được lưu và dùng cho kế hoạch.
@@ -267,7 +286,7 @@ Các FR mô tả yêu cầu đích; phần [hiện trạng](#implementation-stat
 **FR-F1-07 — Quản lý nhà xe và tham số hệ thống**
 
 - Trạng thái: `NOT_PROVIDED; TBD_CONTRACT`
-- Kích hoạt: Quản trị viên mở mục nhà xe/tham số ở màn hình Danh mục.
+- Kích hoạt: Người duy trì danh mục nghiệp vụ theo phân công cần được duyệt; hiện không role nào được quyền ghi (PENDING_APPROVAL).
 - Input: Chưa có: schema hiện không có bảng nhà xe; chỉ D4 nêu bảng cấu hình ranh giới mùa có source_id.
 - Kiểm tra/xử lý: Backlog F1 liệt kê «nhà xe, tham số» nhưng thiết kế CSDL chưa có thực thể tương ứng; TV4 không tự đặt trường.
 - Output: NOT_PROVIDED — chưa có thực thể và contract nên chưa xác định đầu ra; TV4 không tự đặt.
@@ -407,7 +426,7 @@ Các FR mô tả yêu cầu đích; phần [hiện trạng](#implementation-stat
 **FR-F3-01 — Tải lên phiếu EIR**
 
 - Trạng thái: `DRAFT; TBD_CONTRACT`
-- Kích hoạt: Điều phối viên chọn «Tải phiếu EIR» ở màn hình EIR.
+- Kích hoạt: Người giữ OCR_UPLOADER chọn tải phiếu tại workspace session khi capability và gate cho phép.
 - Input: Tệp PDF, JPEG hoặc PNG.
 - Kiểm tra/xử lý: Kiểm tra signature/type và kích thước; workflow NestJS nhận PDF/JPEG/PNG tối đa 10 MiB theo cấu hình TV5. Giới hạn PDF 10 trang/raster 25 MP thuộc OCR contract gốc, phải kiểm ở đúng lớp. Backend cấp định danh, không nhận đường dẫn tùy ý từ client; không đưa local token vào browser.
 - Output: Tệp được nhận và chuyển sang OCR; trạng thái xử lý hiển thị.
@@ -433,7 +452,7 @@ Các FR mô tả yêu cầu đích; phần [hiện trạng](#implementation-stat
 - Trạng thái: `DRAFT`
 - Kích hoạt: Bản ghi EIR pending sẵn sàng để xem.
 - Input: Bản ghi pending và tệp gốc.
-- Kiểm tra/xử lý: Preview file local trong upload session cạnh trường trích xuất, confidence và needs_review_fields. Raw bytes không được lưu lâu dài trong MVP; sau session không bảo đảm hiển thị lại bản gốc. Chưa có API browser-ready cho workflow local.
+- Kiểm tra/xử lý: Workspace session đã có trên browser. Preview tệp local khi còn trong phiên upload; raw bytes không lưu bền vững, không có session API download bản gốc. Sau reload reviewer cần đối chiếu bản gốc riêng; hiển thị rõ giới hạn.
 - Output: Màn hình đối chiếu cho người dùng.
 - Lỗi: Không có bản xem trước → vẫn hiển thị trường và cảnh báo.
 - Tiêu chí đạt: Trong upload session, xem được file và trường/điểm tin cậy; thiếu preview có cảnh báo. Không yêu cầu tải lại file gốc sau session khi không có storage thật.
@@ -512,23 +531,21 @@ Các FR mô tả yêu cầu đích; phần [hiện trạng](#implementation-stat
 - Nguồn: `docs/api/tv5-eir-workflow-api-v1.md`, `f3-mvp-contract-v1.md`, EirWorkflowService/EirLifecycleService; yêu cầu dedup gốc còn chờ xác nhận.
 - UC: UC-03
 
-#### Giới hạn F3 theo baseline MVP TV5
+#### Hiện trạng F3 session và baseline lịch sử
 
-Tham chiếu [F3 — OCR/EIR MVP Contract Baseline v1](f3-mvp-contract-v1.md), trạng thái `MVP_BASELINE_DECIDED_BY_TV5`. Đây là baseline triển khai do TV5 quyết định, **không** thay trạng thái DRAFT/TBD_CONTRACT/PENDING_APPROVAL của SRS và không phải phê duyệt TV4/team. Các FR phía trên giữ ID và nhu cầu nghiệp vụ; bảng dưới bổ sung baseline local MVP. Những khác biệt chưa được nhóm phê duyệt, gồm dedup, vẫn được ghi rõ thay vì tự đổi chính sách.
+Đường hiện hành là `/api/v1/eirs/session/documents`, được kiểm trực tiếp tại EirSessionController và các service/repository. [Baseline TV5 cũ](f3-mvp-contract-v1.md) chỉ giải thích luồng dev-token/legacy; các route đó vẫn đóng với verified actor. Không dùng giới hạn cũ để kết luận browser chưa có upload/review.
 
-| FR | Baseline MVP do TV5 quyết định | Tiêu chí chấp nhận bổ sung / giới hạn |
-|---|---|---|
-| FR-F3-01 | Một file upload gắn với một `PhieuEir.id`; chỉ dùng trong local demo cô lập/controlled testing. `POST /api/v1/eirs/extract` hiện disabled by default và dev token chỉ là isolation guard. | File hợp lệ được nhận theo giới hạn gốc; mutation không được public unauthenticated. Route extract riêng không tự persist; workflow local `/api/v1/eirs/workflow` đã nối upload–extract–persist. |
-| FR-F3-02 | NestJS dùng OCR baseline `0.3-proposed` đã tích hợp; mọi extraction record vẫn `pending`. Giữ `file_id`, pages, fields, lỗi, suggestions, review metadata và OCR provenance. | Dòng “contract v0.2 chưa được TV5 duyệt” ở FR gốc là lịch sử; `0.3-proposed` là lựa chọn baseline của TV5, không phải phê duyệt TV3. Xem OQ-12. |
-| FR-F3-03 | Frontend có thể preview file được chọn trong upload session hiện tại. Raw bytes không lưu lâu dài; không có public download; khi session kết thúc không đảm bảo re-display source document. `storageKey` chỉ có giá trị khi object storage thật được ghi. | Đạt trong MVP nếu preview được file local trong session; sau session không yêu cầu tải lại bản gốc. Không tạo storage path giả. Đây là giới hạn đã biết, không phải lỗi OCR. |
-| FR-F3-04 | Confirm ở cấp document. Backend revalidates mọi page record bắt buộc ngay trước confirm; chặn nếu có blocking error, bất kỳ record nào `can_confirm=false`, thiếu `event_time_confirmed` theo contract hoặc có ambiguity nhiều container. | Không có partial page confirmation. Candidate validation thành công không tự đổi trạng thái. Ambiguity multi-container chưa có tín hiệu chuyên biệt trong `0.3-proposed`; phải fail closed cho tới khi TV3 định nghĩa. |
-| FR-F3-05 | OCR suggestion luôn advisory. Người dùng chọn tường minh; suggestion mơ hồ cần rà tay. Original extracted value không bị ghi đè khi áp dụng candidate. | UAT xác nhận dữ liệu OCR gốc vẫn nguyên sau khi chọn/không chọn suggestion. Không tự động chọn một suggestion. |
-| FR-F3-06 | Lifecycle MVP dùng `pending -> confirmed` hoặc `pending -> rejected`; `confirmed`/`rejected` là terminal. Confirm chỉ sau validation hiện hành và mọi điều kiện ở D04. Reject cần `reason` không rỗng sau trim và có giới hạn độ dài hữu hạn; con số cụ thể chờ chốt trong API contract. | Không reopen hoặc transition ngược; transition stale/không hỗ trợ bị từ chối. Lưu original, candidate, validation, confirmed fields và review/audit riêng. Local MVP không tạo reviewer identity. Đã có confirm/reject trong workflow local có guard; chưa có API browser/production được phê duyệt. |
-| FR-F3-07 | Giữ BR-13: không log/trả biển số, tên khách hàng hoặc tên tài xế. Không lưu raw document bytes trong Backend DB. | Test dùng fixture synthetic; không đưa nội dung nhạy cảm vào response, log hoặc audit context. |
-| FR-F3-08 | Dùng error/timeout mapping của OCR adapters hiện hữu, không trả kết quả giả. Không tự retry extraction/validation. | Giới hạn timeout hiện tại là operational config của TV5, không phải nghiệm thu ≤5 giây trên dữ liệu thật; mọi UAT dưới đây vẫn NOT_RUN. |
-| FR-F3-09 | Một file identity là một `PhieuEir`; mỗi explicit upload giống byte vẫn có thể tạo document UUID riêng. SHA-256 không unique; không deduplicate âm thầm và không tuyên bố exactly-once. OCR attempts và review revisions tách biệt, audit append-only. | Yêu cầu dedup gốc được ghi PENDING_APPROVAL tại FR-F3-09; local MVP không có unique constraint SHA. `shipmentId` tùy chọn, do người dùng chọn, FK được kiểm tra; không auto-match/update shipment. |
+| FR | Hiện trạng và ranh giới |
+|---|---|
+| FR-F3-01…02 | OCR_UPLOADER upload PDF/JPEG/PNG synthetic; Backend gọi Python, chỉ persist pending sau extraction thành công; thiếu image engine trả lỗi, không tạo success giả |
+| FR-F3-03 | Preview local trong upload session; không có lưu/tải lại bản gốc bền vững trên session API |
+| FR-F3-04…05 | Kiểm ISO 6346 và trường bắt buộc; suggestion chỉ đề xuất, candidate tách OCR gốc |
+| FR-F3-06 | EIR_REVIEWER khác uploader validate/confirm/reject; confirm toàn document, không partial page; pending → confirmed/rejected terminal; không tự retry quyết định |
+| FR-F3-07…09 | Uploader/reviewer lấy từ session server; transaction recheck quyền, khóa document, kiểm attempt/hash/revision và ghi status+audit atomic. Không backfill legacy; hai upload tường minh cùng bytes vẫn có thể tạo hai UUID |
 
-Các quyết định này chỉ áp dụng cho MVP local/demo và controlled test. Production auth/authorization, raw storage/retention, review ownership và truy cập chứng từ tiếp tục cần phê duyệt riêng.
+`EIR_SESSION_WORKFLOW_ENABLED` mặc định false; cần auth, loopback HTTP, dev/test và PostgreSQL cô lập có tên `_test`; cấm DB được bảo vệ theo validator. Không hỗ trợ shipmentId binding ở session workflow. Role kép upload+review vẫn bị cấm tự duyệt. Phiên đăng nhập không nâng nhãn synthetic/PENDING thành dữ liệu vận hành.
+
+Nguồn: [session contract](../api/f14-eir-session-workflow-v1.md), [transaction/audit](../api/f14-eir-verified-audit-mvp-v1.md), [M5.1 validation](../api/f14-m51-validation.md). Kết quả kỹ thuật lịch sử không đổi UAT thành PASS; phê duyệt nghiệp vụ, OCR ảnh/scan và production vẫn riêng.
 
 ---
 
@@ -537,13 +554,13 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 **FR-F4-01 — Tính hòa vốn nhanh một lô**
 
 - Trạng thái: `DRAFT; PENDING_APPROVAL` — nguyên tắc không áp ngưỡng cứng đã được người dùng thống nhất; contract/mapping dữ liệu và UAT vẫn chờ xác nhận riêng.
-- Kích hoạt: Điều phối viên chọn một lô (hoặc nhập nhanh) và bấm «Tính hòa vốn».
+- Kích hoạt: PLANNER chọn scenario → một hoặc nhiều lô đủ điều kiện → chuyến được Backend kiểm tra → tính so sánh.
 - Input: Lô (điểm đi/đến, số 20ft/40ft, thời điểm), biểu phí và tuyến xe tải/sà lan hiệu lực. Theo contract f4.1 mỗi khoản phí là một cost item có `cost_code`, `scope` (ROAD/MULTIMODAL/COMMON), đơn vị và nhãn dữ liệu.
-- Kiểm tra/xử lý: NestJS chọn và kiểm tra dữ liệu trước khi gọi Python; so sánh chi phí cửa-đến-cửa của xe tải trực tiếp và xe tải–ICD–sà lan. Client nội bộ có timeout 10 giây, chỉ retry khi xác định chưa gửi byte yêu cầu; không retry timeout. Demo hiện dùng fixture cố định, chưa xử lý lô vận hành tùy chọn.
+- Kiểm tra/xử lý: NestJS đối chiếu DB/source, dựng ledger và gọi lõi Python f4.1. Nhánh chỉ nguồn hỗ trợ một lô; TLC hỗ trợ tập lô theo điều kiện profile và công khai giả định/độ nhạy. Thiếu phí/phạm vi thì chặn kết luận. Không tạo kế hoạch hoặc dùng n* để chặn F5.
 - Output: Tổng chi phí hai phương án, khuyến nghị và thông tin hòa vốn nếu xác định được; không trả một ngưỡng container mặc định cho mọi lô/chuyến.
 - Lỗi: Optimizer lỗi hoặc timeout → thông báo, cho phép thử lại, không hiển thị số giả.
 - Tiêu chí đạt: Với một lô mẫu, kết quả khớp tính tay trong phạm vi sai số đã thỏa thuận (3 lô theo UAT).
-- Nguồn: `breakeven.py`, `breakeven_api.py`, `apps/backend/src/integrations/breakeven-optimizer.client.ts`, `docs/optimizer-research-demo.md`; Python `POST /v1/breakeven` đã có. `/api/v1/hoa-von` vẫn là đề xuất, khác endpoint demo nghiên cứu.
+- Nguồn: F4ResearchWorkflow.tsx; research-total-cost.service.ts; research-planning.service.ts; breakeven.py/API f4.1. Xem mục 10 và phụ lục A.
 - UC: UC-04
 
 **FR-F4-02 — Công thức hòa vốn**
@@ -587,11 +604,11 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 - Trạng thái: `DRAFT`
 - Kích hoạt: Người dùng chờ kết quả hòa vốn.
 - Input: Yêu cầu hòa vốn đang chạy.
-- Kiểm tra/xử lý: Hiển thị trạng thái đang tính; chống bấm trùng trong lúc chạy (chưa có nguồn).
+- Kiểm tra/xử lý: Giao diện hiển thị đang tính, khóa submit khi pending và bỏ kết quả đã lỗi thời khi đổi lựa chọn. Retry là thao tác tường minh; không tự thay kết quả bằng Mock.
 - Output: Kết quả hoặc lỗi trong thời gian đã định.
 - Lỗi: Quá thời gian → báo timeout.
 - Tiêu chí đạt: Bấm liên tiếp chỉ tạo một yêu cầu; timeout có thông báo rõ.
-- Nguồn: chưa có nguồn; DEC D13
+- Nguồn: F4ResearchWorkflow.tsx; researchTotalCost.ts; client f4.1.
 - UC: UC-04
 
 ---
@@ -602,12 +619,12 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 
 - Trạng thái: `DRAFT; TBD_CONTRACT`
 - Kích hoạt: Điều phối viên chọn tuần/tập lô và bấm «Lập kế hoạch» ở màn hình Lập kế hoạch.
-- Input: Tập lô trong cửa sổ thời gian; chế độ mục tiêu (HTTP v1 chỉ hỗ trợ `cheapest`; HTTP v2 hỗ trợ `cheapest`, `balanced`, `green` trong phạm vi BASE nghiên cứu); risk_beta ∈ [0,1]; K (số chuyến thuê nguyên) tùy chọn; ε (giới hạn kgCO₂e) tùy chọn; random_seed tùy chọn.
-- Kiểm tra/xử lý: F5 giải trên toàn bộ tập lô–chuyến; không yêu cầu gọi F4 trước và không nhận n* như điều kiện mở chuyến. Mục tiêu gồm phí xe, phí đa phương thức, phí mở chuyến và phạt rủi ro kỳ vọng. HTTP v1 chỉ cheapest; v2 cheapest/balanced/green theo [mục tiêu hiện hành](#economic-model), dùng ε/Δ tường minh, không tự đặt chính sách. Kiểm lịch, cảng, cut-off, sức chở và prechecks trước giải. Demo chỉ trả kết quả BASE, không lưu; workflow tạo/lưu kế hoạch vận hành vẫn là yêu cầu chưa hoàn chỉnh.
+- Input: Luồng research nhận scenarioId, shipmentIds, mode, betaBps và idempotencyKey; balanced cần epsilonKgco2e, green cần deltaVnd; TLC thêm costModelId/costVariant rõ ràng. K/seed/hệ số lấy từ snapshot nguồn, không nhận tùy ý từ browser. BASE HTTP v1/v2 là adapter khác.
+- Kiểm tra/xử lý: PLANNER chọn lô thuộc scenario đã nhập; NestJS kiểm snapshot/UUID bindings, dựng subset và hash; Python tải lại nguồn, kiểm hash, giải MILP/validator. NestJS đối soát và lưu transaction kế hoạch/phân bổ/attempt. Ba mode giữ ε/Δ tường minh; không cần F4 hoặc n*. LEGACY mặc định, TLC thử nghiệm phải chọn rõ.
 - Output: Theo yêu cầu đích: kế hoạch có trạng thái và snapshot để theo dõi. Hiện demo trả trực tiếp kết quả giải BASE, không tạo bản ghi kế hoạch queued/running.
 - Lỗi: Thiếu lô, β ngoài [0,1], đầu vào thiếu dữ liệu (cước/lịch/π) → từ chối hoặc INSUFFICIENT_DATA, nêu mục thiếu.
 - Tiêu chí đạt: Đầu vào hợp lệ tạo kế hoạch có seed; β = 1,2 bị từ chối; HTTP v1 từ chối `balanced`/`green`; HTTP v2 yêu cầu ε cho `balanced`, Δ cho `green`; không tự đặt giá trị chính sách.
-- Nguồn: DB (ke_hoach), MILP, DEC D13, D14; route nội bộ F5 theo `docs/api/f5-http-integration-contract-v1.md`; route công khai tạo kế hoạch `POST /api/v1/plans` mới ở mức PROPOSED (`docs/api/planning-write-api-v1.md`), chưa triển khai
+- Nguồn: ResearchPlanningController/Service, research_planning.py, milp.py, multiobjective.py và validator.py; POST /research-planning/plans đã có; POST /plans tổng quát vẫn chưa có.
 - UC: UC-05
 
 **FR-F5-02 — Mỗi lô được gán đúng một lựa chọn (R1)**
@@ -675,10 +692,10 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 - Trạng thái: `TBD_CONTRACT; PENDING_APPROVAL`
 - Kích hoạt: Người dùng gửi kế hoạch.
 - Input: Yêu cầu F5.
-- Kiểm tra/xử lý: Phía Optimizer, `POST /internal/v1/f5/solve` chạy đồng bộ, mỗi lần một lượt giải (`F5_MAX_CONCURRENT_SOLVES` mặc định 1); quá tải trả 503 `OPTIMIZER_UNAVAILABLE` (có thể thử lại, `Retry-After: 1`); lỗi sau khi đã nhận trả 500 `SOLVER_INTERNAL_ERROR` (không tự thử lại); ngắt kết nối HTTP không dừng được lượt giải đang chạy. Phía Backend, `POST /api/v1/plans` trả 202 sau khi ghi bền vững mới ở mức PROPOSED (worker tắt mặc định, chưa có POST công khai); giao diện thăm dò trạng thái: queued, running, succeeded, feasible, infeasible, timed_out, failed (PlanStatus đã có trong DB). time_budget_s mặc định 45, tối đa 60; hạn HTTP = time_budget_s + 15 giây (contract `planning-optimizer-http.v1`). Quy tắc chuyển trạng thái, hủy, thử lại chưa được định nghĩa.
+- Kiểm tra/xử lý: Luồng research hiện chạy đồng bộ: solver budget 45 giây, Backend HTTP deadline 60 giây, browser 70 giây. Lưu snapshot và attempt trước dispatch, đối soát trước finalization. Replay cùng key/input đọc lại; khác fingerprint trả 409; lease hết hạn không tự redispatch. Worker/POST /plans bất đồng bộ tổng quát là phạm vi riêng, chưa mở.
 - Output: Người dùng thấy trạng thái tiến trình.
 - Lỗi: failed hoặc timed_out → hiển thị lỗi và cho phép tạo lần chạy mới.
-- Tiêu chí đạt: Trạng thái hiển thị khớp trạng thái kế hoạch; bấm trùng không tạo hai kế hoạch giống nhau (chưa có nguồn).
+- Tiêu chí đạt: Trạng thái khớp bản ghi đã lưu; replay cùng idempotency key/input không tạo thêm plan/assignment; không coi timeout là nghiệm hợp lệ.
 - Nguồn: DEC D13, PLAN, DB (plan_status)
 - UC: UC-05
 
@@ -723,7 +740,7 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 - Trạng thái: `DRAFT; PENDING_APPROVAL`
 - Kích hoạt: Kế hoạch dùng dữ liệu đầu vào có nhãn.
 - Input: dataLabel của đầu vào.
-- Kiểm tra/xử lý: Kế hoạch hiển thị nhãn dữ liệu đầu vào; kế hoạch dùng synthetic phải ghi rõ; dữ liệu nghiên cứu chưa được duyệt (research_approved = false, f5_ready = false) không được coi là đầu vào vận hành. Optimizer hiện chỉ giải kịch bản synthetic `TV1_BASE_CONTROL_APPROVED_20261124` (APPROVED_RESEARCH_ONLY); payload hoặc provenance khác bị từ chối (HTTP 422).
+- Kiểm tra/xử lý: Kế hoạch hiển thị nhãn dữ liệu đầu vào; kế hoạch dùng synthetic phải ghi rõ; dữ liệu nghiên cứu chưa được duyệt (research_approved = false, f5_ready = false) không được coi là đầu vào vận hành. Các adapter HTTP v1/v2 ghim BASE synthetic; research-planning adapter riêng nhận Hybrid theo registry/admission và vẫn trả synthetic/logistics_ready=false. Không dùng phạm vi BASE để phủ nhận Hybrid đã có.
 - Output: Nhãn hiển thị trên kế hoạch.
 - Lỗi: Đầu vào thiếu nhãn dữ liệu → bị từ chối ở bước nhập (FR-F1-08, FR-F2-08); kế hoạch dùng dữ liệu chưa được duyệt mà hiển thị là «dữ liệu thật» → lỗi hiển thị (test FAIL).
 - Tiêu chí đạt: Mọi kế hoạch demo hiển thị nhãn SYNTHETIC; không có kế hoạch nào nêu «dữ liệu thật» khi dữ liệu chưa được duyệt.
@@ -763,7 +780,7 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 - Trạng thái: `DRAFT`
 - Kích hoạt: Người dùng mở tab bản đồ.
 - Input: Điểm nút, tuyến, phân bổ.
-- Kiểm tra/xử lý: Vẽ điểm nút và tuyến xe tải/sà lan của kế hoạch; hiển thị trạng thái xác minh tuyến và cảnh báo.
+- Kiểm tra/xử lý: Dựng hành trình ROAD hoặc feeder → ICD → sà lan → cảng. Chặng có hình học trong roadRouteGeometries.v1.json dùng OSM; thiếu hình học dùng schematic và nhãn minh họa. Tên enum osm_verified chỉ nói nguồn hình học, không xác nhận quyền xe container hoặc logistics_ready.
 - Output: Bản đồ có chú giải trạng thái.
 - Lỗi: Thiếu tọa độ → ẩn điểm và nêu lý do.
 - Tiêu chí đạt: Mọi tuyến chưa VERIFIED có nhãn cảnh báo trên bản đồ.
@@ -775,7 +792,7 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 - Trạng thái: `DRAFT`
 - Kích hoạt: Người dùng mở tab Gantt.
 - Input: Chuyến, lô được ghép.
-- Kiểm tra/xử lý: Hiển thị chuyến theo thời gian và lượng TEU/sức chở.
+- Kiểm tra/xử lý: Gantt chỉ theo dữ liệu lịch được hỗ trợ. Với snapshot research-planning.v1, giao diện thông báo lịch giả định và không hiển thị Gantt như lịch chạy thật. Không suy duration từ khoảng cách hoặc tự tạo giờ đến xe tải.
 - Output: Biểu đồ Gantt.
 - Lỗi: Thiếu dữ liệu thời gian → báo không đủ dữ liệu.
 - Tiêu chí đạt: Số lô và TEU trên mỗi thanh khớp bảng phân bổ.
@@ -824,26 +841,26 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 
 **FR-F7-01 — So sánh với «toàn bộ đi xe tải»**
 
-- Trạng thái: `DRAFT; TBD_CONTRACT; NEEDS_CONFIRMATION` — yêu cầu baseline còn giữ; mã F7 được dẫn ở nhánh lịch sử không có trong main hiện tại.
+- Trạng thái: `IMPLEMENTED_RESEARCH; PENDING_APPROVAL` — có ALL_ROAD ở TLC và evidence offline; chưa có baseline API tổng quát cho mọi plan.
 - Kích hoạt: Người dùng mở màn hình So sánh & xanh của một kế hoạch.
 - Input: Kế hoạch tối ưu và bộ đầu vào của nó.
-- Kiểm tra/xử lý: Yêu cầu: dựng ALL_ROAD (mọi lô đi xe tải) trên cùng snapshot F5, cùng cách tính chi phí/phát thải và validator. Khi vi phạm khóa lô hoặc giới hạn phát thải, baseline phải mang trạng thái không khả thi. Chưa có endpoint F7 trong PlansController; giao diện API mode từ chối so sánh thay vì tự tạo số liệu.
-- Output: Bảng so sánh chi phí kỳ vọng và các chỉ tiêu có thể truy vết, kèm trạng thái khả thi. Chỉ hiển thị thời gian/CO₂e khi có nguồn và mapping; chưa có luồng F7 Backend hoàn chỉnh để nghiệm thu.
-- Lỗi: Baseline không dựng được hoặc không qua validator → NO_FEASIBLE_PLAN kèm lý do (NO_FEASIBLE_OPTION / VALIDATOR_REJECTED), không hiển thị chi phí.
+- Kiểm tra/xử lý: TLC dùng GET /research-planning/plans/:id/cost-comparison để đối chiếu MILP với ALL_ROAD cùng tập lô, input hash và phạm vi phí. Backend kiểm provenance và tính khả thi. ALL_ROAD vi phạm R7 được giữ làm tham chiếu có cảnh báo, không được gọi là phương án thay thế khả thi.
+- Output: Chi phí, CO₂e và chênh lệch VND/% theo các chỉ tiêu thực có; kèm trạng thái feasibility, nguồn và giả định.
+- Lỗi: Thiếu ledger/đầu vào hoặc hash không khớp thì không dựng số thay thế. Baseline có số nhưng vi phạm R7 được gắn cảnh báo; không giấu chi phí chỉ vì tham chiếu không khả thi.
 - Tiêu chí đạt: Hai phương án dùng cùng đầu vào; bảng so sánh nêu nguồn và nhãn dữ liệu.
-- Nguồn: README (F7), UAT, `f7_baselines.py`; endpoint so-sanh chỉ dự kiến (ARCH)
+- Nguồn: research-cost-alignment.ts; research-planning.service.ts costComparison; research_cost_alignment.py; ExperimentalCostComparison.tsx.
 - UC: UC-06
 
 **FR-F7-02 — So sánh với các phương án cơ sở (baseline) khác**
 
-- Trạng thái: `DRAFT; PENDING_APPROVAL; NEEDS_CONFIRMATION` — cần TV1 xác nhận baseline và đưa mã/contract phù hợp vào main.
+- Trạng thái: `PENDING_APPROVAL; PARTIAL_OFFLINE` — evidence có baseline theo gói; không có heuristic runtime tổng quát đã xác minh.
 - Kích hoạt: Người dùng chọn so sánh với baseline.
 - Input: Cùng `F5Input` của kế hoạch tối ưu.
 - Kiểm tra/xử lý: Đặc tả lịch sử nêu ALL_MULTIMODAL (ưu tiên toàn bộ sà lan, giữ khóa R6, không tự chuyển xe tải) và GREEDY (chọn phương án khả thi theo chi phí biên, có lựa chọn xe tải). Giữ hai định nghĩa để truy vết, chưa coi là implementation hiện tại. Mọi baseline phải qua R1–R7; heuristic dựng thất bại không chứng minh toàn bộ bài toán vô nghiệm. Tên «luật kinh nghiệm» ứng với baseline nào còn chờ TV1 (OQ-07).
 - Output: Chi phí kỳ vọng, tỷ lệ TEU đi sà lan, số chuyến mở, hiệu suất chuyến và mức tiết kiệm của kế hoạch tối ưu so với từng baseline (chỉ khi cả hai đều qua validator).
 - Lỗi: Baseline không qua validator hoặc không dựng được → trạng thái NO_FEASIBLE_PLAN kèm lý do (NO_FEASIBLE_OPTION / VALIDATOR_REJECTED), không hiển thị chi phí.
 - Tiêu chí đạt: Sau khi có implementation/contract được thống nhất: đối chiếu baseline trên cùng input với phép tính độc lập; baseline không hợp lệ không có chỉ số tiết kiệm. Không lấy fixture giao diện làm kết quả chạy thuật toán.
-- Nguồn: README F7; tham chiếu nhánh lịch sử `feature/optimizer-f4` (`3bc0192`, `f4289c8`), chưa tái xác minh mã ở nhánh đó trong lượt này; `apps/frontend/src/services/apiDataService.ts` xác nhận API F7 chưa tích hợp.
+- Nguồn: Evidence Hybrid/BASE được ghim và bộ đọc Frontend; apiDataService chỉ phản ánh API baseline tổng quát, không phủ nhận endpoint TLC riêng. TV1/TV4 cần chốt tên và phạm vi luật kinh nghiệm.
 - UC: UC-06
 
 **FR-F7-03 — Cùng điều kiện so sánh**
@@ -875,7 +892,7 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 - Trạng thái: `DRAFT`
 - Kích hoạt: Kế hoạch infeasible hoặc thiếu dữ liệu.
 - Input: Trạng thái kế hoạch.
-- Kiểm tra/xử lý: Không hiển thị so sánh; nêu lý do.
+- Kiểm tra/xử lý: Nếu kế hoạch tối ưu không có nghiệm hoặc thiếu dữ liệu so sánh thì không trình bày mức tiết kiệm. Nếu chỉ ALL_ROAD vi phạm R7, vẫn có thể hiển thị tham chiếu và chênh lệch kèm cảnh báo; không khuyến nghị vận hành từ tham chiếu đó.
 - Output: Thông báo thay cho bảng so sánh.
 - Lỗi: Kế hoạch infeasible hoặc thiếu dữ liệu → không hiển thị bảng so sánh, nêu lý do (INSUFFICIENT_DATA nếu thiếu dữ liệu).
 - Tiêu chí đạt: Kế hoạch infeasible không hiển thị số so sánh.
@@ -1103,11 +1120,11 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 - Trạng thái: `TBD_CONTRACT`
 - Kích hoạt: Người dùng bấm «Xuất Excel».
 - Input: Kế hoạch.
-- Kiểm tra/xử lý: Nội dung và định dạng file chưa chốt; hiện Excel export chưa có (XLS nêu rõ).
+- Kiểm tra/xử lý: Frontend đã có planReportXlsx.ts và dialog xuất Excel theo kết quả đang xem. Giữ scope, nguồn, nhãn synthetic và các chỉ tiêu có dữ liệu; không suy XLS import contract là bằng chứng export chưa có. Nội dung cuối để nghiệm thu vẫn cần TV4 xác nhận.
 - Output: File .xlsx.
 - Lỗi: Lỗi tạo file → báo lỗi.
 - Tiêu chí đạt: File mở được và số liệu khớp màn hình.
-- Nguồn: README (F13), XLS
+- Nguồn: planReportXlsx.ts, planReport.ts, PlanReportDialog và ResultsPage; UAT TC021.
 - UC: UC-11
 
 **FR-F13-02 — Xuất báo cáo PDF**
@@ -1115,11 +1132,11 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 - Trạng thái: `TBD_CONTRACT`
 - Kích hoạt: Người dùng bấm «Xuất PDF».
 - Input: Kế hoạch hoặc báo cáo.
-- Kiểm tra/xử lý: Nội dung và định dạng chưa chốt.
+- Kiểm tra/xử lý: Frontend dựng bản in A4 qua PlanReportPrint/openPlanReportPrint, người dùng lưu PDF bằng chức năng in của browser. Không mô tả đây là dịch vụ PDF Backend; giữ nhãn nghiên cứu và chỉ tiêu có dữ liệu.
 - Output: File PDF.
 - Lỗi: Lỗi tạo file → báo lỗi.
 - Tiêu chí đạt: File mở được và số liệu khớp màn hình.
-- Nguồn: README (F13)
+- Nguồn: PlanReportPrint.tsx, openPlanReportPrint.ts, ResultsPage; UAT TC021.
 - UC: UC-11
 
 **FR-F13-03 — Nhãn dữ liệu và thời điểm trên file xuất**
@@ -1131,24 +1148,49 @@ Các quyết định này chỉ áp dụng cho MVP local/demo và controlled tes
 - Output: File có phần thông tin nguồn.
 - Lỗi: File xuất từ kế hoạch synthetic thiếu nhãn synthetic hoặc thời điểm tạo → coi là lỗi (test FAIL).
 - Tiêu chí đạt: File từ kế hoạch synthetic hiển thị nhãn synthetic.
-- Nguồn: chưa có nguồn
+- Nguồn: planReport.ts/planReportXlsx.ts và report views; đối chiếu nội dung khi chạy TC021.
 - UC: UC-11
 
 ---
 
-### 6.14 F14 — Phân quyền (Có thể có (Optional))
+<a id="rbac"></a>
+
+### 6.14 F14 — Phiên đăng nhập và phân quyền
 
 **FR-F14-01 — Phân quyền người dùng**
 
-- Trạng thái: `PENDING_APPROVAL`
-- Kích hoạt: Chỉ khi nhóm quyết định đưa vào MVP.
-- Input: Chưa có.
-- Kiểm tra/xử lý: Ma trận vai trò (điều phối viên, ICD/sà lan, quản trị, cán bộ what-if) chưa được duyệt; mức «Có thể có».
-- Output: PENDING_APPROVAL — chưa xác định; F14 chưa vào MVP.
-- Lỗi: PENDING_APPROVAL — chưa xác định.
-- Tiêu chí đạt: Không kiểm thử trong MVP trừ khi được duyệt.
-- Nguồn: README (F14)
-- UC: — F14 Optional, chưa được duyệt vào MVP; đề xuất «Quản lý tk & phân quyền» trên sơ đồ cũ không được vẽ trên sơ đồ mới vì chưa xác nhận vào MVP, chưa đánh mã UC
+- Trạng thái: `IMPLEMENTED_MVP` ở code; D1–D9 `IMPLEMENTER_DECIDED`; phê duyệt nghiệp vụ `PENDING_APPROVAL`, không phải `OWNER_APPROVED`.
+- Mục tiêu: Xác định người đang thao tác, tách lập kế hoạch, upload EIR, duyệt EIR và quản lý phiên.
+- Kích hoạt/Input: Đăng nhập bằng username/password do operator cấp; role và permission lấy từ PostgreSQL/server, không nhận từ body hoặc trạng thái Frontend.
+- Kiểm tra/xử lý: Phiên opaque server-side, cookie HttpOnly, Origin chính xác và CSRF cho mutation; kiểm active/authVersion/quyền. Idle 30 phút, absolute 8 giờ theo auth.security.ts. Logout, revoke hoặc thay đổi hiệu lực user làm request tiếp theo mất quyền. Không hứa hủy một tác vụ đã được authorize và đang chạy.
+- Output: Current user, roles, permissions, thời hạn phiên và controls theo capability ∩ permission; Backend vẫn kiểm quyền độc lập. Demo UI không phải danh tính đã xác thực.
+- Lỗi: 401 thiếu/sai/hết hạn/thu hồi phiên; 403 thiếu quyền, sai Origin/CSRF hoặc tự review; gate tắt giữ lỗi boundary 403/404 hiện có. Không replay mutation khi chưa rõ kết quả.
+- Tiêu chí đạt: TC022 và TC038–TC052; kiểm cả UI và HTTP/DB, không có ghi dữ liệu ngoài quyền; UAT hiện `NOT_RUN`.
+- Nguồn: [auth.permissions.ts](../../apps/backend/src/auth/auth.permissions.ts), AuthController/Service, BusinessAuthorizationGuard, EirSessionController; [quyết định D1–D9](../decisions/f14-mvp-implementer-decisions-v1.md).
+- UC: UC-F14-01. Giữ UC-01…UC-11; không dùng lại UC-12 lịch sử.
+
+#### Ma trận permission hiện tại — f14-mvp-rbac.v1
+
+| Quyền server | ADMIN | PLANNER | OCR_UPLOADER | EIR_REVIEWER | VIEWER |
+|---|---|---|---|---|---|
+| Xem phiên của mình / đăng xuất | Có | Có | Có | Có | Có |
+| catalog:read, shipment:read, plan:read, research:read, report:read | Có | Có | Không | Không | Có |
+| eir:read | Có | Không | Có | Có | Không |
+| research:calculate — F4/TLC, demo solver | Không | Có | Không | Không | Không |
+| research:plan:create — F5 có lưu | Không | Có | Không | Không | Không |
+| eir:upload | Không | Không | Có | Không | Không |
+| eir:validate | Không | Không | Có | Có | Không |
+| eir:review — confirm/reject | Không | Không | Không | Có | Không |
+| auth:sessions:revoke — thu hồi phiên theo user ID | Có | Không | Không | Không | Không |
+| catalog:write, shipment:write, shipment:import | Không cấp | Không cấp | Không cấp | Không cấp | Không cấp |
+
+Roles được hợp quyền khi server gán nhiều role, không có wildcard ADMIN. ADMIN không được sửa user/role hoặc ghi nghiệp vụ chỉ vì có quyền revoke. OCR_UPLOADER có permission validate ở API; UI review có thể giới hạn controls thêm theo workflow. EIR_REVIEWER chỉ duyệt hồ sơ được resource policy cho phép và không phải hồ sơ mình upload.
+
+**Ranh giới đọc:** nhóm permission READ là registry và căn cứ UI, không chứng minh mọi GET đã được bảo vệ. BusinessAuthorizationGuard bỏ qua GET/HEAD/OPTIONS; các GET danh mục/lô/kế hoạch hiện giữ đường đọc cũ, scenario read có gate loopback riêng. EIR session GET kiểm `eir:read` thật. Chưa có bảo vệ đọc thống nhất cho toàn bộ API; không tuyên bố các role thiếu READ chắc chắn bị HTTP GET 403 ở mọi module. Excel dry-run là validation không ghi, không suy ra quyền import.
+
+Quyền chỉ có tác dụng khi feature gate và điều kiện môi trường cùng cho phép; đăng nhập không tự mở catalog writes, research solver hay OCR engine. F14 mặc định tắt. Thực thể AuthUser/AuthSession/AuthEvent/AuthLoginThrottle đã có trong Prisma; chưa có CRUD quản trị user/role qua UI/API.
+
+Mapping người duy trì danh mục/lô, cán bộ quản lý/what-if và đại diện ICD/sà lan còn `PENDING_APPROVAL` (TV4 phối hợp TV5 và nhóm). D1–D9 đã có quyết định implementer ngày 15/12; record chưa có owner approval toàn nhóm. Không lẫn bộ D1–D9 F14 với các D5/D6/D12/D14 tối ưu lịch sử.
 
 ---
 
@@ -1211,21 +1253,21 @@ Giữ nguyên các mục tiêu nghiệm thu; số đo nghiên cứu hoặc test 
 
 ## 8. Use Case
 
-F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoài phạm vi không có UC riêng. Không tự tạo UC-12. Các luồng dưới đây là hành vi đích, không tuyên bố API tạo kế hoạch hoặc workflow browser đã hoàn chỉnh.
+F6/F7 cùng UC-06; giữ UC-01…UC-11. Bổ sung UC-F14-01 cho session/RBAC, không tái dùng UC-12. F10 còn thiếu UC được chốt; F15 ngoài phạm vi. Mỗi UC phân biệt hành vi đích với quyền và giới hạn hiện tại dưới đây.
 
 | UC | Tên | F | Mức | Actor |
 |---|---|---|---|---|
-| UC-01 | Quản lý danh mục | F1 | P0 – Bắt buộc | Điều phối viên forwarder; Quản trị viên (Admin) |
-| UC-02 | Nhập lô hàng tuần | F2 | P0 – Bắt buộc | Điều phối viên forwarder |
-| UC-03 | Số hóa và xác nhận EIR | F3 | P0 – Bắt buộc | Điều phối viên forwarder |
-| UC-04 | Tính hòa vốn xe tải – sà lan | F4 | P0 – Bắt buộc | Điều phối viên forwarder |
-| UC-05 | Lập kế hoạch phân bổ tuần | F5 | P0 – Bắt buộc | Điều phối viên forwarder |
-| UC-06 | Xem kết quả phân bổ và so sánh phương án | F6, F7 | P0 – Bắt buộc | Điều phối viên forwarder; Cán bộ quản lý (Management Staff) |
-| UC-07 | Khóa lô và chạy lại kế hoạch | F8 | P1 – Nên có | Điều phối viên forwarder |
-| UC-08 | Phân bổ chi phí sà lan theo TEU | F9 | P1 – Nên có | Điều phối viên forwarder |
-| UC-09 | Phân tích kịch bản what-if | F12 | P1 – Nên có | Điều phối viên forwarder; Cán bộ quản lý (Management Staff) |
-| UC-10 | Xem dashboard CO₂e | F11 | P1 – Nên có | Điều phối viên forwarder; Cán bộ quản lý (Management Staff) |
-| UC-11 | Xuất kế hoạch/báo cáo | F13 | P1 – Nên có | Điều phối viên forwarder; Cán bộ quản lý (Management Staff) |
+| UC-01 | Quản lý danh mục | F1 | P0 – Bắt buộc | Actor: người dùng danh mục; ADMIN/PLANNER/VIEWER đọc theo registry; mọi thao tác ghi PENDING_APPROVAL, chưa role nào được cấp |
+| UC-02 | Nhập lô hàng tuần | F2 | P0 – Bắt buộc | Actor: điều phối viên; ADMIN/PLANNER/VIEWER đọc theo registry; form/import ghi chưa được cấp cho role nào; dry-run không ghi |
+| UC-03 | Số hóa và xác nhận EIR | F3 | P0 – Bắt buộc | Actor: người số hóa EIR (OCR_UPLOADER), người duyệt EIR (EIR_REVIEWER); ADMIN chỉ đọc; không tự review |
+| UC-04 | Tính hòa vốn xe tải – sà lan | F4 | P0 – Bắt buộc | Actor: điều phối lập kế hoạch; PLANNER tính F4/TLC khi gate bật |
+| UC-05 | Lập kế hoạch phân bổ tuần | F5 | P0 – Bắt buộc | Actor: điều phối lập kế hoạch; PLANNER tạo research plan khi gate bật |
+| UC-06 | Xem kết quả phân bổ và so sánh phương án | F6, F7 | P0 – Bắt buộc | Actor: người xem kết quả; ADMIN/PLANNER/VIEWER theo registry, GET cũ còn giới hạn bảo vệ nêu tại mục 6.14 |
+| UC-07 | Khóa lô và chạy lại kế hoạch | F8 | P1 – Nên có | Actor: điều phối viên dự kiến; chưa có API khóa/chạy lại, chưa role nào được cấp quyền thao tác F8 |
+| UC-08 | Phân bổ chi phí sà lan theo TEU | F9 | P1 – Nên có | Actor: người phân tích chi phí; ADMIN/PLANNER/VIEWER đọc kết quả có dữ liệu; chưa có quyền ghi/chính sách chia charter được duyệt |
+| UC-09 | Phân tích kịch bản what-if | F12 | P1 – Nên có | Actor: cán bộ quản lý/điều phối; mapping role PENDING_APPROVAL; chỉ đối chiếu offline, chưa quyền chạy/lưu What-if mới |
+| UC-10 | Xem dashboard CO₂e | F11 | P1 – Nên có | Actor: người xem chỉ số; ADMIN/PLANNER/VIEWER theo registry; quyền cán bộ quản lý cần nhóm gán rõ |
+| UC-11 | Xuất kế hoạch/báo cáo | F13 | P1 – Nên có | Actor: người xuất kết quả; ADMIN/PLANNER/VIEWER có report:read; xuất client từ dữ liệu đã đọc, không phải API export có guard riêng |
 
 ### UC-01 — Quản lý danh mục
 
@@ -1234,13 +1276,15 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 | ID | UC-01 |
 | Tên | Quản lý danh mục |
 | Chức năng (F) / mức | F1 / P0 – Bắt buộc |
-| Actor | Điều phối viên forwarder; Quản trị viên (Admin) |
+| Actor | người dùng danh mục; ADMIN/PLANNER/VIEWER đọc theo registry; mọi thao tác ghi PENDING_APPROVAL, chưa role nào được cấp |
 | Mục tiêu | Duy trì điểm nút, tuyến, biểu phí, chuyến sà lan có nguồn và hiệu lực. |
 | Điều kiện trước | Người dùng đã vào được màn hình Danh mục. |
 | Trigger | Chọn Thêm / Sửa / Ngừng hoạt động một bản ghi danh mục. |
 | Điều kiện sau | Bản ghi được lưu với nhãn dữ liệu và nguồn; bản ghi ngừng hoạt động không còn xuất hiện làm lựa chọn mới. |
 | FR liên quan | FR-F1-01, FR-F1-02, FR-F1-03, FR-F1-04, FR-F1-05, FR-F1-06, FR-F1-07, FR-F1-08 |
 | BR liên quan | BR-01, BR-03, BR-10 |
+
+**Giới hạn hiện tại:** Các bước ghi/chạy mới bên dưới là yêu cầu đích; chưa có quyền/API để nghiệm thu như thao tác đã mở.
 
 **Luồng chính**
 
@@ -1270,13 +1314,15 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 | ID | UC-02 |
 | Tên | Nhập lô hàng tuần |
 | Chức năng (F) / mức | F2 / P0 – Bắt buộc |
-| Actor | Điều phối viên forwarder |
+| Actor | điều phối viên; ADMIN/PLANNER/VIEWER đọc theo registry; form/import ghi chưa được cấp cho role nào; dry-run không ghi |
 | Mục tiêu | Nhập lô xuất khẩu của tuần để đưa vào kế hoạch: từng lô bằng form, hoặc hàng loạt địa điểm, tuyến, biểu phí, lô hàng từ mẫu .xlsx. |
 | Điều kiện trước | Đã có điểm nút đang hoạt động (UC-01); với Excel: có mẫu Excel hiện hành. |
 | Trigger | Chọn Thêm lô ở màn hình Lô hàng; hoặc chọn tệp .xlsx và bấm Kiểm tra / Nhập. |
 | Điều kiện sau | Form: lô được lưu với TEU tính ra, nhãn dữ liệu và nguồn. Excel: tất cả bản ghi được tạo hoặc không bản ghi nào; tệp không được lưu lâu dài. |
 | FR liên quan | FR-F2-01, FR-F2-02, FR-F2-03, FR-F2-04, FR-F2-05, FR-F2-06, FR-F2-07, FR-F2-08, FR-F2-09 |
 | BR liên quan | BR-01, BR-02, BR-03, BR-14 |
+
+**Giới hạn hiện tại:** Các bước ghi/chạy mới bên dưới là yêu cầu đích; chưa có quyền/API để nghiệm thu như thao tác đã mở.
 
 **Luồng chính** (nhập một lô bằng form)
 
@@ -1315,7 +1361,7 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 | ID | UC-03 |
 | Tên | Số hóa và xác nhận EIR |
 | Chức năng (F) / mức | F3 / P0 – Bắt buộc |
-| Actor | Điều phối viên forwarder |
+| Actor | người số hóa EIR (OCR_UPLOADER), người duyệt EIR (EIR_REVIEWER); ADMIN chỉ đọc; không tự review |
 | Mục tiêu | Số hóa phiếu EIR thành các trường đề xuất, và đảm bảo chỉ dữ liệu EIR đã được người dùng xác nhận mới được dùng tiếp. |
 | Điều kiện trước | Có tệp PDF/JPEG/PNG của phiếu EIR. |
 | Trigger | Chọn Tải phiếu EIR ở màn hình Số hóa EIR; sau đó rà bản ghi và sửa hoặc bấm Xác nhận / Từ chối. |
@@ -1325,14 +1371,14 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 
 **Luồng chính**
 
-1. Người dùng chọn tệp và tải lên.
+1. OCR_UPLOADER có phiên hợp lệ chọn tệp synthetic và tải lên khi session gate bật.
 2. Hệ thống kiểm tra loại, kích thước, số trang.
 3. Hệ thống gọi dịch vụ OCR nội bộ và nhận bản ghi pending kèm điểm tin cậy và lỗi kiểm tra.
-4. Hệ thống hiển thị tệp gốc song song với trường trích xuất.
-5. Người dùng xem các trường, điểm tin cậy, cảnh báo.
+4. Hệ thống hiển thị trường và preview local nếu còn; reviewer đối chiếu bản gốc riêng khi không có durable preview.
+5. EIR_REVIEWER khác uploader mở hồ sơ pending, xem trường, điểm tin cậy và cảnh báo.
 6. Người dùng sửa trường nếu cần.
 7. Hệ thống kiểm tra lại ISO 6346 và các trường.
-8. Người dùng bấm Xác nhận.
+8. EIR_REVIEWER bấm Xác nhận với snapshot hiện hành; Backend recheck danh tính, quyền và self-review.
 9. Hệ thống lưu bản ghi confirmed, giữ cả giá trị trích xuất và giá trị đã xác nhận.
 
 **Luồng thay thế**
@@ -1363,7 +1409,7 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 | ID | UC-04 |
 | Tên | Tính hòa vốn xe tải – sà lan |
 | Chức năng (F) / mức | F4 / P0 – Bắt buộc |
-| Actor | Điều phối viên forwarder |
+| Actor | điều phối lập kế hoạch; PLANNER tính F4/TLC khi gate bật |
 | Mục tiêu | Biết nhanh một lô nên đi xe thẳng hay sà lan và điểm hòa vốn. |
 | Điều kiện trước | Có lô và biểu phí/tuyến hiệu lực. |
 | Trigger | Chọn lô và bấm Tính hòa vốn. |
@@ -1399,7 +1445,7 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 | ID | UC-05 |
 | Tên | Lập kế hoạch phân bổ tuần |
 | Chức năng (F) / mức | F5 / P0 – Bắt buộc |
-| Actor | Điều phối viên forwarder |
+| Actor | điều phối lập kế hoạch; PLANNER tạo research plan khi gate bật |
 | Mục tiêu | Phân bổ các lô của tuần giữa xe tải và chuyến sà lan theo mục tiêu và mức rủi ro. |
 | Điều kiện trước | Có lô tuần và dữ liệu tuyến, phí, chuyến đủ căn cứ; không bắt buộc OCR hoặc F4 trước khi lập kế hoạch. |
 | Trigger | Chọn tuần và bấm Lập kế hoạch. |
@@ -1409,7 +1455,7 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 
 **Luồng chính**
 
-1. Người dùng chọn tập lô, chế độ mục tiêu (HTTP v1 chỉ hỗ trợ `cheapest`; HTTP v2 hỗ trợ `cheapest`, `balanced`, `green` trong phạm vi BASE nghiên cứu), β, và (tùy chọn) K, ε, seed.
+1. PLANNER chọn scenario đã nhập và tập lô của scenario; chọn cheapest/balanced/green, β; balanced cần ε, green cần Δ. Chọn LEGACY hoặc TLC thử nghiệm; seed và hệ số lấy từ gói nguồn, không gửi tùy ý.
 2. Hệ thống kiểm đầu vào và gửi optimizer; không dùng n* làm điều kiện ghép lô hoặc mở chuyến.
 3. Hệ thống hiển thị trạng thái tác vụ.
 4. Optimizer giải MILP trên toàn bộ tuần; validator kiểm R1–R7 theo mode/cap đã yêu cầu; không bỏ lô bằng slack.
@@ -1418,7 +1464,7 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 **Luồng thay thế**
 
 - A1. K hoặc ε để trống: không ràng buộc (PENDING_APPROVAL, D6).
-- A2. Người dùng không gửi seed: hệ thống sinh và lưu seed.
+- A2. Research workflow dùng seed/snapshot đã ghim trong gói; không tự sinh lại nguồn theo browser.
 
 **Luồng ngoại lệ**
 
@@ -1428,7 +1474,7 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 - E4. Validator phát hiện vi phạm: không hiển thị như kết quả hợp lệ.
 - E5. Tuyến chưa VERIFIED: cảnh báo trong kế hoạch.
 - E6. Bấm trùng lúc đang chạy: chỉ tạo một tác vụ (chưa có nguồn).
-- E7. Hợp đồng HTTP nội bộ F5 v1 đã được TV5 chấp nhận, có bằng chứng tích hợp BASE, còn chờ nghiệm thu vận hành (OQ-11); route công khai tạo kế hoạch mới ở mức PROPOSED; quy tắc chuyển trạng thái, hủy, thử lại chưa định nghĩa (OQ-18): TBD_CONTRACT.
+- E7. POST /research-planning/plans đã lưu thật; POST /plans tổng quát chưa có. Lỗi/lease hết hạn không tự redispatch; chạy mới dùng key mới, khác input cùng key trả 409.
 - E8. β ngoài [0,1] hoặc K/ε âm: từ chối, báo đúng trường (FR-F5-01, FR-F5-06).
 
 
@@ -1439,22 +1485,22 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 | ID | UC-06 |
 | Tên | Xem kết quả phân bổ và so sánh phương án |
 | Chức năng (F) / mức | F6, F7 / P0 – Bắt buộc |
-| Actor | Điều phối viên forwarder; Cán bộ quản lý (Management Staff) |
+| Actor | người xem kết quả; ADMIN/PLANNER/VIEWER theo registry, GET cũ còn giới hạn bảo vệ nêu tại mục 6.14 |
 | Mục tiêu | Hiểu kế hoạch (lô nào đi đâu, rủi ro, cảnh báo) và so sánh kế hoạch tối ưu với toàn bộ đi xe tải và luật kinh nghiệm. |
 | Điều kiện trước | Có kế hoạch đã chạy (UC-05); để so sánh: kế hoạch khả thi. |
 | Trigger | Mở màn hình Kết quả và chọn một kế hoạch; hoặc mở màn hình So sánh & xanh. |
-| Điều kiện sau | Người dùng nắm kết quả và có bảng so sánh cùng điều kiện; có thể khóa lô (UC-07) hoặc xuất báo cáo (UC-11). Việc xem không thay đổi kế hoạch. |
+| Điều kiện sau | Xem kết quả/so sánh có dữ liệu và xuất qua UC-11; UC-07 khóa lô vẫn là yêu cầu đích chưa có API. Việc xem không thay đổi kế hoạch. |
 | FR liên quan | FR-F6-01, FR-F6-02, FR-F6-03, FR-F6-04, FR-F6-05, FR-F6-06, FR-F6-07, FR-F7-01, FR-F7-02, FR-F7-03, FR-F7-04, FR-F7-05 |
 | BR liên quan | BR-01, BR-06, BR-08, BR-10, BR-12, BR-15 |
 
 **Luồng chính**
 
 1. Người dùng chọn kế hoạch từ danh sách.
-2. Hệ thống hiển thị bảng phân bổ, bản đồ tuyến, Gantt sà lan.
+2. Hệ thống hiển thị bảng phân bổ và bản đồ với nhãn OSM/minh họa; chỉ hiện Gantt khi nguồn lịch được hỗ trợ, research-planning.v1 không dùng làm lịch vận hành.
 3. Hệ thống hiển thị xác suất lỡ tàu từng lô và cảnh báo.
 4. Hệ thống hiển thị seed, phiên bản solver, nhãn dữ liệu.
 5. Người dùng chọn so sánh phương án.
-6. Hệ thống tính các phương án baseline trên cùng đầu vào.
+6. Luồng TLC đọc cost-comparison của plan đã lưu trên cùng input/ledger; offline đọc evidence đã ghim. Không tự chạy heuristic hoặc dựng baseline mới khi API chưa hỗ trợ.
 7. Hệ thống hiển thị chi phí, thời gian (nếu có), CO₂e của các phương án, kèm nguồn và nhãn dữ liệu.
 
 **Luồng thay thế**
@@ -1470,8 +1516,8 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 - E4. Tuyến chưa VERIFIED: nhãn cảnh báo.
 - E5. Thiếu dữ liệu thời gian: hiển thị chưa có dữ liệu, không suy từ khoảng cách.
 - E6. (So sánh) Kế hoạch không khả thi hoặc thiếu dữ liệu: không so sánh, nêu lý do.
-- E7. (So sánh) Repo có 3 baseline (ALL_ROAD, ALL_MULTIMODAL, GREEDY) nhưng README chưa nói baseline nào là «luật kinh nghiệm» (OQ-07, PENDING_APPROVAL): không tự gán.
-- E8. (So sánh) Không hiển thị con số tiết kiệm không đến từ kết quả chạy.
+- E7. (So sánh) ALL_ROAD TLC có API riêng; ALL_MULTIMODAL/GREEDY trong định nghĩa/evidence không chứng minh có heuristic runtime tổng quát. Tên luật kinh nghiệm và phạm vi nghiệm thu còn PENDING_APPROVAL (OQ-07).
+- E8. (So sánh) Không hiển thị số tiết kiệm thiếu căn cứ. ALL_ROAD vi phạm R7 vẫn có thể hiển thị tham chiếu và chênh lệch kèm cảnh báo infeasible; không khuyến nghị như phương án khả thi.
 - E9. (So sánh) Tính baseline quá thời gian chờ hoặc dịch vụ lỗi: báo lỗi, cho phép thử lại, không hiển thị số giả. Ngưỡng thời gian chờ chưa có trong nguồn: PENDING_APPROVAL (chưa có nguồn).
 
 ### UC-07 — Khóa lô và chạy lại kế hoạch
@@ -1481,13 +1527,15 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 | ID | UC-07 |
 | Tên | Khóa lô và chạy lại kế hoạch |
 | Chức năng (F) / mức | F8 / P1 – Nên có |
-| Actor | Điều phối viên forwarder |
+| Actor | điều phối viên dự kiến; chưa có API khóa/chạy lại, chưa role nào được cấp quyền thao tác F8 |
 | Mục tiêu | Giữ nguyên các lô đã chốt và tối ưu lại phần còn lại. |
 | Điều kiện trước | Có kế hoạch (UC-06). |
 | Trigger | Chọn lô và bấm Khóa, sau đó Chạy lại. |
 | Điều kiện sau | Có kế hoạch mới trong đó lô khóa không đổi. |
 | FR liên quan | FR-F8-01, FR-F8-02, FR-F8-03 |
 | BR liên quan | BR-07, BR-15 |
+
+**Giới hạn hiện tại:** Các bước ghi/chạy mới bên dưới là yêu cầu đích; chưa có quyền/API để nghiệm thu như thao tác đã mở.
 
 **Luồng chính**
 
@@ -1514,7 +1562,7 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 | ID | UC-08 |
 | Tên | Phân bổ chi phí sà lan theo TEU |
 | Chức năng (F) / mức | F9 / P1 – Nên có |
-| Actor | Điều phối viên forwarder |
+| Actor | người phân tích chi phí; ADMIN/PLANNER/VIEWER đọc kết quả có dữ liệu; chưa có quyền ghi/chính sách chia charter được duyệt |
 | Mục tiêu | Biết phần chi phí chuyến sà lan của từng lô. |
 | Điều kiện trước | Có kế hoạch có chuyến sà lan. |
 | Trigger | Chọn một chuyến sà lan trong kết quả. |
@@ -1545,13 +1593,15 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 | ID | UC-09 |
 | Tên | Phân tích kịch bản what-if |
 | Chức năng (F) / mức | F12 / P1 – Nên có |
-| Actor | Điều phối viên forwarder; Cán bộ quản lý (Management Staff) |
+| Actor | cán bộ quản lý/điều phối; mapping role PENDING_APPROVAL; chỉ đối chiếu offline, chưa quyền chạy/lưu What-if mới |
 | Mục tiêu | Xem tác động khi giá dầu, cước, phí hoặc tần suất sà lan thay đổi. |
 | Điều kiện trước | Có kế hoạch gốc. |
 | Trigger | Mở màn hình What-if và chọn tham số. |
 | Điều kiện sau | Có kết quả what-if; dữ liệu gốc không đổi. |
 | FR liên quan | FR-F12-01, FR-F12-02, FR-F12-03 |
 | BR liên quan | BR-01, BR-12, BR-15 |
+
+**Giới hạn hiện tại:** Các bước ghi/chạy mới bên dưới là yêu cầu đích; chưa có quyền/API để nghiệm thu như thao tác đã mở.
 
 **Luồng chính**
 
@@ -1577,7 +1627,7 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 | ID | UC-10 |
 | Tên | Xem dashboard CO₂e |
 | Chức năng (F) / mức | F11 / P1 – Nên có |
-| Actor | Điều phối viên forwarder; Cán bộ quản lý (Management Staff) |
+| Actor | người xem chỉ số; ADMIN/PLANNER/VIEWER theo registry; quyền cán bộ quản lý cần nhóm gán rõ |
 | Mục tiêu | Xem phát thải và sự đánh đổi chi phí – CO₂e. |
 | Điều kiện trước | Có kế hoạch và hệ số phát thải có nguồn. |
 | Trigger | Mở dashboard CO₂e. |
@@ -1608,7 +1658,7 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 | ID | UC-11 |
 | Tên | Xuất kế hoạch/báo cáo |
 | Chức năng (F) / mức | F13 / P1 – Nên có |
-| Actor | Điều phối viên forwarder; Cán bộ quản lý (Management Staff) |
+| Actor | người xuất kết quả; ADMIN/PLANNER/VIEWER có report:read; xuất client từ dữ liệu đã đọc, không phải API export có guard riêng |
 | Mục tiêu | Nhận file Excel hoặc PDF của kế hoạch để chia sẻ. |
 | Điều kiện trước | Có kế hoạch (UC-06). |
 | Trigger | Bấm Xuất Excel hoặc Xuất PDF. |
@@ -1631,6 +1681,18 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 - E1. Lỗi tạo file: báo lỗi.
 - E2. Nội dung/định dạng chưa chốt: TBD_CONTRACT.
 
+### UC-F14-01 — Đăng nhập, kiểm quyền và kết thúc phiên
+
+| Trường | Nội dung |
+|---|---|
+| Actor | Tất cả role quản lý phiên của mình; chỉ ADMIN thu hồi phiên người dùng theo ID |
+| FR liên quan | FR-F14-01 |
+| Điều kiện trước | AUTH_ENABLED; operator đã cấp tài khoản synthetic trên môi trường test; Origin/profile hợp lệ |
+| Luồng chính | Đăng nhập → server tạo cookie/session → GET session lấy quyền → UI giao capability với permission → action được Backend kiểm quyền → đăng xuất và thu hồi phiên |
+| Ngoại lệ | Sai mật khẩu/expired/revoked: 401; thiếu quyền/CSRF/Origin: 403; gate tắt giữ lỗi riêng. ADMIN không được ghi danh mục/lô hoặc lập kế hoạch; role kép EIR không được tự duyệt |
+| Điều kiện sau | Logout/revoke/expiry khiến request sau bị từ chối; dữ liệu nghiệp vụ không đổi do yêu cầu bị chặn |
+| UAT | TC022; TC038–TC052, tất cả NOT_RUN |
+
 <a id="research-data"></a>
 
 ## 9. Dữ liệu và giả định
@@ -1639,13 +1701,13 @@ F6/F7 cùng UC-06. F10 thiếu UC được chốt; F14 tùy chọn và F15 ngoà
 
 | Khái niệm | Vai trò và giới hạn |
 |---|---|
-| BASE synthetic | Bộ kiểm thử/hồi quy được duyệt riêng cho nghiên cứu; API F5 đang ghim bộ này bằng hash; không phải dữ liệu vận hành |
+| BASE synthetic | Bộ kiểm thử/hồi quy được duyệt riêng cho nghiên cứu; API F5 v1/v2 ghim bộ này bằng hash; research-planning dùng Hybrid riêng; không phải dữ liệu vận hành |
 | Hybrid Research Dataset | Bộ tuần bán giả lập ghép nguồn nghiên cứu, giá trị suy ra, nhu cầu/lịch sinh có seed và giả định; `logistics_ready=false`, `NOT_VERIFIED_RESEARCH_ONLY` |
-| ALL_ROAD/GREEDY và baseline khác | Phương án tham chiếu thuật toán dựng trên cùng input, không phải tên một dataset; implementation main còn thiếu |
+| ALL_ROAD/GREEDY và baseline khác | Phương án tham chiếu thuật toán dựng trên cùng input, không phải tên một dataset; ALL_ROAD có trong TLC; GREEDY/evidence offline không đồng nghĩa heuristic runtime tổng quát |
 
 Hybrid tách nhãn SOURCE_BASED (trích từ nguồn, mức phù hợp chưa xác minh), DERIVED (tính từ nguồn/giả định), SYNTHETIC (sinh có seed), ASSUMED (giả định nghiên cứu), MISSING (thiếu). Không có REAL_VERIFIED trong gói. Payload `f5-offline.1` vẫn mang `data_status=synthetic`; không nâng toàn bộ gói thành dữ liệu thật.
 
-Gói Hybrid có 30 kịch bản. Báo cáo offline lưu trong gói ghi nhận 19 kịch bản được admission, 11 bị từ chối bởi conservative gross precheck; 57 lượt giải ba mode trên phần được nhận có kết quả OPTIMAL. Đây là bằng chứng lịch sử của gói, chưa chạy lại trong lượt này, không phải 30 tuần F7 đã hoàn thành và không phải HTTP đã tiếp nhận Hybrid. Thuê nguyên chưa được chọn; balanced trùng cheapest ở tập đã giải nên chưa chứng minh đánh đổi rộng.
+Gói Hybrid có 30 kịch bản. Báo cáo offline lưu trong gói ghi nhận 19 kịch bản được admission, 11 bị từ chối bởi conservative gross precheck; 57 lượt giải ba mode trên phần được nhận có kết quả OPTIMAL. Đây là bằng chứng lịch sử của gói, chưa chạy lại trong lượt này, không phải UAT/F7 30 tuần hoàn tất; HTTP research-planning hiện đã nhận Hybrid theo admission riêng. Thuê nguyên chưa được chọn; balanced trùng cheapest ở tập đã giải nên chưa chứng minh đánh đổi rộng.
 
 Nguồn: [Hybrid README](../../data/research/hybrid-scenarios-v1-2026-12-11/README.md), [TV5 handoff](../../data/research/hybrid-scenarios-v1-2026-12-11/HANDOFF_TV5.md), `parameters.csv`, `assumptions.csv`, `provenance.csv`, `solver_results.csv` cùng thư mục. Các số trong đoạn trên là kết quả được trích, không phải số đo mới.
 
@@ -1664,6 +1726,11 @@ Source Lock/manifest/provenance kiểm tra nguồn gốc và tính toàn vẹn, 
 | phan_bo | Quyết định xe tải hoặc chuyến sà lan cho một lô trong một kế hoạch |
 | phieu_eir | Metadata tệp EIR, liên kết lô tùy chọn, trạng thái xác nhận |
 | ban_ghi_eir | Một lần OCR/trích xuất và dữ liệu người dùng xác nhận; giữ lịch sử |
+| research_scenario | Snapshot nguồn/manifest và UUID bindings để admission/đối chiếu Hybrid |
+| eir_review_audit | Quyết định review, revision và reviewer session; legacy không được backfill verified |
+| auth_user | Username chuẩn hóa, password hash, role server, active và authVersion |
+| auth_session | Token hash, CSRF, thời hạn idle/absolute và revokedAt; không lưu token thô |
+| auth_event / auth_login_throttle | Security event tối thiểu và giới hạn thử đăng nhập; không phải audit nghiệp vụ thay EIR |
 
 Tên/thông tin DB đối chiếu Prisma TV5; phần này không tạo model hoặc field mới.
 
@@ -1685,23 +1752,46 @@ Tên/thông tin DB đối chiếu Prisma TV5; phần này không tạo model ho�
 
 <a id="implementation-status"></a>
 
-### 10.1 Mức triển khai
+### 10.1 Mức triển khai F1–F14
 
-Code, API, tích hợp, test, nghiệm thu và phê duyệt nghiệp vụ là các trạng thái riêng. Báo cáo test được dẫn là bằng chứng của phiên ghi trong đó, không phải lần chạy hiện tại.
+Đối chiếu `origin/main@18cb942` ngày 16/12/2026. **READ** dưới đây là nhóm permission catalog/shipment/plan/research/report của ADMIN, PLANNER, VIEWER; không hàm ý mọi GET đã có guard (mục 6.14). Vai trò chỉ được hành động khi feature gate và resource policy cùng cho phép. “Có code” khác “đã chạy trên máy hiện tại”, “UAT đạt” và “được nhóm duyệt”.
 
-| Chức năng | Mã/API/tích hợp hiện có | Kiểm thử, nghiệm thu và giới hạn |
-|---|---|---|
-| F1–F2 | NestJS CRUD danh mục/lô và Excel; Frontend gọi NestJS; có bảng nghiên cứu TV2 riêng | Có test trong repo; chưa chạy lại/UAT ở lượt này; nhập dữ liệu nghiên cứu không tự kích hoạt vận hành |
-| F3 | Python extract/validate; NestJS workflow local upload–persist–validate–confirm/reject có guard | Chưa là API browser/production; Frontend tổng quát còn mock/chưa nối workflow; phê duyệt contract và hiệu năng riêng |
-| F4 | Lõi `f4.1`, Python API, NestJS client và panel demo nghiên cứu đã có | Có bằng chứng HTTP/browser ngày 11/12; fixture cố định; panel F4 cũ còn thông báo lỗi thời; chưa mapping lô/cước vận hành, chưa UAT/duyệt nghiệp vụ |
-| F5 | MILP/validator, HTTP v1 cheapest và v2 ba mode; panel demo → NestJS → Python | Có bằng chứng BASE HTTP/browser; demo không lưu; PlansController chưa có POST. Hybrid chưa được nhận qua HTTP; ε/Δ chưa là chính sách được duyệt |
-| F6 | API đọc kế hoạch/phân bổ và Frontend; có bảng, bản đồ, Gantt | Cần kiểm dữ liệu/nhãn/độ đầy đủ từng view khi UAT; kết quả demo riêng không đồng nghĩa kế hoạch đã lưu |
-| F7 | Frontend có giao diện/fixture; API mode báo chưa tích hợp; không có `f7_baselines.py` trong main | Đặc tả baseline lịch sử giữ để truy vết, chưa chứng minh thuật toán F7 chạy trong snapshot; cần TV1/TV5 xác nhận |
-| F8–F9 | Có giao diện/fixture và yêu cầu khóa/chia phí; core F5 có khóa R6 | Chưa có API F8 hoàn chỉnh; phạm vi phí/công thức F9 chưa chốt; không coi UI là chức năng vận hành |
-| F10 | Python `/v1/travel-times`, ghép cặp/thống kê và adapter; panel Frontend synthetic | Chưa có luồng API NestJS–Frontend hoàn chỉnh; ngưỡng mẫu cần chốt, F10 chưa có UC được duyệt |
-| F11 | Core cộng hệ số cả lô, summary và multiobjective; UI nghiên cứu/fixture | DATA-20A đã có nguồn; applicability và dashboard/Pareto vận hành chưa nghiệm thu |
-| F12 | UI chọn tham số và kế hoạch tham chiếu | Nút chạy what-if bị vô hiệu hóa; chưa có API chạy/lưu kịch bản. Chạy ba mode BASE không phải hoàn thành F12 |
-| F13 | Yêu cầu xuất Excel/PDF và phần UI liên quan | Cần xác minh định dạng, nội dung và luồng xuất khi nghiệm thu; chưa xác nhận hoàn thành |
+| F | Mục tiêu | Đầu vào | Xử lý → đầu ra | Role/quyền | Hiện trạng và giới hạn | Bằng chứng mã nguồn |
+|---|---|---|---|---|---|---|
+| F1 | Duy trì danh mục | Điểm/tuyến/phí và provenance | CRUD/validation → danh mục, bản đồ | READ; ghi: chưa cấp | CRUD có code; UI ghi bị khóa; chuyến/nhà xe chưa có CRUD đầy đủ | locations/routes/tariffs controllers; CatalogPage |
+| F2 | Quản lý lô tuần | Lô form/Excel, 20/40ft, ready/cut-off | Kiểm trường/dry-run/transaction → danh sách lô | READ; ghi/import: chưa cấp | Có CRUD/import; không tự đưa lô tùy ý vào scenario đã ghim | shipments/imports controllers; ShipmentsPage |
+| F3 | Số hóa và duyệt EIR | File synthetic, candidate, snapshot | OCR → pending → validate/review → audit | OCR_UPLOADER; EIR_REVIEWER; ADMIN đọc | Session browser đã có; test DB/gate riêng; không self-review; ảnh/scan thành công chưa đủ chứng cứ | eir-session.controller; lifecycle/repository; SessionEirWorkspace |
+| F4 | So chi phí/hòa vốn | Scenario/lô/chuyến/beta, ledger | Backend kiểm điều kiện → f4.1/TLC → tổng, ngưỡng nếu có, độ nhạy | PLANNER tính; READ xem dữ liệu theo gate | Có source-only và TLC; không lưu plan; thiếu phí chặn kết luận | F4ResearchWorkflow; research-total-cost.service |
+| F5 | Phân bổ tuần | Lô thuộc Hybrid scenario, mode/beta/ε/Δ | NestJS → MILP/validator → plan và phân bổ PostgreSQL | PLANNER tạo; READ đọc | LEGACY mặc định; TLC opt-in; admission/gross thử nghiệm không là phê duyệt vận hành | research-planning.service; research_planning.py; milp.py |
+| F6 | Đọc kế hoạch/hành trình | Plan ID, snapshot/allocations, hình học | GET đối soát → KPI/bảng/bản đồ | READ | OSM và schematic tách nhãn; research plan không có Gantt vận hành | ResultsPage; f6FullRouteMap; PlansController |
+| F7 | Đối chiếu phương án | Kế hoạch và cùng input/ledger | MILP ↔ ALL_ROAD → chi phí/CO₂e/chênh lệch/feasibility | READ | TLC API riêng và offline có evidence; general baseline API/heuristic runtime chưa đầy đủ | costComparison; research_cost_alignment.py; ComparisonPage |
+| F8 | Giữ quyết định lô | Lock theo lô và phương án | Core R6 kiểm khóa → giữ lựa chọn hoặc vô nghiệm | Chưa cấp action browser/API | Có core và Mock; API khóa/chạy lại chưa có | milp.py/validator.py; apiDataService |
+| F9 | Giải thích phần chia phí | Chi phí chuyến/TEU đủ dữ liệu | Helper/view → bảng chia để phân tích | READ xem | Có helper/UI; không tự chia charter TLC xuống lô; chính sách PENDING_APPROVAL | bargeCostAllocation.ts; ResultsPage |
+| F10 | Thống kê thời gian EIR | Cặp confirmed, timestamp hợp lệ | Ghép cặp/loại lý do → thống kê | EIR roles đọc hồ sơ; thống kê tùy nguồn/gate | Python/Mock/local-demo có; session EIR không tự thành thống kê Backend hoàn chỉnh | stats.py/f10_adapter.py; EirPage |
+| F11 | Đánh giá phát thải | Plan, hệ số và evidence | Tổng/cường độ/đường chi phí–CO₂e → chỉ số có nguồn | READ | Theo plan/evidence; tổng hợp tuần/Pareto vận hành còn thiếu; không tự hiệu chỉnh hệ số | ComparisonPage; greenDashboard.ts; emissions.py |
+| F12 | Đối chiếu kịch bản | Hai scenario/mode đã có evidence | Kiểm hash → đối chiếu chỉ tiêu/delta | Đọc offline; mapping cán bộ quản lý PENDING_APPROVAL | Có so sánh offline; chạy/lưu What-if mới chưa có, nút chạy bị khóa | WhatIfPage; WhatIfResearchComparison |
+| F13 | Xuất kết quả | Kế hoạch/evidence đang xem | Dựng Excel/bản in A4 → tệp có nhãn nguồn | READ có report:read, xuất client | Có xuất Excel và in/PDF; không có export API phân quyền riêng | planReport.ts/planReportXlsx.ts; ResultsPage |
+| F14 | Danh tính và quyền | User/role/session server | Login/cookie/CSRF/guards → quyền và audit | Theo ma trận mục 6.14 | MVP code/test đã có; D1–D9 IMPLEMENTER_DECIDED; UAT/owner approval chưa có | auth.permissions/controller/service; business-authorization.guard |
+
+Đường dẫn nguồn thuộc `apps/backend/src`, `apps/frontend/src`, `services/optimizer/src/bargelink_optimizer` và `services/ocr/src/bargelink_ocr`. Mục 6 giữ yêu cầu đích; bảng này ghi hiện trạng để không xóa yêu cầu chỉ vì chưa triển khai.
+
+### 10.1.1 Kiểm thử đã ghi nhận và khoảng trống
+
+- [M5.1 validation](../api/f14-m51-validation.md) và [browser JSON](../evidence/f14-m51/browser-results.json) ghi nhận upload text-PDF → OCR thật → reviewer khác người upload → audit PostgreSQL; ảnh JPEG thiếu engine trả 503. Đây là kiểm thử kỹ thuật ngày 15/12 trên DB disposable, không phải UAT hoặc OCR ảnh/scan thành công.
+- [Consolidation evidence](../evidence/tv6-full-consolidation/README.md) và [JSON](../evidence/tv6-full-consolidation/browser-regression-results.json) có P2-1: PLANNER tạo research plan qua Backend/Python và đọc lại. Không suy ra toàn bộ bộ test xanh: JSON này còn FAIL ở T5b/T7 của phase2, cần TV5/TV6 phân loại hoặc kiểm lại trước nghiệm thu; không tự đổi FAIL thành PASS.
+- Các test nguồn `auth*.spec.ts`, `business-authorization*.spec.ts`, `eir-session.integration.spec.ts`, `auth-ui.test.mjs`, `eir-session.test.mjs`, `research-planning.test.mjs`, `f6-full-route-map.test.mjs` cung cấp ca kiểm chứng riêng. Phiên chỉnh tài liệu này không chạy lại app/test/DB; toàn bộ UAT giữ NOT_RUN.
+
+### 10.1.2 Chỉ mục bằng chứng mã nguồn
+
+| Nhóm | Nguồn hiện hành |
+|---|---|
+| Dữ liệu/F1/F2 | [Prisma schema](../../apps/backend/prisma/schema.prisma), [locations](../../apps/backend/src/locations/locations.controller.ts), [shipments](../../apps/backend/src/shipments/shipments.controller.ts), [Excel](../../apps/backend/src/imports/imports.controller.ts) |
+| F3/F10 | [Session EIR](../../apps/backend/src/eir-workflow/eir-session.controller.ts), [workspace](../../apps/frontend/src/components/eir/SessionEirWorkspace.tsx), [OCR pipeline](../../services/ocr/src/bargelink_ocr/pipeline.py), [thống kê](../../services/ocr/src/bargelink_ocr/stats.py) |
+| F4/F5 | [F4 UI](../../apps/frontend/src/components/planning/F4ResearchWorkflow.tsx), [TLC service](../../apps/backend/src/research-planning/research-total-cost.service.ts), [planning service](../../apps/backend/src/research-planning/research-planning.service.ts), [Python adapter](../../services/optimizer/src/bargelink_optimizer/research_planning.py) |
+| F6/F7 | [Results](../../apps/frontend/src/pages/ResultsPage.tsx), [geometry](../../apps/frontend/src/utils/f6FullRouteMap.ts), [TLC comparison](../../apps/frontend/src/components/comparison/ExperimentalCostComparison.tsx), [cost compiler](../../apps/backend/src/research-planning/research-cost-compiler.ts) |
+| F8/F9/F11 | [MILP R6](../../services/optimizer/src/bargelink_optimizer/milp.py), [cost helper](../../apps/frontend/src/utils/bargeCostAllocation.ts), [green dashboard](../../apps/frontend/src/components/comparison/GreenLogisticsDashboard.tsx) |
+| F12/F13 | [What-if](../../apps/frontend/src/pages/WhatIfPage.tsx), [Excel](../../apps/frontend/src/utils/planReportXlsx.ts), [report](../../apps/frontend/src/utils/planReport.ts) |
+| F14/tests | [Permissions](../../apps/backend/src/auth/auth.permissions.ts), [auth integration](../../apps/backend/src/auth/auth.integration.spec.ts), [business authorization](../../apps/backend/src/auth/business-authorization.integration.spec.ts), [EIR HTTP integration](../../apps/backend/src/eir-workflow/eir-session.integration.spec.ts), [Frontend auth](../../apps/frontend/tests/auth-ui.test.mjs) |
 
 ### 10.2 Giới hạn mô hình và tích hợp
 
@@ -1710,7 +1800,7 @@ Code, API, tích hợp, test, nghiệm thu và phê duyệt nghiệp vụ là c�
 - Monte Carlo offline có pha trước/sau tối ưu; xác suất phụ thuộc time-model đầu vào, chưa là dự báo thực tế đã hiệu chỉnh. Mô hình tính lỡ chuyến sà lan là sự kiện trễ và chưa mô hình hóa phục hồi bằng chuyến sau. HTTP v2 vẫn đóng Monte Carlo vì registry chưa duyệt.
 - v2 giải nhiều giai đoạn epsilon-constraint trên cùng core MILP: cheapest min chi phí, balanced min chi phí dưới ε, green min CO₂e dưới C_min+Δ. Không gọi là AUGMECON; không tự suy chính sách ε/Δ từ tên chế độ.
 - Phát thải là tổng hệ số cả lô đã được producer phân bổ trước, không phải mô hình nhiên liệu chuyến theo tải thực tế. DATA-20A có nguồn nhưng chưa duyệt mapping khối lượng/phương tiện và ranh giới vận hành.
-- Hybrid có giá thuê, tỷ giá, feeder, lịch và ảnh hưởng mùa giả định. Gross admission cộng trọng lượng toàn bộ lô đủ điều kiện của chuyến; việc bị chặn ở đây không phải kết luận MILP vô nghiệm.
+- Hybrid có giá thuê, tỷ giá, feeder, lịch và ảnh hưởng mùa giả định. Mặc định gross admission bảo thủ cộng các lô ứng viên. Chính sách gross-allocation.v1 chỉ opt-in TLC test, dùng registry riêng và kiểm tải được gán; chưa OWNER_APPROVED. Bị admission từ chối không đồng nghĩa MILP vô nghiệm.
 
 Không đưa các đề xuất mở rộng trong báo cáo Word v0.3 thành chức năng hiện có: phân phối rủi ro ROAD trực tiếp/q95 bắt buộc, phí lưu bãi theo thời gian, xe cứu hộ/Tswitch, biến slack bỏ lô, mục tiêu λE, sức chở tối đa chung hoặc bộ baseline mới. Những nội dung này cần nghiên cứu/duyệt riêng nếu nhóm muốn thay đổi phạm vi; nguyên tắc không áp ngưỡng cứng không yêu cầu chúng.
 
@@ -1724,20 +1814,20 @@ Tiêu chí dưới đây là **điều kiện cấp chức năng**, rút từ m�
 
 | F | Mức | Điều kiện nghiệm thu cấp chức năng | Căn cứ (FR / NFR) | Điều kiện chặn |
 |---|---|---|---|---|
-| F1 | P0 | Bản ghi hợp lệ được lưu; bản ghi sai hoặc thiếu nhãn/nguồn bị từ chối đúng trường; không tuyến nào hiển thị VERIFIED khi chưa có quyết định được duyệt; tuyến KNOWN_PROHIBITION luôn có cảnh báo | FR-F1-01…06, FR-F1-08 | FR-F1-07 NOT_PROVIDED (chưa nghiệm thu); FR-F1-04 PENDING_APPROVAL |
-| F2 | P0 | Form và Excel đều tạo được lô hợp lệ; dry-run không ghi dữ liệu; lỗi báo theo từng ô; xung đột → rollback toàn bộ; số âm/không nguyên bị từ chối | FR-F2-01, FR-F2-04…09 | D5 (FR-F2-02), D14 (FR-F2-09) PENDING_APPROVAL |
-| F3 | P0 | Số container sai ISO 6346 hoặc bất kỳ page record nào có lỗi chặn không thể confirm; confirm document-level lưu riêng OCR evidence và confirmed fields; OCR lỗi → báo lỗi, không trả kết quả giả; độ đúng ≥95% vẫn là TARGET | FR-F3-02, FR-F3-04, FR-F3-06, FR-F3-08; NFR-02, NFR-03; [F3 MVP baseline](f3-mvp-contract-v1.md) | TV5 chọn OCR `0.3-proposed` làm baseline triển khai nhưng chưa có phê duyệt TV3/TV4; phiếu thật chưa có (OQ-13); TC024–TC037 NOT_RUN |
-| F4 | P0 | Kết quả khớp tính tay trên 3 lô trong sai số đã thỏa thuận; optimizer lỗi/timeout → không hiển thị số giả | FR-F4-01; NFR-04 | Công thức đã có trong code, chờ nghiệm thu (OQ-06) |
-| F5 | P0 | 0 vi phạm R1–R7 theo validator độc lập; phương án cố tình sai bị validator bắt; β ngoài [0,1] bị từ chối; cùng đầu vào và seed cho cùng kết quả; ≤120 lô ≤60 giây là TARGET | FR-F5-01, FR-F5-08, FR-F5-10; NFR-01, NFR-04, NFR-07 | Có bằng chứng tích hợp BASE v1/v2; chưa UAT luồng vận hành; D6, D12 và chính sách ε/Δ còn chờ duyệt |
-| F6 | P0 | Danh sách/chi tiết kế hoạch hiển thị đúng; ID sai định dạng → 400, không tồn tại → 404; kết quả chưa qua validator không hiển thị như hợp lệ; tuyến chưa VERIFIED có cảnh báo | FR-F6-01, FR-F6-03, FR-F6-06 | API đọc đã có code/tích hợp Frontend; chưa nghiệm thu UAT |
-| F7 | P0 | Hai phương án dùng cùng đầu vào, nêu nguồn và nhãn dữ liệu; không cam kết trước mức tiết kiệm | FR-F7-01, FR-F7-03, FR-F7-04; NFR-06 | Mã baseline lịch sử chưa có trên main; API F7 và tên «luật kinh nghiệm» cần xác nhận (OQ-07) |
+| F1 | P0 | Bản ghi hợp lệ được lưu; bản ghi sai hoặc thiếu nhãn/nguồn bị từ chối đúng trường; không tuyến nào hiển thị VERIFIED khi chưa có quyết định được duyệt; tuyến KNOWN_PROHIBITION luôn có cảnh báo | FR-F1-01…06, FR-F1-08 | CRUD có code; không role nào có quyền ghi; TC046 kiểm phủ định |
+| F2 | P0 | Form và Excel đều tạo được lô hợp lệ; dry-run không ghi dữ liệu; lỗi báo theo từng ô; xung đột → rollback toàn bộ; số âm/không nguyên bị từ chối | FR-F2-01, FR-F2-04…09 | CRUD/import có code; ghi/import chưa được cấp; TC046 kiểm phủ định; arbitrary lot chưa vào research solver |
+| F3 | P0 | Số container sai ISO 6346 hoặc bất kỳ page record nào có lỗi chặn không thể confirm; confirm document-level lưu riêng OCR evidence và confirmed fields; OCR lỗi → báo lỗi, không trả kết quả giả; độ đúng ≥95% vẫn là TARGET | FR-F3-02, FR-F3-04, FR-F3-06, FR-F3-08; NFR-02, NFR-03; [F3 MVP baseline](f3-mvp-contract-v1.md) | Session upload/review đã có; thêm TC042–TC045/TC050/TC051; nhãn synthetic và không self-review |
+| F4 | P0 | Kết quả khớp tính tay trên 3 lô trong sai số đã thỏa thuận; optimizer lỗi/timeout → không hiển thị số giả | FR-F4-01; NFR-04 | Source-only/TLC đã có; TC052 kiểm F4 độc lập F5; giả định/contract vận hành còn chờ duyệt |
+| F5 | P0 | 0 vi phạm R1–R7 theo validator độc lập; phương án cố tình sai bị validator bắt; β ngoài [0,1] bị từ chối; cùng đầu vào và seed cho cùng kết quả; ≤120 lô ≤60 giây là TARGET | FR-F5-01, FR-F5-08, FR-F5-10; NFR-01, NFR-04, NFR-07 | Hybrid research HTTP→solver→persist đã có; TC041/TC052; general POST /plans chưa có |
+| F6 | P0 | Danh sách/chi tiết kế hoạch hiển thị đúng; ID sai định dạng → 400, không tồn tại → 404; kết quả chưa qua validator không hiển thị như hợp lệ; tuyến chưa VERIFIED có cảnh báo | FR-F6-01, FR-F6-03, FR-F6-06 | Đọc plan lưu, OSM/schematic khác nhau; lịch nghiên cứu không là Gantt vận hành |
+| F7 | P0 | Hai phương án dùng cùng đầu vào, nêu nguồn và nhãn dữ liệu; không cam kết trước mức tiết kiệm | FR-F7-01, FR-F7-03, FR-F7-04; NFR-06 | ALL_ROAD TLC API riêng; TC052 kiểm reference infeasible; heuristic runtime chưa đầy đủ |
 | F8 | P1 | Lô khóa giữ nguyên lựa chọn sau khi chạy lại; tập khóa mâu thuẫn cho thông báo vô nghiệm | FR-F8-01, FR-F8-02, FR-F8-03 | PENDING_APPROVAL |
 | F9 | P1 | Tổng chi phí chia cho các lô bằng chi phí chuyến (chưa có nguồn); chuyến thiếu biểu phí hiệu lực không hiển thị phần chia | FR-F9-01, FR-F9-02 | Công thức TBD_CONTRACT |
-| F10 | P1 | Bản ghi chưa confirmed không nằm trong cặp ghép; số nhận = số confirmed + chưa confirmed và = 2 × số cặp + số bị loại; nhóm ít mẫu không hiển thị min/mode/max; thống kê từ phiếu mô phỏng mang nhãn synthetic; không suy thời gian từ khoảng cách | FR-F10-01…05 | Ngưỡng số mẫu chưa chốt (PENDING_APPROVAL); dữ liệu EIR synthetic |
+| F10 | P1 | Bản ghi chưa confirmed không nằm trong cặp ghép; số nhận = số confirmed + chưa confirmed và = 2 × số cặp + số bị loại; nhóm ít mẫu không hiển thị min/mode/max; thống kê từ phiếu mô phỏng mang nhãn synthetic; không suy thời gian từ khoảng cách | FR-F10-01…05 | Có Python/Mock/local-demo; chưa full session statistics; UC vẫn chờ chốt |
 | F11 | P1 | Không hiển thị chỉ số CO₂e thực tế khi chưa có nguồn hệ số; mỗi chỉ số có chú thích nguồn; mỗi điểm trên đường chi phí–CO₂e truy vết được tới một kế hoạch | FR-F11-01…03 | Hệ số nghiên cứu đã có; applicability/mapping PENDING_APPROVAL (OQ-14) |
-| F12 | P1 | Tham số ngoài giới hạn bị từ chối; dữ liệu gốc không đổi sau what-if | FR-F12-01, FR-F12-02 | FR-F12-03 chưa kiểm thử được; giới hạn tham số chưa chốt |
-| F13 | P1 | File Excel/PDF mở được và số liệu khớp màn hình; file từ kế hoạch synthetic hiển thị nhãn synthetic | FR-F13-01…03 | Nội dung file TBD_CONTRACT |
-| F14 | Optional | Không nghiệm thu trong v0.1 | FR-F14-01 | PENDING_APPROVAL (OQ-17) |
+| F12 | P1 | Tham số ngoài giới hạn bị từ chối; dữ liệu gốc không đổi sau what-if | FR-F12-01, FR-F12-02 | Đối chiếu offline có; chạy/lưu What-if mới vẫn khóa |
+| F13 | P1 | File Excel/PDF mở được và số liệu khớp màn hình; file từ kế hoạch synthetic hiển thị nhãn synthetic | FR-F13-01…03 | Excel/bản in PDF có code; cần UAT đúng số/nhãn và mở file |
+| F14 | MVP kỹ thuật đã có | Kiểm session/RBAC, ADMIN không ghi nghiệp vụ, EIR tách quyền và không self-review | FR-F14-01; TC038–TC052 | NOT_RUN; D1–D9 chưa OWNER_APPROVED (OQ-17) |
 | F15 | Ngoài phạm vi | Không nghiệm thu; không là chức năng đang triển khai | FR-F15-01 | Ngoài phạm vi |
 
 ### 11.2 Ghi nhận UAT
@@ -1763,20 +1853,20 @@ Người dùng đã thống nhất không dùng ngưỡng container cứng và g
 | OQ-03 | D6: K và ε để trống (null) nghĩa là không ràng buộc, khác 0. TV4 là người cần xác nhận cách kiểm thử UAT. Đề xuất TV4: chấp nhận cách hiểu này và kiểm thử 3 trường hợp (để trống, 0, giá trị dương). | PENDING_APPROVAL | TV4 → TV1 | TV4 xác nhận bằng văn bản sau khi nhóm đồng ý. |
 | OQ-04 | D12: ràng buộc 40ft ≤ ⌊Q/2⌋ khi sức chở lẻ. | PENDING_APPROVAL | TV1 | Chốt D12. |
 | OQ-05 | D14: cột π (penalty_vnd_per_container) trong lô và mẫu Excel F2. | PENDING_APPROVAL | TV4, TV2 | Xác nhận cột và nhãn dữ liệu mô phỏng. |
-| OQ-06 | Đã thống nhất không áp ngưỡng container cứng. F4 core, Python API, NestJS client và panel demo đã có trên main. Contract tổng quát và thông báo panel F4 cũ chưa đồng bộ; chưa có mapping cước/rủi ro vận hành hoặc phê duyệt nghiệp vụ/UAT. | PENDING_APPROVAL | TV1, TV5, TV4 | Thống nhất contract chuẩn f4.1, mapping dữ liệu và nghiệm thu; không còn yêu cầu merge lõi F4 như việc chưa làm. |
-| OQ-07 | Mã baseline F7 được BA cũ dẫn ở nhánh khác không có trong main hiện tại. Chưa xác nhận «luật kinh nghiệm» là GREEDY; API F7 chưa có. | NEEDS_CONFIRMATION; PENDING_APPROVAL | TV1, TV5, TV4 | Xác nhận implementation, baseline chuẩn, metric và contract; chưa đổi tên hay tự viết thuật toán. |
+| OQ-06 | F4 source-only/TLC và chọn lô/chuyến đã có; chưa phê duyệt cước/giả định/độ nhạy vận hành hoặc nghiệm thu. | PENDING_APPROVAL | TV1, TV2, TV4, TV5 | Chốt applicability và dữ liệu UAT; giữ core f4.1, không áp ngưỡng cứng. |
+| OQ-07 | ALL_ROAD TLC đã có API riêng; general F7/heuristic runtime chưa đầy đủ. Evidence offline khác chạy baseline mới. | PENDING_APPROVAL | TV1, TV4, TV5 | Chốt baseline luật kinh nghiệm, contract tổng quát và tiêu chí cảnh báo infeasible reference. |
 | OQ-08 | Nhà xe và tham số hệ thống (F1) chưa có thực thể trong thiết kế CSDL. | NOT_PROVIDED | TV5, TV1 | Bổ sung hoặc loại khỏi F1. |
 | OQ-09 | Tên route/endpoint chưa thống nhất giữa các tài liệu: architecture.md (/lo-hang/import, /hoa-von, /ke-hoach, /what-if) với excel-import-v1 (/api/v1/imports/excel) và planning-read-api-v1 (/api/v1/plans). | TBD_CONTRACT | TV5, TV1 | Thống nhất danh sách endpoint trước khi viết test API. |
 | OQ-10 | Enum mùa không thống nhất: DB design dùng dry/wet/all_year; D4 dùng DRY/FLOOD. | TBD_CONTRACT | TV2, TV5 | Thống nhất enum và ranh giới mùa. |
-| OQ-11 | HTTP F5 v1/v2 đã có code và bằng chứng tích hợp BASE; `milp-spec.md` và `optimizer-contract.md` vẫn mô tả thời kỳ chưa triển khai. v2 dùng ε/Δ rõ ràng, policy chưa duyệt; không nhận Hybrid qua HTTP. | PENDING_APPROVAL (contract/policy vận hành) | TV1, TV5 | Đồng bộ tài liệu kỹ thuật; giữ phạm vi BASE, Monte Carlo và public Planning Write theo cổng hiện tại. |
+| OQ-11 | HTTP v1/v2 giữ BASE; research-planning adapter riêng nhận Hybrid, giải ba mode và lưu DB. ε/Δ chưa là chính sách vận hành được duyệt. | PENDING_APPROVAL | TV1, TV5, TV4 | Nghiệm thu đúng đường research, đồng bộ tài liệu cũ; không mở arbitrary input/Monte Carlo runtime. |
 | OQ-12 | Lịch sử yêu cầu gốc tham chiếu OCR v0.2-proposed. Baseline NestJS MVP hiện dùng v0.3-proposed theo quyết định TV5 ngày 10/12/2026; chưa phải phê duyệt chính thức TV3/TV4. Timeout `/v1/extract`, giới hạn đồng thời và mục tiêu ≤5 giây/phiếu vẫn cần nghiệm thu riêng. | RESOLVED_FOR_TV5_MVP_BASELINE; PENDING_APPROVAL (formal TV3/TV4 contract and performance) | TV3, TV4, TV5 | Đối chiếu schema Python/Frontend với baseline `docs/ba/f3-mvp-contract-v1.md`; chốt phê duyệt version, timeout/SLO và đo lại. |
 | OQ-13 | Chưa có phiếu EIR thật; toàn bộ là mẫu mô phỏng (phương án B). Độ chính xác đo trên phiếu mô phỏng không suy ra phiếu thật. | NOT_PROVIDED | TV2, TV3 | Cung cấp phiếu thật (đã ẩn danh) nếu có. |
 | OQ-14 | DATA-20A đã có nguồn hệ số nghiên cứu. Chưa duyệt fleet/mass mapping, ranh giới phát thải, quy tắc làm tròn/zero và khả năng dùng vận hành. | PENDING_APPROVAL | TV1, TV2, TV5 | Xác nhận mức phù hợp và mapping; không đổi hệ số, schema hoặc tự thay MISSING bằng 0. |
 | OQ-15 | Q1–Q7/P1–P6 vẫn chờ quyết định. Identity-routing 22/11 là mốc lịch sử; ROAD-FINAL/ROAD-LEGAL và danh mục nguồn mới có trong research. Kết quả định tuyến không xác nhận quyền xe container; dữ liệu vẫn chưa logistics-ready. | PENDING_APPROVAL | TV1, TV2 | Xác nhận chính sách và bằng chứng theo đúng phiên bản; không nâng tuyến thành VERIFIED. |
 | OQ-16 | Bộ `TV1_BASE_CONTROL_APPROVED_20261124` (thư mục `data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/`, nhánh `main`): `decision.json` ghi **APPROVED_RESEARCH_ONLY** (24/11/2026, phạm vi so sánh chi phí–rủi ro–phát thải synthetic, không vận hành); 16 lô = 25 container = 38 TEU, 2 chuyến synthetic SYN_J1/J2 (48 TEU/chuyến). Đã chạy solver: `services/optimizer/evidence/base-control-milp-v1.json` (04/12/2026) **OPTIMAL**, 0 vi phạm, 9 lô xe thẳng + 7 lô đa phương thức (SYN_J1 11 TEU, SYN_J2 4 TEU), tổng 152.556.800 VND, 3.000 kgCO₂e, seed 20261124, SCIP 10.0.0; `base-control-http-v1.json` (05/12/2026) qua HTTP: 200, OPTIMAL, cùng tổng. Vẫn `logistics_ready` = false (`manifest.json`, `validation.json`, `verification.json`): giá xe/ICD là giả định, 32 giá ROAD_PRICE MISSING, MSC là giá có điều kiện (theo `report.md` cùng thư mục), lịch/cut-off/risk/CO₂ là synthetic. Phê duyệt này **không** phải phê duyệt vận hành. | PENDING_APPROVAL (dữ liệu vận hành); APPROVED_RESEARCH_ONLY (BASE, theo `decision.json`) | TV2, TV1 | Báo giá đúng OD, lịch hiện hành, số đo risk/CO₂ trước khi dùng cho vận hành. |
-| OQ-17 | Câu hỏi gốc về đăng nhập, quyền quản trị/danh mục và role production được giữ để truy vết. Theo baseline TV5 ngày 10/12/2026, F3 MVP chỉ chạy local demo cô lập/controlled testing, không có public unauthenticated EIR mutation APIs, không giả lập reviewer identity hoặc production roles. | RESOLVED_FOR_LOCAL_F3_MVP; PENDING_APPROVAL (production auth/authorization, user roles, ownership and catalog permissions) | Cả nhóm; TV4/TV5 | Dùng `docs/ba/f3-mvp-contract-v1.md` cho ranh giới local. Trước production phải chốt login, role matrix, ownership/access và quyền sửa danh mục. |
-| OQ-18 | Đã có foundation Planning execution, nhưng PlansController chưa có POST tạo kế hoạch. Demo không persist và không bảo đảm exactly-once. Chính sách hủy/thử lại và workflow vận hành chưa nghiệm thu. | PENDING_APPROVAL | TV1, TV5 | Hoàn thiện workflow theo contract owner; không suy ra từ demo. |
-| OQ-19 | Báo cáo kiểm tra nền tảng ghi backend npm audit còn 25 cảnh báo (4 mức high); khi bỏ gói dev còn 6 cảnh báo, trong đó 4 high; chưa được coi là PASS. | PENDING_APPROVAL | TV1, TV5 | Rà bản vá trước khi phát hành. |
+| OQ-17 | Session/RBAC và EIR session browser đã có. F14 D1–D9 là IMPLEMENTER_DECIDED, chưa OWNER_APPROVED; quyền ghi danh mục/lô và mapping cán bộ quản lý, ICD/sà lan chưa chốt. | PENDING_APPROVAL (nghiệp vụ/owner) | TV4 phối hợp TV5 và cả nhóm | Phê duyệt ma trận/người được gán role; không tự cấp quyền ADMIN/PLANNER hoặc role mới. |
+| OQ-18 | POST /research-planning/plans có persist, snapshot và idempotency. POST /plans tổng quát chưa có; workflow vận hành/hủy chưa nghiệm thu. | PENDING_APPROVAL | TV1, TV5 | UAT replay/conflict/lease và recovery; không suy exactly-once ngoài phạm vi đã kiểm. |
+| OQ-19 | Có advisory snapshot lịch sử trong tài liệu F14; chưa chạy audit dependency mới trong đợt tài liệu này. | NEEDS_VERIFICATION | TV1, TV5 | Rà lockfile/audit đúng build phát hành; không dùng số cảnh báo cũ làm kết quả hiện tại. |
 | OQ-20 | Chỉ tiêu chưa nghiệm thu: ≤120 lô/≤60 giây (có số đo synthetic, xem NFR-01), OCR ≤5 giây/phiếu, đúng số container ≥95% trên ≥100 phiếu, khớp tính tay 3 lô; tất cả vẫn là TARGET. | TARGET | TV1, TV3 | Đo trọn luồng và ghi cấu hình máy, tập test. |
 | OQ-21 | Bản BA này thống nhất UC-01…UC-11 và giữ bảng quy đổi lịch sử. Không còn coi hai bộ mã cũ là hai đặc tả hiện hành. F10 vẫn thiếu UC được nhóm chốt. | NEEDS_CONFIRMATION (F10) | TV4, TV1 | Xác nhận UC cho F10; không tự khôi phục UC-12 hoặc đổi ID đang dùng. |
 
@@ -1817,38 +1907,59 @@ Frontend React chỉ gọi NestJS `/api/v1`; NestJS chọn dữ liệu, gọi Py
 
 Nguồn hiện có: [TV1 integration](../../services/optimizer/TV1_LIVE_INTEGRATION.md), [F5 v2 adapter](../api/tv5-f5-v2-internal-adapter-v1.md), [demo local](../optimizer-research-demo.md), [workflow EIR](../api/tv5-eir-workflow-api-v1.md), [mục lục dữ liệu](../data/README.md). `optimizer-contract.md`, `milp-spec.md` và một số thông báo UI còn mô tả mốc chưa triển khai; không lấy chúng để phủ nhận code hiện có.
 
-Bảng ghi sự tồn tại của code tại snapshot, không xác nhận deployment hay UAT.
+Bảng ghi code tại main đã đối chiếu, không xác nhận deployment hay UAT. Các path dưới `/api/v1` trừ Python nội bộ.
 
-| Endpoint | Phạm vi hiện có | Giới hạn |
+| Endpoint | Hiện trạng | Quyền/gate |
 |---|---|---|
-| `/api/v1/locations`, `/routes`, `/tariffs`, `/shipments` | CRUD NestJS; Frontend qua `apiDataService` | Không tự chuyển dữ liệu nghiên cứu sang vận hành |
-| `POST /api/v1/imports/excel` | Import/dry-run đã có controller và service | Theo `excel-import-v1.md`; insert-only/transaction |
-| `GET /api/v1/plans`, `/plans/:id`, `/plans/:id/allocations` | Đã có controller và Frontend đọc | `POST /api/v1/plans` chưa có |
-| `POST /api/v1/optimizer-research/f4/breakeven`, `/f5/solve` | Demo local NestJS → Python; panel React riêng | Tắt mặc định; fixture F4/BASE F5; không lưu kế hoạch |
-| Python `POST /v1/breakeven`, `/internal/v1/f5/solve`, `/internal/v2/f5/solve` | API nội bộ đã có | Frontend không gọi trực tiếp; v2 chỉ nhận BASE, precomputed risk |
-| `/api/v1/eirs/workflow` và validate/confirm/reject | Workflow local có guard | Token operator không gửi sang browser; chưa production |
-| OCR `POST /v1/extract`, `/v1/validate`, `/v1/travel-times` | API Python nội bộ có mã | F10 chưa nối thành luồng Frontend–NestJS vận hành |
-| F7 comparison / F12 what-if | Chưa có endpoint nghiệp vụ hoàn chỉnh | Fixture/panel không thay kết quả tính mới |
+| `/locations`, `/routes`, `/tariffs`, `/shipments` | CRUD hiện có; GET giữ đường đọc cũ | Ghi chưa role nào được cấp; không suy ADMIN được CRUD |
+| `POST /imports/excel` | dryRun validation hoặc insert-only/transaction | dryRun không ghi; không role nào có shipment:import |
+| `GET /plans`, `/plans/:id`, `/plans/:id/allocations` | Đọc persisted plan | Không có POST /plans tổng quát |
+| `GET /research-planning/scenarios`, `/breakeven/options`, `/plans/:id/cost-comparison` | Đọc scenario/điều kiện/F7 TLC | RESEARCH_SCENARIO_READ_ENABLED, direct loopback; GET chưa có session guard chung |
+| `POST /research-planning/plans` | Giải Hybrid subset và lưu PostgreSQL | PLANNER research:plan:create + auth/CSRF/Origin + research write gate |
+| `POST /research-planning/breakeven`, `/total-cost/options`, `/total-cost` | F4 nguồn hoặc TLC; không tạo plan | PLANNER research:calculate + gate |
+| `POST /optimizer-research/f4/breakeven`, `/f5/solve` | Adapter demo BASE/fixture riêng, không lưu | PLANNER research:calculate + demo gate |
+| `/auth/login`, `/auth/session`, `/auth/me`, `/auth/csrf`, `/auth/logout` | Phiên opaque/cookie và CSRF đã có | AUTH_ENABLED; logout cần session/CSRF/Origin |
+| `POST /auth/users/:userId/revoke-sessions` | Thu hồi phiên user theo ID | ADMIN; không phải CRUD user/role |
+| `/eirs/session/documents` và validate/confirm/reject | Browser upload/review/audit PostgreSQL synthetic | eir:read/upload/validate/review, M5.1 test gate, cấm self-review |
+| `/eirs/workflow`, `/eirs/local-demo`, `/eirs/extract` | Luồng legacy/dev-token có gate riêng | Không mở verified identity bằng cách bật flag cũ; không gửi dev-token vào browser |
+| Python `/v1/breakeven`, `/internal/v1/f5/solve`, `/internal/v2/f5/solve`, `/internal/v1/research-planning/solve` | F4, BASE và Hybrid adapters riêng | Chỉ NestJS gọi; Python không truy cập DB |
+| OCR `/v1/extract`, `/v1/validate`, `/v1/travel-times` | Nội bộ; readiness engine độc lập auth | Không suy health 200 là OCR ảnh sẵn sàng |
+| F12 chạy/lưu What-if mới | Chưa có API hoàn chỉnh | UI đối chiếu evidence offline riêng |
 
-Nguồn: controller/service trong `apps/backend/src/`, `apps/frontend/src/services/apiDataService.ts`, `docs/optimizer-research-demo.md`, `docs/api/tv5-eir-workflow-api-v1.md`.
+Nguồn quyền: [permission registry](../../apps/backend/src/auth/auth.permissions.ts), [business guard](../../apps/backend/src/auth/business-authorization.guard.ts), [session EIR](../../apps/backend/src/eir-workflow/eir-session.controller.ts), [research controller](../../apps/backend/src/research-planning/research-planning.controller.ts). Tài liệu milestone M2/M3/M5 ghi giới hạn ở thời điểm lịch sử; M5.1 và controller hiện hành xác định luồng session mới.
 
 <a id="diagram"></a>
 
 ## Phụ lục B. Sơ đồ Use Case
 
-[Tải file draw.io chỉnh sửa được, gồm 4 trang](diagrams/use-cases.drawio).
+[File draw.io lịch sử, gồm 4 trang](diagrams/use-cases.drawio). Ma trận và Mermaid B.1 mới là căn cứ quyền hiện hành.
 Mỗi trang có bản SVG vector và PNG; dùng cùng mô hình tọa độ, không dồn 11 UC lên một trang.
 
-### B.1 Actor và phạm vi
+### B.1 Actor nghiệp vụ, role và liên kết UC
 
-| Actor | Use Case liên kết |
-|---|---|
-| Điều phối viên forwarder | UC-01…UC-11 |
-| Admin | UC-01; quyền chi tiết chờ xác nhận MVP |
-| Cán bộ quản lý | UC-06, UC-09, UC-10, UC-11; quyền chi tiết chờ xác nhận MVP |
-| Đại diện ICD/sà lan | Chưa có UC được chốt; ghi ở bảng để không tạo actor đứng rời hoặc liên kết suy đoán |
+Actor mô tả trách nhiệm con người; role là tập permission server. Không có ánh xạ một-một đã duyệt cho mọi actor.
 
-Actor–UC dùng association nét liền không mũi tên. Không có nguồn chứng minh actor kế thừa nhau nên không vẽ generalization. Quyền chờ duyệt được ghi chú bằng chữ, không dùng nét đứt association. OCR/Optimizer là thành phần nội bộ, không làm actor bên ngoài ranh giới toàn hệ thống.
+| Actor nghiệp vụ | UC và quyền hiện tại | Chờ phê duyệt |
+|---|---|---|
+| Điều phối viên forwarder | UC-04/05 cần PLANNER; UC-03 cần OCR_UPLOADER/EIR_REVIEWER riêng; UC-06/08/10/11 đọc theo nhóm READ | Không gán toàn bộ UC cho PLANNER; UC-01/02 ghi và UC-07 chưa được cấp |
+| Quản trị hệ thống | UC-F14-01 quản lý/revoke phiên; đọc danh mục/lô/kế hoạch và EIR theo permission | ADMIN không có catalog:write, shipment:write/import, research:plan:create, eir:upload/review |
+| Người số hóa / người duyệt EIR | UC-03.A: OCR_UPLOADER; UC-03.B: EIR_REVIEWER; UC-03.C sửa candidate theo quyền validate/workflow | Không tự review kể cả role kép; người phân công thực tế cần nhóm xác nhận |
+| Cán bộ quản lý/what-if | UC-06/09/10/11 là nhu cầu nghiệp vụ; đọc theo role được server gán | Mapping role PENDING_APPROVAL; chạy What-if mới chưa có |
+| Đại diện ICD/sà lan | Nguồn lịch/sức chở; chưa có UC ghi được duyệt | Mapping role và quyền PENDING_APPROVAL; không tạo role ICD mới |
+
+```mermaid
+flowchart LR
+  P[PLANNER] --> U4[UC-04 F4/TLC]
+  P --> U5[UC-05 tạo kế hoạch nghiên cứu]
+  O[OCR_UPLOADER] --> U3A[UC-03.A upload / OCR]
+  E[EIR_REVIEWER] --> U3B[UC-03.B review khác uploader]
+  RD[ADMIN / PLANNER / VIEWER: nhóm READ] --> U6[UC-06 kết quả]
+  RD --> U11[UC-11 xuất dữ liệu đang đọc]
+  ALL[Các role] --> AU[UC-F14-01 phiên của mình]
+  A[ADMIN] --> RV[Thu hồi phiên theo user ID]
+```
+
+Sơ đồ trên và ma trận mục 6.14 là liên kết hiện hành; giới hạn GET/feature gate vẫn áp dụng. Các ảnh/draw.io dưới đây được giữ làm tài liệu lịch sử về hành vi đích, chưa cập nhật role; association Admin → quản lý danh mục trên ảnh không phải bằng chứng quyền ghi. Không sửa ảnh lịch sử trong đợt đồng bộ Markdown này. OCR/Optimizer là thành phần nội bộ, không phải actor ngoài hệ thống.
 
 ### B.2 Tổng quan P0
 
@@ -1862,7 +1973,7 @@ Actor–UC dùng association nét liền không mũi tên. Không có nguồn ch
 
 [SVG P1](diagrams/use-cases-p1.svg)
 
-F10 chưa có UC được chốt; không tạo lại UC-12. F14 Optional, F15 ngoài phạm vi.
+F10 chưa có UC được chốt; không tạo lại UC-12. F14 dùng UC-F14-01 trong bản Markdown hiện hành; F15 ngoài phạm vi. Hình P1 bên trên là bản lịch sử.
 
 ### B.4 Include / extend — phân rã UC-03
 
@@ -2508,13 +2619,13 @@ Lưu ý: Việc mô tả Acceptance Criteria không đồng nghĩa chức năng 
 | UIQ-05 | Các ràng buộc lập kế hoạch R1–R7 | PENDING_APPROVAL |
 | UIQ-06 | Đã có lịch/thời gian nghiên cứu; cần dữ liệu vận hành xác minh | PENDING_APPROVAL; NEEDS_CONFIRMATION |
 | UIQ-07 | F9 chia phí chưa chốt; F5 cộng CO₂e cả lô đã có, applicability còn chờ duyệt | TBD_CONTRACT; PENDING_APPROVAL |
-| UIQ-08 | Quyền truy cập và phân quyền người dùng | PENDING_APPROVAL |
+| UIQ-08 | Code RBAC hiện có ở mục 6.14; mapping actor/quyền ghi nghiệp vụ và owner approval còn chờ nhóm | IMPLEMENTED_MVP; PENDING_APPROVAL nghiệp vụ |
 
 <a id="uat"></a>
 
 ## Phụ lục F. UAT
 
-Bảo toàn 23 test case nguồn và trạng thái từ CSV gốc. TC023 là kiểm tra phạm vi F15, không thực hiện tích hợp ePort; NOT_RUN là trạng thái bản ghi nguồn, không phải một UAT bắt buộc cho MVP. TC022 chỉ áp dụng khi F14 được duyệt. Bổ sung TC024–TC037 làm overlay kiểm thử cho [F3 MVP baseline TV5](f3-mvp-contract-v1.md); cả 14 ca đều `NOT_RUN`, chưa có actual result/evidence. Không tuyên bố UAT PASS. Tiền điều kiện và kết quả mong đợi tổng quát còn cần TV4 tách ca dữ liệu trước khi nghiệm thu.
+Bảo toàn 23 test case nguồn và trạng thái từ CSV gốc. TC023 là kiểm tra phạm vi F15, không thực hiện tích hợp ePort; NOT_RUN là trạng thái bản ghi nguồn, không phải một UAT bắt buộc cho MVP. TC022 giữ làm ca tổng quát F14; chi tiết kiểm theo code hiện hành tại TC038–TC052, không chờ approval để ghi đặc tả test. Bổ sung TC024–TC037 làm overlay kiểm thử cho [F3 MVP baseline TV5](f3-mvp-contract-v1.md); cả 14 ca đều `NOT_RUN`, chưa có actual result/evidence. Không tuyên bố UAT PASS. Tiền điều kiện và kết quả mong đợi tổng quát còn cần TV4 tách ca dữ liệu trước khi nghiệm thu.
 
 | test_case_id | requirement_id | test_scenario | preconditions | test_steps | expected_result | priority | test_data_type | execution_status | actual_result | evidence | notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2539,7 +2650,7 @@ Bảo toàn 23 test case nguồn và trạng thái từ CSV gốc. TC023 là ki�
 | TC019 | F11 | Kiểm tra hiển thị chỉ số phát thải CO2e | Có hệ số phát thải và phương pháp tính được xác nhận | Mở dashboard; kiểm tra chỉ số CO2e | Hệ thống hiển thị kết quả theo nguồn dữ liệu và phương pháp đã được phê duyệt | P1 | SYNTHETIC | NOT_RUN | — | — | Chưa tự đặt hệ số phát thải |
 | TC020 | F12 | Kiểm tra chức năng What-if | Chức năng What-if đã sẵn sàng và có dữ liệu mẫu | Thay đổi một tham số kịch bản; yêu cầu tính toán lại | Hệ thống hiển thị kết quả kịch bản và phân biệt với phương án hiện tại | P1 | SYNTHETIC | NOT_RUN | — | — | Chờ xác nhận tham số và quy tắc |
 | TC021 | F13 | Kiểm tra xuất báo cáo Excel hoặc PDF | Có dữ liệu kết quả được phép xuất | Chọn chức năng xuất; chọn định dạng được hỗ trợ | Hệ thống tạo tệp xuất và nội dung khớp với dữ liệu được hiển thị | P1 | SYNTHETIC | NOT_RUN | — | — | — |
-| TC022 | F14 | Kiểm tra phân quyền người dùng | Chức năng phân quyền được triển khai và có tài khoản thử nghiệm | Đăng nhập bằng các vai trò khác nhau; thử truy cập chức năng | Hệ thống giới hạn quyền theo cấu hình đã được phê duyệt | OPTIONAL | SYNTHETIC | NOT_RUN | — | — | F14 là chức năng tùy chọn |
+| TC022 | FR-F14-01 | Kiểm tra tổng quát session/RBAC | Tài khoản synthetic và build/gate xác định | Đối chiếu ma trận và chạy TC038–TC052 | Quyền thực thi khớp registry; không coi implementer decision là owner approval | MVP_F14 | SYNTHETIC | NOT_RUN | — | — | Không có UAT mới được chạy |
 | TC023 | F15 | Kiểm tra tích hợp trực tiếp ePort | Không thuộc phạm vi hiện tại | Đối chiếu phạm vi dự án và danh sách chức năng | Ghi nhận F15 ngoài phạm vi; không đánh giá là lỗi UAT của MVP | OUT_OF_SCOPE | SYNTHETIC | NOT_RUN | — | — | Không thực hiện kiểm thử tích hợp |
 
 ### F3 MVP baseline cases — TV5 overlay
@@ -2563,35 +2674,57 @@ Các case dưới đây kiểm tra hành vi đích theo contract TV5, không ch�
 | TC036 | FR-F3-01, FR-F3-06 | Từ chối mutation ngoài boundary local | Backend chạy cấu hình mặc định hoặc local guard không nhận token hợp lệ | Thử upload; thử confirm/reject không có route/token hợp lệ | Upload bị disabled/unauthorized; không public unauthenticated mutation API; không tạo EIR mutation | P0 | SYNTHETIC | NOT_RUN | — | — | Dev token không phải user identity hoặc authorization |
 | TC037 | FR-F3-06, BR-05 | Chỉ confirmed data được dùng downstream | Bộ dữ liệu test có confirmed, pending và rejected EIR | Chạy consumer F10/downstream khi chức năng đó được triển khai | Chỉ confirmed EIR được sử dụng; pending/rejected bị loại; không sửa Shipment/Planning tự động | P0 | SYNTHETIC | NOT_RUN | — | — | F10 chưa phải scope của test Backend này |
 
+### F14/session và pipeline hiện hành — TC038–TC052
+
+Tất cả ca dưới đây là đặc tả nghiệm thu, **NOT_RUN**. Actual result/evidence chưa có; test kỹ thuật được dẫn ở mục 10 không được dùng tự điền PASS. Cần TV4/người nghiệm thu ghi build, tester, thời điểm, dữ liệu và gate. Không dùng DB shared/accepted để chạy mutation test.
+
+| TC | FR liên quan | Mục tiêu | Tiền điều kiện | Thao tác | Kết quả mong đợi | UC | Trạng thái | Actual/evidence |
+|---|---|---|---|---|---|---|---|---|
+| TC038 | FR-F14-01 | Đăng nhập hợp lệ và khôi phục phiên | AUTH bật; user synthetic active | Login đúng; reload; GET session/me | 200, đúng roles/permissions server; cookie HttpOnly; không lưu credential trong browser storage | UC-F14-01 | NOT_RUN | — |
+| TC039 | FR-F14-01 | Sai thông tin đăng nhập | User test; chưa có phiên hợp lệ | Login sai mật khẩu/username; thử lặp theo policy | 401 không lộ user tồn tại; không cấp phiên; throttling theo cấu hình | UC-F14-01 | NOT_RUN | — |
+| TC040 | FR-F14-01 | Thiếu phiên hoặc thiếu quyền | Research gate bật; VIEWER và anonymous | POST F4/TLC/F5 trực tiếp và kiểm controls | Anonymous 401; VIEWER 403; không gọi solver/ghi plan; không chỉ dựa nút disabled | UC-F14-01; UC-04; UC-05 | NOT_RUN | — |
+| TC041 | FR-F14-01; FR-F5-01; FR-F5-08; FR-F5-10 | PLANNER tạo kế hoạch | DB test có scenario ADMITTED; Backend/Python research gate bật; CSRF hợp lệ | Chọn lô/mode; POST plan; GET detail/allocations; replay cùng key | Solver/validator thật; persist đúng tập lô/hash; replay cùng ID không thêm plan; giữ nhãn synthetic | UC-05; UC-F14-01 | NOT_RUN | — |
+| TC042 | FR-F14-01; FR-F3-01; FR-F3-06; FR-F3-09 | OCR_UPLOADER tải và validate EIR | Session gate bật; text-PDF synthetic; OCR sẵn sàng | Upload; đọc pending; gọi validate với snapshot hiện hành; thử confirm | Upload/validate được phép theo API; confirm 403; giữ OCR gốc, không có review audit giả | UC-03; UC-F14-01 | NOT_RUN | — |
+| TC043 | FR-F14-01; FR-F3-01; FR-F3-06; FR-F3-09 | EIR_REVIEWER xác nhận hồ sơ người khác | Pending do uploader A tạo; reviewer B; snapshot hợp lệ | B đọc, sửa/validate, xác nhận thời điểm và confirm; kiểm DB | Confirmed; reviewerUserId=actorId của B, source=session/verified; uploader=A; status+audit atomic | UC-03; UC-F14-01 | NOT_RUN | — |
+| TC044 | FR-F14-01; FR-F3-01; FR-F3-06; FR-F3-09 | EIR_REVIEWER từ chối | Pending do A tạo; reviewer B | Reject reason hợp lệ; thử reason rỗng và snapshot cũ | Reason hợp lệ tạo rejected+audit; invalid/stale không thêm decision; không tự retry | UC-03; UC-F14-01 | NOT_RUN | — |
+| TC045 | FR-F14-01; FR-F3-01; FR-F3-06; FR-F3-09 | Không tự duyệt khi có hai role | User C có upload+review; tự upload pending | Gửi confirm/reject với payload và snapshot HỢP LỆ | 403 EIR_SELF_REVIEW_DENIED; status/audit không đổi; không dùng payload 400 làm bằng chứng self-review | UC-03; UC-F14-01 | NOT_RUN | — |
+| TC046 | FR-F14-01; FR-F1-01; FR-F2-01; FR-F2-05 | ADMIN không ghi nghiệp vụ | ADMIN login; gates hợp lệ hoặc negative config riêng | Thử CRUD catalog/shipments, import ghi, F4/F5, EIR upload/review; kiểm DB | Không action nào được cấp; 403 tại permission boundary hoặc config/gate từ chối sớm; READ/revoke không thành wildcard | UC-01; UC-02; UC-F14-01 | NOT_RUN | — |
+| TC047 | FR-F14-01 | Hết hạn idle và absolute | Phiên test; môi trường kiểm soát clock/DB riêng | Kiểm từng biên idle 30 phút và absolute 8 giờ; gửi action | 401 khi hết hạn; không ghi nghiệp vụ; UI xóa identity; hoạt động không kéo dài absolute | UC-F14-01 | NOT_RUN | — |
+| TC048 | FR-F14-01 | Đăng xuất và đa tab | Hai tab cùng session | Logout một tab; reload/gửi action ở tab còn lại | Logout 204, cookie clear; phiên revoked; request sau 401; không replay mutation | UC-F14-01 | NOT_RUN | — |
+| TC049 | FR-F14-01 | ADMIN thu hồi phiên | ADMIN và target user test | POST revoke-sessions đúng CSRF; target dùng phiên cũ; thử revoke bằng VIEWER | ADMIN 204, target request sau 401; VIEWER 403; không hứa hủy action đã authorize trước revoke | UC-F14-01 | NOT_RUN | — |
+| TC050 | FR-F14-01 | CSRF/Origin và tắt gate | Session đúng quyền; mỗi biến thể test độc lập | Thiếu/sai CSRF, Origin null/sai; tắt research/EIR/auth gate | Mutation bị từ chối trước ghi; lỗi đúng boundary; không tự bật gate hoặc gửi dev-token vào browser | UC-F14-01; UC-03; UC-05 | NOT_RUN | — |
+| TC051 | FR-F14-01 | Quyền đọc không bị mô tả quá mức | Mỗi role; auth/research-read/EIR gates ghi rõ | GET session EIR bằng PLANNER/VIEWER và role có eir:read; kiểm GET catalog/plan cũ | EIR session thiếu eir:read bị 403; có quyền đọc đúng scope. Ghi nhận GET cũ chưa có session guard chung, không giả rằng mọi GET đều được RBAC chặn | UC-F14-01; UC-06 | NOT_RUN | — |
+| TC052 | FR-F14-01; FR-F4-01; FR-F5-01; FR-F7-01; FR-F7-03 | TLC và đối chứng không khả thi | PLANNER; scenario/ledger TLC đủ; ALL_ROAD vi phạm ε | Tính F4 không tạo plan; F5 TLC lưu; đọc F6/F7 và hash/provenance | F4 độc lập F5; F7 hiển thị reference infeasible và chênh lệch có nhãn; không tạo heuristic/giá thiếu, không coi là tiết kiệm vận hành | UC-04; UC-05; UC-06; UC-F14-01 | NOT_RUN | — |
+
 <a id="rtm"></a>
 
 ## Phụ lục G. Truy vết yêu cầu và UAT
 
-Bảng cấp F kế thừa liên kết test nguồn và sửa mã UC theo SRS. Các trạng thái requirement_status trong bảng là trạng thái nguồn, không phải phê duyệt mới. Test chỉ được nối theo F; không tuyên bố mọi FR đã có test đầy đủ. F10 có test dự kiến nhưng vẫn thiếu đặc tả UC. OQ-21 chỉ được xử lý biên tập trong bản đề nghị này, chưa được owner duyệt.
+Bảng cấp F kế thừa liên kết test nguồn và sửa mã UC theo SRS. Các trạng thái requirement_status trong bảng là trạng thái nguồn, không phải phê duyệt mới. Test chỉ được nối theo F; không tuyên bố mọi FR đã có test đầy đủ. F10 có test dự kiến nhưng vẫn thiếu đặc tả UC. F14 có UC-F14-01 và ca riêng TC038–TC052. Cột requirement_status kế thừa trạng thái phê duyệt, không dùng để phủ nhận code hiện có tại mục 10. OQ-21 chỉ được xử lý biên tập trong bản đề nghị này, chưa được owner duyệt.
 
 | requirement_id | requirement_name | priority | use_case_id | test_case_id | srs_reference | requirement_status | test_status | notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| F1 | Quản lý danh mục logistics | P0 | UC-01 | TC001 | #srs | PROPOSED | NOT_RUN | Cần đối chiếu danh mục và quyền thao tác với contract |
-| F2 | Nhập và quản lý thông tin lô hàng | P0 | UC-02 | TC002; TC003; TC004 | #srs | SOURCE_BASED | NOT_RUN | Cần xác nhận trường bắt buộc và cấu trúc Excel |
-| F3 | Số hóa phiếu EIR bằng OCR | P0 | UC-03 | TC005; TC006; TC007; TC024–TC037 | #srs | SOURCE_BASED + TV5_MVP_BASELINE | NOT_RUN | 23 test case gốc được giữ; TV5 overlay provisional, UAT chưa chạy; xem `docs/ba/f3-mvp-contract-v1.md` |
-| F4 | Tính nhanh điểm hòa vốn | P0 | UC-04 | TC008; TC009 | #srs | PENDING_APPROVAL | NOT_RUN | Đã thống nhất không áp ngưỡng cứng; mapping/contract và UAT F4 còn chờ duyệt |
-| F5 | Lập kế hoạch phân bổ container theo tuần | P0 | UC-05 | TC010; TC011 | #srs | PENDING_APPROVAL | NOT_RUN | Chờ xác nhận contract và quy tắc lập kế hoạch R1-R7 |
-| F6 | Hiển thị kết quả phân bổ và tuyến đường | P0 | UC-06 | TC012; TC013 | #srs | PENDING_APPROVAL | NOT_RUN | Không xem tuyến PENDING là VERIFIED; duration_h hiện chưa có dữ liệu xác nhận |
-| F7 | So sánh phương án vận tải | P0 | UC-06 | TC014; TC015 | #srs | PENDING_APPROVAL | NOT_RUN | Cần nguồn dữ liệu chi phí và chỉ tiêu so sánh |
+| F1 | Quản lý danh mục logistics | P0 | UC-01 | TC001; TC046 | #srs | PROPOSED | NOT_RUN | CRUD có code; không role nào có quyền ghi; TC046 kiểm phủ định |
+| F2 | Nhập và quản lý thông tin lô hàng | P0 | UC-02 | TC002; TC003; TC004; TC046 | #srs | SOURCE_BASED | NOT_RUN | CRUD/import có code; ghi/import chưa được cấp; TC046 kiểm phủ định; arbitrary lot chưa vào research solver |
+| F3 | Số hóa phiếu EIR bằng OCR | P0 | UC-03 | TC005; TC006; TC007; TC024–TC037; TC042; TC043; TC044; TC045; TC050; TC051 | #srs | SOURCE_BASED + TV5_MVP_BASELINE | NOT_RUN | Session upload/review đã có; thêm TC042–TC045/TC050/TC051; nhãn synthetic và không self-review |
+| F4 | Tính nhanh điểm hòa vốn | P0 | UC-04 | TC008; TC009; TC052 | #srs | PENDING_APPROVAL | NOT_RUN | Source-only/TLC đã có; TC052 kiểm F4 độc lập F5; giả định/contract vận hành còn chờ duyệt |
+| F5 | Lập kế hoạch phân bổ container theo tuần | P0 | UC-05 | TC010; TC011; TC041; TC052 | #srs | PENDING_APPROVAL | NOT_RUN | Hybrid research HTTP→solver→persist đã có; TC041/TC052; general POST /plans chưa có |
+| F6 | Hiển thị kết quả phân bổ và tuyến đường | P0 | UC-06 | TC012; TC013 | #srs | PENDING_APPROVAL | NOT_RUN | Đọc plan lưu, OSM/schematic khác nhau; lịch nghiên cứu không là Gantt vận hành |
+| F7 | So sánh phương án vận tải | P0 | UC-06 | TC014; TC015; TC052 | #srs | PENDING_APPROVAL | NOT_RUN | ALL_ROAD TLC API riêng; TC052 kiểm reference infeasible; heuristic runtime chưa đầy đủ |
 | F8 | Khóa lô và tối ưu lại | P1 | UC-07 | TC016 | #srs | PROPOSED | NOT_RUN | Chức năng P1; cần xác nhận quy tắc khóa lô |
 | F9 | Phân bổ chi phí sà lan theo TEU | P1 | UC-08 | TC017 | #srs | NOT_PROVIDED | NOT_RUN | Chưa có đủ căn cứ về công thức phân bổ |
-| F10 | Thống kê thời gian vận chuyển từ EIR | P1 | CHƯA CÓ UC — CHỜ DUYỆT | TC018 | #srs | NOT_PROVIDED | NOT_RUN | duration_h chưa có dữ liệu; không tự suy diễn thời gian |
+| F10 | Thống kê thời gian vận chuyển từ EIR | P1 | CHƯA CÓ UC — CHỜ DUYỆT | TC018 | #srs | NOT_PROVIDED | NOT_RUN | Có Python/Mock/local-demo; chưa full session statistics; UC vẫn chờ chốt |
 | F11 | Dashboard phát thải CO2e | P1 | UC-10 | TC019 | #srs | NOT_PROVIDED | NOT_RUN | Cần xác nhận hệ số phát thải và phương pháp tính |
-| F12 | Phân tích kịch bản What-if | P1 | UC-09 | TC020 | #srs | PROPOSED | NOT_RUN | Cần xác nhận tham số và quy tắc kịch bản |
-| F13 | Xuất báo cáo Excel/PDF | P1 | UC-11 | TC021 | #srs | PROPOSED | NOT_RUN | Cần đối chiếu định dạng và nội dung xuất |
-| F14 | Phân quyền người dùng | OPTIONAL | OPTIONAL — KHÔNG CÓ UC RIÊNG | TC022 | #srs | PENDING_APPROVAL | NOT_RUN | Chức năng tùy chọn, phụ thuộc quyết định và nguồn lực nhóm |
+| F12 | Phân tích kịch bản What-if | P1 | UC-09 | TC020 | #srs | PROPOSED | NOT_RUN | Đối chiếu offline có; chạy/lưu What-if mới vẫn khóa |
+| F13 | Xuất báo cáo Excel/PDF | P1 | UC-11 | TC021 | #srs | PROPOSED | NOT_RUN | Excel/bản in PDF có code; cần UAT đúng số/nhãn và mở file |
+| F14 | Phiên đăng nhập và phân quyền | Optional gốc; MVP có code | UC-F14-01 | TC022; TC038–TC052 | #rbac | IMPLEMENTED_MVP; PENDING_APPROVAL nghiệp vụ | NOT_RUN | D1–D9 IMPLEMENTER_DECIDED; không OWNER_APPROVED |
 | F15 | Tích hợp trực tiếp ePort | OUT_OF_SCOPE | OUT_OF_SCOPE | TC023 | #srs | OUT_OF_SCOPE | NOT_APPLICABLE | Ngoài phạm vi hiện tại của dự án |
 
 ### Truy vết 75 FR
 
 | FR | Yêu cầu | UC | TC ở mức F | Bao phủ FR | Kết quả |
 | --- | --- | --- | --- | --- | --- |
-| FR-F1-01 | Tạo điểm nút (KCN, ICD, cảng) | UC-01 | TC001 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F1-01 | Tạo điểm nút (KCN, ICD, cảng) | UC-01 | TC001; TC046 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F1-02 | Sửa / ngừng hoạt động điểm nút | UC-01 | TC001 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F1-03 | Quản lý tuyến (đường bộ / đường thủy) | UC-01 | TC001 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F1-04 | Hiển thị trạng thái xác minh tuyến đường bộ | UC-01 | TC001 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
@@ -2599,39 +2732,39 @@ Bảng cấp F kế thừa liên kết test nguồn và sửa mã UC theo SRS. C
 | FR-F1-06 | Quản lý chuyến sà lan | UC-01 | TC001 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F1-07 | Quản lý nhà xe và tham số hệ thống | UC-01 | TC001 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F1-08 | Nhãn dữ liệu và giới hạn dùng dữ liệu chưa xác minh | UC-01 | TC001 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F2-01 | Nhập lô hàng bằng form | UC-02 | TC002; TC003; TC004 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F2-01 | Nhập lô hàng bằng form | UC-02 | TC002; TC003; TC004; TC046 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F2-02 | Lô trộn 20ft và 40ft | UC-02 | TC002; TC003; TC004 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F2-03 | Cung cấp mẫu Excel nhập liệu | UC-02 | TC002; TC003; TC004 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F2-04 | Kiểm tra workbook không ghi (dry-run) | UC-02 | TC002; TC003; TC004 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F2-05 | Nhập Excel và ghi (insert-only, all-or-nothing) | UC-02 | TC002; TC003; TC004 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F2-05 | Nhập Excel và ghi (insert-only, all-or-nothing) | UC-02 | TC002; TC003; TC004; TC046 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F2-06 | Báo lỗi nhập theo từng ô | UC-02 | TC002; TC003; TC004 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F2-07 | Giới hạn và an toàn file Excel | UC-02 | TC002; TC003; TC004 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F2-08 | Nguồn gốc dữ liệu từng dòng nhập | UC-02 | TC002; TC003; TC004 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F2-09 | Tiền phạt lỡ tàu theo lô (π) | UC-02 | TC002; TC003; TC004 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F3-01 | Tải lên phiếu EIR | UC-03 | TC005; TC006; TC007 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F3-01 | Tải lên phiếu EIR | UC-03 | TC005; TC006; TC007; TC042 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F3-02 | Trích xuất trường từ phiếu | UC-03 | TC005; TC006; TC007 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F3-03 | Hiển thị song song bản gốc và kết quả OCR | UC-03 | TC005; TC006; TC007 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F3-04 | Kiểm tra số container theo ISO 6346 | UC-03 | TC005; TC006; TC007 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F3-05 | Gợi ý sửa ký tự nhầm | UC-03 | TC005; TC006; TC007 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F3-06 | Người dùng sửa, xác nhận hoặc từ chối bản ghi | UC-03 | TC005; TC006; TC007 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F3-06 | Người dùng sửa, xác nhận hoặc từ chối bản ghi | UC-03 | TC005; TC006; TC007; TC043; TC044; TC045 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F3-07 | Bảo vệ thông tin cá nhân trên phiếu | UC-03 | TC005; TC006; TC007 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F3-08 | Lỗi dịch vụ và timeout OCR | UC-03 | TC005; TC006; TC007 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F3-09 | Lưu phiếu và bản ghi EIR | UC-03 | TC005; TC006; TC007 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F4-01 | Tính hòa vốn nhanh một lô | UC-04 | TC008; TC009 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F3-09 | Lưu phiếu và bản ghi EIR | UC-03 | TC005; TC006; TC007; TC042; TC043 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F4-01 | Tính hòa vốn nhanh một lô | UC-04 | TC008; TC009; TC052 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F4-02 | Công thức hòa vốn | UC-04 | TC008; TC009 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F4-03 | Các trạng thái kết quả hòa vốn | UC-04 | TC008; TC009 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F4-04 | Thiếu dữ liệu và dữ liệu giả lập | UC-04 | TC008; TC009 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F4-05 | Khoảng thời gian chờ và thử lại | UC-04 | TC008; TC009 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F5-01 | Tạo kế hoạch tuần | UC-05 | TC010; TC011 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F5-01 | Tạo kế hoạch tuần | UC-05 | TC010; TC011; TC041; TC052 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F5-02 | Mỗi lô được gán đúng một lựa chọn (R1) | UC-05 | TC010; TC011 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F5-03 | Sức chở chuyến sà lan (R2) | UC-05 | TC010; TC011 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F5-04 | Phù hợp cảng đích và thời gian (R3) | UC-05 | TC010; TC011 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F5-05 | Ngưỡng rủi ro lỡ tàu (R4) | UC-05 | TC010; TC011 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F5-06 | Giới hạn chuyến thuê nguyên (R5) và phát thải (R7) | UC-05 | TC010; TC011 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F5-07 | Chạy giải và trạng thái tác vụ | UC-05 | TC010; TC011 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F5-08 | Validator độc lập trước khi hiển thị | UC-05 | TC010; TC011 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F5-08 | Validator độc lập trước khi hiển thị | UC-05 | TC010; TC011; TC041 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F5-09 | Không có phương án khả thi, timeout, lỗi | UC-05 | TC010; TC011 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F5-10 | Tái lập kết quả | UC-05 | TC010; TC011 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F5-10 | Tái lập kết quả | UC-05 | TC010; TC011; TC041 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F5-11 | Nhãn dữ liệu của kế hoạch | UC-05 | TC010; TC011 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F6-01 | Xem danh sách và chi tiết kế hoạch | UC-06 | TC012; TC013 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F6-02 | Bảng phân bổ | UC-06 | TC012; TC013 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
@@ -2640,9 +2773,9 @@ Bảng cấp F kế thừa liên kết test nguồn và sửa mã UC theo SRS. C
 | FR-F6-05 | Xác suất lỡ tàu từng lô | UC-06 | TC012; TC013 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F6-06 | Cảnh báo và trạng thái kết quả | UC-06 | TC012; TC013 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F6-07 | Thông tin tái hiện kết quả | UC-06 | TC012; TC013 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F7-01 | So sánh với «toàn bộ đi xe tải» | UC-06 | TC014; TC015 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F7-01 | So sánh với «toàn bộ đi xe tải» | UC-06 | TC014; TC015; TC052 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F7-02 | So sánh với các phương án cơ sở (baseline) khác | UC-06 | TC014; TC015 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F7-03 | Cùng điều kiện so sánh | UC-06 | TC014; TC015 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F7-03 | Cùng điều kiện so sánh | UC-06 | TC014; TC015; TC052 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F7-04 | Không cam kết mức tiết kiệm | UC-06 | TC014; TC015 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F7-05 | Không có phương án khả thi để so sánh | UC-06 | TC014; TC015 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F8-01 | Khóa lô trong kế hoạch | UC-07 | TC016 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
@@ -2664,7 +2797,7 @@ Bảng cấp F kế thừa liên kết test nguồn và sửa mã UC theo SRS. C
 | FR-F13-01 | Xuất kế hoạch ra Excel | UC-11 | TC021 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F13-02 | Xuất báo cáo PDF | UC-11 | TC021 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
 | FR-F13-03 | Nhãn dữ liệu và thời điểm trên file xuất | UC-11 | TC021 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
-| FR-F14-01 | Phân quyền người dùng | OPTIONAL — KHÔNG CÓ UC RIÊNG | TC022 | CẦN RÀ SOÁT TỪNG FR | CHƯA CHẠY |
+| FR-F14-01 | Phiên đăng nhập và phân quyền | UC-F14-01; UC-03; UC-04; UC-05; UC-06 | TC022; TC038–TC052 | Có ca riêng session/quyền/giới hạn; chưa nghiệm thu | NOT_RUN |
 | FR-F15-01 | Kết nối ePort | OUT_OF_SCOPE | TC023 | OUT_OF_SCOPE | CHƯA CHẠY |
 
 <a id="risks"></a>

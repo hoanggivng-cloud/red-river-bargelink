@@ -44,3 +44,13 @@ curl.exe -i -H "Origin: http://127.0.0.1:5173" http://127.0.0.1:3000/api/v1/heal
 ```
 
 `Access-Control-Allow-Origin` phải bằng origin của từng request. Origin ngoài danh sách không nhận header này; API vẫn có thể trả 200 cho terminal vì browser thực thi CORS.
+
+## EIR local-demo
+
+EIR local-demo uses this same parsed allowlist, including legacy configuration
+and defaults, and additionally restricts mutation origins to localhost,
+127.0.0.1 or [::1]. LAN/staging CORS permission does not authorize EIR writes.
+Mutation requests without Origin or with literal `null` receive 403. Reads
+without Origin keep their existing guard policy. Exact approved loopback Origins
+remain usable when browser Fetch Metadata is cross-site (localhost → 127.0.0.1).
+Production local-demo stays disabled and isolated file storage remains mandatory.

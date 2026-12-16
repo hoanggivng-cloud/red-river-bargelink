@@ -7,7 +7,6 @@ import {
 import { useDataMode } from '../../context/useDataMode'
 import { useRecordDetail } from '../../hooks/useRecordDetail'
 import {
-  DATA_LABEL_META,
   DATA_LABELS,
   FEE_BASES,
   FEE_BASIS_LABELS,
@@ -38,6 +37,7 @@ import { ConfirmDeleteDialog } from '../ui/ConfirmDeleteDialog'
 import type { FeedbackMessage } from '../ui/FeedbackBanner'
 import { ModalDialog } from '../ui/ModalDialog'
 import { PaginationBar } from '../ui/PaginationBar'
+import { CopyErrorButton } from '../ui/CopyErrorButton'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
 import { ProvenanceBlock } from './ProvenanceBlock'
@@ -418,17 +418,17 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
       {!loading && loadError && (
         <StateNotice
           kind="error"
-          title={loadError.title}
+          title={loadError.isOffline ? 'Không tải được dữ liệu' : loadError.title}
           description={
             loadError.isOffline
-              ? `${loadError.message} Bạn vẫn có thể chuyển tab hoặc bấm Thử lại khi Backend sẵn sàng.`
+              ? 'Không kết nối được máy chủ. Kiểm tra kết nối rồi bấm Thử lại.'
               : loadError.message
           }
           actionLabel="Thử lại"
           onAction={triggerReload}
           meta={
             loadError.details.length > 0 ? (
-              <span>{loadError.details.join(' · ')}</span>
+              <CopyErrorButton details={loadError.details} />
             ) : undefined
           }
         />
@@ -467,12 +467,11 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
             <table className="data-table">
               <thead>
                 <tr>
-                  <th scope="col">Mã &amp; Tên biểu phí</th>
-                  <th scope="col">Loại &amp; Phương thức</th>
-                  <th scope="col">Số tiền &amp; Đơn vị</th>
+                  <th scope="col">Biểu phí</th>
+                  <th scope="col">Loại</th>
+                  <th scope="col">Số tiền</th>
                   <th scope="col">Tuyến áp dụng</th>
-                  <th scope="col">Hiệu lực (UTC+7)</th>
-                  <th scope="col">Nhãn &amp; Nguồn</th>
+                  <th scope="col">Hiệu lực</th>
                   <th scope="col" className="col-actions">
                     Thao tác
                   </th>
@@ -480,12 +479,11 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
               </thead>
               <tbody>
                 {items.map((tariff) => {
-                  const labelMeta = DATA_LABEL_META[tariff.dataLabel]
                   return (
                     <tr key={tariff.id}>
                       <td>
-                        <code className="code-pill">{tariff.code}</code>
                         <div className="cell-primary">{tariff.name}</div>
+                        <div className="cell-secondary">{tariff.code}</div>
                       </td>
                       <td>
                         <div>{FEE_KIND_LABELS[tariff.feeKind]}</div>
@@ -503,7 +501,7 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                       </td>
                       <td>
                         {tariff.route ? (
-                          <code className="code-pill">{tariff.route.code}</code>
+                          <span className="cell-break">{tariff.route.code}</span>
                         ) : (
                           <span className="text-muted">Áp dụng chung</span>
                         )}
@@ -517,18 +515,12 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                             : 'Vô thời hạn'}
                         </div>
                       </td>
-                      <td>
-                        <StatusBadge tone={labelMeta.tone}>
-                          {tariff.dataLabel}
-                        </StatusBadge>
-                        <div className="cell-secondary">{tariff.sourceName}</div>
-                      </td>
                       <td className="col-actions">
                         <div className="row-actions">
                           <button
                             type="button"
                             className="icon-btn"
-                            title="Xem chi tiết"
+                            data-tip="Xem chi tiết"
                             aria-label={`Xem chi tiết ${tariff.code}`}
                             onClick={() => detail.open(tariff.id)}
                           >
@@ -538,7 +530,8 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                             type="button"
                             className="icon-btn"
                             disabled={!writeAccess.canWrite}
-                            title={writeAccess.reason ?? 'Chỉnh sửa'}
+                            data-tip="Chỉnh sửa"
+                            title={writeAccess.reason ?? undefined}
                             aria-label={`Chỉnh sửa ${tariff.code}`}
                             onClick={() => {
                               setEditingItem(tariff)
@@ -551,7 +544,8 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                             type="button"
                             className="icon-btn icon-btn--danger"
                             disabled={!writeAccess.canWrite}
-                            title={writeAccess.reason ?? 'Xóa'}
+                            data-tip="Xóa"
+                            title={writeAccess.reason ?? undefined}
                             aria-label={`Xóa ${tariff.code}`}
                             onClick={() => {
                               setDeleteError(null)
@@ -728,7 +722,7 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
         itemLabel={
           deleteTarget ? `${deleteTarget.code} (${deleteTarget.name})` : ''
         }
-        warningNote="Nếu biểu phí đang bị ràng buộc dữ liệu khác, Backend sẽ từ chối xóa (HTTP 409 Conflict)."
+        warningNote="Biểu phí đang được dữ liệu khác sử dụng thì không xóa được."
         errorMessage={deleteError}
         deleting={deleting}
         onCancel={() => {

@@ -48,7 +48,7 @@ export function TotalCostResult({ reply, hideSensitivity = false }: { reply: Tlc
     <SectionCard title="Kết quả cho tập lô đã chọn" description="Chi phí theo giả định nghiên cứu; chưa phải báo giá vận hành.">
       <p>{reply.cohort.origin} · {reply.cohort.lotCount} lô · {reply.cohort.containers20ft}×20ft + {reply.cohort.containers40ft}×40ft · {reply.cohort.totalTeu} TEU<small className="f4-raw-code">{reply.scenarioId}</small></p>
       <p>{reply.serviceType === 'FULL_CHARTER_COHORT' ? 'Thuê chuyến ở cấp toàn tập lô; không phân bổ xuống từng lô, không cộng giá slot.' : 'Mua chỗ định kỳ; không cộng phí thuê nguyên chuyến.'}</p>
-      {a.status === 'INSUFFICIENT_DATA' || a.missingInputs.length > 0 ? <p role="alert">Thiếu dữ liệu bắt buộc: {a.missingInputs.join(', ')}. Không có kết luận.</p> : <p role="status"><strong>Theo mô phỏng này: </strong>{a.recommendation === 'MULTIMODAL' ? 'Đa phương thức có chi phí thấp hơn.' : a.recommendation === 'INDIFFERENT' ? 'Hai phương án bằng chi phí.' : a.recommendation === 'ROAD' ? `Phương án sà lan không tiết kiệm chi phí: xe tải thấp hơn${deltaNum !== null && deltaNum < 0n ? ` ${money(String(-deltaNum))}` : ''}.` : 'Backend chưa đưa ra phương án có chi phí thấp hơn.'} Kết luận phụ thuộc các giả định phía dưới.</p>}
+      {a.status === 'INSUFFICIENT_DATA' || a.missingInputs.length > 0 ? <p role="alert">Thiếu dữ liệu bắt buộc: {a.missingInputs.join(', ')}. Không có kết luận.</p> : <p role="status"><strong>Theo mô phỏng này: </strong>{a.recommendation === 'MULTIMODAL' ? 'Đa phương thức có chi phí thấp hơn.' : a.recommendation === 'INDIFFERENT' ? 'Hai phương án bằng chi phí.' : a.recommendation === 'ROAD' ? 'Xe tải có chi phí thấp hơn.' : 'Backend chưa đưa ra phương án có chi phí thấp hơn.'} Kết luận phụ thuộc các giả định phía dưới.</p>}
       <div className="f4-cost-overview" aria-label="Kết quả so sánh chi phí">
         <div className={`f4-cost-card${a.recommendation === 'ROAD' ? ' f4-cost-card--best' : ''}`}>
           <div className="f4-cost-card__head">
@@ -78,12 +78,12 @@ export function TotalCostResult({ reply, hideSensitivity = false }: { reply: Tlc
       {bars && <div className="f4-cost-bars" aria-label="Biểu đồ tỷ lệ chi phí hai phương án">
         <div className="f4-cost-bar-row">
           <span className="f4-cost-bar-label">Xe tải</span>
-          <div className="f4-cost-bar-track"><div className={`f4-cost-bar-fill${a.recommendation === 'ROAD' ? ' f4-cost-bar-fill--best' : ' f4-cost-bar-fill--road'}`} style={{ width: `${bars.roadPct}%` }} /></div>
+          <div className="f4-cost-bar-track"><div className={`f4-cost-bar-fill f4-cost-bar-fill--road${a.recommendation === 'ROAD' ? ' f4-cost-bar-fill--best' : ''}`} style={{ width: `${bars.roadPct}%` }} /></div>
           <span className="f4-cost-bar-value">{money(a.roadCostVnd)}</span>
         </div>
         <div className="f4-cost-bar-row">
           <span className="f4-cost-bar-label">Đa phương thức</span>
-          <div className="f4-cost-bar-track"><div className={`f4-cost-bar-fill${a.recommendation === 'MULTIMODAL' ? ' f4-cost-bar-fill--best' : ' f4-cost-bar-fill--multi'}`} style={{ width: `${bars.multiPct}%` }} /></div>
+          <div className="f4-cost-bar-track"><div className={`f4-cost-bar-fill f4-cost-bar-fill--multi${a.recommendation === 'MULTIMODAL' ? ' f4-cost-bar-fill--best' : ''}`} style={{ width: `${bars.multiPct}%` }} /></div>
           <span className="f4-cost-bar-value">{money(a.multimodalCostVnd)}</span>
         </div>
       </div>}
