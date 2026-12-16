@@ -4,6 +4,7 @@ Notebook dùng để đọc kết quả và giới hạn nghiên cứu; không p
 
 | Notebook | Nội dung |
 |---|---|
+| [Thuật toán F4–F5 và hòa vốn](F4_F5_Planning_Algorithms_Report.ipynb) | Báo cáo riêng: kiểm chuyến, ledger và hòa vốn bậc số chuyến, MILP xe tải/sà lan, kiểm ALL_ROAD, giới hạn tối ưu tuyến |
 | [TV2 Logistics](TV2_Logistics_Data_Research_v1.ipynb) | Phân tích dữ liệu lịch sử; đối chiếu DATA-18C/19/20A, Hybrid/TLC và pin nguồn; 14 code cell |
 | [TV3 OCR](TV3_OCR_Evaluation_v1.ipynb) | Đối chiếu các report synthetic/real-public đến 14/12; ghép sample_id và kiểm ground truth; 11 code cell |
 | [Quy trình TV2 — 14 notebook](tv2_research_workflow/README.md) | Nguồn → địa điểm → routing/access → giá/phí → thời gian/sức chở → cost/provenance → contract/dataset/ledger; tái lập lịch sử và đối chiếu main riêng |
@@ -43,3 +44,5 @@ python -m nbconvert --to notebook --execute --output TV3_OCR_Evaluation_v1.execu
 Môi trường đọc đã chạy: Windows, Python 3.13.5; pandas 2.3.2, NumPy 2.3.2, Matplotlib 3.10.5, nbformat 5.11.0, nbclient 0.11.0, nbconvert 7.17.1, ipykernel 7.2.0, openpyxl 3.1.5. Đây là môi trường đọc artifacts, không thay yêu cầu Python 3.11 cho service Optimizer/OCR; chưa chứng nhận notebook trên mọi phiên bản/kernel.
 
 Đọc các cell trước khi chạy; output là kết quả mới trong môi trường của người chạy, không tự thành bằng chứng nghiệm thu. Không điền MISSING, sửa artifact/manifest hoặc đổi trạng thái nghiên cứu. Cước mua chỗ sà lan khác chi phí thuê nguyên chuyến; RESEARCH_APPROVED khác logistics-ready. Ngưỡng hòa vốn trong notebook chỉ có giá trị cho đúng giả định/đơn vị đang xét, không chuyển thành ngưỡng container bắt buộc của F5.
+
+Notebook thuật toán F4–F5 gọi mã gốc TypeScript và Python, cần **Python 3.11**, dependency Optimizer và `nbformat nbclient ipykernel matplotlib`; chạy `npm ci` trong `apps/backend` trước để có `tsx`. Từ repo root, cài `python -m pip install -e services/optimizer nbformat nbclient ipykernel matplotlib`, chọn kernel đó rồi Run All. Không cần DB, service HTTP hoặc graph OSM. Nó giữ riêng kết quả F4 TLC và MILP Hybrid gốc vì phạm vi phí/rủi ro khác nhau; không dùng fixture kiểm thử làm số liệu báo cáo.

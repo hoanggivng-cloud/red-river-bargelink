@@ -1,0 +1,82 @@
+{
+  "pr": 95,
+  "source_commit": "55db97d5b92e52151a048fc57c974a6901282f64",
+  "base_commit": "9ae6a4ef45de6f0603387a72da3a369e623f0ac2",
+  "main_commit": "df99d45aeb2648964595bf9229927388dd6c181d",
+  "changed_path_count": 10,
+  "file_count": 10,
+  "deleted_paths": [],
+  "files": [
+    {
+      "path": "PROJECT_MEMORY.md",
+      "git_blob": "001a5cbe7864e54ede4ac2ce02a3c3dd9fcadf31",
+      "mode": "100644",
+      "size_bytes": 279713,
+      "sha256": "f9cc28939431a42f77e00257cca639a248c144c54063170496e2fabfa22122bf"
+    },
+    {
+      "path": "apps/frontend/src/components/planning/F4ResearchWorkflow.tsx",
+      "git_blob": "25e72a924847bf043f1a82520ef0d33181394391",
+      "mode": "100644",
+      "size_bytes": 15672,
+      "sha256": "3b6f463581679b4be6bca6d52b2f4e32a1559fa5e3d13ce3ea9c8db250568c87"
+    },
+    {
+      "path": "apps/frontend/src/components/planning/F4Selection.tsx",
+      "git_blob": "5b43ae171e1f4d1470269fd0872bb35609f5da61",
+      "mode": "100644",
+      "size_bytes": 5301,
+      "sha256": "fb524a624019a396a21f17fe0f17e5a62909f8c6baaad9de48215c32f2864401"
+    },
+    {
+      "path": "apps/frontend/src/components/planning/F5ResearchWorkflow.tsx",
+      "git_blob": "869d2a2202fe244c847757e9a866c23e872a6fbf",
+      "mode": "100644",
+      "size_bytes": 32040,
+      "sha256": "ea3fdc87860891aac40625ce6f769d85403d03bb0db7276fcfad08999583b8a1"
+    },
+    {
+      "path": "apps/frontend/src/components/planning/f5Transport.css",
+      "git_blob": "c401c37e3b39f17a8952a7790d4d372efeebf9bc",
+      "mode": "100644",
+      "size_bytes": 8376,
+      "sha256": "174748a383d3e63c757cf93ae54fbb50ba1d9eff4721f5f48c30350d5d0771bc"
+    },
+    {
+      "path": "apps/frontend/src/pages/PlanningPage.tsx",
+      "git_blob": "bf9cb26c8ded3edfb69ff24036b53a5de0ecc831",
+      "mode": "100644",
+      "size_bytes": 4780,
+      "sha256": "2675a193b2130d1ec7e8d41ac4707bf739b02300911d2f397ddf264fa54f9286"
+    },
+    {
+      "path": "apps/frontend/tests/f4-workflow.test.mjs",
+      "git_blob": "fea355efd0ff3cbfb752dc8f45e75bd05adafe8a",
+      "mode": "100644",
+      "size_bytes": 5875,
+      "sha256": "b0f7842c7c4a231614c11dc5921333c84edfb8b5c22e6558ff9002e4879db295"
+    },
+    {
+      "path": "apps/frontend/tests/p0.test.mjs",
+      "git_blob": "ad316a3200c1680a518a695b212cfcfc02e309c0",
+      "mode": "100644",
+      "size_bytes": 16355,
+      "sha256": "93eff5feb9728b6eafb2f2cca566e896a4828a0ed9e47b283960b67de254bc0b"
+    },
+    {
+      "path": "notebooks/F4_F5_Planning_Algorithms_Report.ipynb",
+      "git_blob": "301960ef99dd61cc8d1c9b1890d3145e91ce218d",
+      "mode": "100644",
+      "size_bytes": 154456,
+      "sha256": "c5e7b519d25121a7ec7bd5bb3d837f54dc1ef4dcaaea03efac5f6ca7af47d9cc"
+    },
+    {
+      "path": "notebooks/README.md",
+      "git_blob": "2730e68d6f6239692485796e7af421351e7bbafc",
+      "mode": "100644",
+      "size_bytes": 6464,
+      "sha256": "462af201cd09a00dd4bd2be26f80f6e91f42a82fa7d44d0165a6e729a2dae194"
+    }
+  ],
+  "archive_sha256": "030e4e69c52c73159c448a919c3db03bd540aaaaaa4911cefd81a671ea163dd8"
+}
