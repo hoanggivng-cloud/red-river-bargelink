@@ -53,12 +53,16 @@ describe('EirWorkflowService', () => {
     });
 
     expect(uploads.extract).toHaveBeenCalledWith(file);
-    expect(persistence.createPending).toHaveBeenCalledWith({
-      file,
-      ocrResult: ocr,
-      dataLabel: DataLabel.synthetic,
-      shipmentId: 'shipment-uuid',
-    });
+    expect(persistence.createPending).toHaveBeenCalledWith(
+      {
+        file,
+        ocrResult: ocr,
+        dataLabel: DataLabel.synthetic,
+        shipmentId: 'shipment-uuid',
+      },
+      undefined,
+      undefined,
+    );
     expect(review.loadPendingHistory).toHaveBeenCalledWith({
       documentId: document.id,
     });
@@ -67,6 +71,7 @@ describe('EirWorkflowService', () => {
       attemptNumber: 1,
       ocrResult: ocr,
       snapshot,
+      replayed: false,
     });
   });
 

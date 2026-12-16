@@ -1,5 +1,5 @@
 import { TV2_RESEARCH_NODES, type F6MapNodeRole } from '../data/researchNodes'
-import type { DataLabel, LocationRecord } from '../types/catalog'
+import { NODE_TYPE_LABELS, type DataLabel, type LocationRecord } from '../types/catalog'
 import type {
   F6AllocationViewRecord,
   F6NodeReference,
@@ -52,6 +52,16 @@ export type F6MapNode = {
   logisticsReady: boolean
   coordinateRole: string | null
   linkedShipmentIds: string[]
+  /** Present only for F1 catalogue markers shown without a plan (Backend Mode). */
+  catalog?: F6MapNodeCatalogDetails
+}
+
+export type F6MapNodeCatalogDetails = {
+  nodeTypeLabel: string
+  verificationLabel: string
+  approvalLabel: string
+  operationallyVerified: boolean
+  warning: string | null
 }
 
 export type F6SchematicLeg = {
@@ -252,6 +262,11 @@ function classifyLocationRecordRole(loc: LocationRecord): F6MapNodeRole {
   if (loc.nodeType === 'seaport') {
     if (code.endsWith('_GATE')) return 'port_gate'
     if (code.endsWith('_BERTH')) return 'port_berth'
+  }
+  // F1 stores TV2 barge berths as inland ports; the facility comes from the stable node code.
+  if (loc.nodeType === 'inland_port') {
+    if (/^ICD\d+_BERTH$/.test(code)) return 'icd_berth'
+    if (/^PORT\d+_BERTH$/.test(code)) return 'port_berth'
   }
   return 'other'
 }
@@ -601,5 +616,96 @@ export function decideF6ViewportFit(
       selectionKey,
       fittedSelection: fitJourney || alreadyFittedSelection,
     },
+  }
+}
+
+export type F1CatalogExcludedLocation = {
+  code: string
+  name: string
+  reason: string
+}
+
+export type F1CatalogMapResult = {
+  model: F6MapModel
+  excluded: F1CatalogExcludedLocation[]
+  unverifiedCount: number
+}
+
+function hasValidWgs84(loc: LocationRecord): boolean {
+  return Number.isFinite(loc.latitude) && Math.abs(loc.latitude) <= 90 &&
+    Number.isFinite(loc.longitude) && Math.abs(loc.longitude) <= 180
+}
+
+/**
+ * Builds markers for the F1 location catalogue returned by NestJS, without any plan or route.
+ * Status comes from the record and its TV2 provenance only; nothing is promoted or inferred.
+ * Synthetic records without provenance are test fixtures whose coordinates are placeholders,
+ * so they are listed as not drawn instead of being shown as places on the corridor.
+ */
+export function buildF1CatalogMapModel(locations: LocationRecord[]): F1CatalogMapResult {
+  const nodes: F6MapNode[] = []
+  const excluded: F1CatalogExcludedLocation[] = []
+  for (const loc of locations) {
+    const provenance = loc.tv2Provenance ?? null
+    if (!provenance && loc.dataLabel === 'synthetic') {
+      excluded.push({
+        code: loc.code,
+        name: loc.name,
+        reason: 'Địa điểm kiểm thử synthetic; tọa độ chỉ là giá trị giữ chỗ, không phải vị trí thực.',
+      })
+      continue
+    }
+    if (!hasValidWgs84(loc)) {
+      excluded.push({ code: loc.code, name: loc.name, reason: 'Thiếu hoặc sai tọa độ WGS84.' })
+      continue
+    }
+    const operationallyVerified = provenance
+      ? provenance.verificationStatus === 'VERIFIED' && provenance.fieldVerified && provenance.logisticsReady && loc.isActive
+      : loc.dataLabel === 'real' && loc.isActive
+    const verificationLabel = provenance
+      ? `${provenance.verificationStatus === 'PENDING' ? 'Chờ xác minh (PENDING)' : provenance.verificationStatus} · ${provenance.fieldVerified ? 'đã khảo sát thực địa' : 'chưa khảo sát thực địa'}`
+      : loc.dataLabel === 'real' ? 'Theo danh mục Backend' : 'Chưa xác minh'
+    const approvalLabel = provenance
+      ? provenance.researchApprovalStatus === 'RESEARCH_APPROVED'
+        ? 'Chỉ được duyệt cho nghiên cứu'
+        : provenance.researchApprovalStatus
+      : 'Chưa có thông tin phê duyệt'
+    const warning = operationallyVerified
+      ? null
+      : provenance
+        ? 'Địa điểm nghiên cứu TV2, chưa xác minh; không dùng cho kế hoạch vận hành.'
+        : 'Chưa xác minh vận hành; không dùng cho kế hoạch vận hành.'
+    nodes.push({
+      id: loc.id,
+      code: loc.code,
+      name: loc.name,
+      role: classifyLocationRecordRole(loc),
+      latitude: loc.latitude,
+      longitude: loc.longitude,
+      dataLabel: loc.dataLabel,
+      sourceName: loc.sourceName,
+      verificationStatus: verificationLabel,
+      logisticsReady: provenance?.logisticsReady === true,
+      coordinateRole: provenance?.coordinateRole ?? null,
+      linkedShipmentIds: [],
+      catalog: {
+        nodeTypeLabel: `${NODE_TYPE_LABELS[loc.nodeType] ?? loc.nodeType}${loc.isActive ? '' : ' · không hoạt động'}`,
+        verificationLabel,
+        approvalLabel,
+        operationallyVerified,
+        warning,
+      },
+    })
+  }
+  return {
+    model: {
+      nodes,
+      schematicLegs: [],
+      endpointsByAllocationId: new Map(),
+      geometryAvailable: false,
+      geometryNotice: 'Backend chưa cung cấp hình học tuyến (GeoJSON/Polyline); bản đồ không vẽ tuyến.',
+    },
+    excluded,
+    unverifiedCount: nodes.filter((node) => !node.catalog?.operationallyVerified).length,
   }
 }

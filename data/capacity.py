@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
+import importlib.util
 import json
 import re
 from collections import Counter
@@ -262,9 +263,11 @@ def source_facts():
 
 
 def generate():
-    protected = read_json(OUT / "protected_inputs.json")
-    for filename, expected in protected.items():
-        require(sha(ROOT / filename) == expected, "Protected file changed: " + filename)
+    # Source Lock v2 (TV2-DATA-13L): the historical snapshot is verified by data/source_lock.py.
+    spec = importlib.util.spec_from_file_location("source_lock", ROOT / "data/source_lock.py")
+    lock = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lock)
+    protected = lock.verify_historical_lock(OUT / "protected_inputs.json", ROOT)
     config, cases = (
         read_json(OUT / "model_config.json"),
         read_json(OUT / "fixture_cases.json"),

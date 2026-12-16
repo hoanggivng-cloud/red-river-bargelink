@@ -1,5 +1,4 @@
 import type { Health, HealthState, ServiceStatus } from './api/client'
-import { getApiBaseUrl } from './api/client'
 import {
   CheckCircleIcon,
   CpuIcon,
@@ -11,36 +10,27 @@ import { SectionCard } from './components/ui/SectionCard'
 import { StateNotice } from './components/ui/StateNotice'
 import { StatusBadge } from './components/ui/StatusBadge'
 import { useDataMode } from './context/useDataMode'
-import { useHealthStatus } from './hooks/useHealthStatus'
 
 type HealthStatusProps = {
-  state?: HealthState
-  onRefresh?: () => void
+  state: HealthState
+  onRefresh: () => void
 }
 
 const SERVICE_ITEMS: ReadonlyArray<{
   key: keyof Omit<Health, 'status'>
   label: string
-  role: string
-  endpointNote: string
 }> = [
   {
     key: 'db',
     label: 'PostgreSQL / PostGIS',
-    role: 'Lưu trữ danh mục, lô hàng, kế hoạch & tọa độ không gian',
-    endpointNote: 'SELECT 1 via Prisma / NestJS',
   },
   {
     key: 'optimizer',
     label: 'Python Optimizer',
-    role: 'Adapter nội bộ giải MILP, hòa vốn F4, mô phỏng rủi ro & CO₂e',
-    endpointNote: 'HTTP nội bộ qua NestJS',
   },
   {
     key: 'ocr',
     label: 'Python OCR',
-    role: 'Trích xuất phiếu EIR, kiểm tra ISO 6346 & thống kê F10',
-    endpointNote: 'HTTP nội bộ qua NestJS',
   },
 ]
 
@@ -66,10 +56,9 @@ export default function HealthStatus({
   state: externalState,
   onRefresh: externalRefresh,
 }: HealthStatusProps) {
-  const internal = useHealthStatus()
   const { dataMode } = useDataMode()
-  const state = externalState ?? internal.state
-  const handleRefresh = externalRefresh ?? internal.refresh
+  const state = externalState
+  const handleRefresh = externalRefresh
 
   const overallBadge = (() => {
     if (state.kind === 'loading') {
@@ -95,8 +84,8 @@ export default function HealthStatus({
 
   return (
     <SectionCard
-      title="Trạng thái kết nối dịch vụ (Health API)"
-      description={`Frontend chỉ gọi duy nhất NestJS REST API (${getApiBaseUrl()}/health).`}
+      title="Kết nối dịch vụ"
+      description="Trạng thái Backend, cơ sở dữ liệu và các dịch vụ xử lý."
       headerRight={
         <div className="health-header-actions">
           {overallBadge}
@@ -118,16 +107,14 @@ export default function HealthStatus({
       <div aria-live="polite" className="health-panel">
         {dataMode === 'mock' && (
           <div className="form-note" style={{ marginBottom: '12px' }}>
-            <strong>Lưu ý khi bật Mock Mode:</strong> Thẻ Health API bên dưới
-            vẫn kiểm tra trực tiếp <code>GET /api/v1/health</code> của NestJS
-            Backend thật, không giả lập Backend online.
+            <strong>Chế độ mô phỏng:</strong> Dữ liệu màn hình là synthetic; trạng thái kết nối bên dưới vẫn được kiểm tra trực tiếp.
           </div>
         )}
         {state.kind === 'loading' && (
           <StateNotice
             kind="loading"
             title="Đang kiểm tra kết nối tới NestJS Backend…"
-            description="Đang gửi yêu cầu GET /api/v1/health để xác nhận trạng thái PostgreSQL, Optimizer và OCR."
+            description="Đang xác nhận kết nối tới Backend, cơ sở dữ liệu, Optimizer và OCR."
           />
         )}
 
@@ -173,8 +160,6 @@ export default function HealthStatus({
                       {statusBadgeFor(status)}
                     </div>
                     <h3 className="service-tile__name">{item.label}</h3>
-                    <p className="service-tile__role">{item.role}</p>
-                    <p className="service-tile__note">{item.endpointNote}</p>
                   </article>
                 )
               })}

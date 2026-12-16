@@ -1,0 +1,23 @@
+assumption_id,statement,parameters,sensitivity,to_replace
+H01,"Weekly demand levels 40/80/140 TEU are design levels, not observed volumes",DEMAND_WEEKLY_TEU_MODE.*,HIGH,Replace with customs/port statistics per KCN if obtained
+H02,KCN shares drawn from Dirichlet(2) per scenario; no ranking of KCN asserted,DEMAND_KCN_SHARE_DIRICHLET_ALPHA,HIGH,Sensitivity: rerun with fixed shares when a source exists
+H03,All lots ready Mon 00:00-20:00Z (F5 ICD-PASS-for-every-pair contract),DEMAND_READY_WINDOW,MEDIUM,TV1 could relax by allowing per-pair ICD status other than PASS
+H04,"Vessel cut-off = ready + triangular(48,96,168) h; not ETA-24h DATA-19 sample",DEMAND_CUTOFF_OFFSET_H,HIGH,Replace with carrier cut-off schedule
+H05,"Net cargo triangular per box; tare 2,200/3,750 kg","DEMAND_NET_CARGO_T.*, CONTAINER_TARE_KG",MEDIUM,DATA-20A LOT_NET_CARGO_MASS is MISSING
+H06,Two scheduled sailings Tue/Fri 03:00Z + optional Thu charter,SCHEDULE_*,HIGH,Not a real ICD Que Vo timetable
+H07,48 TEU bookable per scheduled sailing; charter 72 TEU,"SCHEDULE_BOOKABLE_TEU_SCHEDULED, SCHEDULE_CHARTER_NOMINAL_TEU",HIGH,No booking capacity source
+H08,Dry season capacity x0.75; wet transit x1.15 and wider delay,SEASON_*,HIGH,DATA-19 navigation effect NOT_ESTABLISHED
+H09,"Barge departure delay triangular dry (0,1,6) / wet (0,2,8) h; never 0",BARGE_DEPARTURE_DELAY_H.*,HIGH,DATA-19 T03 remains MISSING; not written back
+H10,"Charter fixed cost = 60 x MSC 20ft slot fee (109,200,000 VND)",CHARTER_FIXED_VND_PER_TRIP,HIGH,FIXED_TRIP_CHARTER_PRICE MISSING
+H11,"FX 26,000 VND/USD",FX_USD_VND,MEDIUM,FX_FOR_VND_MODEL MISSING
+H12,"Feeder = max(floor, TTL x d_ICD/d_PORT x 1.5)",FEEDER_*,HIGH,KCN->ICD prices MISSING
+H13,TTL linehaul used as road price although REFERENCE_ONLY/auto_include=false,TTL_<KCN>_<ft>,HIGH,"Direction, VAT, tolls, terminal unverified"
+H14,"Scheduled barge cost = MSC slot fee only (no ICD/HICT barge lifts), as in research-semi-synthetic run",MSC_BARGE_SLOT,MEDIUM,HANDLING_THC_BOUNDARY UNVERIFIED
+H15,ROAD planned elapsed 8 h for the deadline precheck,ROAD_PLANNED_ELAPSED_H,LOW,road_times MISSING
+H16,ICD cut-off = departure - 2 h; accept/load windows from DATA-19 modes,ICD_*,MEDIUM,No published ICD cut-off
+H17,Barge distance 115 km (CONTEXT_ONLY news) and 110 m vessel class factor,"BARGE_DISTANCE_KM, BARGE_EMISSION_VESSEL_CLASS",MEDIUM,DATA-20A barge distance/class MISSING
+H18,"Penalty 1,500,000 VND/container and beta 1000 bps copied from BASE policy","PENALTY_VND_PER_CONTAINER, BETA_BPS",MEDIUM,"Policy, not a source"
+H19,"Season mapping dry=S2_DRY_OPERATING, wet=S1_FLOOD_OPERATING",season_weeks,MEDIUM,PENDING TV5 approval
+H20,KCN006 uses BLOCKED_ORIGIN_CONNECTOR candidate distances (not the unapproved trial connector),route_review ROAD_KCN006_*,MEDIUM,Approval of KCN006 connector pending
+H21,Road routes UNVERIFIED (ICD) / RESTRICTED (PORT) used for distance and CO2e only; legality NOT_DEMONSTRATED,route_review,HIGH,ROAD-FINAL/ROAD-LEGAL not self-approved here
+H22,"DWT used as an upper weight budget, not certified cargo allowance","TC011_DWT, ND54_DWT",MEDIUM,Conservative admission may reject HIGH scenarios

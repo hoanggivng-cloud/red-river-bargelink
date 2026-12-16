@@ -145,6 +145,19 @@ def verdicts(
             if p95 is None
             else _partial(group, "MET" if p95 <= target else "NOT MET")
         )
+    overall_p95 = overall.get("milliseconds", {}).get("p95")
+    out["time_overall_p95_le_5s"] = (
+        "NOT EVALUABLE: no timed sample"
+        if overall_p95 is None
+        else _partial(overall, "MET" if overall_p95 <= 5000.0 else "NOT MET")
+    )
+    if ocr_only is not None:
+        ocr_p95 = ocr_only.get("milliseconds", {}).get("p95")
+        out["time_scan_image_p95_le_5s"] = (
+            "NOT EVALUABLE: no timed sample"
+            if ocr_p95 is None
+            else _partial(ocr_only, "MET" if ocr_p95 <= 5000.0 else "NOT MET")
+        )
     blocked = overall.get("invalid_container_blocked_rate")
     if blocked is None:
         out["invalid_container_always_blocked"] = (

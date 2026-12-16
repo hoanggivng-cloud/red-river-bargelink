@@ -515,6 +515,21 @@ def test_first_failing_check_decides_the_code(make, expected, solver_calls):
         b"\xff\xfe\x00bad",
         b"[" * 200000,  # RecursionError in the parser must not escape
     ],
+    # Pytest puts the node ID in PYTEST_CURRENT_TEST; raw payload IDs exceed
+    # Windows' environment-variable limit before the parser test can run.
+    ids=[
+        "empty",
+        "open-object",
+        "array",
+        "null",
+        "number",
+        "string",
+        "duplicate-keys",
+        "nan",
+        "infinity",
+        "invalid-utf8",
+        "deep-nesting",
+    ],
 )
 def test_malformed_json_is_400_invalid_envelope(raw, solver_calls):
     response = CLIENT.post(sup.ROUTE, content=raw)

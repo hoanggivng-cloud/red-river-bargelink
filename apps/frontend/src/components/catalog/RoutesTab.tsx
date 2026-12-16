@@ -7,7 +7,6 @@ import {
 import { useDataMode } from '../../context/useDataMode'
 import { useRecordDetail } from '../../hooks/useRecordDetail'
 import {
-  DATA_LABEL_META,
   DATA_LABELS,
   TRANSPORT_MODE_LABELS,
   TRANSPORT_MODES,
@@ -29,9 +28,11 @@ import { ConfirmDeleteDialog } from '../ui/ConfirmDeleteDialog'
 import type { FeedbackMessage } from '../ui/FeedbackBanner'
 import { ModalDialog } from '../ui/ModalDialog'
 import { PaginationBar } from '../ui/PaginationBar'
+import { CopyErrorButton } from '../ui/CopyErrorButton'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
 import { ProvenanceBlock } from './ProvenanceBlock'
+import { useCatalogWriteAccess } from '../../context/useCatalogWriteAccess'
 import { RouteFormModal } from './RouteFormModal'
 
 type RoutesTabProps = {
@@ -53,6 +54,7 @@ export function RoutesTab({
   onCatalogMutated,
 }: RoutesTabProps) {
   const { dataService, dataMode, mockSimulation } = useDataMode()
+  const writeAccess = useCatalogWriteAccess()
   const [page, setPage] = useState(1)
   const [limit, setLimit] = useState(20)
   const [searchInput, setSearchInput] = useState('')
@@ -340,6 +342,8 @@ export function RoutesTab({
             <span>Làm mới</span>
           </button>
           <button
+            disabled={!writeAccess.canWrite}
+            title={writeAccess.reason ?? undefined}
             type="button"
             className="btn btn--primary btn--sm"
             onClick={() => {
@@ -359,8 +363,8 @@ export function RoutesTab({
           title="Đang tải danh sách tuyến vận tải…"
           description={
             dataMode === 'mock'
-              ? 'Đang tải danh sách tuyến từ MockDataService (synthetic).'
-              : 'Đang gọi GET /api/v1/routes từ NestJS Backend.'
+              ? 'Đang tải tuyến mô phỏng (synthetic).'
+              : 'Đang tải tuyến vận tải đã lưu.'
           }
         />
       )}
@@ -368,17 +372,17 @@ export function RoutesTab({
       {!loading && loadError && (
         <StateNotice
           kind="error"
-          title={loadError.title}
+          title={loadError.isOffline ? 'Không tải được dữ liệu' : loadError.title}
           description={
             loadError.isOffline
-              ? `${loadError.message} Bạn vẫn có thể chuyển tab hoặc bấm Thử lại khi Backend sẵn sàng.`
+              ? 'Không kết nối được máy chủ. Kiểm tra kết nối rồi bấm Thử lại.'
               : loadError.message
           }
           actionLabel="Thử lại"
           onAction={triggerReload}
           meta={
             loadError.details.length > 0 ? (
-              <span>{loadError.details.join(' · ')}</span>
+              <CopyErrorButton details={loadError.details} />
             ) : undefined
           }
         />
@@ -395,9 +399,11 @@ export function RoutesTab({
           description={
             hasFilters
               ? 'Thử điều chỉnh từ khóa hoặc bộ lọc điểm đi/đến.'
-              : 'Thêm tuyến đường bộ hoặc đường thủy dựa trên các địa điểm đã khai báo.'
+              : writeAccess.canWrite
+                ? 'Thêm tuyến đường bộ hoặc đường thủy dựa trên các địa điểm đã khai báo.'
+                : 'Chưa có tuyến vận hành được duyệt. Các tuyến nghiên cứu (PENDING) nằm ở tab 4. Nghiên cứu TV2 và không được dùng cho kế hoạch vận hành.'
           }
-          actionLabel={hasFilters ? 'Xóa bộ lọc' : 'Thêm tuyến'}
+          actionLabel={hasFilters ? 'Xóa bộ lọc' : writeAccess.canWrite ? 'Thêm tuyến' : undefined}
           onAction={
             hasFilters
               ? resetFilters
@@ -415,12 +421,10 @@ export function RoutesTab({
             <table className="data-table">
               <thead>
                 <tr>
-                  <th scope="col">Mã tuyến</th>
-                  <th scope="col">Hành trình (Điểm đi → Điểm đến)</th>
+                  <th scope="col">Tuyến</th>
                   <th scope="col">Phương thức</th>
                   <th scope="col">Khoảng cách</th>
                   <th scope="col">Thời gian</th>
-                  <th scope="col">Nhãn &amp; Nguồn</th>
                   <th scope="col" className="col-actions">
                     Thao tác
                   </th>
@@ -428,24 +432,18 @@ export function RoutesTab({
               </thead>
               <tbody>
                 {items.map((route) => {
-                  const labelMeta = DATA_LABEL_META[route.dataLabel]
                   return (
                     <tr key={route.id}>
-                      <td>
-                        <code className="code-pill">{route.code}</code>
-                      </td>
-                      <td>
-                        <div className="route-pair">
-                          <span>
-                            <strong>{route.originNode.code}</strong>{' '}
-                            {route.originNode.name}
-                          </span>
+                      <td className="cell-route">
+                        <span
+                          className="route-line"
+                          title={`${route.originNode.code} → ${route.destinationNode.code}`}
+                        >
+                          {route.originNode.name}
                           <ArrowRightIcon size={14} className="route-pair__arrow" />
-                          <span>
-                            <strong>{route.destinationNode.code}</strong>{' '}
-                            {route.destinationNode.name}
-                          </span>
-                        </div>
+                          {route.destinationNode.name}
+                        </span>
+                        <div className="cell-secondary">{route.code}</div>
                       </td>
                       <td>
                         <StatusBadge
@@ -454,32 +452,26 @@ export function RoutesTab({
                           {TRANSPORT_MODE_LABELS[route.mode]}
                         </StatusBadge>
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {route.distanceKm === null ? (
                           <span className="text-muted">Chưa có dữ liệu</span>
                         ) : (
                           formatNullableMetric(route.distanceKm, 'km')
                         )}
                       </td>
-                      <td className="cell-mono">
+                      <td className="cell-num">
                         {route.durationHours === null ? (
                           <span className="text-muted">Chưa có dữ liệu</span>
                         ) : (
                           formatNullableMetric(route.durationHours, 'giờ')
                         )}
                       </td>
-                      <td>
-                        <StatusBadge tone={labelMeta.tone}>
-                          {route.dataLabel}
-                        </StatusBadge>
-                        <div className="cell-secondary">{route.sourceName}</div>
-                      </td>
                       <td className="col-actions">
                         <div className="row-actions">
                           <button
                             type="button"
                             className="icon-btn"
-                            title="Xem chi tiết"
+                            data-tip="Xem chi tiết"
                             aria-label={`Xem chi tiết ${route.code}`}
                             onClick={() => detail.open(route.id)}
                           >
@@ -488,7 +480,9 @@ export function RoutesTab({
                           <button
                             type="button"
                             className="icon-btn"
-                            title="Chỉnh sửa"
+                            disabled={!writeAccess.canWrite}
+                            data-tip="Chỉnh sửa"
+                            title={writeAccess.reason ?? undefined}
                             aria-label={`Chỉnh sửa ${route.code}`}
                             onClick={() => {
                               setEditingItem(route)
@@ -500,7 +494,9 @@ export function RoutesTab({
                           <button
                             type="button"
                             className="icon-btn icon-btn--danger"
-                            title="Xóa"
+                            disabled={!writeAccess.canWrite}
+                            data-tip="Xóa"
+                            title={writeAccess.reason ?? undefined}
                             aria-label={`Xóa ${route.code}`}
                             onClick={() => {
                               setDeleteError(null)
@@ -534,12 +530,14 @@ export function RoutesTab({
         open={detail.id !== null}
         variant="drawer"
         title={detailItem ? `Tuyến ${detailItem.code}` : 'Chi tiết tuyến'}
-        subtitle="Chi tiết tuyến vận tải (RouteResponseDto)"
+        subtitle="Chi tiết tuyến vận tải đã lưu"
         onClose={detail.close}
         footer={
           detailItem && (
             <div className="dialog-actions">
               <button
+                disabled={!writeAccess.canWrite}
+                title={writeAccess.reason ?? undefined}
                 type="button"
                 className="btn btn--secondary"
                 onClick={() => {
@@ -655,7 +653,7 @@ export function RoutesTab({
         open={deleteTarget !== null}
         entityLabel="tuyến vận tải"
         itemLabel={deleteTarget ? deleteTarget.code : ''}
-        warningNote="Nếu tuyến đang gắn với Biểu phí hoặc Chuyến sà lan, Backend sẽ từ chối xóa (HTTP 409 Conflict)."
+        warningNote="Tuyến đang gắn với biểu phí hoặc chuyến sà lan thì không xóa được."
         errorMessage={deleteError}
         deleting={deleting}
         onCancel={() => {

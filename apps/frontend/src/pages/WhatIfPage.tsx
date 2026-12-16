@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useState, useSyncExternalStore } from 'react'
 import { formatApiError, isAbortError } from '../api/client'
 import { PageHeader } from '../components/ui/PageHeader'
+import { WhatIfResearchComparison } from '../components/research/WhatIfResearchComparison'
 import { SectionCard } from '../components/ui/SectionCard'
 import { StateNotice } from '../components/ui/StateNotice'
 import { StatusBadge } from '../components/ui/StatusBadge'
@@ -91,51 +92,7 @@ function WhatIfWorkspace({ target }: { target: Target }) {
 
   return (
     <>
-      <div className="two-col-grid">
-        <SectionCard title="Phạm vi kế hoạch tham chiếu">
-          {target.kind === 'unselected' && (
-            <StateNotice kind="empty" title="Chưa chọn kế hoạch tham chiếu" description="Chọn một kết quả đã lưu trong bộ chọn phía trên." />
-          )}
-          {target.kind === 'blocked' && (
-            <StateNotice kind="error" title="Đường dẫn kế hoạch không khớp nguồn" description="Chọn một kế hoạch thuộc chế độ dữ liệu hiện tại." />
-          )}
-          {target.kind === 'read' && !read && (
-            <StateNotice kind="loading" title="Đang đọc kế hoạch tham chiếu…" description="Đang tải snapshot và các phân bổ đã lưu." />
-          )}
-          {read?.error && <StateNotice kind="error" title={read.error.title} description={read.error.message} actionLabel="Thử lại" onAction={() => retry((value) => value + 1)} />}
-          {plan && comparison && (
-            <div className="page-stack">
-              <div className="f4-result-badges">
-                <StatusBadge tone={plan.dataOrigin === 'real_read_api' ? 'info' : 'warning'}>{comparison.optimal.sourceLabel}</StatusBadge>
-                <StatusBadge tone="neutral">{DOMAIN_DATA_STATUS_LABELS[plan.domainDataStatus]}</StatusBadge>
-              </div>
-              <div className="table-wrap">
-                <table className="data-table">
-                  <tbody>
-                    <tr><th scope="row">Plan ID</th><td className="cell-mono">{plan.planId}</td></tr>
-                    <tr><th scope="row">Cửa sổ kế hoạch</th><td>{formatDateTimeVn(plan.windowStart)} → {formatDateTimeVn(plan.windowEnd)} (Asia/Ho_Chi_Minh)</td></tr>
-                    <tr><th scope="row">Mục tiêu</th><td>{OBJECTIVE_MODE_META[plan.objectiveMode].shortLabel}</td></tr>
-                    <tr><th scope="row">Ngưỡng rủi ro β</th><td>{parseDecimalMetric(plan.riskBeta) === null ? noData : plan.riskBeta}</td></tr>
-                    <tr><th scope="row">Solver</th><td>{plan.solverStatus ?? noData} · {PLAN_LIFECYCLE_META[plan.planStatus].label}</td></tr>
-                    <tr><th scope="row">Số lô và container</th><td>{comparison.shipmentCount ?? noData} lô · {comparison.containerCount ?? noData} container</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              {research && (
-                <div className="cell-secondary">
-                  <p>{research.scenarioId} · {research.decisionId} · logistics_ready={String(research.logisticsReady)} · Validator {research.validatorViolationsCount} vi phạm.</p>
-                  <p>Evidence {research.artifacts.map(({ fileName }) => fileName).join(', ')}.</p>
-                </div>
-              )}
-              {!available && <StateNotice
-                kind="empty"
-                title="Kế hoạch chưa đủ điều kiện tham chiếu"
-                description={comparison.optimal.availabilityReason ?? 'Chưa xác nhận được kết quả khả thi và phạm vi snapshot của kế hoạch.'}
-              />}
-            </div>
-          )}
-        </SectionCard>
-
+      <div className="f12-workspace-grid">
         <SectionCard title="Cấu hình kịch bản" description="Chọn một nhóm và một mức điều chỉnh tham khảo.">
           <div className="page-stack">
             <label className="form-field">
@@ -159,30 +116,76 @@ function WhatIfWorkspace({ target }: { target: Target }) {
             {validated.kind === 'ready' && (
               <div className="f5-status-box" role="status">
                 <strong>{validated.scenario.parameter} {formatWhatIfLevel(validated.level, validated.scenario.unit)}</strong>
-                <span className="cell-secondary">{validated.scenario.unit === 'percent' ? 'Đơn vị phần trăm thay đổi' : 'Đơn vị hệ số nhân số chuyến'}. Giá trị gốc và sau điều chỉnh chờ dữ liệu F12 cùng phạm vi.</span>
+                <span className="cell-secondary">{validated.scenario.unit === 'percent' ? 'Đơn vị phần trăm thay đổi' : 'Đơn vị hệ số nhân số chuyến'}. Giá trị gốc và sau điều chỉnh đang chờ API kịch bản cùng phạm vi.</span>
               </div>
             )}
             <div className="catalog-actions">
               <button type="button" className="btn btn--primary" disabled aria-describedby="what-if-run-status">Chạy kịch bản What-if</button>
               <button type="button" className="btn btn--secondary" disabled={!draft.scenarioId && !draft.level} onClick={() => dispatch({ type: 'reset' })}>Đặt lại cấu hình</button>
             </div>
-            <p id="what-if-run-status" className="cell-secondary">Chưa thể chạy phân tích. Endpoint và contract F12 của NestJS đang chờ bàn giao.</p>
+            <p id="what-if-run-status" className="cell-secondary">Chức năng chạy kịch bản chưa khả dụng. Cấu hình này chỉ dùng để tham khảo và chưa được áp dụng lên kế hoạch.</p>
           </div>
         </SectionCard>
-      </div>
 
-      <SectionCard title="Đối chiếu trước và sau" headerRight={<StatusBadge tone="warning">Chờ kết quả F12</StatusBadge>}>
-        {rows.length > 0 ? (
-          <div className="table-wrap">
-            <table className="data-table">
-              <thead><tr><th scope="col">Chỉ tiêu</th><th scope="col">Kế hoạch tham chiếu</th><th scope="col">Kịch bản What-if</th></tr></thead>
-              <tbody>{rows.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td><td>Chưa có kết quả</td></tr>)}</tbody>
-            </table>
-          </div>
-        ) : (
-          <StateNotice kind="empty" title="Chưa có dữ liệu để đối chiếu" description="Chọn kế hoạch tham chiếu có kết quả khả thi để xem chỉ tiêu gốc." />
-        )}
-      </SectionCard>
+        <div className="page-stack">
+          <SectionCard title="Phạm vi kế hoạch tham chiếu">
+            {target.kind === 'unselected' && (
+              <StateNotice kind="empty" title="Chưa chọn kế hoạch tham chiếu" description="Chọn một kết quả đã lưu trong bộ chọn phía trên." />
+            )}
+            {target.kind === 'blocked' && (
+              <StateNotice kind="error" title="Đường dẫn kế hoạch không khớp nguồn" description="Chọn một kế hoạch thuộc chế độ dữ liệu hiện tại." />
+            )}
+            {target.kind === 'read' && !read && (
+              <StateNotice kind="loading" title="Đang đọc kế hoạch tham chiếu…" description="Đang tải snapshot và các phân bổ đã lưu." />
+            )}
+            {read?.error && <StateNotice kind="error" title={read.error.title} description={read.error.message} actionLabel="Thử lại" onAction={() => retry((value) => value + 1)} />}
+            {plan && comparison && (
+              <div className="page-stack">
+                <div className="f4-result-badges">
+                  <StatusBadge tone={plan.dataOrigin === 'real_read_api' ? 'info' : 'warning'}>{comparison.optimal.sourceLabel}</StatusBadge>
+                  <StatusBadge tone="neutral">{DOMAIN_DATA_STATUS_LABELS[plan.domainDataStatus]}</StatusBadge>
+                </div>
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <tbody>
+                      <tr><th scope="row">Plan ID</th><td className="cell-mono">{plan.planId}</td></tr>
+                      <tr><th scope="row">Cửa sổ kế hoạch</th><td>{formatDateTimeVn(plan.windowStart)} → {formatDateTimeVn(plan.windowEnd)} (Asia/Ho_Chi_Minh)</td></tr>
+                      <tr><th scope="row">Mục tiêu</th><td>{OBJECTIVE_MODE_META[plan.objectiveMode].shortLabel}</td></tr>
+                      <tr><th scope="row">Ngưỡng rủi ro β</th><td>{parseDecimalMetric(plan.riskBeta) === null ? noData : plan.riskBeta}</td></tr>
+                      <tr><th scope="row">Solver</th><td>{plan.solverStatus ?? noData} · {PLAN_LIFECYCLE_META[plan.planStatus].label}</td></tr>
+                      <tr><th scope="row">Số lô và container</th><td>{comparison.shipmentCount ?? noData} lô · {comparison.containerCount ?? noData} container</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                {research && (
+                  <div className="cell-secondary">
+                    <p>{research.scenarioId} · {research.decisionId} · logistics_ready={String(research.logisticsReady)} · Validator {research.validatorViolationsCount} vi phạm.</p>
+                    <p>Evidence {research.artifacts.map(({ fileName }) => fileName).join(', ')}.</p>
+                  </div>
+                )}
+                {!available && <StateNotice
+                  kind="empty"
+                  title="Kế hoạch chưa đủ điều kiện tham chiếu"
+                  description={comparison.optimal.availabilityReason ?? 'Chưa xác nhận được kết quả khả thi và phạm vi snapshot của kế hoạch.'}
+                />}
+              </div>
+            )}
+          </SectionCard>
+
+          <SectionCard title="Đối chiếu trước và sau" headerRight={<StatusBadge tone="warning">Chưa có kết quả</StatusBadge>}>
+            {rows.length > 0 ? (
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead><tr><th scope="col">Chỉ tiêu</th><th scope="col">Kế hoạch tham chiếu</th><th scope="col">Kịch bản What-if</th></tr></thead>
+                  <tbody>{rows.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td><td>Chưa có kết quả</td></tr>)}</tbody>
+                </table>
+              </div>
+            ) : (
+              <StateNotice kind="empty" title="Chưa có dữ liệu để đối chiếu" description="Chọn kế hoạch tham chiếu có kết quả khả thi để xem chỉ tiêu gốc." />
+            )}
+          </SectionCard>
+        </div>
+      </div>
     </>
   )
 }
@@ -219,12 +222,13 @@ export function WhatIfPage() {
   return (
     <div className="page-stack">
       <PageHeader
-        featureCode="F12 · WHAT-IF"
-        title="Phân tích độ nhạy (What-if)"
-        subtitle="Chọn kế hoạch tham chiếu và xem trước cấu hình thay đổi tham số vận tải."
-        stageLabel="F12 · Chờ API phân tích"
+        title="So sánh kịch bản nghiên cứu"
+        subtitle="Đối chiếu hai kịch bản nghiên cứu đã chạy sẵn. Cấu hình thay đổi tham số bên dưới chỉ để tham khảo, chưa chạy được."
+        stageLabel="Chưa có kết quả phân tích"
         stageTone="warning"
       />
+
+      <WhatIfResearchComparison />
 
       <SectionCard title="Chọn kế hoạch tham chiếu">
         <div className="page-stack">
@@ -235,7 +239,7 @@ export function WhatIfPage() {
               {dataMode === 'mock' && (
                 <option value={getWhatIfReferenceHash({ planId: BASE_CONTROL_PLAN_ID, source: 'research' })}>BASE CONTROL · Nghiên cứu TV1 (synthetic)</option>
               )}
-              <optgroup label={dataMode === 'api' ? 'NestJS Read API' : 'MockDataService · Synthetic'}>
+              <optgroup label={dataMode === 'api' ? 'Kế hoạch đã lưu' : 'Kế hoạch mô phỏng · synthetic'}>
                 {plans.map((item) => (
                   <option key={item.id} value={getWhatIfReferenceHash({ source: dataMode, planId: item.id })}>
                     Kế hoạch {formatPlanShortId(item.id)} · {PLAN_LIFECYCLE_META[item.status].label}
@@ -250,7 +254,7 @@ export function WhatIfPage() {
           {!currentList && <p role="status" className="cell-secondary">Đang tải danh sách kế hoạch…</p>}
           {currentList?.error && <StateNotice kind="error" title={currentList.error.title} description={currentList.error.message} actionLabel="Tải lại danh sách" onAction={() => retry((value) => value + 1)} />}
           {currentList && !currentList.error && plans.length === 0 && (
-            <p role="status" className="cell-secondary">Nguồn đang chọn chưa có kế hoạch đã lưu ở trạng thái thành công hoặc khả thi.</p>
+            <StateNotice kind="empty" title="Chưa có kế hoạch tham chiếu" description="Chọn một kế hoạch đã lưu có kết quả khả thi; cấu hình What-if vẫn chỉ để tham khảo cho đến khi có chức năng phân tích." />
           )}
         </div>
       </SectionCard>

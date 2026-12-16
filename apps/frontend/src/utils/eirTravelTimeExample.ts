@@ -1,8 +1,25 @@
 import type mockRequest from '../data/mockEirTravelRequest.json'
 import type mockResponse from '../data/mockEirTravelResponse.json'
-import { OCR_CONTRACT_VERSION } from '../types/eir'
 import { parseStrictUtcTimestamp } from './eirValidation'
 import { isoToDatetimeLocalVn } from './formatters'
+
+/**
+ * Travel-time contract of the bundled TV3 example (docs/api/ocr-contract.md, v0.3-proposed,
+ * pending TV5 approval). It replaces v0.2-proposed and is not backward compatible, so a v0.2
+ * example is rejected instead of being reinterpreted. The F3 extract types keep their own version.
+ */
+export const OCR_TRAVEL_TIME_CONTRACT_VERSION = '0.3-proposed' as const
+
+/**
+ * The contract pairs gate events with gate events and barge load with barge discharge; the node
+ * is the issuer plus the event's node kind (`*_GATE` or `*_BERTH`). A berth leg is always BARGE.
+ */
+const MEASUREMENT_BOUNDARIES = {
+  GATE_TO_GATE: { origin: 'GATE_OUT', destination: 'GATE_IN', nodeKind: 'GATE', modes: ['TRUCK', 'BARGE', 'UNKNOWN'] },
+  BERTH_TO_BERTH: { origin: 'BARGE_LOAD', destination: 'BARGE_DISCHARGE', nodeKind: 'BERTH', modes: ['BARGE'] },
+} as const
+
+export type EirMeasurementBoundary = keyof typeof MEASUREMENT_BOUNDARIES
 
 type ExamplePair = Omit<(typeof mockResponse.pairs)[number], 'season'> & { season?: string | null }
 type ExampleGroup = Omit<(typeof mockResponse.summary)[number], 'season'> & { season?: string | null }
@@ -20,11 +37,25 @@ export type EirTravelTimeFilters = {
 
 type ExampleSample = {
   key: string
+  originNode: string
+  /** Destination node of the leg (`*_GATE` or `*_BERTH`), as reported by TV3. */
   port: string
+  mode: string
+  boundary: EirMeasurementBoundary
   season: string | null
   arrivalUtc: string
   arrivalDateVn: string
   hours: number
+}
+
+type ExampleGroupStatistics = {
+  originNode: string
+  port: string
+  mode: string
+  boundary: EirMeasurementBoundary
+  season: string | null
+  n: number
+  insufficientData: boolean
 }
 
 type ExampleStatistics = {
@@ -33,7 +64,7 @@ type ExampleStatistics = {
   counts: typeof mockResponse.counts
   exclusions: string[]
   samples: ExampleSample[]
-  groups: Array<{ port: string; season: string | null; n: number; insufficientData: boolean }>
+  groups: ExampleGroupStatistics[]
 }
 
 type InvalidExample = { kind: 'invalid'; message: string }
@@ -42,8 +73,23 @@ function invalid(message: string): InvalidExample {
   return { kind: 'invalid', message }
 }
 
-function groupKey(port: string, season: string | null | undefined): string {
-  return JSON.stringify([port, season ?? null])
+function groupKey(originNode: string, port: string, mode: string, season: string | null | undefined): string {
+  return JSON.stringify([originNode, port, mode, season ?? null])
+}
+
+function boundaryOf(originEvent: string, destinationEvent: string): EirMeasurementBoundary | null {
+  for (const [boundary, rule] of Object.entries(MEASUREMENT_BOUNDARIES)) {
+    if (rule.origin === originEvent && rule.destination === destinationEvent) return boundary as EirMeasurementBoundary
+  }
+  return null
+}
+
+function nodeOf(issuer: string, boundary: EirMeasurementBoundary): string {
+  return `${issuer}_${MEASUREMENT_BOUNDARIES[boundary].nodeKind}`
+}
+
+function modeMatches(boundary: EirMeasurementBoundary, mode: string): boolean {
+  return (MEASUREMENT_BOUNDARIES[boundary].modes as readonly string[]).includes(mode)
 }
 
 /** Verifies the bundled TV3 Mock example. The supplied pairings and statistics are kept as-is. */
@@ -51,14 +97,14 @@ export function prepareEirTravelTimeExample(
   request: typeof mockRequest,
   response: ExampleResponse,
 ): ExampleStatistics | InvalidExample {
-  if (response.contract_version !== OCR_CONTRACT_VERSION) {
+  if (response.contract_version !== OCR_TRAVEL_TIME_CONTRACT_VERSION) {
     return invalid('Phiên bản ví dụ thống kê khác phiên bản OCR của TV3.')
   }
   const records = new Map(request.records.map((row) => [row.record_id, row]))
   if (records.size !== request.records.length) return invalid('Ví dụ chứa mã bản ghi EIR trùng nhau.')
-  if (request.records.some((row) => row.data_label !== 'synthetic') ||
-      response.pairs.some((pair) => pair.data_label !== 'synthetic') ||
-      response.summary.some((row) => row.data_label !== 'synthetic')) {
+  if (request.records.some((row) => row.data_status !== 'SYNTHETIC') ||
+      response.pairs.some((pair) => pair.data_status !== 'SYNTHETIC') ||
+      response.summary.some((row) => row.data_status !== 'SYNTHETIC')) {
     return invalid('Ví dụ F10 trong Mock Mode chỉ tiếp nhận dữ liệu synthetic của TV3.')
   }
   if (request.records.some((row) => typeof row.event_time_utc !== 'string' || !parseStrictUtcTimestamp(row.event_time_utc))) {
@@ -88,9 +134,12 @@ export function prepareEirTravelTimeExample(
     if (!Number.isFinite(pair.travel_hours) || pair.travel_hours < 0 || pair.arrive_utc < pair.depart_utc) {
       return invalid('Ví dụ có thời gian vận chuyển âm hoặc không hợp lệ.')
     }
-    if (origin.transaction_type !== 'GATE_OUT' || destination.transaction_type !== 'GATE_IN' ||
-        origin.issuer_code !== pair.origin_issuer || destination.issuer_code !== pair.dest_issuer ||
-        origin.container_number !== pair.container_number || destination.container_number !== pair.container_number ||
+    const boundary = boundaryOf(origin.transaction_type, destination.transaction_type)
+    if (!boundary || !modeMatches(boundary, pair.mode) ||
+        pair.origin_node !== nodeOf(origin.issuer_code, boundary) || pair.dest_node !== nodeOf(destination.issuer_code, boundary)) {
+      return invalid('Cặp EIR của ví dụ trộn sự kiện cổng và bến, hoặc node/phương thức không khớp sự kiện nguồn.')
+    }
+    if (origin.container_number !== pair.container_number || destination.container_number !== pair.container_number ||
         origin.event_time_utc !== pair.depart_utc || destination.event_time_utc !== pair.arrive_utc) {
       return invalid('Cặp EIR của ví dụ không khớp với định danh, sự kiện hoặc timestamp nguồn.')
     }
@@ -98,13 +147,16 @@ export function prepareEirTravelTimeExample(
     handledRecords.add(destination.record_id)
     samples.push({
       key: destination.record_id,
-      port: pair.dest_issuer,
+      originNode: pair.origin_node,
+      port: pair.dest_node,
+      mode: pair.mode,
+      boundary,
       season: pair.season ?? null,
       arrivalUtc: pair.arrive_utc,
       arrivalDateVn: isoToDatetimeLocalVn(pair.arrive_utc).slice(0, 10),
       hours: pair.travel_hours,
     })
-    const key = groupKey(pair.dest_issuer, pair.season)
+    const key = groupKey(pair.origin_node, pair.dest_node, pair.mode, pair.season)
     groupCounts.set(key, (groupCounts.get(key) ?? 0) + 1)
   }
 
@@ -116,12 +168,21 @@ export function prepareEirTravelTimeExample(
     return invalid('Số bản ghi và cặp EIR không khớp với tổng hợp của TV3.')
   }
 
-  const groups: ExampleStatistics['groups'] = []
+  const groups: ExampleGroupStatistics[] = []
   for (const row of response.summary) {
-    const key = groupKey(row.dest_issuer, row.season)
-    if (groupCounts.get(key) !== row.n) return invalid('Số mẫu của nhóm cảng và mùa không khớp với các cặp EIR.')
+    const key = groupKey(row.origin_node, row.dest_node, row.mode, row.season)
+    const sample = samples.find((item) => groupKey(item.originNode, item.port, item.mode, item.season) === key)
+    if (!sample || groupCounts.get(key) !== row.n) return invalid('Số mẫu của nhóm tuyến và mùa không khớp với các cặp EIR.')
     groupCounts.delete(key)
-    groups.push({ port: row.dest_issuer, season: row.season ?? null, n: row.n, insufficientData: row.insufficient_data })
+    groups.push({
+      originNode: row.origin_node,
+      port: row.dest_node,
+      mode: row.mode,
+      boundary: sample.boundary,
+      season: row.season ?? null,
+      n: row.n,
+      insufficientData: row.insufficient_data,
+    })
   }
   if (groupCounts.size > 0) return invalid('Ví dụ thiếu nhóm thống kê của các cặp EIR đã cung cấp.')
 
@@ -138,11 +199,11 @@ export function filterEirTravelTimeExample(example: ExampleStatistics, filters: 
   )
   const counts = new Map<string, number>()
   for (const sample of samples) {
-    const key = groupKey(sample.port, sample.season)
+    const key = groupKey(sample.originNode, sample.port, sample.mode, sample.season)
     counts.set(key, (counts.get(key) ?? 0) + 1)
   }
   const groups = example.groups.flatMap((group) => {
-    const sampleCount = counts.get(groupKey(group.port, group.season))
+    const sampleCount = counts.get(groupKey(group.originNode, group.port, group.mode, group.season))
     return sampleCount === undefined ? [] : [{ ...group, sampleCount }]
   })
   return { samples, groups, invalidRange }

@@ -351,7 +351,7 @@ describePostgres('EIR persistence PostgreSQL integration', () => {
     const readback = await workflow.readDocument(created.document.id);
     expect(created.document.status).toBe('pending');
     expect(created.document.storageKey).toBeNull();
-    expect(created.snapshot.latestAttemptNumber).toBe(1);
+    expect(created.snapshot!.latestAttemptNumber).toBe(1);
     expect(readback.document.id).toBe(created.document.id);
     expect(readback.document.status).toBe('pending');
     expect(readback.attempts.map((attempt) => attempt.attemptNumber)).toEqual([

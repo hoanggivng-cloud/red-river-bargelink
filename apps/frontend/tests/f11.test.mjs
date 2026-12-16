@@ -169,15 +169,15 @@ test('the shared Comparison route preserves plan/source for the F7 and F11 tabs 
   ))
   try {
     const f11 = renderPage('mock')
-    assert.match(f11, /Dashboard logistics xanh/)
+    assert.match(f11, /Hiệu quả logistics xanh/)
     assert.ok(f11.includes(`href="${baseHash.replaceAll('&', '&amp;')}"`))
-    assert.doesNotMatch(f11, /D\. Bảng đối chiếu chỉ tiêu chi tiết/)
+    assert.doesNotMatch(f11, /<h2[^>]*>Bảng đối chiếu<\/h2>/)
     const wrongSource = renderPage('api')
     assert.match(wrongSource, /Đường dẫn không khớp nguồn/)
     assert.doesNotMatch(wrongSource, /78,95|3\.000 kgCO₂e/)
     window.location.hash = baseHash
     const f7 = renderPage('mock')
-    assert.match(f7, /D\. Bảng đối chiếu chỉ tiêu chi tiết/)
+    assert.match(f7, /<h2[^>]*>Bảng đối chiếu<\/h2>/)
     assert.ok(f7.includes(`href="${greenHash.replaceAll('&', '&amp;')}"`))
   } finally {
     delete globalThis.window

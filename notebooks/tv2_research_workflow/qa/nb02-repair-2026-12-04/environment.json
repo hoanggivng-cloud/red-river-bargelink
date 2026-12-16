@@ -1,0 +1,27 @@
+{
+  "python": "3.11.17 (main, Oct 14 2026, 01:04:22) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "E:\\DATTSM\\.cache\\tv2-notebooks-env\\Scripts\\python.exe",
+  "versions": {
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "networkx": "3.6.1",
+    "pyproj": "3.7.2",
+    "beautifulsoup4": "4.15.0",
+    "matplotlib": "3.11.2",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "ipykernel": "7.4.0"
+  },
+  "kernel": {
+    "argv": [
+      "E:\\DATTSM\\.cache\\tv2-notebooks-env\\Scripts\\python.exe",
+      "-m",
+      "ipykernel_launcher",
+      "-f",
+      "{connection_file}"
+    ],
+    "display_name": "Python 3.11 (TV2 Notebook 02)",
+    "language": "python"
+  },
+  "policy": "Kernel writes only private runtime/cache; external network and subprocesses except git show blocked by Python audit hooks; hashes checked separately"
+}

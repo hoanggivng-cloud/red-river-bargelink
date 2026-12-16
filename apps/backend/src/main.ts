@@ -16,10 +16,33 @@ async function bootstrap() {
   const researchDemoEnabled = config.getOrThrow<boolean>(
     'OPTIMIZER_RESEARCH_DEMO_ENABLED',
   );
+  const eirBrowserReadEnabled = config.getOrThrow<boolean>(
+    'EIR_BROWSER_READ_ENABLED',
+  );
+  const catalogWritesEnabled = config.getOrThrow<boolean>(
+    'CATALOG_WRITES_ENABLED',
+  );
+  const eirLocalDemoEnabled = config.getOrThrow<boolean>(
+    'EIR_LOCAL_DEMO_ENABLED',
+  );
+  const researchReadEnabled = config.getOrThrow<boolean>(
+    'RESEARCH_SCENARIO_READ_ENABLED',
+  );
+  const researchWriteEnabled = config.getOrThrow<boolean>(
+    'RESEARCH_PLANNING_ENABLED',
+  );
   await app.listen(
     app.get(ConfigService).getOrThrow<number>('PORT'),
     backendListenHost(
-      uploadEnabled || reviewMutationsEnabled || researchDemoEnabled,
+      config.get<boolean>('AUTH_ENABLED', false) ||
+        uploadEnabled ||
+        reviewMutationsEnabled ||
+        researchDemoEnabled ||
+        eirBrowserReadEnabled ||
+        catalogWritesEnabled ||
+        eirLocalDemoEnabled ||
+        researchReadEnabled ||
+        researchWriteEnabled,
     ),
   );
 }

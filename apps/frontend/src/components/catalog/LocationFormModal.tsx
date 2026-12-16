@@ -241,7 +241,7 @@ export function LocationFormModal({
     <ModalDialog
       open={open}
       title={editing ? `Cập nhật địa điểm: ${editing.code}` : 'Thêm địa điểm mới'}
-      subtitle="Bám sát CreateLocationDto / UpdateLocationDto (WGS84, nguồn bắt buộc)."
+      subtitle="Nhập thông tin địa điểm, tọa độ WGS84 và nguồn dữ liệu có thể truy vết."
       onClose={() => {
         if (!submitting) onClose()
       }}

@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from bargelink_ocr.app import app
+from bargelink_ocr.limits import MAX_TRAVEL_RECORDS
 from bargelink_ocr.matching import match_travel_times
 from bargelink_ocr.schemas import TravelRecord, TravelRules
 
@@ -355,3 +356,22 @@ def test_many_unmatched_receipts_of_one_container_stay_fast():
     res = match_travel_times(records, RULES)
     assert time.perf_counter() - started < 10  # generous bound for slow CI
     assert res.pairs == [] and res.counts.excluded == 4000
+
+
+def test_travel_endpoint_rejects_too_many_records():
+    base = {
+        "record_id": "r",
+        "status": "confirmed",
+        "container_number": CN,
+        "issuer_code": "ICD001",
+        "transaction_type": "GATE_OUT",
+        "event_time_utc": "2026-10-12T01:00:00Z",
+        "data_status": "SYNTHETIC",
+    }
+    records = [{**base, "record_id": f"r{i}"} for i in range(MAX_TRAVEL_RECORDS + 1)]
+    response = TestClient(app).post(
+        "/v1/travel-times", json={"records": records, "rules": RULES.model_dump()}
+    )
+    assert response.status_code == 422
+    assert response.json()["code"] == "INVALID_REQUEST"
+    assert CN not in response.text

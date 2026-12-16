@@ -1,0 +1,141 @@
+{
+  "contract_id": "bargelink-emissions-data.proposal-1",
+  "status": "PROPOSED_PENDING_TV1_TV5_APPROVAL",
+  "approved": false,
+  "task": "TV2-DATA-20A",
+  "created_on": "2026-12-08",
+  "units": {
+    "emission": "kgCO2e",
+    "intensity_transport": "g CO2e/t-km (WTW)",
+    "intensity_hub": "kg CO2e/container",
+    "lot_values": "kgCO2e for the whole lot, integer in F5",
+    "conversion": "kgCO2e = tonnes x km x (g CO2e/t-km) / 1000"
+  },
+  "method_basis": {
+    "framework": "GLEC Framework v3.3 (Smart Freight Centre, published 2026-10-27)",
+    "standard": "ISO 14083:2023 (as incorporated by GLEC; standard text not independently read)",
+    "scope_basis": "WTW",
+    "project_documents_cite": "GLEC v3.0 / ISO 14083 (AGENTS.md section 4, README, docs/model/milp-spec.md)",
+    "version_decision": "PENDING_APPROVAL"
+  },
+  "symbols": {
+    "l": "lot",
+    "j": "trip",
+    "n_l": "boxes = n20 + n40",
+    "t_l": "TEU = n20 + 2*n40",
+    "M_l": "net cargo mass, tonnes",
+    "dR_l": "road km KCN_l -> TC-HICT (shortest feasible distance)",
+    "dF_l": "road km KCN_l -> ICD",
+    "dB_j": "barge km ICD -> TC-HICT",
+    "eT": "road intensity g CO2e/t-km WTW",
+    "eB": "barge intensity g CO2e/t-km WTW",
+    "hI": "ICD handling kg CO2e/container",
+    "hP": "TC-HICT handling kg CO2e/container",
+    "Q_j": "fuel of sailing j, kg",
+    "fW": "WTW kg CO2e per kg fuel"
+  },
+  "formulas": {
+    "road_lot": "E_R[l] = M_l*dR_l*eT/1000 + n_l*hP",
+    "barge_lot_mode_a": "E_B[l,j] = M_l*(dF_l*eT + dB_j*eB)/1000 + n_l*(hI + hP)",
+    "trip_physical_mode_b": "E_trip[j] = Q_j*fW",
+    "trip_linear_mode_b": "E_trip[j] = F_j*z_j + k_j*sum_l(t_l*x_lj), with Q_j*fW = F_j + k_j*T_j at the load T_j that was measured",
+    "allocated_share_reporting_only": "alloc[l,j] = E_trip[j]*t_l/T_j  (T_j = sum_l t_l*x_lj): depends on the other lots, so it is NOT a MILP coefficient",
+    "plan_total": "E = sum_l E_R[l]*y_l + sum_{l,j} E_B[l,j]*x_lj + sum_j F_j*z_j   (last term in Mode B only)",
+    "road_alternative_total": "E_ROAD = sum_l E_R[l]",
+    "barge_alternative_total": "E_BARGE = sum_l E_B[l,j(l)] + sum_{opened j} F_j (Mode B)",
+    "barge_beats_road": "E_B[l,j] < E_R[l]  <=>  M_l*((dF_l - dR_l)*eT + dB_j*eB)/1000 + n_l*hI < 0   (hP is common and cancels)"
+  },
+  "milp_linearity": "E_R, E_B and F_j are constants once the inputs are fixed, so E is linear in y, x, z and R7 (E <= epsilon) and a min-E objective stay linear. The TEU-allocated share is not a constant and must not be used as a coefficient.",
+  "modes": {
+    "MODE_A_DEFAULT_INTENSITY": "pairs[].kgco2e = E_B[l,j]; the 75% average load is embedded; the trip is treated as already running; no trip term; usable in F5 today once the inputs exist",
+    "MODE_B_TRIP_FUEL": "needs measured fuel and a fixed/marginal split plus a trip-level emission field that F5 does not have; blocked by data and by schema",
+    "rule": "each trip uses exactly one mode; Mode B's F_j and marginal k_j replace the barge part of E_B, never add to it"
+  },
+  "four_quantities": {
+    "1_physical_total_of_a_trip": "E_trip[j] = Q_j*fW (needs measured fuel)",
+    "2_allocated_per_TEU": "E_trip[j]/T_j for reporting, or the default intensity x mass x distance in Mode A",
+    "3_incremental_when_opening_a_trip": "F_j (+ k_j per TEU) for a chartered or newly opened trip",
+    "4_trip_already_running": "only the marginal part counts for the decision; the sunk fixed part is reported in the physical total, not added to the decision objective",
+    "no_double_count": "never add (1) and (2), nor (2) and (3), for the same trip"
+  },
+  "closed_trip": "z_j = 0 forces x_lj = 0 (R: x_lj <= z_j), so the trip contributes exactly 0; this is a computed zero, not missing data",
+  "integer_rounding": {
+    "status": "PENDING_APPROVAL_TV1",
+    "proposal": "compute the whole-lot value exactly, round once (half up) to integer kgCO2e; never round per container or per leg before summing; a rounded 0 is BLOCKED_BY_DATA, not supplied",
+    "until_approved": "not applied: F5 accepts a supplied 0 as a valid value, nothing is blocked for being 0, and MISSING is never replaced by 0"
+  },
+  "same_boundary_comparison": "system boundary = KCN gate to TC-HICT for both options; options differ only in the legs and hubs of their own route (ROAD: one linehaul; BARGE: feeder leg + ICD hub + barge leg); the TC-HICT hub and everything after it is common and is included in both or neither",
+  "existing_synthetic_inventory": {
+    "status": "SYNTHETIC_APPROVED_RESEARCH_ONLY (BASE_CONTROL, decision USER_TV1_TV2_BASE_RESEARCH_SIGNOFF_20261124); no measured or GLEC claim; not touched here",
+    "values": {
+      "truck_kgco2e_per_20ft": 120,
+      "truck_kgco2e_per_40ft": 180,
+      "multimodal_kgco2e_per_20ft": 60,
+      "multimodal_kgco2e_per_40ft": 90,
+      "emission_cap_kgco2e": 3024
+    },
+    "note": "BASE has no distance, mass or hub term and no trip-level term; the barge/truck ratio of 0.5 is a design choice, not a result"
+  },
+  "candidate_parameters": [
+    "EM20.ROAD.ASIA_DERIVED.ARTIC_34_40T_CONTAINER.WTW",
+    "EM20.HANDLING.GLEC33.INTERMODAL_TERMINAL.AMBIENT"
+  ],
+  "missing_parameters": [
+    "EM20.BARGE.INPUT.VESSEL_CLASS",
+    "EM20.BARGE.INPUT.FUEL_PER_SAILING",
+    "EM20.BARGE.INPUT.FIXED_VS_MARGINAL_SPLIT",
+    "EM20.BARGE.INPUT.DISTANCE_ICD_HICT_KM",
+    "EM20.BARGE.INPUT.ACTUAL_TEU_PER_SAILING",
+    "EM20.HANDLING.INPUT.ICD_TCQV_SPECIFIC",
+    "EM20.HANDLING.INPUT.TC_HICT_SPECIFIC",
+    "EM20.HANDLING.INPUT.OPERATION_SPLIT",
+    "EM20.HANDLING.INPUT.CONTAINER_UNIT_DEFINITION",
+    "EM20.MASS.INPUT.LOT_NET_CARGO_MASS",
+    "EM20.SEASON.DRY_WET_EFFECT",
+    "EM20.SEASON.WATER_LEVEL_EFFECT",
+    "EM20.SEASON.PAYLOAD_CAPACITY_EFFECT",
+    "EM20.SEASON.FUEL_QUANTITY_EFFECT",
+    "EM20.SEASON.ACTUAL_LOAD_EFFECT"
+  ],
+  "pending_approvals": [
+    "GLEC version to pin (v3.3 is current; project documents cite v3.0, earlier DATA notes v3.2)",
+    "reading of Viet Nam as 'Asia except China and India' (uplift 1.22) and the truck class (34-40 t vs up to 34 t GVW)",
+    "barge proxy class (110 m vs 135 m) or a requirement for primary data",
+    "unit of the hub default (box or TEU), use of one aggregated figure for both ICD and TC-HICT, WTT inclusion",
+    "mass basis (cargo net mass versus F5 gross weight) and the TEU-to-tonne conversion",
+    "system boundary: the proposal (de cuong) section 6.4 was not found in the repository or on disk, so every boundary row is a proposal",
+    "Mode A versus Mode B per trip, and an F5/Backend extension for a trip-level emission term (TV1/TV5)",
+    "integer rounding and zero-value rule",
+    "definition of the Green objective, delta and epsilon (TV1, not TV2)",
+    "distance basis: OSM shortest path (unverified truck access) versus shortest feasible distance"
+  ],
+  "test_vectors": [
+    {
+      "id": "TV-ROAD",
+      "label": "SYNTHETIC_TEST_VECTOR",
+      "inputs": "M=10 t, dR=100 km, eT=100 g/t-km, no hub",
+      "expected_kgco2e": "100"
+    },
+    {
+      "id": "TV-ROAD-VS-BARGE-MODE-A",
+      "label": "SYNTHETIC_TEST_VECTOR",
+      "inputs": "M=10 t, n=1, dR=100, dF=10, dB=100 km, eT=100, eB=20 g/t-km, hI=15, hP=5 kg/container",
+      "expected_road_kgco2e": "105",
+      "expected_barge_kgco2e": "50"
+    },
+    {
+      "id": "TV-MODE-B-IDENTITY",
+      "label": "SYNTHETIC_TEST_VECTOR",
+      "inputs": "Q=1000 kg fuel, fW=4 kg CO2e/kg, fixed F=3200 kg, marginal k=20 kg/TEU, TEU on trip=40 (10+30)",
+      "expected_physical_kgco2e": "4000",
+      "expected_fixed_plus_marginal_kgco2e": "4000",
+      "expected_allocated_lot_10_teu": "1000",
+      "expected_allocated_lot_30_teu": "3000"
+    }
+  ],
+  "not_done": [
+    "no factor created",
+    "no solver, F5, Backend, Frontend, BASE, DATA-13 or DATA-19 edit",
+    "no dataset activated or approved"
+  ]
+}

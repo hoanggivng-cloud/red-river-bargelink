@@ -11,6 +11,12 @@ let base
 let fixtures
 let buildComparison
 let readGreenPlan
+let hybridPreview
+let hybridEvidence
+let researchCompare
+let perTeu
+let getHybridResearchPreview
+let loadHybridAllocationEvidence
 
 before(async () => {
   vite = await createServer({
@@ -25,7 +31,12 @@ before(async () => {
   ;({ MOCK_PLAN_DETAIL_RESPONSES: fixtures } = await load('data/mockPlanningFixtures.ts'))
   ;({ buildF7ComparisonBundle: buildComparison } = await load('utils/comparisonHelpers.ts'))
   ;({ readGreenPlan } = await load('utils/greenDashboard.ts'))
+  ;({ getHybridResearchPreview } = await load('data/hybridResearchPreview.ts'))
+  ;({ loadHybridAllocationEvidence } = await load('data/hybridAllocationEvidence.ts'))
+  ;({ compareResearchScenarios: researchCompare, perTeu } = await load('utils/whatIfResearchComparison.ts'))
   base = getBaseControlResearchBundle().bundle
+  hybridPreview = getHybridResearchPreview()
+  hybridEvidence = await loadHybridAllocationEvidence(hybridPreview)
 })
 
 after(async () => {
@@ -145,6 +156,9 @@ test('F12 route shows all configuration groups, a disabled run and intact BASE C
     assert.match(research, /3\.000 kgCO₂e/)
     assert.match(research, /39,47%/)
     assert.match(research, /Chưa có kết quả/)
+    assert.match(research, /Đối chiếu kịch bản nghiên cứu/)
+    assert.match(research, /không phải kết quả chạy What-if mới hoặc bằng chứng tác động nhân quả/)
+    for (const scenario of hybridPreview.scenarios) assert.ok(research.includes(`value="${scenario.scenarioId}"`))
     assert.doesNotMatch(research, /<svg[^>]*role="img"|Infinity|NaN/)
 
     const api = render('api')
@@ -158,4 +172,44 @@ test('F12 route shows all configuration groups, a disabled run and intact BASE C
   } finally {
     delete globalThis.window
   }
+})
+
+test('F12 compares selectable scenarios and independent modes only from verified offline evidence', () => {
+  assert.deepEqual(hybridPreview.counts, { total: 30, admitted: 19, rejected: 11 })
+  const a = hybridPreview.scenarios.find((row) => row.admission.status === 'ADMITTED')
+  const b = hybridPreview.scenarios.find((row) => row.admission.status === 'ADMITTED' && row.teu !== a.teu)
+  const actual = researchCompare(hybridPreview, hybridEvidence, a.scenarioId, 'cheapest', b.scenarioId, 'green')
+  const aResult = hybridEvidence.scenarios.find((row) => row.scenarioId === a.scenarioId).modes.cheapest
+  const bResult = hybridEvidence.scenarios.find((row) => row.scenarioId === b.scenarioId).modes.green
+  assert.equal(actual.costDeltaVnd, (BigInt(bResult.totalCostVnd) - BigInt(aResult.totalCostVnd)).toString())
+  const costDeltaBig = BigInt(actual.costDeltaVnd)
+  assert.equal(actual.costAbsoluteDifferenceVnd, String(costDeltaBig < 0n ? -costDeltaBig : costDeltaBig))
+  assert.equal(actual.co2eDeltaKg, (BigInt(bResult.totalCo2eKg) - BigInt(aResult.totalCo2eKg)).toString())
+  const co2eDeltaBig = BigInt(actual.co2eDeltaKg)
+  assert.equal(actual.co2eAbsoluteDifferenceKg, String(co2eDeltaBig < 0n ? -co2eDeltaBig : co2eDeltaBig))
+  assert.equal(actual.shipmentTotalsDiffer, a.shipmentCount !== b.shipmentCount)
+  assert.equal(actual.teuTotalsDiffer, true)
+  assert.ok(perTeu(aResult.totalCostVnd, a.teu))
+  assert.equal(perTeu('100', 0), null)
+})
+
+test('F12 rejected and missing allocation evidence never produce fabricated comparison results', () => {
+  const admitted = hybridPreview.scenarios.find((row) => row.admission.status === 'ADMITTED')
+  const rejected = hybridPreview.scenarios.find((row) => row.admission.status === 'REJECTED')
+  const rejectedSide = researchCompare(hybridPreview, hybridEvidence, rejected.scenarioId, 'cheapest', admitted.scenarioId, 'balanced')
+  assert.match(rejectedSide.a.unavailableReason, /REJECTED|admission/i)
+  assert.equal(rejectedSide.a.allocation, null)
+  assert.equal(rejectedSide.costDeltaVnd, null)
+
+  const missing = structuredClone(hybridEvidence)
+  missing.scenarios = missing.scenarios.filter((row) => row.scenarioId !== admitted.scenarioId)
+  const unavailable = researchCompare(hybridPreview, missing, admitted.scenarioId, 'cheapest', admitted.scenarioId, 'green')
+  assert.match(unavailable.a.unavailableReason, /Không có phân bổ đã xác minh/)
+  assert.equal(unavailable.costDeltaVnd, null)
+
+  const corrupted = structuredClone(hybridEvidence)
+  corrupted.scenarios.find((row) => row.scenarioId === admitted.scenarioId).modes.green.totalCostVnd = 'tampered'
+  const invalid = researchCompare(hybridPreview, corrupted, admitted.scenarioId, 'green', admitted.scenarioId, 'cheapest')
+  assert.match(invalid.a.unavailableReason, /thiếu hoặc không hợp lệ/)
+  assert.equal(invalid.costDeltaVnd, null)
 })

@@ -1,5 +1,7 @@
 # TV2 Hybrid migration preflight — 11/12/2026
 
+> **HISTORICAL ? snapshot 11/12/2026.** B?o c?o v? JSON/log b?n c?nh m? t? checkout `81b3133` v? Hybrid `9e7ac326`. C?c blocker runtime b?n d??i kh?ng ??i di?n cho hi?n tr?ng 16/12. Lu?ng hi?n t?i: [t?ng quan h? th?ng](../../ba/RED-RIVER-BARGELINK-PROJECT-OVERVIEW.md). Xem [README](README.md) ?? ch?y c?ng c? t? clone c?a th?nh vi?n kh?c; kh?ng d?ng k?t qu? l?u s?n l?m PASS m?i.
+
 **Verdict: HYBRID_MIGRATION_BLOCKED. Không xóa BASE, không chuyển runtime, không commit/push bản chuyển đổi chưa đạt.**
 
 Bộ Hybrid hiện có và tái lập được cho nghiên cứu offline. Chưa có đường đi được chấp nhận từ Frontend qua Backend tới Optimizer cho bộ này. Đây là kết quả kiểm tra mới, không lấy kết quả solver lịch sử làm bằng chứng chạy trong phiên.

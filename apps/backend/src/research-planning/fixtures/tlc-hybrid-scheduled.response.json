@@ -1,0 +1,115 @@
+{
+  "contract_version": "f4.1",
+  "request_id": "d23cebcb-205c-40c9-a9e5-97dcf6557b02",
+  "lot_id": "TLC_fd9ae08c703a6ba6cc10bd1b",
+  "status": "OK",
+  "recommendation": "MULTIMODAL",
+  "data_status": "synthetic",
+  "containers": {
+    "20FT": 2,
+    "40FT": 0
+  },
+  "total_teu": 2,
+  "barge_trips": 1,
+  "road_cost_vnd": 12880400,
+  "multimodal_cost_vnd": 11703920,
+  "common_cost_vnd": 86400,
+  "delta_vnd": 1176480,
+  "unit_margin_vnd_per_container": 588240,
+  "fixed_difference_vnd": 0,
+  "trip_fixed_cost_vnd": 0,
+  "breakeven_containers_continuous": {
+    "ratio": "0",
+    "ratio_decimal": "0"
+  },
+  "breakeven_min_containers": 1,
+  "max_miss_probability_for_breakeven": {
+    "ratio": "2451/6250",
+    "ratio_decimal": "0.39216"
+  },
+  "multimodal_win_ranges": null,
+  "breakdown": [
+    {
+      "item_id": "R_BUNDLE_20",
+      "scope": "ROAD",
+      "basis": "PER_CONTAINER",
+      "quantity": 2,
+      "unit_amount_vnd": 6147000,
+      "line_total_vnd": 12294000
+    },
+    {
+      "item_id": "R_TOLL_20",
+      "scope": "ROAD",
+      "basis": "PER_CONTAINER",
+      "quantity": 2,
+      "unit_amount_vnd": null,
+      "line_total_vnd": 0
+    },
+    {
+      "item_id": "R_INFRA_20",
+      "scope": "ROAD",
+      "basis": "PER_CONTAINER",
+      "quantity": 2,
+      "unit_amount_vnd": 250000,
+      "line_total_vnd": 500000
+    },
+    {
+      "item_id": "M_FEEDER_20",
+      "scope": "MULTIMODAL",
+      "basis": "PER_CONTAINER",
+      "quantity": 2,
+      "unit_amount_vnd": 1933000,
+      "line_total_vnd": 3866000
+    },
+    {
+      "item_id": "M_ICD_20",
+      "scope": "MULTIMODAL",
+      "basis": "PER_CONTAINER",
+      "quantity": 2,
+      "unit_amount_vnd": 1344600,
+      "line_total_vnd": 2689200
+    },
+    {
+      "item_id": "M_SLOT_20",
+      "scope": "MULTIMODAL",
+      "basis": "PER_CONTAINER",
+      "quantity": 2,
+      "unit_amount_vnd": 1820000,
+      "line_total_vnd": 3640000
+    },
+    {
+      "item_id": "M_DISCHARGE_20",
+      "scope": "MULTIMODAL",
+      "basis": "PER_CONTAINER",
+      "quantity": 2,
+      "unit_amount_vnd": 461160,
+      "line_total_vnd": 922320
+    },
+    {
+      "item_id": "M_INFRA_20",
+      "scope": "MULTIMODAL",
+      "basis": "PER_CONTAINER",
+      "quantity": 2,
+      "unit_amount_vnd": 250000,
+      "line_total_vnd": 500000
+    },
+    {
+      "item_id": "C_STORAGE_20",
+      "scope": "COMMON",
+      "basis": "PER_CONTAINER",
+      "quantity": 2,
+      "unit_amount_vnd": 43200,
+      "line_total_vnd": 86400
+    },
+    {
+      "item_id": "risk_expected_penalty",
+      "scope": "MULTIMODAL",
+      "basis": "PER_CONTAINER",
+      "quantity": 2,
+      "unit_amount_vnd": 0,
+      "line_total_vnd": 0
+    }
+  ],
+  "missing_inputs": [],
+  "notes": []
+}

@@ -120,7 +120,7 @@ test('F8 reports mock failures and supports cancellation during a plan switch', 
 test('F8 offers a labeled Mock selection and leaves re-optimization unavailable', async () => {
   const bundle = await loadMockBundle()
   const html = renderAllocations(bundle, 'mock', mock.mockDataService)
-  assert.match(html, /F8 · Bản nháp Mock/)
+    assert.match(html, /Bản nháp mô phỏng/)
   assert.equal((html.match(/type="checkbox"/g) ?? []).length, 2)
   assert.match(html, /Chưa khóa/)
   assert.match(html, /<button[^>]* disabled="">Tối ưu lại<\/button>/)
@@ -154,7 +154,7 @@ test('F8 API mode does not fall back or dispatch a request and BASE CONTROL stay
   try {
     assert.doesNotMatch(renderAllocations(mockBundle, 'api', apiDataService), /type="checkbox"/)
     const apiHtml = renderAllocations({ ...mockBundle, dataOrigin: 'real_read_api' }, 'api', apiDataService)
-    assert.match(apiHtml, /đang chờ API NestJS/)
+    assert.match(apiHtml, /Khóa phân bổ và chạy tối ưu lại chưa khả dụng/)
     assert.doesNotMatch(apiHtml, /type="checkbox"/)
     const researchHtml = renderAllocations(research, 'mock', mock.mockDataService)
     assert.match(researchHtml, /BASE CONTROL chỉ dùng để đối chiếu/)

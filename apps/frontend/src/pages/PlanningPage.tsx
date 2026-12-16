@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
 import { BreakevenPanel } from '../components/planning/BreakevenPanel'
 import { WeeklyPlanningPanel } from '../components/planning/WeeklyPlanningPanel'
+import { ResearchPlanningPanel } from '../components/planning/ResearchPlanningPanel'
+import { ResearchTotalCostPanel } from '../components/planning/ResearchTotalCostPanel'
 import { ResearchOptimizerPanel } from '../components/planning/ResearchOptimizerPanel'
+import { HybridScenarioExplorer } from '../components/research/HybridScenarioExplorer'
 import { PageHeader } from '../components/ui/PageHeader'
 import { getHashQueryParam, navigateToHash } from '../config/navigation'
 import { useDataMode } from '../context/useDataMode'
 
-type PlanningTab = 'f4' | 'f5'
+type PlanningTab = 'f4' | 'f5' | 'hybrid'
 
 function getPlanningTabFromHash(): PlanningTab {
-  return getHashQueryParam(window.location.hash, 'tab') === 'f5' ? 'f5' : 'f4'
+  const tab = getHashQueryParam(window.location.hash, 'tab')
+  return tab === 'f5' || tab === 'hybrid' ? tab : 'f4'
 }
 
 export function PlanningPage() {
@@ -27,19 +31,26 @@ export function PlanningPage() {
   return (
     <div className="page-stack">
       <PageHeader
-        featureCode="F4 · F5 · F8"
-        title="Lập kế hoạch & tính hòa vốn"
-        subtitle="Tính hòa vốn nhanh một lô giữa xe tải thẳng và sà lan (F4) hoặc cấu hình bài toán tối ưu phân bổ lô hàng tuần (F5)."
-        stageLabel={
+        title="Lập kế hoạch vận tải"
+        subtitle={
           activeTab === 'f4'
-            ? dataMode === 'mock'
-              ? 'F4 · MOCK UI'
-              : 'F4 · Giao diện TV6-04'
-            : dataMode === 'mock'
-              ? 'F5 · MOCK UI'
-              : 'F5 UI · Chờ POST /plans'
+            ? 'Tính sản lượng hòa vốn giữa xe tải và sà lan.'
+            : activeTab === 'hybrid'
+              ? 'Duyệt các kịch bản nghiên cứu Hybrid đã kiểm chứng.'
+              : 'Chọn lô hàng và cấu hình tối ưu.'
         }
-        stageTone={dataMode === 'mock' ? 'warning' : 'info'}
+        stageLabel={
+          activeTab === 'hybrid'
+            ? 'Nghiên cứu offline'
+            : activeTab === 'f4'
+            ? dataMode === 'mock'
+              ? 'Dữ liệu mô phỏng'
+              : 'Hòa vốn'
+            : dataMode === 'mock'
+              ? 'Dữ liệu mô phỏng'
+              : 'Kế hoạch nghiên cứu có lưu'
+        }
+        stageTone={activeTab === 'hybrid' ? 'info' : dataMode === 'mock' ? 'warning' : 'info'}
         actions={
           <div className="segmented" role="tablist" aria-label="Chế độ lập kế hoạch">
             <button
@@ -53,7 +64,7 @@ export function PlanningPage() {
               }
               onClick={() => navigateToHash('#/planning?tab=f4')}
             >
-              F4 · Hòa vốn nhanh
+              Hòa vốn nhanh
             </button>
             <button
               type="button"
@@ -66,18 +77,37 @@ export function PlanningPage() {
               }
               onClick={() => navigateToHash('#/planning?tab=f5')}
             >
-              F5 · Kế hoạch tuần
+              Kế hoạch tuần
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'hybrid'}
+              className={
+                activeTab === 'hybrid'
+                  ? 'segmented__btn segmented__btn--active'
+                  : 'segmented__btn'
+              }
+              onClick={() => navigateToHash('#/planning?tab=hybrid')}
+            >
+              Nghiên cứu Hybrid
             </button>
           </div>
         }
       />
 
-      {activeTab === 'f4' ? (
-        <BreakevenPanel key={`f4-${dataMode}-${mockVersion}`} />
+      {activeTab === 'hybrid' ? (
+        <HybridScenarioExplorer />
       ) : (
-        <WeeklyPlanningPanel key={`f5-${dataMode}-${mockVersion}`} />
+        <>
+          {activeTab === 'f4' ? (
+            dataMode === 'api' ? <ResearchTotalCostPanel /> : <BreakevenPanel key={`f4-${dataMode}-${mockVersion}`} />
+          ) : (
+            dataMode === 'api' ? <ResearchPlanningPanel /> : <WeeklyPlanningPanel key={`f5-${dataMode}-${mockVersion}`} />
+          )}
+          {dataMode === 'mock' && <ResearchOptimizerPanel />}
+        </>
       )}
-      <ResearchOptimizerPanel />
     </div>
   )
 }

@@ -26,7 +26,7 @@
     "data/research/node-coordinate-review-v1-2026-12-10/build_decisions.py": "d603dc72b87f111d864deefd37e9b507d86c02e30b36a2f8236d24a0fea3aaf8",
     "data/research/node-coordinate-review-v1-2026-12-10/access_check.py": "fffd507ceccc8c2b7cb8e2cae0c0f69deb119a22ed7ee6c57f89725f100b1d6f",
     "data/research/node-coordinate-review-v1-2026-12-10/osm_context_extract.py": "38189663d789ced96342266eb5a10f65aa2220386b988d719a4a49906567c606",
-    "data/research/node-coordinate-review-v1-2026-12-10/test_node_coordinate_review.py": "10d41eb94f5240a859461d36e7b3e2108a75daa2e5af5e40c32ef9650c2d5175",
+    "data/research/node-coordinate-review-v1-2026-12-10/test_node_coordinate_review.py": "c81752cb63a1fc4069782bc60e2b7e4ecd456768b66714971ffc90e3e4a60c6f",
     "data/research/node-coordinate-review-v1-2026-12-10/.gitignore": "9d3e05a3d8b92d4c4ba7e9e0e8e6dde7ba80cc9dc71819b17eec2843d28d2bc7"
   },
   "local_only_evidence": {

@@ -1,0 +1,33 @@
+hybrid_field,backend_model,backend_field,status,transform,loss_or_blocker
+scenario.shipments[].lot_id,LoHang,referenceCode,MAPPABLE,copy (VarChar 100),
+scenario.shipments[].park,LoHang,originNodeId,MAPPABLE,DiemNut.code = park -> id,DiemNut rows must exist (identity nodes PENDING); KCN code -> DiemNut lookup by TV5
+scenario.shipments[].destination,LoHang,destinationNodeId,MAPPABLE,DiemNut.code PORT001 (or PORT001_GATE per TV5 node convention) -> id,TV5 to choose gate vs terminal node code
+scenario.shipments[].container_ft+n_containers,LoHang,containers20ft/containers40ft,MAPPABLE,n into the matching size column; other = 0,
+scenario.shipments[].ready_at,LoHang,readyAt,MAPPABLE,UTC timestamptz,
+scenario.shipments[].cutoff_at,LoHang,cutoffAt,MAPPABLE,UTC timestamptz,
+scenario.shipments[].gross_kg_total,LoHang,(none),NO_TARGET_FIELD,,LoHang has no weight column; needed for TV1 shipment_gross precheck -> keep in KeHoach.inputSnapshot or add field (TV5 decision)
+scenario.shipments[].net_kg_per_container,LoHang,(none),NO_TARGET_FIELD,,CO2e basis lost if not stored; keep in inputSnapshot
+f5_input.model.shipments[].penalty_vnd_per_container,LoHang,(none),NO_TARGET_FIELD,,no penalty column; policy value belongs to plan input snapshot
+f5_input.model.shipments[].truck_vnd_per_container,BieuPhi,amountVnd (feeKind=linehaul; mode=road; basis=per_container),MAPPABLE_WITH_LOSS,one BieuPhi per KCN x size per component,BieuPhi has no container-size column: size must be encoded in code (e.g. TTL_KCN001_20) by TV5 convention
+scenario.shipments[].*,LoHang,dataLabel,MAPPABLE_WITH_LOSS,SYNTHETIC/ASSUMED/DERIVED -> synthetic,DataLabel enum has only real/estimated/synthetic; detailed hybrid label kept in tv2Provenance-style JSON or inputSnapshot
+scenario.barge_schedules[].trip_id,ChuyenSaLan,code,MAPPABLE,copy (VarChar 64; longest id 22 chars),
+scenario.barge_schedules[].origin+destination,ChuyenSaLan,routeId,MAPPABLE_WITH_LOSS,Tuyen(mode=waterway; ICD001_BERTH -> PORT001_BERTH),No waterway Tuyen with a verified distance exists; distanceKm must stay null (115 km is ASSUMED context only)
+scenario.barge_schedules[].departure_at,ChuyenSaLan,departsAt,MAPPABLE,UTC timestamptz,
+scenario.barge_schedules[].arrival_at,ChuyenSaLan,arrivesAt,MAPPABLE,UTC timestamptz,
+scenario.barge_schedules[].capacity_teu,ChuyenSaLan,capacityTeu,MAPPABLE,int,
+scenario.barge_schedules[].season,ChuyenSaLan,season,MAPPABLE,dry/wet (Prisma enum Season),Season mapping DATA-19 -> dry/wet still PENDING TV5 approval
+scenario.barge_schedules[].chartered,ChuyenSaLan,fullCharter,MAPPABLE,bool,
+scenario.barge_schedules[].capacity_weight_kg,ChuyenSaLan,(none),NO_TARGET_FIELD,,needed for TV1 trip_weight_budgets precheck
+scenario.barge_schedules[].fixed_charter_vnd,BieuPhi,amountVnd (feeKind=fixed_trip; basis=per_trip),MAPPABLE_WITH_LOSS,one BieuPhi per charter trip,value is an ASSUMED placeholder (real charter price MISSING)
+scenario.barge_schedules[].slot_cost_vnd_per_container,BieuPhi,amountVnd (mode=waterway; basis=per_container),MAPPABLE_WITH_LOSS,per size via code convention,FX ASSUMED; no container-size column
+scenario.barge_schedules[].departure_delay_h,ChuyenSaLan,(none),NOT_STORED_BY_DESIGN,,belongs to the MC time model (time_model.mc.json); TV1 HTTP v2 approved time-model registry is empty
+scenario.barge_schedules[].available_slots_teu,ChuyenSaLan,capacityTeu,MAPPABLE_WITH_LOSS,equal to capacity_teu in this package,no separate booked/available split
+f5_input.model.pairs[].p_bps,PhanBo,missProbability,MAPPABLE_WITH_LOSS,only for assigned pairs after solve: p_bps/10000 (Decimal 5;4),pre-solve risk of unassigned pairs is not stored except in inputSnapshot
+f5_input.model.pairs[].multimodal_vnd_per_container,BieuPhi,(component rows),MAPPABLE_WITH_LOSS,FEEDER (first_mile) + ICD receipt (handling) + MSC slot (linehaul waterway),feeder is DERIVED (no KCN->ICD price source)
+f5_input.model.pairs[].drayage_h|terminal_buffer_h|kgco2e,(none),(none),NOT_STORED_BY_DESIGN,,carried only inside KeHoach.inputSnapshot (F5 payload)
+f5_input.json (whole payload),KeHoach,inputSnapshot + inputSnapshotSha256,MAPPABLE,JCS sha256 of payload,POST /plans does not exist on main 12932aa; research-optimizer API and HTTP v2 accept only the pinned BASE input
+tv1_prechecks.json,KeHoach,inputSnapshot (sidecar),MAPPABLE_WITH_LOSS,store with payload,no dedicated precheck evidence table
+scenario.random_seed,KeHoach,randomSeed,MAPPABLE,BigInt,
+parameters.csv,Tv2SourceInventory,datasetKey/version/artifactPath/artifactSha256/manifestPath/manifestSha256/recordCount,MAPPABLE,one inventory row for the package (datasetKey e.g. hybrid-scenarios-v1-2026-12-11),import not performed; TV5 owns activation
+scenario_index.csv,Tv2SourceInventory,recordCount + notes,MAPPABLE,30 scenarios,
+route_status (road-final-review),Tv2ResearchRoute,verificationStatus/operationalStatus/logisticsReady,MAPPABLE,already modelled by TV5 for road routes,routes stay UNVERIFIED/RESTRICTED/BLOCKED; logisticsReady=false

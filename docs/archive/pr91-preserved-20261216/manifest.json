@@ -1,0 +1,68 @@
+{
+  "pr": 91,
+  "source_commit": "21ef347b1054d9cf7841461bdc3ae8eab9011d32",
+  "base_commit": "81b313345b3e05aa2cfae5db851a9d22537491f2",
+  "main_commit": "df99d45aeb2648964595bf9229927388dd6c181d",
+  "changed_path_count": 8,
+  "file_count": 8,
+  "deleted_paths": [],
+  "files": [
+    {
+      "path": "PROJECT_MEMORY.md",
+      "git_blob": "fd0830391f17f2a03f7349d1f36211a0fef1ad5e",
+      "mode": "100644",
+      "size_bytes": 139031,
+      "sha256": "8c2ab9f60bcdc0b3ce5c11a0bd19722b047c5a548b1d66db27df5bc1e991acba"
+    },
+    {
+      "path": "docs/data/hybrid-migration/REPORT.md",
+      "git_blob": "eed73670b2065bdceafed228f20efef4c3542fe2",
+      "mode": "100644",
+      "size_bytes": 12314,
+      "sha256": "44dcb7ff2c14c61f612c5098e7032396b96487e8db8bdc8a5cc0aea4bf7a2f36"
+    },
+    {
+      "path": "docs/data/hybrid-migration/admission.json",
+      "git_blob": "60f32648b0877bb4f7e76c4cbf11782283cc39cd",
+      "mode": "100644",
+      "size_bytes": 4625,
+      "sha256": "4c5c6b8b8ca4e10377101a62a0ebeaa038be27bd4c6cc2220696c43f57ef6b07"
+    },
+    {
+      "path": "docs/data/hybrid-migration/audit_dependencies.py",
+      "git_blob": "be2e8b3adf1d4850fc12c0fab3190f912a678e90",
+      "mode": "100644",
+      "size_bytes": 5337,
+      "sha256": "8894e105300a1875e3679a0d68d760257750cfbd919ad82e36981326725116f9"
+    },
+    {
+      "path": "docs/data/hybrid-migration/dependencies.json",
+      "git_blob": "b043df2909924153fdbd6a9c6018c97dd41c18f6",
+      "mode": "100644",
+      "size_bytes": 1176899,
+      "sha256": "0ee2702605a4758eb0ccbd154d307ddec0a93f028590a74aeabfd42973e1e9e6"
+    },
+    {
+      "path": "docs/data/hybrid-migration/pipeline-guard.json",
+      "git_blob": "99a885ff258575402ad677d3e973403064f9d143",
+      "mode": "100644",
+      "size_bytes": 7072,
+      "sha256": "df3f54caae02b1ab26a5a84f5d9196eb4483eeeeb283b2523ae54a28a0f3677d"
+    },
+    {
+      "path": "docs/data/hybrid-migration/probe_admission.py",
+      "git_blob": "0a429cdea9d190ce14c0637fbf5dd72bd1463fbe",
+      "mode": "100644",
+      "size_bytes": 2205,
+      "sha256": "086fcda4f2aea9a80a800b4fce131d74f14097eea4c380ee3484195e70937c8c"
+    },
+    {
+      "path": "docs/data/hybrid-migration/verification.txt",
+      "git_blob": "3a05eb0cecd81a12118d8ec2341fb28d12078f3a",
+      "mode": "100644",
+      "size_bytes": 1183,
+      "sha256": "162d2ebe005f635f7c33562e96c8d9f432d9aa5699537edd359e2e14436007d6"
+    }
+  ],
+  "archive_sha256": "f788adfad5d1c97d69d74d023e87343feb2ddc55c8008358d3cd75dc59238470"
+}

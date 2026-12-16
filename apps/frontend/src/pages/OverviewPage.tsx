@@ -1,192 +1,268 @@
-import type { HealthState } from '../api/client'
-import {
-  AnchorIcon,
-  ArrowRightIcon,
-  NavIcon,
-  TruckIcon,
-} from '../components/icons/AppIcons'
+import { useCallback, useEffect, useState } from 'react'
+import { apiGet, formatApiError, isAbortError } from '../api/client'
+import { ContainerMix, CutoffTimeline, LocationBars } from '../components/overview/OverviewCharts'
 import { PageHeader } from '../components/ui/PageHeader'
 import { SectionCard } from '../components/ui/SectionCard'
-import { StatusBadge } from '../components/ui/StatusBadge'
-import { getHashForPage, NAV_PAGES } from '../config/navigation'
-import HealthStatus from '../HealthStatus'
+import { StateNotice } from '../components/ui/StateNotice'
+import { StatusBadge, type BadgeTone } from '../components/ui/StatusBadge'
+import { getHashForPage, getResultsHash } from '../config/navigation'
+import { useAuthSession } from '../context/useAuthSession'
+import { sessionEirAccess } from '../context/eirSessionAccess'
+import { listSessionEirs } from '../api/eirSession'
+import { useDataMode } from '../context/useDataMode'
+import { OBJECTIVE_MODE_META, PLAN_STATUS_LABELS, type PlanStatus } from '../types/planning'
+import { formatDateTimeVn, formatVndString } from '../utils/formatters'
+import {
+  loadAllPages,
+  describeEirReadError,
+  shipmentSummary,
+  summarizeEir,
+  summarizeMockEirDocuments,
+  type DashboardEirData,
+  type DashboardPlansData,
+  type DashboardShipmentData,
+} from '../utils/overviewDashboard'
+import { getHybridPlanningHash } from '../utils/hybridResearch'
 
-type OverviewPageProps = {
-  healthState: HealthState
-  onRefreshHealth: () => void
+type WidgetState<T> = {
+  key: string
+  data: T | null
+  error: string | null
+  diagnostics?: string[]
+  loading: boolean
 }
 
-const API_READINESS: ReadonlyArray<{
-  area: string
-  endpoint: string
-  status: 'ready' | 'pending'
-  note: string
-}> = [
-  {
-    area: 'Sức khỏe hệ thống',
-    endpoint: 'GET /api/v1/health',
-    status: 'ready',
-    note: 'Đang kết nối trực tiếp trên trang Tổng quan.',
-  },
-  {
-    area: 'Danh mục (F1)',
-    endpoint: '/api/v1/locations, /routes, /tariffs',
-    status: 'ready',
-    note: 'Đã tích hợp CRUD, lọc và phân trang tại màn hình Danh mục (TV6-02).',
-  },
-  {
-    area: 'Lô hàng & Excel (F2)',
-    endpoint: '/api/v1/shipments, POST /api/v1/imports/excel',
-    status: 'ready',
-    note: 'Đã tích hợp CRUD lô hàng và quy trình import XLSX (dryRun=true/false) tại màn hình Lô hàng (TV6-03).',
-  },
-  {
-    area: 'Đọc kế hoạch (F6)',
-    endpoint: 'GET /api/v1/plans, /plans/:id, /allocations',
-    status: 'ready',
-    note: 'API đọc kế hoạch đã có trên Backend.',
-  },
-  {
-    area: 'Hòa vốn & Lập kế hoạch (F4 / F5)',
-    endpoint: 'POST /api/v1/hoa-von, POST /api/v1/plans',
-    status: 'pending',
-    note: 'Chờ chốt HTTP contract & triển khai worker trên Backend.',
-  },
-  {
-    area: 'Số hóa EIR (F3 / F10)',
-    endpoint: 'POST /api/v1/eir/upload, PUT /eir/:id/xac-nhan',
-    status: 'pending',
-    note: 'OCR service có /v1/extract; chờ module EIR trên NestJS.',
-  },
-]
+type EirApiResponse = {
+  data: Array<{ status: string; dataLabel?: string }>
+}
 
-export function OverviewPage({
-  healthState,
-  onRefreshHealth,
-}: OverviewPageProps) {
-  const modulePages = NAV_PAGES.filter((page) => page.id !== 'overview')
+const numberFormat = new Intl.NumberFormat('vi-VN')
+const kgFormat = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 })
 
-  return (
-    <div className="page-stack">
+const PLAN_STATUS_TONE: Record<PlanStatus, BadgeTone> = {
+  queued: 'info',
+  running: 'info',
+  succeeded: 'success',
+  feasible: 'success',
+  infeasible: 'danger',
+  timed_out: 'warning',
+  failed: 'danger',
+}
+
+function formatKgCo2e(value: string | null) {
+  if (value === null) return 'Chưa có'
+  const parsed = Number(value)
+  return Number.isFinite(parsed) ? `${kgFormat.format(parsed)} kgCO₂e` : value
+}
+
+function emptyWidget<T>(): WidgetState<T> {
+  return { key: '', data: null, error: null, loading: true }
+}
+
+export function OverviewPage() {
+  const { dataService, dataMode, mockVersion, capabilities } = useDataMode()
+  const auth = useAuthSession()
+  const sessionWorkflow = capabilities.kind === 'ready' && capabilities.capabilities.eirSessionWorkflow === true
+  const canReadSession = sessionEirAccess(capabilities, auth).canRead
+  const [reloadKey, setReloadKey] = useState(0)
+  const requestKey = `${dataMode}-${mockVersion}-${reloadKey}`
+  const [shipments, setShipments] = useState<WidgetState<DashboardShipmentData>>(emptyWidget)
+  const [plans, setPlans] = useState<WidgetState<DashboardPlansData>>(emptyWidget)
+  const [eir, setEir] = useState<WidgetState<DashboardEirData>>(emptyWidget)
+
+  const refresh = useCallback(() => setReloadKey((value) => value + 1), [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    void loadAllPages(
+      (page, signal) => dataService.listShipments({ page, limit: 100 }, signal),
+      controller.signal,
+    ).then(({ records, total }) => {
+      if (!controller.signal.aborted) setShipments({ key: requestKey, data: shipmentSummary(records, total), error: null, loading: false })
+    }).catch((error: unknown) => {
+      if (!controller.signal.aborted && !isAbortError(error)) setShipments({ key: requestKey, data: null, error: formatApiError(error).message, loading: false })
+    })
+    return () => controller.abort()
+  }, [dataService, requestKey])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    void loadAllPages(
+      (page, signal) => dataService.listPlans({ page, limit: 100 }, signal),
+      controller.signal,
+    ).then(({ records, total }) => {
+      if (!controller.signal.aborted) setPlans({ key: requestKey, data: { records, total }, error: null, loading: false })
+    }).catch((error: unknown) => {
+      if (!controller.signal.aborted && !isAbortError(error)) setPlans({ key: requestKey, data: null, error: formatApiError(error).message, loading: false })
+    })
+    return () => controller.abort()
+  }, [dataService, requestKey])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const loadEir: Promise<DashboardEirData> = dataMode === 'api'
+      ? sessionWorkflow
+        ? canReadSession
+          ? listSessionEirs(controller.signal).then(response => summarizeEir(response.data.map(d => d.document), response.data.length))
+          : Promise.reject(new Error('Cần phiên Backend có quyền đọc EIR.'))
+        : apiGet<EirApiResponse>('/eirs/research-read/documents', controller.signal).then((response) => summarizeEir(response.data, response.data.length))
+      : dataService.listEirDocuments(controller.signal).then(summarizeMockEirDocuments)
+    void loadEir.then((summarized) => {
+      if (!controller.signal.aborted) {
+        setEir({ key: requestKey, data: summarized, error: null, loading: false })
+      }
+    }).catch((error: unknown) => {
+      if (!controller.signal.aborted && !isAbortError(error)) {
+        const failure = describeEirReadError(error)
+        setEir({
+          key: requestKey,
+          data: null,
+          error: failure.message,
+          diagnostics: failure.diagnostics,
+          loading: false,
+        })
+      }
+    })
+    return () => controller.abort()
+  }, [dataMode, dataService, requestKey, sessionWorkflow, canReadSession])
+
+  const shipmentState = shipments.key === requestKey ? shipments : emptyWidget<DashboardShipmentData>()
+  const planState = plans.key === requestKey ? plans : emptyWidget<DashboardPlansData>()
+  const eirState = eir.key === requestKey ? eir : emptyWidget<DashboardEirData>()
+  const latestRefresh = shipmentState.data?.refreshedAt
+
+  const shipmentTotal = shipmentState.data?.total ?? 0
+  const planTotal = planState.data?.total ?? 0
+  const steps = [
+    {
+      n: 1,
+      title: 'Nhập lô hàng',
+      what: 'Các lô container cần chở từ KCN ra cảng trong tuần.',
+      status: shipmentState.loading ? 'Đang tải…' : shipmentState.error ? 'Chưa tải được lô hàng' : shipmentTotal === 0 ? 'Chưa có lô hàng nào' : `Đã có ${numberFormat.format(shipmentTotal)} lô · ${numberFormat.format(shipmentState.data?.containers ?? 0)} container · ${numberFormat.format(shipmentState.data?.teu ?? 0)} TEU`,
+      href: getHashForPage('shipments'),
+      cta: shipmentTotal === 0 ? 'Thêm lô hàng' : 'Xem lô hàng',
+    },
+    {
+      n: 2,
+      title: 'Lập kế hoạch',
+      what: 'Hệ thống chọn xe tải hay sà lan cho từng lô sao cho rẻ, kịp giờ và ít khí thải.',
+      status: shipmentTotal === 0 ? 'Cần nhập lô hàng trước' : 'Sẵn sàng lập kế hoạch',
+      href: getHashForPage('planning'),
+      cta: 'Lập kế hoạch',
+    },
+    {
+      n: 3,
+      title: 'Xem kết quả',
+      what: 'Xem lô nào đi xe, lô nào đi sà lan, chi phí và rủi ro lỡ tàu.',
+      status: planState.loading ? 'Đang tải…' : planState.error ? 'Chưa tải được kế hoạch' : planTotal === 0 ? 'Chưa có kế hoạch nào' : `${numberFormat.format(planTotal)} kế hoạch đã lưu`,
+      href: getHashForPage('results'),
+      cta: 'Xem kết quả',
+    },
+  ]
+
+  // Measured from the moment the shipment list was loaded (same reference as the cut-off timeline).
+  const now = new Date(shipmentState.data?.refreshedAt ?? 0).getTime()
+  const cutoffs = (shipmentState.data?.records ?? []).map((r) => new Date(r.cutoffAt).getTime() - now)
+  const dueSoon = cutoffs.filter((left) => left >= 0 && left <= 48 * 3600 * 1000).length
+  const overdue = cutoffs.filter((left) => left < 0).length
+  const shipmentReady = !shipmentState.loading && !shipmentState.error
+  const latestPlan = (planState.data?.records ?? []).reduce<DashboardPlansData['records'][number] | null>(
+    (latest, plan) => (!latest || plan.createdAt > latest.createdAt ? plan : latest),
+    null,
+  )
+  const stats = [
+    { label: 'Lô hàng', tone: 'teal', value: shipmentReady ? numberFormat.format(shipmentTotal) : '—', hint: 'Tổng số lô đã nhập', alert: false },
+    { label: 'Container', tone: 'cyan', value: shipmentReady ? numberFormat.format(shipmentState.data?.containers ?? 0) : '—', hint: shipmentReady ? `${numberFormat.format(shipmentState.data?.teu ?? 0)} TEU · ${shipmentState.data?.containers20ft ?? 0} cont 20 ft, ${shipmentState.data?.containers40ft ?? 0} cont 40 ft` : '', alert: false },
+    { label: 'Kế hoạch đã lưu', tone: 'green', value: planState.loading || planState.error ? '—' : numberFormat.format(planTotal), hint: 'Phương án phân bổ xe tải / sà lan', alert: false },
+    { label: 'Tới hạn chốt trong 48 giờ', tone: shipmentReady && dueSoon > 0 ? 'amber' : 'navy', value: shipmentReady ? numberFormat.format(dueSoon) : '—', hint: shipmentReady ? `${numberFormat.format(overdue)} lô đã qua hạn` : '', alert: shipmentReady && overdue > 0 },
+  ]
+
+  return (    <div className="page-stack overview-dashboard">
       <PageHeader
-        featureCode="TV6-01 · TỔNG QUAN"
-        title="Điều phối hành lang Bắc Ninh – Hải Phòng"
-        subtitle="Nền tảng quản lý và tối ưu phân bổ container khô 20/40 ft xuất khẩu giữa đường bộ và vận tải đa phương thức qua ICD Quế Võ."
-        stageLabel="Foundation sẵn sàng"
-        stageTone="navy"
+        title="Tổng quan"
+        subtitle="Lập kế hoạch chở container tuần này trong 3 bước."
+        actions={(
+          <div className="overview-refresh">
+            <span>{latestRefresh ? `Cập nhật lúc ${formatDateTimeVn(latestRefresh)}` : 'Chưa cập nhật'}</span>
+            <button className="btn btn--secondary btn--sm" type="button" onClick={refresh} disabled={shipmentState.loading && planState.loading && eirState.loading}>
+              Làm mới dữ liệu
+            </button>
+          </div>
+        )}
       />
 
-      <section className="corridor-strip" aria-label="Phạm vi hành lang vận tải">
-        <div className="corridor-strip__node">
-          <span className="corridor-strip__eyebrow">Điểm xuất phát</span>
-          <strong>Các cụm KCN Bắc Ninh</strong>
-          <span>Quế Võ · Yên Phong · VSIP · Tiên Sơn · Đại Đồng</span>
-        </div>
+      <ol className="overview-steps" aria-label="Các bước lập kế hoạch">
+        {steps.map((step) => (
+          <li key={step.n} className="overview-step">
+            <span className="overview-step__num" aria-hidden="true">{step.n}</span>
+            <h2 className="overview-step__title">{step.title}</h2>
+            <p className="overview-step__what">{step.what}</p>
+            <p className="overview-step__status">{step.status}</p>
+            <a className="btn btn--primary" href={step.href}>{step.cta}</a>
+          </li>
+        ))}
+      </ol>
 
-        <div className="corridor-strip__modes" aria-hidden="true">
-          <div className="corridor-mode corridor-mode--road">
-            <TruckIcon size={16} />
-            <span>Xe tải thẳng</span>
+      <dl className="overview-stats" aria-label="Tình hình lô hàng và điều phối">
+        {stats.map((s) => (
+          <div key={s.label} className={`overview-stat overview-stat--${s.tone}`}>
+            <dt>{s.label}</dt>
+            <dd className="overview-stat__value">{s.value}</dd>
+            <dd className={s.alert ? 'overview-stat__hint overview-stat__hint--alert' : 'overview-stat__hint'}>{s.hint}</dd>
           </div>
-          <div className="corridor-mode corridor-mode--barge">
-            <AnchorIcon size={16} />
-            <span>Feeder → ICD Quế Võ → Sà lan</span>
-          </div>
+        ))}
+      </dl>
+      {(shipmentState.error || planState.error) && (
+        <div className="overview-error-grid">
+          {shipmentState.error && <StateNotice kind="error" title="Chưa tải được lô hàng" description="Kiểm tra kết nối rồi bấm Thử lại." actionLabel="Thử lại" onAction={refresh} />}
+          {planState.error && <StateNotice kind="error" title="Chưa tải được kế hoạch" description="Kiểm tra kết nối rồi bấm Thử lại." actionLabel="Thử lại" onAction={refresh} />}
         </div>
+      )}
 
-        <div className="corridor-strip__node corridor-strip__node--end">
-          <span className="corridor-strip__eyebrow">Cảng đích xuất khẩu</span>
-          <strong>Hải Phòng &amp; Lạch Huyện</strong>
-          <span>Đơn vị: 20 ft = 1 TEU · 40 ft = 2 TEU · VND · kgCO₂e</span>
-        </div>
-      </section>
-
-      <HealthStatus state={healthState} onRefresh={onRefreshHealth} />
-
-      <div className="two-col-grid">
-        <SectionCard
-          title="Mức độ sẵn sàng API Backend"
-          description="Đối chiếu trực tiếp từ controller hiện có trong NestJS (/api/v1)."
-          headerRight={<StatusBadge tone="info">Chỉ gọi NestJS</StatusBadge>}
-        >
-          <ul className="readiness-list">
-            {API_READINESS.map((item) => (
-              <li key={item.area} className="readiness-item">
-                <div className="readiness-item__head">
-                  <strong>{item.area}</strong>
-                  <StatusBadge
-                    tone={item.status === 'ready' ? 'success' : 'warning'}
-                  >
-                    {item.status === 'ready' ? 'Backend đã có' : 'Đang chờ contract'}
-                  </StatusBadge>
-                </div>
-                <code className="readiness-item__endpoint">{item.endpoint}</code>
-                <p className="readiness-item__note">{item.note}</p>
-              </li>
-            ))}
-          </ul>
+      <div className="overview-chart-grid">
+        <SectionCard title="Lô hàng theo điểm xuất phát" description="Số lô theo từng KCN.">
+          {shipmentState.loading ? <p className="dashboard-empty-inline">Đang tải…</p> : shipmentState.error ? <p className="dashboard-empty-inline">Chưa xem được lô hàng.</p> : <LocationBars records={shipmentState.data?.records ?? []} />}
         </SectionCard>
-
-        <SectionCard
-          title="Nguyên tắc dữ liệu & phạm vi TV6-01"
-          description="Ranh giới hiển thị dữ liệu theo quy chuẩn nhóm Smart Logistics."
-          headerRight={<StatusBadge tone="neutral">Chưa nạp dữ liệu thật</StatusBadge>}
-        >
-          <div className="governance-box">
-            <div className="governance-rule">
-              <h3>Không dùng số liệu giả làm dữ liệu thực</h3>
-              <p>
-                Các chỉ số vận hành (số lô, tổng chi phí VND, xác suất lỡ tàu,
-                kgCO₂e) sẽ giữ trạng thái trống (<code>—</code>) cho đến khi kết
-                nối dữ liệu thật hoặc dữ liệu mô phỏng có nhãn{' '}
-                <code>synthetic</code>.
-              </p>
-            </div>
-            <div className="governance-rule">
-              <h3>Nhãn nguồn &amp; múi giờ chuẩn</h3>
-              <p>
-                Mọi tham số hiển thị trong các giai đoạn sau phải kèm nhãn{' '}
-                <code>real</code>, <code>estimated</code> hoặc{' '}
-                <code>synthetic</code>; lưu trữ UTC và hiển thị theo{' '}
-                <code>Asia/Ho_Chi_Minh</code> (UTC+7).
-              </p>
-            </div>
-            <div className="governance-rule">
-              <h3>Ranh giới tích hợp dịch vụ</h3>
-              <p>
-                Frontend giao tiếp duy nhất qua <code>/api/v1</code> của NestJS,
-                không gọi trực tiếp Python Optimizer hay Python OCR.
-              </p>
-            </div>
-          </div>
+        <SectionCard title="Cơ cấu container" description="20 ft = 1 TEU, 40 ft = 2 TEU. Sức chở sà lan tính theo TEU.">
+          {shipmentState.loading ? <p className="dashboard-empty-inline">Đang tải…</p> : shipmentState.error || !shipmentState.data ? <p className="dashboard-empty-inline">Chưa xem được lô hàng.</p> : <ContainerMix data={shipmentState.data} />}
         </SectionCard>
       </div>
 
-      <SectionCard
-        title="Các màn hình chức năng (7 phân hệ nghiệp vụ)"
-        description="Cấu trúc điều hướng đã được thiết lập đầy đủ; chọn từng phân hệ để xem khung giao diện."
-      >
-        <div className="module-grid">
-          {modulePages.map((page) => (
-            <a
-              key={page.id}
-              href={getHashForPage(page.id)}
-              className="module-card"
-            >
-              <div className="module-card__top">
-                <span className="module-card__icon">
-                  <NavIcon pageId={page.id} size={18} />
-                </span>
-                <span className="feature-tag">{page.featureCode}</span>
+      <div className="overview-operations-grid">
+        <SectionCard title="Hạn chốt sắp tới" description="Các lô có giờ cut-off (giờ chốt nhận hàng tại cảng) gần nhất.">
+          {shipmentState.loading ? <StateNotice kind="loading" title="Đang tải lịch lô hàng…" description="Vui lòng đợi trong giây lát." /> : shipmentState.error ? <p className="dashboard-empty-inline">Chưa xem được lịch lô hàng.</p> : <CutoffTimeline records={shipmentState.data?.records ?? []} referenceTime={shipmentState.data?.refreshedAt ?? '1970-01-01T00:00:00.000Z'} />}
+        </SectionCard>
+        <SectionCard title="Kế hoạch gần nhất" description="Phương án phân bổ xe tải / sà lan được tạo gần đây nhất.">
+          {planState.loading ? <StateNotice kind="loading" title="Đang tải kế hoạch…" description="Vui lòng đợi trong giây lát." /> : planState.error ? <p className="dashboard-empty-inline">Chưa xem được kế hoạch.</p> : !latestPlan ? (
+            <div className="overview-plan-empty">
+              <p className="dashboard-empty-inline">Chưa có kế hoạch nào. Khi đã có lô hàng, hãy lập kế hoạch để xem lô nào đi xe tải, lô nào đi sà lan.</p>
+              <a className="btn btn--secondary btn--sm" href={getHashForPage('planning')}>Lập kế hoạch</a>
+            </div>
+          ) : (
+            <div className="overview-plan">
+              <div className="overview-plan__head">
+                <StatusBadge tone={PLAN_STATUS_TONE[latestPlan.status]} dot>{PLAN_STATUS_LABELS[latestPlan.status]}</StatusBadge>
+                <span>{OBJECTIVE_MODE_META[latestPlan.objectiveMode].shortLabel}</span>
               </div>
-              <h3 className="module-card__title">{page.name}</h3>
-              <p className="module-card__desc">{page.subtitle}</p>
-              <span className="module-card__cta">
-                <span>Mở khung màn hình</span>
-                <ArrowRightIcon size={14} />
-              </span>
-            </a>
-          ))}
+              <dl className="overview-plan__facts">
+                <div><dt>Tổng chi phí</dt><dd>{latestPlan.totalCostVnd === null ? 'Chưa có' : formatVndString(latestPlan.totalCostVnd)}</dd></div>
+                <div><dt>Phát thải</dt><dd>{formatKgCo2e(latestPlan.totalCo2eKg)}</dd></div>
+                <div><dt>Khung thời gian</dt><dd>{formatDateTimeVn(latestPlan.windowStart)} → {formatDateTimeVn(latestPlan.windowEnd)}</dd></div>
+                <div><dt>Mức rủi ro β</dt><dd>{latestPlan.riskBeta}</dd></div>
+                <div><dt>Tạo lúc</dt><dd>{formatDateTimeVn(latestPlan.createdAt)}</dd></div>
+              </dl>
+              <a className="btn btn--secondary btn--sm" href={getResultsHash(latestPlan.id)}>Xem phân bổ chi tiết</a>
+            </div>
+          )}
+        </SectionCard>
+      </div>
+
+      <SectionCard title="Việc cần làm">
+        <div className="overview-attention-list overview-attention-list--row">
+          {dataMode === 'api' && sessionWorkflow && !canReadSession ? <div className="overview-attention-item"><span>Phiếu EIR</span><strong>Không có quyền xem</strong><small>Tài khoản này không có quyền eir:read; số phiếu chờ xác nhận không được tải.</small></div> : eirState.loading ? <div className="overview-attention-item"><span>Phiếu EIR</span><strong>Đang tải…</strong></div> : eirState.error ? <div className="overview-attention-item"><span>Phiếu EIR</span><strong>Chưa tải được</strong><small>Bấm Làm mới dữ liệu để thử lại.</small></div> : <a className="overview-attention-item" href={getHashForPage('eir')}><span>Phiếu EIR</span><strong>{eirState.data?.pending ? `${numberFormat.format(eirState.data.pending)} phiếu chờ xác nhận` : 'Không có phiếu chờ xác nhận'}</strong><small>Phiếu giao nhận container, dùng để biết thời gian chở thực tế.</small></a>}
+          <a className="overview-attention-item" href={getHashForPage('catalog')}><span>Danh mục</span><strong>Địa điểm, tuyến và biểu phí</strong><small>Sửa khi có KCN, tuyến hoặc giá cước mới.</small></a>
+          {/* AUD-24: entry point to the verified offline research scenarios. */}
+          <a className="overview-attention-item" href={getHybridPlanningHash()}><span>Nghiên cứu Hybrid (offline)</span><strong>Kịch bản nghiên cứu đã kiểm chứng</strong><small>Dữ liệu bán giả lập, không phải kế hoạch vận hành.</small></a>
         </div>
       </SectionCard>
     </div>

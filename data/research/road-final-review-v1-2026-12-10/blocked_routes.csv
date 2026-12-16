@@ -1,0 +1,3 @@
+route_id,block_type,contract_routing_status,blocker,evidence_file
+ROAD_KCN006_ICD001_GATE,BLOCKED_ORIGIN_CONNECTOR,CANDIDATE_FOUND,origin snap 8831708687 on oneway on-ramp way/326189311; connector candidate 3328106640 pending approval,data/research/road-final-review-v1-2026-12-10/evidence/road_final_analysis.json
+ROAD_KCN006_PORT001_GATE,BLOCKED_ORIGIN_CONNECTOR,CANDIDATE_FOUND,origin snap 8831708687 on oneway on-ramp way/326189311; connector candidate 3328106640 pending approval,data/research/road-final-review-v1-2026-12-10/evidence/road_final_analysis.json

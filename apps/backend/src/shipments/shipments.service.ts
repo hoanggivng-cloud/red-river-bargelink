@@ -1,3 +1,5 @@
+import type { BusinessDb } from '../auth/business-write-audit.service';
+import { assertShipmentNotResearchBound } from '../common/research-protection';
 import {
   BadRequestException,
   ConflictException,
@@ -11,6 +13,18 @@ import { ListShipmentsQueryDto } from './dto/list-shipments-query.dto';
 import { UpdateShipmentDto } from './dto/update-shipment.dto';
 
 const POSTGRES_INTEGER_MAX = 2_147_483_647;
+
+function isEligibleTv2Location(
+  provenance: Prisma.JsonValue | null | undefined,
+) {
+  if (provenance === null || provenance === undefined) return true;
+  if (typeof provenance !== 'object' || Array.isArray(provenance)) return false;
+  return (
+    provenance.verificationStatus !== 'PENDING' &&
+    provenance.fieldVerified === true &&
+    provenance.logisticsReady === true
+  );
+}
 
 const shipmentLocationSelect = {
   id: true,
@@ -77,7 +91,7 @@ export class ShipmentsService {
         : {}),
     };
 
-    const [shipments, total] = await Promise.all([
+    const [shipments, total, sums] = await this.prisma.$transaction([
       this.prisma.loHang.findMany({
         where,
         include: shipmentRelations,
@@ -86,7 +100,14 @@ export class ShipmentsService {
         take: query.limit,
       }),
       this.prisma.loHang.count({ where }),
+      this.prisma.loHang.aggregate({
+        where,
+        _sum: { containers20ft: true, containers40ft: true },
+      }),
     ]);
+    // Totals over every row matching the filter (all pages), not the page.
+    const containers20ft = sums._sum.containers20ft ?? 0;
+    const containers40ft = sums._sum.containers40ft ?? 0;
 
     return {
       data: shipments.map((shipment) => this.serialize(shipment)),
@@ -95,6 +116,12 @@ export class ShipmentsService {
         limit: query.limit,
         total,
         totalPages: Math.ceil(total / query.limit),
+        filteredTotals: {
+          containers20ft,
+          containers40ft,
+          containerCount: containers20ft + containers40ft,
+          teuTotal: containers20ft + 2 * containers40ft,
+        },
       },
     };
   }
@@ -108,7 +135,7 @@ export class ShipmentsService {
     return this.serialize(shipment);
   }
 
-  async create(input: CreateShipmentDto) {
+  async create(input: CreateShipmentDto, db: BusinessDb = this.prisma) {
     this.validateDistinctEndpoints(input.originNodeId, input.destinationNodeId);
     this.validateContainerCounts(input.containers20ft, input.containers40ft);
     const readyAt = new Date(input.readyAt);
@@ -117,7 +144,7 @@ export class ShipmentsService {
     await this.assertNodesExist(input.originNodeId, input.destinationNodeId);
 
     try {
-      const shipment = await this.prisma.loHang.create({
+      const shipment = await db.loHang.create({
         data: {
           referenceCode: input.referenceCode,
           originNode: { connect: { id: input.originNodeId } },
@@ -141,10 +168,15 @@ export class ShipmentsService {
     }
   }
 
-  async update(id: string, input: UpdateShipmentDto) {
+  async update(
+    id: string,
+    input: UpdateShipmentDto,
+    db: BusinessDb = this.prisma,
+  ) {
     this.validateUpdateInput(input);
+    await assertShipmentNotResearchBound(db, id);
 
-    const current = await this.prisma.loHang.findUnique({
+    const current = await db.loHang.findUnique({
       where: { id },
       select: {
         originNodeId: true,
@@ -203,7 +235,7 @@ export class ShipmentsService {
     }
 
     try {
-      const shipment = await this.prisma.loHang.update({
+      const shipment = await db.loHang.update({
         where: { id },
         data,
         include: shipmentRelations,
@@ -214,9 +246,10 @@ export class ShipmentsService {
     }
   }
 
-  async remove(id: string): Promise<void> {
+  async remove(id: string, db: BusinessDb = this.prisma): Promise<void> {
+    await assertShipmentNotResearchBound(db, id);
     try {
-      await this.prisma.loHang.delete({ where: { id } });
+      await db.loHang.delete({ where: { id } });
     } catch (error) {
       this.throwMappedDatabaseError(error, 'delete');
     }
@@ -285,14 +318,26 @@ export class ShipmentsService {
   ): Promise<void> {
     const nodes = await this.prisma.diemNut.findMany({
       where: { id: { in: [originNodeId, destinationNodeId] } },
-      select: { id: true },
+      select: { id: true, tv2Provenance: true },
     });
-    const found = new Set(nodes.map((node) => node.id));
+    const found = new Map(
+      nodes.map((node) => [node.id, isEligibleTv2Location(node.tv2Provenance)]),
+    );
     if (!found.has(originNodeId)) {
       throw new NotFoundException('Origin location not found.');
     }
     if (!found.has(destinationNodeId)) {
       throw new NotFoundException('Destination location not found.');
+    }
+    if (!found.get(originNodeId)) {
+      throw new BadRequestException(
+        'Origin TV2 research location is not verified and logistics-ready.',
+      );
+    }
+    if (!found.get(destinationNodeId)) {
+      throw new BadRequestException(
+        'Destination TV2 research location is not verified and logistics-ready.',
+      );
     }
   }
 

@@ -1,0 +1,47 @@
+{
+  "mainBeforeRecovery": "c2e20053fd284534ea9338b612e8e49f253d7f6a",
+  "pullRequests": [
+    {
+      "number": 84,
+      "base": "main",
+      "baseShaAtMerge": "18cb942e7c965f966d46104b041f2efbcae3e59e",
+      "head": "fix/correctness-eir-integrity-auth",
+      "originalHead": "cf6e71b53162dd26fc8032948392692741f3d1d6",
+      "mergeCommit": "1aa12a4879923b07ca0b8cae96d03bc0e9780e40",
+      "mergedAtUtc": "2026-12-16T08:29:41Z",
+      "mergeParents": [
+        "18cb942e7c965f966d46104b041f2efbcae3e59e",
+        "cf6e71b53162dd26fc8032948392692741f3d1d6"
+      ],
+      "classification": "FULLY_IN_MAIN"
+    },
+    {
+      "number": 85,
+      "base": "fix/correctness-eir-integrity-auth",
+      "baseShaAtMerge": "cf6e71b53162dd26fc8032948392692741f3d1d6",
+      "head": "feature/catalog-shipment-writes-comparison",
+      "originalHead": "d9ad81b209b1ade05d9f44c6b3544aae49aed650",
+      "mergeCommit": "a9ab6e8953a26c0a7de2beb40473a07fb123edf4",
+      "mergedAtUtc": "2026-12-16T08:29:57Z",
+      "mergeParents": [
+        "cf6e71b53162dd26fc8032948392692741f3d1d6",
+        "d9ad81b209b1ade05d9f44c6b3544aae49aed650"
+      ],
+      "classification": "MERGED_TO_WRONG_BASE"
+    },
+    {
+      "number": 86,
+      "base": "feature/catalog-shipment-writes-comparison",
+      "baseShaAtMerge": "d9ad81b209b1ade05d9f44c6b3544aae49aed650",
+      "head": "feature/advanced-eir-stats-reporting",
+      "originalHead": "03a095e8fb9dfd42ba5c1f5bf89c2e4d018e289b",
+      "mergeCommit": "4c8534a9c9426c1030bea52c1ec7ba1177ca031d",
+      "mergedAtUtc": "2026-12-16T08:30:09Z",
+      "mergeParents": [
+        "d9ad81b209b1ade05d9f44c6b3544aae49aed650",
+        "03a095e8fb9dfd42ba5c1f5bf89c2e4d018e289b"
+      ],
+      "classification": "MERGED_TO_WRONG_BASE"
+    }
+  ]
+}

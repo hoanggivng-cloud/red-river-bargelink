@@ -73,11 +73,11 @@ export type DomainDataStatus =
   | 'unknown'
 
 export const DOMAIN_DATA_STATUS_LABELS: Record<DomainDataStatus, string> = {
-  real: 'Nhãn nghiệp vụ: real (chứng từ thật)',
-  estimated: 'Nhãn nghiệp vụ: estimated (ước lượng)',
-  synthetic: 'Nhãn nghiệp vụ: synthetic (giả lập)',
-  mixed: 'Nhãn nghiệp vụ: nhiều nguồn lẫn (real/estimated/synthetic)',
-  unknown: 'Nhãn nghiệp vụ: chưa gắn trên snapshot',
+  real: 'Dữ liệu: real (chứng từ thật)',
+  estimated: 'Dữ liệu: estimated (ước lượng)',
+  synthetic: 'Dữ liệu: synthetic (giả lập)',
+  mixed: 'Dữ liệu: nhiều nguồn lẫn',
+  unknown: 'Dữ liệu: chưa gắn nhãn',
 }
 
 export type ResearchTripUsage = {
@@ -320,18 +320,18 @@ export const OBJECTIVE_MODE_META: Record<
     label: 'Chi phí kỳ vọng thấp nhất',
     shortLabel: 'Tối ưu chi phí',
     supportedInV1: true,
-    note: 'Được ánh xạ trong f5-input-mapper.ts và f5-http-integration-contract-v1.md.',
+    note: 'Tối thiểu hóa tổng chi phí kỳ vọng (cước, phạt lỡ tàu) theo mô hình MILP đã chốt.',
   },
   balanced: {
     label: 'Cân bằng chi phí – phát thải',
     shortLabel: 'Cân bằng chi phí & CO₂e',
     supportedInV1: false,
-    note: 'Chưa được f5-input-mapper / TV1 chốt trọng số hoặc epsilon; bị từ chối ở v1.',
+    note: 'Chưa dùng được: nhóm mô hình chưa chốt trọng số chi phí – phát thải.',
   },
   green: {
     label: 'Giảm phát thải xanh nhất',
     shortLabel: 'Ưu tiên giảm phát thải',
     supportedInV1: false,
-    note: 'Chưa có semantics/công thức mục tiêu được TV1 chốt; bị từ chối ở v1.',
+    note: 'Chưa dùng được: nhóm mô hình chưa chốt công thức mục tiêu phát thải.',
   },
 }

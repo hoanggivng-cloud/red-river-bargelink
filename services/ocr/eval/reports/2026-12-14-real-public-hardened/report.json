@@ -1,0 +1,206 @@
+{
+  "generated_at_utc": "2026-12-14T09:08:41Z",
+  "python": "3.13.3",
+  "engine": "paddleocr 3.7.0 (medium, onnxruntime)",
+  "manifest_sha256": "f9f63c512374be4e7a8636c7fa3ac4aed1efb1b24006f5fff18c6cd73e485abc",
+  "labels_human_checked": false,
+  "pipeline_note": "Single-strip ONNX recognition + upright header/inline orientation probe; extraction rules unchanged since 2026-12-08",
+  "samples": 4,
+  "unique_receipts": 3,
+  "field_summary": {
+    "container_number": {
+      "scored": 4,
+      "correct": 3
+    },
+    "transaction_type": {
+      "scored": 4,
+      "correct": 0
+    },
+    "event_time_utc": {
+      "scored": 2,
+      "correct": 0
+    },
+    "vehicle_mode": {
+      "scored": 3,
+      "correct": 0
+    }
+  },
+  "results": [
+    {
+      "sample_id": "REAL-TANVU-01",
+      "source": "Cang Hai Phong - HDSD Smart Gate (Tan Vu)",
+      "milliseconds": 14344.8,
+      "cpu_milliseconds": 107281.2,
+      "status": "evaluated",
+      "records": 1,
+      "predicted": {
+        "container_number": "UETU5216817",
+        "size_type_code": null,
+        "issuer_code": null,
+        "transaction_type": null,
+        "event_time_raw": null,
+        "event_time_utc": null,
+        "vehicle_mode": "unknown"
+      },
+      "truth": {
+        "container_number": "UETU5216817",
+        "transaction_type": "GATE_IN",
+        "event_time_utc": "2023-05-05T18:36:11Z",
+        "vehicle_mode": "truck"
+      },
+      "match": {
+        "container_number": true,
+        "transaction_type": false,
+        "event_time_utc": false,
+        "vehicle_mode": false
+      },
+      "predicted_container_valid": true,
+      "container_label_confidence": "high",
+      "duplicate_of": null,
+      "validation_errors": [
+        "AMBIGUOUS_EVENT_TIME",
+        "MISSING_FIELD",
+        "MISSING_FIELD",
+        "MISSING_FIELD",
+        "VEHICLE_UNKNOWN"
+      ],
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false
+    },
+    {
+      "sample_id": "REAL-TANVU-02",
+      "source": "Cang Hai Phong - HDSD Smart Gate (Tan Vu)",
+      "milliseconds": 14531.3,
+      "cpu_milliseconds": 107437.5,
+      "status": "evaluated",
+      "records": 1,
+      "predicted": {
+        "container_number": "UETU5216817",
+        "size_type_code": null,
+        "issuer_code": null,
+        "transaction_type": null,
+        "event_time_raw": null,
+        "event_time_utc": null,
+        "vehicle_mode": "unknown"
+      },
+      "truth": {
+        "container_number": "UETU5216817",
+        "transaction_type": "GATE_IN",
+        "event_time_utc": "2023-05-05T18:36:11Z",
+        "vehicle_mode": "truck"
+      },
+      "match": {
+        "container_number": true,
+        "transaction_type": false,
+        "event_time_utc": false,
+        "vehicle_mode": false
+      },
+      "predicted_container_valid": true,
+      "container_label_confidence": "high",
+      "duplicate_of": "REAL-TANVU-01",
+      "validation_errors": [
+        "INVALID_TIME",
+        "MISSING_FIELD",
+        "MISSING_FIELD",
+        "MISSING_FIELD",
+        "VEHICLE_UNKNOWN"
+      ],
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false
+    },
+    {
+      "sample_id": "REAL-PNCT-01",
+      "source": "PNCT TOS Web Portal User Guide (Jan 2017)",
+      "milliseconds": 5195.4,
+      "cpu_milliseconds": 38125.0,
+      "status": "evaluated",
+      "records": 1,
+      "predicted": {
+        "container_number": "GESU6113610",
+        "size_type_code": null,
+        "issuer_code": null,
+        "transaction_type": null,
+        "event_time_raw": null,
+        "event_time_utc": null,
+        "vehicle_mode": "unknown"
+      },
+      "truth": {
+        "container_number": "GESU6113610",
+        "transaction_type": "GATE_OUT",
+        "event_time_utc": null,
+        "vehicle_mode": "truck"
+      },
+      "match": {
+        "container_number": true,
+        "transaction_type": false,
+        "event_time_utc": null,
+        "vehicle_mode": false
+      },
+      "predicted_container_valid": true,
+      "container_label_confidence": "high",
+      "duplicate_of": null,
+      "validation_errors": [
+        "MISSING_FIELD",
+        "MISSING_FIELD",
+        "MISSING_FIELD",
+        "MISSING_FIELD",
+        "VEHICLE_UNKNOWN"
+      ],
+      "review_reasons": [
+        "NOT_IN_PLAN",
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false
+    },
+    {
+      "sample_id": "REAL-HKQF-01",
+      "source": "HKQF Logistics L2 appendices - Appendix 25",
+      "milliseconds": 15967.3,
+      "cpu_milliseconds": 121375.0,
+      "status": "evaluated",
+      "records": 1,
+      "predicted": {
+        "container_number": null,
+        "size_type_code": null,
+        "issuer_code": null,
+        "transaction_type": null,
+        "event_time_raw": null,
+        "event_time_utc": null,
+        "vehicle_mode": "unknown"
+      },
+      "truth": {
+        "container_number": "TGHU9008099",
+        "transaction_type": "GATE_OUT",
+        "event_time_utc": null,
+        "vehicle_mode": null
+      },
+      "match": {
+        "container_number": false,
+        "transaction_type": false,
+        "event_time_utc": null,
+        "vehicle_mode": null
+      },
+      "predicted_container_valid": false,
+      "container_label_confidence": "low",
+      "duplicate_of": null,
+      "validation_errors": [
+        "ISO6346_SYNTAX",
+        "MISSING_FIELD",
+        "MISSING_FIELD",
+        "MISSING_FIELD",
+        "MISSING_FIELD",
+        "VEHICLE_UNKNOWN"
+      ],
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm_at_extract": false
+    }
+  ]
+}

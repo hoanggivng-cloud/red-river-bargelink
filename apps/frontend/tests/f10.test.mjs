@@ -48,8 +48,8 @@ function render(element) {
 
 test('F10 uses byte-identical TV3 inputs and outputs without editing the source evidence', () => {
   for (const [example, fixture, expected] of [
-    ['travel-request.example.json', 'mockEirTravelRequest.json', '8d0d3473e6ab0bcd6ed34e436d1a921dcf2871d1b14886430c1862eb5e968987'],
-    ['travel-response.example.json', 'mockEirTravelResponse.json', '19133d86fd5c631c7d2af9ab75878c90f93328cda340ae3c3f8f9e18645bde37'],
+    ['travel-request.example.json', 'mockEirTravelRequest.json', 'dd2ce91337ec054b9aa10743c6afaab1bbc7a33025f02c058a08f3af18bce83f'],
+    ['travel-response.example.json', 'mockEirTravelResponse.json', '2cc99235398e0afdaab6ed3b75c66d059c0055d375ec0a5cfe078e59f714944d'],
   ]) {
     const source = readFileSync(new URL(`../../../services/ocr/contract/examples/${example}`, import.meta.url))
     assert.deepEqual(readFixture(fixture), source)
@@ -63,20 +63,23 @@ test('F10 accepts the paired Mock example and preserves insufficient-data and pe
   assert.deepEqual(result.counts, { received: 3, confirmed: 2, not_confirmed: 1, paired: 1, excluded: 1 })
   assert.deepEqual(result.exclusions, ['NOT_CONFIRMED'])
   const [sample] = result.samples
-  assert.deepEqual([sample.port, sample.season, sample.hours, sample.arrivalDateVn], ['PORT001', 'dry', 18, '2026-10-13'])
+  assert.deepEqual([sample.port, sample.season, sample.hours, sample.arrivalDateVn], ['PORT001_BERTH', 'DRY', 18, '2026-10-13'])
+  assert.deepEqual([sample.originNode, sample.mode, sample.boundary], ['ICD001_BERTH', 'BARGE', 'BERTH_TO_BERTH'])
   assert.ok(!('container_number' in sample))
-  assert.deepEqual(result.groups, [{ port: 'PORT001', season: 'dry', n: 1, insufficientData: true }])
+  assert.deepEqual(result.groups, [{
+    originNode: 'ICD001_BERTH', port: 'PORT001_BERTH', mode: 'BARGE', boundary: 'BERTH_TO_BERTH', season: 'DRY', n: 1, insufficientData: true,
+  }])
 })
 
 test('F10 filters by source port, source season and inclusive arrival dates in Viet Nam', () => {
   const result = prepare(request, response)
   for (const patch of [
-    { port: 'PORT001' }, { season: 'dry' }, { fromDate: '2026-10-13', toDate: '2026-10-13' },
+    { port: 'PORT001_BERTH' }, { season: 'DRY' }, { fromDate: '2026-10-13', toDate: '2026-10-13' },
   ]) {
     assert.equal(filter(result, { ...emptyFilters, ...patch }).samples.length, 1)
   }
   for (const patch of [
-    { port: 'PORT002' }, { season: 'flood' }, { toDate: '2026-10-12' }, { fromDate: '2026-10-14' },
+    { port: 'PORT002' }, { port: 'PORT001_GATE' }, { season: 'FLOOD' }, { toDate: '2026-10-12' }, { fromDate: '2026-10-14' },
   ]) {
     assert.deepEqual(filter(result, { ...emptyFilters, ...patch }), { samples: [], groups: [], invalidRange: false })
   }
@@ -91,7 +94,7 @@ test('F10 handles a missing source season and an empty paired dataset without in
   const result = prepare(request, unknownSeason)
   assert.equal(result.kind, 'ready')
   assert.equal(result.samples[0].season, null)
-  assert.equal(filter(result, { ...emptyFilters, season: 'dry' }).samples.length, 0)
+  assert.equal(filter(result, { ...emptyFilters, season: 'DRY' }).samples.length, 0)
 
   const pending = request.records.find(({ status }) => status === 'pending')
   const noPairs = prepare({ ...request, records: [pending] }, {
@@ -130,12 +133,32 @@ test('F10 rejects malformed timestamps, negative time, unconfirmed or missing co
   }
 })
 
+test('F10 keeps gate-to-gate and berth-to-berth boundaries separate and never substitutes gate events for barge events', () => {
+  const mutations = [
+    (input) => { input.records[0].transaction_type = 'GATE_OUT' },
+    (input) => { input.records[1].transaction_type = 'GATE_IN' },
+    (input) => { input.records[0].transaction_type = 'GATE_OUT'; input.records[1].transaction_type = 'GATE_IN' },
+    (_input, output) => { output.pairs[0].origin_node = 'ICD001_GATE' },
+    (_input, output) => { output.pairs[0].dest_node = 'PORT001_GATE' },
+    (_input, output) => { output.pairs[0].mode = 'TRUCK' },
+  ]
+  for (const mutate of mutations) {
+    const input = structuredClone(request)
+    const output = structuredClone(response)
+    mutate(input, output)
+    const result = prepare(input, output)
+    assert.equal(result.kind, 'invalid', String(mutate))
+    assert.ok(result.message)
+  }
+})
+
 test('F10 refuses real or unrecognized versions in the Mock dataset', () => {
   for (const mutate of [
-    (input) => { input.records[0].data_label = 'real' },
-    (_input, output) => { output.pairs[0].data_label = 'real' },
-    (_input, output) => { output.summary[0].data_label = 'real' },
+    (input) => { input.records[0].data_status = 'VERIFIED' },
+    (_input, output) => { output.pairs[0].data_status = 'VERIFIED' },
+    (_input, output) => { output.summary[0].data_status = 'VERIFIED' },
     (_input, output) => { output.contract_version = 'unexpected' },
+    (_input, output) => { output.contract_version = '0.2-proposed' },
   ]) {
     const input = structuredClone(request)
     const output = structuredClone(response)
@@ -144,7 +167,7 @@ test('F10 refuses real or unrecognized versions in the Mock dataset', () => {
   }
 })
 
-test('F10 real EIR route displays Mock data without a histogram and keeps API Mode blocked', async () => {
+test('F10 EIR route labels synthetic examples and keeps unavailable API statistics honest', async () => {
   const { EirPage } = await vite.ssrLoadModule('/src/pages/EirPage.tsx')
   const { DataModeContext } = await vite.ssrLoadModule('/src/context/dataModeStore.ts')
   globalThis.window = { location: { hash: '#/eir?tab=statistics' } }
@@ -153,19 +176,24 @@ test('F10 real EIR route displays Mock data without a histogram and keeps API Mo
   ))
   try {
     const mock = await renderRoute('mock')
-    assert.match(mock, /Ví dụ TV3 · Mock \/ Synthetic/)
+    assert.match(mock, /Ví dụ synthetic/)
     assert.match(mock, /PORT001/)
+    assert.match(mock.replaceAll('<!-- -->', ''), /ICD001_BERTH → PORT001_BERTH/)
+    assert.match(mock, /Bến–bến \(berth-to-berth\)/)
+    assert.doesNotMatch(mock, /gate-to-gate/)
     assert.match(mock, /02:35.*13\/10\/2026/)
     assert.match(mock, /Chưa có dữ liệu để vẽ histogram/)
     assert.match(mock.replaceAll('<!-- -->', ''), /Chưa xác nhận 1/)
     assert.doesNotMatch(mock, /CSQU3054383|data-chart|NaN|Infinity|Nạp kịch bản từ fixture/)
 
     const api = await renderRoute('api')
-    assert.match(api, /F10 API · BLOCKED/)
-    assert.doesNotMatch(api, /PORT001|Chi tiết mẫu thời gian|\/v1\/travel-times/)
+    assert.match(api, /Thống kê F10 · Live API/)
+    assert.match(api, /Thống kê demo chưa được bật/)
+    assert.doesNotMatch(api, /Đang tổng hợp thời gian vận chuyển qua Python OCR/)
+    assert.doesNotMatch(api, /PORT001|ICD001_BERTH|Ví dụ synthetic/)
     window.location.hash = '#/eir'
     const f3 = await renderRoute('mock')
-    assert.match(f3, /đối soát phiếu EIR/)
+    assert.match(f3, /Tiếp nhận chứng từ EIR/)
     assert.match(f3, /Nạp kịch bản từ fixture/)
     assert.doesNotMatch(f3, /Chi tiết mẫu thời gian/)
   } finally {

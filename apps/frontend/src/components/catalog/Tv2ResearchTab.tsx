@@ -11,6 +11,7 @@ import type {
 } from '../../types/tv2-research'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
+import { formatDecimalVi } from '../../utils/numberFormat'
 
 export function Tv2ResearchTab() {
   const { dataMode } = useDataMode()
@@ -46,8 +47,8 @@ export function Tv2ResearchTab() {
     return (
       <StateNotice
         kind="empty"
-        title="TV2 source inventory dùng API thật"
-        description="Chuyển Data Mode sang API để đọc inventory và các tuyến nghiên cứu từ NestJS."
+        title="Dữ liệu nghiên cứu TV2 chỉ có ở chế độ Backend"
+        description="Chuyển nguồn dữ liệu sang Backend (góc trên bên phải) để xem danh mục bộ dữ liệu và các tuyến ứng viên nghiên cứu."
       />
     )
   }
@@ -55,8 +56,8 @@ export function Tv2ResearchTab() {
     return (
       <StateNotice
         kind="loading"
-        title="Đang tải inventory TV2…"
-        description="Đang đọc source inventory và route research từ NestJS."
+        title="Đang tải dữ liệu nghiên cứu TV2…"
+        description="Đang đọc danh mục bộ dữ liệu và tuyến ứng viên nghiên cứu từ máy chủ."
       />
     )
   }
@@ -85,26 +86,28 @@ export function Tv2ResearchInventoryView({
   return (
     <div className="catalog-tab tv2-research-tab">
       <div className="catalog-scope-note" role="note">
-        Các bản ghi dưới đây là inventory nguồn và route candidate nghiên cứu. Chúng không được ghi vào danh mục tuyến vận hành, không thay đổi cờ xác minh và không được gửi tới F4/F5.
+        Các bản ghi dưới đây là danh mục bộ dữ liệu nguồn và tuyến ứng viên nghiên cứu. Chúng không được ghi vào danh mục tuyến vận hành, không thay đổi cờ xác minh và không được gửi tới F4/F5.
       </div>
 
       <h3>Inventory nguồn TV2 ({inventory.length} bộ dữ liệu)</h3>
+      <p className="cell-secondary">
+        Nhánh nguồn, commit và mã băm của từng bộ dữ liệu hiển thị khi rê chuột lên tên bộ dữ liệu hoặc tệp.
+      </p>
       <div className="table-wrap">
         <table className="data-table">
           <thead>
             <tr>
               <th>Nhóm / phiên bản</th>
               <th>Số dòng</th>
-              <th>Verification / import readiness</th>
-              <th>Nhánh nguồn / commit</th>
-              <th>Artifact / SHA-256</th>
-              <th>Trạng thái pipeline</th>
+              <th>Xác minh / sẵn sàng nhập</th>
+              <th>Tệp bằng chứng</th>
+              <th>Trạng thái xử lý</th>
             </tr>
           </thead>
           <tbody>
             {inventory.map((item) => (
               <tr key={item.datasetKey}>
-                <td>
+                <td title={`Nhánh nguồn: ${item.sourceBranch}\nCommit: ${item.sourceBranchSha}`}>
                   <div className="cell-primary">{item.category}</div>
                   <div className="cell-secondary">{item.version}</div>
                   <div className="cell-secondary cell-mono">{item.datasetKey}</div>
@@ -114,20 +117,22 @@ export function Tv2ResearchInventoryView({
                   <div>{item.verificationSummary}</div>
                   <div className="cell-secondary">{item.importReadiness}</div>
                 </td>
-                <td>
-                  <div>{item.sourceBranch}</div>
-                  <div className="cell-secondary cell-mono">{item.sourceBranchSha}</div>
-                </td>
-                <td>
+                <td
+                  className="tv2-artifact-cell"
+                  title={`SHA-256 tệp: ${item.artifactSha256}\nSHA-256 manifest: ${item.manifestSha256}`}
+                >
                   <div className="cell-secondary">{item.artifactPath}</div>
-                  <div className="cell-mono">{item.artifactSha256}</div>
-                  <div className="cell-secondary">Manifest SHA-256: {item.manifestSha256}</div>
+                  <div className="cell-secondary cell-mono">
+                    Commit {item.sourceBranchSha.slice(0, 7)} · SHA-256 {item.artifactSha256.slice(0, 12)}…
+                  </div>
                 </td>
                 <td>
                   <StatusBadge tone={item.currentLiveStatus.includes('Imported') ? 'info' : 'neutral'}>
                     {item.currentLiveStatus}
                   </StatusBadge>
-                  <div className="cell-secondary">Trong consolidated: {String(item.inConsolidatedBranch)}</div>
+                  <div className="cell-secondary">
+                    Đã gộp vào nhánh tổng hợp: {item.inConsolidatedBranch ? 'có' : 'chưa'}
+                  </div>
                 </td>
               </tr>
             ))}
@@ -136,33 +141,42 @@ export function Tv2ResearchInventoryView({
       </div>
 
       <h3>Route candidates nghiên cứu ({routes.length} bản ghi)</h3>
+      <p className="cell-secondary">
+        Tuyến ứng viên PENDING: chưa được duyệt để dùng vận hành. Khoảng cách làm tròn 0,1 km; số gốc hiển thị khi rê chuột.
+      </p>
       <div className="table-wrap">
         <table className="data-table">
           <thead>
             <tr>
-              <th>Route ID</th>
-              <th>Dataset</th>
+              <th>Mã tuyến</th>
+              <th>Bộ dữ liệu</th>
               <th>Khoảng cách ứng viên (km)</th>
-              <th>Review / legal status</th>
+              <th>Đánh giá / pháp lý</th>
               <th>Xác minh</th>
-              <th>Logistics ready</th>
+              <th>Sẵn sàng vận hành</th>
             </tr>
           </thead>
           <tbody>
             {routes.map((route) => {
-              const distance = route.sourceRecord.candidate_distance_km ?? route.sourceRecord.contract_distance_km ?? '—'
+              const rawDistance = route.sourceRecord.candidate_distance_km ?? route.sourceRecord.contract_distance_km
+              const distance = formatDecimalVi(rawDistance, { maxFractionDigits: 1, minFractionDigits: 1 }) ?? '—'
               const review = route.sourceRecord.review_label ?? route.sourceRecord.review_label_road_final ?? route.sourceRecord.legal_feasibility ?? '—'
               return (
                 <tr key={`${route.datasetKey}:${route.recordId}`}>
-                  <td>
+                  <td title={`Nhánh nguồn: ${route.sourceBranch}`}>
                     <div className="cell-primary">{route.recordId}</div>
-                    <div className="cell-secondary">{route.sourceBranch}</div>
                   </td>
                   <td className="cell-mono">{route.datasetKey}</td>
-                  <td className="cell-mono">{distance}</td>
-                <td>{String(review)}</td>
+                  <td className="cell-mono" title={rawDistance == null ? undefined : String(rawDistance)}>
+                    {distance}
+                  </td>
+                  <td>{String(review)}</td>
                   <td><StatusBadge tone="warning">{route.verificationStatus}</StatusBadge></td>
-                  <td><StatusBadge tone="neutral">{String(route.logisticsReady)}</StatusBadge></td>
+                  <td>
+                    <StatusBadge tone="neutral">
+                      {route.logisticsReady ? 'Có' : 'Chưa'}
+                    </StatusBadge>
+                  </td>
                 </tr>
               )
             })}

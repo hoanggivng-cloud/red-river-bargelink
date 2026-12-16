@@ -1,0 +1,25 @@
+package,quantity,tv2_representation,consumer_field,unit,status,blocker_or_rule
+DATA-18P,node identity,node_id,DiemNut.code,identifier,REPRESENTABLE_NOT_ACTIVATED,Resolve database UUID explicitly; code is not a UUID
+DATA-18P,node coordinates,coordinate_decisions.csv,DiemNut.geom,WGS84,RESEARCH_ONLY,All 12 nodes PENDING; apply only through approved builder and source-lock version
+ROAD-FINAL,road distance,route_review.csv,Tuyen.distanceKm,km,RESEARCH_ONLY,No verified truck-access route; retain original processed routes
+ROAD-LEGAL,vehicle feasibility,legal review and vehicle profile requirements,no dedicated approval model,n/a,BLOCKED_BY_DATA,0 VERIFIED; 7 UNVERIFIED; 7 RESTRICTED; 2 BLOCKED_ORIGIN_CONNECTOR
+DATA-19,road transit,road_transit_h[KCN],mc-time-model.v1.seasons.<season>.road_transit_h,h,SYNTHETIC_STRUCTURE_ONLY,8 parks; outside-gate queue already included; no measured values
+DATA-19,ICD processing,icd_processing_h[ICD],mc-time-model.v1.seasons.<season>.icd_processing_h,h,SYNTHETIC_STRUCTURE_ONLY,Exclude outside-gate queue to avoid double counting
+DATA-19,barge transit,barge_transit_h[trip or default],mc-time-model.v1.seasons.<season>.barge_transit_h,h,SYNTHETIC_STRUCTURE_ONLY,No measured OD or seasonal distribution
+DATA-19,terminal waiting,terminal_wait_h[terminal],mc-time-model.v1.seasons.<season>.terminal_wait_h,h,SYNTHETIC_STRUCTURE_ONLY,Port-wide 2022 references are not HICT measured wait plus unloading
+DATA-19,departure delay,MISSING,mc-time-model.v1.seasons.<season>.barge_departure_delay_h,h,BLOCKED_BY_DATA,Never substitute zero; estimate_pair_risk raises InsufficientDataError
+DATA-19,season,UNSPECIFIED,mc-time-model.v1.seasons and Prisma Season,enum,BLOCKED_BY_APPROVAL,TV1 accepts dry/wet/all_year; calendar mapping pending TV5 decision
+DATA-19,dated voyage schedule,MISSING,model.trips[].departure_at and arrival_at,UTC,BLOCKED_BY_DATA,Frequency and duration cannot generate a dated departure
+DATA-19,ICD cutoff,MISSING,icd_loading_checks[].icd_cutoff_utc,UTC,BLOCKED_BY_DATA,Port receiving-open notice is not ICD cutoff
+DATA-19,time model version and source labels,candidate with source_ref,mc-time-model.v1 and model SHA256,n/a,LIBRARY_PROBE_ONLY,Synthetic opt-in required; no hash added to HTTP approval registry
+DATA-20A,road emission factor,emission_parameters.csv,no direct coefficient field,gCO2e/t-km WTW,REQUIRES_DERIVATION,Need net cargo mass and approved distance/class/boundary; gross is not net
+DATA-20A,road lot emission,E_R[l],model.shipments[].truck_kgco2e,kgCO2e whole lot,MODE_A_SHAPE_SUPPORTED,Required nonnegative integer; missing is not zero; no factor activated
+DATA-20A,multimodal lot emission,E_B[l j],model.pairs[].kgco2e,kgCO2e whole lot,MODE_A_SHAPE_SUPPORTED,Feeder plus ICD hub plus barge plus port hub; never multiply whole-lot value by box count
+DATA-20A,trip emission,Mode B proposal,no trip-level emission field,kgCO2e/trip,NOT_IMPLEMENTED,Do not add fixed or allocated trip emissions to Mode A
+DATA-20A,legacy cap,BASE synthetic cap,model.emission_cap_kgco2e,kgCO2e,LEGACY_V1,3024 retained; v2 balanced uses objective_params.epsilon_kgco2e instead
+TV1,cheapest objective,offline TV1 library,solve_mode cheapest,VND and kgCO2e,EXTERNAL_CHECKOUT_PROBED,151915200 and 3360; not available in integration checkout multiobjective API
+TV1,balanced objective,offline TV1 library,solve_mode balanced,VND and kgCO2e,EXTERNAL_CHECKOUT_PROBED,epsilon=3024 gives 152556800 and 3000
+TV1,green objective,offline TV1 library,solve_mode green,VND and kgCO2e,EXTERNAL_CHECKOUT_PROBED,delta=500000 VND gives 152236000 and 3180; no implicit default
+TV5,F5 HTTP adapter,planning-optimizer-http.v1,/internal/v1/f5/solve,n/a,V1_UNIT_CONTRACT_TESTED,Only cheapest legacy objective supported; mocked transport tests are not live HTTP E2E
+TV5,F5 HTTP v2,not implemented,no Backend adapter,n/a,BACKEND_V2_ADAPTER_NOT_IMPLEMENTED,Prisma objective enums alone do not implement the adapter
+TV5,research approval,package manifests and provenance,planning source authority,n/a,BASE_ONLY,DataLabel real/estimated/synthetic cannot represent candidate approval; do not activate DATA-19 or DATA-20A

@@ -26,6 +26,7 @@ Tài liệu này tổng hợp toàn bộ 14 gói nghiên cứu chuyên sâu, bá
 | **`research-dataset-v1-2026-11-24`** | 24/11/2026 | Pipeline staging tạo dataset cho optimizer từ template và catalog | [report.md](research-dataset-v1-2026-11-24/report.md) | `f5_input.blank.json`<br>`tv1_parameters_to_fill.csv` | `PIPELINE_READY`<br>`12/12 tests PASS` |
 | **`tv1-scenario-inputs-v1-2026-11-24`** | 24/11/2026 | Khởi tạo kịch bản 16 lô hàng (25 cont = 38 TEU) và 2 chuyến sà lan | [report.md](tv1-scenario-inputs-v1-2026-11-24/report.md) | `shipments.csv`<br>`tv1_inputs.proposed.json` | `PROPOSED_SCENARIO`<br>`25cont_38teu` |
 | **`tv1-scenario-signoff-v1-2026-11-24`** | 24/11/2026 | Ký duyệt kỹ thuật kịch bản BASE_CONTROL với nghiệm witness R1–R7 | [report.md](tv1-scenario-signoff-v1-2026-11-24/report.md) | `signoff.csv`<br>`field_audit.csv` | `APPROVABLE_SYNTHETIC`<br>`witness=3000kgCO2e` |
+| **`hybrid-scenarios-v1-2026-12-11`** | 11/12/2026 | 30 kịch bản tuần bán giả lập (3 mức nhu cầu × 2 mùa × 5 seed) từ dữ liệu TV2 + nhu cầu/lịch sinh có seed | [README.md](hybrid-scenarios-v1-2026-12-11/README.md) | `scenario_index.csv`<br>`scenarios/<id>/f5_input.json` | `RESEARCH_ONLY`<br>`TV1: 19 OPTIMAL / 11 admission reject` |
 
 ---
 

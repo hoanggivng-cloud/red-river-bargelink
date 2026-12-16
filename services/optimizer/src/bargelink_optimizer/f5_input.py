@@ -217,18 +217,9 @@ def prepare_problem(payload, external_checks, icd_loading_checks, *, allow_synth
             "ICD timestamp evidence inconsistent",
         )
     problem = F5Problem(payload, external, loading)
-    # Preserve the producer's conservative all-eligible-lots weight admission rule.
-    for t in trips.values():
-        gross = sum(
-            external["shipment_gross"][s["id"]]["kg_per_lot"]
-            for s in shipments.values()
-            if problem.eligible(s, t, pairs[s["id"], t["id"]])
-        )
-        require(
-            gross
-            <= external["trip_weight_budgets"][t["id"]]["available_container_gross_kg"],
-            "conservative gross precheck failed",
-        )
+    from .gross_admission import enforce
+
+    enforce(problem)
     return problem
 
 

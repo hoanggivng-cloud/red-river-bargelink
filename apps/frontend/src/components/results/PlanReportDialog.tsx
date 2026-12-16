@@ -5,6 +5,7 @@ import type { F7BaselineResponse } from '../../types/comparison'
 import type { F6PlanResultBundle } from '../../types/planning'
 import { buildF7ComparisonBundle } from '../../utils/comparisonHelpers'
 import { createPlanReport, reportBlockReason, REPORT_SECTIONS, type ReportSection } from '../../utils/planReport'
+import { formatShortEntityId } from '../../utils/formatters'
 import { ModalDialog } from '../ui/ModalDialog'
 import { StateNotice } from '../ui/StateNotice'
 
@@ -94,7 +95,7 @@ export function PlanReportDialog({ bundle, allocationWarning, onClose }: {
     <ModalDialog
       open
       title="Xuất báo cáo kế hoạch"
-      subtitle={`Plan ID ${bundle.planId}`}
+      subtitle={`Plan ID ${formatShortEntityId(bundle.planId)}`}
       onClose={onClose}
       footer={(
         <>
@@ -109,7 +110,7 @@ export function PlanReportDialog({ bundle, allocationWarning, onClose }: {
         <StateNotice kind="empty" title="Xuất báo cáo chưa khả dụng" description={blocker} />
       ) : (
         <div className="page-stack">
-          <p>{bundle.dataOrigin === 'research_base_control' ? 'Nghiên cứu TV1 BASE CONTROL · SYNTHETIC · logistics_ready=false' : 'MockDataService · MOCK / SYNTHETIC'}</p>
+          <p>{bundle.dataOrigin === 'research_base_control' ? 'Nguồn: kết quả nghiên cứu BASE CONTROL · dữ liệu synthetic · chưa sẵn sàng vận hành' : 'Nguồn: dữ liệu mô phỏng trong trình duyệt (MOCK / SYNTHETIC)'}</p>
           <p className="cell-secondary">Bản xuất cục bộ để nghiên cứu hoặc kiểm thử. Chưa xác nhận đặt chỗ vận tải.</p>
           <label className="form-field">
             <span>Định dạng</span>
@@ -118,9 +119,9 @@ export function PlanReportDialog({ bundle, allocationWarning, onClose }: {
               <option value="print">In / lưu PDF thủ công (A4)</option>
             </select>
           </label>
-          <div className="page-stack" role="group" aria-label="Nội dung báo cáo">
+          <div className="report-options-grid" role="group" aria-label="Nội dung báo cáo">
             {(Object.entries(REPORT_SECTIONS) as [ReportSection, string][]).map(([id, label]) => (
-              <label key={id}>
+              <label key={id} className="report-option-item">
                 <input
                   type="checkbox"
                   checked={sections.includes(id)}
@@ -129,8 +130,15 @@ export function PlanReportDialog({ bundle, allocationWarning, onClose }: {
                     const checked = event.target.checked
                     setSections((previous) => checked ? [...previous, id] : previous.filter((item) => item !== id))
                   }}
-                />{' '}{label}
-                {id === 'comparison' && !comparisonAvailable && <span className="cell-secondary"> · {canLoadBaselines && !baseline ? 'Đang đọc đối chứng' : 'Chưa có đối chứng tương thích'}</span>}
+                />
+                <span>
+                  {label}
+                  {id === 'comparison' && !comparisonAvailable && (
+                    <span className="cell-secondary" style={{ display: 'block' }}>
+                      {canLoadBaselines && !baseline ? 'Đang đọc đối chứng' : 'Chưa có đối chứng tương thích'}
+                    </span>
+                  )}
+                </span>
               </label>
             ))}
           </div>

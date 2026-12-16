@@ -1,4 +1,5 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import type { AuthContext } from '../auth/auth.types';
+import { BadRequestException, HttpException, Injectable } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client';
 import {
@@ -6,7 +7,10 @@ import {
   type OcrExtractResponse,
 } from '../integrations/ocr-extraction.client';
 import { validateEirUpload } from '../eir-upload/eir-upload.service';
-import { EirPersistenceRepository } from './eir-persistence.repository';
+import {
+  EirPersistenceRepository,
+  type EirSessionUploadOptions,
+} from './eir-persistence.repository';
 import type {
   EirAttemptEnvelopeV1,
   PendingEirReadback,
@@ -52,9 +56,15 @@ function validateEnvelope(
 export class EirPersistenceService {
   constructor(private readonly repository: EirPersistenceRepository) {}
 
+  listRecentSessionDocuments(limit: number) {
+    return this.repository.findRecentSessionDocuments(limit);
+  }
+
   async createPending(
     input: PersistPendingEirInput,
-  ): Promise<PendingEirReadback> {
+    context?: AuthContext,
+    session?: Omit<EirSessionUploadOptions, 'original'>,
+  ): Promise<PendingEirReadback & { replayed: boolean }> {
     validateEirUpload(input.file);
     if (!DATA_LABELS.has(input.dataLabel))
       throw new BadRequestException({
@@ -80,21 +90,31 @@ export class EirPersistenceService {
       ocrResponse: ocrResult,
     };
     try {
-      const created = await this.repository.createPendingDocument({
-        shipmentId: input.shipmentId,
-        originalFilename: metadataFilename(input.file),
-        mimeType: input.file.mimetype,
-        fileSizeBytes: BigInt(input.file.buffer.length),
-        sha256,
-        dataLabel: input.dataLabel,
-        envelope,
-      });
+      const created = await this.repository.createPendingDocument(
+        {
+          shipmentId: input.shipmentId,
+          originalFilename: metadataFilename(input.file),
+          mimeType: input.file.mimetype,
+          fileSizeBytes: BigInt(input.file.buffer.length),
+          sha256,
+          dataLabel: input.dataLabel,
+          envelope,
+        },
+        context,
+        session ? { ...session, original: input.file.buffer } : undefined,
+      );
+      this.repository.saveLocalPreview?.(
+        created.document.id,
+        input.file.buffer,
+      );
       return {
         document: created.document,
         attemptNumber: created.attemptNumber,
         ocrResult,
+        replayed: created.replayed,
       };
     } catch (error) {
+      if (error instanceof HttpException) throw error;
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
         if (error.code === 'P2003')
           throw new BadRequestException({
@@ -182,6 +202,50 @@ export class EirPersistenceService {
         document.sha256,
       ),
     }));
+  }
+
+  listRecentSyntheticDocuments(limit: number) {
+    return this.repository.findRecentSyntheticDocuments(limit);
+  }
+
+  listRecentDocuments(limit: number) {
+    return this.repository.findRecentDocuments(limit);
+  }
+
+  isUsingLocalStore(): boolean {
+    return this.repository.isUsingLocalStore();
+  }
+
+  readLocalPreview(documentId: string) {
+    return this.repository.readLocalPreview(documentId);
+  }
+
+  findSessionIdempotent(
+    uploaderUserId: string,
+    idempotencyKeySha256: string,
+    requestFingerprint: string,
+  ) {
+    return this.repository.findSessionIdempotent(
+      uploaderUserId,
+      idempotencyKeySha256,
+      requestFingerprint,
+    );
+  }
+
+  findActiveDuplicates(sha256: string, excludeId?: string) {
+    return this.repository.findActiveDuplicates(sha256, excludeId);
+  }
+
+  findOriginalMetadata(documentId: string) {
+    return this.repository.findOriginalMetadata(documentId);
+  }
+
+  readOriginal(documentId: string) {
+    return this.repository.readOriginal(documentId);
+  }
+
+  purgeExpiredOriginals(dryRun: boolean) {
+    return this.repository.purgeExpiredOriginals(dryRun);
   }
 
   readReviewRevision(documentId: string): Promise<number> {

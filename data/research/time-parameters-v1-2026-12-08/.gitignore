@@ -1,0 +1,8 @@
+# DATA-19F (2026-12-10): full texts whose redistribution right is not verified.
+# Kept only on the machine that fetched them; URL, access time, sha256 and quote stay in
+# evidence_register.csv and manifest.json (local_only_evidence). See README "Quyền phân phối".
+/evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdf
+/evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdftotext.txt
+/evidence/baochinhphu-qd1936-season-news-2026-10-15.html.gz
+/evidence/hict-notice-export-receiving-2023-12-11.html.gz
+/evidence/hict-notice-export-receiving-2023-12-08.pdf

@@ -32,6 +32,7 @@ function isIgnoredBuildOrStaticAsset(watchedPath: string): boolean {
 export default defineConfig({
   plugins: [react()],
   server: {
+    host: '127.0.0.1',
     watch: {
       // Vite 8 passes disableGlobbing: true to Chokidar and escapes paths with `(1)`,
       // which leaves Windows dist/ and public/eir-fixtures/*.pdf watched unless matched explicitly.

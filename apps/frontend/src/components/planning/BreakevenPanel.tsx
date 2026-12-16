@@ -31,6 +31,7 @@ import {
 } from '../../utils/breakevenHelpers'
 import { formatShortEntityId, formatVndString } from '../../utils/formatters'
 import { AlertCircleIcon, InfoIcon, RefreshIcon } from '../icons/AppIcons'
+import { KpiCard } from '../ui/KpiCard'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge, type BadgeTone } from '../ui/StatusBadge'
@@ -41,18 +42,18 @@ const STATUS_BADGE_MAP: Record<
   BreakevenStatus,
   { label: string; tone: BadgeTone }
 > = {
-  OK: { label: 'OK — Có điểm hòa vốn', tone: 'success' },
-  NO_BREAKEVEN: { label: 'NO_BREAKEVEN — Không hòa vốn', tone: 'warning' },
+  OK: { label: 'Có điểm hòa vốn', tone: 'success' },
+  NO_BREAKEVEN: { label: 'Không có điểm hòa vốn', tone: 'warning' },
   INSUFFICIENT_DATA: {
-    label: 'INSUFFICIENT_DATA — Thiếu dữ liệu',
+    label: 'Thiếu dữ liệu',
     tone: 'warning',
   },
   BARGE_RISK_INFEASIBLE: {
-    label: 'BARGE_RISK_INFEASIBLE — Vượt rủi ro β',
+    label: 'Không khả thi do rủi ro β',
     tone: 'danger',
   },
   BARGE_CAPACITY_INFEASIBLE: {
-    label: 'BARGE_CAPACITY_INFEASIBLE — Vượt sức chở',
+    label: 'Không khả thi do sức chở',
     tone: 'danger',
   },
 }
@@ -61,7 +62,7 @@ const APPLIES_TO_LABELS: Record<BreakevenAppliesTo, string> = {
   ROAD: 'Đường bộ',
   MULTIMODAL: 'Đa phương thức',
   COMMON: 'Chi phí chung',
-  PENDING: 'Chờ TV2 (D11)',
+  PENDING: 'Chờ TV2 xác minh',
 }
 
 function parseNonNegativeInt(raw: string): number | null {
@@ -224,7 +225,7 @@ export function BreakevenPanel() {
     }
 
     if (penaltyText.trim() && !/^\d{1,18}$/.test(penaltyText.trim())) {
-      return 'Tiền phạt lỡ tàu π phải là số nguyên VND không âm (hoặc để trống theo D14).'
+      return 'Tiền phạt lỡ tàu π phải là số nguyên VND không âm hoặc để trống.'
     }
 
     return null
@@ -247,13 +248,12 @@ export function BreakevenPanel() {
 
     const hasPenalty = penaltyText.trim().length > 0
 
-    // Never send requests to unimplemented POST /api/v1/hoa-von in API Mode.
+    // Operational F4 is unavailable here; research calculations use the separate live panel.
     if (dataMode === 'api') {
       setResult(null)
       setSubmitError({
-        title: 'API F4 chưa tồn tại trên Backend (đề xuất D1)',
-        message:
-          'Endpoint POST /api/v1/hoa-von trên NestJS và POST /v1/breakeven trên Python Optimizer chưa có implementation trong nhánh hiện tại. Frontend không gửi request tới endpoint chưa tồn tại và không tự bật allow_synthetic.',
+        title: 'Hòa vốn vận hành chưa khả dụng',
+        message: 'Dùng bảng Optimizer nghiên cứu bên dưới để chạy phép tính thật trên dữ liệu BASE CONTROL synthetic. Phép tính đó không sử dụng lô F2 đang chọn.',
       })
       return
     }
@@ -289,7 +289,7 @@ export function BreakevenPanel() {
         setReadyNotice({
           title: 'Đầu vào đạt điều kiện tối thiểu — chưa có Optimizer để tính',
           description:
-            'Các thông số lô hàng, biểu phí tham chiếu và tiền phạt π đã đầy đủ để tạo request F4. Tuy nhiên, POST /api/v1/hoa-von và Python Optimizer chưa được triển khai trong nhánh hiện tại nên Frontend không tự tính công thức hòa vốn bằng TypeScript. Hãy chuyển sang tab "Xem kết quả mẫu (Fixture D3)" nếu muốn kiểm thử giao diện các trạng thái phản hồi.',
+            'Các thông số đã đủ để kiểm tra mẫu. Chưa có phép tính hòa vốn vận hành cho bộ lô này; dùng bảng Optimizer nghiên cứu để chạy phép tính trên dữ liệu BASE CONTROL riêng.',
         })
         return
       }
@@ -301,7 +301,7 @@ export function BreakevenPanel() {
           statusCode: 502,
           code: 'OPTIMIZER_UNAVAILABLE',
           message:
-            '[MOCK 502 OPTIMIZER_UNAVAILABLE] Không kết nối được tới Python Optimizer qua NestJS (theo bảng ánh xạ D3).',
+            '[MÔ PHỎNG 502] Không kết nối được tới Optimizer.',
         })
       }
 
@@ -311,7 +311,7 @@ export function BreakevenPanel() {
           statusCode: 504,
           code: 'OPTIMIZER_TIMEOUT',
           message:
-            '[MOCK 504 OPTIMIZER_TIMEOUT] Quá thời gian chờ tính hòa vốn (theo bảng ánh xạ D3/D13).',
+            '[MÔ PHỎNG 504] Hết thời gian chờ tính hòa vốn.',
         })
       }
 
@@ -335,8 +335,8 @@ export function BreakevenPanel() {
           title: `Chưa có kết quả mẫu "${mockScenario}" cho cơ cấu "${CONTAINER_PROFILE_LABELS[activeProfile]}"`,
           description:
             mockScenario === 'OK'
-              ? 'Fixture OK hiện chỉ cố định cho 1 container 20 ft tham chiếu. Hệ thống không gắn dữ liệu mẫu 20 ft cho lô 40 ft hoặc lô hỗn hợp và không tự nhân đôi đơn giá 20 ft.'
-              : 'Fixture NO_BREAKEVEN hiện chỉ cố định cho 1 container 40 ft tham chiếu, không áp dụng cho lô 20 ft hoặc lô hỗn hợp.',
+              ? 'Mẫu có điểm hòa vốn dùng một container 20 ft tham chiếu. Không áp dụng mẫu này cho lô 40 ft hoặc lô hỗn hợp.'
+              : 'Mẫu không có điểm hòa vốn dùng một container 40 ft tham chiếu, không áp dụng cho lô 20 ft hoặc lô hỗn hợp.',
         })
         return
       }
@@ -346,7 +346,7 @@ export function BreakevenPanel() {
         (selectedTariffs.length === 0 || !hasPenalty)
       ) {
         setFixtureInputGapHint(
-          'Lưu ý đối chiếu: Bạn đang để trống biểu phí hoặc tiền phạt π. Khi gọi API thật (D14), Optimizer sẽ trả INSUFFICIENT_DATA thay vì kết quả mẫu dưới đây.',
+          'Bạn đang để trống biểu phí hoặc tiền phạt π. Khi thiếu dữ liệu, hệ thống sẽ không trả kết quả tính toán.',
         )
       }
 
@@ -375,29 +375,23 @@ export function BreakevenPanel() {
       <div className="f4-contract-notice" role="note">
         <InfoIcon size={18} />
         <div>
-          <strong>Trạng thái hợp đồng F4 (D1–D3, D8–D11, D14):</strong>{' '}
-          <code>POST /api/v1/hoa-von</code> (NestJS) và{' '}
-          <code>POST /v1/breakeven</code> (Optimizer) hiện mới ở mức đề xuất,
-          chưa có trên nhánh này. Giao diện tách riêng{' '}
-          <strong>kiểm tra đầu vào thực tế</strong> với{' '}
-          <strong>xem fixture cố định</strong>, không tự viết công thức hòa vốn
-          bằng TypeScript và không tự nhân đôi giá 20 ft thành 40 ft.
+          <strong>Hòa vốn vận hành chưa khả dụng.</strong> Để chạy phép tính nghiên cứu thật qua NestJS và Python Optimizer, dùng bảng Optimizer nghiên cứu bên dưới. Phép tính đó dùng bộ BASE CONTROL synthetic, không dùng lô F2 đang chọn.
         </div>
       </div>
 
       <div className="two-col-grid">
         <SectionCard
           title="Đầu vào tính hòa vốn nhanh (F4)"
-          description="Chọn lô hàng F2 hoặc nhập thông số lô, đối chiếu biểu phí và kiểm tra điều kiện D11/D14."
+          description="Chọn lô hàng hoặc nhập thông số, đối chiếu biểu phí và kiểm tra dữ liệu còn thiếu."
           headerRight={
             dataMode === 'mock' ? (
               <StatusBadge tone="warning" dot>
                 {effectiveMode === 'fixture_preview'
-                  ? 'MOCK · Fixture cố định'
-                  : 'MOCK · Kiểm tra đầu vào'}
+                  ? 'Mô phỏng · kết quả mẫu'
+                  : 'Mô phỏng · kiểm tra đầu vào'}
               </StatusBadge>
             ) : (
-              <StatusBadge tone="warning">Chờ POST /api/v1/hoa-von</StatusBadge>
+              <StatusBadge tone="warning">Chưa khả dụng cho vận hành</StatusBadge>
             )
           }
         >
@@ -405,7 +399,7 @@ export function BreakevenPanel() {
             {dataMode === 'mock' && (
               <div className="f4-mode-box">
                 <span className="f4-mode-box__label">
-                  Chế độ thực hiện trong Mock Mode:
+                  Chế độ xem trước:
                 </span>
                 <div
                   className="segmented"
@@ -444,13 +438,13 @@ export function BreakevenPanel() {
                       setExecutionMode('fixture_preview')
                     }}
                   >
-                    Xem kết quả mẫu (Fixture D3)
+                    Xem kết quả mẫu
                   </button>
                 </div>
                 <p className="field-hint">
                   {effectiveMode === 'input_check'
-                    ? 'Kiểm tra đủ/thiếu dữ liệu đầu vào từ lô hàng, biểu phí và tiền phạt π vừa chọn (trả INSUFFICIENT_DATA khi thiếu).'
-                    : 'Hiển thị phản hồi mẫu cố định theo D3 để kiểm thử UI. Kết quả mẫu KHÔNG được tính toán từ lô hàng hay biểu phí bạn chọn.'}
+                    ? 'Kiểm tra đủ/thiếu dữ liệu đầu vào từ lô hàng, biểu phí và tiền phạt π vừa chọn; báo "Thiếu dữ liệu" nếu còn thiếu.'
+                    : 'Hiển thị phản hồi mẫu cố định. Kết quả không được tính từ lô hàng hay biểu phí bạn chọn.'}
                 </p>
               </div>
             )}
@@ -494,8 +488,8 @@ export function BreakevenPanel() {
                 title="Đang tải lô hàng, địa điểm và biểu phí…"
                 description={
                   dataMode === 'mock'
-                    ? 'Đang đọc dữ liệu từ MockDataService (synthetic).'
-                    : 'Đang đọc từ NestJS /api/v1.'
+                    ? 'Đang đọc dữ liệu mô phỏng (synthetic).'
+                    : 'Đang tải dữ liệu đã lưu.'
                 }
               />
             )}
@@ -515,6 +509,7 @@ export function BreakevenPanel() {
                 </span>
                 <select
                   className="field-select"
+                  aria-label="Lô hàng xuất khẩu (từ F2)"
                   value={selectedShipmentId}
                   disabled={submitting || shipments.length === 0}
                   onChange={(e) => {
@@ -682,7 +677,7 @@ export function BreakevenPanel() {
               </label>
 
               <label className="form-field">
-                <span>Tiền phạt lỡ tàu π (VND/cont, D14)</span>
+                <span>Tiền phạt lỡ tàu π (VND/container, tùy chọn)</span>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -693,7 +688,7 @@ export function BreakevenPanel() {
                     clearPreviousOutcome()
                     setPenaltyText(e.target.value)
                   }}
-                  placeholder="Để trống sẽ trả INSUFFICIENT_DATA"
+                  placeholder="Bỏ trống: kết quả sẽ là Thiếu dữ liệu"
                 />
               </label>
             </div>
@@ -704,18 +699,13 @@ export function BreakevenPanel() {
                 <span>Đã chọn {selectedTariffIds.length} khoản</span>
               </div>
               <p className="field-hint">
-                Phân nhóm theo <strong>phương thức vận tải</strong> (Đường bộ /
-                Đường thủy). Phạm vi áp dụng{' '}
-                <code>COMMON / ROAD / MULTIMODAL</code> (D11) đang{' '}
-                <strong>chờ TV2 xác nhận</strong>; giao diện không tự gộp đầu
-                kéo <code>KCN → ICD</code> hay nâng hạ ICD vào xe tải thẳng và
-                không tự cộng tổng trên Frontend (D2).
+                Phân nhóm theo phương thức vận tải. Phạm vi áp dụng của một số khoản phí vẫn chờ TV2 xác nhận; giao diện không gộp chi phí ở các chặng chưa được xác minh.
               </p>
 
               {tariffs.length === 0 ? (
                 <p className="text-muted">
                   Chưa có biểu phí nào trong nguồn dữ liệu hiện tại. Khi thiếu
-                  biểu phí, Optimizer trả <code>INSUFFICIENT_DATA</code> (D3).
+                  biểu phí, phép tính sẽ báo thiếu dữ liệu thay vì đưa ra kết quả.
                 </p>
               ) : (
                 <div className="f4-tariff-groups">
@@ -768,7 +758,7 @@ export function BreakevenPanel() {
                                     </>
                                   )}
                                   <span>·</span>
-                                  <span>Phạm vi D11: Chờ TV2</span>
+                                  <span>Phạm vi nghiên cứu: Chờ TV2 xác minh</span>
                                 </div>
                                 {icdOrFirstMile && (
                                   <div className="f4-tariff-item__note">
@@ -805,7 +795,7 @@ export function BreakevenPanel() {
               <div className="f4-mock-selector">
                 <label className="form-field">
                   <span>
-                    Kịch bản phản hồi D3 cố định (UI-only Mock fixture)
+                    Kịch bản phản hồi mô phỏng
                   </span>
                   <select
                     className="field-select"
@@ -846,7 +836,7 @@ export function BreakevenPanel() {
               <button
                 type="submit"
                 className="btn btn--primary"
-                disabled={submitting}
+                disabled={submitting || dataMode === 'api'}
               >
                 {submitting ? (
                   <>
@@ -855,7 +845,9 @@ export function BreakevenPanel() {
                   </>
                 ) : dataMode === 'mock' &&
                   effectiveMode === 'fixture_preview' ? (
-                  <span>Xem kết quả mẫu D3</span>
+                  <span>Xem kết quả mẫu</span>
+                ) : dataMode === 'api' ? (
+                  <span>Hòa vốn vận hành chưa khả dụng</span>
                 ) : (
                   <span>Kiểm tra &amp; chạy tính hòa vốn</span>
                 )}
@@ -865,8 +857,8 @@ export function BreakevenPanel() {
         </SectionCard>
 
         <SectionCard
-          title="Kết quả hòa vốn & diễn giải (D2 / D3 / D9)"
-          description="Làm nổi bật kết quả chính, tách rõ phạm vi mẫu cố định và giữ nguyên chuỗi phân số D9."
+          title="Kết quả hòa vốn và diễn giải"
+          description="Kết quả mô phỏng được gắn nhãn riêng; giá trị nguyên bản được giữ nguyên."
           headerRight={
             statusMeta ? (
               <StatusBadge tone={statusMeta.tone} dot>
@@ -891,9 +883,9 @@ export function BreakevenPanel() {
               description={
                 dataMode === 'mock'
                   ? effectiveMode === 'fixture_preview'
-                    ? 'Đang nạp fixture phản hồi D3 cố định (UI-only).'
-                    : 'Đang kiểm tra tính đầy đủ của dữ liệu đầu vào theo D3/D14.'
-                  : 'Đang chờ phản hồi từ NestJS Backend.'
+                    ? 'Đang tải kết quả mô phỏng.'
+                    : 'Đang kiểm tra dữ liệu đầu vào.'
+                  : 'Đang chờ dịch vụ phản hồi.'
               }
             />
           )}
@@ -941,23 +933,23 @@ export function BreakevenPanel() {
                 kind="empty"
                 title={
                   dataMode === 'api'
-                    ? 'API Mode: Chưa tích hợp POST /api/v1/hoa-von'
+                    ? 'Hòa vốn vận hành chưa khả dụng'
                     : effectiveMode === 'input_check'
                       ? 'Chế độ kiểm tra theo đầu vào (Preflight)'
-                      : 'Chế độ xem kết quả mẫu cố định (Fixture D3)'
+                      : 'Chế độ xem kết quả mẫu'
                 }
                 description={
                   dataMode === 'api'
-                    ? 'Backend chưa triển khai endpoint F4 (D1). Bạn có thể chuyển sang Mock Mode ở thanh trên cùng để kiểm tra thiếu/đủ đầu vào hoặc xem fixture D3.'
+                    ? 'Phép tính vận hành chưa khả dụng. Dùng bảng Optimizer nghiên cứu bên dưới để chạy phép tính thử trên bộ synthetic riêng.'
                     : effectiveMode === 'input_check'
-                      ? 'Chọn lô hàng, biểu phí và tiền phạt π rồi bấm nút để kiểm tra điều kiện đầu vào (sẽ trả INSUFFICIENT_DATA nếu thiếu dữ liệu bắt buộc).'
-                      : 'Chọn lô hàng khớp cỡ container của fixture và bấm "Xem kết quả mẫu D3" để đối chiếu giao diện các trạng thái.'
+                      ? 'Chọn lô hàng, biểu phí và tiền phạt π rồi bấm nút để kiểm tra điều kiện đầu vào (báo "Thiếu dữ liệu" nếu còn thiếu thông tin bắt buộc).'
+                      : 'Chọn lô hàng khớp cỡ container của mẫu rồi xem kết quả mô phỏng.'
                 }
               />
             )}
 
           {!submitting && !submitError && result && (
-            <div className="f4-result-stack">
+            <div className="f4-result-stack f4-result-reveal">
               <div className="f4-result-badges">
                 {result.data_status === 'synthetic' && (
                   <StatusBadge tone="warning" dot>
@@ -980,8 +972,8 @@ export function BreakevenPanel() {
 
               <div className="f4-breakeven-box">
                 <div className="f4-breakeven-box__metric">
-                  <span>Điểm hòa vốn (breakeven_point · chuỗi D9)</span>
-                  <strong className="cell-mono">
+                  <span>Điểm hòa vốn</span>
+                  <strong className="cell-num">
                     {result.breakeven_point ?? 'Chưa có dữ liệu'}
                   </strong>
                 </div>
@@ -989,7 +981,7 @@ export function BreakevenPanel() {
                   <span>Chỉ số p* (breakeven_p_star)</span>
                   <strong>
                     {result.breakeven_p_star ??
-                      'Chưa đồng nhất với điểm hòa vốn (chờ TV1 xác nhận D9)'}
+                      'Chưa có kết quả đã xác nhận'}
                   </strong>
                 </div>
                 <p className="f4-breakeven-box__interp">
@@ -997,40 +989,36 @@ export function BreakevenPanel() {
                 </p>
                 {result.breakeven_point !== null && (
                   <p className="field-hint">
-                    Giữ nguyên chuỗi nguyên bản từ contract (D9); giao diện không
+                    Giữ nguyên giá trị gốc; giao diện không
                     tự gán đơn vị hoặc ý nghĩa cho giá trị này.
                   </p>
                 )}
               </div>
 
               <div className="f4-cost-compare">
-                <article className="kpi-tile">
-                  <span className="kpi-tile__label">
-                    Chi phí Đường bộ (tham chiếu)
-                  </span>
-                  <strong className="kpi-tile__value cell-mono">
-                    {result.road_total_vnd !== null
-                      ? formatVndString(result.road_total_vnd)
-                      : 'Chưa có dữ liệu'}
-                  </strong>
-                  <span className="kpi-tile__hint">
-                    Không biến null thành 0
-                  </span>
-                </article>
+                <KpiCard
+                  label="Chi phí Đường bộ (tham chiếu)"
+                  value={
+                    result.road_total_vnd !== null
+                      ? formatVndString(result.road_total_vnd).replace(/ VND$/, '')
+                      : 'Chưa có dữ liệu'
+                  }
+                  unit={result.road_total_vnd !== null ? 'VND' : undefined}
+                  accent="road"
+                  hint="Không quy đổi null thành 0"
+                />
 
-                <article className="kpi-tile">
-                  <span className="kpi-tile__label">
-                    Chi phí Đa phương thức (tham chiếu)
-                  </span>
-                  <strong className="kpi-tile__value cell-mono">
-                    {result.multimodal_total_vnd !== null
-                      ? formatVndString(result.multimodal_total_vnd)
-                      : 'Chưa có dữ liệu'}
-                  </strong>
-                  <span className="kpi-tile__hint">
-                    Không biến null thành 0
-                  </span>
-                </article>
+                <KpiCard
+                  label="Chi phí Đa phương thức (tham chiếu)"
+                  value={
+                    result.multimodal_total_vnd !== null
+                      ? formatVndString(result.multimodal_total_vnd).replace(/ VND$/, '')
+                      : 'Chưa có dữ liệu'
+                  }
+                  unit={result.multimodal_total_vnd !== null ? 'VND' : undefined}
+                  accent="barge"
+                  hint="Không quy đổi null thành 0"
+                />
               </div>
 
               {result.cost_scope_label && (
@@ -1041,7 +1029,7 @@ export function BreakevenPanel() {
                 <div className="f4-missing-box" role="status">
                   <strong>
                     Danh sách hạng mục còn thiếu (<code>missing_items</code> theo
-                    đề xuất D3/D14):
+                    chưa có phép tính được xác nhận):
                   </strong>
                   <ul>
                     {result.missing_items.map((item) => (
@@ -1054,7 +1042,7 @@ export function BreakevenPanel() {
               {result.breakdown.length > 0 && (
                 <div className="detail-section">
                   <h3 className="detail-section__title">
-                    Chi tiết khoản phí (breakdown D2 / D11)
+                    Chi tiết khoản phí
                   </h3>
                   <div className="table-wrap">
                     <table className="data-table f4-breakdown-table">
@@ -1082,7 +1070,7 @@ export function BreakevenPanel() {
                             </td>
                             <td>{APPLIES_TO_LABELS[row.applies_to]}</td>
                             <td>{FEE_BASIS_LABELS[row.basis]}</td>
-                            <td className="cell-mono">
+                            <td className="cell-num">
                               {formatVndString(row.amount_vnd)}
                             </td>
                           </tr>
@@ -1093,10 +1081,10 @@ export function BreakevenPanel() {
 
                   <details className="f4-tech-details">
                     <summary>
-                      Chi tiết mã kỹ thuật &amp; nguồn khoản phí (D2 / D11)
+                      Chi tiết mã và nguồn khoản phí
                     </summary>
                     <p className="field-hint">
-                      Contract đề xuất: <code>{result.contract_version}</code>
+                      Phiên bản phép tính: <code>{result.contract_version}</code>
                     </p>
                     <ul>
                       {result.breakdown.map((row) => (
