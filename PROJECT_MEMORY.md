@@ -1,5 +1,10 @@
 # Bộ nhớ dự án — Red River BargeLink
 
+## Open PR conflict preservation batch — 2026-12-16
+
+- User authorized resolving all open PR conflicts without losing work: #90, #91, #94, #95, #96, #97. Base main is `df99d45`. Work occurs in isolated worktrees; root dirty auth changes, DB, services and existing worktrees are untouched. Main application, data and Frontend take priority; all source versions are retained in verified historical archives and Git ancestry. Unique nonconflicting documentation remains in its merged location.
+- Archives: `docs/archive/pr90-preserved-20261216/` (664 files), `pr91-preserved-20261216/` (8), `pr94-interrupted-merge-20261216/` (664), `pr95-preserved-20261216/` (10), `pr96-preserved-20261216/` (10), `pr97-preserved-20261216/` (source stash snapshot). Each archive has per-file SHA-256 and original Git blob IDs. Archive folders become available as their respective PRs merge. No new application runtime tests claimed because apps/services/data match main; archive integrity and notebook JSON are freshly checked. Common memory checkpoint is identical across all six PRs to avoid repeated append conflicts. No PR merged into main by this task.
+
 ## PR #92 conflict resolution — 2026-12-16
 
 - User requested conflict resolution preserving the existing main Frontend. Isolated branch `fix/infra-pr92-conflicts` merges `origin/main@c07b6be` into `feature/frontend-hybrid-overview@28b4a00`. Only PROJECT_MEMORY conflicted; retained main memory and added this checkpoint.
