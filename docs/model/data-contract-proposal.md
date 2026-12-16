@@ -68,7 +68,7 @@ Trạng thái: **đề xuất của TV1, chưa có hiệu lực**. Không thay [
 
 INFEASIBLE/TIMEOUT/INSUFFICIENT_DATA không trả `assignments` như kế hoạch tối ưu. Có violation thì NestJS không chuyển kế hoạch sang UI như hợp lệ (giữ quy tắc v0.1).
 
-F4 dùng request/response riêng, nhỏ hơn: xem [f4-breakeven-spec.md](f4-breakeven-spec.md) mục 2–3. Trường F4 là tập con và đổi tên được sang `cost_items`/`barge_trips` ở trên.
+F4 dùng input riêng, nhỏ hơn (lõi Python đã có, chưa có route HTTP): xem [f4-breakeven-spec.md](f4-breakeven-spec.md) v0.3. F4 dùng `ROAD | MULTIMODAL | COMMON` và khoản phí có `basis`/`unit`; nếu TV5 duyệt, `option`/`component` ở trên nên đổi theo cùng cách (D11).
 
 ## 4. Ánh xạ CSV TV2 → optimizer
 
@@ -136,3 +136,5 @@ Kết luận: MILP chưa đủ dữ liệu để chạy production. Chỉ làm v
 | D8 | Dữ liệu synthetic trong production | Chỉ chạy với cờ `allow_synthetic=true`, kết quả gắn nhãn |
 | D9 | Kiểu số | VND integer; xác suất/km/h JSON number; không dùng chuỗi tiền tệ |
 | D10 | Phiên bản | Trường `contract_version` bắt buộc; đổi breaking tăng minor trong giai đoạn draft |
+| D11 | Mô hình khoản phí (F4 v0.3) | `applies_to` ROAD/MULTIMODAL/COMMON; `basis` PER_CONTAINER/PER_TEU/PER_TRIP/PER_LOT với unit cố định; phí chung khai báo một lần (COMMON); danh mục khoản COMMON chốt cùng TV2 |
+| D12 | R2 với sức chở lẻ | Q_j chẵn, hoặc thêm ràng buộc số cont 40ft ≤ ⌊Q_j/2⌋ trong MILP (F4 đã xử lý chính xác) |

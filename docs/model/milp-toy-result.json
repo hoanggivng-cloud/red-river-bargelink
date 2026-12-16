@@ -1,0 +1,29 @@
+{
+  "status": "OPTIMAL",
+  "plan": {
+    "road": [
+      0,
+      0,
+      1
+    ],
+    "barge": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "opened": [
+      1,
+      0
+    ]
+  },
+  "expected_cost_vnd": 23500000.0,
+  "solver_version": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+  "data_status": "synthetic",
+  "fixture": "services/optimizer/tests/fixtures/milp_toy_synthetic.json",
+  "manual_expected_cost_vnd": 23500000,
+  "verified_exact_cost_vnd": "23500000",
+  "total_kgco2e": 220
+}
