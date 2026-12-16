@@ -116,6 +116,7 @@ export function ResearchTotalCostPanel() {
 
   return <form className="f4-workflow page-stack" onSubmit={e => { void submit(e) }}>
     <div className="f4-research-label">Nghiên cứu · Chưa xác minh vận hành</div>
+    <p>Hòa vốn giúp trả lời: với các lô và chuyến này, đi xe tải hay kết hợp sà lan có chi phí thấp hơn? Kết quả chỉ là so sánh, không lưu kế hoạch phân bổ. Để giao toàn bộ lô trong tuần, chọn tab Kế hoạch tuần.</p>
     {!canCalculate && <p role="status">{access.reason} Tính toán Backend chưa được phép; dữ liệu nghiên cứu vẫn giữ nhãn synthetic.</p>}
     <div className="f4-demo-grid">
       <div className="f4-demo-col page-stack">
@@ -139,6 +140,7 @@ export function ResearchTotalCostPanel() {
           {options?.key === selectionKey && options.error && <div role="alert"><p>{options.error}</p><button type="button" className="btn btn--secondary" onClick={() => { invalidate(); setTripId(''); setReload(n => n + 1) }}>Kiểm tra lại chuyến</button></div>}
           {ready && <F4TripSelection trips={options.trips} tripId={tripId} onChange={id => { invalidate(); setTripId(id) }} />}
           {ready && !options.trips.length && <p>Backend chưa cung cấp chuyến cho lựa chọn này.</p>}
+          {ready && options.trips.length > 0 && !options.trips.some(t => t.selectable) && <div className="f4-help" role="status"><p>Chưa có chuyến đủ điều kiện để so chi phí cho tập lô này. Xem lý do từng chuyến, bổ sung dữ liệu còn thiếu hoặc chọn tập lô/chuyến khác.</p><p>Bạn cũng có thể sang Kế hoạch tuần để xét xe tải trực tiếp cùng các chuyến sà lan. Xe tải chỉ được chọn khi đáp ứng điều kiện của mô hình; nếu cả hai cách đều không khả thi, hệ thống phải báo vô nghiệm.</p><a className="btn btn--secondary" href="#/planning?tab=f5">Xét phương án xe tải và sà lan</a><p>Ở Kế hoạch tuần, chọn lại đúng bộ dữ liệu và các lô cần giao; lựa chọn ở đây chưa tự chuyển sang đó.</p></div>}
           <details className="f4-disclosure"><summary>Tùy chọn nâng cao</summary><div className="f4-disclosure-body">
             <label className="form-field">Cách tính chi phí<select aria-label="Cách tính chi phí" className="field-select" value={sourceOnly ? 'SOURCE' : 'TLC'} onChange={e => { invalidate(); setSourceOnly(e.target.value === 'SOURCE'); setTripId('') }}><option value="TLC">TLC nghiên cứu · Có giả định công khai</option><option value="SOURCE">Chỉ dữ liệu nguồn · Không bổ sung giả định</option></select></label>
             {!sourceOnly && scenario?.tlc?.available && <label className="form-field">Mô hình nghiên cứu<select className="field-select" aria-label="Mô hình nghiên cứu" value={aligned ? 'ALIGNED' : 'ORIGINAL'} onChange={e => { invalidate(); setAligned(e.target.value === 'ALIGNED') }}><option value="ORIGINAL">TLC gốc · Rủi ro lớn nhất của tập lô</option><option value="ALIGNED">F4–F5–F7 thử nghiệm · Kỳ vọng theo từng lô</option></select></label>}

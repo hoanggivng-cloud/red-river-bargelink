@@ -13,7 +13,7 @@ type PlanningTab = 'f4' | 'f5' | 'hybrid'
 
 function getPlanningTabFromHash(): PlanningTab {
   const tab = getHashQueryParam(window.location.hash, 'tab')
-  return tab === 'f5' || tab === 'hybrid' ? tab : 'f4'
+  return tab === 'f4' || tab === 'hybrid' ? tab : 'f5'
 }
 
 export function PlanningPage() {
@@ -34,10 +34,10 @@ export function PlanningPage() {
         title="Lập kế hoạch vận tải"
         subtitle={
           activeTab === 'f4'
-            ? 'Tính sản lượng hòa vốn giữa xe tải và sà lan.'
+            ? 'So chi phí xe tải và sà lan cho các lô đã chọn. Bước này không tạo kế hoạch và không bắt buộc trước khi lập kế hoạch tuần.'
             : activeTab === 'hybrid'
-              ? 'Duyệt các kịch bản nghiên cứu Hybrid đã kiểm chứng.'
-              : 'Chọn lô hàng và cấu hình tối ưu.'
+              ? 'Xem kết quả nghiên cứu đã lưu sẵn. Thay lựa chọn ở đây không chạy tối ưu mới.'
+              : 'Chọn hàng cần giao, đặt mục tiêu rồi tạo phương án: lô nào đi xe tải, lô nào ghép chuyến sà lan.'
         }
         stageLabel={
           activeTab === 'hybrid'
@@ -56,19 +56,6 @@ export function PlanningPage() {
             <button
               type="button"
               role="tab"
-              aria-selected={activeTab === 'f4'}
-              className={
-                activeTab === 'f4'
-                  ? 'segmented__btn segmented__btn--active'
-                  : 'segmented__btn'
-              }
-              onClick={() => navigateToHash('#/planning?tab=f4')}
-            >
-              Hòa vốn nhanh
-            </button>
-            <button
-              type="button"
-              role="tab"
               aria-selected={activeTab === 'f5'}
               className={
                 activeTab === 'f5'
@@ -82,6 +69,19 @@ export function PlanningPage() {
             <button
               type="button"
               role="tab"
+              aria-selected={activeTab === 'f4'}
+              className={
+                activeTab === 'f4'
+                  ? 'segmented__btn segmented__btn--active'
+                  : 'segmented__btn'
+              }
+              onClick={() => navigateToHash('#/planning?tab=f4')}
+            >
+              Hòa vốn nhanh
+            </button>
+            <button
+              type="button"
+              role="tab"
               aria-selected={activeTab === 'hybrid'}
               className={
                 activeTab === 'hybrid'
@@ -90,11 +90,16 @@ export function PlanningPage() {
               }
               onClick={() => navigateToHash('#/planning?tab=hybrid')}
             >
-              Nghiên cứu Hybrid
+              Xem mẫu nghiên cứu
             </button>
           </div>
         }
       />
+
+      <p className="field-hint">
+        Kế hoạch tuần tạo phương án phân bổ. Hòa vốn nhanh giúp so chi phí của một lựa chọn. Xem mẫu nghiên cứu dùng kết quả có sẵn.
+        {dataMode === 'mock' && ' Bạn đang ở Mô phỏng: các thao tác minh họa không tạo kế hoạch trên Backend.'}
+      </p>
 
       {activeTab === 'hybrid' ? (
         <HybridScenarioExplorer />
