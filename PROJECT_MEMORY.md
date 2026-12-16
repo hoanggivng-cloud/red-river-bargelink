@@ -1,5 +1,10 @@
 # Bộ nhớ dự án — Red River BargeLink
 
+## Hybrid research overview charts — 2026-12-16 (TV6 review pending)
+
+- On feature/research-tlc-alignment@abccb4c, user-approved Frontend-only change to the Planning → Nghiên cứu Hybrid tab: design matrix 3×2×5 (ADMITTED green / REJECTED light orange, hover tip with admission reason, click opens scenario), ROAD/MULTIMODAL lot bars from pinned evidence per mode (default cheapest; road+barge must equal shipmentCount else "Thiếu dữ liệu"; rejected rows shown in place), and an offline research flow (30 → 19/11 → 57/57 OPTIMAL → 0 violations → TV1 ref 12932aaa2c3f). "Xem", matrix cells and bars now scroll to the selected scenario detail + "Báo cáo nghiên cứu". Files: utils/hybridOverview.ts, components/research/HybridOverviewCharts.tsx + hybridOverview.css, HybridScenarioExplorer.tsx, tests/hybrid-overview.test.mjs. No data/Backend/Optimizer/admission change; no chart library.
+- Verified: lint, typecheck, build; tests hybrid-overview 5/5, hybrid-research-ui 10/10, hybrid-research-preview 4/4, hybrid-allocation-evidence 8/8, f12 9/9, stabilization 16/16; headless Chrome 9/9 (30/30 cells, 19/19 bars, Xem scroll, tooltip, 390px no overflow) on 3 consecutive runs. One earlier run had a single transient cell failure and an SSR "null useMemo" failure, both coinciding with Vite dev-server dep re-optimization/HMR; clean HEAD worktree + same files passed.
+
 ## Full14 TV2 workflow notebook alignment — 2026-12-16
 
 - User clarified the target is notebooks/tv2_research_workflow (14 files, helper, QA/generators/ledger utilities), not just the two main summary notebooks. Continued current-main review worktree docs/ba-current-main-alignment@18cb942. Imported66 tracked workflow-bundle files from tv2-nb02-repair working bytes, including its pre-existing Notebook03 edit; original bundle and dirty audit file hashed and verified unchanged. Root checkout, old worktree, stashes and all earlier BA/summary work preserved. No commit/push/merge.
