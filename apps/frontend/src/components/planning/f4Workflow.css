@@ -5,13 +5,18 @@
 .f4-scenario-field { max-width: 640px; }
 .f4-scenario-description { color: #52647a; margin: 12px 0 22px; }
 .f4-raw-code { display: block; color: #64748b; font-size: 11px; font-weight: 400; overflow-wrap: anywhere; margin-top: 4px; }
-.f4-selection-tools, .f4-origin-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.f4-selection-tools { justify-content: space-between; margin-bottom: 16px; }
-.f4-origin-actions select { width: 140px; }
-.f4-selection-total { background: #f1f5fa; color: #17375e; padding: 12px 16px; border-radius: 10px; position: sticky; top: 8px; z-index: 1; }
-.f4-lots-scroll { max-height: 480px; overflow: auto; border-radius: 10px; margin-top: 12px; }
-.f4-lot-table thead { position: sticky; top: 0; z-index: 1; }
-.f4-lot-choice { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.f4-selection-tools, .f4-origin-actions, .f4-selection-buttons { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.f4-selection-tools { justify-content: space-between; margin-bottom: 14px; }
+.f4-origin-actions select { min-width: 210px; max-width: 300px; }
+.f4-lot-search { width: 200px; }
+.f4-selection-total { background: #f1f5fa; color: #17375e; padding: 12px 16px; border-radius: 10px; margin-bottom: 12px; }
+.f4-lots-scroll { overflow-x: auto; border: 1px solid #e4eaf1; border-radius: 10px; }
+.f4-lot-table { margin: 0; }
+.f4-lot-table thead th { position: sticky; top: 0; z-index: 1; background: #f8fafc; }
+.f4-lot-table th, .f4-lot-table td { padding: 8px 10px; vertical-align: middle; }
+.f4-lot-choice { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.f4-empty-filter { text-align: center; color: #64748b; padding: 18px 12px; }
+.f4-recalc-notice { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin: 0; }
 .f4-lot-choice input, .f4-trip-choice input { width: 19px; height: 19px; flex-shrink: 0; accent-color: #17375e; cursor: pointer; }
 .f4-lot-table .f4-selected-row td { background: #f2f6fb; }
 .f4-help { color: #64748b; font-size: 13px; margin: 14px 0 0; line-height: 1.6; }
@@ -64,15 +69,20 @@
 @media (max-width: 1000px) { .f4-trip-info { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 640px) {
   .f4-workflow .card__body { padding: 16px; }
-  .f4-lots-scroll { max-height: 580px; }
+  .f4-lot-search { width: 100%; }
+  .f4-lots-scroll { border: 0; }
   .f4-lot-table, .f4-lot-table tbody, .f4-lot-table tr, .f4-lot-table td { display: block; min-width: 0; width: auto; }
   .f4-lot-table thead { display: none; }
-  .f4-lot-table tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 8px; margin-bottom: 12px; border: 1px solid #e4eaf1; border-radius: 10px; }
-  .f4-lot-table td { border: 0; padding: 8px; white-space: normal; }
-  .f4-lot-table td:first-child, .f4-lot-table td:nth-child(3), .f4-lot-table td:last-child { grid-column: 1 / -1; }
-  .f4-lot-table td:nth-child(2) { grid-column: 1; grid-row: 2; }
-  .f4-lot-table td:nth-child(4) { grid-column: 2; grid-row: 2; }
-  .f4-lot-table td[data-label]::before { content: attr(data-label) ': '; color: #64748b; }
+  .f4-lot-table tr { display: grid; grid-template-columns: auto minmax(0,1fr); padding: 10px; margin-bottom: 10px; border: 1px solid #e4eaf1; border-radius: 10px; gap: 6px 12px; }
+  .f4-lot-table td { border: 0; padding: 2px 4px; white-space: normal; }
+  .f4-lot-table td:first-child { grid-column: 1; grid-row: 1; align-self: center; }
+  .f4-lot-table td:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .f4-lot-table td:nth-child(3),
+  .f4-lot-table td:nth-child(4),
+  .f4-lot-table td:nth-child(5),
+  .f4-lot-table td:nth-child(6) { grid-column: 1 / -1; }
+  .f4-lot-table td:first-child::before { content: none; }
+  .f4-lot-table td[data-label]:not(:first-child)::before { content: attr(data-label) ': '; color: #64748b; }
   .f4-trip { padding: 14px; }
   .f4-trip-choice { display: grid; grid-template-columns: 20px minmax(0,1fr); align-items: flex-start; }
   .f4-trip-choice > span:not(.f4-eligibility) { min-width: 0; }

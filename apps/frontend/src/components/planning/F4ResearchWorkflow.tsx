@@ -25,6 +25,7 @@ export function ResearchTotalCostPanel() {
   const [error, setError] = useState('')
   const [options, setOptions] = useState<{ key: string; trips: DisplayTrip[]; raw: unknown; error: string } | null>(null)
   const [result, setResult] = useState<{ key: string; reply: TlcReply | null; sourceReply: ResearchBreakevenResponse | null } | null>(null)
+  const [needsRecalculate, setNeedsRecalculate] = useState(false)
   const [pending, setPending] = useState(false)
   const active = useRef<AbortController | null>(null)
   const scenario = scenarios.find(s => s.id === scenarioId)
@@ -76,8 +77,9 @@ export function ResearchTotalCostPanel() {
     return () => controller.abort()
   }, [scenarioId, idsKey, betaBps, sourceOnly, validSelection, selectionKey])
 
-  function invalidate() {
+  function invalidate(markStale = true) {
     active.current?.abort()
+    if (markStale && result !== null) setNeedsRecalculate(true)
     setPending(false); setResult(null); setError('')
   }
   function changeSelection(nextIds: string[]) {
@@ -89,7 +91,7 @@ export function ResearchTotalCostPanel() {
     if (!ready || !trip?.selectable || betaBps === null || pending) return
     active.current?.abort()
     const controller = new AbortController(); active.current = controller
-    setPending(true); setResult(null); setError('')
+    setPending(true); setResult(null); setNeedsRecalculate(false); setError('')
     try {
       if (sourceOnly) {
         const data = await checkResearchBreakeven({ scenarioId, shipmentId: ids[0], tripId, betaBps }, controller.signal)
@@ -110,7 +112,7 @@ export function ResearchTotalCostPanel() {
       {loading && <p role="status">Đang tải kịch bản từ Backend…</p>}
       {!loading && !scenario && <p>Chưa có kịch bản nghiên cứu hoặc Backend chưa khả dụng. Không sử dụng dữ liệu thay thế.</p>}
       {scenario && <>
-        <label className="form-field f4-scenario-field">Kịch bản nghiên cứu<select aria-label="Kịch bản nghiên cứu" className="field-select" value={scenarioId} onChange={e => { invalidate(); setScenarioId(e.target.value); setIds([]); setTripId(''); setAligned(false) }}>
+        <label className="form-field f4-scenario-field">Kịch bản nghiên cứu<select aria-label="Kịch bản nghiên cứu" className="field-select" value={scenarioId} onChange={e => { invalidate(false); setNeedsRecalculate(false); setScenarioId(e.target.value); setIds([]); setTripId(''); setAligned(false) }}>
           {scenarios.map((s, i) => <option key={s.id} value={s.id}>{scenarioLabel(s, i)}</option>)}
         </select></label>
         <p className="f4-scenario-description">{scenarioDescription(scenario)}<small className="f4-raw-code">{scenario.id}</small></p>
@@ -145,7 +147,8 @@ export function ResearchTotalCostPanel() {
       {pending && <p role="status">Đang đọc kết quả tính toán từ Backend…</p>}
       {reply && <TotalCostResult reply={reply} hideSensitivity />}
       {sourceReply && <ResearchBreakevenResult reply={sourceReply} />}
-      {!reply && !sourceReply && !pending && <p className="f4-help">Chọn hàng, chọn chuyến rồi bấm so sánh. Nếu thiếu chi phí quan trọng, hệ thống sẽ nêu phần thiếu thay vì đưa ra khuyến nghị.</p>}
+      {!reply && !sourceReply && !pending && needsRecalculate && <p role="status" className="f4-recalc-notice">Cần tính lại: tập lô hoặc thông số vừa thay đổi, kết quả cũ đã được xóa. Bấm «SO SÁNH CHI PHÍ» để tính cho lựa chọn mới.</p>}
+      {!reply && !sourceReply && !pending && !needsRecalculate && <p className="f4-help">Chọn hàng, chọn chuyến rồi bấm so sánh. Nếu thiếu chi phí quan trọng, hệ thống sẽ nêu phần thiếu thay vì đưa ra khuyến nghị.</p>}
     </SectionCard>
   </form>
 }
