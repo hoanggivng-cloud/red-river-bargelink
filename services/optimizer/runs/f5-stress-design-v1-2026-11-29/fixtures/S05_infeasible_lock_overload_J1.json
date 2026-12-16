@@ -1,0 +1,397 @@
+{
+  "contract_version": "f5-offline.1",
+  "scenario_id": "STRESS_S05_LOCK_OVERLOAD_J1",
+  "data_status": "synthetic",
+  "seed": 20261204,
+  "generation_method": "STRESS v1 hand-built synthetic fixture; no operating data.",
+  "model": {
+    "status": "synthetic",
+    "reason": "SYNTHETIC F5 stress fixture; no real tariffs or operating data.",
+    "industrial_parks": [
+      "SYN-P1",
+      "SYN-P2",
+      "SYN-P3"
+    ],
+    "icd": "SYN-ICD",
+    "terminal": "SYN-PORT",
+    "beta_bps": 1000,
+    "max_chartered_trips": 0,
+    "emission_cap_kgco2e": 1200,
+    "shipments": [
+      {
+        "id": "A",
+        "park": "SYN-P1",
+        "terminal": "SYN-PORT",
+        "n20": 2,
+        "n40": 0,
+        "ready_at": "2026-12-07T00:00:00Z",
+        "cutoff_at": "2026-12-09T12:00:00Z",
+        "truck_vnd_per_container": 5800000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 240
+      },
+      {
+        "id": "B",
+        "park": "SYN-P1",
+        "terminal": "SYN-PORT",
+        "n20": 2,
+        "n40": 0,
+        "ready_at": "2026-12-07T00:00:00Z",
+        "cutoff_at": "2026-12-12T00:00:00Z",
+        "truck_vnd_per_container": 5800000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 240
+      },
+      {
+        "id": "C",
+        "park": "SYN-P1",
+        "terminal": "SYN-PORT",
+        "n20": 2,
+        "n40": 0,
+        "ready_at": "2026-12-08T06:00:00Z",
+        "cutoff_at": "2026-12-11T14:00:00Z",
+        "truck_vnd_per_container": 5800000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 240
+      },
+      {
+        "id": "D",
+        "park": "SYN-P1",
+        "terminal": "SYN-PORT",
+        "n20": 2,
+        "n40": 0,
+        "ready_at": "2026-12-07T00:00:00Z",
+        "cutoff_at": "2026-12-09T02:00:00Z",
+        "truck_vnd_per_container": 5800000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 240
+      },
+      {
+        "id": "E",
+        "park": "SYN-P1",
+        "terminal": "SYN-PORT",
+        "n20": 2,
+        "n40": 0,
+        "ready_at": "2026-12-07T00:00:00Z",
+        "cutoff_at": "2026-12-12T00:00:00Z",
+        "truck_vnd_per_container": 5800000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 240
+      }
+    ],
+    "trips": [
+      {
+        "id": "J1",
+        "icd": "SYN-ICD",
+        "terminal": "SYN-PORT",
+        "departure_at": "2026-12-08T00:00:00Z",
+        "arrival_at": "2026-12-09T00:00:00Z",
+        "capacity_teu": 4,
+        "fixed_vnd": 0,
+        "chartered": false
+      },
+      {
+        "id": "J2",
+        "icd": "SYN-ICD",
+        "terminal": "SYN-PORT",
+        "departure_at": "2026-12-10T00:00:00Z",
+        "arrival_at": "2026-12-11T00:00:00Z",
+        "capacity_teu": 48,
+        "fixed_vnd": 0,
+        "chartered": false
+      }
+    ],
+    "pairs": [
+      {
+        "shipment": "A",
+        "trip": "J1",
+        "multimodal_vnd_per_container": 4600000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 120
+      },
+      {
+        "shipment": "A",
+        "trip": "J2",
+        "multimodal_vnd_per_container": 4600000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 120
+      },
+      {
+        "shipment": "B",
+        "trip": "J1",
+        "multimodal_vnd_per_container": 4600000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 120
+      },
+      {
+        "shipment": "B",
+        "trip": "J2",
+        "multimodal_vnd_per_container": 4600000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 120
+      },
+      {
+        "shipment": "C",
+        "trip": "J1",
+        "multimodal_vnd_per_container": 4600000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 120
+      },
+      {
+        "shipment": "C",
+        "trip": "J2",
+        "multimodal_vnd_per_container": 4600000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 120
+      },
+      {
+        "shipment": "D",
+        "trip": "J1",
+        "multimodal_vnd_per_container": 4600000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 120
+      },
+      {
+        "shipment": "D",
+        "trip": "J2",
+        "multimodal_vnd_per_container": 4600000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 120
+      },
+      {
+        "shipment": "E",
+        "trip": "J1",
+        "multimodal_vnd_per_container": 4600000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 120
+      },
+      {
+        "shipment": "E",
+        "trip": "J2",
+        "multimodal_vnd_per_container": 4600000,
+        "p_bps": 200,
+        "drayage_h": 2,
+        "terminal_buffer_h": 4,
+        "kgco2e": 120
+      }
+    ],
+    "locks": [
+      {
+        "shipment": "A",
+        "option": "J1"
+      },
+      {
+        "shipment": "E",
+        "option": "J1"
+      },
+      {
+        "shipment": "B",
+        "option": "J1"
+      }
+    ]
+  },
+  "road_costs": [
+    {
+      "shipment": "A",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_ROAD_TOTAL",
+          "amount_vnd": 5800000
+        }
+      ]
+    },
+    {
+      "shipment": "B",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_ROAD_TOTAL",
+          "amount_vnd": 5800000
+        }
+      ]
+    },
+    {
+      "shipment": "C",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_ROAD_TOTAL",
+          "amount_vnd": 5800000
+        }
+      ]
+    },
+    {
+      "shipment": "D",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_ROAD_TOTAL",
+          "amount_vnd": 5800000
+        }
+      ]
+    },
+    {
+      "shipment": "E",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_ROAD_TOTAL",
+          "amount_vnd": 5800000
+        }
+      ]
+    }
+  ],
+  "multimodal_costs": [
+    {
+      "shipment": "A",
+      "trip": "J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 4600000
+        }
+      ]
+    },
+    {
+      "shipment": "A",
+      "trip": "J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 4600000
+        }
+      ]
+    },
+    {
+      "shipment": "B",
+      "trip": "J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 4600000
+        }
+      ]
+    },
+    {
+      "shipment": "B",
+      "trip": "J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 4600000
+        }
+      ]
+    },
+    {
+      "shipment": "C",
+      "trip": "J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 4600000
+        }
+      ]
+    },
+    {
+      "shipment": "C",
+      "trip": "J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 4600000
+        }
+      ]
+    },
+    {
+      "shipment": "D",
+      "trip": "J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 4600000
+        }
+      ]
+    },
+    {
+      "shipment": "D",
+      "trip": "J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 4600000
+        }
+      ]
+    },
+    {
+      "shipment": "E",
+      "trip": "J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 4600000
+        }
+      ]
+    },
+    {
+      "shipment": "E",
+      "trip": "J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "SYN_BARGE_TOTAL",
+          "amount_vnd": 4600000
+        }
+      ]
+    }
+  ],
+  "trip_costs": [
+    {
+      "trip": "J1",
+      "basis": "VND/trip",
+      "components": [
+        {
+          "code": "SYN_TRIP_FIXED",
+          "amount_vnd": 0
+        }
+      ]
+    },
+    {
+      "trip": "J2",
+      "basis": "VND/trip",
+      "components": [
+        {
+          "code": "SYN_TRIP_FIXED",
+          "amount_vnd": 0
+        }
+      ]
+    }
+  ]
+}

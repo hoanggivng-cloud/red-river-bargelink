@@ -1,0 +1,30 @@
+{
+  "status": "FAIL",
+  "runs": [
+    {
+      "cwd": "E:\\DATTSM\\.cache\\worktrees\\tv2-nb02-repair",
+      "status": "FAIL",
+      "code_cells": 8,
+      "counts": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "errors": 0,
+      "result": null,
+      "failure": {
+        "type": "PermissionError",
+        "message": "[WinError 5] Access is denied."
+      },
+      "elapsed_seconds": 0.6400000000012369
+    }
+  ],
+  "notebook_sha256": "d18befa5662e63295882a413fce3d4435e2631534d11bf63a3814b144dcaeb53",
+  "notebook_bytes": 22233,
+  "no_producer_or_source_changes": true
+}

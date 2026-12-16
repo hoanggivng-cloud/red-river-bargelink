@@ -1,5 +1,6 @@
 # Bộ nhớ dự án — Red River BargeLink
 
+<<<<<<< HEAD
 ## Local checkpoint commits — 2026-12-11
 
 - Branch `integration/frontend-ocr-eir-live`, local only (not pushed; the fetched `origin/main` was not merged). Commits on top of `4656b92`:
@@ -123,6 +124,19 @@
 - Full Backend Jest: 355 PASS, 63 SKIP (45/52 suites); ESLint, typecheck, build PASS. Không chạy Prisma validate vì schema không đổi. `git diff --check` kiểm cuối lượt.
 - F4B public API còn blocked: BA OQ-06/FR-F4 pending; `BieuPhi` chưa map tin cậy sang F4 cost codes/applicability; nguồn nghiên cứu `logistics_ready=false`; risk/penalty source pending; Frontend API mode chưa gọi endpoint và types khác f4.1. Không nhận cost/provenance client làm operational truth.
 - Chi tiết evidence, wire mapping, tests và F4B unblock actions: `docs/api/tv5-f4-break-even-api-v1.md`. Không sửa Planning, không commit/push.
+=======
+## TV2 SOURCE & COORDINATE LEDGER — 04/12/2026
+
+- Thêm `notebooks/tv2_research_workflow/14_Source_and_Coordinate_Ledger.ipynb` và `source_ledger/` (script, CSV, 5 PDF MSC/CMA gốc); không sửa `data/`, registry hay baseline; chưa commit/push. Kiểm lại thực chạy: 50 URL; evidence SHA 32/36 khớp (4 HTML road-price lệch như đã ghi ở provenance-recovery); mọi trích dẫn dòng web khớp bằng chứng, riêng 67 dòng PDF/PNG scan được AI đọc ảnh và khớp 17/17 nhóm (cần người đối chiếu chéo).
+- Tải lại trực tiếp: 16 trang đủ quote; HICT/Tân Cảng Quế Võ/Petrolimex/Công báo/NQ-52/HHIT byte giống evidence; MSC (70/100 USD §4–5 ICD Quế Võ→Hải Phòng; 65/130 là §3 Vũng Tàu, không dùng) và CMA tải được PDF gốc. Chưa kiểm lại: 8 trang bacninh.gov.vn (chặn bot), antvina.com (lỗi SSL robots). Tier C (ANT, HL, vantaihaiphong) chỉ tham khảo. 12 tọa độ Google Maps do người dùng xác thực, chỉ lưu.
+- Nghiên cứu bổ sung 04/12/2026: 6 nguồn ứng viên (Delft JSCMS 2024; GLEC v3; Tờ trình phí hạ tầng Hải Phòng 2026; NDO 09/2026; Bộ Xây dựng 2025; ADB/HHIT 2026) trong `source_ledger/research_additions_2026-12-04.csv` + `research_evidence/`; 5/5 tải được đủ trích dẫn, Bộ Xây dựng bị robots chặn. CHƯA vào registry/`data/`; cước xe đúng OD vẫn không có nguồn chính thức. Phí hạ tầng Hải Phòng: dự thảo NQ mới hiệu lực 01/01/2027, chưa ban hành, chưa có mức phí.
+
+## TV1 F5 RESULT AUDIT — xác nhận lại 01/12/2026
+
+- Bản review chỉ đọc tại `services/optimizer/runs/f5-result-audit-review-v1-2026-12-01/`: xác nhận BASE/GREEDY cùng152.556.800VND, CO₂e3000kg, sàlan7container20+4container40, ROAD5container20+9container40. Đối chứng đã lưu bỏ tác độngR7:151.915.200VND/3360kg; không chạy lại solver trong review này.
+- Đính chính bổ sung:3060=3780−12×60 giả định sai rằng cả12container20 đủ điều kiện; chỉ7đủđiềukiện nên3360 đúng. Gross gốc232600kg dùng18,2/26,3t sai với inputđãduyệt18/26t; đúng230000kg, BASEJ1=90000/J2=140000. Road elapsed8hsynthetic, deadlinewindow11–77h; không xác nhận tải trục hoặc khảthi vận hành.
+- `audit.py --check` trước PASS; review kiểm lại hashBASE9/9, packageaudit10/10, CSV/validatorR1–R7, GREEDYreconstruction và prechecks. Giữ `F5_BASE_RUN_VALIDATED_SYNTHETIC`, logistics_ready=false; các diễn giải trong báo cáoBASE cũ đã được thay bằng audit/addendum riêng. Không sửa BASE/nguồnTV2/MILP/stash, không commit/push; bảo toàn các thay đổi stress/F7/notebook có sẵn trên nhánh `test/optimizer-f5-base-audit`.
+>>>>>>> fix/data-tv2-nb02-validation
 
 > Cập nhật 23/11/2026. Đọc cùng AGENTS.md; kiểm tra nhánh/status trước khi dùng lại kết quả.
 > Người dùng phụ trách TV1 + TV2; thư mục chính đang ở nhánh TV2, công việc TV1 F5 mới nằm trong worktree riêng.
@@ -406,6 +420,7 @@ Trên `feature/optimizer-f4`, lần rà soát trước ghi nhận F4 Python + HT
 - F4/HTTP app/MC/emissions không sửa. Giữ các giới hạn sandbox và quyết định còn mở; không tự chốt schema API F5 hoặc policy nghiệp vụ mới.
 - Chi tiết và lệnh chạy ở PROJECT_MEMORY.md, docs/model/f5-offline-spec.md và docs/reviews/f5-offline-verification-2026-11-17.md trong worktree F5. Các thay đổi chưa commit/push; giữ worktree này để review/tiếp tục.
 
+<<<<<<< HEAD
 ## TV5 Planning Write foundation — 03/12/2026
 
 - Làm trên `feature/backend-planning-write-foundation`; không đổi Prisma schema/migration, Optimizer, TV2 dataset hoặc public controller. `planning-preparation.ts` là pure service/function nội bộ: strict request shape, UUID bindings, `cheapest`/synthetic research provenance, exact beta/cap/seed/charter checks, F5 mapper + boundary validator, immutable JCS `planning-input-snapshot.v1`, separate SHA-256 request fingerprint và snapshot hash. So sánh fingerprint chỉ là helper, không cung cấp persisted idempotency.
@@ -685,3 +700,51 @@ Trên `feature/optimizer-f4`, lần rà soát trước ghi nhận F4 Python + HT
 - Actual HTTP reads: health 200 (`db=up`, `optimizer=up`, `ocr=up`); locations 200 (14, including 12 TV2 `PENDING`); shipments 200 (3 synthetic, 14 containers, 19 TEU); EIR read list and known synthetic document detail 200 (one pending document, one OCR attempt, no audit event); plans 200 (0); operational routes/tariffs 200 (0 each); TV2 research routes 200 (24). F4/F5 research POSTs returned the expected 403 because `OPTIMIZER_RESEARCH_DEMO_ENABLED=false`; no gates were changed.
 - Chrome on the configured `127.0.0.1:5173` successfully loaded Demo, Backend dashboard metrics (3 shipments / 14 containers / 19 TEU / 0 plans), F1 map, F2, F3 EIR live/detail, F5/F6/F7/F12, F13 and System Status. F1 popup content preserved TV2 PENDING provenance while changing markers. EIR upload/review controls remained disabled. F12 remained read-only and evidence-verified. F13 Excel was valid with four expected sheets; A4 PDF exported and contained the selected scenario and research-only disclaimer.
 - Responsive Chrome checks found no document overflow across core routes at 390 and 1440 px and F12 at 320/390/900/1440 px. No console exceptions or application write requests. No database changes, restarts, migrations, seeds, or importers. PR CI initially had compose and OCR pass while backend, frontend, optimizer Python, and planning PostgreSQL were pending; recheck checks against the latest PR head before claiming final CI status.
+=======
+## TV1 F5 RESULT AUDIT — 24/11/2026 (ghi 29/11/2026)
+
+- Nhánh `main` HEAD `d3171ad`; thay đổi chỉ ở `services/optimizer/runs/f5-result-audit-v1-2026-11-24/` (đã `git add`, chưa commit). BASE `f5-base-control-approved-v1-2026-11-24` và dữ liệu TV2 giữ nguyên byte (`protected_inputs.json`, `audit.py --check` PASS).
+- Kết luận: `F5_BASE_RUN_VALIDATED_SYNTHETIC` chỉ cho nghiệm số học (OPTIMAL 152.556.800 VND, R1–R7 hợp lệ, 25 cont = 12×20ft + 13×40ft; sà lan 7×20 + 4×40 = 15 TEU, đường bộ 5×20 + 9×40 = 23 TEU, CO₂e 3.000). Dữ liệu synthetic, `logistics_ready=false`.
+- `report.md` BASE có lỗi: bỏ R7 thực tế là 7 cont 20ft sà lan, 3.360 kgCO₂e, 151.915.200 VND (không phải "8 cont, 3.060"); R7 làm tăng 641.600 VND; ALL_MULTIMODAL 1.890 (không phải 1.620); cửa sổ deadline 11–77 h, xe 8 h (không phải 17–77/2,5–3,5 h). Dùng báo cáo audit thay thế, không sửa BASE.
+- GREEDY hợp lệ và bằng MILP về chi phí (đồng điểm vì F_j = 0, R2 dư); BASE chưa chứng minh giá trị MILP. Cần stress test F_j>0, R2 chặt, quét ε/β, R5/R6, nhiều seed/120 lô.
+- Tái lập: rerun cùng OPTIMAL/plan; file nghiệm chỉ khác `elapsed_s`. Venv audit ở scratchpad dùng OR-Tools 9.15.6755 (BASE ghi SCIP 10.0.0). Chưa chạy bộ test optimizer đầy đủ; `ruff check audit.py` còn 6 lỗi style (E402/E501) chưa sửa.
+- Bước tiếp theo: commit riêng audit, rồi thiết kế fixture stress test (không sửa BASE); chưa commit/push.
+
+## TV1 F5 AUDIT hoàn thiện + STRESS DESIGN v1 — 29/11/2026
+
+- Git: nhánh `test/optimizer-f5-base-audit`, các commit f60e26b (BASE+scratch+scenario_candidates), 4d160fe (audit), 75a5ab9 (memory) đã có; chưa push. Chưa commit: sửa Ruff `audit.py` + `manifest.json` audit, thư mục mới `services/optimizer/runs/f5-stress-design-v1-2026-11-29/`, mục memory này. Worktree `.cache/worktrees/f5-offline` có `AGENTS.md` sửa và `PROJECT_MEMORY.md` untracked không thuộc việc này, không chạm.
+- Regression thực chạy (worktree F5 b192e68, venv scratchpad, OR-Tools 9.15.6755/SCIP 10.0.0): pytest **321 passed, 1 xfailed**, ruff và mypy sạch; `audit.py` sau sửa style chạy lại cùng kết quả, `--check` PASS.
+- Stress design: 45 fixture lõi (S01–S09) + bộ sinh ngẫu nhiên 4 regime; `run_stress.py check` PASS, `core` 45/45 fixture, 475 kiểm tra và 12 bất biến đạt, brute force xác nhận MILP. Multi-seed final (30 seed, n=10–120) CHƯA chạy; chỉ smoke. Kỳ vọng viết trước, không chỉnh fixture để MILP thắng.
+- Bước tiếp: chạy final multi-seed một lần, tổng hợp theo regime, rồi mới quyết F7. Không sửa BASE/TV2/stash.
+
+## TV1 F5 STRESS FINAL MULTI-SEED — 29/11/2026
+
+- Chạy một lượt 480 case (30 seed 20261201–30 × regime A/B/C/D × n=10/30/60/120, limit 60 s) bằng `services/optimizer/runs/f5-stress-design-v1-2026-11-29/run_final.py`; cấu hình/mã/môi trường đóng băng (`final/config.frozen.json`, hash `36448d46…`), freeze lại một lần trước khi chạy case nào. Python 3.11.17, OR-Tools 9.15.6755, SCIP 10.0.0. CLI `run_stress.py random --n --seeds final` chỉ chạy một quy mô và mặc định 3 seed — không dùng cho final.
+- Kết quả: 480/480 OPTIMAL (0 INFEASIBLE/timeout), 0 lỗi kiểm tra chéo độc lập trên 1.418 kế hoạch; MILP vs GREEDY thắng/hòa/thua 339/140/0; chênh trung bình 1,53% nhưng tập trung ở B_capacity (2,4–3,8%) và C_fixed_cost (3,6–4,8%), A/D ≈0,1–0,2%. Runtime 120 lô: trung vị 0,75 s, P95 3,46 s, max 10,02 s. Báo cáo tại `final/report.md`.
+- F7 cũ (validation seed) cho chênh 4–13%, khác bộ sinh nên không so 1:1. Synthetic: không kết luận tiết kiệm thực. Chưa commit/push; chưa sửa MILP/BASE/TV2/stash.
+
+## TV1 F7 FINAL EVALUATION — 29/11/2026
+
+- Mốc `F5_STRESS_FINAL_COMPLETED_SYNTHETIC` do người dùng chốt. F7 final evaluation tại `services/optimizer/runs/f7-final-evaluation-v1-2026-11-29/` (`report.md`, `eval.json`, 6 biểu đồ, `f7_final_eval.py verify|diag|analyze|manifest`); đọc `final/` chỉ đọc, không chạy lại MILP/final seed. Toàn vẹn: manifest 490/490, 480 input khớp hash, tái dựng GREEDY khớp chi phí; test worktree F5 321 passed/1 xfailed.
+- Kết quả: MILP không thua GREEDY lần nào (339 thắng/140 hòa), lợi thế tập trung ở B_capacity (~2,4–3,8%) và C_fixed_cost (~3,6–4,8%, MILP mở nhiều chuyến hơn); A/D ≈0,1–0,2% (R7 ở D không ràng buộc nghiệm tối ưu vì chi phí và CO₂e cùng chiều trong bộ sinh). Không có bằng chứng phụ thuộc giữa các ô theo seed (median Spearman −0,007). Runtime 120 lô: trung vị 0,75 s, max 10,02 s. F7 cũ (validation seed) cho 4–13% do cấu hình khác; không gộp. Không kết luận tiết kiệm thực.
+- Lưu ý: mã F5/F7 chỉ ở worktree `.cache/worktrees/f5-offline` (b192e68, nhánh feature/optimizer-f4), chưa có trên nhánh hiện tại. `notebooks/tv2_research_workflow/` (untracked, không phải việc TV1) không được chạm. Chưa commit/push.
+
+
+## TV2 NOTEBOOK WORKFLOW — 29/11/2026
+
+- Nhánh thực tế `test/optimizer-f5-base-audit`, HEAD `75a5ab9`; bảo toàn các sửa đổi TV1 audit/stress/F7 có sẵn và worktree F5. Chỉ thêm `notebooks/tv2_research_workflow/` và append mục memory này; không chuyển nhánh, commit/push hoặc thao tác stash.
+- Tạo **13 notebook tác vụ**, README có Mermaid và bảng INPUT→PROCESSING→OUTPUT, QA_REPORT, helper đọc snapshot, script tạo/kiểm notebook, môi trường pin và inventory **473 file research**. Notebook tổng hợp cũ giữ nguyên. Tái gọi normalize/build selection, price eligibility, handling rows, time evaluate, derive capacity, cost evaluate/sensitivity, schema/guard, prepare và reconcile_costs gốc; routing kiểm proof, không tái chạy graph.
+- Thực chạy Python **3.11.17** trong `.cache/tv2-notebooks-env`: **13/13 notebook, 96 code cells, 86 assertions PASS**; 3 biểu đồ inline đã xem ảnh; tổng notebook **1.653.037 bytes**. Chạy **40/40 test có sẵn PASS** (14 schedule, 16 capacity, 10 staging/precheck); bốn bài tái lập toàn gói không chạy, selection ghi rõ trong `qa/existing-tests.json`. Không coi đây là hồi quy toàn repo. Ruff kiểm lỗi cơ bản và git diff --check PASS.
+- QA execution xác nhận **1.915 file có sẵn giữ nguyên byte**, gồm các thay đổi TV1 và file worktree có trong inventory. Memory được append sau đó, prefix cũ kiểm riêng bởi `final_review.py`; kết quả ở `qa/final_review.json`. Không sửa nguồn, manifest, expected hash, F4/F5/F7/backend, graph hoặc dữ liệu BASE.
+- Phát hiện checkout mới: recovery `acquisition.json` lệch EOL; LF→CRLF trong bộ nhớ khớp historical SHA. Barge `scenario_candidates.csv` có khoảng trắng đầu header do commit `f60e26b`; Git blob tại commit dataset `6a98e5e` khớp source digest `d0ea89af…dc733f`. Giữ file hiện tại nguyên byte; helper đọc ZIP/Git lịch sử đúng hash và hiện DIFFERENT cho workspace. **Full original-root sources/exporter vẫn BLOCKED**; không override ROOT/REC/guards. Notebook 13 tái tính `prepare(request, tables)` và ledger bằng hàm gốc trên nguồn đúng hash, khớp payload/preparation/ledger đã duyệt.
+- BASE giữ **16 lô / 25 container / 38 TEU**, `research_approved=true` trong wrapper, `data_status=synthetic` trong payload và `logistics_ready=false` trong preparation/decision. Giá xe actual vẫn 32 MISSING; điểm/cổng và quyền xe PENDING/UNVERIFIED; lịch/capacity/giá/risk/emissions fixture không thành dữ liệu vận hành. Không thu web mới, xây graph hoặc chạy MILP.
+- Tiếp theo: review bộ notebook và chỉ chuyển thư mục mới + phần memory này sang nhánh TV2 khi được giao. Tác vụ phục hồi source drift của checkout cần phạm vi riêng; không sửa hash lịch sử để làm xanh CLI.
+
+## TV2-NB-02 REPAIR & VALIDATION — 05/12/2026
+
+- Nguồn 14 notebook được xác nhận trên `test/optimizer-f5-base-audit`, tip `47dbb40`; NB02 mới nhất trong lịch sử tại `62909c6`. Sửa riêng `02_Logistics_Locations.ipynb` tại worktree `.cache/worktrees/tv2-nb02-repair`, nhánh `fix/data-tv2-nb02-validation`; không chuyển nhánh checkout chính.
+- Nguyên nhân pyproj: kernel Python 3.13 toàn cục thiếu thư viện; requirements đã có dependency. Dùng môi trường TV2 Python 3.11.17/pyproj 3.7.2 hiện có, thêm preflight và giải thích INPUT → PROCESSING → OUTPUT; không sửa producer, công thức hoặc notebook khác.
+- Hai fresh kernel chạy đủ 8/8 cell, 13/13 kiểm tra, không traceback; khớp 8 location nền, 12 điểm nghiên cứu và 24 dòng nguồn tọa độ. Bằng chứng riêng trong `notebooks/tv2_research_workflow/qa/nb02-repair-2026-12-04/`; báo cáo `docs/audit/TV2_NB02_REPAIR_VALIDATION_v1.md`.
+- Phạm vi nghiệm thu **NB02_PASS_AUTHENTICATED_INPUT_VIEW**: checkout mới có 9 HTML lệch SHA lịch sử; bản gốc ở checkout chính khớp SHA của collection report. Chỉ dùng bản sao input riêng được xác thực; không ghi đè nguồn hoặc sửa expected hash. Run All trực tiếp trên checkout còn BLOCKED bởi guard provenance, cần tác vụ phục hồi nguồn riêng.
+- Hash trước/sau xác nhận 3.240 file bảo vệ giữ nguyên; NB02 khoảng 158 KiB. Giữ PENDING/logistics_ready=false; thiếu URL/accessed_at vẫn thiếu. Chưa commit/push, không sửa stash hoặc F4/F5; không nghiệm thu NB03/04 hay toàn repo.
+>>>>>>> fix/data-tv2-nb02-validation

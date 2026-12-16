@@ -1,0 +1,1851 @@
+{
+  "frozen_config_sha256": "36448d462793f066d3c7dd557b09cf0ea89b61ffd8a483368a62e95280ad5eaf",
+  "cases_expected": 480,
+  "cases_completed": 480,
+  "complete": true,
+  "overall": {
+    "cases": 480,
+    "milp_status": {
+      "OPTIMAL": 480
+    },
+    "cross_check_failure_cases": 0,
+    "ALL_ROAD": {
+      "valid": 360,
+      "valid_rate": 0.75,
+      "failure_classes": {
+        "FIXED_PLAN_VIOLATES:R7": 120
+      },
+      "milp_win": 350,
+      "tie": 10,
+      "milp_loss": 0,
+      "no_valid_pair": 120,
+      "pairs": 360,
+      "improve_mean_pct": 8.37964426665164,
+      "improve_median_pct": 7.8691320951941135,
+      "improve_p90_pct": 13.940901606269769,
+      "improve_max_pct": 17.241128563118092,
+      "improve_mean_ci95": [
+        7.978943116133437,
+        8.793040269045399
+      ]
+    },
+    "ALL_MULTIMODAL": {
+      "valid": 99,
+      "valid_rate": 0.20625,
+      "failure_classes": {
+        "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 342,
+        "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 39
+      },
+      "milp_win": 99,
+      "tie": 0,
+      "milp_loss": 0,
+      "no_valid_pair": 381,
+      "pairs": 99,
+      "improve_mean_pct": 1.1624106710039739,
+      "improve_median_pct": 0.4327824442297051,
+      "improve_p90_pct": 3.818723706812701,
+      "improve_max_pct": 4.5980816368350945,
+      "improve_mean_ci95": [
+        0.904028411158878,
+        1.4391156516235666
+      ]
+    },
+    "GREEDY": {
+      "valid": 479,
+      "valid_rate": 0.9979166666666667,
+      "failure_classes": {
+        "HEURISTIC_FAILED_WHILE_VALID_PLAN_EXISTS": 1
+      },
+      "milp_win": 339,
+      "tie": 140,
+      "milp_loss": 0,
+      "no_valid_pair": 1,
+      "pairs": 479,
+      "improve_mean_pct": 1.53308937109382,
+      "improve_median_pct": 0.26982920089757617,
+      "improve_p90_pct": 4.469438306024843,
+      "improve_max_pct": 8.29967689822294,
+      "improve_mean_ci95": [
+        1.3601488913755428,
+        1.7101495034517085
+      ]
+    },
+    "milp_runtime_s": {
+      "median": 0.11203324999587494,
+      "p95": 1.0299310200029124,
+      "max": 10.020489000002271
+    },
+    "milp_gap_pct": {
+      "max": 0.009973343971566902
+    }
+  },
+  "by_regime": {
+    "A_loose": {
+      "cases": 120,
+      "milp_status": {
+        "OPTIMAL": 120
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 120,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 120,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 120,
+        "improve_mean_pct": 11.316380159821357,
+        "improve_median_pct": 12.24243377140009,
+        "improve_p90_pct": 15.031711851122628,
+        "improve_max_pct": 17.241128563118092,
+        "improve_mean_ci95": [
+          10.628301659513816,
+          11.962601172002326
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 37,
+        "valid_rate": 0.30833333333333335,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 83
+        },
+        "milp_win": 37,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 83,
+        "pairs": 37,
+        "improve_mean_pct": 0.3865463279205927,
+        "improve_median_pct": 0.32671690554762023,
+        "improve_p90_pct": 0.8079932041051456,
+        "improve_max_pct": 1.5735743546394434,
+        "improve_mean_ci95": [
+          0.2959943053217806,
+          0.4896304693266837
+        ]
+      },
+      "GREEDY": {
+        "valid": 120,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 63,
+        "tie": 57,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 120,
+        "improve_mean_pct": 0.11728765024285696,
+        "improve_median_pct": 0.02823835742730813,
+        "improve_p90_pct": 0.34488602662059564,
+        "improve_max_pct": 1.0424746362197883,
+        "improve_mean_ci95": [
+          0.08536452835224421,
+          0.15322419146510302
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.10262774999864632,
+        "p95": 1.016063955001664,
+        "max": 1.1555561999994097
+      },
+      "milp_gap_pct": {
+        "max": 0.009973343971566902
+      }
+    },
+    "B_capacity": {
+      "cases": 120,
+      "milp_status": {
+        "OPTIMAL": 120
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 120,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 120,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 120,
+        "improve_mean_pct": 6.638835561097697,
+        "improve_median_pct": 6.8621717226205305,
+        "improve_p90_pct": 8.907394955934866,
+        "improve_max_pct": 10.474412475291016,
+        "improve_mean_ci95": [
+          6.316324193641567,
+          6.957240131466429
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 87,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 33
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 120,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "GREEDY": {
+        "valid": 120,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 105,
+        "tie": 15,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 120,
+        "improve_mean_pct": 2.4741534082043666,
+        "improve_median_pct": 2.5806285344844624,
+        "improve_p90_pct": 4.204754581482476,
+        "improve_max_pct": 5.268872840162949,
+        "improve_mean_ci95": [
+          2.2154244486609014,
+          2.7306402558346083
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.13901525000255788,
+        "p95": 1.0666721300010975,
+        "max": 1.9800176999997348
+      },
+      "milp_gap_pct": {
+        "max": 0.008132593809469593
+      }
+    },
+    "C_fixed_cost": {
+      "cases": 120,
+      "milp_status": {
+        "OPTIMAL": 120
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 120,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 110,
+        "tie": 10,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 120,
+        "improve_mean_pct": 7.18371707903587,
+        "improve_median_pct": 8.327109980752882,
+        "improve_p90_pct": 11.832961402559526,
+        "improve_max_pct": 13.64496680149584,
+        "improve_mean_ci95": [
+          6.431609297077227,
+          7.868155391139632
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 27,
+        "valid_rate": 0.225,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 88,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 5
+        },
+        "milp_win": 27,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 93,
+        "pairs": 27,
+        "improve_mean_pct": 3.188194573670726,
+        "improve_median_pct": 3.1892425868206358,
+        "improve_p90_pct": 4.441010082466307,
+        "improve_max_pct": 4.5980816368350945,
+        "improve_mean_ci95": [
+          2.811568634223096,
+          3.5517536724928207
+        ]
+      },
+      "GREEDY": {
+        "valid": 120,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 108,
+        "tie": 12,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 120,
+        "improve_mean_pct": 3.416343779819207,
+        "improve_median_pct": 3.7441655748712073,
+        "improve_p90_pct": 6.258496906386523,
+        "improve_max_pct": 8.29967689822294,
+        "improve_mean_ci95": [
+          3.02528321215601,
+          3.7912341465466324
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.13263794999875245,
+        "p95": 3.455091679996619,
+        "max": 10.020489000002271
+      },
+      "milp_gap_pct": {
+        "max": 0.009940975458210771
+      }
+    },
+    "D_emission": {
+      "cases": 120,
+      "milp_status": {
+        "OPTIMAL": 120
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "FIXED_PLAN_VIOLATES:R7": 120
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 120,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 35,
+        "valid_rate": 0.2916666666666667,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 84,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 1
+        },
+        "milp_win": 35,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 85,
+        "pairs": 35,
+        "improve_mean_pct": 0.4198625373491968,
+        "improve_median_pct": 0.32134125043660494,
+        "improve_p90_pct": 0.8325264426482138,
+        "improve_max_pct": 1.4260670217787068,
+        "improve_mean_ci95": [
+          0.3210474275567471,
+          0.5354006632153421
+        ]
+      },
+      "GREEDY": {
+        "valid": 119,
+        "valid_rate": 0.9916666666666667,
+        "failure_classes": {
+          "HEURISTIC_FAILED_WHILE_VALID_PLAN_EXISTS": 1
+        },
+        "milp_win": 63,
+        "tie": 56,
+        "milp_loss": 0,
+        "no_valid_pair": 1,
+        "pairs": 119,
+        "improve_mean_pct": 0.11273637110897605,
+        "improve_median_pct": 0.01622112639501687,
+        "improve_p90_pct": 0.2879824416332686,
+        "improve_max_pct": 1.1314186248912097,
+        "improve_mean_ci95": [
+          0.08097608052626867,
+          0.14759361387229541
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.12024150000070222,
+        "p95": 0.6723151549998875,
+        "max": 0.9518316000030609
+      },
+      "milp_gap_pct": {
+        "max": 0.00988408662054093
+      }
+    }
+  },
+  "by_size": {
+    "10": {
+      "cases": 120,
+      "milp_status": {
+        "OPTIMAL": 120
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 90,
+        "valid_rate": 0.75,
+        "failure_classes": {
+          "FIXED_PLAN_VIOLATES:R7": 30
+        },
+        "milp_win": 80,
+        "tie": 10,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 90,
+        "improve_mean_pct": 4.003280729834283,
+        "improve_median_pct": 4.177825259909117,
+        "improve_p90_pct": 7.47118395546499,
+        "improve_max_pct": 10.18918918918919,
+        "improve_mean_ci95": [
+          3.4586097798812383,
+          4.591552671521195
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 1,
+        "valid_rate": 0.008333333333333333,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 119
+        },
+        "milp_win": 1,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 119,
+        "pairs": 1,
+        "improve_mean_pct": 1.0288653901114604,
+        "improve_median_pct": 1.0288653901114604,
+        "improve_p90_pct": 1.0288653901114604,
+        "improve_max_pct": 1.0288653901114604,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "GREEDY": {
+        "valid": 120,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 38,
+        "tie": 82,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 120,
+        "improve_mean_pct": 0.34592671372925277,
+        "improve_median_pct": 0.0,
+        "improve_p90_pct": 1.28311292255181,
+        "improve_max_pct": 4.908529699616051,
+        "improve_mean_ci95": [
+          0.21579982614665405,
+          0.491574048901129
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.010189050000917632,
+        "p95": 0.02019184499986295,
+        "max": 0.02708569999958854
+      },
+      "milp_gap_pct": {
+        "max": 0.0
+      }
+    },
+    "30": {
+      "cases": 120,
+      "milp_status": {
+        "OPTIMAL": 120
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 90,
+        "valid_rate": 0.75,
+        "failure_classes": {
+          "FIXED_PLAN_VIOLATES:R7": 30
+        },
+        "milp_win": 90,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 90,
+        "improve_mean_pct": 7.9102697261077966,
+        "improve_median_pct": 7.241970193553314,
+        "improve_p90_pct": 11.817831661501977,
+        "improve_max_pct": 14.116556291390728,
+        "improve_mean_ci95": [
+          7.374633695778212,
+          8.464394227998095
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 8,
+        "valid_rate": 0.06666666666666667,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 107,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 5
+        },
+        "milp_win": 8,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 112,
+        "pairs": 8,
+        "improve_mean_pct": 0.6589145491984645,
+        "improve_median_pct": 0.5562337636683438,
+        "improve_p90_pct": 1.075046280075575,
+        "improve_max_pct": 1.4260670217787068,
+        "improve_mean_ci95": [
+          0.42149178548668653,
+          0.930856771923017
+        ]
+      },
+      "GREEDY": {
+        "valid": 119,
+        "valid_rate": 0.9916666666666667,
+        "failure_classes": {
+          "HEURISTIC_FAILED_WHILE_VALID_PLAN_EXISTS": 1
+        },
+        "milp_win": 82,
+        "tie": 37,
+        "milp_loss": 0,
+        "no_valid_pair": 1,
+        "pairs": 119,
+        "improve_mean_pct": 1.5635698648087657,
+        "improve_median_pct": 1.0145673703019473,
+        "improve_p90_pct": 4.172161157905619,
+        "improve_max_pct": 6.984126984126984,
+        "improve_mean_ci95": [
+          1.2535436223794219,
+          1.8758041662491172
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.04197605000081239,
+        "p95": 0.08586587499921733,
+        "max": 0.1617067999977735
+      },
+      "milp_gap_pct": {
+        "max": 0.009940975458210771
+      }
+    },
+    "60": {
+      "cases": 120,
+      "milp_status": {
+        "OPTIMAL": 120
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 90,
+        "valid_rate": 0.75,
+        "failure_classes": {
+          "FIXED_PLAN_VIOLATES:R7": 30
+        },
+        "milp_win": 90,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 90,
+        "improve_mean_pct": 10.090158086867326,
+        "improve_median_pct": 9.518769854599892,
+        "improve_p90_pct": 13.896102836293593,
+        "improve_max_pct": 16.068376068376068,
+        "improve_mean_ci95": [
+          9.566790433739577,
+          10.64280679877064
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 27,
+        "valid_rate": 0.225,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 80,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 13
+        },
+        "milp_win": 27,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 93,
+        "pairs": 27,
+        "improve_mean_pct": 0.808840207109059,
+        "improve_median_pct": 0.519346580968342,
+        "improve_p90_pct": 1.9159086695810728,
+        "improve_max_pct": 2.888907464682772,
+        "improve_mean_ci95": [
+          0.5414064902588569,
+          1.101335305690803
+        ]
+      },
+      "GREEDY": {
+        "valid": 120,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 100,
+        "tie": 20,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 120,
+        "improve_mean_pct": 2.055127641326091,
+        "improve_median_pct": 0.9022841946134363,
+        "improve_p90_pct": 5.035388792322948,
+        "improve_max_pct": 8.29967689822294,
+        "improve_mean_ci95": [
+          1.670378817603219,
+          2.4493782050181236
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.19792489999963436,
+        "p95": 0.5449187850001179,
+        "max": 1.2505252999981167
+      },
+      "milp_gap_pct": {
+        "max": 0.009973343971566902
+      }
+    },
+    "120": {
+      "cases": 120,
+      "milp_status": {
+        "OPTIMAL": 120
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 90,
+        "valid_rate": 0.75,
+        "failure_classes": {
+          "FIXED_PLAN_VIOLATES:R7": 30
+        },
+        "milp_win": 90,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 90,
+        "improve_mean_pct": 11.514868523797158,
+        "improve_median_pct": 11.623027762514624,
+        "improve_p90_pct": 15.208973943156382,
+        "improve_max_pct": 17.241128563118092,
+        "improve_mean_ci95": [
+          10.910135179719088,
+          12.135253551091452
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 63,
+        "valid_rate": 0.525,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 36,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 21
+        },
+        "milp_win": 63,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 57,
+        "pairs": 63,
+        "improve_mean_pct": 1.3799966516468198,
+        "improve_median_pct": 0.3646406995761156,
+        "improve_p90_pct": 3.9603412703139598,
+        "improve_max_pct": 4.5980816368350945,
+        "improve_mean_ci95": [
+          1.0006707332127078,
+          1.7906310934845928
+        ]
+      },
+      "GREEDY": {
+        "valid": 120,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 119,
+        "tie": 1,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 120,
+        "improve_mean_pct": 2.167987268625462,
+        "improve_median_pct": 1.5402081876575486,
+        "improve_p90_pct": 4.9917513525568475,
+        "improve_max_pct": 7.503281948888068,
+        "improve_mean_ci95": [
+          1.7918724749429045,
+          2.5616479405604733
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.7541273500028183,
+        "p95": 3.455091679996619,
+        "max": 10.020489000002271
+      },
+      "milp_gap_pct": {
+        "max": 0.009932190228530667
+      }
+    }
+  },
+  "by_cell": {
+    "A_loose|10": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 5.89344435559545,
+        "improve_median_pct": 5.288724538741271,
+        "improve_p90_pct": 9.670615421330494,
+        "improve_max_pct": 10.18918918918919,
+        "improve_mean_ci95": [
+          5.045290827616226,
+          6.79499649818238
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 30
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 0,
+        "tie": 30,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 0.0,
+        "improve_median_pct": 0.0,
+        "improve_p90_pct": 0.0,
+        "improve_max_pct": 0.0,
+        "improve_mean_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.010376350001024548,
+        "p95": 0.016562969999722555,
+        "max": 0.0203066999965813
+      },
+      "milp_gap_pct": {
+        "max": 0.0
+      }
+    },
+    "A_loose|30": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 11.141140400367345,
+        "improve_median_pct": 11.158698904466739,
+        "improve_p90_pct": 12.783889149551106,
+        "improve_max_pct": 14.116556291390728,
+        "improve_mean_ci95": [
+          10.554286739129786,
+          11.69873904626834
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 4,
+        "valid_rate": 0.13333333333333333,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 26
+        },
+        "milp_win": 4,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 26,
+        "pairs": 4,
+        "improve_mean_pct": 0.5807833656730844,
+        "improve_median_pct": 0.5562337636683438,
+        "improve_p90_pct": 0.7860820986245911,
+        "improve_max_pct": 0.8553766532489937,
+        "improve_mean_ci95": [
+          0.42168100247117946,
+          0.763550670645671
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 13,
+        "tie": 17,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 0.11518999378759756,
+        "improve_median_pct": 0.0,
+        "improve_p90_pct": 0.34623589431314944,
+        "improve_max_pct": 1.0424746362197883,
+        "improve_mean_ci95": [
+          0.049430279720332065,
+          0.19907895439355988
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.03784325000378885,
+        "p95": 0.06865878499957029,
+        "max": 0.09412850000080653
+      },
+      "milp_gap_pct": {
+        "max": 0.0
+      }
+    },
+    "A_loose|60": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 13.24800673547116,
+        "improve_median_pct": 13.38343386470103,
+        "improve_p90_pct": 14.900490302423423,
+        "improve_max_pct": 16.068376068376068,
+        "improve_mean_ci95": [
+          12.77204015590478,
+          13.734597351273015
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 12,
+        "valid_rate": 0.4,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 18
+        },
+        "milp_win": 12,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 18,
+        "pairs": 12,
+        "improve_mean_pct": 0.5596044609301848,
+        "improve_median_pct": 0.45228885982577594,
+        "improve_p90_pct": 0.8358314357591669,
+        "improve_max_pct": 1.5735743546394434,
+        "improve_mean_ci95": [
+          0.37973757988098844,
+          0.7809833137823473
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 21,
+        "tie": 9,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 0.20100141977311256,
+        "improve_median_pct": 0.07858056334083205,
+        "improve_p90_pct": 0.6138916786811148,
+        "improve_max_pct": 0.8337535114888713,
+        "improve_mean_ci95": [
+          0.11730090633830209,
+          0.2916698018281494
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.12931730000127573,
+        "p95": 0.20185704999930745,
+        "max": 0.31215810000139754
+      },
+      "milp_gap_pct": {
+        "max": 0.009973343971566902
+      }
+    },
+    "A_loose|120": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 14.982929147851472,
+        "improve_median_pct": 14.92106338634044,
+        "improve_p90_pct": 16.0970648129887,
+        "improve_max_pct": 17.241128563118092,
+        "improve_mean_ci95": [
+          14.6887144512156,
+          15.297297508285173
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 21,
+        "valid_rate": 0.7,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 9
+        },
+        "milp_win": 21,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 9,
+        "pairs": 21,
+        "improve_mean_pct": 0.2506584352003512,
+        "improve_median_pct": 0.2143135472139239,
+        "improve_p90_pct": 0.4327824442297051,
+        "improve_max_pct": 0.796268618254909,
+        "improve_mean_ci95": [
+          0.18238478548403933,
+          0.3279780243776485
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 29,
+        "tie": 1,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 0.1529591874107177,
+        "improve_median_pct": 0.11587967234191779,
+        "improve_p90_pct": 0.2450719129773558,
+        "improve_max_pct": 0.7067137809187279,
+        "improve_mean_ci95": [
+          0.11050340698033143,
+          0.20480928166428963
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.7992413500032853,
+        "p95": 1.115571294999245,
+        "max": 1.1555561999994097
+      },
+      "milp_gap_pct": {
+        "max": 0.009932190228530667
+      }
+    },
+    "B_capacity|10": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 4.526408294449747,
+        "improve_median_pct": 4.4424492150138075,
+        "improve_p90_pct": 6.725143623007242,
+        "improve_max_pct": 9.294871794871796,
+        "improve_mean_ci95": [
+          3.9001485929188022,
+          5.1592427976573685
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 30
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 15,
+        "tie": 15,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 0.6544325244637006,
+        "improve_median_pct": 0.023030861354214647,
+        "improve_p90_pct": 1.8968973340360626,
+        "improve_max_pct": 4.908529699616051,
+        "improve_mean_ci95": [
+          0.3289098455882509,
+          1.0585732140544537
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.012026000003970694,
+        "p95": 0.0222783699970023,
+        "max": 0.02708569999958854
+      },
+      "milp_gap_pct": {
+        "max": 0.0
+      }
+    },
+    "B_capacity|30": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 6.461922656666823,
+        "improve_median_pct": 6.300701026350394,
+        "improve_p90_pct": 7.481133658878076,
+        "improve_max_pct": 9.016793066088841,
+        "improve_mean_ci95": [
+          6.171158699624912,
+          6.77126378927369
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 27,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 3
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 2.3997202405264013,
+        "improve_median_pct": 2.2602794896685667,
+        "improve_p90_pct": 3.44977860356433,
+        "improve_max_pct": 4.254849392840246,
+        "improve_mean_ci95": [
+          2.1288959351894703,
+          2.6826988742646396
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.04474245000164956,
+        "p95": 0.09386324999941278,
+        "max": 0.1617067999977735
+      },
+      "milp_gap_pct": {
+        "max": 0.0030175925646519206
+      }
+    },
+    "B_capacity|60": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 7.548796382639154,
+        "improve_median_pct": 7.228628754961772,
+        "improve_p90_pct": 8.907394955934866,
+        "improve_max_pct": 9.938641941641668,
+        "improve_mean_ci95": [
+          7.188745906731102,
+          7.923798184647467
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 20,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 10
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 3.09317863958383,
+        "improve_median_pct": 3.020855234056627,
+        "improve_p90_pct": 4.012482857149647,
+        "improve_max_pct": 4.681155610083837,
+        "improve_mean_ci95": [
+          2.7825384086373037,
+          3.3915819151659967
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.18730750000031549,
+        "p95": 0.4174269600025578,
+        "max": 0.5426850000003469
+      },
+      "milp_gap_pct": {
+        "max": 0.0017756312369047195
+      }
+    },
+    "B_capacity|120": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 8.01821491063506,
+        "improve_median_pct": 7.476024939333451,
+        "improve_p90_pct": 9.950504288349185,
+        "improve_max_pct": 10.474412475291016,
+        "improve_mean_ci95": [
+          7.642181631694933,
+          8.437064133404379
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 10,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 20
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 3.7492822282435356,
+        "improve_median_pct": 3.59637288589504,
+        "improve_p90_pct": 4.6768127608285335,
+        "improve_max_pct": 5.268872840162949,
+        "improve_mean_ci95": [
+          3.5071729327516357,
+          3.996533536150326
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.8834736999997403,
+        "p95": 1.389483839999593,
+        "max": 1.9800176999997348
+      },
+      "milp_gap_pct": {
+        "max": 0.008132593809469593
+      }
+    },
+    "C_fixed_cost|10": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 20,
+        "tie": 10,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 1.5899895394576533,
+        "improve_median_pct": 0.4726204186366024,
+        "improve_p90_pct": 4.566442757009346,
+        "improve_max_pct": 7.366255144032922,
+        "improve_mean_ci95": [
+          0.8658648624610416,
+          2.3952502103501936
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 1,
+        "valid_rate": 0.03333333333333333,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 29
+        },
+        "milp_win": 1,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 29,
+        "pairs": 1,
+        "improve_mean_pct": 1.0288653901114604,
+        "improve_median_pct": 1.0288653901114604,
+        "improve_p90_pct": 1.0288653901114604,
+        "improve_max_pct": 1.0288653901114604,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 18,
+        "tie": 12,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 0.6796370289542483,
+        "improve_median_pct": 0.32855511616449384,
+        "improve_p90_pct": 1.976097213426113,
+        "improve_max_pct": 3.716404077849861,
+        "improve_mean_ci95": [
+          0.36957590601934975,
+          1.0459337854050053
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.009210199998051394,
+        "p95": 0.018920580001940825,
+        "max": 0.020329300001321826
+      },
+      "milp_gap_pct": {
+        "max": 0.0
+      }
+    },
+    "C_fixed_cost|30": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 6.127746121289221,
+        "improve_median_pct": 6.022185730619933,
+        "improve_p90_pct": 7.913561375515068,
+        "improve_max_pct": 10.003154574132493,
+        "improve_mean_ci95": [
+          5.592599888786028,
+          6.689968527061113
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 29,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 1
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 3.5847035109111984,
+        "improve_median_pct": 3.5429973655110603,
+        "improve_p90_pct": 5.8660784016819445,
+        "improve_max_pct": 6.984126984126984,
+        "improve_mean_ci95": [
+          2.9653264259001575,
+          4.208219685745173
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.047246300000551855,
+        "p95": 0.08161270000018701,
+        "max": 0.10473279999860097
+      },
+      "milp_gap_pct": {
+        "max": 0.009940975458210771
+      }
+    },
+    "C_fixed_cost|60": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 9.473671142491668,
+        "improve_median_pct": 9.35953566863698,
+        "improve_p90_pct": 10.54542040023469,
+        "improve_max_pct": 11.609347442680775,
+        "improve_mean_ci95": [
+          9.137590093985219,
+          9.806920118951053
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 5,
+        "valid_rate": 0.16666666666666666,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 22,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 3
+        },
+        "milp_win": 5,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 25,
+        "pairs": 5,
+        "improve_mean_pct": 2.165973858824125,
+        "improve_median_pct": 2.0054694621695535,
+        "improve_p90_pct": 2.629358815039043,
+        "improve_max_pct": 2.888907464682772,
+        "improve_mean_ci95": [
+          1.8792765031118506,
+          2.549202657358906
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 4.815585703202368,
+        "improve_median_pct": 4.964417723771504,
+        "improve_p90_pct": 6.5519940738835505,
+        "improve_max_pct": 8.29967689822294,
+        "improve_mean_ci95": [
+          4.318675826885763,
+          5.324657962860163
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.2326549999997951,
+        "p95": 0.9666989400047895,
+        "max": 1.2505252999981167
+      },
+      "milp_gap_pct": {
+        "max": 0.009754490051748502
+      }
+    },
+    "C_fixed_cost|120": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 11.543461512904939,
+        "improve_median_pct": 11.623027762514624,
+        "improve_p90_pct": 12.752739945980665,
+        "improve_max_pct": 13.64496680149584,
+        "improve_mean_ci95": [
+          11.196065773276041,
+          11.886558142318377
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 21,
+        "valid_rate": 0.7,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 8,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 1
+        },
+        "milp_win": 21,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 9,
+        "pairs": 21,
+        "improve_mean_pct": 3.5344056573751197,
+        "improve_median_pct": 3.814000823862948,
+        "improve_p90_pct": 4.448809428365269,
+        "improve_max_pct": 4.5980816368350945,
+        "improve_mean_ci95": [
+          3.1939215089140984,
+          3.8720348847186323
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 4.585448876209013,
+        "improve_median_pct": 4.183569698475707,
+        "improve_p90_pct": 6.303884579586201,
+        "improve_max_pct": 7.503281948888068,
+        "improve_mean_ci95": [
+          4.141059056750018,
+          5.044038533660157
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.7971050000014657,
+        "p95": 9.733028199996623,
+        "max": 10.020489000002271
+      },
+      "milp_gap_pct": {
+        "max": 0.009380303069064613
+      }
+    },
+    "D_emission|10": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "FIXED_PLAN_VIOLATES:R7": 30
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 30
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 5,
+        "tie": 25,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 0.049637301499062376,
+        "improve_median_pct": 0.0,
+        "improve_p90_pct": 0.02053733881303736,
+        "improve_max_pct": 1.1314186248912097,
+        "improve_mean_ci95": [
+          0.0008509914049868097,
+          0.1302252025403762
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.008600850000220817,
+        "p95": 0.015948399995613725,
+        "max": 0.016237999996519648
+      },
+      "milp_gap_pct": {
+        "max": 0.0
+      }
+    },
+    "D_emission|30": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "FIXED_PLAN_VIOLATES:R7": 30
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 4,
+        "valid_rate": 0.13333333333333333,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 25,
+          "NO_PLAN_FOUND_INFEASIBILITY_NOT_PROVEN": 1
+        },
+        "milp_win": 4,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 26,
+        "pairs": 4,
+        "improve_mean_pct": 0.7370457327238447,
+        "improve_median_pct": 0.6229750348911332,
+        "improve_p90_pct": 1.2756295610487933,
+        "improve_max_pct": 1.4260670217787068,
+        "improve_mean_ci95": [
+          0.29875354488550515,
+          1.1753379205621841
+        ]
+      },
+      "GREEDY": {
+        "valid": 29,
+        "valid_rate": 0.9666666666666667,
+        "failure_classes": {
+          "HEURISTIC_FAILED_WHILE_VALID_PLAN_EXISTS": 1
+        },
+        "milp_win": 9,
+        "tie": 20,
+        "milp_loss": 0,
+        "no_valid_pair": 1,
+        "pairs": 29,
+        "improve_mean_pct": 0.10608281225818014,
+        "improve_median_pct": 0.0,
+        "improve_p90_pct": 0.2931578335579709,
+        "improve_max_pct": 0.8096653804794737,
+        "improve_mean_ci95": [
+          0.03724346131251418,
+          0.18963999254779407
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.03992275000200607,
+        "p95": 0.06877450500141993,
+        "max": 0.09663469999941299
+      },
+      "milp_gap_pct": {
+        "max": 0.0
+      }
+    },
+    "D_emission|60": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "FIXED_PLAN_VIOLATES:R7": 30
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 10,
+        "valid_rate": 0.3333333333333333,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 20
+        },
+        "milp_win": 10,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 20,
+        "pairs": 10,
+        "improve_mean_pct": 0.4293562766661748,
+        "improve_median_pct": 0.18605111766720792,
+        "improve_p90_pct": 0.8854303639195737,
+        "improve_max_pct": 1.290253212192893,
+        "improve_mean_ci95": [
+          0.21400264157247378,
+          0.685718388032535
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 19,
+        "tie": 11,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 0.11074480274505358,
+        "improve_median_pct": 0.07479164929846738,
+        "improve_p90_pct": 0.27487661812088143,
+        "improve_max_pct": 0.45926177921415207,
+        "improve_mean_ci95": [
+          0.06804234418565866,
+          0.16026563493362636
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.22096084999793675,
+        "p95": 0.4532050749952759,
+        "max": 0.6184689000001526
+      },
+      "milp_gap_pct": {
+        "max": 0.009811266902137072
+      }
+    },
+    "D_emission|120": {
+      "cases": 30,
+      "milp_status": {
+        "OPTIMAL": 30
+      },
+      "cross_check_failure_cases": 0,
+      "ALL_ROAD": {
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failure_classes": {
+          "FIXED_PLAN_VIOLATES:R7": 30
+        },
+        "milp_win": 0,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 30,
+        "pairs": 0,
+        "improve_mean_pct": null,
+        "improve_median_pct": null,
+        "improve_p90_pct": null,
+        "improve_max_pct": null,
+        "improve_mean_ci95": [
+          null,
+          null
+        ]
+      },
+      "ALL_MULTIMODAL": {
+        "valid": 21,
+        "valid_rate": 0.7,
+        "failure_classes": {
+          "PROVEN_IMPOSSIBLE_NO_ELIGIBLE_TRIP": 9
+        },
+        "milp_win": 21,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 9,
+        "pairs": 21,
+        "improve_mean_pct": 0.35492586236498863,
+        "improve_median_pct": 0.3279194825957416,
+        "improve_p90_pct": 0.6015621628619514,
+        "improve_max_pct": 0.8206410354533935,
+        "improve_mean_ci95": [
+          0.27973920797641894,
+          0.4375331653744351
+        ]
+      },
+      "GREEDY": {
+        "valid": 30,
+        "valid_rate": 1.0,
+        "failure_classes": {},
+        "milp_win": 30,
+        "tie": 0,
+        "milp_loss": 0,
+        "no_valid_pair": 0,
+        "pairs": 30,
+        "improve_mean_pct": 0.18425878263858164,
+        "improve_median_pct": 0.15692351739400612,
+        "improve_p90_pct": 0.3505755876113617,
+        "improve_max_pct": 0.508504623193409,
+        "improve_mean_ci95": [
+          0.1397668192237569,
+          0.23258116804079892
+        ]
+      },
+      "milp_runtime_s": {
+        "median": 0.595619550000265,
+        "p95": 0.7824074750060389,
+        "max": 0.9518316000030609
+      },
+      "milp_gap_pct": {
+        "max": 0.00988408662054093
+      }
+    }
+  },
+  "f7_old_validation_comparison": {
+    "10": {
+      "milp_mean_cost_vnd": 100635000.0,
+      "greedy_mean_cost_vnd": 104970000.0,
+      "gap_of_means_pct": 4.129751357530723
+    },
+    "30": {
+      "milp_mean_cost_vnd": 285235000.0,
+      "greedy_mean_cost_vnd": 322015000.0,
+      "gap_of_means_pct": 11.4218281757061
+    },
+    "60": {
+      "milp_mean_cost_vnd": 509330000.0,
+      "greedy_mean_cost_vnd": 583970000.0,
+      "gap_of_means_pct": 12.781478500607907
+    },
+    "120": {
+      "milp_mean_cost_vnd": 939190000.0,
+      "greedy_mean_cost_vnd": 1081150000.0,
+      "gap_of_means_pct": 13.13046293298802
+    }
+  }
+}

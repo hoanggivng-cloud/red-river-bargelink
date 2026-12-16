@@ -13,7 +13,22 @@ Kế hoạch cân đối chi phí cửa-đến-cửa, nguy cơ không kịp cut-
 
 Chỉ xét container khô 20/40 ft, chiều xuất khẩu và kịch bản mùa khô/mùa lũ. Không gồm GPS/IoT trực tiếp, hàng lạnh/rời, đường sắt, ePort hoặc tự huấn luyện OCR. F1–F7 là P0; F8–F13 là P1 sau P0; F14 tùy chọn, F15 ngoài phạm vi. Đặc tả đầy đủ ở [BA](docs/ba/BA-TV4.md).
 
+<<<<<<< HEAD
 ## Hiện trạng đã nghiệm thu cho demo nghiên cứu
+=======
+**Đối chiếu nguồn ngày 04/12/2026** (chi tiết, trích dẫn và bản gốc: [notebook 14](notebooks/tv2_research_workflow/14_Source_and_Coordinate_Ledger.ipynb)). Các nguồn mới còn là *ứng viên*, chưa vào `data/source_registry.csv`:
+
+| Số liệu đề bài | Kết quả đối chiếu | Cách dùng |
+|---|---|---|
+| ~98% container đi xe tải | Báo Nhân Dân (NDO) 28/09/2026 nêu "98%" container đi đường bộ | Khớp, nhưng là bài báo (thứ cấp) |
+| Cước sà lan rẻ hơn 25–35% | Chưa có nguồn chính thức. Bộ Xây dựng (~09/2025) nêu chi phí thủy có thể giảm **10–15%** cùng cự ly (chưa tải trực tiếp được, cần đọc thủ công) | **Không dùng 25–35% làm căn cứ**; chạy kịch bản cả hai mức |
+| Cửa-đến-cửa tiết kiệm 15–18% | Chưa tìm được nguồn | Chưa kiểm chứng; không trình bày như kết quả |
+| Chờ 12–20 giờ (số liệu 2023) | Chưa kiểm chứng. HHIT tự báo cáo turnaround xe tải 16 phút (ADB, 01/2026), khác định nghĩa | Phải định nghĩa "thời gian chờ" trước khi dùng; ghi năm 2023 |
+
+Nguồn mới đáng chú ý: hành lang Hải Phòng–Bắc Ninh khoảng 20 chuyến/tuần, tàu sông dưới 120 TEU (NDO 09/2026); phí hạ tầng cảng Hải Phòng đang có **dự thảo** nghị quyết mới (dự kiến hiệu lực 01/01/2027, chưa ban hành, chưa nêu mức phí). Cước xe đúng từng cặp điểm vẫn **chưa có** nguồn chính thức.
+
+## Hệ thống làm gì
+>>>>>>> fix/data-tv2-nb02-validation
 
 Mã được nghiệm thu: `8aff8e7ae980ca1f0dede62c44ed6d74b21b7d03` (12/12/2026). Đây là trạng thái demo nghiên cứu đã kiểm tra HTTP và Chrome; không phải xác nhận production-ready. Phạm vi và cách dựng môi trường có trong [handover và runbook](docs/research-demo-handover.md).
 
@@ -67,4 +82,77 @@ Xem [mục lục dữ liệu hiện hành](docs/data/README.md) và [quy tắc d
 
 TV1 phụ trách optimizer/kiến trúc; TV2 dữ liệu; TV3 OCR; TV4 BA/UAT; TV5 Backend/DB; TV6 Frontend. Một người đảm nhận TV1 và TV2. Làm trên nhánh riêng, PR có reviewer và CI; không push thẳng main.
 
+<<<<<<< HEAD
 Repo private, phục vụ học tập; chưa cấp phép sử dụng lại.
+=======
+```powershell
+Copy-Item .env.example .env
+docker compose up -d db
+Push-Location apps/backend
+Copy-Item .env.example .env
+npm ci
+npm run prisma:migrate -- --name enable_postgis
+Pop-Location
+docker compose up --build -d
+Invoke-RestMethod http://localhost:3000/api/v1/health
+```
+
+Kết quả kiểm chứng: `{"status":"ok","db":"up","optimizer":"up","ocr":"up"}`; xem [bảng kiểm tra và giới hạn](docs/verification.md).
+TODO kiểm chứng trên macOS/Linux: thay `Copy-Item` bằng `cp`, `Push-Location`/`Pop-Location` bằng `cd apps/backend`/`cd ../..`, `Invoke-RestMethod` bằng `curl`. Giá trị `change_me` chỉ dùng phát triển cục bộ; không commit `.env`. Các lệnh chạy từng phần và venv có trong [CONTRIBUTING](CONTRIBUTING.md).
+
+## URL và port khi chạy
+
+| Thành phần | URL / port host | Ghi chú |
+|---|---|---|
+| Frontend | http://localhost:5173 | Compose nginx; local Vite cùng port |
+| Health API | http://localhost:3000/api/v1/health | HTTP 200 kể cả `degraded` |
+| Swagger | http://localhost:3000/api/docs | OpenAPI |
+| PostgreSQL | localhost:5433 | Container 5432 |
+| Optimizer / OCR | Không publish | Container 8000; local dev 8001 / 8002 |
+
+`status=ok` khi cả ba dependency up, còn lại `degraded`; `db`, `optimizer`, `ocr` là `up|down`. Vite nhận API URL lúc build. Port trên là mặc định, chỉnh bằng env.
+
+## Đóng góp
+
+Branch riêng → PR → ít nhất một reviewer khác tác giả → CI xanh → squash merge. Không push trực tiếp main sau bootstrap. Xem [CONTRIBUTING](CONTRIBUTING.md).
+
+## Lộ trình
+
+| Tuần | Gate | Trạng thái |
+|---|---|---|
+| W1 | Data feasibility | Đang dựng nền tảng; feasibility chờ TV2 xác nhận |
+| W2 | Foundation | TODO |
+| W3 | Core validity | TODO |
+| W4 | End-to-end MVP | TODO |
+| W5 | Core freeze, engine v1.0 tag | TODO |
+| W6 | Experiments: 30 tuần kịch bản | TODO |
+| W7 | Quality | TODO |
+| W8 | Handover | TODO |
+
+## Nhóm
+
+| TV | Vai trò | Sở hữu |
+|---|---|---|
+| TV1 | Trưởng nhóm, Repo Owner, Technical Lead | Kiến trúc, repo, CI, `services/optimizer` |
+| TV2 | Data & Logistics Research | `data/` |
+| TV3 | OCR / Document AI | `services/ocr` |
+| TV4 | BA / Project Coordinator / QA-UAT | `docs/requirements`, `docs/uat`, backlog |
+| TV5 | NestJS Backend / Prisma-PostGIS / DevOps | `apps/backend`, `docker-compose.yml` |
+| TV6 | Frontend / UI-UX | `apps/frontend` |
+
+## Dữ liệu và giới hạn
+
+Mỗi tham số có nguồn, ngày lấy/ngày hiệu lực, đơn vị, nhãn `real|estimated|synthetic`. EIR mô phỏng phải ghi `synthetic`; không commit dữ liệu cá nhân/biển số xe. TEU, VND, giờ, km, kgCO₂e; lưu thời gian UTC, hiển thị Asia/Ho_Chi_Minh.
+Kết quả chỉ có giá trị trong bộ giả định công bố. CO₂e dự kiến ước tính theo GLEC v3.0 / ISO 14083 (phiên bản của file GLEC v3 đã tìm thấy cần đối chiếu với v3.0; hệ số mặc định là của châu Âu), không phải số đo và chưa được triển khai. Không cam kết trước mức tiết kiệm. Xem [quy tắc dữ liệu](data/README.md).
+
+## Tài liệu
+
+- [Kiến trúc](docs/architecture.md), [Database Design v1](docs/database/database-design.md), [ADR 0001](docs/adr/0001-nestjs-backend.md)
+- [Optimizer contract](docs/api/optimizer-contract.md), [OCR contract](docs/api/ocr-contract.md)
+- [MILP draft](docs/model/milp-spec.md), [tiêu chí nghiệm thu](docs/uat/README.md)
+- [Labels](docs/labels.md), [kiểm tra thực tế](docs/verification.md)
+
+## Giấy phép
+
+Private – phục vụ mục đích học tập, chưa cấp phép sử dụng lại.
+>>>>>>> fix/data-tv2-nb02-validation

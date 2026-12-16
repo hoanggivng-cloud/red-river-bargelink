@@ -1,0 +1,48 @@
+{
+  "status": "F5_BASE_RUN_VALIDATED_SYNTHETIC",
+  "review_date_local": "2026-12-01",
+  "base_manifest_hashes_pass": 9,
+  "audit_manifest_hashes_pass": 10,
+  "base_cost_vnd": 152556800,
+  "base_cash_vnd": 151686800,
+  "base_risk_vnd": 870000,
+  "base_co2_kgco2e": 3000,
+  "counts": {
+    "MULTIMODAL_20": 7,
+    "MULTIMODAL_40": 4,
+    "ROAD_20": 5,
+    "ROAD_40": 9
+  },
+  "base_gross_kg_by_trip": {
+    "SYN_J1": 90000,
+    "SYN_J2": 140000
+  },
+  "greedy_cost_vnd": 152556800,
+  "greedy_cash_vnd": 151686800,
+  "greedy_risk_vnd": 870000,
+  "greedy_co2_kgco2e": 3000,
+  "greedy_assignment_reproduced": true,
+  "control_cost_vnd": 151915200,
+  "control_co2_kgco2e": 3360,
+  "control_counts": {
+    "MULTIMODAL_20": 7,
+    "MULTIMODAL_40": 0,
+    "ROAD_20": 5,
+    "ROAD_40": 13
+  },
+  "r7_cost_increment_vnd": 641600,
+  "control_r7_violations_under_base": [
+    "R7"
+  ],
+  "correction_3060": "3780-12*60=3060 assumes all12 twenty-foot containers use barge; five of those containers are ineligible. Actual no-R7 is3780-7*60=3360. Eight would give3300, not3060.",
+  "original_independent_gross_kg": 232600,
+  "approved_selected_gross_kg": 230000,
+  "road_elapsed_h": [
+    8
+  ],
+  "window_h_min": 11.0,
+  "window_h_max": 77.0,
+  "base_preserved": true,
+  "solver_executed_in_this_review": false,
+  "logistics_ready": false
+}

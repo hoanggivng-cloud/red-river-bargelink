@@ -1,0 +1,17 @@
+{
+  "note": "SHA256 of f7-final-evaluation artifacts (excluding this file).",
+  "sha256": {
+    "charts/01_valid_rate.png": "b32242968957762dd35681bd0b26716f17d301d0e8fb259ce3aaa6a12af71107",
+    "charts/02_win_tie_loss.png": "5dd2751d201994032dc5edbfd1cb5ebb6f43331f01bd2bfdc0904436d1cf43b7",
+    "charts/03_improvement_distribution.png": "6686113173c96c68dd539c8280fb31aee56d28f7295d343be223f798458ddeaa",
+    "charts/04_runtime_scaling.png": "7f64aff5dfcd51a4eb35adef20a2902061d528778a80b715425d69210511a9ad",
+    "charts/05_mechanism.png": "df71ae55870d12987ccc23e4dbd4bfad4b93de608e05060a262e43266f603286",
+    "charts/06_stability_split_half.png": "383ce77d820eae599931ebbdc8d3ea066749dfb4b7cfe82d4259dd00da177366",
+    "diagnostics.jsonl": "d92c3c3e39ba7bd916d454d3f0275b9c66a84dcccca5c2d71c098181d370b222",
+    "eval.json": "972849608c88a440535edf9639adf341c36c5d77eded3ee15f5f977d3189ae00",
+    "f7_final_eval.py": "b67b7fd744d62f2a9967198dce863dd78b3b52043e23a0ec06cfd644bf2d368e",
+    "integrity.json": "6fa77bca69ca35493ff6a8c442366ae9ed65ddc077e6a35e93dc61b4dc7748fd",
+    "report.md": "d392fa8f940dffc685c87d3acb56e500547d7f550699a82a2478280363cd173a",
+    "table_greedy_by_cell.csv": "87d27fadcf72d69510f14750752ca033e6e8c27f8a41f82768effae81bf84570"
+  }
+}

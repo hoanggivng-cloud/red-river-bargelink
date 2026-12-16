@@ -1,0 +1,16 @@
+{
+  "status": "F5_BASE_RUN_VALIDATED_SYNTHETIC",
+  "review_date_local": "2026-12-01",
+  "tests_passed": 5,
+  "solver_executed": false,
+  "sha256": {
+    "services/optimizer/runs/f5-result-audit-review-v1-2026-12-01/.gitattributes": "8c2e9e6cc53f60e1064c9a1d60450ab9bdb16293192a5bdda7155c6a338789a4",
+    "services/optimizer/runs/f5-result-audit-review-v1-2026-12-01/report.md": "3878548d7cd25bb8407b9145199237938bbf7085aae48506212ba855876ec248",
+    "services/optimizer/runs/f5-result-audit-review-v1-2026-12-01/review.json": "85fb0d57598d5769e11e1755b23f4dc212ca5f07ae89ab1ce4c7f4ce359d7dd8",
+    "services/optimizer/runs/f5-result-audit-review-v1-2026-12-01/review.py": "2967b0ffff4992e9a5a3ecf0ba26538d248a5e6a1282fac6e3f8a22c495170a8",
+    "services/optimizer/runs/f5-result-audit-review-v1-2026-12-01/source_registry.csv": "d406ac8d09682c99ca2c824fd6a3d3c646e5ea8ca9aab37068f93a1d9f38aead",
+    "services/optimizer/runs/f5-result-audit-review-v1-2026-12-01/tests/test_review.py": "a041dc7d4f80effd5ea65f61ad8527cc599a0afa1c8af7471b2571613b80dfe1",
+    "services/optimizer/runs/f5-result-audit-review-v1-2026-12-01/tests.log": "c52bab8c563d118aa3e6f487285b314153f2ad85cb29173a74d0d7719b004fdf",
+    "services/optimizer/runs/f5-result-audit-v1-2026-11-24/manifest.json": "14951a08eadd2b5e3f939564c5e669edf8c18032b18c9efb2a58cbf49cab1b64"
+  }
+}

@@ -1,0 +1,5582 @@
+{
+  "cases": [
+    {
+      "id": "S01_fixed_cost_4m",
+      "family": "fixed_cost",
+      "param": null,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.04940780000470113,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.0475667999999132,
+        "best_bound_scaled": 410400000000.0,
+        "cost_vnd": "41040000",
+        "independent_violations": [],
+        "f5_claimed_cost": "41040000",
+        "kgco2e": 480,
+        "opened": [
+          "J1"
+        ],
+        "road": [],
+        "trip_of": {
+          "L1": "J1",
+          "L2": "J1",
+          "L3": "J1",
+          "L4": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00029319999885046855,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "46400000",
+          "independent_violations": [],
+          "f5_claimed_cost": "46400000",
+          "kgco2e": 960
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0006468999999924563,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "41040000",
+          "independent_violations": [],
+          "f5_claimed_cost": "41040000",
+          "kgco2e": 480
+        },
+        "GREEDY": {
+          "runtime_s": 0.00041760000021895394,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "46400000",
+          "independent_violations": [],
+          "f5_claimed_cost": "46400000",
+          "kgco2e": 960
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "41040000",
+        "space": "81",
+        "feasible_plans": "81",
+        "optimal_plan_count": "2"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 41040000 want 41040000"
+        },
+        {
+          "name": "opened_trips",
+          "pass": true,
+          "detail": "['J1']"
+        },
+        {
+          "name": "greedy_cost",
+          "pass": true,
+          "detail": "got 46400000 want 46400000"
+        },
+        {
+          "name": "greedy_vs_milp",
+          "pass": true,
+          "detail": "greedy 46400000 milp 41040000"
+        },
+        {
+          "name": "all_road_cost",
+          "pass": true,
+          "detail": "46400000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 41040000 milp 41040000"
+        }
+      ]
+    },
+    {
+      "id": "S02_fixed_cost_1m",
+      "family": "fixed_cost",
+      "param": null,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.008314800004882272,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.007924000005004928,
+        "best_bound_scaled": 380400000000.0,
+        "cost_vnd": "38040000",
+        "independent_violations": [],
+        "f5_claimed_cost": "38040000",
+        "kgco2e": 480,
+        "opened": [
+          "J1"
+        ],
+        "road": [],
+        "trip_of": {
+          "L1": "J1",
+          "L2": "J1",
+          "L3": "J1",
+          "L4": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0002668000015546568,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "46400000",
+          "independent_violations": [],
+          "f5_claimed_cost": "46400000",
+          "kgco2e": 960
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0005365999968489632,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "38040000",
+          "independent_violations": [],
+          "f5_claimed_cost": "38040000",
+          "kgco2e": 480
+        },
+        "GREEDY": {
+          "runtime_s": 0.00046359999396372586,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "38040000",
+          "independent_violations": [],
+          "f5_claimed_cost": "38040000",
+          "kgco2e": 480
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "38040000",
+        "space": "81",
+        "feasible_plans": "81",
+        "optimal_plan_count": "2"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 38040000 want 38040000"
+        },
+        {
+          "name": "opened_trips",
+          "pass": true,
+          "detail": "['J1']"
+        },
+        {
+          "name": "greedy_cost",
+          "pass": true,
+          "detail": "got 38040000 want 38040000"
+        },
+        {
+          "name": "greedy_vs_milp",
+          "pass": true,
+          "detail": "greedy 38040000 milp 38040000"
+        },
+        {
+          "name": "all_road_cost",
+          "pass": true,
+          "detail": "46400000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 38040000 milp 38040000"
+        }
+      ]
+    },
+    {
+      "id": "S03_capacity_8teu",
+      "family": "capacity",
+      "param": null,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.006628299997828435,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.006318799998553004,
+        "best_bound_scaled": 444200000000.0,
+        "cost_vnd": "44420000",
+        "independent_violations": [],
+        "f5_claimed_cost": "44420000",
+        "kgco2e": 900,
+        "opened": [
+          "J1"
+        ],
+        "road": [
+          "L1"
+        ],
+        "trip_of": {
+          "L1": null,
+          "L2": "J1",
+          "L3": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00017609999486012384,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "48300000",
+          "independent_violations": [],
+          "f5_claimed_cost": "48300000",
+          "kgco2e": 1260
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 6.679999933112413e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:L2",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.0002488999962224625,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "47940000",
+          "independent_violations": [],
+          "f5_claimed_cost": "47940000",
+          "kgco2e": 990
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "44420000",
+        "space": "8",
+        "feasible_plans": "5",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 44420000 want 44420000"
+        },
+        {
+          "name": "greedy_cost",
+          "pass": true,
+          "detail": "got 47940000 want 47940000"
+        },
+        {
+          "name": "greedy_vs_milp",
+          "pass": true,
+          "detail": "greedy 47940000 milp 44420000"
+        },
+        {
+          "name": "all_road_cost",
+          "pass": true,
+          "detail": "48300000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 44420000 milp 44420000"
+        }
+      ]
+    },
+    {
+      "id": "S03C_capacity_16teu",
+      "family": "capacity",
+      "param": null,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.007894100002886262,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.00633199999720091,
+        "best_bound_scaled": 440600000000.0,
+        "cost_vnd": "44060000",
+        "independent_violations": [],
+        "f5_claimed_cost": "44060000",
+        "kgco2e": 630,
+        "opened": [
+          "J1"
+        ],
+        "road": [],
+        "trip_of": {
+          "L1": "J1",
+          "L2": "J1",
+          "L3": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00017669999942881986,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "48300000",
+          "independent_violations": [],
+          "f5_claimed_cost": "48300000",
+          "kgco2e": 1260
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0003107999946223572,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "44060000",
+          "independent_violations": [],
+          "f5_claimed_cost": "44060000",
+          "kgco2e": 630
+        },
+        "GREEDY": {
+          "runtime_s": 0.0003042999960598536,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "44060000",
+          "independent_violations": [],
+          "f5_claimed_cost": "44060000",
+          "kgco2e": 630
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "44060000",
+        "space": "8",
+        "feasible_plans": "8",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 44060000 want 44060000"
+        },
+        {
+          "name": "greedy_cost",
+          "pass": true,
+          "detail": "got 44060000 want 44060000"
+        },
+        {
+          "name": "greedy_vs_milp",
+          "pass": true,
+          "detail": "greedy 44060000 milp 44060000"
+        },
+        {
+          "name": "all_road_cost",
+          "pass": true,
+          "detail": "48300000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 44060000 milp 44060000"
+        }
+      ]
+    },
+    {
+      "id": "S04_deadline_binding",
+      "family": "deadline",
+      "param": null,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.010283199997502379,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.009880899997369852,
+        "best_bound_scaled": 486400000000.0,
+        "cost_vnd": "48640000",
+        "independent_violations": [],
+        "f5_claimed_cost": "48640000",
+        "kgco2e": 720,
+        "opened": [
+          "J1",
+          "J2"
+        ],
+        "road": [
+          "D"
+        ],
+        "trip_of": {
+          "A": "J1",
+          "B": "J2",
+          "C": "J2",
+          "D": null,
+          "E": "J2"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.000294400000711903,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "58000000",
+          "independent_violations": [],
+          "f5_claimed_cost": "58000000",
+          "kgco2e": 1200
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 7.589999586343765e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:D",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.0005397999993874691,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "48640000",
+          "independent_violations": [],
+          "f5_claimed_cost": "48640000",
+          "kgco2e": 720
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "48640000",
+        "space": "36",
+        "feasible_plans": "34",
+        "optimal_plan_count": "3"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 48640000 want 48640000"
+        },
+        {
+          "name": "forced_road",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden_pairs",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 48640000 milp 48640000"
+        }
+      ]
+    },
+    {
+      "id": "S05_infeasible_lock_to_late_trip",
+      "family": "infeasible",
+      "param": null,
+      "milp": {
+        "status": "INFEASIBLE",
+        "runtime_s": 0.008171800000127405,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.008161600002495106,
+        "best_bound_scaled": null,
+        "cost_vnd": null,
+        "independent_violations": null
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00036420000105863437,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R6"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0007951999941724353,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R3"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.0007441999987349845,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R3"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        }
+      },
+      "brute_force": {
+        "status": "INFEASIBLE",
+        "space": "36",
+        "feasible_plans": "0"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "INFEASIBLE"
+        },
+        {
+          "name": "all_baselines_infeasible",
+          "pass": true,
+          "detail": "{'ALL_ROAD': False, 'ALL_MULTIMODAL': False, 'GREEDY': False}"
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf INFEASIBLE milp INFEASIBLE"
+        }
+      ]
+    },
+    {
+      "id": "S05_infeasible_cap_below_minimum",
+      "family": "infeasible",
+      "param": null,
+      "milp": {
+        "status": "INFEASIBLE",
+        "runtime_s": 0.008310199998959433,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.008295400002680253,
+        "best_bound_scaled": null,
+        "cost_vnd": null,
+        "independent_violations": null
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0003718999942066148,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R7"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 8.570000500185415e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:D",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 4.600000102072954e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:D",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        }
+      },
+      "brute_force": {
+        "status": "INFEASIBLE",
+        "space": "36",
+        "feasible_plans": "0"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "INFEASIBLE"
+        },
+        {
+          "name": "all_baselines_infeasible",
+          "pass": true,
+          "detail": "{'ALL_ROAD': False, 'ALL_MULTIMODAL': False, 'GREEDY': False}"
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf INFEASIBLE milp INFEASIBLE"
+        }
+      ]
+    },
+    {
+      "id": "S05_infeasible_k0_lock_chartered",
+      "family": "infeasible",
+      "param": null,
+      "milp": {
+        "status": "INFEASIBLE",
+        "runtime_s": 0.006639999999606516,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.006625900001381524,
+        "best_bound_scaled": null,
+        "cost_vnd": null,
+        "independent_violations": null
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0003954999992856756,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R6"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 9.169999975711107e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:D",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.0005174000034458004,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R5"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        }
+      },
+      "brute_force": {
+        "status": "INFEASIBLE",
+        "space": "36",
+        "feasible_plans": "0"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "INFEASIBLE"
+        },
+        {
+          "name": "all_baselines_infeasible",
+          "pass": true,
+          "detail": "{'ALL_ROAD': False, 'ALL_MULTIMODAL': False, 'GREEDY': False}"
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf INFEASIBLE milp INFEASIBLE"
+        }
+      ]
+    },
+    {
+      "id": "S05_infeasible_lock_overload_J1",
+      "family": "infeasible",
+      "param": null,
+      "milp": {
+        "status": "INFEASIBLE",
+        "runtime_s": 0.006260199996177107,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.006248300000152085,
+        "best_bound_scaled": null,
+        "cost_vnd": null,
+        "independent_violations": null
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00035539999953471124,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R6"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 8.019999950192869e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:D",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.0004783000040333718,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R2"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        }
+      },
+      "brute_force": {
+        "status": "INFEASIBLE",
+        "space": "36",
+        "feasible_plans": "0"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "INFEASIBLE"
+        },
+        {
+          "name": "all_baselines_infeasible",
+          "pass": true,
+          "detail": "{'ALL_ROAD': False, 'ALL_MULTIMODAL': False, 'GREEDY': False}"
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf INFEASIBLE milp INFEASIBLE"
+        }
+      ]
+    },
+    {
+      "id": "S05_infeasible_conflicting_locks",
+      "family": "infeasible",
+      "param": null,
+      "milp": {
+        "status": "INFEASIBLE",
+        "runtime_s": 0.006697500000882428,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.006681699996988755,
+        "best_bound_scaled": null,
+        "cost_vnd": null,
+        "independent_violations": null
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0004174999994575046,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R6"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 9.090000094147399e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:D",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.0006037999992258847,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R6"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        }
+      },
+      "brute_force": {
+        "status": "INFEASIBLE",
+        "space": "36",
+        "feasible_plans": "0"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "INFEASIBLE"
+        },
+        {
+          "name": "all_baselines_infeasible",
+          "pass": true,
+          "detail": "{'ALL_ROAD': False, 'ALL_MULTIMODAL': False, 'GREEDY': False}"
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf INFEASIBLE milp INFEASIBLE"
+        }
+      ]
+    },
+    {
+      "id": "S06_epsilon_2400",
+      "family": "epsilon",
+      "param": 2400,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.007564600004116073,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.007181799999671057,
+        "best_bound_scaled": 922400000000.0,
+        "cost_vnd": "92240000",
+        "independent_violations": [],
+        "f5_claimed_cost": "92240000",
+        "kgco2e": 1920,
+        "opened": [
+          "J1"
+        ],
+        "road": [
+          "F1",
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "trip_of": {
+          "T1": "J1",
+          "T2": "J1",
+          "T3": "J1",
+          "T4": "J1",
+          "F1": null,
+          "F2": null,
+          "F3": null,
+          "F4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0002945000014733523,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "101600000",
+          "independent_violations": [],
+          "f5_claimed_cost": "101600000",
+          "kgco2e": 2400
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0006645999965257943,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "93280000",
+          "independent_violations": [],
+          "f5_claimed_cost": "93280000",
+          "kgco2e": 1200
+        },
+        "GREEDY": {
+          "runtime_s": 0.0010844999997061677,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "92240000",
+          "independent_violations": [],
+          "f5_claimed_cost": "92240000",
+          "kgco2e": 1920
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "92240000",
+        "space": "256",
+        "feasible_plans": "256",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 92240000 want 92240000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 92240000 milp 92240000"
+        }
+      ]
+    },
+    {
+      "id": "S06_epsilon_1920",
+      "family": "epsilon",
+      "param": 1920,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.011938900002860464,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.011543900000106078,
+        "best_bound_scaled": 922400000000.0,
+        "cost_vnd": "92240000",
+        "independent_violations": [],
+        "f5_claimed_cost": "92240000",
+        "kgco2e": 1920,
+        "opened": [
+          "J1"
+        ],
+        "road": [
+          "F1",
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "trip_of": {
+          "T1": "J1",
+          "T2": "J1",
+          "T3": "J1",
+          "T4": "J1",
+          "F1": null,
+          "F2": null,
+          "F3": null,
+          "F4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0002766999969026074,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R7"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0006450000000768341,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "93280000",
+          "independent_violations": [],
+          "f5_claimed_cost": "93280000",
+          "kgco2e": 1200
+        },
+        "GREEDY": {
+          "runtime_s": 0.0005980999994790182,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "92240000",
+          "independent_violations": [],
+          "f5_claimed_cost": "92240000",
+          "kgco2e": 1920
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "92240000",
+        "space": "256",
+        "feasible_plans": "191",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 92240000 want 92240000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 92240000 milp 92240000"
+        }
+      ]
+    },
+    {
+      "id": "S06_epsilon_1900",
+      "family": "epsilon",
+      "param": 1900,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.006990900001255795,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.006590400000277441,
+        "best_bound_scaled": 925000000000.0,
+        "cost_vnd": "92500000",
+        "independent_violations": [],
+        "f5_claimed_cost": "92500000",
+        "kgco2e": 1740,
+        "opened": [
+          "J1"
+        ],
+        "road": [
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "trip_of": {
+          "T1": "J1",
+          "T2": "J1",
+          "T3": "J1",
+          "T4": "J1",
+          "F1": null,
+          "F2": null,
+          "F3": null,
+          "F4": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0002817999993567355,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R7"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0006656999976257794,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "93280000",
+          "independent_violations": [],
+          "f5_claimed_cost": "93280000",
+          "kgco2e": 1200
+        },
+        "GREEDY": {
+          "runtime_s": 0.000592500000493601,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "92500000",
+          "independent_violations": [],
+          "f5_claimed_cost": "92500000",
+          "kgco2e": 1740
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "92500000",
+        "space": "256",
+        "feasible_plans": "166",
+        "optimal_plan_count": "4"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 92500000 want 92500000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 92500000 milp 92500000"
+        }
+      ]
+    },
+    {
+      "id": "S06_epsilon_1740",
+      "family": "epsilon",
+      "param": 1740,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.007316000002902001,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.006907299997692462,
+        "best_bound_scaled": 925000000000.0,
+        "cost_vnd": "92500000",
+        "independent_violations": [],
+        "f5_claimed_cost": "92500000",
+        "kgco2e": 1740,
+        "opened": [
+          "J1"
+        ],
+        "road": [
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "trip_of": {
+          "T1": "J1",
+          "T2": "J1",
+          "T3": "J1",
+          "T4": "J1",
+          "F1": null,
+          "F2": null,
+          "F3": null,
+          "F4": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00027460000274004415,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R7"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0006604000009247102,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "93280000",
+          "independent_violations": [],
+          "f5_claimed_cost": "93280000",
+          "kgco2e": 1200
+        },
+        "GREEDY": {
+          "runtime_s": 0.0006030000004102476,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "92500000",
+          "independent_violations": [],
+          "f5_claimed_cost": "92500000",
+          "kgco2e": 1740
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "92500000",
+        "space": "256",
+        "feasible_plans": "110",
+        "optimal_plan_count": "4"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 92500000 want 92500000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 92500000 milp 92500000"
+        }
+      ]
+    },
+    {
+      "id": "S06_epsilon_1500",
+      "family": "epsilon",
+      "param": 1500,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.0069411000004038215,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.006511100000352599,
+        "best_bound_scaled": 930200000000.0,
+        "cost_vnd": "93020000",
+        "independent_violations": [],
+        "f5_claimed_cost": "93020000",
+        "kgco2e": 1380,
+        "opened": [
+          "J1"
+        ],
+        "road": [
+          "F1"
+        ],
+        "trip_of": {
+          "T1": "J1",
+          "T2": "J1",
+          "T3": "J1",
+          "T4": "J1",
+          "F1": null,
+          "F2": "J1",
+          "F3": "J1",
+          "F4": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00028079999901819974,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R7"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0006538000016007572,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "93280000",
+          "independent_violations": [],
+          "f5_claimed_cost": "93280000",
+          "kgco2e": 1200
+        },
+        "GREEDY": {
+          "runtime_s": 0.0017006999987643212,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "93020000",
+          "independent_violations": [],
+          "f5_claimed_cost": "93020000",
+          "kgco2e": 1380
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "93020000",
+        "space": "256",
+        "feasible_plans": "31",
+        "optimal_plan_count": "4"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 93020000 want 93020000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 93020000 milp 93020000"
+        }
+      ]
+    },
+    {
+      "id": "S06_epsilon_1200",
+      "family": "epsilon",
+      "param": 1200,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.006729000000632368,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.006320399996184278,
+        "best_bound_scaled": 932800000000.0,
+        "cost_vnd": "93280000",
+        "independent_violations": [],
+        "f5_claimed_cost": "93280000",
+        "kgco2e": 1200,
+        "opened": [
+          "J1"
+        ],
+        "road": [],
+        "trip_of": {
+          "T1": "J1",
+          "T2": "J1",
+          "T3": "J1",
+          "T4": "J1",
+          "F1": "J1",
+          "F2": "J1",
+          "F3": "J1",
+          "F4": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00028500000189524144,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R7"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0006686999986413866,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "93280000",
+          "independent_violations": [],
+          "f5_claimed_cost": "93280000",
+          "kgco2e": 1200
+        },
+        "GREEDY": {
+          "runtime_s": 0.0006167000028654002,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "93280000",
+          "independent_violations": [],
+          "f5_claimed_cost": "93280000",
+          "kgco2e": 1200
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "93280000",
+        "space": "256",
+        "feasible_plans": "1",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 93280000 want 93280000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 93280000 milp 93280000"
+        }
+      ]
+    },
+    {
+      "id": "S06_epsilon_1199",
+      "family": "epsilon",
+      "param": 1199,
+      "milp": {
+        "status": "INFEASIBLE",
+        "runtime_s": 0.006286399999225978,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.0062716999964322895,
+        "best_bound_scaled": null,
+        "cost_vnd": null,
+        "independent_violations": null
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0003804000007221475,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R7"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.00010269999620504677,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:F1",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 5.77000027988106e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:F1",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        }
+      },
+      "brute_force": {
+        "status": "INFEASIBLE",
+        "space": "256",
+        "feasible_plans": "0"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "INFEASIBLE"
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf INFEASIBLE milp INFEASIBLE"
+        }
+      ]
+    },
+    {
+      "id": "S07_beta_0",
+      "family": "beta",
+      "param": 0,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.007515999997849576,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.007126100004825275,
+        "best_bound_scaled": 672000000000.0,
+        "cost_vnd": "67200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "67200000",
+        "kgco2e": 1320,
+        "opened": [
+          "J1"
+        ],
+        "road": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "trip_of": {
+          "R0": "J1",
+          "R1": null,
+          "R2": null,
+          "R3": null,
+          "R4": null,
+          "R5": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0002738999974098988,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "69600000",
+          "independent_violations": [],
+          "f5_claimed_cost": "69600000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 6.710000161547214e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:R1",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.0003958000015700236,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "67200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "67200000",
+          "kgco2e": 1320
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "67200000",
+        "space": "2",
+        "feasible_plans": "2",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 67200000 want 67200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 67200000 milp 67200000"
+        }
+      ]
+    },
+    {
+      "id": "S07_beta_200",
+      "family": "beta",
+      "param": 200,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.011337800002365839,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.010944900001049973,
+        "best_bound_scaled": 648600000000.0,
+        "cost_vnd": "64860000",
+        "independent_violations": [],
+        "f5_claimed_cost": "64860000",
+        "kgco2e": 1200,
+        "opened": [
+          "J1"
+        ],
+        "road": [
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "trip_of": {
+          "R0": "J1",
+          "R1": "J1",
+          "R2": null,
+          "R3": null,
+          "R4": null,
+          "R5": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0002629000009619631,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "69600000",
+          "independent_violations": [],
+          "f5_claimed_cost": "69600000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 6.199999916134402e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:R2",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.00039840000681579113,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "64860000",
+          "independent_violations": [],
+          "f5_claimed_cost": "64860000",
+          "kgco2e": 1200
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "64860000",
+        "space": "4",
+        "feasible_plans": "4",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 64860000 want 64860000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 64860000 milp 64860000"
+        }
+      ]
+    },
+    {
+      "id": "S07_beta_800",
+      "family": "beta",
+      "param": 800,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.0122447000030661,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.01182159999734722,
+        "best_bound_scaled": 627000000000.0,
+        "cost_vnd": "62700000",
+        "independent_violations": [],
+        "f5_claimed_cost": "62700000",
+        "kgco2e": 1080,
+        "opened": [
+          "J1"
+        ],
+        "road": [
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "trip_of": {
+          "R0": "J1",
+          "R1": "J1",
+          "R2": "J1",
+          "R3": null,
+          "R4": null,
+          "R5": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.000320700004522223,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "69600000",
+          "independent_violations": [],
+          "f5_claimed_cost": "69600000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 7.509999704780057e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:R3",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.0007007000021985732,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "62700000",
+          "independent_violations": [],
+          "f5_claimed_cost": "62700000",
+          "kgco2e": 1080
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "62700000",
+        "space": "8",
+        "feasible_plans": "8",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 62700000 want 62700000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 62700000 milp 62700000"
+        }
+      ]
+    },
+    {
+      "id": "S07_beta_1400",
+      "family": "beta",
+      "param": 1400,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.011932699999306351,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.011515600002894644,
+        "best_bound_scaled": 607200000000.0,
+        "cost_vnd": "60720000",
+        "independent_violations": [],
+        "f5_claimed_cost": "60720000",
+        "kgco2e": 960,
+        "opened": [
+          "J1"
+        ],
+        "road": [
+          "R4",
+          "R5"
+        ],
+        "trip_of": {
+          "R0": "J1",
+          "R1": "J1",
+          "R2": "J1",
+          "R3": "J1",
+          "R4": null,
+          "R5": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0002693999995244667,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "69600000",
+          "independent_violations": [],
+          "f5_claimed_cost": "69600000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 7.6299998909235e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:R4",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.0005287000021780841,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "60720000",
+          "independent_violations": [],
+          "f5_claimed_cost": "60720000",
+          "kgco2e": 960
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "60720000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 60720000 want 60720000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 60720000 milp 60720000"
+        }
+      ]
+    },
+    {
+      "id": "S07_beta_2500",
+      "family": "beta",
+      "param": 2500,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.01258929999312386,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.012140499995439313,
+        "best_bound_scaled": 590700000000.0,
+        "cost_vnd": "59070000",
+        "independent_violations": [],
+        "f5_claimed_cost": "59070000",
+        "kgco2e": 840,
+        "opened": [
+          "J1"
+        ],
+        "road": [
+          "R5"
+        ],
+        "trip_of": {
+          "R0": "J1",
+          "R1": "J1",
+          "R2": "J1",
+          "R3": "J1",
+          "R4": "J1",
+          "R5": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00025570000434527174,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "69600000",
+          "independent_violations": [],
+          "f5_claimed_cost": "69600000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 6.44999963697046e-05,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:R5",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.0005792000010842457,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "59070000",
+          "independent_violations": [],
+          "f5_claimed_cost": "59070000",
+          "kgco2e": 840
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "59070000",
+        "space": "32",
+        "feasible_plans": "32",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 59070000 want 59070000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 59070000 milp 59070000"
+        }
+      ]
+    },
+    {
+      "id": "S07_beta_5000",
+      "family": "beta",
+      "param": 5000,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.01239260000147624,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.01167870000062976,
+        "best_bound_scaled": 581700000000.0,
+        "cost_vnd": "58170000",
+        "independent_violations": [],
+        "f5_claimed_cost": "58170000",
+        "kgco2e": 720,
+        "opened": [
+          "J1"
+        ],
+        "road": [],
+        "trip_of": {
+          "R0": "J1",
+          "R1": "J1",
+          "R2": "J1",
+          "R3": "J1",
+          "R4": "J1",
+          "R5": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0005261000042082742,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "69600000",
+          "independent_violations": [],
+          "f5_claimed_cost": "69600000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0009191999997710809,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "58170000",
+          "independent_violations": [],
+          "f5_claimed_cost": "58170000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.0007984000039868988,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "58170000",
+          "independent_violations": [],
+          "f5_claimed_cost": "58170000",
+          "kgco2e": 720
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "58170000",
+        "space": "64",
+        "feasible_plans": "64",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 58170000 want 58170000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 58170000 milp 58170000"
+        }
+      ]
+    },
+    {
+      "id": "S07_beta_10000",
+      "family": "beta",
+      "param": 10000,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.008770199994614813,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.008359799998288509,
+        "best_bound_scaled": 581700000000.0,
+        "cost_vnd": "58170000",
+        "independent_violations": [],
+        "f5_claimed_cost": "58170000",
+        "kgco2e": 720,
+        "opened": [
+          "J1"
+        ],
+        "road": [],
+        "trip_of": {
+          "R0": "J1",
+          "R1": "J1",
+          "R2": "J1",
+          "R3": "J1",
+          "R4": "J1",
+          "R5": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00024700000358279794,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "69600000",
+          "independent_violations": [],
+          "f5_claimed_cost": "69600000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0005210000017541461,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "58170000",
+          "independent_violations": [],
+          "f5_claimed_cost": "58170000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.0005079999973531812,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "58170000",
+          "independent_violations": [],
+          "f5_claimed_cost": "58170000",
+          "kgco2e": 720
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "58170000",
+        "space": "64",
+        "feasible_plans": "64",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 58170000 want 58170000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 58170000 milp 58170000"
+        }
+      ]
+    },
+    {
+      "id": "S08_K_0",
+      "family": "k",
+      "param": 0,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.011381999996956438,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.010658200000762008,
+        "best_bound_scaled": 440600000000.0,
+        "cost_vnd": "44060000",
+        "independent_violations": [],
+        "f5_claimed_cost": "44060000",
+        "kgco2e": 840,
+        "opened": [
+          "JS"
+        ],
+        "road": [
+          "B",
+          "C",
+          "D"
+        ],
+        "trip_of": {
+          "A": "JS",
+          "B": null,
+          "C": null,
+          "D": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0005950000049779192,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "46400000",
+          "independent_violations": [],
+          "f5_claimed_cost": "46400000",
+          "kgco2e": 960
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0002736000024015084,
+          "feasible": false,
+          "reason": "NO_FEASIBLE_OPTION:B",
+          "violations": [],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "GREEDY": {
+          "runtime_s": 0.000894600001629442,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "44060000",
+          "independent_violations": [],
+          "f5_claimed_cost": "44060000",
+          "kgco2e": 840
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "44060000",
+        "space": "256",
+        "feasible_plans": "5",
+        "optimal_plan_count": "4"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 44060000 want 44060000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 44060000 milp 44060000"
+        }
+      ]
+    },
+    {
+      "id": "S08_K_1",
+      "family": "k",
+      "param": 1,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.015049400004500058,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.01458489999640733,
+        "best_bound_scaled": 390400000000.0,
+        "cost_vnd": "39040000",
+        "independent_violations": [],
+        "f5_claimed_cost": "39040000",
+        "kgco2e": 480,
+        "opened": [
+          "JC1",
+          "JS"
+        ],
+        "road": [],
+        "trip_of": {
+          "A": "JS",
+          "B": "JC1",
+          "C": "JC1",
+          "D": "JC1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00043089999962830916,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "46400000",
+          "independent_violations": [],
+          "f5_claimed_cost": "46400000",
+          "kgco2e": 960
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.001091999998607207,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "39040000",
+          "independent_violations": [],
+          "f5_claimed_cost": "39040000",
+          "kgco2e": 480
+        },
+        "GREEDY": {
+          "runtime_s": 0.0009581999984220602,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "39040000",
+          "independent_violations": [],
+          "f5_claimed_cost": "39040000",
+          "kgco2e": 480
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "39040000",
+        "space": "256",
+        "feasible_plans": "91",
+        "optimal_plan_count": "10"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 39040000 want 39040000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 39040000 milp 39040000"
+        }
+      ]
+    },
+    {
+      "id": "S08_K_2",
+      "family": "k",
+      "param": 2,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.01011819999985164,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.009146599993982818,
+        "best_bound_scaled": 390400000000.0,
+        "cost_vnd": "39040000",
+        "independent_violations": [],
+        "f5_claimed_cost": "39040000",
+        "kgco2e": 480,
+        "opened": [
+          "JC1",
+          "JS"
+        ],
+        "road": [],
+        "trip_of": {
+          "A": "JS",
+          "B": "JC1",
+          "C": "JC1",
+          "D": "JC1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0006539000023622066,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "46400000",
+          "independent_violations": [],
+          "f5_claimed_cost": "46400000",
+          "kgco2e": 960
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0010978999998769723,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "39040000",
+          "independent_violations": [],
+          "f5_claimed_cost": "39040000",
+          "kgco2e": 480
+        },
+        "GREEDY": {
+          "runtime_s": 0.001993699996091891,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "39040000",
+          "independent_violations": [],
+          "f5_claimed_cost": "39040000",
+          "kgco2e": 480
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "39040000",
+        "space": "256",
+        "feasible_plans": "189",
+        "optimal_plan_count": "10"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 39040000 want 39040000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 39040000 milp 39040000"
+        }
+      ]
+    },
+    {
+      "id": "S08_lock_road",
+      "family": "locks",
+      "param": null,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.018133300000044983,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.016981000000669155,
+        "best_bound_scaled": 413800000000.0,
+        "cost_vnd": "41380000",
+        "independent_violations": [],
+        "f5_claimed_cost": "41380000",
+        "kgco2e": 600,
+        "opened": [
+          "JC1"
+        ],
+        "road": [
+          "A"
+        ],
+        "trip_of": {
+          "A": null,
+          "B": "JC1",
+          "C": "JC1",
+          "D": "JC1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0007925000027171336,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "46400000",
+          "independent_violations": [],
+          "f5_claimed_cost": "46400000",
+          "kgco2e": 960
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0005869000015081838,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "41380000",
+          "independent_violations": [],
+          "f5_claimed_cost": "41380000",
+          "kgco2e": 600
+        },
+        "GREEDY": {
+          "runtime_s": 0.0005192000025999732,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "41380000",
+          "independent_violations": [],
+          "f5_claimed_cost": "41380000",
+          "kgco2e": 600
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "41380000",
+        "space": "256",
+        "feasible_plans": "36",
+        "optimal_plan_count": "8"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 41380000 want 41380000"
+        },
+        {
+          "name": "forced_road",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 41380000 milp 41380000"
+        }
+      ]
+    },
+    {
+      "id": "S08_lock_trip",
+      "family": "locks",
+      "param": null,
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.011517999999341555,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.010792799999762792,
+        "best_bound_scaled": 390400000000.0,
+        "cost_vnd": "39040000",
+        "independent_violations": [],
+        "f5_claimed_cost": "39040000",
+        "kgco2e": 480,
+        "opened": [
+          "JC2"
+        ],
+        "road": [],
+        "trip_of": {
+          "A": "JC2",
+          "B": "JC2",
+          "C": "JC2",
+          "D": "JC2"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0005138999986229464,
+          "feasible": false,
+          "reason": "VALIDATOR_REJECTED",
+          "violations": [
+            "R6"
+          ],
+          "cost_vnd": null,
+          "independent_violations": null
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0009762000045157038,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "39040000",
+          "independent_violations": [],
+          "f5_claimed_cost": "39040000",
+          "kgco2e": 480
+        },
+        "GREEDY": {
+          "runtime_s": 0.0008689999958733097,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "39040000",
+          "independent_violations": [],
+          "f5_claimed_cost": "39040000",
+          "kgco2e": 480
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "39040000",
+        "space": "256",
+        "feasible_plans": "20",
+        "optimal_plan_count": "4"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 39040000 want 39040000"
+        },
+        {
+          "name": "forced_trip",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 39040000 milp 39040000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r90_pi0k",
+      "family": "price_penalty",
+      "param": [
+        0.9,
+        0
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.006491700005426537,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.006179500000143889,
+        "best_bound_scaled": 496800000000.0,
+        "cost_vnd": "49680000",
+        "independent_violations": [],
+        "f5_claimed_cost": "49680000",
+        "kgco2e": 720,
+        "opened": [
+          "J1"
+        ],
+        "road": [],
+        "trip_of": {
+          "X1": "J1",
+          "X2": "J1",
+          "X3": "J1",
+          "X4": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00021439999545691535,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0003760999970836565,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "49680000",
+          "independent_violations": [],
+          "f5_claimed_cost": "49680000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.00034279999817954376,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "49680000",
+          "independent_violations": [],
+          "f5_claimed_cost": "49680000",
+          "kgco2e": 720
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "49680000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 49680000 want 49680000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 49680000 milp 49680000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r90_pi1500k",
+      "family": "price_penalty",
+      "param": [
+        0.9,
+        1500000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.006202199998369906,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.0059231000050203875,
+        "best_bound_scaled": 506400000000.0,
+        "cost_vnd": "50640000",
+        "independent_violations": [],
+        "f5_claimed_cost": "50640000",
+        "kgco2e": 720,
+        "opened": [
+          "J1"
+        ],
+        "road": [],
+        "trip_of": {
+          "X1": "J1",
+          "X2": "J1",
+          "X3": "J1",
+          "X4": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0002021000036620535,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.000367300002835691,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "50640000",
+          "independent_violations": [],
+          "f5_claimed_cost": "50640000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.0003479000006336719,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "50640000",
+          "independent_violations": [],
+          "f5_claimed_cost": "50640000",
+          "kgco2e": 720
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "50640000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 50640000 want 50640000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 50640000 milp 50640000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r90_pi5000k",
+      "family": "price_penalty",
+      "param": [
+        0.9,
+        5000000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.006263899995246902,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.0059602000037557445,
+        "best_bound_scaled": 528800000000.0,
+        "cost_vnd": "52880000",
+        "independent_violations": [],
+        "f5_claimed_cost": "52880000",
+        "kgco2e": 720,
+        "opened": [
+          "J1"
+        ],
+        "road": [],
+        "trip_of": {
+          "X1": "J1",
+          "X2": "J1",
+          "X3": "J1",
+          "X4": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00019559999782359228,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0003693999969982542,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "52880000",
+          "independent_violations": [],
+          "f5_claimed_cost": "52880000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.0003845000028377399,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "52880000",
+          "independent_violations": [],
+          "f5_claimed_cost": "52880000",
+          "kgco2e": 720
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "52880000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 52880000 want 52880000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 52880000 milp 52880000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r90_pi15000k",
+      "family": "price_penalty",
+      "param": [
+        0.9,
+        15000000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.006044099995051511,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.0057879000014509074,
+        "best_bound_scaled": 552000000000.0,
+        "cost_vnd": "55200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "55200000",
+        "kgco2e": 1440,
+        "opened": [],
+        "road": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ],
+        "trip_of": {
+          "X1": null,
+          "X2": null,
+          "X3": null,
+          "X4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00019860000611515716,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.00037370000063674524,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "59280000",
+          "independent_violations": [],
+          "f5_claimed_cost": "59280000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.00027599999884841964,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "55200000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 55200000 want 55200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 55200000 milp 55200000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r95_pi0k",
+      "family": "price_penalty",
+      "param": [
+        0.95,
+        0
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.006144699997093994,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.005828900000778958,
+        "best_bound_scaled": 524400000000.0,
+        "cost_vnd": "52440000",
+        "independent_violations": [],
+        "f5_claimed_cost": "52440000",
+        "kgco2e": 720,
+        "opened": [
+          "J1"
+        ],
+        "road": [],
+        "trip_of": {
+          "X1": "J1",
+          "X2": "J1",
+          "X3": "J1",
+          "X4": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00020349999977042899,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.00036250000266591087,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "52440000",
+          "independent_violations": [],
+          "f5_claimed_cost": "52440000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.00034220000088680536,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "52440000",
+          "independent_violations": [],
+          "f5_claimed_cost": "52440000",
+          "kgco2e": 720
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "52440000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 52440000 want 52440000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 52440000 milp 52440000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r95_pi1500k",
+      "family": "price_penalty",
+      "param": [
+        0.95,
+        1500000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.00818029999936698,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.007695699998294003,
+        "best_bound_scaled": 534000000000.0,
+        "cost_vnd": "53400000",
+        "independent_violations": [],
+        "f5_claimed_cost": "53400000",
+        "kgco2e": 720,
+        "opened": [
+          "J1"
+        ],
+        "road": [],
+        "trip_of": {
+          "X1": "J1",
+          "X2": "J1",
+          "X3": "J1",
+          "X4": "J1"
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00031069999386090785,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0005907000013394281,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "53400000",
+          "independent_violations": [],
+          "f5_claimed_cost": "53400000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.0005632000029436313,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "53400000",
+          "independent_violations": [],
+          "f5_claimed_cost": "53400000",
+          "kgco2e": 720
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "53400000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 53400000 want 53400000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 53400000 milp 53400000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r95_pi5000k",
+      "family": "price_penalty",
+      "param": [
+        0.95,
+        5000000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.006879600005049724,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.006575200000952464,
+        "best_bound_scaled": 552000000000.0,
+        "cost_vnd": "55200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "55200000",
+        "kgco2e": 1440,
+        "opened": [],
+        "road": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ],
+        "trip_of": {
+          "X1": null,
+          "X2": null,
+          "X3": null,
+          "X4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00021530000230995938,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.00039599999581696466,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55640000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55640000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.00029370000265771523,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "55200000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 55200000 want 55200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 55200000 milp 55200000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r95_pi15000k",
+      "family": "price_penalty",
+      "param": [
+        0.95,
+        15000000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.007193099998403341,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.006786000005376991,
+        "best_bound_scaled": 552000000000.0,
+        "cost_vnd": "55200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "55200000",
+        "kgco2e": 1440,
+        "opened": [],
+        "road": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ],
+        "trip_of": {
+          "X1": null,
+          "X2": null,
+          "X3": null,
+          "X4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00021009999909438193,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0004158999945502728,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "62040000",
+          "independent_violations": [],
+          "f5_claimed_cost": "62040000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.00029409999842755497,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "55200000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 55200000 want 55200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 55200000 milp 55200000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r100_pi0k",
+      "family": "price_penalty",
+      "param": [
+        1.0,
+        0
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.008829099999275059,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.008529999999154825,
+        "best_bound_scaled": 552000000000.0,
+        "cost_vnd": "55200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "55200000",
+        "kgco2e": 1440,
+        "opened": [],
+        "road": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ],
+        "trip_of": {
+          "X1": null,
+          "X2": null,
+          "X3": null,
+          "X4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00021729999571107328,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.00037900000461377203,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.00033859999530250207,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 720
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "55200000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "16"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 55200000 want 55200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 55200000 milp 55200000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r100_pi1500k",
+      "family": "price_penalty",
+      "param": [
+        1.0,
+        1500000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.007404700001643505,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.007089599996106699,
+        "best_bound_scaled": 552000000000.0,
+        "cost_vnd": "55200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "55200000",
+        "kgco2e": 1440,
+        "opened": [],
+        "road": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ],
+        "trip_of": {
+          "X1": null,
+          "X2": null,
+          "X3": null,
+          "X4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0002927000023191795,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.00047899999481160194,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "56160000",
+          "independent_violations": [],
+          "f5_claimed_cost": "56160000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.00043369999912101775,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "55200000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 55200000 want 55200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 55200000 milp 55200000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r100_pi5000k",
+      "family": "price_penalty",
+      "param": [
+        1.0,
+        5000000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.010074099998746533,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.009393200001795776,
+        "best_bound_scaled": 552000000000.0,
+        "cost_vnd": "55200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "55200000",
+        "kgco2e": 1440,
+        "opened": [],
+        "road": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ],
+        "trip_of": {
+          "X1": null,
+          "X2": null,
+          "X3": null,
+          "X4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0005315999951562844,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0011298000026727095,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "58400000",
+          "independent_violations": [],
+          "f5_claimed_cost": "58400000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.0009086999998544343,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "55200000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 55200000 want 55200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 55200000 milp 55200000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r100_pi15000k",
+      "family": "price_penalty",
+      "param": [
+        1.0,
+        15000000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.011605699997744523,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.011125800003355835,
+        "best_bound_scaled": 552000000000.0,
+        "cost_vnd": "55200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "55200000",
+        "kgco2e": 1440,
+        "opened": [],
+        "road": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ],
+        "trip_of": {
+          "X1": null,
+          "X2": null,
+          "X3": null,
+          "X4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0005079999973531812,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0009397000030730851,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "64800000",
+          "independent_violations": [],
+          "f5_claimed_cost": "64800000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.0005783000015071593,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "55200000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 55200000 want 55200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 55200000 milp 55200000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r105_pi0k",
+      "family": "price_penalty",
+      "param": [
+        1.05,
+        0
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.010389700000814628,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.010117600002558902,
+        "best_bound_scaled": 552000000000.0,
+        "cost_vnd": "55200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "55200000",
+        "kgco2e": 1440,
+        "opened": [],
+        "road": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ],
+        "trip_of": {
+          "X1": null,
+          "X2": null,
+          "X3": null,
+          "X4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00020600000425474718,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.00042129999928874895,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "57960000",
+          "independent_violations": [],
+          "f5_claimed_cost": "57960000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.00040040000021690503,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "55200000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 55200000 want 55200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 55200000 milp 55200000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r105_pi1500k",
+      "family": "price_penalty",
+      "param": [
+        1.05,
+        1500000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.006128399996669032,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.005848500004503876,
+        "best_bound_scaled": 552000000000.0,
+        "cost_vnd": "55200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "55200000",
+        "kgco2e": 1440,
+        "opened": [],
+        "road": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ],
+        "trip_of": {
+          "X1": null,
+          "X2": null,
+          "X3": null,
+          "X4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00019500000053085387,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0003809000045293942,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "58920000",
+          "independent_violations": [],
+          "f5_claimed_cost": "58920000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.00029240000003483146,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "55200000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 55200000 want 55200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 55200000 milp 55200000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r105_pi5000k",
+      "family": "price_penalty",
+      "param": [
+        1.05,
+        5000000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.008263399999123067,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.00797210000018822,
+        "best_bound_scaled": 552000000000.0,
+        "cost_vnd": "55200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "55200000",
+        "kgco2e": 1440,
+        "opened": [],
+        "road": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ],
+        "trip_of": {
+          "X1": null,
+          "X2": null,
+          "X3": null,
+          "X4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.0002015999998548068,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0035014999957638793,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "61160000",
+          "independent_violations": [],
+          "f5_claimed_cost": "61160000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.00029459999495884404,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "55200000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 55200000 want 55200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 55200000 milp 55200000"
+        }
+      ]
+    },
+    {
+      "id": "S09_r105_pi15000k",
+      "family": "price_penalty",
+      "param": [
+        1.05,
+        15000000
+      ],
+      "milp": {
+        "status": "OPTIMAL",
+        "runtime_s": 0.008962699997937307,
+        "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+        "solver_elapsed_s": 0.008669700000609737,
+        "best_bound_scaled": 552000000000.0,
+        "cost_vnd": "55200000",
+        "independent_violations": [],
+        "f5_claimed_cost": "55200000",
+        "kgco2e": 1440,
+        "opened": [],
+        "road": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ],
+        "trip_of": {
+          "X1": null,
+          "X2": null,
+          "X3": null,
+          "X4": null
+        }
+      },
+      "baselines": {
+        "ALL_ROAD": {
+          "runtime_s": 0.00019749999773921445,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        },
+        "ALL_MULTIMODAL": {
+          "runtime_s": 0.0004117999997106381,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "67560000",
+          "independent_violations": [],
+          "f5_claimed_cost": "67560000",
+          "kgco2e": 720
+        },
+        "GREEDY": {
+          "runtime_s": 0.0002733000001171604,
+          "feasible": true,
+          "reason": null,
+          "violations": [],
+          "cost_vnd": "55200000",
+          "independent_violations": [],
+          "f5_claimed_cost": "55200000",
+          "kgco2e": 1440
+        }
+      },
+      "brute_force": {
+        "status": "OPTIMAL",
+        "cost_vnd": "55200000",
+        "space": "16",
+        "feasible_plans": "16",
+        "optimal_plan_count": "1"
+      },
+      "expectations": [
+        {
+          "name": "milp_status",
+          "pass": true,
+          "detail": "OPTIMAL"
+        },
+        {
+          "name": "milp_cost",
+          "pass": true,
+          "detail": "got 55200000 want 55200000"
+        },
+        {
+          "name": "MILP_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "MILP_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_ROAD_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_ROAD_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "ALL_MULTIMODAL_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ALL_MULTIMODAL_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "GREEDY_independent_valid",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "name": "GREEDY_cost_matches_independent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "brute_force_status_agrees",
+          "pass": true,
+          "detail": "bf OPTIMAL milp OPTIMAL"
+        },
+        {
+          "name": "brute_force_cost_agrees",
+          "pass": true,
+          "detail": "bf 55200000 milp 55200000"
+        }
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "name": "cost nondecreasing as epsilon tightens",
+      "pass": true,
+      "costs": [
+        "92240000",
+        "92240000",
+        "92500000",
+        "92500000",
+        "93020000",
+        "93280000",
+        "None"
+      ]
+    },
+    {
+      "name": "infeasible only at the tightest epsilon",
+      "pass": true,
+      "status": [
+        "OPTIMAL",
+        "OPTIMAL",
+        "OPTIMAL",
+        "OPTIMAL",
+        "OPTIMAL",
+        "OPTIMAL",
+        "INFEASIBLE"
+      ]
+    },
+    {
+      "name": "cost nonincreasing as beta grows",
+      "pass": true,
+      "costs": [
+        "67200000",
+        "64860000",
+        "62700000",
+        "60720000",
+        "59070000",
+        "58170000",
+        "58170000"
+      ]
+    },
+    {
+      "name": "cost nonincreasing as K grows",
+      "pass": true,
+      "costs": [
+        "44060000",
+        "39040000",
+        "39040000"
+      ]
+    },
+    {
+      "name": "cost nondecreasing in barge price ratio (pi=0)",
+      "pass": true,
+      "costs": [
+        "49680000",
+        "52440000",
+        "55200000",
+        "55200000"
+      ]
+    },
+    {
+      "name": "cost nondecreasing in barge price ratio (pi=1500000)",
+      "pass": true,
+      "costs": [
+        "50640000",
+        "53400000",
+        "55200000",
+        "55200000"
+      ]
+    },
+    {
+      "name": "cost nondecreasing in barge price ratio (pi=5000000)",
+      "pass": true,
+      "costs": [
+        "52880000",
+        "55200000",
+        "55200000",
+        "55200000"
+      ]
+    },
+    {
+      "name": "cost nondecreasing in barge price ratio (pi=15000000)",
+      "pass": true,
+      "costs": [
+        "55200000",
+        "55200000",
+        "55200000",
+        "55200000"
+      ]
+    },
+    {
+      "name": "cost nondecreasing in penalty (ratio=0.9)",
+      "pass": true,
+      "costs": [
+        "49680000",
+        "50640000",
+        "52880000",
+        "55200000"
+      ]
+    },
+    {
+      "name": "cost nondecreasing in penalty (ratio=0.95)",
+      "pass": true,
+      "costs": [
+        "52440000",
+        "53400000",
+        "55200000",
+        "55200000"
+      ]
+    },
+    {
+      "name": "cost nondecreasing in penalty (ratio=1.0)",
+      "pass": true,
+      "costs": [
+        "55200000",
+        "55200000",
+        "55200000",
+        "55200000"
+      ]
+    },
+    {
+      "name": "cost nondecreasing in penalty (ratio=1.05)",
+      "pass": true,
+      "costs": [
+        "55200000",
+        "55200000",
+        "55200000",
+        "55200000"
+      ]
+    }
+  ],
+  "failed": []
+}
