@@ -75,31 +75,41 @@
 }
 
 % ===================== Tài liệu tham khảo =====================
-% Trích dẫn dạng số [1], [2–4] theo thứ tự xuất hiện (numeric-comp, sorting=none).
-% defernumbers=true: số được gán khi in danh mục, nên danh mục lọc (nguồn chưa xác minh) giữ đúng số.
+% Chuẩn IEEE (gói biblatex-ieee): trích dẫn [1], [2]–[4] theo thứ tự xuất hiện;
+% danh mục theo thứ tự trích dẫn, viết tắt kiểu IEEE (vol., no., pp., et al., Accessed, [Online]. Available).
+% Tác giả: tối đa 6 người, từ 7 người trở lên ghi người đầu + et al.
+% defernumbers=true: số được gán khi in danh mục.
 \usepackage[
   backend=biber,
-  style=numeric-comp,
+  style=ieee,
   sorting=none,
   defernumbers=true,
   maxbibnames=6,
-  minbibnames=3,
-  urldate=long
+  minbibnames=1,
+  maxcitenames=2,
+  mincitenames=1
 ]{biblatex}
 \addbibresource{references/refs.bib}
-% biblatex chưa có mẫu trình bày cho @standard (iso14083) -> dùng mẫu của @manual.
+% biblatex-ieee chưa có mẫu cho @standard (iso14083) -> dùng mẫu của @manual.
 \DeclareBibliographyAlias{standard}{manual}
-% Tiếng Việt không ngắt âm tiết từ tiếng Anh → cho phép giãn khoảng trắng để tránh tràn lề.
+% Tên tiếng Anh dài không ngắt âm tiết được → cho phép giãn khoảng trắng để tránh tràn lề.
 \appto{\bibsetup}{\sloppy}
 \setlength{\emergencystretch}{3em}
-% Ấn bản kiểu Việt: "ấn bản 2" (mặc định tiếng Anh in "2 ấn bản"); chuỗi như "Phiên bản 3.0" in nguyên văn.
-% Toàn bộ báo cáo dùng chữ thẳng: tên tài liệu trong danh mục không in nghiêng.
-\DeclareFieldFormat*{title}{#1}
-\DeclareFieldFormat{journaltitle}{#1}
-\DeclareFieldFormat{booktitle}{#1}
-\DeclareFieldFormat{maintitle}{#1}
-\DeclareFieldFormat{edition}{\ifinteger{#1}{\bibstring{edition}\addnbspace #1}{#1}}
-% Chuỗi tiếng Việt (và, và cộng sự, truy cập, tr., ngày tháng): xem vietnamese.lbx.
+% Toàn báo cáo dùng chữ thẳng: tên sách, tạp chí, hội nghị in thẳng thay vì in nghiêng;
+% tên bài báo vẫn đặt trong ngoặc kép theo IEEE.
+\DeclareFieldFormat*{journaltitle}{#1}
+\DeclareFieldFormat*{booktitle}{#1}
+\DeclareFieldFormat*{maintitle}{#1}
+\DeclareFieldFormat{title}{#1}
+\DeclareFieldFormat[book,manual,report,thesis,online,software,misc,standard]{title}{#1}
+% Giữ nguyên chữ hoa/thường của tên tài liệu như trong refs.bib: IEEE đổi sang sentence case
+% sẽ làm sai tên riêng tiếng Việt (Bắc Ninh, Hải Phòng) và tên phần mềm (SCIP, OR-Tools).
+\DeclareFieldFormat{titlecase}{#1}
+\DeclareFieldFormat{sentencecase}{#1}
+% Danh mục dùng chuỗi chuẩn IEEE tiếng Anh (vol., no., pp., et al., Accessed, [Online]. Available);
+% lời văn trong chương vẫn dùng chuỗi tiếng Việt (vietnamese.lbx), ví dụ "và cộng sự".
+\setotherlanguage{english}
+\AtBeginBibliography{\selectlanguage{english}}
 
 % ===================== Macro dự án =====================
 % Ghi chú việc cần làm: chữ đỏ, chỉ hiện khi bật nháp.

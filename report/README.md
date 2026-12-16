@@ -15,13 +15,17 @@ Mã nguồn LaTeX của báo cáo đồ án Smart Logistics. Biên dịch bằng
 
 ```bash
 cd report
-latexmk            # tạo cả 3 PDF: build/main.pdf (bản đầy đủ), build/main-ch1.pdf, build/main-ch2.pdf
-latexmk main.tex   # chỉ dựng bản đầy đủ
+latexmk            # dựng build/main.pdf, rồi tự cắt build/main-ch1.pdf, build/main-ch2.pdf từ main.pdf
+python scripts/split_chapters.py  # cắt lại bản từng chương thủ công (cần: pip install pymupdf)
 latexmk -c         # xoá file phụ, giữ PDF
 python scripts/check_sources.py   # kiểm tra nguồn trích dẫn
 ```
 
-Đặt `\draftfalse` thay cho `\drafttrue` trong `main.tex` khi in bản nộp: ẩn `\todo`, bỏ tô nền `\chuaxacminh` và không in danh sách nguồn chưa xác minh.
+Bản từng chương gồm các trang của chương đó cộng phần Tài liệu tham khảo, lấy nguyên từ `main.pdf`: số trang, số mục, số hình/bảng và số trích dẫn luôn trùng với bản đầy đủ. Chỉ sửa nội dung trong `chapters/`, không có file `.tex` riêng cho từng chương.
+
+`main.tex` đang đặt `\draftfalse` (bản nộp). Đổi thành `\drafttrue` khi cần xem nháp: hiện `\todo`, tô màu `\chuaxacminh` và in thêm danh sách nguồn chưa xác minh.
+
+Danh mục tài liệu tham khảo theo chuẩn IEEE (`biblatex-ieee`), giữ chữ thẳng và giữ nguyên chữ hoa/thường của tên tài liệu như trong `refs.bib`.
 
 Lưu ý: trích dẫn nằm **bên trong** `\todo{...}` sẽ biến mất khi tắt nháp. Khi viết xong một mục, chuyển trích dẫn ra ngoài `\todo`.
 
@@ -31,13 +35,14 @@ Lưu ý: trích dẫn nằm **bên trong** `\todo{...}` sẽ biến mất khi t�
 |---|---|
 | `main.tex` | File gốc: thứ tự trang, cờ nháp, nạp chương, in tài liệu tham khảo |
 | `preamble.tex` | Gói, font, lề, định dạng tiêu đề, macro |
-| `.latexmkrc` | Cấu hình latexmk (XeLaTeX, biber, thư mục `build/`) |
+| `.latexmkrc` | Cấu hình latexmk (XeLaTeX, biber, thư mục `build/`, gọi `split_chapters.py` sau khi dựng) |
 | `frontmatter/` | Trang bìa, tóm tắt, danh mục từ viết tắt |
 | `chapters/` | Mỗi chương một file `0n-ten.tex` |
 | `figures/` | Hình ảnh (gọi bằng tên file, không cần đường dẫn) |
 | `references/refs.bib` | Cơ sở dữ liệu tài liệu tham khảo |
 | `sources/registry.csv` | Sổ nguồn: DOI/URL, ngày truy cập, người xác minh (xem `sources/README.md`) |
 | `scripts/check_sources.py` | Kiểm tra cite ↔ bib ↔ registry |
+| `scripts/split_chapters.py` | Cắt bản từng chương từ `main.pdf` |
 | `build/` | Kết quả biên dịch (không commit) |
 
 ## 4. Macro dự án
