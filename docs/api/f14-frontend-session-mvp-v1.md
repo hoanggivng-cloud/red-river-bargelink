@@ -1,5 +1,7 @@
 # F14 M4 — Frontend session MVP trên giao diện TV6
 
+> **Ghi chú 16/12/2026 (BA 0.6):** tài liệu này là hồ sơ lịch sử của code `f14-mvp-rbac.v2`. OCR_UPLOADER, EIR_REVIEWER, CATALOG_EDITOR, SHIPMENT_EDITOR là role kỹ thuật cũ, ánh xạ sang PLANNER, PLANNER (người confirm khác người upload), ADMIN, PLANNER theo [bảng ánh xạ BA mục 6.14](../ba/BA-TV4.md). Phân quyền nghiệp vụ chốt 3 role ADMIN/PLANNER/VIEWER; hợp nhất code là IMPLEMENTATION_PENDING. Nội dung bên dưới giữ nguyên.
+
 Baseline main `fa8a48ff32dc681961c195e158066429a5a5446e`: #75 TV6, #76 M2 và #77 M3 đã merge. [D1–D9](../decisions/f14-mvp-implementer-decisions-v1.md) vẫn là IMPLEMENTER_DECIDED, không tự đổi thành team/owner approval. M4 không hoàn tất F14 và không triển khai M5/M6.
 
 ## Luồng xác thực thực

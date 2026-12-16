@@ -54,7 +54,7 @@ Trong bảng, **READ** là nhóm permission đọc catalog/shipment/plan/researc
 |---|---|---|
 | F1 Danh mục | Có CRUD, bản đồ và provenance cho địa điểm/tuyến/phí | READ; chưa role nào được cấp ghi; chưa CRUD đầy đủ mọi loại danh mục đích |
 | F2 Lô hàng | Có form/Excel, dry-run, validation và transaction | READ; quyền ghi/import chưa cấp; nhập lô không tự admission F5 |
-| F3 EIR | Có session upload → OCR → pending → validate → confirm/reject → audit PostgreSQL | OCR_UPLOADER upload; EIR_REVIEWER duyệt người khác; ADMIN đọc; synthetic/test gate riêng |
+| F3 EIR | Có session upload → OCR → pending → validate → confirm/reject → audit PostgreSQL | mục tiêu: PLANNER upload và duyệt (người confirm khác người upload); ADMIN đọc; code v2 còn dùng role kỹ thuật cũ, xem BA 6.14; synthetic/test gate riêng |
 | F4 Hòa vốn/TLC | Chọn scenario/lô → Backend kiểm chuyến → so chi phí/ngưỡng/độ nhạy | PLANNER tính; thiếu phí chặn kết luận; không lưu plan |
 | F5 Kế hoạch tuần | Hybrid → NestJS → MILP → validator → persist | PLANNER tạo khi gate bật; LEGACY mặc định, TLC opt-in |
 | F6 Kết quả | KPI, bảng phân bổ và hành trình trên bản đồ từ plan đã lưu hoặc evidence offline | READ; hình học OSM khác schematic; không dùng lịch giả định làm Gantt vận hành |
@@ -89,15 +89,15 @@ F7 chỉ trình bày mức chênh lệch theo snapshot và giả định đã ch
 
 ## F. Phân quyền
 
-Actor nghiệp vụ là điều phối viên, quản trị hệ thống, cán bộ quản lý hoặc đại diện ICD/sà lan. Role RBAC là tập permission server; không tự gán tất cả trách nhiệm của một actor vào PLANNER.
+Phân quyền nghiệp vụ chốt 3 vai trò (BA mục 6.14, `f14-mvp-rbac.v3-target`, OWNER_APPROVED bởi TV1 ngày 16/12/2026): điều phối viên → PLANNER, quản trị hệ thống → ADMIN, cán bộ quản lý/giảng viên → VIEWER. Đại diện ICD/sà lan không phải role hệ thống; lịch chuyến do ADMIN nhập.
 
-| Role | Quyền hiện tại | Không được suy thêm |
+| Role | Quyền mục tiêu | Không được |
 |---|---|---|
-| ADMIN | Đọc nhóm READ và EIR; xem/đăng xuất phiên của mình; revoke phiên theo user ID | Không ghi danh mục/lô/import, không tính F4/tạo F5, không upload/review EIR; chưa CRUD user/role |
-| PLANNER | Đọc nhóm READ; tính F4/TLC/demo optimizer; tạo research plan F5; phiên của mình | Không eir:read/upload/review, không ghi danh mục/lô/import |
-| OCR_UPLOADER | Đọc EIR, upload, validate; phiên của mình | Không review; không có nhóm READ kế hoạch trong permission registry |
-| EIR_REVIEWER | Đọc EIR, validate, confirm/reject người khác; phiên của mình | Không upload; không có nhóm READ kế hoạch trong registry |
-| VIEWER | Đọc nhóm READ; phiên của mình | Không EIR session read, không tính/tạo/ghi |
+| ADMIN | Quản lý user/gán role; revoke phiên; ghi danh mục (`catalog:write`); đọc nhóm READ và EIR | Không tạo/chốt kế hoạch, không ghi lô, không upload/review EIR |
+| PLANNER | Đọc nhóm READ và EIR; ghi/import lô; tính F4/TLC; tạo và chốt kế hoạch F5; EIR upload/validate/confirm/reject | Không quản lý user, không ghi danh mục; không confirm phiếu EIR do chính mình upload |
+| VIEWER | Đọc nhóm READ; phiên của mình | Không EIR, không tính/tạo/ghi |
+
+**Trạng thái triển khai:** code hiện vẫn là `f14-mvp-rbac.v2` với 7 role kỹ thuật (thêm OCR_UPLOADER, EIR_REVIEWER, CATALOG_EDITOR, SHIPMENT_EDITOR — role kỹ thuật cũ, ánh xạ sang PLANNER/PLANNER/ADMIN/PLANNER theo bảng ánh xạ BA mục 6.14). Hợp nhất code là IMPLEMENTATION_PENDING, xem [kế hoạch](rbac-migration-plan.md).
 
 Các role hợp quyền khi server gán nhiều role. Self-review vẫn bị chặn dù một user có cả hai role EIR. Thao tác phụ thuộc capability, permission, feature gate và resource policy; auth không chứng minh OCR engine sẵn sàng hoặc dữ liệu đã xác minh.
 

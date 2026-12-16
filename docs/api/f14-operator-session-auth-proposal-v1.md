@@ -1,5 +1,7 @@
 # F14 — MVP backend sessions và permission RBAC v1
 
+> **Ghi chú 16/12/2026 (BA 0.6):** tài liệu này là hồ sơ lịch sử của code `f14-mvp-rbac.v2`. OCR_UPLOADER, EIR_REVIEWER, CATALOG_EDITOR, SHIPMENT_EDITOR là role kỹ thuật cũ, ánh xạ sang PLANNER, PLANNER (người confirm khác người upload), ADMIN, PLANNER theo [bảng ánh xạ BA mục 6.14](../ba/BA-TV4.md). Phân quyền nghiệp vụ chốt 3 role ADMIN/PLANNER/VIEWER; hợp nhất code là IMPLEMENTATION_PENDING. Nội dung bên dưới giữ nguyên.
+
 Trạng thái quyết định: **IMPLEMENTER_DECIDED D1–D9**, ngày **15/12/2026** (Asia/Ho_Chi_Minh), author **ntruonghuynh**. Đây là hợp đồng kỹ thuật MVP do implementer chịu trách nhiệm theo chỉ thị người dùng, **không phải OWNER_APPROVED/team-wide approval**, chưa phải code hoặc nghiệm thu vận hành.
 
 [Decision record D1–D9 và thẩm quyền](../decisions/f14-mvp-implementer-decisions-v1.md) thay trạng thái PENDING_APPROVAL lịch sử của proposal bằng IMPLEMENTER_DECIDED, không hồi tố approval. Main đối chiếu `10096208afb26d35b14f1b43f9402e007164233d`. Gate M2: record/contract phải được đưa vào main qua review/merge được phép trước khi tạo nhánh implementation; lần cập nhật này không tự merge hoặc triển khai.

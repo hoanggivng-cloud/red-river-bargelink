@@ -1,5 +1,7 @@
 # F3 EIR: F14 session workspace on the TV6 layout
 
+> **Ghi chú 16/12/2026 (BA 0.6):** tài liệu này là hồ sơ lịch sử của code `f14-mvp-rbac.v2`. OCR_UPLOADER, EIR_REVIEWER, CATALOG_EDITOR, SHIPMENT_EDITOR là role kỹ thuật cũ, ánh xạ sang PLANNER, PLANNER (người confirm khác người upload), ADMIN, PLANNER theo [bảng ánh xạ BA mục 6.14](../../ba/BA-TV4.md). Phân quyền nghiệp vụ chốt 3 role ADMIN/PLANNER/VIEWER; hợp nhất code là IMPLEMENTATION_PENDING. Nội dung bên dưới giữ nguyên.
+
 Full-page screenshots of the integrated F3 screen (`#/eir?tab=digitize`): app shell, PageHeader, EIR tabs and workspace.
 Captured on 15/12/2026 with Chrome headless at 1440 px and 390 px.
 
