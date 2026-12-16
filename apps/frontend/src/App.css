@@ -3973,12 +3973,59 @@ a.overview-attention-item:hover {
   border-top: 3px solid #17375e;
 }
 
+.f6-legend-line--feeder-solid {
+  border-top: 3px solid #d97706;
+}
+
 .f6-legend-line--barge {
   border-color: #0d9488;
 }
 
 .f6-legend-line--barge-dashed {
   border-top: 3px dashed #0d9488;
+}
+
+.f6-legend-line--transfer-dashed {
+  border-top: 2px dashed #64748b;
+}
+
+.f6-legend-item--note {
+  color: var(--text-muted, #475569);
+  font-size: 0.72rem;
+}
+
+.f6-plan-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.f6-plan-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: #f8fafc;
+}
+
+.f6-plan-summary-card__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted, #475569);
+}
+
+.f6-plan-summary-card__value {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.f6-plan-summary-card__sub {
+  font-size: 0.78rem;
+  color: var(--text-muted, #475569);
 }
 
 .f6-segment-list-panel {
@@ -4020,8 +4067,52 @@ a.overview-attention-item:hover {
   border-left: 3px solid #17375e;
 }
 
+.f6-segment-item--feeder {
+  border-left: 3px solid #d97706;
+}
+
 .f6-segment-item--barge {
   border-left: 3px solid #0d9488;
+}
+
+.f6-segment-item--transfer {
+  border-left: 3px solid #64748b;
+}
+
+.f6-segment-item__code {
+  font-size: 0.74rem;
+  color: var(--text-muted, #64748b);
+}
+
+.f6-trip-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.f6-trip-breakdown__card {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: #f8fafc;
+}
+
+.f6-trip-breakdown__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  margin-bottom: 4px;
+}
+
+.f6-trip-breakdown__meta {
+  font-size: 0.78rem;
+  color: var(--text-muted, #475569);
+  margin-bottom: 6px;
 }
 
 .f6-segment-item__top {

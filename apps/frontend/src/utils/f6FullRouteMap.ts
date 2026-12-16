@@ -43,6 +43,8 @@ export type F6AggregatedRouteSegment = {
   positions: [number, number][]
   tripId: string | null
   tripLabel: string | null
+  tripIds: string[]
+  tripLabels: string[]
   shipmentIds: string[]
   allocationIds: string[]
   allocations: F6AllocationViewRecord[]
@@ -60,8 +62,43 @@ export type F6FullRouteNetwork = {
   schematicSegmentCount: number
   missingGeometryNotes: string[]
   totalLots: number
+  totalContainers: number
+  totalTeu: number
   roadLots: number
+  roadContainers: number
+  roadTeu: number
   multimodalLots: number
+  multimodalContainers: number
+  multimodalTeu: number
+  bargeTripCount: number
+}
+
+export function formatNodeDisplayName(code: string, name: string): string {
+  const upper = code.trim().toUpperCase()
+  if (upper.startsWith('ICD001')) return 'ICD Quế Võ'
+  if (upper.startsWith('PORT001')) return 'TC-HICT'
+  const cleaned = name.trim()
+  if (cleaned) return cleaned
+  return code
+}
+
+export function formatSegmentTitle(
+  segment: Pick<F6AggregatedRouteSegment, 'segmentKind' | 'fromCode' | 'fromName' | 'toCode' | 'toName'>,
+): string {
+  const from = formatNodeDisplayName(segment.fromCode, segment.fromName)
+  const to = formatNodeDisplayName(segment.toCode, segment.toName)
+  switch (segment.segmentKind) {
+    case 'road_direct':
+      return `Xe tải trực tiếp: ${from} → ${to}`
+    case 'road_feeder':
+      return `Xe tải trung chuyển: ${from} → ${to}`
+    case 'barge_waterway':
+      return `Sà lan: ${from} → ${to}`
+    case 'icd_transfer':
+      return 'Trung chuyển nội bộ ICD: Cổng ICD Quế Võ → Bến sà lan ICD'
+    case 'port_transfer':
+      return 'Trung chuyển nội bộ cảng: Bến sà lan TC-HICT → Cổng TC-HICT'
+  }
 }
 
 export type F6MapFilterState =
@@ -127,8 +164,8 @@ export function buildF6FullRouteNetwork(
       segmentKind: F6RouteSegmentKind
       fromNode: F6MapNode
       toNode: F6MapNode
-      tripId: string | null
-      tripLabel: string | null
+      tripIds: string[]
+      tripLabels: string[]
       allocations: F6AllocationViewRecord[]
     }
   >()
@@ -143,36 +180,51 @@ export function buildF6FullRouteNetwork(
     allocation: F6AllocationViewRecord,
   ) => {
     if (!fromNode || !toNode || fromNode.code === toNode.code) return
+    const tripLabel = tripId ? (tripCodeById.get(tripId) ?? allocation.bargeTripSummary?.code ?? tripId) : null
     const existing = segmentBuckets.get(key)
     if (existing) {
       if (!existing.allocations.some((a) => a.allocationId === allocation.allocationId)) {
         existing.allocations.push(allocation)
       }
+      if (tripId && !existing.tripIds.includes(tripId)) {
+        existing.tripIds.push(tripId)
+      }
+      if (tripLabel && !existing.tripLabels.includes(tripLabel)) {
+        existing.tripLabels.push(tripLabel)
+      }
       return
     }
-    const tripLabel = tripId ? (tripCodeById.get(tripId) ?? allocation.bargeTripSummary?.code ?? tripId) : null
     segmentBuckets.set(key, {
       id: key,
       mode,
       segmentKind,
       fromNode,
       toNode,
-      tripId,
-      tripLabel,
+      tripIds: tripId ? [tripId] : [],
+      tripLabels: tripLabel ? [tripLabel] : [],
       allocations: [allocation],
     })
   }
 
   let roadLots = 0
+  let roadContainers = 0
+  let roadTeu = 0
   let multimodalLots = 0
+  let multimodalContainers = 0
+  let multimodalTeu = 0
+  const usedTripIds = new Set<string>()
 
   for (const row of bundle.allocations) {
     const ep: ResolvedAllocationEndpoints | undefined = mapModel.endpointsByAllocationId.get(row.allocationId)
     if (!ep) continue
 
+    const rowContainers = typeof row.containerCount === 'number' && Number.isFinite(row.containerCount) ? row.containerCount : 0
+    const rowTeu = typeof row.teuTotal === 'number' && Number.isFinite(row.teuTotal) ? row.teuTotal : 0
     const origin = ep.originCode ? nodeByCode.get(ep.originCode) : null
     if (row.mode === 'truck') {
       roadLots += 1
+      roadContainers += rowContainers
+      roadTeu += rowTeu
       const dest = ep.truckDestCode ? nodeByCode.get(ep.truckDestCode) : null
       addToBucket(
         `road_direct:${ep.originCode}->${ep.truckDestCode}`,
@@ -185,6 +237,9 @@ export function buildF6FullRouteNetwork(
       )
     } else {
       multimodalLots += 1
+      multimodalContainers += rowContainers
+      multimodalTeu += rowTeu
+      if (row.bargeTripId) usedTripIds.add(row.bargeTripId)
       const icdGate = ep.icdGateCode ? nodeByCode.get(ep.icdGateCode) : null
       const icdBerth = ep.icdBerthCode ? nodeByCode.get(ep.icdBerthCode) : null
       const bargeDest = ep.bargeDestCode ? nodeByCode.get(ep.bargeDestCode) : null
@@ -210,10 +265,10 @@ export function buildF6FullRouteNetwork(
         null,
         row,
       )
-      // Leg 3: ICD001_BERTH -> PORT001_BERTH (waterway grouped per barge trip if present)
+      // Leg 3: ICD001_BERTH -> PORT001_BERTH (single shared waterway corridor across barge trips)
       if (row.bargeTripId) {
         addToBucket(
-          `barge_waterway:${ep.icdBerthCode}->${ep.bargeDestCode}:${row.bargeTripId}`,
+          `barge_waterway:${ep.icdBerthCode}->${ep.bargeDestCode}`,
           'barge',
           'barge_waterway',
           icdBerth,
@@ -245,7 +300,10 @@ export function buildF6FullRouteNetwork(
     const osmGeom = isRoad ? findRoadGeometry(bucket.fromNode.code, bucket.toNode.code) : null
 
     let geometryKind: F6RouteGeometryKind = 'schematic'
-    let geometryLabel = 'Tuyến minh họa – chưa có hình học thực tế'
+    let geometryLabel =
+      bucket.segmentKind === 'barge_waterway'
+        ? 'Tuyến sà lan minh họa – chưa xác minh hình học đường thủy'
+        : 'Tuyến minh họa – chưa có hình học thực tế'
     let distanceKm: number | null = null
     let positions: [number, number][] = [
       [bucket.fromNode.latitude, bucket.fromNode.longitude],
@@ -254,7 +312,7 @@ export function buildF6FullRouteNetwork(
 
     if (osmGeom && osmGeom.positions.length >= 2) {
       geometryKind = 'osm_verified'
-      geometryLabel = 'Hình học thực tế (OSM)'
+      geometryLabel = 'Hình học đường bộ OSM – chưa xác minh thực địa'
       distanceKm = osmGeom.distanceKm
       positions = osmGeom.positions
       osmRouteCount += 1
@@ -286,8 +344,10 @@ export function buildF6FullRouteNetwork(
       geometryLabel,
       distanceKm,
       positions,
-      tripId: bucket.tripId,
-      tripLabel: bucket.tripLabel,
+      tripId: bucket.tripIds[0] ?? null,
+      tripLabel: bucket.tripLabels.length > 0 ? bucket.tripLabels.join(', ') : null,
+      tripIds: bucket.tripIds,
+      tripLabels: bucket.tripLabels,
       shipmentIds: bucket.allocations.map((a) => a.shipmentId),
       allocationIds: bucket.allocations.map((a) => a.allocationId),
       allocations: bucket.allocations,
@@ -305,8 +365,15 @@ export function buildF6FullRouteNetwork(
     schematicSegmentCount,
     missingGeometryNotes: Array.from(missingSet),
     totalLots: bundle.allocations.length,
+    totalContainers: roadContainers + multimodalContainers,
+    totalTeu: roadTeu + multimodalTeu,
     roadLots,
+    roadContainers,
+    roadTeu,
     multimodalLots,
+    multimodalContainers,
+    multimodalTeu,
+    bargeTripCount: usedTripIds.size,
   }
 }
 

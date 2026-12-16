@@ -67,6 +67,7 @@ import {
 } from '../utils/resultsViewHelpers'
 import {
   buildF6FullRouteNetwork,
+  formatSegmentTitle,
   isSegmentHighlighted,
   type F6AggregatedRouteSegment,
   type F6MapFilterState,
@@ -943,7 +944,38 @@ function PlanResultsPage() {
               }
             >
               {fullRouteNetwork && (
-                <div className="f6-map-filters" role="region" aria-label="Bộ lọc tuyến bản đồ">
+                <>
+                  <div className="f6-plan-summary-strip" role="region" aria-label="Tóm tắt phân bổ kế hoạch">
+                    <div className="f6-plan-summary-card">
+                      <span className="f6-plan-summary-card__label">Tổng kế hoạch</span>
+                      <strong className="f6-plan-summary-card__value">{fullRouteNetwork.totalLots} lô</strong>
+                      <span className="f6-plan-summary-card__sub">
+                        {fullRouteNetwork.totalContainers} container · {fullRouteNetwork.totalTeu} TEU
+                      </span>
+                    </div>
+                    <div className="f6-plan-summary-card">
+                      <span className="f6-plan-summary-card__label">Xe tải trực tiếp</span>
+                      <strong className="f6-plan-summary-card__value">{fullRouteNetwork.roadLots} lô</strong>
+                      <span className="f6-plan-summary-card__sub">
+                        {fullRouteNetwork.roadContainers} container · {fullRouteNetwork.roadTeu} TEU
+                      </span>
+                    </div>
+                    <div className="f6-plan-summary-card">
+                      <span className="f6-plan-summary-card__label">Đi sà lan (đa phương thức)</span>
+                      <strong className="f6-plan-summary-card__value">{fullRouteNetwork.multimodalLots} lô</strong>
+                      <span className="f6-plan-summary-card__sub">
+                        {fullRouteNetwork.multimodalContainers} container · {fullRouteNetwork.multimodalTeu} TEU
+                      </span>
+                    </div>
+                    <div className="f6-plan-summary-card">
+                      <span className="f6-plan-summary-card__label">Chuyến sà lan sử dụng</span>
+                      <strong className="f6-plan-summary-card__value">{fullRouteNetwork.bargeTripCount} chuyến</strong>
+                      <span className="f6-plan-summary-card__sub">
+                        {tripSummaries.length > 0 ? tripSummaries.map((t) => t.code).join(', ') : 'Chưa có chuyến'}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="f6-map-filters" role="region" aria-label="Bộ lọc tuyến bản đồ">
                   <div className="f6-map-filter-pills">
                     <button
                       type="button"
@@ -1000,6 +1032,7 @@ function PlanResultsPage() {
                     </select>
                   </label>
                 </div>
+                </>
               )}
 
               <div className={`f6-map-layout${isMapExpanded ? ' f6-map-layout--expanded' : ''}`}>
@@ -1019,6 +1052,7 @@ function PlanResultsPage() {
                       selectedNodeCode={activeSelection.nodeCode}
                       onSelectNode={handleSelectNode}
                       onSelectShipment={handleSelectShipment}
+                      planId={f6Bundle.planId}
                       routeNetwork={fullRouteNetwork}
                       filter={activeMapFilter}
                       selectedSegmentId={activeSelection.segmentId}
@@ -1034,11 +1068,11 @@ function PlanResultsPage() {
                     <div className="page-stack">
                       <div className="f6-journey-panel__head">
                         <div>
-                          <div className="cell-secondary">
-                            {selectedSegment.mode === 'barge' ? 'Chặng sà lan / trung chuyển' : 'Tuyến đường bộ'}
+                          <div className="cell-secondary" title={`${selectedSegment.fromCode} → ${selectedSegment.toCode}`}>
+                            Mã chặng: {selectedSegment.fromCode} → {selectedSegment.toCode}
                             {selectedSegment.tripLabel ? ` · Chuyến ${selectedSegment.tripLabel}` : ''}
                           </div>
-                          <strong>{selectedSegment.fromCode} → {selectedSegment.toCode}</strong>
+                          <strong>{formatSegmentTitle(selectedSegment)}</strong>
                         </div>
                         <button
                           type="button"
@@ -1077,21 +1111,67 @@ function PlanResultsPage() {
                           <strong className="f6-num">{formatVnd(selectedSegment.allocationsTotalCostVnd?.toString() ?? null)}</strong>
                         </div>
                       </div>
-                      <div>
-                        <div className="cell-secondary" style={{ marginBottom: 6 }}>Các lô sử dụng tuyến này (bấm để xem cả hành trình):</div>
-                        <div className="f6-node-shipments">
-                          {selectedSegment.allocations.map((row) => (
-                            <button
-                              key={row.allocationId}
-                              type="button"
-                              className="btn btn--secondary btn--sm"
-                              onClick={() => handleSelectShipment(row.shipmentId)}
-                            >
-                              {row.shipmentReferenceCode ?? formatPlanShortId(row.shipmentId)} ({row.teuTotal ?? '—'} TEU)
-                            </button>
-                          ))}
+                      {selectedSegment.segmentKind === 'barge_waterway' && selectedSegment.tripIds.length > 0 ? (
+                        <div className="f6-trip-breakdown">
+                          <div className="cell-secondary">Chi tiết theo chuyến sà lan trên hành lang này:</div>
+                          {selectedSegment.tripIds.map((tripId) => {
+                            const tripSummary = tripSummaries.find((t) => t.tripId === tripId)
+                            const tripAllocs = selectedSegment.allocations.filter((a) => a.bargeTripId === tripId)
+                            const tripContainers = tripAllocs.reduce((acc, a) => acc + (a.containerCount ?? 0), 0)
+                            const tripTeu = tripAllocs.reduce((acc, a) => acc + (a.teuTotal ?? 0), 0)
+                            const tripCode = tripSummary?.code ?? tripId
+                            const capText =
+                              tripSummary?.capacityTeu !== null && tripSummary?.capacityTeu !== undefined
+                                ? ` · Sức chứa ${tripTeu}/${tripSummary.capacityTeu} TEU (${formatPercentVi((tripTeu / tripSummary.capacityTeu) * 100, 1)})`
+                                : ''
+                            return (
+                              <div key={tripId} className="f6-trip-breakdown__card">
+                                <div className="f6-trip-breakdown__header">
+                                  <span>Chuyến {tripCode}</span>
+                                  <button
+                                    type="button"
+                                    className="btn btn--secondary btn--sm"
+                                    onClick={() => updateMapFilter({ kind: 'trip', tripId })}
+                                  >
+                                    Lọc chuyến
+                                  </button>
+                                </div>
+                                <div className="f6-trip-breakdown__meta">
+                                  {tripAllocs.length} lô · {tripContainers} container · {tripTeu} TEU{capText}
+                                </div>
+                                <div className="f6-node-shipments">
+                                  {tripAllocs.map((row) => (
+                                    <button
+                                      key={row.allocationId}
+                                      type="button"
+                                      className="btn btn--secondary btn--sm"
+                                      onClick={() => handleSelectShipment(row.shipmentId)}
+                                    >
+                                      {row.shipmentReferenceCode ?? formatPlanShortId(row.shipmentId)} ({row.teuTotal ?? '—'} TEU)
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            )
+                          })}
                         </div>
-                      </div>
+                      ) : (
+                        <div>
+                          <div className="cell-secondary" style={{ marginBottom: 6 }}>Các lô sử dụng tuyến này (bấm để xem cả hành trình):</div>
+                          <div className="f6-node-shipments">
+                            {selectedSegment.allocations.map((row) => (
+                              <button
+                                key={row.allocationId}
+                                type="button"
+                                className="btn btn--secondary btn--sm"
+                                onClick={() => handleSelectShipment(row.shipmentId)}
+                              >
+                                {row.shipmentReferenceCode ?? formatPlanShortId(row.shipmentId)} ({row.teuTotal ?? '—'} TEU)
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   ) : selectedAllocation ? (
                     <div className="page-stack">
@@ -1320,25 +1400,49 @@ function PlanResultsPage() {
                         <StatusBadge tone="neutral">{visibleSegmentsInPanel.length} tuyến</StatusBadge>
                       </div>
                       <div className="f6-segment-list">
-                        {visibleSegmentsInPanel.map((seg) => (
-                          <button
-                            key={seg.id}
-                            type="button"
-                            className={`f6-segment-item f6-segment-item--${seg.mode}`}
-                            onClick={() => handleSelectSegment(seg.id)}
-                          >
-                            <div className="f6-segment-item__top">
-                              <strong>{seg.fromCode} → {seg.toCode}</strong>
-                              <span className={`f6-step-tag f6-step-tag--${seg.mode}`}>
-                                {seg.tripLabel ? `Sà lan ${seg.tripLabel}` : seg.mode === 'road' ? 'Xe tải' : 'Trung chuyển'}
-                              </span>
-                            </div>
-                            <div className="f6-segment-item__meta">
-                              <span>{seg.lotCount} lô · {seg.containerCount ?? '—'} cont · {seg.teuTotal ?? '—'} TEU</span>
-                              <span>{seg.geometryKind === 'osm_verified' ? `${seg.distanceKm ?? ''} km OSM` : 'Minh họa nét đứt'}</span>
-                            </div>
-                          </button>
-                        ))}
+                        {visibleSegmentsInPanel.map((seg) => {
+                          const itemVariant =
+                            seg.segmentKind === 'road_direct'
+                              ? 'road'
+                              : seg.segmentKind === 'road_feeder'
+                                ? 'feeder'
+                                : seg.segmentKind === 'barge_waterway'
+                                  ? 'barge'
+                                  : 'transfer'
+                          const badgeLabel =
+                            seg.segmentKind === 'road_direct'
+                              ? 'Xe tải trực tiếp'
+                              : seg.segmentKind === 'road_feeder'
+                                ? 'Xe tải đến ICD'
+                                : seg.segmentKind === 'barge_waterway'
+                                  ? seg.tripLabel
+                                    ? `Sà lan (${seg.tripLabel})`
+                                    : 'Sà lan'
+                                  : 'Trung chuyển nội bộ'
+                          return (
+                            <button
+                              key={seg.id}
+                              type="button"
+                              className={`f6-segment-item f6-segment-item--${itemVariant}`}
+                              onClick={() => handleSelectSegment(seg.id)}
+                              title={`${seg.fromCode} → ${seg.toCode}`}
+                            >
+                              <div className="f6-segment-item__top">
+                                <strong>{formatSegmentTitle(seg)}</strong>
+                                <span className={`f6-step-tag f6-step-tag--${seg.mode}`}>
+                                  {badgeLabel}
+                                </span>
+                              </div>
+                              <div className="f6-segment-item__code">
+                                {seg.fromCode} → {seg.toCode}
+                              </div>
+                              <div className="f6-segment-item__meta">
+                                <span>{seg.lotCount} lô · {seg.containerCount ?? '—'} cont · {seg.teuTotal ?? '—'} TEU</span>
+                                <span>{seg.geometryKind === 'osm_verified' ? `${seg.distanceKm ?? ''} km OSM` : 'Minh họa nét đứt'}</span>
+                              </div>
+                            </button>
+                          )
+                        })}
                       </div>
                     </div>
                   )}

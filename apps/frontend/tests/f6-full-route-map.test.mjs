@@ -96,10 +96,17 @@ test('F6 Full Route Map renders all 26 lots (8 ROAD + 18 MULTIMODAL on J1/J2) of
   const mapModel = results.buildF6MapModel(bundle, nodeEvidence)
   const net = fullRouteMap.buildF6FullRouteNetwork(bundle, mapModel)
 
-  // 1-3. Check 26 lots = 8 ROAD + 18 MULTIMODAL
+  // 1-3. Check 26 lots = 8 ROAD (19 cont / 38 TEU) + 18 MULTIMODAL (34 cont / 49 TEU), 2 barge trips
   assert.equal(net.totalLots, 26)
+  assert.equal(net.totalContainers, 53)
+  assert.equal(net.totalTeu, 87)
   assert.equal(net.roadLots, 8)
+  assert.equal(net.roadContainers, 19)
+  assert.equal(net.roadTeu, 38)
   assert.equal(net.multimodalLots, 18)
+  assert.equal(net.multimodalContainers, 34)
+  assert.equal(net.multimodalTeu, 49)
+  assert.equal(net.bargeTripCount, 2)
 
   const roadDirectSegs = net.segments.filter((s) => s.segmentKind === 'road_direct')
   const roadFeederSegs = net.segments.filter((s) => s.segmentKind === 'road_feeder')
@@ -113,9 +120,10 @@ test('F6 Full Route Map renders all 26 lots (8 ROAD + 18 MULTIMODAL on J1/J2) of
   assert.equal(waterwaySegs.reduce((sum, s) => sum + s.lotCount, 0), 18)
   assert.equal(portTransferSegs.reduce((sum, s) => sum + s.lotCount, 0), 18)
 
-  // 4. Barge trips mapped (J1/J2)
-  const tripIdsOnWaterway = new Set(waterwaySegs.map((s) => s.tripId))
-  assert.ok(tripIdsOnWaterway.size >= 1)
+  // 4. Single shared waterway corridor containing both J1 and J2 trips
+  assert.equal(waterwaySegs.length, 1)
+  assert.equal(waterwaySegs[0].tripIds.length, 2)
+  assert.equal(fullRouteMap.formatSegmentTitle(waterwaySegs[0]), 'Sà lan: ICD Quế Võ → TC-HICT')
 
   // 5 & 7. No unused segments & unique aggregated segment IDs
   for (const seg of net.segments) {
@@ -123,16 +131,26 @@ test('F6 Full Route Map renders all 26 lots (8 ROAD + 18 MULTIMODAL on J1/J2) of
   }
   assert.equal(new Set(net.segments.map((s) => s.id)).size, net.segments.length)
 
-  // 10. Real OSM geometry for roads vs schematic for waterway/transfers
+  // 10. OSM geometry label & schematic waterway/transfer labels
   for (const seg of [...roadDirectSegs, ...roadFeederSegs]) {
     assert.equal(seg.geometryKind, 'osm_verified', `Expected OSM geometry for ${seg.id}`)
+    assert.equal(seg.geometryLabel, 'Hình học đường bộ OSM – chưa xác minh thực địa')
     assert.ok(seg.positions.length > 2, `Expected multi-point OSM polyline for ${seg.id}`)
     assert.ok(seg.distanceKm > 0)
   }
-  for (const seg of [...icdTransferSegs, ...waterwaySegs, ...portTransferSegs]) {
+  assert.equal(waterwaySegs[0].geometryKind, 'schematic')
+  assert.equal(waterwaySegs[0].geometryLabel, 'Tuyến sà lan minh họa – chưa xác minh hình học đường thủy')
+  for (const seg of [...icdTransferSegs, ...portTransferSegs]) {
     assert.equal(seg.geometryKind, 'schematic')
-    assert.match(seg.geometryLabel, /Tuyến minh họa/)
+    assert.equal(seg.geometryLabel, 'Tuyến minh họa – chưa có hình học thực tế')
   }
+
+  // Filter by individual trip J1/J2 works on the shared waterway corridor and feeder legs
+  const firstTripId = waterwaySegs[0].tripIds[0]
+  assert.equal(
+    fullRouteMap.isSegmentHighlighted(waterwaySegs[0], { kind: 'trip', tripId: firstTripId }, null, null),
+    true,
+  )
 
   // 6. Selecting 1 multimodal shipment highlights all 4 legs
   const sampleMulti = allocations.find((a) => a.mode === 'barge')

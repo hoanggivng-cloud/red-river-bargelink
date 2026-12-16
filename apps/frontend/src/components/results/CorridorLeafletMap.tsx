@@ -4,15 +4,14 @@ import 'leaflet/dist/leaflet.css'
 import type { F6AllocationViewRecord } from '../../types/planning'
 import { formatCoordinates } from '../../utils/formatters'
 import {
-  decideF6ViewportFit,
   MAP_NODE_ROLE_META,
   selectFocusMapElements,
   type F6MapModel,
   type F6MapNode,
   type F6SchematicLeg,
-  type F6ViewportState,
 } from '../../utils/resultsViewHelpers'
 import {
+  formatSegmentTitle,
   isSegmentHighlighted,
   type F6AggregatedRouteSegment,
   type F6FullRouteNetwork,
@@ -34,6 +33,7 @@ type CorridorLeafletMapProps = {
   onSelectShipment: (shipmentId: string) => void
   /** `catalog` shows F1 locations without a plan: no journey or schematic controls. */
   variant?: 'plan' | 'catalog'
+  planId?: string | null
   routeNetwork?: F6FullRouteNetwork | null
   filter?: F6MapFilterState
   selectedSegmentId?: string | null
@@ -49,12 +49,9 @@ const VEHICLES_PANE = 'f6VehiclesPane'
 const MARKERS_PANE = 'f6MarkersPane'
 
 const ROAD_COLOR = '#17375e'
+const FEEDER_COLOR = '#d97706'
 const BARGE_COLOR = '#0d9488'
-const EMPTY_VIEWPORT: F6ViewportState = {
-  initialized: false,
-  selectionKey: null,
-  fittedSelection: false,
-}
+const TRANSFER_COLOR = '#64748b'
 
 function getPinAnchorForRole(role: F6MapNode['role']): [number, number] {
   // Separate ICD_GATE / ICD_BERTH & PORT_GATE / PORT_BERTH labels without moving real coordinates
@@ -275,9 +272,9 @@ function fitCorridorBounds(map: L.Map, nodes: F6MapNode[]): void {
     nodes.map((n) => [n.latitude, n.longitude] as [number, number]),
   )
   map.fitBounds(bounds, {
-    paddingTopLeft: [40, 40],
-    paddingBottomRight: [110, 72],
-    maxZoom: 12,
+    paddingTopLeft: [48, 48],
+    paddingBottomRight: [68, 132],
+    maxZoom: 11,
   })
 }
 
@@ -288,36 +285,9 @@ function fitJourneyBounds(map: L.Map, nodes: F6MapNode[]): void {
   )
   map.fitBounds(bounds, {
     paddingTopLeft: [54, 54],
-    paddingBottomRight: [120, 82],
+    paddingBottomRight: [80, 128],
     maxZoom: 11,
   })
-}
-
-function buildOffsetCurve(
-  start: [number, number],
-  end: [number, number],
-  offsetIndex: number,
-): [number, number][] {
-  const lat1 = start[0]
-  const lon1 = start[1]
-  const lat2 = end[0]
-  const lon2 = end[1]
-  const dLat = lat2 - lat1
-  const dLon = lon2 - lon1
-  const len = Math.hypot(dLat, dLon)
-  if (len === 0) return [start, end]
-  // Perpendicular vector for parallel barge trip curves
-  const nx = -dLon / len
-  const ny = dLat / len
-  const signedOffset = (offsetIndex % 2 === 0 ? 1 : -1) * (0.025 + Math.floor(offsetIndex / 2) * 0.022)
-  const pts: [number, number][] = []
-  const steps = 16
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps
-    const arch = Math.sin(Math.PI * t) * signedOffset
-    pts.push([lat1 + dLat * t + nx * arch, lon1 + dLon * t + ny * arch])
-  }
-  return pts
 }
 
 export default function CorridorLeafletMap({
@@ -327,6 +297,7 @@ export default function CorridorLeafletMap({
   onSelectNode,
   onSelectShipment,
   variant = 'plan',
+  planId = null,
   routeNetwork = null,
   filter = { kind: 'all' },
   selectedSegmentId = null,
@@ -343,7 +314,7 @@ export default function CorridorLeafletMap({
   const vehiclesLayerRef = useRef<L.LayerGroup | null>(null)
   const arrowsLayerRef = useRef<L.LayerGroup | null>(null)
   const activeLegsRef = useRef<F6SchematicLeg[]>([])
-  const viewportRef = useRef(EMPTY_VIEWPORT)
+  const lastFitScopeRef = useRef<string | null>(null)
   const hasTileLoadedRef = useRef(false)
   const tileErrorCountRef = useRef(0)
 
@@ -367,14 +338,13 @@ export default function CorridorLeafletMap({
   )
 
   const hasNodes = mapModel.nodes.length > 0
-  const selectionKey =
-    selectedAllocation
-      ? `${selectedAllocation.planId}:${selectedAllocation.allocationId}`
-      : null
   const journeyNodes = useMemo(
     () => mapModel.nodes.filter((node) => focusElements.journeyNodeCodes.has(node.code)),
     [mapModel.nodes, focusElements.journeyNodeCodes],
   )
+  const planFitScope = isCatalog
+    ? `catalog:${mapModel.nodes.length}`
+    : `${planId ?? 'no-plan'}:${mapModel.nodes.length}:${routeNetwork?.segments.length ?? 0}`
 
   useEffect(() => {
     const el = containerRef.current
@@ -485,11 +455,11 @@ export default function CorridorLeafletMap({
       markersLayerRef.current = null
       nodeMarkers.clear()
       activeLegsRef.current = []
-      viewportRef.current = EMPTY_VIEWPORT
+      lastFitScopeRef.current = null
     }
   }, [])
 
-  // Render full MILP route network (OSM solid road geometry + dashed schematic waterway/transfer)
+  // Render full MILP route network (4 distinct leg types: direct road, feeder road, shared dashed barge, internal transfer)
   useEffect(() => {
     const map = mapRef.current
     const routesLayer = routesLayerRef.current
@@ -500,7 +470,6 @@ export default function CorridorLeafletMap({
     routesLayer.clearLayers()
 
     if (!isCatalog && routeNetwork && routeNetwork.segments.length > 0) {
-      let bargeCurveIdx = 0
       const orderedSegments: F6AggregatedRouteSegment[] = [...routeNetwork.segments].sort((a, b) => {
         const aHi = isSegmentHighlighted(a, filter, selectedAllocation?.shipmentId ?? null, selectedSegmentId) ? 1 : 0
         const bHi = isSegmentHighlighted(b, filter, selectedAllocation?.shipmentId ?? null, selectedSegmentId) ? 1 : 0
@@ -508,7 +477,15 @@ export default function CorridorLeafletMap({
       })
 
       for (const seg of orderedSegments) {
-        const color = seg.mode === 'barge' ? BARGE_COLOR : ROAD_COLOR
+        const color =
+          seg.segmentKind === 'road_direct'
+            ? ROAD_COLOR
+            : seg.segmentKind === 'road_feeder'
+              ? FEEDER_COLOR
+              : seg.segmentKind === 'barge_waterway'
+                ? BARGE_COLOR
+                : TRANSFER_COLOR
+
         const highlighted = isSegmentHighlighted(
           seg,
           filter,
@@ -520,37 +497,40 @@ export default function CorridorLeafletMap({
           Boolean(selectedAllocation) ||
           filter.kind !== 'all'
 
-        let points = seg.positions
-        if (seg.geometryKind === 'schematic' && seg.segmentKind === 'barge_waterway') {
-          points = buildOffsetCurve(seg.positions[0], seg.positions[1], bargeCurveIdx)
-          bargeCurveIdx += 1
-        }
-
+        const isInternalTransfer =
+          seg.segmentKind === 'icd_transfer' || seg.segmentKind === 'port_transfer'
         const isDashed = seg.geometryKind === 'schematic'
         const dashArray = !isDashed
           ? undefined
           : seg.segmentKind === 'barge_waterway'
             ? '8 6'
-            : '3 5'
+            : '3 4'
 
-        const line = L.polyline(points, {
+        const weight = isInternalTransfer
+          ? highlighted
+            ? (hasFocusFilter ? 2.6 : 1.9)
+            : 1.4
+          : highlighted
+            ? (hasFocusFilter ? 4.2 : 3.0)
+            : 2.0
+
+        const line = L.polyline(seg.positions, {
           pane: ROUTES_PANE,
           color,
-          weight: highlighted ? (hasFocusFilter ? 4.4 : 3.2) : 2,
+          weight,
           opacity: highlighted ? 0.94 : 0.18,
           dashArray,
           lineCap: 'round',
           lineJoin: 'round',
         })
 
+        const title = formatSegmentTitle(seg)
         const tripTag = seg.tripLabel ? ` · Chuyến ${seg.tripLabel}` : ''
-        const geomTag = seg.geometryKind === 'osm_verified'
-          ? `Hình học thực tế (OSM${seg.distanceKm ? ` · ${seg.distanceKm} km` : ''})`
-          : 'Tuyến minh họa – chưa có hình học thực tế'
+        const distTag = seg.geometryKind === 'osm_verified' && seg.distanceKm ? ` (${seg.distanceKm} km)` : ''
         const statsTag = `${seg.lotCount} lô · ${seg.containerCount ?? '—'} cont · ${seg.teuTotal ?? '—'} TEU`
         line.bindTooltip(
           tooltipText(
-            `${seg.mode === 'barge' ? 'Sà lan / Kết hợp' : 'Xe tải'}${tripTag}: ${seg.fromCode} → ${seg.toCode} (${statsTag}) — ${geomTag}`,
+            `${title}${tripTag}${distTag} · ${statsTag} — ${seg.geometryLabel}`,
           ),
           { sticky: true },
         )
@@ -650,16 +630,15 @@ export default function CorridorLeafletMap({
     if (hasNodes) mapRef.current?.invalidateSize({ pan: false })
   }, [hasNodes, isExpanded])
 
+  // Auto-fit only when plan/catalog scope changes; never reset zoom while user pans/zooms or clicks lots
   useEffect(() => {
     const map = mapRef.current
-    if (!map) return
-    const decision = decideF6ViewportFit(
-      viewportRef.current, selectionKey, hasNodes, journeyNodes.length > 0,
-    )
-    viewportRef.current = decision.state
-    if (decision.fit === 'journey') fitJourneyBounds(map, journeyNodes)
-    if (decision.fit === 'corridor') fitCorridorBounds(map, mapModel.nodes)
-  }, [hasNodes, journeyNodes, mapModel.nodes, selectionKey])
+    if (!map || !hasNodes) return
+    if (lastFitScopeRef.current !== planFitScope) {
+      lastFitScopeRef.current = planFitScope
+      fitCorridorBounds(map, mapModel.nodes)
+    }
+  }, [hasNodes, mapModel.nodes, planFitScope])
 
   return (
     <div className="f6-map-shell">
@@ -687,7 +666,7 @@ export default function CorridorLeafletMap({
           {!isCatalog && routeNetwork && (
             <>
               <StatusBadge tone="info">
-                {routeNetwork.osmRouteCount} tuyến đường bộ OSM thực tế
+                {routeNetwork.osmRouteCount} tuyến đường bộ OSM
               </StatusBadge>
               {routeNetwork.schematicSegmentCount > 0 && (
                 <StatusBadge tone="neutral">
@@ -716,8 +695,9 @@ export default function CorridorLeafletMap({
         >
           <InfoIcon size={14} />
           <span>
-            <strong>Nét liền xanh navy:</strong> hình học đường bộ OSM thực tế.{' '}
-            <strong>Nét đứt xanh ngọc:</strong> Tuyến minh họa – chưa có hình học thực tế (đường thủy & nối cổng–bến; không dùng tính lại khoảng cách/chi phí).
+            <strong>Nét liền (xanh navy / cam):</strong> Hình học đường bộ OSM – chưa xác minh thực địa.{' '}
+            <strong>Nét đứt xanh ngọc:</strong> Tuyến sà lan minh họa – chưa xác minh hình học đường thủy (không dùng tính khoảng cách/chi phí).{' '}
+            <strong>Nét đứt xám:</strong> Trung chuyển nội bộ cổng–bến (minh họa).
           </span>
         </div>
       )}
@@ -773,11 +753,25 @@ export default function CorridorLeafletMap({
             <div className="f6-floating-legend__routes">
               <span className="f6-legend-item">
                 <span className="f6-legend-line f6-legend-line--road-solid" />
-                <span>Xe tải (OSM thực tế)</span>
+                <span>Xe tải trực tiếp</span>
+              </span>
+              <span className="f6-legend-item">
+                <span className="f6-legend-line f6-legend-line--feeder-solid" />
+                <span>Xe tải đến ICD</span>
               </span>
               <span className="f6-legend-item">
                 <span className="f6-legend-line f6-legend-line--barge-dashed" />
-                <span>Sà lan / trung chuyển (Minh họa nét đứt)</span>
+                <span>Sà lan</span>
+              </span>
+              <span className="f6-legend-item">
+                <span className="f6-legend-line f6-legend-line--transfer-dashed" />
+                <span>Trung chuyển nội bộ</span>
+              </span>
+              <span className="f6-legend-item f6-legend-item--note">
+                <span>Nét liền: Hình học đường bộ OSM – chưa xác minh thực địa</span>
+              </span>
+              <span className="f6-legend-item f6-legend-item--note">
+                <span>Nét đứt: Tuyến minh họa</span>
               </span>
             </div>
           )}
