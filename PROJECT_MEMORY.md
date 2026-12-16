@@ -1,5 +1,12 @@
 # Bộ nhớ dự án — Red River BargeLink
 
+## Backend → Optimizer connection fix — 2026-12-16
+
+- Branch feature/research-tlc-alignment@e5e4ec5. Root cause of F4 "So sánh chi phí" 502: user's local NestJS (`npm run start:dev`, PID 2404) inherited shell env copied from root Docker `.env` (`OPTIMIZER_URL=http://optimizer:8000`, `OCR_URL=http://ocr:8000`); shell env overrides `apps/backend/.env` (`localhost:8001`). Host cannot resolve `optimizer` (ENOTFOUND), and all Docker containers had exited 255 ~2 h earlier. No config file was wrong.
+- Started Python optimizer locally per README on 127.0.0.1:8001 (F5_RESEARCH_ROOT=E:\DATTSM, OPTIMIZER_ALLOW_SYNTHETIC=true, RESEARCH_PLANNING_ENABLED=true); `/health` 200. User's Backend 3000 NOT restarted (still reports optimizer down) — needs restart in a shell without the Docker env, or with `OPTIMIZER_URL=http://127.0.0.1:8001`.
+- Verified with a temporary Backend on :3003 (same dist/DB, OPTIMIZER_URL=127.0.0.1:8001; stopped afterwards): health optimizer=up; F4 TLC HYB_LOW_DRY_R1 L001+L002 / J1 / β=2000 bps → HTTP 200, road 56,200,800, multimodal 55,030,880, delta 1,169,920 (2.08%), 6 sensitivity variants; Backend `result` equals direct Python `/v1/breakeven` on `provenance.calculationInput` (VND as lossless strings). Same request on :3000 → 502. F5 v2 via `/optimizer-research/f5/solve` (BASE CONTROL, no DB write): cheapest 151,915,200 / balanced ε=3024 152,556,800 / green Δ=500,000 152,236,000, all OPTIMAL, 16 assignments. Research-planning solve route open (422 on empty body). No F5 plan persisted; no DB writes.
+- Frontend: added `components/planning/f4Errors.ts` (SERVICE_UNAVAILABLE / INSUFFICIENT_DATA / TRIP_INELIGIBLE / OTHER) used by F4 workflow; ROAD recommendation now says "Phương án sà lan không tiết kiệm chi phí". lint/typecheck/build pass; classifier 6/6 cases pass (esbuild scratch run). Backend global filter drops `reasons` from 400 bodies. Not committed.
+
 ## Current system flow source review — 2026-12-16
 
 - Read-only code review on feature/research-tlc-alignment@8d58873; initial Git status clean. Compared current controllers, React routing/data services, research planning persistence, F4 workflow, TLC comparison and Python MILP/multiobjective adapters with existing memory and README. No application/data/config changes, service restarts, DB writes, Git commit/push or fresh test/E2E execution.

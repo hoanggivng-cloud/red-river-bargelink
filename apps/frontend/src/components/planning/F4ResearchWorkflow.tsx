@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { checkResearchBreakeven, listBreakevenOptions, listImportedScenarios, type ImportedScenario, type ResearchBreakevenResponse } from '../../api/researchPlanning'
 import { calculateTlc, getTlcOptions, type TlcReply } from '../../api/researchTotalCost'
-import { formatApiError, isAbortError } from '../../api/client'
+import { isAbortError } from '../../api/client'
+import { classifyF4Error, type F4ErrorView } from './f4Errors'
 import { SectionCard } from '../ui/SectionCard'
 import { ResearchBreakevenResult } from './ResearchBreakevenPanel'
 import { TotalCostResult, TotalCostSensitivity } from './TotalCostResult'
@@ -11,6 +12,13 @@ import './f4Workflow.css'
 
 // Preserve the existing F4 initial configuration (1000 bps); only the input unit changes.
 const INITIAL_BETA_BPS = 1000
+
+function F4ErrorMessage({ error }: { error: F4ErrorView }) {
+  return <div className={`f4-error f4-error--${error.kind.toLowerCase()}`} data-error-kind={error.kind}>
+    <p><strong>{error.title}.</strong> {error.message}</p>
+    {error.details.length > 0 && <ul>{error.details.map(d => <li key={d}>{d}</li>)}</ul>}
+  </div>
+}
 
 export function ResearchTotalCostPanel() {
   const [scenarios, setScenarios] = useState<ImportedScenario[]>([])
@@ -22,8 +30,8 @@ export function ResearchTotalCostPanel() {
   const [aligned, setAligned] = useState(false)
   const [loading, setLoading] = useState(true)
   const [reload, setReload] = useState(0)
-  const [error, setError] = useState('')
-  const [options, setOptions] = useState<{ key: string; trips: DisplayTrip[]; raw: unknown; error: string } | null>(null)
+  const [error, setError] = useState<F4ErrorView | null>(null)
+  const [options, setOptions] = useState<{ key: string; trips: DisplayTrip[]; raw: unknown; error: F4ErrorView | null } | null>(null)
   const [result, setResult] = useState<{ key: string; reply: TlcReply | null; sourceReply: ResearchBreakevenResponse | null } | null>(null)
   const [needsRecalculate, setNeedsRecalculate] = useState(false)
   const [pending, setPending] = useState(false)
@@ -48,7 +56,7 @@ export function ResearchTotalCostPanel() {
       setScenarios(rows)
       const first = rows.find(s => s.id === 'HYB_MEDIUM_WET_R3') ?? rows[0]
       if (first) { setScenarioId(first.id); setIds(first.shipments[0] ? [first.shipments[0].id] : []) }
-    }).catch((e: unknown) => { if (!controller.signal.aborted && !isAbortError(e)) setError(formatApiError(e).message) })
+    }).catch((e: unknown) => { if (!controller.signal.aborted && !isAbortError(e)) setError(classifyF4Error(e)) })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => { controller.abort(); active.current?.abort() }
   }, [])
@@ -69,10 +77,10 @@ export function ResearchTotalCostPanel() {
     }
     void read().then(data => {
       if (controller.signal.aborted) return
-      setOptions({ key: selectionKey, ...data, error: '' })
+      setOptions({ key: selectionKey, ...data, error: null })
       setTripId(data.trips.find(t => t.selectable)?.id ?? '')
     }).catch((e: unknown) => {
-      if (!controller.signal.aborted && !isAbortError(e)) setOptions({ key: selectionKey, trips: [], raw: null, error: formatApiError(e).message })
+      if (!controller.signal.aborted && !isAbortError(e)) setOptions({ key: selectionKey, trips: [], raw: null, error: classifyF4Error(e) })
     })
     return () => controller.abort()
   }, [scenarioId, idsKey, betaBps, sourceOnly, validSelection, selectionKey])
@@ -80,7 +88,7 @@ export function ResearchTotalCostPanel() {
   function invalidate(markStale = true) {
     active.current?.abort()
     if (markStale && result !== null) setNeedsRecalculate(true)
-    setPending(false); setResult(null); setError('')
+    setPending(false); setResult(null); setError(null)
   }
   function changeSelection(nextIds: string[]) {
     invalidate(); setTripId('')
@@ -91,7 +99,7 @@ export function ResearchTotalCostPanel() {
     if (!ready || !trip?.selectable || betaBps === null || pending) return
     active.current?.abort()
     const controller = new AbortController(); active.current = controller
-    setPending(true); setResult(null); setNeedsRecalculate(false); setError('')
+    setPending(true); setResult(null); setNeedsRecalculate(false); setError(null)
     try {
       if (sourceOnly) {
         const data = await checkResearchBreakeven({ scenarioId, shipmentId: ids[0], tripId, betaBps }, controller.signal)
@@ -102,7 +110,7 @@ export function ResearchTotalCostPanel() {
         if (data.scenarioId !== scenarioId || [...data.shipmentIds].sort().join(',') !== idsKey || data.tripId !== tripId) throw new Error('Kết quả chi phí không khớp tập lô và chuyến đã chọn.')
         if (!controller.signal.aborted) setResult({ key: calculationKey, reply: data, sourceReply: null })
       }
-    } catch (e: unknown) { if (!controller.signal.aborted && !isAbortError(e)) setError(formatApiError(e).message) }
+    } catch (e: unknown) { if (!controller.signal.aborted && !isAbortError(e)) setError(classifyF4Error(e)) }
     finally { if (!controller.signal.aborted) setPending(false) }
   }
 
@@ -125,7 +133,7 @@ export function ResearchTotalCostPanel() {
       {!ids.length && <p>Chọn ít nhất một lô ở bước 1 để kiểm tra chuyến.</p>}
       {sourceOnly && ids.length > 1 && <p role="status">Chế độ chỉ dữ liệu nguồn hiện chỉ hỗ trợ một lô qua Backend. Chọn một lô hoặc đổi cách tính trong Tùy chọn nâng cao.</p>}
       {validSelection && betaBps !== null && options?.key !== selectionKey && <p role="status">Đang kiểm tra lịch, tuyến, sức chứa, tải trọng và rủi ro…</p>}
-      {options?.key === selectionKey && options.error && <div role="alert"><p>{options.error}</p><button type="button" className="btn btn--secondary" onClick={() => { invalidate(); setTripId(''); setReload(n => n + 1) }}>Kiểm tra lại chuyến</button></div>}
+      {options?.key === selectionKey && options.error && <div role="alert"><F4ErrorMessage error={options.error} /><button type="button" className="btn btn--secondary" onClick={() => { invalidate(); setTripId(''); setReload(n => n + 1) }}>Kiểm tra lại chuyến</button></div>}
       {ready && <F4TripSelection trips={options.trips} tripId={tripId} onChange={id => { invalidate(); setTripId(id) }} />}
       {ready && !options.trips.length && <p>Backend chưa cung cấp chuyến cho lựa chọn này.</p>}
       <details className="f4-disclosure"><summary>Tùy chọn nâng cao</summary><div className="f4-disclosure-body">
@@ -143,7 +151,7 @@ export function ResearchTotalCostPanel() {
       <div className="f4-compare-action"><div><strong>{totals.lots} lô · {totals.containers} container · {totals.teu} TEU</strong><p>{trip ? `${trip.fullCharter ? 'Thuê nguyên chuyến' : 'Mua chỗ định kỳ'} · ${trip.code}` : 'Chưa chọn chuyến đáp ứng điều kiện'}</p></div>
         <button type="submit" className="btn btn--primary f4-compare-button" disabled={!ready || !trip?.selectable || pending}>{pending ? 'Đang so sánh…' : 'SO SÁNH CHI PHÍ'}</button>
       </div>
-      {error && <p role="alert" className="form-error-banner">{error}</p>}
+      {error && <div role="alert" className="form-error-banner"><F4ErrorMessage error={error} /></div>}
       {pending && <p role="status">Đang đọc kết quả tính toán từ Backend…</p>}
       {reply && <TotalCostResult reply={reply} hideSensitivity />}
       {sourceReply && <ResearchBreakevenResult reply={sourceReply} />}

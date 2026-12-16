@@ -29,7 +29,7 @@ export function ResearchBreakevenResult({ reply }: { reply: ResearchBreakevenRes
       {incomplete ? <div role="status"><strong>Chưa đủ dữ liệu để kết luận hoặc khuyến nghị.</strong>
         <p>Không coi khoản thiếu bằng 0. Bảng hệ số tham khảo phía dưới chưa phải tổng chi phí đủ phí.</p>
         <ul>{a.missingInputs.map((m) => <li key={m}>{missingLabel(m)}</li>)}</ul>
-      </div> : <p role="status">Trạng thái: {a.status}. {a.recommendation && `Theo phạm vi mô hình: ${recommendation[a.recommendation] ?? a.recommendation}.`}</p>}
+      </div> : <p role="status">Trạng thái: {a.status}. {a.recommendation && `Theo phạm vi mô hình: ${recommendation[a.recommendation] ?? a.recommendation}.`}{a.recommendation === 'ROAD' && ' Phương án sà lan không tiết kiệm chi phí cho lô và chuyến này.'}</p>}
       <div className="table-wrap"><table className="data-table"><thead><tr><th>Kết quả cho lô</th><th>Giá trị</th></tr></thead><tbody>
         <tr><td>Chi phí xe tải</td><td>{money(a.roadCostVnd)}</td></tr>
         <tr><td>Chi phí đa phương thức</td><td>{money(a.multimodalCostVnd)}</td></tr>
