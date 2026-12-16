@@ -121,3 +121,31 @@ export const rejectSessionEir = (detail: SessionEirDetail, reason: string) =>
     undefined,
     15000,
   )
+
+export type SessionTravelSummaryRow = {
+  origin_node: string
+  dest_node: string
+  mode: string
+  season: string | null
+  data_status: string
+  n: number
+  insufficient_data: boolean
+  median_hours: number | null
+  p95_hours: number | null
+  min_hours: number | null
+  max_hours: number | null
+}
+export type SessionTravelStatistics = {
+  provenance: { source: 'postgresql_session_workflow'; dataStatus: 'SYNTHETIC'; confirmedOnly: true; excluded: string[] }
+  counts: { confirmedDocuments: number; distinctContent: number; duplicateContentExcluded: number; incompletePagesSkipped: number; recordsSent: number }
+  exclusions: Array<{ documentId: string; reason: 'DUPLICATE_CONTENT'; keptDocumentId: string }>
+  rules: { min_hours: number; max_hours: number; min_samples: number }
+  response: null | {
+    counts: { received: number; confirmed: number; not_confirmed: number; paired: number; excluded: number }
+    excluded: Array<{ record_id: string; reason: string }>
+    summary: SessionTravelSummaryRow[]
+  }
+}
+/** F10 over confirmed PostgreSQL session documents (eir:read). */
+export const fetchSessionTravelTimes = (minSamples: number, signal?: AbortSignal) =>
+  apiGet<SessionTravelStatistics>(`/eirs/session/statistics/travel-times?minSamples=${encodeURIComponent(String(minSamples))}`, signal)
