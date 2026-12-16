@@ -12,7 +12,50 @@ Hoàn tất báo cáo: **05/12/2026**. Các lần chạy và thư mục bằng c
 - Tạo worktree **`E:/DATTSM/.cache/worktrees/tv2-nb02-repair`**, nhánh **`fix/data-tv2-nb02-validation`**, nền47dbb40. Việc tạo worktree được người dùng cho phép; không switch nhánh thư mục chính, merge hoặc đè sửa đổi có sẵn.
 - Root lúc bắt đầu ở main/1c901399, sau khi người dùng tiếp tục thì root đã ở `docs/tv2-notebook-audit`/bc6680d. Đây là thay đổi trạng thái bên ngoài tác vụ; tác vụ NB02 không chạy git switch/merge/reset/commit/push. Bảo toàn root và worktree F5/integration khác; stash `d8dcb7c0a1b5d724b8a8fb6d11642a08fae91218` không đổi.
 
-Đã đọc AGENTS/PROJECT_MEMORY, audit tổng thể, README/requirements của bộ notebook, report/schema/selection/approval của `identity-routing-v1-2026-11-22` và các hàm producer mà Notebook02 gọi.
+Đã đọc AGENTS/PROJECT_MEMORY, audit tổng thể, README/requirements của bộ notebook, report/schema/selection/approval của `identity-routing-v1-2026-11-22` và các hàm producer mà Notebook02 gọi.## Báo cáo nghiệm thu TV1-03 – F5 MILP offline
+
+**Kết luận: F5 đã nằm trong worktree tích hợp và đạt nghiệm thu TV1-03 trên phạm vi offline và synthetic. Chưa commit hay push.**
+
+### Hiện trạng khác mô tả trong yêu cầu
+- **F4 đã được commit.** HEAD `81b5cff` là `feat(optimizer): integrate F4 …` (đã amend). Nó không còn là thay đổi chưa commit.
+- **F5 đã được stage sẵn từ trước.** Có 27 file staged. Tôi đối chiếu `cmp` từng file với `f5-offline` thì cả 27 trùng byte.
+- Vì vậy tôi không chép lại gì. Việc tôi làm là xác minh và bổ sung hai thay đổi nhỏ.
+
+### Trả lời 14 câu
+1. **Đã tích hợp F5 chưa:** rồi.
+2. **Module đã có:** `f5_offline`, `f5_models`, `f5_cli`, `toy_milp`, `toy_validator`, `milp.py` (thay stub), `validator.py` (thay stub), 2 script (`run_f5.py`, `gen_f5_fixtures.py`), 8 fixture F5 cùng `milp_toy_synthetic.json`, 3 file test, `f5-offline-spec.md`, bản review verification và `milp-spec.md`.
+3. **Module còn thiếu:** không. Có hai đồng bộ thêm ngoài danh sách staged: `README.md` (đã sửa từ trước, chưa stage) và `pyproject.toml` (tôi thêm, xem câu 12).
+4. **Thay đổi thuật toán:** không. Mọi file F5 trùng byte với nguồn.
+5. **F5 CLI:** chạy được. Thoát 0 khi OPTIMAL, 3 khi INFEASIBLE, 2 khi input lỗi. Đường `--validate-plan` cũng chạy.
+6. **Input TV2:** hợp lệ theo `f5-offline.1` và không bị sửa. SHA256 là `0afcf30a…`, khớp `f5_input.sha256`.
+7. **Khớp BASE:**
+   - Nghiệm là OPTIMAL, objective **152.556.800 VND**, trùng chính xác.
+   - CO₂e tính độc lập từ nghiệm là **3.000 kg**, thấp hơn ε = 3.024.
+   - Phân bổ là **15 TEU sà lan** (SYN_J1 chở 5, SYN_J2 chở 10) và **23 TEU đường bộ**.
+   - Input có đúng 16 lô, 25 container, 38 TEU.
+8. **R1–R7:** validator độc lập báo `valid=true`, 0 vi phạm. Với BASE này R5 và R6 không bị kích hoạt (K=0, không có lock), như `report.md` đã nêu.
+9. **Tests:**
+   - Toàn bộ **264 PASS, 0 FAIL, 1 xfailed**.
+   - F4 là 149 PASS. F5 và toy là 113 PASS + 1 xfail.
+   - Xfail là `test_synthetic_provenance_registry`, có sẵn từ trước: 76 dòng `SYN_P04_*` chỉ nằm trong `stash@{0}`.
+   - Nhỏ lệch với con số 151 của bạn: tôi đếm 149 cho hai file test F4. Tôi chưa tìm nguyên nhân của chênh lệch này.
+10. **Ruff và Mypy:** Ruff check sạch, format sạch (25 file). Mypy "no issues" trên 14 file nguồn. `gen_f5_fixtures.py --check` đạt: 8 case, 752 trường số đã đăng ký.
+11. **F4 có bị ảnh hưởng không:** không. `git diff HEAD` trên `docs/api`, `app.py`, `breakeven*.py` và hai test F4 là rỗng.
+12. **File ngoài phạm vi:** không có file TV2, TV4, Backend hay OCR bị sửa. Hai việc tôi làm:
+    - Tôi chép `pyproject.toml` từ nguồn, chỉ thêm dev-dep `mypy` và `[tool.mypy]`. Nếu thiếu thì Mypy không chạy được theo cấu hình repo.
+    - Tôi chạy `gen_f4_examples.py --check`. Script không có cờ đó và đã ghi lại 20 file ví dụ F4. Tôi kiểm lại: nội dung hoàn toàn trùng HEAD, nên không có thay đổi thực.
+13. **Đủ điều kiện nghiệm thu TV1-03:** đủ, với các lưu ý ở dưới.
+14. **Chuyển TV1-04 (F7):** có thể, sau khi bạn duyệt.
+
+### Lưu ý
+- **Staged có hai file dữ liệu:** `data/param_catalog.csv` và `data/source_registry.csv`. Chúng chứa đăng ký tham số synthetic của F5 và trùng byte với nguồn. Tôi không thuộc nhóm file TV2 để loại, nhưng bạn nên xem lại khi commit.
+- **Môi trường:** venv `services/optimizer/.venv` trỏ editable về worktree chính. Cần chạy với `PYTHONPATH=src`, tôi đã xác nhận import lấy đúng từ worktree đích.
+- **Phạm vi kết quả:** đây là synthetic và `logistics_ready=false`, không phải xác nhận vận hành thật. Tôi không chạy 480 benchmark.
+- **Artifact:** kết quả chạy BASE nằm ở `C:\Users\ADMIN\AppData\Local\Temp\claude\s\050936996826\scratchpad\base-out.json`. Artifact gốc của TV2 không bị ghi đè.
+- **Git:** stash vẫn còn nguyên (1 entry), không chuyển nhánh, không sửa worktree nguồn.
+- **Chưa cập nhật memory:** tôi chưa ghi vào `PROJECT_MEMORY.md`. Nếu muốn, tôi sẽ ghi kết quả này.
+
+Tôi dừng ở đây để bạn duyệt trước khi sang TV1-04.
 
 ## 2. Nguyên nhân lỗi và giới hạn nguồn phát hiện khi chạy thật
 
