@@ -9,7 +9,12 @@ export interface ServerCapabilities {
   researchPlanningWrite: boolean;
   /** F14 session availability is not a grant of business permissions. */
   authentication: 'none' | 'session';
-  /** POST/PATCH/DELETE on locations, routes, tariffs, shipments and non-dryRun Excel import. */
+  /**
+   * POST/PATCH/DELETE on locations, routes, tariffs, shipments and non-dryRun
+   * Excel import (D10). True only when the isolated write gate is on AND
+   * sessions are enabled; each write still needs an explicitly assigned
+   * CATALOG_EDITOR or SHIPMENT_EDITOR permission. Never a grant by itself.
+   */
   catalogWrites: boolean;
   /** Excel dryRun validation never writes and is always available. */
   importValidation: true;
@@ -51,7 +56,9 @@ export class CapabilitiesController {
         this.config.get<boolean>('AUTH_ENABLED', false) === true
           ? 'session'
           : 'none',
-      catalogWrites: catalogWritesEnabled(this.config),
+      catalogWrites:
+        catalogWritesEnabled(this.config) &&
+        this.config.get<boolean>('AUTH_ENABLED', false) === true,
       importValidation: true,
       planCreate: false,
       allocationLocks: false,

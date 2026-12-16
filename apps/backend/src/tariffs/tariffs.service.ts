@@ -1,3 +1,4 @@
+import type { BusinessDb } from '../auth/business-write-audit.service';
 import {
   BadRequestException,
   ConflictException,
@@ -97,139 +98,141 @@ export class TariffsService {
     return this.serialize(tariff);
   }
 
-  async create(input: CreateTariffDto) {
+  /** Uses the caller's transaction when given; otherwise its own Serializable one. */
+  private inTransaction<T>(
+    db: BusinessDb | undefined,
+    work: (tx: BusinessDb) => Promise<T>,
+  ): Promise<T> {
+    if (db) return work(db);
+    return this.prisma.$transaction(work, {
+      isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+    });
+  }
+
+  async create(input: CreateTariffDto, db?: BusinessDb) {
     const validFrom = new Date(input.validFrom);
     const validTo = input.validTo ? new Date(input.validTo) : null;
     this.validateInterval(validFrom, validTo);
 
     try {
-      const tariff = await this.prisma.$transaction(
-        async (tx) => {
-          await this.assertRouteExists(tx, input.routeId);
-          await this.assertNoOverlappingInterval(
-            tx,
-            input.code,
-            input.routeId ?? null,
+      const tariff = await this.inTransaction(db, async (tx) => {
+        await this.assertRouteExists(tx, input.routeId);
+        await this.assertNoOverlappingInterval(
+          tx,
+          input.code,
+          input.routeId ?? null,
+          validFrom,
+          validTo ?? null,
+        );
+        return tx.bieuPhi.create({
+          data: {
+            code: input.code,
+            name: input.name,
+            mode: input.mode,
+            feeKind: input.feeKind,
+            basis: input.basis,
+            amountVnd: new Prisma.Decimal(input.amountVnd),
+            routeId: input.routeId,
             validFrom,
-            validTo ?? null,
-          );
-          return tx.bieuPhi.create({
-            data: {
-              code: input.code,
-              name: input.name,
-              mode: input.mode,
-              feeKind: input.feeKind,
-              basis: input.basis,
-              amountVnd: new Prisma.Decimal(input.amountVnd),
-              routeId: input.routeId,
-              validFrom,
-              validTo,
-              dataLabel: input.dataLabel,
-              sourceName: input.sourceName,
-              sourceUrl: input.sourceUrl,
-              sourceRetrievedAt: input.sourceRetrievedAt
-                ? new Date(input.sourceRetrievedAt)
-                : input.sourceRetrievedAt,
-            },
-            include: tariffRelations,
-          });
-        },
-        { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
-      );
+            validTo,
+            dataLabel: input.dataLabel,
+            sourceName: input.sourceName,
+            sourceUrl: input.sourceUrl,
+            sourceRetrievedAt: input.sourceRetrievedAt
+              ? new Date(input.sourceRetrievedAt)
+              : input.sourceRetrievedAt,
+          },
+          include: tariffRelations,
+        });
+      });
       return this.serialize(tariff);
     } catch (error) {
       this.throwMappedDatabaseError(error, 'create');
     }
   }
 
-  async update(id: string, input: UpdateTariffDto) {
+  async update(id: string, input: UpdateTariffDto, db?: BusinessDb) {
     this.validateUpdateInput(input);
 
     try {
-      const tariff = await this.prisma.$transaction(
-        async (tx) => {
-          const current = await tx.bieuPhi.findUnique({
-            where: { id },
-            select: {
-              code: true,
-              routeId: true,
-              validFrom: true,
-              validTo: true,
-            },
-          });
-          if (!current) throw new NotFoundException('Tariff not found.');
+      const tariff = await this.inTransaction(db, async (tx) => {
+        const current = await tx.bieuPhi.findUnique({
+          where: { id },
+          select: {
+            code: true,
+            routeId: true,
+            validFrom: true,
+            validTo: true,
+          },
+        });
+        if (!current) throw new NotFoundException('Tariff not found.');
 
-          const code = input.code ?? current.code;
-          const routeId =
-            input.routeId !== undefined ? input.routeId : current.routeId;
-          const validFrom = input.validFrom
-            ? new Date(input.validFrom)
-            : current.validFrom;
-          const validTo =
-            input.validTo !== undefined
-              ? input.validTo
-                ? new Date(input.validTo)
-                : null
-              : current.validTo;
-          this.validateInterval(validFrom, validTo);
-          await this.assertRouteExists(tx, routeId);
-          await this.assertNoOverlappingInterval(
-            tx,
-            code,
-            routeId,
-            validFrom,
-            validTo,
-            id,
-          );
+        const code = input.code ?? current.code;
+        const routeId =
+          input.routeId !== undefined ? input.routeId : current.routeId;
+        const validFrom = input.validFrom
+          ? new Date(input.validFrom)
+          : current.validFrom;
+        const validTo =
+          input.validTo !== undefined
+            ? input.validTo
+              ? new Date(input.validTo)
+              : null
+            : current.validTo;
+        this.validateInterval(validFrom, validTo);
+        await this.assertRouteExists(tx, routeId);
+        await this.assertNoOverlappingInterval(
+          tx,
+          code,
+          routeId,
+          validFrom,
+          validTo,
+          id,
+        );
 
-          const data: Prisma.BieuPhiUpdateInput = {};
-          if (input.code !== undefined) data.code = input.code;
-          if (input.name !== undefined) data.name = input.name;
-          if (input.mode !== undefined) data.mode = input.mode;
-          if (input.feeKind !== undefined) data.feeKind = input.feeKind;
-          if (input.basis !== undefined) data.basis = input.basis;
-          if (input.amountVnd !== undefined) {
-            data.amountVnd = new Prisma.Decimal(input.amountVnd);
-          }
-          if (input.routeId !== undefined) {
-            data.route = input.routeId
-              ? { connect: { id: input.routeId } }
-              : { disconnect: true };
-          }
-          if (input.validFrom !== undefined) data.validFrom = validFrom;
-          if (input.validTo !== undefined) data.validTo = validTo;
-          if (input.dataLabel !== undefined) data.dataLabel = input.dataLabel;
-          if (input.sourceName !== undefined)
-            data.sourceName = input.sourceName;
-          if (input.sourceUrl !== undefined) data.sourceUrl = input.sourceUrl;
-          if (input.sourceRetrievedAt !== undefined) {
-            data.sourceRetrievedAt = input.sourceRetrievedAt
-              ? new Date(input.sourceRetrievedAt)
-              : null;
-          }
-          if (!Object.keys(data).length) {
-            throw new BadRequestException(
-              'At least one field must be provided.',
-            );
-          }
+        const data: Prisma.BieuPhiUpdateInput = {};
+        if (input.code !== undefined) data.code = input.code;
+        if (input.name !== undefined) data.name = input.name;
+        if (input.mode !== undefined) data.mode = input.mode;
+        if (input.feeKind !== undefined) data.feeKind = input.feeKind;
+        if (input.basis !== undefined) data.basis = input.basis;
+        if (input.amountVnd !== undefined) {
+          data.amountVnd = new Prisma.Decimal(input.amountVnd);
+        }
+        if (input.routeId !== undefined) {
+          data.route = input.routeId
+            ? { connect: { id: input.routeId } }
+            : { disconnect: true };
+        }
+        if (input.validFrom !== undefined) data.validFrom = validFrom;
+        if (input.validTo !== undefined) data.validTo = validTo;
+        if (input.dataLabel !== undefined) data.dataLabel = input.dataLabel;
+        if (input.sourceName !== undefined) data.sourceName = input.sourceName;
+        if (input.sourceUrl !== undefined) data.sourceUrl = input.sourceUrl;
+        if (input.sourceRetrievedAt !== undefined) {
+          data.sourceRetrievedAt = input.sourceRetrievedAt
+            ? new Date(input.sourceRetrievedAt)
+            : null;
+        }
+        if (!Object.keys(data).length) {
+          throw new BadRequestException('At least one field must be provided.');
+        }
 
-          return tx.bieuPhi.update({
-            where: { id },
-            data,
-            include: tariffRelations,
-          });
-        },
-        { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
-      );
+        return tx.bieuPhi.update({
+          where: { id },
+          data,
+          include: tariffRelations,
+        });
+      });
       return this.serialize(tariff);
     } catch (error) {
       this.throwMappedDatabaseError(error, 'update');
     }
   }
 
-  async remove(id: string): Promise<void> {
+  async remove(id: string, db: BusinessDb = this.prisma): Promise<void> {
     try {
-      await this.prisma.bieuPhi.delete({ where: { id } });
+      await db.bieuPhi.delete({ where: { id } });
     } catch (error) {
       this.throwMappedDatabaseError(error, 'delete');
     }

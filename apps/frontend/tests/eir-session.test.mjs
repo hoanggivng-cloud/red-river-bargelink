@@ -226,3 +226,24 @@ test('F3 integrity: reviewer must open a stored original before confirming, and 
   ].flatMap((m) => m[1].split(/\s+/)).filter((n) => n.startsWith('session-eir__')))
     assert.match(css, new RegExp(`\\.${name}(?![\\w-])`), name)
 })
+test('F10 session statistics read the PostgreSQL endpoint and never mix the local-demo store', async () => {
+  const fs = await import('node:fs/promises')
+  const panel = await fs.readFile(new URL('../src/components/eir/SessionEirTravelTimePanel.tsx', import.meta.url), 'utf8')
+  assert.match(panel, /eirSessionWorkflow === true/)
+  assert.match(panel, /hasSessionPermission\('eir:read', auth\)/)
+  assert.doesNotMatch(panel, /eirs\/local-demo/)
+  const original = globalThis.fetch
+  const urls = []
+  globalThis.fetch = async (url) => {
+    urls.push(String(url))
+    return new Response(JSON.stringify({ counts: {}, exclusions: [], response: null }), { status: 200, headers: { 'Content-Type': 'application/json' } })
+  }
+  try {
+    const { fetchSessionTravelTimes } = await vite.ssrLoadModule('/src/api/eirSession.ts')
+    await fetchSessionTravelTimes(3)
+  } finally {
+    globalThis.fetch = original
+  }
+  assert.equal(urls.length, 1)
+  assert.match(urls[0], /\/eirs\/session\/statistics\/travel-times\?minSamples=3$/)
+})

@@ -15,7 +15,7 @@ beforeEach(()=>{memory.beginAuthOperation();memory.setAuthState({kind:'anonymous
 function authenticated(roles,permissions){const result=api.parseAuthResponse(payload(roles,permissions));return {kind:'authenticated',...result,busy:false,message:null}}
 test('session response validates server roles, permissions, identity, CSRF and expiry fail closed',()=>{
  assert.equal(api.parseAuthResponse(payload()).session.kind,'authenticated')
- for(const invalid of [null,{}, {...payload(),roles:['SUPERADMIN']},{...payload(),permissions:['catalog:write']},{...payload(),csrfToken:'bad'},{...payload(),expiresAt:'bad'}])assert.throws(()=>api.parseAuthResponse(invalid))
+ for(const invalid of [null,{}, {...payload(),roles:['SUPERADMIN']},{...payload(),permissions:['admin:users']},{...payload(),csrfToken:'bad'},{...payload(),expiresAt:'bad'}])assert.throws(()=>api.parseAuthResponse(invalid))
 })
 test('login uses real API, non-simple header and HttpOnly cookie transport without persisting credentials',async()=>{
  let call;globalThis.fetch=async(url,init)=>{call={url,init};return response(payload())}
@@ -127,4 +127,21 @@ test('activity metadata refresh never toggles permissions or replays a successfu
   await new Promise(r=>setTimeout(r,20));unsubscribe()
   assert.equal(writes,1);assert.equal(reads,2);assert.ok(states.length>0);assert.ok(states.every(Boolean))
  }finally{stop();globalThis.BroadcastChannel=saved}
+})
+test('D10: catalog/shipment writes need capability AND the explicitly assigned permission; ADMIN is no bypass',()=>{
+ const capabilities={kind:'ready',capabilities:{authentication:'session',catalogWrites:true}}
+ const catalog=authenticated(['CATALOG_EDITOR'],['auth:session:read','catalog:read','catalog:write'])
+ const shipments=authenticated(['SHIPMENT_EDITOR'],['auth:session:read','catalog:read','shipment:read','shipment:write','shipment:import'])
+ const admin=authenticated(['ADMIN'],['auth:session:read','auth:sessions:revoke','catalog:read','shipment:read'])
+ assert.equal(catalog.kind,'authenticated');assert.equal(shipments.kind,'authenticated')
+ assert.equal(access.resolveBusinessAccess('catalogWrite','api',capabilities,catalog).canWrite,true)
+ assert.equal(access.resolveBusinessAccess('shipmentWrite','api',capabilities,catalog).canWrite,false)
+ assert.equal(access.resolveBusinessAccess('shipmentImport','api',capabilities,catalog).canWrite,false)
+ assert.equal(access.resolveBusinessAccess('shipmentWrite','api',capabilities,shipments).canWrite,true)
+ assert.equal(access.resolveBusinessAccess('shipmentImport','api',capabilities,shipments).canWrite,true)
+ assert.equal(access.resolveBusinessAccess('catalogWrite','api',capabilities,shipments).canWrite,false)
+ for(const action of ['catalogWrite','shipmentWrite','shipmentImport'])assert.equal(access.resolveBusinessAccess(action,'api',capabilities,admin).canWrite,false)
+ const closed={kind:'ready',capabilities:{authentication:'session',catalogWrites:false}}
+ assert.equal(access.resolveBusinessAccess('catalogWrite','api',closed,catalog).canWrite,false)
+ assert.equal(access.resolveBusinessAccess('shipmentWrite','api',{kind:'ready',capabilities:{authentication:'none',catalogWrites:true}},shipments).canWrite,false)
 })

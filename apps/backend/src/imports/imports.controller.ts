@@ -20,7 +20,9 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
-import type { Request } from 'express';
+import { createHash } from 'node:crypto';
+import type { AuthRequest } from '../auth/auth.types';
+import { BusinessWriteAuditService } from '../auth/business-write-audit.service';
 import { assertCatalogWritable } from '../common/catalog-write.guard';
 import { ExcelImportOptionsDto } from './dto/excel-import.dto';
 import { ExcelImportService } from './excel-import.service';
@@ -32,10 +34,11 @@ export class ImportsController {
   constructor(
     private readonly imports: ExcelImportService,
     private readonly config: ConfigService,
+    private readonly audit: BusinessWriteAuditService,
   ) {}
 
   @Post('excel')
-  @BusinessMutation(null, {
+  @BusinessMutation('shipment:import', {
     flag: 'CATALOG_WRITES_ENABLED',
     deferredImport: true,
   })
@@ -85,7 +88,7 @@ export class ImportsController {
   async upload(
     @UploadedFile() file: Express.Multer.File | undefined,
     @Body() options: ExcelImportOptionsDto,
-    @Req() request: Request,
+    @Req() request: AuthRequest,
   ) {
     // The multipart body must be parsed to read dryRun, so the write policy is
     // enforced here, before any workbook parsing or database access.
@@ -93,7 +96,36 @@ export class ImportsController {
       assertCatalogWritable(this.config, request.socket?.remoteAddress);
     if (!file?.buffer)
       throw new BadRequestException('A workbook file is required.');
-    const result = await this.imports.import(file.buffer, options.dryRun);
-    return result;
+    if (options.dryRun) return this.imports.import(file.buffer, true);
+    // Provenance: file digest and row counts are audited in the import
+    // transaction. Catalog sheets additionally need catalog:write.
+    const fileSha256 = createHash('sha256').update(file.buffer).digest('hex');
+    return this.imports.import(file.buffer, false, (tx, summary) =>
+      this.audit.recordInTransaction(
+        tx,
+        request.auth,
+        {
+          permission: 'shipment:import',
+          action: 'excel_import.import',
+          resourceType: 'excel_import',
+        },
+        summary.rowCounts.Locations +
+          summary.rowCounts.Routes +
+          summary.rowCounts.Tariffs >
+          0
+          ? ['catalog:write']
+          : [],
+        {
+          resourceId: null,
+          context: {
+            fileSha256,
+            fileName: file.originalname.slice(0, 255),
+            sizeBytes: file.buffer.length,
+            rowCounts: summary.rowCounts,
+            totalRows: summary.totalRows,
+          },
+        },
+      ),
+    );
   }
 }

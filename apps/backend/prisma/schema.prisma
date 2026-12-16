@@ -475,6 +475,8 @@ enum AuthRole {
   OCR_UPLOADER
   EIR_REVIEWER
   VIEWER
+  CATALOG_EDITOR
+  SHIPMENT_EDITOR
 }
 
 enum AuthEventType {
@@ -509,6 +511,7 @@ model AuthUser {
   targetEvents       AuthEvent[]   @relation("AuthEventTarget")
 
   @@map("auth_user")
+  businessWrites    BusinessWriteAudit[] @relation("BusinessWriteActor")
 }
 
 model AuthSession {
@@ -559,4 +562,21 @@ model AuthLoginThrottle {
   @@index([windowStartedAt])
   @@index([blockedUntil])
   @@map("auth_login_throttle")
+}
+
+model BusinessWriteAudit {
+  id                String   @id(map: "business_write_audit_pkey") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorUserId       String   @map("actor_user_id") @db.Uuid
+  action            String   @db.VarChar(64)
+  resourceType      String   @map("resource_type") @db.VarChar(32)
+  resourceId        String?  @map("resource_id") @db.Uuid
+  permission        String   @db.VarChar(64)
+  permissionVersion String   @map("permission_version") @db.VarChar(64)
+  occurredAt        DateTime @default(dbgenerated("clock_timestamp()")) @map("occurred_at") @db.Timestamptz(6)
+  context           Json     @default("{}") @db.JsonB
+  actor             AuthUser @relation("BusinessWriteActor", fields: [actorUserId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "business_write_audit_actor_fkey")
+
+  @@index([resourceType, resourceId, occurredAt], map: "business_write_audit_resource_idx")
+  @@index([actorUserId, occurredAt], map: "business_write_audit_actor_idx")
+  @@map("business_write_audit")
 }

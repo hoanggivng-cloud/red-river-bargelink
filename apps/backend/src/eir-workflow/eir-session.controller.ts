@@ -10,10 +10,12 @@ import {
   Controller,
   ExecutionContext,
   Get,
+  Header,
   Injectable,
   NotFoundException,
   Param,
   Post,
+  Query,
   Req,
   UploadedFile,
   UseGuards,
@@ -40,6 +42,7 @@ import { EirWorkflowService } from './eir-workflow.service';
 import { EirWorkflowAdmission } from './eir-workflow.admission';
 import { isLoopbackAddress } from '../common/catalog-write.guard';
 import { createHash } from 'node:crypto';
+import { EirSessionStatisticsService } from './eir-session-statistics.service';
 import type { Response } from 'express';
 
 const UUID_PATTERN =
@@ -317,5 +320,51 @@ export class EirSessionController {
     await this.read(request, id);
     await this.delegate.reject(id, body, request);
     return this.read(request, id);
+  }
+}
+
+const optionalNumber = (raw: string | undefined, integer = false) => {
+  if (raw === undefined || raw === '') return undefined;
+  const value = Number(raw);
+  if (
+    !Number.isFinite(value) ||
+    value < 0 ||
+    (integer && (!Number.isSafeInteger(value) || value < 1))
+  )
+    throw new BadRequestException({
+      code: 'EIR_STATISTICS_RULES_INVALID',
+      message: 'minHours/maxHours must be non-negative; minSamples >= 1.',
+    });
+  return value;
+};
+
+/** F10 over confirmed, de-duplicated PostgreSQL session documents only. */
+@Controller('eirs/session/statistics')
+@UseGuards(AuthBoundaryGuard, SessionAuthGuard, PermissionGuard, EirSessionGate)
+export class EirSessionStatisticsController {
+  constructor(private readonly statistics: EirSessionStatisticsService) {}
+  @Get('travel-times')
+  @RequirePermission('eir:read')
+  @Header('Cache-Control', 'no-store')
+  travelTimes(
+    @Query('minHours') minHours?: string,
+    @Query('maxHours') maxHours?: string,
+    @Query('minSamples') minSamples?: string,
+  ) {
+    const rules = {
+      min_hours: optionalNumber(minHours),
+      max_hours: optionalNumber(maxHours),
+      min_samples: optionalNumber(minSamples, true),
+    };
+    if (
+      rules.min_hours !== undefined &&
+      rules.max_hours !== undefined &&
+      rules.min_hours >= rules.max_hours
+    )
+      throw new BadRequestException({
+        code: 'EIR_STATISTICS_RULES_INVALID',
+        message: 'minHours must be lower than maxHours.',
+      });
+    return this.statistics.compute(rules);
   }
 }
