@@ -30,6 +30,12 @@ Mỗi hàng cùng author/date ở đầu record. Cột reviewer/owner là ngư�
 | D8 | Verified actor chỉ lấy từ session server; review và audit cùng transaction; không tin actor từ browser, không backfill legacy; đưa vào M5, không mở EIR ở M2 | IMPLEMENTER_DECIDED | TV5/TV4 | Như trên; giữ baseline #72 |
 | D9 | Auth readiness độc lập OCR; L1 health/capability không chứng minh engine; giữ INSTALL_OCR=false mặc định, không thêm readiness endpoint hoặc đổi Compose trong M2 | IMPLEMENTER_DECIDED | TV3/TV5/Infra cho thay đổi OCR sau này | Như trên; giữ source hiện tại, L3 thực cần test riêng |
 
+## Sửa đổi sau MVP
+
+| Ngày | D | Thay đổi | Trạng thái |
+|---|---|---|---|
+| 16/12/2026 | D4 | Throttle ACCOUNT chỉ giữ lượt của lần đăng nhập thất bại: lượt reserve của request đã xác minh mật khẩu được hoàn trong transaction tạo session. Không reset lần sai trước đó; bucket PEER 20/60 s vẫn tính cả thành công; reserve atomic trước hash giữ nguyên. Nguyên nhân: nghiệm thu M6 xác nhận 5 lần đăng nhập hợp lệ/15 phút khóa tài khoản demo. | IMPLEMENTER_DECIDED |
+
 ## Dependency và advisory snapshot
 
 Phiên bản được resolve từ registry ngày 15/12/2026, không dùng caret/tilde. M2 phải commit lockfile với transitive versions/integrity; không chạy audit fix hoặc nâng package âm thầm. Hiện chưa sửa package.json/package-lock.json ứng dụng.

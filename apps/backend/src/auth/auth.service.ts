@@ -113,11 +113,14 @@ export class AuthService {
       const denied = candidates.filter((b) => b.count >= b.limit);
       if (denied.length) {
         await this.event(tx, 'RATE_LIMITED', 'LOGIN_QUOTA');
-        return Math.max(
-          ...denied.map((b) =>
-            Math.ceil((b.start.getTime() + b.window - now.getTime()) / 1000),
+        return {
+          retryAfter: Math.max(
+            ...denied.map((b) =>
+              Math.ceil((b.start.getTime() + b.window - now.getTime()) / 1000),
+            ),
           ),
-        );
+          account: null,
+        };
       }
       for (const b of candidates) {
         const data = {
@@ -134,7 +137,32 @@ export class AuthService {
           update: data,
         });
       }
-      return 0;
+      const account = candidates.find((b) => b.kind === 'ACCOUNT')!;
+      return {
+        retryAfter: 0,
+        account: { keyHash: account.keyHash, windowStartedAt: account.start },
+      };
+    });
+  }
+  /**
+   * D4 amendment (2026-12-16): the ACCOUNT bucket limits failed guesses. A
+   * reservation is still taken atomically before hashing, so concurrent guesses
+   * cannot exceed the quota; only the reservation of a request whose
+   * credentials were verified is returned, inside the session transaction.
+   * Earlier failures are never reset and the PEER bucket keeps counting.
+   */
+  private refundAccountReservation(
+    tx: Tx,
+    account: { keyHash: string; windowStartedAt: Date },
+  ) {
+    return tx.authLoginThrottle.updateMany({
+      where: {
+        kind: 'ACCOUNT',
+        keyHash: account.keyHash,
+        windowStartedAt: account.windowStartedAt,
+        count: { gt: 0 },
+      },
+      data: { count: { decrement: 1 }, blockedUntil: null },
     });
   }
   async login(
@@ -144,8 +172,8 @@ export class AuthService {
     previousToken?: string,
   ) {
     return this.safe(async () => {
-      const retryAfter = await this.reserveLogin(username, peer);
-      if (retryAfter)
+      const { retryAfter, account } = await this.reserveLogin(username, peer);
+      if (retryAfter || !account)
         throw new HttpException(
           {
             code: 'AUTH_RATE_LIMITED',
@@ -206,6 +234,7 @@ export class AuthService {
             absoluteExpiresAt: new Date(now.getTime() + ABSOLUTE_MS),
           },
         });
+        await this.refundAccountReservation(tx, account);
         await this.event(
           tx,
           'LOGIN_SUCCESS',

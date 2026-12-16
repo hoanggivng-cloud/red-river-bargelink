@@ -6,11 +6,15 @@ import { formatApiError } from '../../api/client'
 import {
   confirmSessionEir,
   listSessionEirs,
+  newIdempotencyKey,
   rejectSessionEir,
   uploadSessionEir,
   validateSessionEir,
   type SessionEirDetail,
+  type SessionEirDuplicate,
 } from '../../api/eirSession'
+import { ApiClientError } from '../../api/client'
+import { SessionEirOriginalPreview } from './SessionEirOriginalPreview'
 import {
   EIR_SOURCE_KIND_LABELS,
   EIR_STATUS_LABELS,
@@ -110,8 +114,15 @@ function SessionEirWorkspaceContent() {
     [busy, setBusy] = useState(false),
     [loading, setLoading] = useState(true),
     [error, setError] = useState(''),
+    [errorIsConflict, setErrorIsConflict] = useState(false),
     [notice, setNotice] = useState(''),
-    [reload, setReload] = useState(0)
+    [reload, setReload] = useState(0),
+    [inspected, setInspected] = useState<ReadonlySet<string>>(new Set()),
+    [duplicateOf, setDuplicateOf] = useState<SessionEirDuplicate[] | null>(
+      null,
+    )
+  // One Idempotency-Key per chosen file: a retry replays the stored document.
+  const uploadKey = useRef('')
   const epoch = useRef(0)
   // Synchronous in-flight lock: two clicks in the same tick must not send two requests.
   const inFlight = useRef(false)
@@ -121,6 +132,47 @@ function SessionEirWorkspaceContent() {
     hasReview &&
     detail?.reviewEligibility?.canReview === true &&
     detail.document.status === 'pending'
+  // When the Backend stores the original, the reviewer must open it first.
+  const originalRequired = detail?.original?.available === true
+  const originalInspected =
+    !originalRequired || (detail ? inspected.has(detail.document.id) : false)
+  function upload(acknowledged: boolean) {
+    if (!canUpload || !file) return
+    if (!uploadKey.current) uploadKey.current = newIdempotencyKey()
+    const key = uploadKey.current
+    setDuplicateOf(null)
+    void execute(
+      () =>
+        uploadSessionEir(file, key, acknowledged)
+          .then((saved) => {
+            // A stored upload clears the picker, so a late second click cannot
+            // send the same file again; the Backend also replays by key.
+            setFile(null)
+            if (fileInput.current) fileInput.current.value = ''
+            uploadKey.current = ''
+            return saved
+          })
+          .catch((e: unknown) => {
+            if (
+              e instanceof ApiClientError &&
+              e.code === 'EIR_DUPLICATE_CONTENT'
+            ) {
+              const list = (
+                e.payload as { duplicates?: SessionEirDuplicate[] } | null
+              )?.duplicates
+              setDuplicateOf(Array.isArray(list) ? list : [])
+            }
+            throw e
+          }),
+      acknowledged
+        ? 'Đã lưu bản trùng có chủ đích; hồ sơ được liên kết với bản gốc trùng nội dung.'
+        : 'Đã lưu hồ sơ pending và uploader từ session PostgreSQL.',
+      (saved) =>
+        saved?.uploadOutcome?.replayed
+          ? 'Yêu cầu đã được xử lý trước đó; hiển thị đúng hồ sơ đã lưu, không tạo bản ghi mới.'
+          : null,
+    )
+  }
   const selectedRef = useRef('')
   function choose(item: SessionEirDetail | undefined) {
     const id = item?.document.id ?? ''
@@ -163,6 +215,7 @@ function SessionEirWorkspaceContent() {
   async function execute(
     action: () => Promise<SessionEirDetail | void>,
     message: string,
+    override?: (result: SessionEirDetail | void) => string | null,
   ) {
     if (busy || inFlight.current) return
     inFlight.current = true
@@ -180,10 +233,11 @@ function SessionEirWorkspaceContent() {
         ])
         choose(result)
       }
-      setNotice(message)
+      setNotice(override?.(result) ?? message)
     } catch (e) {
       if (epoch.current === version) {
         setError(formatApiError(e).message)
+        setErrorIsConflict(e instanceof ApiClientError && e.statusCode === 409)
         setValidated(false)
       }
     } finally {
@@ -263,6 +317,8 @@ function SessionEirWorkspaceContent() {
                 disabled={!canUpload || busy}
                 onChange={(e) => {
                   setFile(e.target.files?.[0] ?? null)
+                  uploadKey.current = ''
+                  setDuplicateOf(null)
                   setNotice('')
                 }}
               />
@@ -294,25 +350,40 @@ function SessionEirWorkspaceContent() {
                   type="button"
                   className="btn btn--primary btn--sm"
                   disabled={!canUpload || !file || busy}
-                  onClick={() => {
-                    if (canUpload && file)
-                      void execute(
-                        () =>
-                          uploadSessionEir(file).then((saved) => {
-                            // A stored upload clears the picker, so a late second
-                            // click cannot send the same file again.
-                            setFile(null)
-                            if (fileInput.current) fileInput.current.value = ''
-                            return saved
-                          }),
-                        'Đã lưu hồ sơ pending và uploader từ session PostgreSQL.',
-                      )
-                  }}
+                  onClick={() => upload(false)}
                 >
                   Tải lên EIR xác thực
                 </button>
               </div>
             </div>
+            {duplicateOf && file && (
+              <div
+                className="f4-stale-banner session-eir__duplicate"
+                role="alert"
+              >
+                <div>
+                  <strong>Nội dung trùng với hồ sơ đang chờ/đã xác nhận.</strong>{' '}
+                  Cùng SHA-256 với{' '}
+                  {duplicateOf.length
+                    ? duplicateOf
+                        .map(
+                          (d) =>
+                            `${d.id.slice(0, 8)} (${EIR_STATUS_LABELS[d.status] ?? d.status})`,
+                        )
+                        .join(', ')
+                    : 'một hồ sơ khác'}
+                  . Chỉ một hồ sơ cùng nội dung được xác nhận và tính thống kê.
+                </div>
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
+                  disabled={busy}
+                  onClick={() => upload(true)}
+                >
+                  Vẫn tải lên (bản trùng có chủ đích)
+                </button>
+              </div>
+            )}
             <p className="field-hint">
               Nhãn dữ liệu: synthetic · chỉ dùng trong môi trường kiểm thử cô
               lập.
@@ -414,8 +485,9 @@ function SessionEirWorkspaceContent() {
         <div className="feedback-banner feedback-banner--error" role="alert">
           <AlertCircleIcon size={18} className="feedback-banner__icon" />
           <span className="feedback-banner__text">
-            {error} Hãy tải lại hồ sơ khi có xung đột; hệ thống không tự gửi lại
-            quyết định.
+            {error}
+            {errorIsConflict &&
+              ' Hãy tải lại hồ sơ để xem trạng thái mới nhất; hệ thống không tự gửi lại quyết định.'}
           </span>
         </div>
       )}
@@ -448,11 +520,19 @@ function SessionEirWorkspaceContent() {
             />
           ) : (
             <div className="eir-preview-stack">
-              <StateNotice
-                kind="empty"
-                title="Bản gốc không được lưu để xem lại"
-                description="Bản gốc không được lưu để tải lại trong luồng kiểm thử này. Hãy đối chiếu chứng từ gốc riêng; các trường ở thẻ 3 là snapshot OCR của đúng SHA-256 đã lưu."
+              <SessionEirOriginalPreview
+                key={detail.document.id}
+                detail={detail}
+                onInspected={(id) =>
+                  setInspected((s) => new Set([...s, id]))
+                }
               />
+              {detail.duplicates?.duplicateOfId && (
+                <p className="form-note" role="status">
+                  Bản trùng có chủ đích của hồ sơ{' '}
+                  <code>{detail.duplicates.duplicateOfId}</code>.
+                </p>
+              )}
               <details className="eir-diagnostics" open>
                 <summary>Thông tin hồ sơ &amp; lần OCR đã lưu</summary>
                 <dl className="detail-list">
@@ -546,6 +626,11 @@ function SessionEirWorkspaceContent() {
                 <p className="form-note" role="status">
                   {detail.reviewEligibility.reason ??
                     'Phiên hiện tại không có quyền review.'}
+                </p>
+              )}
+              {canReview && !originalInspected && (
+                <p className="form-note" role="status">
+                  Mở “Xem bản gốc” ở thẻ 2 trước khi xác nhận.
                 </p>
               )}
               {draft.map((page) => {
@@ -692,12 +777,14 @@ function SessionEirWorkspaceContent() {
                     !canReview ||
                     busy ||
                     !validated ||
+                    !originalInspected ||
                     !draft.every((p) => p.eventTimeConfirmed)
                   }
                   onClick={() => {
                     if (
                       canReview &&
                       validated &&
+                      originalInspected &&
                       draft.every((p) => p.eventTimeConfirmed)
                     )
                       void execute(

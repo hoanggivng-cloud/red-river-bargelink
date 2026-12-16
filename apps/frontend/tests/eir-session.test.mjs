@@ -146,7 +146,7 @@ test('F3 session and TV6 EIR workspaces share one three-card layout', async () =
   }
   // The session workspace keeps its own Backend-session workflow.
   for (const call of [
-    'uploadSessionEir(file)',
+    'uploadSessionEir(file, key, acknowledged)',
     'validateSessionEir(',
     'confirmSessionEir(detail, draft)',
     'rejectSessionEir(detail, reason)',
@@ -154,4 +154,75 @@ test('F3 session and TV6 EIR workspaces share one three-card layout', async () =
   ])
     assert.ok(session.includes(call), call)
   assert.ok(!/dataService\./.test(session))
+})
+
+test('F3 integrity: upload sends a per-file Idempotency-Key and the duplicate flag only on acknowledgement', async () => {
+  const { uploadSessionEir, newIdempotencyKey } = await vite.ssrLoadModule(
+    '/src/api/eirSession.ts',
+  )
+  const calls = []
+  const originalFetch = globalThis.fetch
+  globalThis.window ??= globalThis
+  globalThis.window.setTimeout ??= setTimeout
+  globalThis.window.clearTimeout ??= clearTimeout
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url, init })
+    return new Response(JSON.stringify({ document: { id: 'x' } }), {
+      status: 201,
+      headers: { 'Content-Type': 'application/json' },
+    })
+  }
+  try {
+    const key = newIdempotencyKey()
+    assert.match(key, /^eir-[0-9a-f-]{36}$/)
+    assert.notEqual(key, newIdempotencyKey())
+    const file = new File([new Uint8Array([1, 2, 3])], 'synthetic.pdf', {
+      type: 'application/pdf',
+    })
+    await uploadSessionEir(file, key)
+    await uploadSessionEir(file, key, true)
+    assert.equal(calls.length, 2)
+    for (const call of calls) {
+      assert.match(String(call.url), /\/eirs\/session\/documents$/)
+      assert.equal(call.init.headers['Idempotency-Key'], key)
+    }
+    assert.equal(calls[0].init.body.get('duplicateAcknowledged'), null)
+    assert.equal(calls[1].init.body.get('duplicateAcknowledged'), 'true')
+    assert.equal(calls[0].init.body.get('dataLabel'), 'synthetic')
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+})
+
+test('F3 integrity: browser SHA-256 of the original matches the document digest', async () => {
+  const { sha256Hex } = await vite.ssrLoadModule('/src/api/eirSession.ts')
+  const bytes = new TextEncoder().encode('synthetic EIR')
+  assert.equal(
+    await sha256Hex(new Blob([bytes])),
+    (await import('node:crypto'))
+      .createHash('sha256')
+      .update(bytes)
+      .digest('hex'),
+  )
+})
+
+test('F3 integrity: reviewer must open a stored original before confirming, and the preview never trusts a mismatched digest', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const read = (path) => readFile(new URL(path, import.meta.url), 'utf8')
+  const workspace = await read('../src/components/eir/SessionEirWorkspace.tsx')
+  const preview = await read(
+    '../src/components/eir/SessionEirOriginalPreview.tsx',
+  )
+  const css = await read('../src/components/eir/sessionEirWorkspace.css')
+  assert.match(workspace, /originalRequired = detail\?\.original\?\.available === true/)
+  assert.match(workspace, /!originalInspected \|\|/)
+  assert.match(workspace, /e\.code === 'EIR_DUPLICATE_CONTENT'/)
+  assert.match(preview, /digest !== detail\.document\.sha256/)
+  assert.match(preview, /URL\.revokeObjectURL/)
+  assert.ok(!/dangerouslySetInnerHTML/.test(preview))
+  for (const name of [
+    ...preview.matchAll(/className="([^"]+)"/g),
+    ...workspace.matchAll(/className="(session-eir__[^"]+)"/g),
+  ].flatMap((m) => m[1].split(/\s+/)).filter((n) => n.startsWith('session-eir__')))
+    assert.match(css, new RegExp(`\\.${name}(?![\\w-])`), name)
 })

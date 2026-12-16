@@ -393,14 +393,36 @@ model PhieuEir {
   confirmedAt       DateTime?     @map("xac_nhan_luc") @db.Timestamptz(6)
   confirmedFields   Json?         @map("du_lieu_da_xac_nhan") @db.JsonB
   uploaderUserId    String?       @map("uploader_user_id") @db.Uuid
+  idempotencyKeySha256 String?    @map("idempotency_key_sha256") @db.Char(64)
+  requestFingerprint String?      @map("request_fingerprint") @db.Char(64)
+  duplicateOfId     String?       @map("duplicate_of_id") @db.Uuid
   uploader          AuthUser?     @relation("EirUploader", fields: [uploaderUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   shipment          LoHang?       @relation(fields: [shipmentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  duplicateOf       PhieuEir?     @relation("EirDuplicateOf", fields: [duplicateOfId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "phieu_eir_duplicate_of_fkey")
+  duplicates        PhieuEir[]    @relation("EirDuplicateOf")
+  original          EirOriginalDocument?
   records           BanGhiEir[]
   reviewAudits      EirReviewAudit[]
 
+  @@unique([uploaderUserId, idempotencyKeySha256], map: "phieu_eir_uploader_idempotency_key")
+  @@index([sha256, status], map: "phieu_eir_sha256_status_idx")
   @@index([uploaderUserId], map: "phieu_eir_uploader_idx")
   @@index([shipmentId, status], map: "phieu_eir_lo_hang_status_idx")
   @@map("phieu_eir")
+}
+
+model EirOriginalDocument {
+  eirId          String   @id(map: "eir_original_document_pkey") @map("phieu_eir_id") @db.Uuid
+  content        Bytes    @map("noi_dung")
+  sha256         String   @db.Char(64)
+  mimeType       String   @map("mime_type") @db.VarChar(100)
+  sizeBytes      Int      @map("kich_thuoc_bytes")
+  storedAt       DateTime @default(now()) @map("luu_luc") @db.Timestamptz(6)
+  retainUntil    DateTime @map("het_han_luc") @db.Timestamptz(6)
+  eir            PhieuEir @relation(fields: [eirId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "eir_original_document_phieu_eir_fkey")
+
+  @@index([retainUntil], map: "eir_original_document_het_han_idx")
+  @@map("eir_original_document")
 }
 
 model EirReviewAudit {
