@@ -1,0 +1,171 @@
+{
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "scope": "Schema and prepare_problem only; no Monte Carlo, solver or HTTP call.",
+  "summary": {
+    "TV1_ADMISSION_REJECTION": 11,
+    "ADMITTED_NOT_SOLVED": 19
+  },
+  "records": [
+    {
+      "scenario_id": "HYB_HIGH_DRY_R1",
+      "schema": "PASS",
+      "classification": "TV1_ADMISSION_REJECTION",
+      "detail": "conservative gross precheck failed"
+    },
+    {
+      "scenario_id": "HYB_HIGH_DRY_R2",
+      "schema": "PASS",
+      "classification": "TV1_ADMISSION_REJECTION",
+      "detail": "conservative gross precheck failed"
+    },
+    {
+      "scenario_id": "HYB_HIGH_DRY_R3",
+      "schema": "PASS",
+      "classification": "TV1_ADMISSION_REJECTION",
+      "detail": "conservative gross precheck failed"
+    },
+    {
+      "scenario_id": "HYB_HIGH_DRY_R4",
+      "schema": "PASS",
+      "classification": "TV1_ADMISSION_REJECTION",
+      "detail": "conservative gross precheck failed"
+    },
+    {
+      "scenario_id": "HYB_HIGH_DRY_R5",
+      "schema": "PASS",
+      "classification": "TV1_ADMISSION_REJECTION",
+      "detail": "conservative gross precheck failed"
+    },
+    {
+      "scenario_id": "HYB_HIGH_WET_R1",
+      "schema": "PASS",
+      "classification": "TV1_ADMISSION_REJECTION",
+      "detail": "conservative gross precheck failed"
+    },
+    {
+      "scenario_id": "HYB_HIGH_WET_R2",
+      "schema": "PASS",
+      "classification": "TV1_ADMISSION_REJECTION",
+      "detail": "conservative gross precheck failed"
+    },
+    {
+      "scenario_id": "HYB_HIGH_WET_R3",
+      "schema": "PASS",
+      "classification": "TV1_ADMISSION_REJECTION",
+      "detail": "conservative gross precheck failed"
+    },
+    {
+      "scenario_id": "HYB_HIGH_WET_R4",
+      "schema": "PASS",
+      "classification": "TV1_ADMISSION_REJECTION",
+      "detail": "conservative gross precheck failed"
+    },
+    {
+      "scenario_id": "HYB_HIGH_WET_R5",
+      "schema": "PASS",
+      "classification": "TV1_ADMISSION_REJECTION",
+      "detail": "conservative gross precheck failed"
+    },
+    {
+      "scenario_id": "HYB_LOW_DRY_R1",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_LOW_DRY_R2",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_LOW_DRY_R3",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_LOW_DRY_R4",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_LOW_DRY_R5",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_LOW_WET_R1",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_LOW_WET_R2",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_LOW_WET_R3",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_LOW_WET_R4",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_LOW_WET_R5",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_MEDIUM_DRY_R1",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_MEDIUM_DRY_R2",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_MEDIUM_DRY_R3",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_MEDIUM_DRY_R4",
+      "schema": "PASS",
+      "classification": "TV1_ADMISSION_REJECTION",
+      "detail": "conservative gross precheck failed"
+    },
+    {
+      "scenario_id": "HYB_MEDIUM_DRY_R5",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_MEDIUM_WET_R1",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_MEDIUM_WET_R2",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_MEDIUM_WET_R3",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_MEDIUM_WET_R4",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    },
+    {
+      "scenario_id": "HYB_MEDIUM_WET_R5",
+      "schema": "PASS",
+      "classification": "ADMITTED_NOT_SOLVED"
+    }
+  ]
+}

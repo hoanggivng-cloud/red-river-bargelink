@@ -15,6 +15,11 @@ import {
   OcrValidationClient,
 } from './ocr-validation.client';
 import {
+  NodeOcrTravelTimesTransport,
+  OCR_TRAVEL_TIMES_TRANSPORT,
+  OcrTravelTimesClient,
+} from './ocr-travel-times.client';
+import {
   BreakEvenOptimizerClient,
   F4_HTTP_TRANSPORT,
   NodeF4HttpTransport,
@@ -42,6 +47,12 @@ import { F5V2OptimizerClient } from './f5-v2-optimizer.client';
       provide: OCR_VALIDATE_TRANSPORT,
       useExisting: NodeOcrValidateTransport,
     },
+    OcrTravelTimesClient,
+    NodeOcrTravelTimesTransport,
+    {
+      provide: OCR_TRAVEL_TIMES_TRANSPORT,
+      useExisting: NodeOcrTravelTimesTransport,
+    },
   ],
   exports: [
     F5HttpAdapter,
@@ -49,6 +60,7 @@ import { F5V2OptimizerClient } from './f5-v2-optimizer.client';
     F5V2OptimizerClient,
     OcrExtractionClient,
     OcrValidationClient,
+    OcrTravelTimesClient,
   ],
 })
 export class IntegrationsModule {}

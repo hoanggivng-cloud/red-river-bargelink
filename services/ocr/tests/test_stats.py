@@ -1,7 +1,12 @@
 import pytest
 
 from bargelink_ocr.matching import match_travel_times
-from bargelink_ocr.schemas import TravelPair, TravelRecord, TravelRules
+from bargelink_ocr.schemas import (
+    TransactionType,
+    TravelPair,
+    TravelRecord,
+    TravelRules,
+)
 from bargelink_ocr.stats import summarize_pairs
 
 
@@ -94,7 +99,7 @@ def test_only_confirmed_records_reach_the_summary():
             status="confirmed" if i < 5 else "pending",
             container_number="CSQU3054383" if i == 0 else "MSCU6639870",
             issuer_code="ICD001",
-            transaction_type="GATE_OUT",
+            transaction_type=TransactionType.GATE_OUT,
             event_time_utc=f"2026-10-{10 + i:02d}T01:00:00Z",
             data_status="SYNTHETIC",
             season="DRY",
@@ -103,7 +108,7 @@ def test_only_confirmed_records_reach_the_summary():
             update={
                 "record_id": f"d{i}",
                 "issuer_code": "PORT001",
-                "transaction_type": "GATE_IN",
+                "transaction_type": TransactionType.GATE_IN,
                 "event_time_utc": f"2026-10-{10 + i:02d}T{10 + i:02d}:00:00Z",
             }
         )

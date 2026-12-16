@@ -1,0 +1,120 @@
+/* F14 session EIR workspace: only what the TV6 F3 classes do not cover.
+   Layout, cards, queue, field cards and actions reuse the TV6 eir-* styles. */
+.session-eir__dropzone:focus-within {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.session-eir__dropzone:has(.eir-dropzone__input:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.session-eir__dropzone:has(.eir-dropzone__input:disabled) .eir-dropzone__input {
+  cursor: not-allowed;
+}
+
+/* A session queue can hold many saved documents; keep card 1 compact. */
+.session-eir .eir-queue-list {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.session-eir__queue-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.session-eir .eir-queue-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.session-eir .detail-row dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.session-eir .feedback-banner__text {
+  overflow-wrap: anywhere;
+}
+
+.session-eir__page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.session-eir__page legend {
+  padding: 0 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.session-eir__confirm .checkbox-field {
+  align-items: flex-start;
+}
+
+@media (max-width: 700px) {
+  .session-eir .eir-actions-bar .btn,
+  .session-eir .eir-local-file-box__actions,
+  .session-eir .eir-local-file-box__actions .btn {
+    width: 100%;
+  }
+
+  .session-eir__page {
+    padding: 10px;
+  }
+}
+
+/* Stored synthetic original (F3 integrity v1). */
+.session-eir__original {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.session-eir__original-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.session-eir__original-frame {
+  width: 100%;
+  height: min(70vh, 620px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted, #f5f7fa);
+}
+.session-eir__original-image {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.session-eir__duplicate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.session-eir__original-error {
+  margin: 0;
+  color: var(--status-danger, #b42318);
+}

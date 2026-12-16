@@ -91,6 +91,7 @@ describe('EirPersistenceService', () => {
     repository.createPendingDocument.mockResolvedValue({
       document,
       attemptNumber: 1,
+      replayed: false,
     });
 
     const result = await service.createPending({

@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel, ValidationError
 
+from bargelink_ocr.app import app
 from bargelink_ocr.errors import ErrorBody
 from bargelink_ocr.schemas import (
     EirRecord,
@@ -79,3 +80,25 @@ def test_confirmed_not_allowed_in_ocr_record():
     EirRecord.model_validate({**base, "status": "pending"})
     with pytest.raises(ValidationError):
         EirRecord.model_validate({**base, "status": "confirmed"})
+
+
+def _normalize_upload_schema(spec: dict) -> dict:
+    # FastAPI versions vary on format="binary" and/or contentMediaType for UploadFile.
+    normalized = json.loads(json.dumps(spec))
+    file_prop = (
+        normalized.get("components", {})
+        .get("schemas", {})
+        .get("Body_extract_v1_extract_post", {})
+        .get("properties", {})
+        .get("file")
+    )
+    if isinstance(file_prop, dict):
+        assert "format" in file_prop or "contentMediaType" in file_prop
+        file_prop.pop("format", None)
+        file_prop.pop("contentMediaType", None)
+    return normalized
+
+
+def test_openapi_json_matches_app():
+    saved = json.loads((EXAMPLES.parent / "openapi.json").read_text(encoding="utf-8"))
+    assert _normalize_upload_schema(saved) == _normalize_upload_schema(app.openapi())

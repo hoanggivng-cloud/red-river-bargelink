@@ -22,14 +22,27 @@ async function bootstrap() {
   const catalogWritesEnabled = config.getOrThrow<boolean>(
     'CATALOG_WRITES_ENABLED',
   );
+  const eirLocalDemoEnabled = config.getOrThrow<boolean>(
+    'EIR_LOCAL_DEMO_ENABLED',
+  );
+  const researchReadEnabled = config.getOrThrow<boolean>(
+    'RESEARCH_SCENARIO_READ_ENABLED',
+  );
+  const researchWriteEnabled = config.getOrThrow<boolean>(
+    'RESEARCH_PLANNING_ENABLED',
+  );
   await app.listen(
     app.get(ConfigService).getOrThrow<number>('PORT'),
     backendListenHost(
-      uploadEnabled ||
+      config.get<boolean>('AUTH_ENABLED', false) ||
+        uploadEnabled ||
         reviewMutationsEnabled ||
         researchDemoEnabled ||
         eirBrowserReadEnabled ||
-        catalogWritesEnabled,
+        catalogWritesEnabled ||
+        eirLocalDemoEnabled ||
+        researchReadEnabled ||
+        researchWriteEnabled,
     ),
   );
 }

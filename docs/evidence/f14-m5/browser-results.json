@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "case": "M4 actual session reviewer login",
+      "status": "PASS"
+    },
+    {
+      "case": "actual persisted verified audit readback; private identity hidden",
+      "status": "PASS"
+    },
+    {
+      "case": "F3 verified timeline UTC+7/source/revision; 1440px and 390px",
+      "status": "PASS"
+    },
+    {
+      "case": "legacy history stays unverified",
+      "status": "PASS"
+    },
+    {
+      "case": "authenticated reviewer does not unlock EIR upload/review",
+      "status": "PASS"
+    },
+    {
+      "case": "logout; no business POST and no JavaScript exceptions",
+      "status": "PASS"
+    }
+  ],
+  "exceptions": [],
+  "consoleErrors": [],
+  "failed": [],
+  "httpErrors": [
+    {
+      "url": "http://127.0.0.1:3353/api/v1/auth/session",
+      "status": 401,
+      "expected": true
+    }
+  ],
+  "businessWrites": []
+}

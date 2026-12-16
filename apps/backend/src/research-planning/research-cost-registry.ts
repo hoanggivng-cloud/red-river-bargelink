@@ -28,8 +28,7 @@ export function costRegistrySettings() {
       }
     : { directory: REGISTRY_DIRECTORY, sha: REGISTRY_SHA, proposed: false };
 }
-export function loadCostRegistry() {
-  const settings = costRegistrySettings();
+export function loadCostRegistry(settings = costRegistrySettings()) {
   const bytes = readFileSync(
     resolve(packageRoot(), settings.directory, 'registry.json'),
   );

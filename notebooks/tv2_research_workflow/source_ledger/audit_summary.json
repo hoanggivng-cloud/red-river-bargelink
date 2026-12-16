@@ -1,0 +1,17 @@
+{
+  "registry_files": 18,
+  "registry_rows_total": 11387,
+  "rows_with_web_url": 186,
+  "unique_urls": 50,
+  "evidence_sha_checked": 36,
+  "evidence_sha_pass": 32,
+  "quote_check": {
+    "PASS": 5069,
+    "PASS_NUMERIC_TOKENS_ONLY": 2,
+    "FAIL": 2,
+    "NO_TEXT_LAYER_MANUAL_READ_REQUIRED": 67,
+    "DERIVED_LOCAL_NOT_WEB": 286
+  },
+  "web_rows_missing_url": 0,
+  "web_rows_missing_accessed_at": 0
+}

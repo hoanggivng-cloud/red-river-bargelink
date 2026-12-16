@@ -64,7 +64,9 @@ export function ExcelImportModal({
   onImported,
 }: ExcelImportModalProps) {
   const { dataService, dataMode } = useDataMode()
-  const writeAccess = useCatalogWriteAccess()
+  // Shipment rows need shipment:import; Backend additionally requires
+  // catalog:write when the workbook carries Locations/Routes/Tariffs rows.
+  const writeAccess = useCatalogWriteAccess('shipmentImport')
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [fileError, setFileError] = useState<string | null>(null)
   const [dryRunResult, setDryRunResult] =

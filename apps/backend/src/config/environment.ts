@@ -1,3 +1,5 @@
+import { validateAuthEnvironment } from '../auth/auth.config';
+import { validateLocalStorePath } from '../eir-persistence/eir-local-file-store';
 import { parseFrontendOrigins } from './cors-origins';
 
 export function validateEnvironment(env: Record<string, unknown>) {
@@ -19,12 +21,16 @@ export function validateEnvironment(env: Record<string, unknown>) {
     'RESEARCH_PLANNING_ENABLED',
     false,
   );
+  const researchScenarioReadEnabled = booleanSetting(
+    'RESEARCH_SCENARIO_READ_ENABLED',
+    false,
+  );
   if (
-    researchPlanningEnabled &&
+    (researchPlanningEnabled || researchScenarioReadEnabled) &&
     !['development', 'test'].includes(String(env.NODE_ENV))
   )
     throw new Error(
-      'RESEARCH_PLANNING_ENABLED is allowed only in development or test.',
+      'Research scenario reads and planning are allowed only in development or test.',
     );
   const integerSetting = (
     key: string,
@@ -114,6 +120,34 @@ export function validateEnvironment(env: Record<string, unknown>) {
   result.EIR_UPLOAD_DEV_TOKEN = eirUploadDevToken;
   result.EIR_REVIEW_MUTATIONS_ENABLED = eirReviewMutationsEnabled;
   result.EIR_BROWSER_READ_ENABLED = eirBrowserReadEnabled;
+  const eirLocalDemoEnabled = booleanSetting('EIR_LOCAL_DEMO_ENABLED', false);
+  if (
+    eirLocalDemoEnabled &&
+    env.NODE_ENV !== 'development' &&
+    env.NODE_ENV !== 'test'
+  )
+    throw new Error(
+      'EIR_LOCAL_DEMO_ENABLED is allowed only in development or test.',
+    );
+  result.EIR_LOCAL_DEMO_ENABLED = eirLocalDemoEnabled;
+  const eirLocalStorePath = env.EIR_LOCAL_STORE_PATH ?? '';
+  if (typeof eirLocalStorePath !== 'string')
+    throw new Error('Invalid EIR_LOCAL_STORE_PATH');
+  if (
+    eirLocalStorePath.trim().length > 0 &&
+    env.NODE_ENV !== 'development' &&
+    env.NODE_ENV !== 'test'
+  )
+    throw new Error(
+      'EIR_LOCAL_STORE_PATH is allowed only in development or test.',
+    );
+  if (eirLocalDemoEnabled && !eirLocalStorePath.trim())
+    throw new Error(
+      'EIR_LOCAL_STORE_PATH is required when EIR_LOCAL_DEMO_ENABLED=true.',
+    );
+  if (eirLocalStorePath.trim())
+    validateLocalStorePath(eirLocalStorePath.trim());
+  result.EIR_LOCAL_STORE_PATH = eirLocalStorePath.trim();
   if (eirUploadEnabled) {
     if (env.NODE_ENV !== 'development' && env.NODE_ENV !== 'test')
       throw new Error(
@@ -212,5 +246,20 @@ export function validateEnvironment(env: Record<string, unknown>) {
   if (!['postgres:', 'postgresql:'].includes(new URL(database).protocol))
     throw new Error('Invalid DATABASE_URL');
   result.DATABASE_URL = database;
+  const sessionEir = booleanSetting('EIR_SESSION_WORKFLOW_ENABLED', false);
+  Object.assign(result, validateAuthEnvironment(env));
+  if (
+    sessionEir &&
+    (result.AUTH_ENABLED !== true ||
+      result.AUTH_COOKIE_PROFILE !== 'loopback_http' ||
+      !['development', 'test'].includes(String(env.NODE_ENV)) ||
+      eirUploadEnabled ||
+      eirReviewMutationsEnabled ||
+      eirLocalDemoEnabled ||
+      eirLocalStorePath.trim())
+  )
+    throw new Error(
+      'EIR session workflow requires isolated loopback auth without legacy EIR gates/storage.',
+    );
   return result;
 }

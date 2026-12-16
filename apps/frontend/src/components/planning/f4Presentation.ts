@@ -1,37 +1,5 @@
 import type { ImportedScenario } from '../../api/researchPlanning'
-import { TV2_RESEARCH_NODES } from '../../data/researchNodes'
 import { formatDateTimeVn } from '../../utils/formatters'
-
-const KCN_NAME_BY_CODE = new Map(
-  TV2_RESEARCH_NODES.filter((n) => n.role === 'kcn').map((n) => [n.code, n.name]),
-)
-
-export function kcnDisplayName(code: string): string | null {
-  return KCN_NAME_BY_CODE.get(code) ?? null
-}
-
-export function formatContainerComposition(c20: number, c40: number): string {
-  const parts: string[] = []
-  if (c20 > 0) parts.push(`${c20} × 20ft`)
-  if (c40 > 0) parts.push(`${c40} × 40ft`)
-  return parts.length > 0 ? parts.join(' + ') : '0 container'
-}
-
-export function filterScenarioShipments(
-  shipments: ImportedScenario['shipments'],
-  originFilter: string,
-  searchQuery: string,
-): ImportedScenario['shipments'] {
-  const q = searchQuery.trim().toLowerCase()
-  return shipments.filter((s) => {
-    if (originFilter !== 'ALL' && s.origin !== originFilter) return false
-    if (!q) return true
-    const shortCode = lotLabel(s.referenceCode).toLowerCase()
-    const fullCode = s.referenceCode.toLowerCase()
-    const origin = s.origin.toLowerCase()
-    return shortCode.includes(q) || fullCode.includes(q) || origin.includes(q)
-  })
-}
 
 export function percentToBps(value: string): number | null {
   if (!/^\d{1,3}(?:[.,]\d{1,2})?$/.test(value.trim())) return null

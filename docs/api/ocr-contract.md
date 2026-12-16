@@ -41,17 +41,17 @@
 
 `confidence_by_field` là điểm của dòng OCR chứa trường (không phải xác suất đã hiệu chỉnh); PDF có lớp chữ dùng 1.0.
 
-`review_reasons`: `NOT_IN_PLAN`, `PLAN_UNAVAILABLE`, `SECOND_PASS_READ`, `EVENT_TIME_UNCONFIRMED`. `review_required` là `true` khi có lý do khác `EVENT_TIME_UNCONFIRMED`.
+`review_reasons`: `NOT_IN_PLAN`, `PLAN_UNAVAILABLE`, `SECOND_PASS_READ`, `EVENT_TIME_UNCONFIRMED`, và `MULTIPLE_CONTAINER_NUMBERS` *(đề xuất TV3-OCR-01 khi trang có từ 2 số container khác nhau trở lên — đang chờ chốt với TV5 cách giải tỏa sau khi người dùng xác nhận, vì hiện `EirLifecycleService` của NestJS chặn cứng confirm nếu `originalRecord.review_reasons` có cờ này)*. `review_required` là `true` khi có lý do khác `EVENT_TIME_UNCONFIRMED`.
 
-Mã `validation_errors`: `ISO6346_SYNTAX, ISO6346_CHECK_DIGIT, MISSING_FIELD, UNKNOWN_ISSUER, UNKNOWN_TRANSACTION, UNKNOWN_SIZE_TYPE, OUT_OF_SCOPE_EQUIPMENT, TEU_MISMATCH, INVALID_TIME, TIME_OUT_OF_RANGE` (chặn) và `VEHICLE_UNKNOWN` (không chặn). Ngày lịch không tồn tại bị schema từ chối (422).
+Mã `validation_errors`: `ISO6346_SYNTAX, ISO6346_CHECK_DIGIT, MISSING_FIELD, UNKNOWN_ISSUER, UNKNOWN_TRANSACTION, UNKNOWN_SIZE_TYPE, OUT_OF_SCOPE_EQUIPMENT, TEU_MISMATCH, INVALID_TIME, TIME_OUT_OF_RANGE, AMBIGUOUS_EVENT_TIME` (chặn) và `VEHICLE_UNKNOWN, TRANSACTION_WITHOUT_LABEL` (không chặn). Ngày lịch không tồn tại bị schema từ chối (422).
 
 ### Travel times
 
-Record: `record_id (duy nhất), status, container_number, issuer_code, transaction_type, event_time_utc, vehicle_mode, data_status, season (DRY|FLOOD|null)`. `rules {min_hours, max_hours, min_samples}` tùy chọn, thiếu thì lấy `config/transit_bounds.json`; `min_hours ≤ max_hours`.
+Record: `record_id (duy nhất), status, container_number, issuer_code, transaction_type, event_time_utc, vehicle_mode, data_status, season (DRY|FLOOD|null)`. Mảng `records` tối đa `10.000` bản ghi mỗi request (`MAX_TRAVEL_RECORDS`, vượt quá trả `422 INVALID_REQUEST`). `rules {min_hours, max_hours, min_samples}` tùy chọn, thiếu thì lấy `config/transit_bounds.json`; `min_hours ≤ max_hours`.
 
 Gate ghép với gate (`GATE_OUT`→`GATE_IN`), bến ghép với bến (`BARGE_LOAD`→`BARGE_DISCHARGE`). Pair: `origin_node, dest_node, mode (BARGE|TRUCK|UNKNOWN), travel_hours, season, data_status` (lấy mức yếu hơn của hai phiếu). Loại: `NOT_CONFIRMED, INVALID_CONTAINER, UNKNOWN_ISSUER, NOT_APPLICABLE, DUPLICATE, MISSING_COUNTERPART, NEGATIVE_TIME, OUT_OF_RANGE`. `summary` theo (origin_node, dest_node, mode, season, data_status); ít hơn `min_samples` ⇒ `insufficient_data`.
 
-Chuyển `summary[]` sang định dạng phân phối thời gian cho TV1: `f10_adapter.to_time_distributions` (`contract_version 0.1.0`, `dist_type TRIANGULAR`, `source ocr-f10`). Chưa có endpoint và chưa gọi `simulation.py`. `mode_h` là tâm khoảng histogram đông nhất (ước lượng thô).
+Ví dụ chuẩn cho F10 (xác nhận bởi TV3): `services/ocr/contract/examples/travel-request.example.json` và `services/ocr/contract/examples/travel-response.example.json`. Chuyển `summary[]` sang định dạng phân phối thời gian cho TV1: `f10_adapter.to_time_distributions` (`contract_version 0.1.0`, `dist_type TRIANGULAR`, `source ocr-f10`). Chưa có endpoint và chưa gọi `simulation.py`. `mode_h` là tâm khoảng histogram đông nhất (ước lượng thô).
 
 ## Lỗi
 

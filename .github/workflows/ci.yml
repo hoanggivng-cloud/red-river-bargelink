@@ -228,6 +228,18 @@ jobs:
           npm test -- --runTestsByPath
           src/eir-persistence/eir-persistence.integration.spec.ts
           --runInBand
+      - name: Run required F14 authentication and business authorization PostgreSQL tests
+        env:
+          F14_AUTH_TEST_DATABASE_URL: ${{ env.DATABASE_URL }}
+          F14_AUTH_TEST_REQUIRED: "1"
+        run: >-
+          npm test -- --runTestsByPath
+          src/auth/auth.integration.spec.ts
+          src/auth/business-authorization.integration.spec.ts
+          src/auth/business-writes.integration.spec.ts
+          src/eir-workflow/eir-session.integration.spec.ts
+          src/eir-persistence/eir-verified.integration.spec.ts
+          --runInBand
       - name: Verify F3.5 upgrade preserves a legacy EIR row
         run: |
           createdb -h 127.0.0.1 -U postgres bargelink_eir_upgrade_test
@@ -290,6 +302,14 @@ jobs:
             END;
           END $$;
           SQL
+      - name: Verify F3 integrity migration keeps legacy EIR rows unchanged
+        run: |
+          createdb -h 127.0.0.1 -U postgres bargelink_eir_f3_upgrade_test
+          bash scripts/ci/verify-eir-f3-integrity-upgrade.sh \
+            postgresql://postgres:postgres@127.0.0.1:5432/bargelink_eir_f3_upgrade_test
+      - name: Drop isolated F3 integrity upgrade database
+        if: always()
+        run: dropdb -h 127.0.0.1 -U postgres --if-exists bargelink_eir_f3_upgrade_test
       - name: Drop isolated EIR upgrade database
         if: always()
         run: dropdb -h 127.0.0.1 -U postgres --if-exists bargelink_eir_upgrade_test
@@ -328,8 +348,11 @@ jobs:
           cache: npm
           cache-dependency-path: apps/frontend/package-lock.json
       - run: npm ci
+      - name: Install Backend dependencies used by shared frontend contract tests
+        run: npm ci --prefix ../backend
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build
   python:
     runs-on: ubuntu-latest

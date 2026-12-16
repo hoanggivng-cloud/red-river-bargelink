@@ -1,3 +1,4 @@
+import { AuthModule } from '../auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ForbiddenException, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -54,6 +55,7 @@ describe('Catalogue/shipment write protection (server-side, default deny)', () =
   async function start(env: Record<string, unknown>) {
     const module = await Test.createTestingModule({
       imports: [
+        AuthModule,
         ConfigModule.forRoot({
           isGlobal: true,
           ignoreEnvFile: true,
@@ -232,12 +234,15 @@ describe('Catalogue/shipment write protection (server-side, default deny)', () =
     );
   });
 
-  it('allows loopback writes only in an explicitly enabled isolated test process', async () => {
+  it('legacy catalog gate passes loopback, but the audited writer still needs a verified session (D10)', async () => {
     const server = httpServer(await start({ CATALOG_WRITES_ENABLED: 'true' }));
     const response = await request(server).delete(`/api/v1/shipments/${ID}`);
-    expect(response.status).toBe(204);
-    expect(services.shipments.remove).toHaveBeenCalledWith(ID);
+    // Root M3 authorization is tested separately; without a session the
+    // business write audit refuses before any service call.
+    expect(response.status).toBe(401);
+    expect(services.shipments.remove).not.toHaveBeenCalled();
+    // Without sessions no write can succeed, so the browser is not told it may write.
     const caps = await request(server).get('/api/v1/capabilities');
-    expect(caps.body).toMatchObject({ catalogWrites: true });
+    expect(caps.body).toMatchObject({ catalogWrites: false });
   });
 });

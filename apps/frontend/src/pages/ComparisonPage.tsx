@@ -58,7 +58,7 @@ function readHash() {
 /** Hybrid research mode comparison: offline verified evidence only, no plan or API state. */
 function HybridComparisonPage({ hash }: { hash: string }) {
   return (
-    <div className="page-stack">
+    <div className="page-stack f7-page-theme">
       <PageHeader
         title="So sánh mode · Nghiên cứu Hybrid"
         subtitle="So sánh Chi phí thấp nhất, Cân bằng và Xanh nhất của một kịch bản Hybrid đã chạy offline."
@@ -199,7 +199,7 @@ function PlanComparisonPage() {
   }
 
   return (
-    <div className="page-stack">
+    <div className="page-stack f7-page-theme">
       <PageHeader
         title={tab === 'green' ? 'Hiệu quả logistics xanh' : 'So sánh phương án'}
         subtitle={tab === 'green'
