@@ -1,9 +1,14 @@
 # Bộ nhớ dự án — Red River BargeLink
 
-## PR #94 historical merge preservation — 2026-12-16
+## Open PR conflict preservation batch — 2026-12-16
 
-- User explicitly requested conflict resolution without losing work. Isolated worktree `pr94-conflicts` merges `origin/main@c07b6be` into `chore/archive-interrupted-merge-20261216@353e87f`; reproduced 29 conflicts. Preserved all 664 files changed from the source branch merge-base as exact Git blob bytes in `docs/archive/pr94-interrupted-merge-20261216/historical-files.zip`, with per-file SHA-256/Git blob manifest and a portable verifier. 39 files match main; 625 are distinct historical variants or absent from main.
-- Retained the complete active tree from main, including current notebooks, Frontend, Backend, services and data; the original historical versions remain accessible in the archive and source commit ancestry. Archive verified against all 664 source blobs before resolving conflicts; independent source-path coverage 664/664 and all 14 notebook JSON documents parsed successfully. No notebook execution, regeneration, runtime test claims, DB writes, service restarts or changes to the root dirty auth work. No merge into main.
+- User authorized resolving all open PR conflicts without losing work: #90, #91, #94, #95, #96, #97. Base main is `df99d45`. Work occurs in isolated worktrees; root dirty auth changes, DB, services and existing worktrees are untouched. Main application, data and Frontend take priority; all source versions are retained in verified historical archives and Git ancestry. Unique nonconflicting documentation remains in its merged location.
+- Archives: `docs/archive/pr90-preserved-20261216/` (664 files), `pr91-preserved-20261216/` (8), `pr94-interrupted-merge-20261216/` (664), `pr95-preserved-20261216/` (10), `pr96-preserved-20261216/` (10), `pr97-preserved-20261216/` (source stash snapshot). Each archive has per-file SHA-256 and original Git blob IDs. Archive folders become available as their respective PRs merge. No new application runtime tests claimed because apps/services/data match main; archive integrity and notebook JSON are freshly checked. Common memory checkpoint is identical across all six PRs to avoid repeated append conflicts. No PR merged into main by this task.
+
+## PR #92 conflict resolution — 2026-12-16
+
+- User requested conflict resolution preserving the existing main Frontend. Isolated branch `fix/infra-pr92-conflicts` merges `origin/main@c07b6be` into `feature/frontend-hybrid-overview@28b4a00`. Only PROJECT_MEMORY conflicted; retained main memory and added this checkpoint.
+- Main already includes Hybrid overview charts through PR #93. Restored all Frontend from main; verified the complete staged tree matched main before this documentation entry. No application code changes and no fresh runtime tests required or claimed. Root uncommitted memory, existing worktrees, DB and services preserved. No merge into main.
 
 ## PR #88 conflict resolution — 2026-12-16
 
