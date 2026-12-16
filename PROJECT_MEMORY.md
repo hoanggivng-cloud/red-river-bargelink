@@ -1,5 +1,10 @@
 # Bộ nhớ dự án — Red River BargeLink
 
+## PR #92 conflict resolution — 2026-12-16
+
+- User requested conflict resolution preserving the existing main Frontend. Isolated branch `fix/infra-pr92-conflicts` merges `origin/main@c07b6be` into `feature/frontend-hybrid-overview@28b4a00`. Only PROJECT_MEMORY conflicted; retained main memory and added this checkpoint.
+- Main already includes Hybrid overview charts through PR #93. Restored all Frontend from main; verified the complete staged tree matched main before this documentation entry. No application code changes and no fresh runtime tests required or claimed. Root uncommitted memory, existing worktrees, DB and services preserved. No merge into main.
+
 ## PR #88 conflict resolution — 2026-12-16
 
 - Isolated worktree `.cache/worktrees/pr88-conflicts`, branch `fix/infra-pr88-conflicts`, merges `origin/main@9ae6a4e` into PR head `abccb4c`. User requested old Frontend and new non-Frontend. Six conflicts reproduced: five Frontend files take main; PROJECT_MEMORY takes PR head, with this checkpoint added. All Frontend ultimately restored to main to avoid incompatible auto-merged F4 selection changes; Backend/services/data match main without manual edits.
