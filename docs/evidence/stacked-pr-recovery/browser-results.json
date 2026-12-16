@@ -1,0 +1,367 @@
+{
+  "results": [
+    {
+      "case": "seven-role UI matrix; ADMIN has no catalog/shipment bypass",
+      "status": "PASS"
+    },
+    {
+      "case": "F1 CATALOG_EDITOR creates two synthetic locations through real modal",
+      "status": "PASS"
+    },
+    {
+      "case": "F2 SHIPMENT_EDITOR modal create + Excel dry-run/atomic import; full filtered totals across pages",
+      "status": "PASS",
+      "meta": {
+        "page": 1,
+        "limit": 1,
+        "total": 2,
+        "totalPages": 2,
+        "filteredTotals": {
+          "containers20ft": 2,
+          "containers40ft": 1,
+          "containerCount": 3,
+          "teuTotal": 4
+        }
+      }
+    },
+    {
+      "case": "F3 idempotency keys, duplicate SHA warning/ack and stored originals",
+      "status": "PASS"
+    },
+    {
+      "case": "F3 authenticated original preview/download; verified confirm; duplicate 409 and two verified rejects",
+      "status": "PASS"
+    },
+    {
+      "case": "F10 PostgreSQL counts exclude pending/rejected and deduplicate SHA; UI permission and legacy separation",
+      "status": "PASS",
+      "counts": {
+        "confirmedDocuments": 1,
+        "distinctContent": 1,
+        "duplicateContentExcluded": 0,
+        "incompletePagesSkipped": 0,
+        "recordsSent": 1
+      }
+    },
+    {
+      "case": "F5 30 scenarios and planning read regression",
+      "status": "PASS"
+    },
+    {
+      "case": "F5 authenticated browser solve/persist and F6 saved results",
+      "status": "PASS",
+      "planId": "da5884e2-b335-4a62-b68d-b583a1db5b6a"
+    }
+  ],
+  "matrix": [
+    {
+      "role": "ADMIN",
+      "catalog": false,
+      "shipment": false
+    },
+    {
+      "role": "PLANNER",
+      "catalog": false,
+      "shipment": false
+    },
+    {
+      "role": "OCR_UPLOADER",
+      "catalog": false,
+      "shipment": false
+    },
+    {
+      "role": "EIR_REVIEWER",
+      "catalog": false,
+      "shipment": false
+    },
+    {
+      "role": "VIEWER",
+      "catalog": false,
+      "shipment": false
+    },
+    {
+      "role": "CATALOG_EDITOR",
+      "catalog": true,
+      "shipment": false
+    },
+    {
+      "role": "SHIPMENT_EDITOR",
+      "catalog": false,
+      "shipment": true
+    }
+  ],
+  "documents": [
+    {
+      "id": "c317184a-ff29-4521-9767-8870dd330722",
+      "status": "pending",
+      "original": {
+        "available": true,
+        "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+        "mimeType": "application/pdf",
+        "sizeBytes": 1482,
+        "storedAt": "2026-12-16T08:52:37.852Z",
+        "retainUntil": "2026-12-23T08:52:37.852Z"
+      }
+    },
+    {
+      "id": "4a629d4a-14df-4c15-a324-6f6f49d9e5c9",
+      "status": "pending",
+      "original": {
+        "available": true,
+        "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+        "mimeType": "application/pdf",
+        "sizeBytes": 1482,
+        "storedAt": "2026-12-16T08:52:38.600Z",
+        "retainUntil": "2026-12-23T08:52:38.600Z"
+      }
+    },
+    {
+      "id": "6e286c9c-d7f1-44a8-914b-13bfc82c166c",
+      "status": "pending",
+      "original": {
+        "available": true,
+        "sha256": "2e2d1d51176c74623708a7577b1ac661c79a742dda8653c83af9167e6c5ffa93",
+        "mimeType": "application/pdf",
+        "sizeBytes": 1487,
+        "storedAt": "2026-12-16T08:52:39.186Z",
+        "retainUntil": "2026-12-23T08:52:39.186Z"
+      }
+    },
+    {
+      "id": "b9d2322b-b5d4-4066-966a-ffbc537fc725",
+      "status": "pending",
+      "original": {
+        "available": true,
+        "sha256": "22c271c64c89c1074190c02a613f0a796622d60aad3a70931ec4b274d2ca1e7a",
+        "mimeType": "application/pdf",
+        "sizeBytes": 1486,
+        "storedAt": "2026-12-16T08:52:39.846Z",
+        "retainUntil": "2026-12-23T08:52:39.846Z"
+      }
+    }
+  ],
+  "f10": {
+    "provenance": {
+      "source": "postgresql_session_workflow",
+      "dataStatus": "SYNTHETIC",
+      "confirmedOnly": true,
+      "excluded": [
+        "pending, rejected and unreviewed OCR proposals",
+        "local-demo JSON store documents",
+        "legacy documents without a verified uploader",
+        "additional documents with an already counted SHA-256"
+      ]
+    },
+    "counts": {
+      "confirmedDocuments": 1,
+      "distinctContent": 1,
+      "duplicateContentExcluded": 0,
+      "incompletePagesSkipped": 0,
+      "recordsSent": 1
+    },
+    "exclusions": [],
+    "rules": {
+      "min_hours": 0.5,
+      "max_hours": 120,
+      "min_samples": 1
+    },
+    "response": {
+      "contract_version": "0.3-proposed",
+      "counts": {
+        "received": 1,
+        "confirmed": 1,
+        "not_confirmed": 0,
+        "paired": 0,
+        "excluded": 1
+      },
+      "pairs": [],
+      "excluded": [
+        {
+          "record_id": "c317184a-ff29-4521-9767-8870dd330722:p1",
+          "reason": "MISSING_COUNTERPART"
+        }
+      ],
+      "summary": []
+    }
+  },
+  "run": "RECOVERY_9104C2",
+  "exceptions": [],
+  "consoleErrors": [],
+  "failed": [],
+  "httpErrors": [
+    {
+      "url": "http://127.0.0.1:3356/api/v1/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents",
+      "status": 409
+    },
+    {
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents/4a629d4a-14df-4c15-a324-6f6f49d9e5c9/confirm",
+      "status": 409
+    }
+  ],
+  "writes": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/locations"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/locations"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/shipments"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/imports/excel"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/imports/excel"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents/c317184a-ff29-4521-9767-8870dd330722/validate"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents/c317184a-ff29-4521-9767-8870dd330722/confirm"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents/4a629d4a-14df-4c15-a324-6f6f49d9e5c9/validate"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents/4a629d4a-14df-4c15-a324-6f6f49d9e5c9/confirm"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents/4a629d4a-14df-4c15-a324-6f6f49d9e5c9/reject"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/eirs/session/documents/b9d2322b-b5d4-4066-966a-ffbc537fc725/reject"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3356/api/v1/research-planning/plans"
+    }
+  ]
+}

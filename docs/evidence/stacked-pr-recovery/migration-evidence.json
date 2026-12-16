@@ -1,0 +1,56 @@
+{
+  "baseline": "c2e20053fd284534ea9338b612e8e49f253d7f6a",
+  "baselineMigrations": [
+    "20261015000000_enable_postgis",
+    "20261118000000_domain_schema_v1",
+    "20261203000000_planning_durable_execution_v1",
+    "20261204000000_planning_dispatch_safety_v1",
+    "20261209000000_eir_metadata_storage_key_nullable",
+    "20261210000000_eir_review_confirmation_audit",
+    "20261211000000_tv2_coordinate_provenance",
+    "20261211100000_tv2_source_inventory_research_routes",
+    "20261214000000_research_scenario_import",
+    "20261215000000_f14_session_auth",
+    "20261215120000_f14_eir_verified_identity",
+    "20261216000000_eir_session_idempotency_original"
+  ],
+  "recoveredMigrations": [
+    "20261216100000_business_write_roles",
+    "20261216100100_business_write_audit"
+  ],
+  "preservedTables": [
+    "diem_nut",
+    "lo_hang",
+    "auth_user",
+    "phieu_eir",
+    "eir_review_audit",
+    "eir_original_document"
+  ],
+  "rowsUnchanged": true,
+  "roles": [
+    "ADMIN",
+    "PLANNER",
+    "OCR_UPLOADER",
+    "EIR_REVIEWER",
+    "VIEWER",
+    "CATALOG_EDITOR",
+    "SHIPMENT_EDITOR"
+  ],
+  "f3Upgrade": "PASS",
+  "freshUpgradeSchemasEqual": true,
+  "schemaComparison": {
+    "columns": 252,
+    "constraints": 109,
+    "indexes": 69
+  },
+  "inheritedPrismaDiff": {
+    "exitCode": 2,
+    "mainEqualsRecovery": true,
+    "items": [
+      "diem_nut.geom GIS index not represented in Prisma",
+      "eir_review_audit reviewer FK map",
+      "phieu_eir uploader FK map",
+      "tv2_research_route dataset FK map"
+    ]
+  }
+}
