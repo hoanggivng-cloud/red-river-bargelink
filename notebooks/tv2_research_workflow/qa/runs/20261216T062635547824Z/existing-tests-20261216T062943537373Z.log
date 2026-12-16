@@ -1,0 +1,60 @@
+data/tests/test_schedule_time.py
+test_cutoff_checks_acceptance_completion (tv2_existing_suite_0.ScheduleTimeTests.test_cutoff_checks_acceptance_completion) ... ok
+test_deadline_checks_unload_not_only_arrival (tv2_existing_suite_0.ScheduleTimeTests.test_deadline_checks_unload_not_only_arrival) ... ok
+test_early_arrival_waits_until_window (tv2_existing_suite_0.ScheduleTimeTests.test_early_arrival_waits_until_window) ... ok
+test_equality_inclusive_and_reserve_separate (tv2_existing_suite_0.ScheduleTimeTests.test_equality_inclusive_and_reserve_separate) ... ok
+test_hand_calculated_multimodal_and_calendar_wait (tv2_existing_suite_0.ScheduleTimeTests.test_hand_calculated_multimodal_and_calendar_wait) ... ok
+test_hand_calculated_road_durations (tv2_existing_suite_0.ScheduleTimeTests.test_hand_calculated_road_durations) ... ok
+test_latest_ready_bounds_and_downstream_deadline (tv2_existing_suite_0.ScheduleTimeTests.test_latest_ready_bounds_and_downstream_deadline) ... ok
+test_loading_constraint_separate_from_acceptance_cutoff (tv2_existing_suite_0.ScheduleTimeTests.test_loading_constraint_separate_from_acceptance_cutoff) ... ok
+test_missed_selected_barge_no_next_departure_fabrication (tv2_existing_suite_0.ScheduleTimeTests.test_missed_selected_barge_no_next_departure_fabrication) ... ok
+test_missing_actual_not_zero_or_frequency_fallback (tv2_existing_suite_0.ScheduleTimeTests.test_missing_actual_not_zero_or_frequency_fallback) ... ok
+test_no_advertised_transit_addition_or_distance_dependence (tv2_existing_suite_0.ScheduleTimeTests.test_no_advertised_transit_addition_or_distance_dependence) ... ok
+test_reception_close_not_ignored (tv2_existing_suite_0.ScheduleTimeTests.test_reception_close_not_ignored) ... ok
+test_source_quotes_and_evidence_alignment (tv2_existing_suite_0.ScheduleTimeTests.test_source_quotes_and_evidence_alignment) ... ok
+test_timezone_and_invalid_durations (tv2_existing_suite_0.ScheduleTimeTests.test_timezone_and_invalid_durations) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.196s
+
+OK
+
+data/tests/test_capacity.py
+test_actual_missing_not_filled_from_nominal (tv2_existing_suite_1.CapacityTests.test_actual_missing_not_filled_from_nominal) ... ok
+test_allocation_reconciliation_and_unknown_trip (tv2_existing_suite_1.CapacityTests.test_allocation_reconciliation_and_unknown_trip) ... ok
+test_container_factors (tv2_existing_suite_1.CapacityTests.test_container_factors) ... ok
+test_equal_teu_and_mass_boundaries (tv2_existing_suite_1.CapacityTests.test_equal_teu_and_mass_boundaries) ... ok
+test_invalid_inputs_rejected (tv2_existing_suite_1.CapacityTests.test_invalid_inputs_rejected) ... ok
+test_known_mass_lower_bound_can_prove_overload (tv2_existing_suite_1.CapacityTests.test_known_mass_lower_bound_can_prove_overload) ... ok
+test_mass_over_despite_teu_fit (tv2_existing_suite_1.CapacityTests.test_mass_over_despite_teu_fit) ... ok
+test_missing_mass_is_not_zero (tv2_existing_suite_1.CapacityTests.test_missing_mass_is_not_zero) ... ok
+test_mixed_lots_hand_calculation (tv2_existing_suite_1.CapacityTests.test_mixed_lots_hand_calculation) ... ok
+test_optional_container_and_layout_limits (tv2_existing_suite_1.CapacityTests.test_optional_container_and_layout_limits) ... ok
+test_per_trip_cannot_borrow_other_boat_space (tv2_existing_suite_1.CapacityTests.test_per_trip_cannot_borrow_other_boat_space) ... ok
+test_source_quotes_numeric_and_temporal_scope (tv2_existing_suite_1.CapacityTests.test_source_quotes_numeric_and_temporal_scope) ... ok
+test_split_across_distinct_trips_can_fit (tv2_existing_suite_1.CapacityTests.test_split_across_distinct_trips_can_fit) ... ok
+test_teu_over_without_mass_over (tv2_existing_suite_1.CapacityTests.test_teu_over_without_mass_over) ... ok
+test_three_levels_not_interchangeable (tv2_existing_suite_1.CapacityTests.test_three_levels_not_interchangeable) ... ok
+test_time_and_capacity_results_separate (tv2_existing_suite_1.CapacityTests.test_time_and_capacity_results_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.117s
+
+OK
+
+data/research/research-dataset-v1-2026-11-24/tests/test_research_dataset.py
+test_all_eight_existing_fixtures_validate_not_operational (tv2_existing_suite_2.DatasetTests.test_all_eight_existing_fixtures_validate_not_operational) ... ok
+test_ambiguous_source_and_scenario_mismatch_block (tv2_existing_suite_2.DatasetTests.test_ambiguous_source_and_scenario_mismatch_block) ... ok
+test_default_template_blocks_without_creating_orders (tv2_existing_suite_2.DatasetTests.test_default_template_blocks_without_creating_orders) ... ok
+test_invalid_numbers_rejected (tv2_existing_suite_2.DatasetTests.test_invalid_numbers_rejected) ... ok
+test_missing_road_time_never_zero (tv2_existing_suite_2.DatasetTests.test_missing_road_time_never_zero) ... ok
+test_missing_weight_and_budget_block (tv2_existing_suite_2.DatasetTests.test_missing_weight_and_budget_block) ... ok
+test_no_pooling_between_trips (tv2_existing_suite_2.DatasetTests.test_no_pooling_between_trips) ... ok
+test_road_deadline_boundary_and_late (tv2_existing_suite_2.DatasetTests.test_road_deadline_boundary_and_late) ... ok
+test_source_binding_exact_integer_and_lineage (tv2_existing_suite_2.DatasetTests.test_source_binding_exact_integer_and_lineage) ... ok
+test_weight_aggregates_multiple_eligible_lots_per_trip (tv2_existing_suite_2.DatasetTests.test_weight_aggregates_multiple_eligible_lots_per_trip) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.099s
+
+OK
