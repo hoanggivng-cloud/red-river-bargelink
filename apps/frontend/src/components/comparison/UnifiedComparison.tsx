@@ -40,7 +40,7 @@ export function UnifiedComparison({ view, children }: { view: ComparisonView; ch
         {(['cost', 'co2'] as const).map(metric => <SingleMetricColumnChart key={metric} compact variant="neon3d"
           title={metric === 'cost' ? view.costLabel === 'Tổng chi phí TLC' ? 'Tổng chi phí logistics (VND)' : 'Tổng chi phí theo nguồn (VND)' : 'Phát thải vận chuyển (kg CO₂e)'}
           subtitle="Các phương án trên cùng phạm vi kế hoạch." unitLabel={metric === 'cost' ? 'VND' : 'kg CO₂e'}
-          items={view.rows.filter(row => row[metric] !== null).map(row => ({ alt: { key: row.key, label: row.label, shortLabel: row.key === 'all_road' ? 'ALL_ROAD' : row.key === 'milp' ? 'MILP' : 'Luật kinh nghiệm', accentColor: row.key === 'milp' ? 'var(--alternative-milp)' : row.key === 'all_road' ? 'var(--alternative-reference)' : 'var(--alternative-heuristic)', availability: 'available', availabilityReason: row.referenceInvalid ? 'Phương án tham chiếu không khả thi' : null },
+          items={view.rows.map(row => ({ alt: { key: row.key, label: row.label, shortLabel: row.key === 'all_road' ? 'ALL_ROAD' : row.key === 'milp' ? 'MILP' : 'Luật kinh nghiệm', accentColor: row.key === 'milp' ? 'var(--alternative-milp)' : row.key === 'all_road' ? 'var(--alternative-reference)' : 'var(--alternative-heuristic)', availability: 'available', availabilityReason: row.referenceInvalid ? 'Phương án tham chiếu không khả thi' : null },
             numericValue: row[metric] != null && row[metric]!.trim() !== '' && Number.isFinite(Number(row[metric])) ? Number(row[metric]) : null,
             displayValue: displayMetric(row[metric]), subValue: row.referenceInvalid ? 'Tham chiếu không khả thi' : '', referenceInvalid: row.referenceInvalid }))} />)}
       </div>

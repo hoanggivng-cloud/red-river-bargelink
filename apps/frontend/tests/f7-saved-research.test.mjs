@@ -46,7 +46,7 @@ test('saved LEGACY validator is displayed without inventing ALL_ROAD or savings'
   assert.match(html, /Đạt kiểm tra/)
   assert.match(html, /Chưa lưu đối chứng/)
   assert.match(html, /800/)
-  assert.doesNotMatch(html, />ALL_ROAD<\/text>/)
+  assert.match(html, />ALL_ROAD<\/text>/)
 })
 
 test('saved violations are retained, never converted to a validator pass', () => {
