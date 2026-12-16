@@ -1,75 +1,54 @@
-# ocr — HTTP nội bộ (TV3)
+# OCR EIR — TV3
 
-Dịch vụ số hóa phiếu giao nhận container (EIR). Owner: TV3. NestJS là bên gọi duy nhất; không publish port này cho frontend. Service **không** truy cập DB và không lưu file.
+Python service số hóa phiếu giao nhận container cho Red River BargeLink. NestJS gọi nội bộ; OCR không truy cập DB và không tự xác nhận dữ liệu.
 
-Nguyên tắc: OCR chỉ **đề xuất** (`status` luôn `pending`, không tự sửa giá trị); số container sai ISO 6346 thì `can_confirm=false`; chỉ bản ghi `confirmed` mới được tính thời gian vận chuyển; không trả/ghi log biển số hay tên khách hàng; dữ liệu mô phỏng luôn gắn `synthetic`.
-
-Trạng thái bàn giao mới nhất: [docs/handoff-tv3.md](docs/handoff-tv3.md). Schema offline: [contract/openapi.json](contract/openapi.json); phiên bản base/dev kiểm bằng cài mới: [requirements-dev.lock.txt](requirements-dev.lock.txt). Các giới hạn tốc độ, Docker và tích hợp phía dưới vẫn còn mở.
-
-## Có gì
-
-| Thành phần | Mô tả |
+| API | Xử lý |
 |---|---|
-| `GET /health` | `{"status":"ok"}` |
-| `POST /v1/extract` | PDF có lớp chữ (pdfplumber, đường chính); ảnh/PDF scan qua OpenCV + PaddleOCR (extra `[ocr]`) |
-| `POST /v1/validate` | kiểm tra lại trường người dùng đã sửa |
-| `POST /v1/travel-times` | ghép phiếu ICD → cảng và thống kê phân bố (F10) |
-| `tools/synth_eir/` | bộ sinh phiếu **synthetic** tái lập theo seed |
-| `eval/` | đánh giá (`run_eval`) và đo thời gian (`bench`); báo cáo sinh từ lệnh |
-| `demo/`, `scripts/` | ca demo và script đóng vai NestJS |
+| `GET /health` | Kiểm tra service |
+| `POST /v1/extract` | Đọc PDF có lớp chữ bằng pdfplumber; ảnh/scan dùng PaddleOCR khi cài extra OCR |
+| `POST /v1/validate` | Kiểm trường đã sửa, ISO 6346 và tín hiệu người dùng xác nhận giờ sự kiện |
+| `POST /v1/travel-times` | Ghép GATE_OUT/GATE_IN hợp lệ, loại bản ghi kèm lý do, thống kê thời gian F10 |
+
+Extract chỉ trả đề xuất `pending`; `can_confirm=true` không tự đổi thành confirmed. NestJS đã có [workflow local](../../docs/api/tv5-eir-workflow-api-v1.md) upload–persist–validate–confirm/reject. Workflow có guard riêng, chưa phải API browser/production hoàn chỉnh. Baseline `0.3-proposed` được TV5 chọn cho MVP, chưa đồng nghĩa TV3/TV4 phê duyệt chính thức.
 
 ## Cài đặt và chạy
 
-Python 3.11–3.13; bản đã kiểm chứng thực tế: **Python 3.13.3**. Theo yêu cầu Hoàng ngày 15/11/2026, không bắt buộc dùng riêng Python 3.11. Dependency của extra OCR còn phụ thuộc wheel theo hệ điều hành/phiên bản Python.
+Từ `services/ocr`, dùng Python 3.11–3.13 (theo `pyproject.toml`):
 
 ```powershell
-cd services/ocr
-python -m venv .venv
+py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
-.venv\Scripts\python.exe -m uvicorn bargelink_ocr.app:app --port 8002
-```
-
-macOS/Linux: `python3 -m venv .venv`, `.venv/bin/python ...`. Kiểm tra: `ruff check .`, `ruff format --check .`, `mypy src tools eval`, `pytest` (bốn lệnh này gọi là **[CHUẨN]** trong tài liệu TV3).
-
-### Ảnh và PDF scan (extra `[ocr]`)
-
-```powershell
+# Chỉ cần thêm dòng này khi xử lý ảnh/PDF scan:
 .venv\Scripts\python.exe -m pip install -e ".[dev,ocr]"
-$env:PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK="True"   # bỏ bước kiểm tra kết nối; mô hình tải lần đầu về ~/.paddlex
-$env:BARGELINK_OCR_PROFILE="medium"                 # hoặc mobile (nhanh hơn ~2x, đọc sai nhiều hơn)
+.venv\Scripts\python.exe -m uvicorn bargelink_ocr.app:app --host 127.0.0.1 --port 8002
 ```
 
-Thiếu extra thì ảnh/PDF scan trả HTTP 503 `OCR_ENGINE_UNAVAILABLE`, **không** trả kết quả giả. Chi tiết, quyết định và giới hạn: [docs/ocr-engine-setup.md](docs/ocr-engine-setup.md). Phiên bản đã kiểm: [requirements-ocr.lock.txt](requirements-ocr.lock.txt). Docker: `docker compose build --build-arg INSTALL_OCR=true ocr` — **chưa được build/kiểm chứng** (máy phát triển không có Docker).
+Model có thể được tải lần đầu; thiếu engine thì ảnh/scan trả lỗi, không sinh kết quả giả. Khi build Docker ([Dockerfile](Dockerfile)), `ARG INSTALL_OCR` mặc định là `false` (chỉ đọc PDF có lớp chữ); muốn chạy OCR ảnh/PDF scan trong container phải truyền `--build-arg INSTALL_OCR=true` (lưu ý `docker-compose.yml` ở root hiện chưa truyền tham số này). Chạy kiểm tra trong venv: `ruff check .`, `ruff format --check .`, `mypy src tools eval`, `pytest`.
 
-## Giới hạn quan trọng (đọc trước khi dùng số liệu)
-
-- **Không có EIR thật.** Mọi phép đo trên 120 phiếu do chính nhóm sinh ra với bố cục tự thiết kế (nhãn không dấu); kết quả **không suy ra** được độ chính xác trên phiếu thật hay trên tiếng Việt có dấu.
-- **Tốc độ:** PDF có lớp chữ ~0,04–0,1 s; ảnh/PDF scan **chưa đạt ≤5 s** (hàng chục giây trên CPU, từng thấy hàng trăm giây). Xem [docs/verification-ocr.md](docs/verification-ocr.md) mục T13.
-- VietOCR **không** được tích hợp. Contract OCR **chưa được TV5 duyệt** (`v0.2-proposed`). NestJS/UI cho EIR (TV5/TV6) chưa có nên luồng qua backend thật chưa kiểm chứng.
-
-## Tích hợp (cho TV5 / TV6)
-
-Contract: [docs/api/ocr-contract.md](../../docs/api/ocr-contract.md) (**v0.2-proposed, chưa TV5 duyệt**). Ví dụ JSON khớp schema: `contract/examples/` (có test). Model pydantic: `src/bargelink_ocr/schemas.py`.
-
-| Endpoint | Việc |
+| Cấu hình | Mặc định / vai trò |
 |---|---|
-| `POST /v1/extract` (multipart `file`, `file_id`) | trả bản ghi `pending` mỗi trang, kèm lỗi, gợi ý, `can_confirm` |
-| `POST /v1/validate` | kiểm tra lại trường người dùng đã sửa; **gọi trước khi chuyển `confirmed`** |
-| `POST /v1/travel-times` | ghép phiếu và thống kê; chỉ nhận `confirmed` vào cặp |
+| `BARGELINK_OCR_RUNTIME` | `onnxruntime`; có lựa chọn `paddle` |
+| `BARGELINK_OCR_PROFILE` | `medium`; `mobile` dùng đối chiếu |
+| `BARGELINK_OCR_THREADS` | `min(8, số CPU)` |
+| `BARGELINK_OCR_STORAGE_DIR` | Không đặt thì không lưu; nếu bật, chỉ lưu ảnh đã che |
+| `BARGELINK_OCR_CONFIG_DIR` | `config/` |
+| `BARGELINK_OCR_PLANNED_FILE` | `fixtures/planned_containers.json` |
+| `BARGELINK_OCR_WARMUP` | `1`; `0` bỏ warmup |
 
-Quy tắc cho bên gọi: không xác nhận bản ghi có `can_confirm=false`; đặt timeout riêng cho `/v1/extract` (ảnh/PDF scan có thể mất **hàng chục giây**, có lần hàng trăm giây — xem `docs/verification-ocr.md` T13); không ghi nội dung phản hồi vào log; dùng `content_sha256` để chống xử lý trùng. UI nên hiển thị `suggestions` như nút người dùng tự bấm, không tự điền.
+## Giới hạn và tích hợp
 
-Chạy thử không cần NestJS/UI (service chạy ở cổng 8002): `python scripts/call_extract.py tests/fixtures/icd_valid_barge.pdf`; `python scripts/simulate_backend_flow.py` (đóng vai backend: tải lên → pending → chặn số sai → người dùng sửa → xác nhận → ghép phiếu); `python -m demo.run_demo` (6–7 ca, không cần server). **Đây chỉ là mô phỏng**, không chứng minh NestJS/UI hoạt động.
+- Phiếu đánh giá là synthetic; chưa suy ra độ đúng trên EIR thật. Mục tiêu OCR ≤5 giây và đúng số container ≥95% chưa được coi là nghiệm thu.
+- Không trả/log biển số, tên khách hàng hoặc tài xế. Che ảnh theo nhãn/mẫu OCR có giới hạn bố cục.
+- Suggestions chỉ để người dùng chọn; không ghi đè OCR gốc. VietOCR chưa được tích hợp.
+- F10 chỉ dùng bản ghi confirmed, không trộn dữ liệu thật với synthetic; thiếu timestamp/mẫu thì nêu thiếu, không suy thời gian từ khoảng cách.
+- Timeout thuộc cấu hình caller, khác mục tiêu hiệu năng. Không tự retry OCR; SHA-256 không bảo đảm dedup/exactly-once: local MVP cho upload tường minh cùng byte tạo document mới.
 
-## Dữ liệu và đánh giá
+## Tài liệu và công cụ
 
-```powershell
-# Sinh lại 120 phiếu synthetic (samples/ không nằm trong git, ~36 MB)
-.venv\Scripts\python.exe -m tools.synth_eir --seed 20261114 --count 120 --out datasets --registry
-# Đánh giá: sinh report.json + report.md (mọi con số trong báo cáo đến từ lệnh này)
-.venv\Scripts\python.exe -m eval.run_eval --manifest datasets/manifest.csv --out eval/reports/<tên>
-.venv\Scripts\python.exe -m eval.bench    --manifest datasets/manifest.csv --per-kind 4 --out eval/reports/<tên>
-```
+- [Contract](../../docs/api/ocr-contract.md), [OpenAPI](contract/openapi.json), [F3 MVP](../../docs/ba/f3-mvp-contract-v1.md).
+- [Review OCR theo phiên](docs/review-round2.md), [ánh xạ trường](docs/eir-field-mapping.md), [test plan](docs/ocr-test-plan.md), [quyền riêng tư](docs/privacy.md).
+- `tools/synth_eir/`: sinh phiếu có seed; `eval/`: đánh giá và benchmark; `scripts/`, `demo/`: harness/demo. Đọc hướng dẫn từng công cụ trước khi sinh file.
 
-Tài liệu: [ánh xạ trường EIR](docs/eir-field-mapping.md), [kế hoạch kiểm thử](docs/ocr-test-plan.md), [quyền riêng tư](docs/privacy.md), [bằng chứng kiểm tra](docs/verification-ocr.md), [tiến độ và việc còn lại](docs/progress-tv3.md), [chương báo cáo](docs/report-ocr-chapter.md).
-Xem thêm [hướng dẫn chung](../../CONTRIBUTING.md).
+Các báo cáo tiến độ cũ không thay trạng thái tích hợp hiện tại; kiểm riêng code, dữ liệu, kiểm thử và phê duyệt.
+
+Luồng EIR local-demo và giới hạn audit/storage: xem [hướng dẫn an toàn](../../docs/api/eir-local-demo-safety-v1.md). Local-demo bắt buộc dùng kho synthetic cô lập và không thay thế xác thực F14.

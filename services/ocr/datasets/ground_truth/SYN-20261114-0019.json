@@ -1,6 +1,6 @@
 {
   "container_number": "IBZU1774741",
-  "data_label": "synthetic",
+  "data_status": "SYNTHETIC",
   "defect": "bad_check_digit",
   "event_time_local": "26/10/2026 23:53",
   "event_time_utc": "2026-10-26T16:53:00Z",

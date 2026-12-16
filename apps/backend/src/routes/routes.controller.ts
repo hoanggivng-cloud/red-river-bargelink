@@ -10,6 +10,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
 } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
@@ -22,6 +23,9 @@ import {
   ApiParam,
   ApiTags,
 } from '@nestjs/swagger';
+import { CatalogWrite } from '../common/catalog-write.guard';
+import { BusinessWriteAuditService } from '../auth/business-write-audit.service';
+import type { AuthRequest } from '../auth/auth.types';
 import { CreateRouteDto } from './dto/create-route.dto';
 import { ListRoutesQueryDto } from './dto/list-routes-query.dto';
 import {
@@ -34,7 +38,10 @@ import { RoutesService } from './routes.service';
 @ApiTags('routes')
 @Controller('routes')
 export class RoutesController {
-  constructor(private readonly routes: RoutesService) {}
+  constructor(
+    private readonly routes: RoutesService,
+    private readonly audit: BusinessWriteAuditService,
+  ) {}
 
   @Get()
   @ApiOperation({ summary: 'List transport routes' })
@@ -54,6 +61,7 @@ export class RoutesController {
     return this.routes.findOne(id);
   }
 
+  @CatalogWrite('catalog:write')
   @Post()
   @ApiOperation({ summary: 'Create a transport route' })
   @ApiCreatedResponse({ type: RouteResponseDto })
@@ -62,10 +70,20 @@ export class RoutesController {
     description: 'Origin or destination location not found.',
   })
   @ApiConflictResponse({ description: 'Route code already exists.' })
-  create(@Body() input: CreateRouteDto) {
-    return this.routes.create(input);
+  create(@Req() request: AuthRequest, @Body() input: CreateRouteDto) {
+    return this.audit.run(
+      request.auth,
+      {
+        permission: 'catalog:write',
+        action: 'route.create',
+        resourceType: 'route',
+      },
+      (db) => this.routes.create(input, db),
+      (created) => ({ resourceId: created.id }),
+    );
   }
 
+  @CatalogWrite('catalog:write')
   @Patch(':id')
   @ApiOperation({ summary: 'Update a transport route' })
   @ApiParam({ name: 'id', format: 'uuid' })
@@ -74,12 +92,26 @@ export class RoutesController {
   @ApiNotFoundResponse({ description: 'Route or endpoint location not found.' })
   @ApiConflictResponse({ description: 'Route code already exists.' })
   update(
+    @Req() request: AuthRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() input: UpdateRouteDto,
   ) {
-    return this.routes.update(id, input);
+    return this.audit.run(
+      request.auth,
+      {
+        permission: 'catalog:write',
+        action: 'route.update',
+        resourceType: 'route',
+      },
+      (db) => this.routes.update(id, input, db),
+      () => ({
+        resourceId: id,
+        context: { fields: Object.keys(input).sort() },
+      }),
+    );
   }
 
+  @CatalogWrite('catalog:write')
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete an unreferenced transport route' })
@@ -88,7 +120,16 @@ export class RoutesController {
   @ApiBadRequestResponse({ description: 'Invalid UUID.' })
   @ApiConflictResponse({ description: 'Route is referenced by other records.' })
   @ApiNotFoundResponse({ description: 'Route not found.' })
-  remove(@Param('id', ParseUUIDPipe) id: string) {
-    return this.routes.remove(id);
+  remove(@Req() request: AuthRequest, @Param('id', ParseUUIDPipe) id: string) {
+    return this.audit.run(
+      request.auth,
+      {
+        permission: 'catalog:write',
+        action: 'route.delete',
+        resourceType: 'route',
+      },
+      (db) => this.routes.remove(id, db),
+      () => ({ resourceId: id }),
+    );
   }
 }

@@ -1,0 +1,65 @@
+{
+  "contract_version": "0.3-proposed",
+  "file_id": "file-0002",
+  "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "source_kind": "image",
+  "page_count": 1,
+  "engine": {
+    "name": "paddleocr",
+    "version": "3.7.0 (medium, onnxruntime)"
+  },
+  "timings_ms": {
+    "total": 5600.0
+  },
+  "synthetic_marker_detected": true,
+  "records": [
+    {
+      "page": 1,
+      "status": "pending",
+      "extracted_fields": {
+        "container_number": null,
+        "size_type_code": "22G1",
+        "teu": 1,
+        "issuer_code": "PORT001",
+        "transaction_type": "GATE_IN",
+        "node_id": "PORT001_GATE",
+        "event_time_utc": "2026-10-12T01:35:00Z",
+        "event_time_raw": "12/10/2026 08:35",
+        "vehicle_mode": "barge"
+      },
+      "confidence_by_field": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "validation_errors": [
+        {
+          "field": "container_number",
+          "code": "ISO6346_SYNTAX",
+          "message": "Ô số container không đọc ra đúng mẫu 3 chữ + U/J/Z + 7 số.",
+          "blocking": true
+        }
+      ],
+      "suggestions": [
+        {
+          "field": "container_number",
+          "value": "CSQU3054383",
+          "reason": "Ký tự dễ nhầm; cần người dùng xác nhận."
+        }
+      ],
+      "needs_review_fields": [
+        "container_number",
+        "event_time_utc"
+      ],
+      "review_required": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm": false,
+      "masked_image": null
+    }
+  ]
+}

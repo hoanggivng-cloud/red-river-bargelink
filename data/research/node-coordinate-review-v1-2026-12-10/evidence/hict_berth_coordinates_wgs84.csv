@@ -1,0 +1,6 @@
+point_id,crs,lat_dms,lon_dms,latitude,longitude,source_doc,page,table,transcription
+B1,WGS-84,"20°48'09.53""","106°54'22.20""",20.802647,106.906167,700/TB-HICT 2025-05-15,3,Bảng tọa độ tuyến bến cảng Container,MANUAL_FROM_SCANNED_PAGE
+B1',WGS-84,"20°47'59.02""","106°54'28.77""",20.799728,106.907992,700/TB-HICT 2025-05-15,3,Bảng tọa độ tuyến bến cảng Container,MANUAL_FROM_SCANNED_PAGE
+B2,WGS-84,"20°47'48.50""","106°54'35.33""",20.796806,106.909814,700/TB-HICT 2025-05-15,3,Bảng tọa độ tuyến bến cảng Container,MANUAL_FROM_SCANNED_PAGE
+B3,WGS-84,"20°48'08.71""","106°54'20.71""",20.802419,106.905753,700/TB-HICT 2025-05-15,3,Bảng tọa độ tuyến bến cảng Container,MANUAL_FROM_SCANNED_PAGE
+B4,WGS-84,"20°48'06.23""","106°54'16.23""",20.801731,106.904508,700/TB-HICT 2025-05-15,3,Bảng tọa độ tuyến bến cảng Container,MANUAL_FROM_SCANNED_PAGE

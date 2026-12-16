@@ -1,0 +1,42 @@
+{
+  "records": [
+    {
+      "record_id": "r1",
+      "status": "confirmed",
+      "container_number": "CSQU3054383",
+      "issuer_code": "ICD001",
+      "transaction_type": "BARGE_LOAD",
+      "event_time_utc": "2026-10-12T01:35:00Z",
+      "vehicle_mode": "barge",
+      "data_status": "SYNTHETIC",
+      "season": "DRY"
+    },
+    {
+      "record_id": "r2",
+      "status": "confirmed",
+      "container_number": "CSQU3054383",
+      "issuer_code": "PORT001",
+      "transaction_type": "BARGE_DISCHARGE",
+      "event_time_utc": "2026-10-12T19:35:00Z",
+      "vehicle_mode": "barge",
+      "data_status": "SYNTHETIC",
+      "season": "DRY"
+    },
+    {
+      "record_id": "r3",
+      "status": "pending",
+      "container_number": "MSCU6639870",
+      "issuer_code": "ICD001",
+      "transaction_type": "BARGE_LOAD",
+      "event_time_utc": "2026-10-13T01:00:00Z",
+      "vehicle_mode": "barge",
+      "data_status": "SYNTHETIC",
+      "season": "DRY"
+    }
+  ],
+  "rules": {
+    "min_hours": 8,
+    "max_hours": 30,
+    "min_samples": 5
+  }
+}

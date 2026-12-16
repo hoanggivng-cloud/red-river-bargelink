@@ -5,11 +5,13 @@ build-backend = "setuptools.build_meta"
 name = "bargelink-optimizer"
 version = "0.1.0"
 requires-python = ">=3.11,<3.12"
-dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "ortools>=9.12,<10", "pulp>=3,<4", "numpy>=2,<3", "pandas>=2.2,<4"]
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "ortools==9.15.6755", "pulp>=3,<4", "numpy>=2,<3", "pandas>=2.2,<4", "jsonschema==4.26.0", "rfc8785==0.1.4"]
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1"]
 [tool.setuptools.packages.find]
 where = ["src"]
+[tool.setuptools.package-data]
+bargelink_optimizer = ["f5-input.schema.json"]
 [tool.ruff]
 target-version = "py311"
 line-length = 88
@@ -17,3 +19,8 @@ line-length = 88
 select = ["E", "F", "I", "UP", "B"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-m 'not interop and not perf'"
+markers = [
+    "interop: runs the real NestJS/Backend adapter against the loopback Python service",
+    "perf: wall-clock performance checks run explicitly on a target machine",
+]

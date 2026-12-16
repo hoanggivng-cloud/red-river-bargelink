@@ -1,6 +1,6 @@
 {
   "container_number": "MWAU9091733",
-  "data_label": "synthetic",
+  "data_status": "SYNTHETIC",
   "defect": "bad_check_digit",
   "event_time_local": "10/09/2026 15:21",
   "event_time_utc": "2026-09-10T08:21:00Z",

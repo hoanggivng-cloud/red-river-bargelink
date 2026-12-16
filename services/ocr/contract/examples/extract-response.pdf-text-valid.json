@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.2-proposed",
+  "contract_version": "0.3-proposed",
   "file_id": "file-0001",
   "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "source_kind": "pdf_text",
@@ -9,8 +9,7 @@
     "version": "0.11"
   },
   "timings_ms": {
-    "total": 41.5,
-    "extract": 38.2
+    "total": 41.5
   },
   "synthetic_marker_detected": true,
   "records": [
@@ -23,6 +22,7 @@
         "teu": 1,
         "issuer_code": "ICD001",
         "transaction_type": "GATE_OUT",
+        "node_id": "ICD001_GATE",
         "event_time_utc": "2026-10-12T01:35:00Z",
         "event_time_raw": "12/10/2026 08:35",
         "vehicle_mode": "barge"
@@ -37,8 +37,15 @@
       },
       "validation_errors": [],
       "suggestions": [],
-      "needs_review_fields": [],
-      "can_confirm": true
+      "needs_review_fields": [
+        "event_time_utc"
+      ],
+      "review_required": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm": false,
+      "masked_image": null
     }
   ]
 }

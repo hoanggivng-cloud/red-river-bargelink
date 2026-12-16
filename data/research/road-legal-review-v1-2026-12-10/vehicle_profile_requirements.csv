@@ -1,0 +1,15 @@
+parameter,unit,value_status,legal_limit,source_ref,note
+tractor_type,,MISSING,,,needed to know axle count / kingpin distance
+semitrailer_type,,MISSING,,,skeletal / flatbed; axle count
+container_size_ft,ft,20 / 40 (profile ids),,road-access-v1 vehicle_profiles.json,both profiles kept
+tractor_tare_t,t,MISSING,,,khối lượng bản thân đầu kéo
+semitrailer_tare_t,t,MISSING,,,khối lượng bản thân sơ mi rơ moóc
+container_tare_t,t,MISSING,,,part of cargo mass (Đ3.1 TT 12/2025: hàng hóa bao gồm cả công te nơ)
+cargo_payload_t,t,MISSING,,HP_QD11_2026 (Đ3.8 definition),khối lượng hàng hóa chuyên chở per inspection certificate; NOT gross mass
+gross_combination_actual_t,t,MISSING,,VN_TT12_2025_TT19_2026 (Đ3.1 definition),khối lượng toàn bộ = tare + people + cargo incl. container; compare with maxweight (gross) signs
+gross_combination_permitted_t,t,LEGAL_LIMIT_ONLY,≤26 (3 axles) / ≤34 (4) / ≤38-42 (5) / ≤40-48 (≥6) by kingpin distance,VN_TT12_2025_TT19_2026,"upper bound, not the vehicle's value"
+axle_count,,MISSING,,,selects the permitted gross limit
+kingpin_to_first_trailer_axle_m,m,MISSING,,VN_TT12_2025_TT19_2026,selects the permitted gross limit (Đ15.2)
+single_axle_load_t,t,LEGAL_LIMIT_ONLY,≤10,VN_TT12_2025_TT19_2026,"tải trọng trục = gross mass per axle (Đ3.2, Đ14.1)"
+overall_height_m,m,LEGAL_LIMIT_ONLY,"≤4,35 loaded container height above road",VN_TT12_2025_TT19_2026,"compare with maxheight 4,75 (Hầm chui Khả Lễ)"
+traversal_time_local,ICT,MISSING,,HP_QD11_2026 (time windows),edge_traversal_time_utc is null in vehicle_profiles.json

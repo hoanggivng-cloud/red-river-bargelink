@@ -164,14 +164,6 @@
         ],
         "title": "Body_extract_v1_extract_post"
       },
-      "DataLabel": {
-        "type": "string",
-        "enum": [
-          "real",
-          "synthetic"
-        ],
-        "title": "DataLabel"
-      },
       "EirRecord": {
         "properties": {
           "page": {
@@ -216,9 +208,31 @@
             "type": "array",
             "title": "Needs Review Fields"
           },
+          "review_required": {
+            "type": "boolean",
+            "title": "Review Required"
+          },
+          "review_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Review Reasons"
+          },
           "can_confirm": {
             "type": "boolean",
             "title": "Can Confirm"
+          },
+          "masked_image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Masked Image"
           }
         },
         "additionalProperties": false,
@@ -230,6 +244,8 @@
           "validation_errors",
           "suggestions",
           "needs_review_fields",
+          "review_required",
+          "review_reasons",
           "can_confirm"
         ],
         "title": "EirRecord"
@@ -405,6 +421,17 @@
               }
             ]
           },
+          "node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node Id"
+          },
           "event_time_utc": {
             "anyOf": [
               {
@@ -486,6 +513,15 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "LegMode": {
+        "type": "string",
+        "enum": [
+          "BARGE",
+          "TRUCK",
+          "UNKNOWN"
+        ],
+        "title": "LegMode"
+      },
       "RecordStatus": {
         "type": "string",
         "enum": [
@@ -531,14 +567,25 @@
       },
       "SummaryRow": {
         "properties": {
-          "dest_issuer": {
+          "origin_node": {
             "type": "string",
-            "title": "Dest Issuer"
+            "title": "Origin Node"
+          },
+          "dest_node": {
+            "type": "string",
+            "title": "Dest Node"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/LegMode"
           },
           "season": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "DRY",
+                  "FLOOD"
+                ]
               },
               {
                 "type": "null"
@@ -546,8 +593,14 @@
             ],
             "title": "Season"
           },
-          "data_label": {
-            "$ref": "#/components/schemas/DataLabel"
+          "data_status": {
+            "type": "string",
+            "enum": [
+              "SYNTHETIC",
+              "CANDIDATE",
+              "VERIFIED"
+            ],
+            "title": "Data Status"
           },
           "n": {
             "type": "integer",
@@ -644,20 +697,24 @@
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "dest_issuer",
+          "origin_node",
+          "dest_node",
+          "mode",
           "season",
-          "data_label",
+          "data_status",
           "n",
           "insufficient_data"
         ],
         "title": "SummaryRow",
-        "description": "F10 (P1): distribution per (destination, season)."
+        "description": "F10 (P1): distribution per (leg, season, data status)."
       },
       "TransactionType": {
         "type": "string",
         "enum": [
           "GATE_OUT",
-          "GATE_IN"
+          "GATE_IN",
+          "BARGE_LOAD",
+          "BARGE_DISCHARGE"
         ],
         "title": "TransactionType"
       },
@@ -709,13 +766,16 @@
             "type": "string",
             "title": "Dest Record Id"
           },
-          "origin_issuer": {
+          "origin_node": {
             "type": "string",
-            "title": "Origin Issuer"
+            "title": "Origin Node"
           },
-          "dest_issuer": {
+          "dest_node": {
             "type": "string",
-            "title": "Dest Issuer"
+            "title": "Dest Node"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/LegMode"
           },
           "depart_utc": {
             "type": "string",
@@ -734,7 +794,11 @@
           "season": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "DRY",
+                  "FLOOD"
+                ]
               },
               {
                 "type": "null"
@@ -742,8 +806,14 @@
             ],
             "title": "Season"
           },
-          "data_label": {
-            "$ref": "#/components/schemas/DataLabel"
+          "data_status": {
+            "type": "string",
+            "enum": [
+              "SYNTHETIC",
+              "CANDIDATE",
+              "VERIFIED"
+            ],
+            "title": "Data Status"
           }
         },
         "additionalProperties": false,
@@ -752,12 +822,13 @@
           "container_number",
           "origin_record_id",
           "dest_record_id",
-          "origin_issuer",
-          "dest_issuer",
+          "origin_node",
+          "dest_node",
+          "mode",
           "depart_utc",
           "arrive_utc",
           "travel_hours",
-          "data_label"
+          "data_status"
         ],
         "title": "TravelPair"
       },
@@ -792,13 +863,23 @@
             "$ref": "#/components/schemas/VehicleMode",
             "default": "unknown"
           },
-          "data_label": {
-            "$ref": "#/components/schemas/DataLabel"
+          "data_status": {
+            "type": "string",
+            "enum": [
+              "SYNTHETIC",
+              "CANDIDATE",
+              "VERIFIED"
+            ],
+            "title": "Data Status"
           },
           "season": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "DRY",
+                  "FLOOD"
+                ]
               },
               {
                 "type": "null"
@@ -816,7 +897,7 @@
           "issuer_code",
           "transaction_type",
           "event_time_utc",
-          "data_label"
+          "data_status"
         ],
         "title": "TravelRecord"
       },
@@ -835,18 +916,13 @@
           "min_samples": {
             "type": "integer",
             "minimum": 1.0,
-            "title": "Min Samples",
-            "default": 5
+            "title": "Min Samples"
           }
         },
         "additionalProperties": false,
         "type": "object",
-        "required": [
-          "min_hours",
-          "max_hours"
-        ],
         "title": "TravelRules",
-        "description": "Thresholds come from the caller; the service hardcodes none."
+        "description": "Omitted values come from config/transit_bounds.json (PLACEHOLDER)."
       },
       "TravelTimeRequest": {
         "properties": {
@@ -855,6 +931,7 @@
               "$ref": "#/components/schemas/TravelRecord"
             },
             "type": "array",
+            "maxItems": 10000,
             "title": "Records"
           },
           "rules": {
@@ -864,8 +941,7 @@
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "records",
-          "rules"
+          "records"
         ],
         "title": "TravelTimeRequest"
       },
@@ -915,6 +991,11 @@
         "properties": {
           "extracted_fields": {
             "$ref": "#/components/schemas/ExtractedFields"
+          },
+          "event_time_confirmed": {
+            "type": "boolean",
+            "title": "Event Time Confirmed",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -944,6 +1025,17 @@
             "type": "array",
             "title": "Suggestions"
           },
+          "review_required": {
+            "type": "boolean",
+            "title": "Review Required"
+          },
+          "review_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Review Reasons"
+          },
           "can_confirm": {
             "type": "boolean",
             "title": "Can Confirm"
@@ -955,6 +1047,8 @@
           "contract_version",
           "validation_errors",
           "suggestions",
+          "review_required",
+          "review_reasons",
           "can_confirm"
         ],
         "title": "ValidateResponse"

@@ -1,74 +1,45 @@
-# Hướng dẫn Mở và Chạy Notebook TV2 Logistics Data Research
+# Notebook nghiên cứu
 
-Tài liệu này hướng dẫn cách mở, cấu hình môi trường và thực thi Notebook `TV2_Logistics_Data_Research_v1.ipynb` tổng hợp toàn bộ kết quả nghiên cứu dữ liệu logistics của TV2 trong dự án **Red River BargeLink**.
+Notebook dùng để đọc kết quả và giới hạn nghiên cứu; không phải luồng vận hành hoặc công cụ phê duyệt dữ liệu.
 
----
+| Notebook | Nội dung |
+|---|---|
+| [TV2 Logistics](TV2_Logistics_Data_Research_v1.ipynb) | Phân tích dữ liệu lịch sử; đối chiếu DATA-18C/19/20A, Hybrid/TLC và pin nguồn; 14 code cell |
+| [TV3 OCR](TV3_OCR_Evaluation_v1.ipynb) | Đối chiếu các report synthetic/real-public đến 14/12; ghép sample_id và kiểm ground truth; 11 code cell |
+| [Quy trình TV2 — 14 notebook](tv2_research_workflow/README.md) | Nguồn → địa điểm → routing/access → giá/phí → thời gian/sức chở → cost/provenance → contract/dataset/ledger; tái lập lịch sử và đối chiếu main riêng |
 
-## 1. Mục đích của Notebook
+Rà soát ngày **16/12/2026** trên `origin/main@18cb942`. Cả hai notebook đã chạy từ kernel mới, toàn bộ code cell hoàn tất và không có error output. Output mới là kết quả **đọc/đối chiếu artifacts**, không phải chạy lại MILP/OCR, Backend E2E hoặc UAT. Các ngày đo và nhãn nguồn trong report được giữ riêng.
 
-Notebook được xây dựng nhằm cung cấp tài liệu thực hành hoàn chỉnh, có thể đọc và chạy trực tiếp, giúp:
-- **TV1 (Optimizer Lead)**: Nắm bắt chính xác các tham số chi phí, thời gian, sức chở, tuyến đường và hợp đồng dữ liệu Data Contract v1 để đưa vào mô hình MILP F5.
-- **TV5 (Backend Engineer)**: Hiểu rõ cấu trúc 12 điểm logistics, 16 tuyến đường bộ và các biểu phí để thiết kế Prisma Schema và nạp dữ liệu danh mục (seed data).
-- **TV4, TV6 và người đánh giá**: Kiểm chứng tính minh bạch, phương pháp xử lý dữ liệu và các giới hạn thực tế của dự án.
+Baseline main có **2 notebook tracked**. Theo yêu cầu tiếp theo, worktree rà soát này đã nhận thêm **bộ14 notebook quy trình** từ `tv2-nb02-repair`, gồm sửa đổi notebook03 đã có, để sửa và chạy trên main hiện hành. Bản gốc được giữ nguyên. Hiện có16 notebook chính trong worktree rà soát; file failed trong `qa/runs` chỉ là bằng chứng chẩn đoán, không phải notebook bàn giao. [QA bộ14](tv2_research_workflow/QA_REPORT.md) ghi119 code cells/101 checks thực thi; không gộp PASS này với approval nguồn hay UAT.
 
----
+Đối chiếu [BA hiện hành](../docs/ba/BA-TV4.md#implementation-status) và README của từng gói khi đọc [mục lục dữ liệu](../docs/data/README.md). Một số trang chỉ mục/gói còn mô tả mốc cũ; BASE HTTP v1/v2 khác adapter Hybrid research-planning đã có lưu DB. Không lấy số trong notebook làm giá, thời gian hoặc phát thải vận hành đã xác minh.
 
-## 2. Cấu trúc 11 Phần của Notebook
+## Kết quả kiểm tra và giới hạn còn lại
 
-1. **Project Overview**: Bối cảnh hành lang Bắc Ninh – Hải Phòng, sự mất cân đối giữa đường bộ và đường thủy, và vai trò của TV2.
-2. **Location Data**: Danh mục 12 điểm logistics nghiên cứu (8 KCN, 2 điểm ICD Quế Võ Gate/Berth, 2 điểm Cảng Hải Phòng Gate/Berth).
-3. **Road Routing**: Mạng lưới 16 tuyến đường bộ, phương pháp Dijkstra trên đồ thị OSMnx và bảng khoảng cách so sánh.
-4. **Handling Price**: Biểu phí nâng hạ bãi, xe tải và sà lan theo QĐ 21/KD-CNMB, 1548/QĐ-TCg và 128/QĐ-HICT.
-5. **Road & Barge Price**: Cước tham khảo xe tải (4.3 – 5.5 tr), cước sà lan MSC (70/100 USD) và lý do bảo lưu 32 ô giá đường bộ `MISSING`.
-6. **Cost Model**: Mô hình chi phí cửa-đến-cửa ($C_D$ vs $C_M$), 3 kịch bản LOW/BASE/HIGH và ngưỡng hòa vốn cước xe $G_{crit}$.
-7. **Schedule & Time**: Mô phỏng thời gian 288 ca kiểm thử, phân rã công đoạn bốc xếp/chạy sà lan/chờ tàu và đánh giá rủi ro lỡ cut-off.
-8. **Capacity**: Ràng buộc kép về thể tích (TEU) và tải trọng toàn phần (Gross Weight) trên mỗi chuyến sà lan.
-9. **Road Access**: Phân tích hạn chế giao thông (biển cấm tải trọng, cấm rẽ `no_right_turn`), 16 tuyến candidate và độ lệch khoảng cách.
-10. **Data Quality & Provenance**: Kiểm soát mã băm SHA-256, phân tích 38 sai lệch EOL CRLF/LF trên Windows và gói phục hồi 56 file.
-11. **Final Summary & Handover**: Ma trận sẵn sàng 53 trường dữ liệu F5Input, kịch bản `BASE_CONTROL` và kế hoạch bàn giao.
+- TV2: lọc phí từ enum thật, không vẽ số hardcode; tách VAT/phạm vi; sắp nhãn capacity theo scenario/voyage; thời gian lấy từ ledger và giữ thiếu cho case lỡ chuyến. Tọa độ DATA-18C không ghi đè identity-routing lịch sử.
+- Kiểm byte thực: Source Lock v2 có **395 MATCH, 1 HASH_MISMATCH** tại `data/source_registry.csv`. Pin cũ khớp registry trước `bf11600`; commit TLC này tăng registry từ 81 lên 180 dòng. Chưa có transition được lock chấp nhận nên vẫn báo mismatch, không tự đổi pin. Hybrid có **172 input/output pins MATCH**; profile F4 TLC có **14 input/output pins MATCH**. External graph không được kiểm, không tính PASS.
+- TV3: report hardened 14/12 có p95 tổng thể khoảng **7,50 giây**, chưa đạt mục tiêu 5 giây; mẫu real-public ít, nhãn draft và phiếu lặp, không chứng nhận accuracy vận hành. Chỉ đọc report, không cần hoặc xác nhận image engine trong máy chạy notebook.
+- Notebook chạy thành công **khác** dữ liệu nguồn toàn bộ PASS. Cần TV2 xử lý transition/version của registry bằng quy trình review riêng; OCR hiệu năng/dữ liệu thật và UAT vẫn cần nghiệm thu. Notebook không sửa dataset/manifest, tái sinh graph, mở gate hoặc phê duyệt D1–D9.
 
----
+## Mở và chạy
 
-## 3. Yêu cầu Môi trường & Thư viện
+Mở repo root trong VS Code, chọn notebook và kernel có các thư viện được cell import yêu cầu. Notebook TV2 đọc artifact có sẵn; đọc kết quả không yêu cầu dựng lại graph OSM.
 
-- **Python**: Phiên bản $\ge$ 3.10 (Khuyến nghị Python 3.11 hoặc 3.13).
-- **Các thư viện bắt buộc**:
-  ```bash
-  pip install pandas numpy matplotlib nbformat nbconvert ipykernel
-  ```
-- *Lưu ý*: Toàn bộ dữ liệu được đọc trực tiếp từ các file kết quả nghiên cứu đã đóng băng trong `data/research/`. Bạn **không cần** cài đặt các thư viện định tuyến nặng như `osmnx`, `networkx` hay nạp file đồ thị GraphML lớn.
+Nếu cần môi trường riêng:
 
----
-
-## 4. Cách Mở và Chạy Notebook
-
-### Cách 1: Chạy trực tiếp trong Visual Studio Code / Antigravity IDE
-1. Mở thư mục gốc của dự án `e:\DATTSM`.
-2. Mở file `notebooks/TV2_Logistics_Data_Research_v1.ipynb`.
-3. Chọn Kernel Python của môi trường (ví dụ: Python 3.13 hoặc venv).
-4. Nhấn **Run All** (hoặc `Ctrl + Shift + Enter` từng cell).
-
-### Cách 2: Mở qua giao diện JupyterLab / Jupyter Notebook
-```bash
-# Từ thư mục gốc của repo:
-python -m jupyter lab
-# hoặc
-python -m notebook
-```
-Sau đó truy cập trình duyệt, điều hướng vào thư mục `notebooks` và mở `TV2_Logistics_Data_Research_v1.ipynb`.
-
-### Cách 3: Chạy thực thi tự động từ dòng lệnh (Headless CLI)
-```bash
-python -m nbconvert --to notebook --execute --inplace notebooks/TV2_Logistics_Data_Research_v1.ipynb
+```text
+python -m pip install pandas numpy matplotlib nbformat nbclient nbconvert ipykernel openpyxl
 ```
 
----
+Cài thêm JupyterLab nếu muốn giao diện web. Để chạy headless từ repo root và giữ notebook gốc:
 
-## 5. Nguyên tắc Khoa học & Lưu ý Quan trọng
+```text
+python -m nbconvert --to notebook --execute --output TV2_Logistics_Data_Research_v1.executed.ipynb --output-dir .cache notebooks/TV2_Logistics_Data_Research_v1.ipynb
+python -m nbconvert --to notebook --execute --output TV3_OCR_Evaluation_v1.executed.ipynb --output-dir .cache notebooks/TV3_OCR_Evaluation_v1.ipynb
+```
 
-- **Định vị đường dẫn**: Notebook tự động dò tìm thư mục gốc chứa `data/research`, đảm bảo chạy được ở bất kỳ thư mục làm việc nào.
-- **Tính toàn vẹn**:
-  - Không tự ý điền số liệu vào 32 ô giá đường bộ `MISSING`.
-  - Không nhầm lẫn giữa tọa độ nghiên cứu (`RESEARCH_APPROVED`) với tọa độ đã khảo sát thực địa cổng xe container (`logistics_ready = false`).
-  - Không nhầm lẫn giữa cước sà lan MSC thu từ chủ hàng (carrier tariff) với chi phí thuê nguyên chuyến sà lan ($F_j$).
-  - Không sửa đổi các file nguồn hoặc manifest trong `data/`.
+Định vị repo hoạt động từ repo root hoặc thư mục `notebooks/`. Thiếu file/cột bắt buộc hoặc tập sample_id/nhãn không khớp sẽ báo lỗi, không tự thay bằng bảng rỗng/fixture. Kiểm integrity giữ trạng thái MATCH/MISSING/HASH_MISMATCH trong bảng riêng, không biến mismatch thành lỗi đọc bị che khuất.
+
+Môi trường đọc đã chạy: Windows, Python 3.13.5; pandas 2.3.2, NumPy 2.3.2, Matplotlib 3.10.5, nbformat 5.11.0, nbclient 0.11.0, nbconvert 7.17.1, ipykernel 7.2.0, openpyxl 3.1.5. Đây là môi trường đọc artifacts, không thay yêu cầu Python 3.11 cho service Optimizer/OCR; chưa chứng nhận notebook trên mọi phiên bản/kernel.
+
+Đọc các cell trước khi chạy; output là kết quả mới trong môi trường của người chạy, không tự thành bằng chứng nghiệm thu. Không điền MISSING, sửa artifact/manifest hoặc đổi trạng thái nghiên cứu. Cước mua chỗ sà lan khác chi phí thuê nguyên chuyến; RESEARCH_APPROVED khác logistics-ready. Ngưỡng hòa vốn trong notebook chỉ có giá trị cho đúng giả định/đơn vị đang xét, không chuyển thành ngưỡng container bắt buộc của F5.

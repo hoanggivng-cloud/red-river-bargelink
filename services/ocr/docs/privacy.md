@@ -29,3 +29,7 @@ Phạm vi: chỉ `services/ocr`. Việc lưu file gốc, che biển số **trên
 2. Mã hóa/ẩn tên khách hàng nếu hệ thống có lưu (OCR không trả trường này).
 3. Không ghi nội dung phản hồi `/v1/extract` vào log truy cập của NestJS.
 4. Nếu cần che trên ảnh, nhờ TV3 bổ sung `redaction_boxes` vào contract (chưa làm).
+
+## Lưu ảnh đã che (vòng review 2)
+
+Đặt `BARGELINK_OCR_STORAGE_DIR` để bật. Service chỉ ghi PNG đã bôi đen các dòng biển số/tài xế/khách hàng/phương tiện (theo bbox dòng, đến mép phải trang), tên `<sha256>-p<trang>.png`; không ghi file gốc; trang không xác định được dòng nhạy cảm thì không lưu. Upload được giữ trong bộ nhớ, không ghi tệp tạm. Kiểm bằng `tests/test_masking_storage.py`. Giới hạn: dựa trên nhãn/mẫu trong chữ OCR đọc được, nên không đảm bảo che được mọi bố cục.

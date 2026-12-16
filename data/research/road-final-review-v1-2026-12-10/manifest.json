@@ -1,0 +1,46 @@
+{
+  "package": "road-final-review-v1-2026-12-10",
+  "base_commit": "eeab7c3",
+  "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+  "pbf_sha256": "a404a72828e014de439e3d7b2e9155ab4b89d68246fa1e1bc00abc94bee1a565",
+  "osm_data_timestamp": "2026-10-23T00:00:00Z",
+  "contract": "road-access-v1-2026-11-23 (enums unchanged); review labels via pipeline-guard network_check.classify",
+  "inputs_sha256": {
+    "data/research/road-final-review-v1-2026-12-10/.gitignore": "533ed36821aa1132f38a2b78d834c5301aaa78be80ace43dcdb30a653148ccb9",
+    "data/research/road-final-review-v1-2026-12-10/alternative_routes.csv": "f473707a4e44b15475d003c3f3bb5badf5ca1e85144d5c128103573583ec8988",
+    "data/research/road-final-review-v1-2026-12-10/blocked_routes.csv": "96d1eaf8609637baf5f08210ca34b92c3d63e16d39d49429c09a3a2e8658d41e",
+    "data/research/road-final-review-v1-2026-12-10/build_tables.py": "ea887879d73a3ebae9b487b21307740c3767d8d71059e5048cf81c27622d1f81",
+    "data/research/road-final-review-v1-2026-12-10/evidence/external/cau-ho-2024-references.md": "5d1f0489ffb400c3aad718c35c269d26d60432170701aa4ca958d4b8b744754d",
+    "data/research/road-final-review-v1-2026-12-10/evidence/external/logistics-gov-vn_hai-phong-phan-luong-xe-tai_excerpt.md": "2c30ad68323d60ff5fe43f79a49d4fb0970bb8ef6efba43fd0b5112b1b0ef847",
+    "data/research/road-final-review-v1-2026-12-10/evidence/road_final_analysis.json": "e65f811f6fd1214f6e0192ecea78bf7246eb0fc4348825e786f9f9ad08b0c6b6",
+    "data/research/road-final-review-v1-2026-12-10/evidence/trial_routes/ROAD_KCN006_ICD001_GATE__CONTAINER_20FT_UNKNOWN.json": "4078fac78649178a1001040383304ab563ea7c5d73a2a032e519464c7850a5af",
+    "data/research/road-final-review-v1-2026-12-10/evidence/trial_routes/ROAD_KCN006_ICD001_GATE__CONTAINER_40FT_UNKNOWN.json": "1d7e80643cb0ddf69538405cedf33d692bd7e34d696eb121bbea35360d9da921",
+    "data/research/road-final-review-v1-2026-12-10/evidence/trial_routes/ROAD_KCN006_PORT001_GATE__CONTAINER_20FT_UNKNOWN.json": "8c61ecdd9c8c986c0fa728b9dae09eceb2b7ad994cd1ef156ab38e64f9efec04",
+    "data/research/road-final-review-v1-2026-12-10/evidence/trial_routes/ROAD_KCN006_PORT001_GATE__CONTAINER_40FT_UNKNOWN.json": "913d3dee8a7729fbcdad050b6b3985252e20b5f143d85a2dfa5a11595e5cfe3e",
+    "data/research/road-final-review-v1-2026-12-10/evidence_register.csv": "d45c3c805203a9b88c2a77c7889472c086d5203f8c89e65752a00f5893ae4df9",
+    "data/research/road-final-review-v1-2026-12-10/integration_plan.csv": "56762115abf53d29fbd41165e88a83fa74cb716e661d4532469585aca8c696fe",
+    "data/research/road-final-review-v1-2026-12-10/kcn004_checks.csv": "184887dcfb5a9d0f11cd4ce14535aa018278d580ca8b87bd95fc1c73f30fd3c7",
+    "data/research/road-final-review-v1-2026-12-10/kcn005_checks.csv": "6edef2ef565a7838efc01009e1d461004f32b6a48937e33f809b3d8f1f410ee2",
+    "data/research/road-final-review-v1-2026-12-10/kcn006_connector_candidates.csv": "5b446e2016db368bc6d09ba73a1fc4963de16df67f2a3f1cdb3843758961e670",
+    "data/research/road-final-review-v1-2026-12-10/kcn006_trial_routes.csv": "35f54cbb9453ee51a72f6110ea7496cc5be92c27bef362eaa56677b955a12b0d",
+    "data/research/road-final-review-v1-2026-12-10/provenance.csv": "a74a97bec8179cb700442bdfbc95e4fa29158e32f86bd1f6ed3f1ed5adca2d56",
+    "data/research/road-final-review-v1-2026-12-10/restrictions.csv": "0cc6351a7fa97837015e5a6657117038dfeb23f3e16195d66d995613e7f52b1c",
+    "data/research/road-final-review-v1-2026-12-10/road_final_review.py": "31926f32f0cc80c07ff63ecb6a163b0e95933678afdad90137ecf2bad97fc9f7",
+    "data/research/road-final-review-v1-2026-12-10/route_review.csv": "08803390620ad2ab3e2d2ebd696013b4e7e076ea5e3d81c7ddd1ee2e4ee52aaa",
+    "data/research/road-final-review-v1-2026-12-10/test_road_final_review.py": "c57efc8592bf9c448b58315c914485d04472881e7d5ef11a4e5ce4f0e4c889dd",
+    "data/research/road-final-review-v1-2026-12-10/unverified_routes.csv": "f95487aaa5bf91688cdee640f7d29f436074f9f12690868f943053a7c467e15a"
+  },
+  "local_only_evidence": {
+    "note": "Archived by the author but not redistributed (reuse licence not verified).",
+    "files": {
+      "data/research/road-final-review-v1-2026-12-10/evidence/external/logistics-gov-vn_hai-phong-phan-luong-xe-tai_2017-12-21.html": {
+        "sha256": "2933bda6dab579d10de30a5f268888b691a28fa5a2d6366865e17f9501be5779",
+        "evidence_id": "EVRF_HP_TRUCK_2017",
+        "source_url": "https://logistics.gov.vn/hai-phong-quy-dinh-moi-ve-phan-luong-xe-tai-xe-khach/",
+        "accessed_at": "2026-12-10T09:37:20Z",
+        "publisher": "Cổng thông tin Logistics Việt Nam (logistics.gov.vn)",
+        "reason": "NOT_REDISTRIBUTED_LICENCE_NOT_VERIFIED: full page archived locally only; short quotation kept in the excerpt"
+      }
+    }
+  }
+}

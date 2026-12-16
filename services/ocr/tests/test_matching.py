@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from bargelink_ocr.app import app
+from bargelink_ocr.limits import MAX_TRAVEL_RECORDS
 from bargelink_ocr.matching import match_travel_times
 from bargelink_ocr.schemas import TravelRecord, TravelRules
 
@@ -10,8 +11,9 @@ CN = "CSQU3054383"  # valid ISO 6346
 CN2 = "MSCU6639870"
 
 
-def rec(rid, tx, t, *, cn=CN, status="confirmed", issuer=None, label="synthetic", **kw):
-    issuer = issuer or ("ICD001" if tx == "GATE_OUT" else "PORT001")
+def rec(rid, tx, t, *, cn=CN, status="confirmed", issuer=None, label="SYNTHETIC", **kw):
+    at_icd = tx in ("GATE_OUT", "BARGE_LOAD")
+    issuer = issuer or ("ICD001" if at_icd else "PORT001")
     return TravelRecord(
         record_id=rid,
         status=status,
@@ -19,7 +21,7 @@ def rec(rid, tx, t, *, cn=CN, status="confirmed", issuer=None, label="synthetic"
         issuer_code=issuer,
         transaction_type=tx,
         event_time_utc=t,
-        data_label=label,
+        data_status=label,
         **kw,
     )
 
@@ -196,31 +198,31 @@ def test_wrong_direction_or_unknown_issuer():
 def test_label_is_synthetic_if_any_end_is_synthetic():
     res = match_travel_times(
         [
-            out("a", "2026-10-12T01:00:00Z", label="real"),
-            into("b", "2026-10-12T19:00:00Z", label="synthetic"),
+            out("a", "2026-10-12T01:00:00Z", label="VERIFIED"),
+            into("b", "2026-10-12T19:00:00Z", label="SYNTHETIC"),
         ],
         RULES,
     )
-    assert res.pairs[0].data_label.value == "synthetic"
+    assert res.pairs[0].data_status == "SYNTHETIC"
     both = match_travel_times(
         [
-            out("a", "2026-10-12T01:00:00Z", label="real"),
-            into("b", "2026-10-12T19:00:00Z", label="real"),
+            out("a", "2026-10-12T01:00:00Z", label="VERIFIED"),
+            into("b", "2026-10-12T19:00:00Z", label="VERIFIED"),
         ],
         RULES,
     )
-    assert both.pairs[0].data_label.value == "real"
+    assert both.pairs[0].data_status == "VERIFIED"
 
 
 def test_season_taken_from_destination_record():
     res = match_travel_times(
         [
-            out("a", "2026-10-12T01:00:00Z", season="dry"),
-            into("b", "2026-10-12T19:00:00Z", season="flood"),
+            out("a", "2026-10-12T01:00:00Z", season="DRY"),
+            into("b", "2026-10-12T19:00:00Z", season="FLOOD"),
         ],
         RULES,
     )
-    assert res.pairs[0].season == "flood"
+    assert res.pairs[0].season == "FLOOD"
 
 
 def test_counts_are_consistent():
@@ -265,7 +267,7 @@ def test_endpoint_rejects_unknown_status_and_extra_fields():
         "issuer_code": "ICD001",
         "transaction_type": "GATE_OUT",
         "event_time_utc": "2026-10-12T01:00:00Z",
-        "data_label": "synthetic",
+        "data_status": "SYNTHETIC",
     }
     rules = {"min_hours": 1, "max_hours": 72}
     bad_status = {"records": [{**base, "status": "maybe"}], "rules": rules}
@@ -316,3 +318,60 @@ def test_travel_endpoint_rejects_impossible_calendar_date():
         "/v1/travel-times", json={"records": [record], "rules": RULES.model_dump()}
     )
     assert response.status_code == 422
+
+
+def test_negative_time_marks_each_early_port_receipt_with_one_later_origin():
+    res = match_travel_times(
+        [
+            into("d1", "2026-10-01T00:00:00Z"),
+            into("d2", "2026-10-02T00:00:00Z"),
+            into("d3", "2026-10-03T00:00:00Z"),
+            out("o1", "2026-10-04T00:00:00Z"),
+            out("o2", "2026-10-05T00:00:00Z"),
+        ],
+        RULES,
+    )
+    assert res.pairs == []
+    assert reasons(res) == {
+        "d1": "NEGATIVE_TIME",
+        "d2": "NEGATIVE_TIME",
+        "o1": "NEGATIVE_TIME",
+        "o2": "NEGATIVE_TIME",
+        "d3": "MISSING_COUNTERPART",
+    }
+
+
+def test_many_unmatched_receipts_of_one_container_stay_fast():
+    """The leftover classification used to be quadratic (about 45 s for 4000)."""
+    import time
+    from datetime import datetime, timedelta
+
+    def stamp(minute: int) -> str:
+        moment = datetime(2026, 10, 1) + timedelta(minutes=minute)
+        return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    records = [into(f"d{i}", stamp(i)) for i in range(2000)]
+    records += [out(f"o{i}", stamp(2000 + i)) for i in range(2000)]
+    started = time.perf_counter()
+    res = match_travel_times(records, RULES)
+    assert time.perf_counter() - started < 10  # generous bound for slow CI
+    assert res.pairs == [] and res.counts.excluded == 4000
+
+
+def test_travel_endpoint_rejects_too_many_records():
+    base = {
+        "record_id": "r",
+        "status": "confirmed",
+        "container_number": CN,
+        "issuer_code": "ICD001",
+        "transaction_type": "GATE_OUT",
+        "event_time_utc": "2026-10-12T01:00:00Z",
+        "data_status": "SYNTHETIC",
+    }
+    records = [{**base, "record_id": f"r{i}"} for i in range(MAX_TRAVEL_RECORDS + 1)]
+    response = TestClient(app).post(
+        "/v1/travel-times", json={"records": records, "rules": RULES.model_dump()}
+    )
+    assert response.status_code == 422
+    assert response.json()["code"] == "INVALID_REQUEST"
+    assert CN not in response.text

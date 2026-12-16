@@ -1,4 +1,4 @@
-"""Request/response models for the OCR service (contract v0.2-proposed).
+"""Request/response models for the OCR service (contract v0.3-proposed).
 
 Design rules (see docs/api/ocr-contract.md):
 - OCR only ever proposes records: ``status`` is always ``pending``.
@@ -12,7 +12,10 @@ from typing import Annotated, Literal, Self
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
-CONTRACT_VERSION = "0.2-proposed"
+from bargelink_ocr import settings
+from bargelink_ocr.limits import MAX_TRAVEL_RECORDS
+
+CONTRACT_VERSION = "0.3-proposed"
 UTC_PATTERN = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$"
 
 
@@ -23,6 +26,31 @@ def _calendar_time(value: str) -> str:
 
 UtcTimestamp = Annotated[
     str, Field(pattern=UTC_PATTERN), AfterValidator(_calendar_time)
+]
+
+
+def _season(value: str) -> str:
+    if value not in settings.seasons():
+        raise ValueError("unknown season")
+    return value
+
+
+def _data_status(value: str) -> str:
+    if value not in settings.data_statuses():
+        raise ValueError("unknown data_status")
+    return value
+
+
+# Allowed values come from config/enums.json, so they change without code edits.
+Season = Annotated[
+    str,
+    AfterValidator(_season),
+    Field(json_schema_extra={"enum": list(settings.seasons())}),
+]
+DataStatus = Annotated[
+    str,
+    AfterValidator(_data_status),
+    Field(json_schema_extra={"enum": list(settings.data_statuses())}),
 ]
 
 
@@ -43,19 +71,16 @@ class RecordStatus(StrEnum):
 
 
 class TransactionType(StrEnum):
-    GATE_OUT = "GATE_OUT"  # xuất khỏi ICD
-    GATE_IN = "GATE_IN"  # hạ bãi cảng
+    GATE_OUT = "GATE_OUT"  # xuất khỏi cổng ICD
+    GATE_IN = "GATE_IN"  # vào cổng/hạ bãi cảng
+    BARGE_LOAD = "BARGE_LOAD"  # xếp lên sà lan tại bến
+    BARGE_DISCHARGE = "BARGE_DISCHARGE"  # dỡ khỏi sà lan tại bến
 
 
 class VehicleMode(StrEnum):
     TRUCK = "truck"
     BARGE = "barge"
     UNKNOWN = "unknown"
-
-
-class DataLabel(StrEnum):
-    REAL = "real"
-    SYNTHETIC = "synthetic"
 
 
 class ExtractedFields(Strict):
@@ -66,6 +91,7 @@ class ExtractedFields(Strict):
     teu: Literal[1, 2] | None = None
     issuer_code: str | None = None
     transaction_type: TransactionType | None = None
+    node_id: str | None = None  # derived from issuer_code + event, see nodes.json
     event_time_utc: UtcTimestamp | None = None
     event_time_raw: str | None = None
     vehicle_mode: VehicleMode | None = None
@@ -99,7 +125,10 @@ class EirRecord(Strict):
     validation_errors: list[FieldError]
     suggestions: list[Suggestion]
     needs_review_fields: list[str]
+    review_required: bool
+    review_reasons: list[str]
     can_confirm: bool
+    masked_image: str | None = None  # file name in the storage dir, if stored
 
 
 class ExtractResponse(Strict):
@@ -116,12 +145,15 @@ class ExtractResponse(Strict):
 
 class ValidateRequest(Strict):
     extracted_fields: ExtractedFields
+    event_time_confirmed: bool = False  # the user has checked the event time
 
 
 class ValidateResponse(Strict):
     contract_version: str
     validation_errors: list[FieldError]
     suggestions: list[Suggestion]
+    review_required: bool
+    review_reasons: list[str]
     can_confirm: bool
 
 
@@ -129,11 +161,21 @@ class ValidateResponse(Strict):
 
 
 class TravelRules(Strict):
-    """Thresholds come from the caller; the service hardcodes none."""
+    """Omitted values come from config/transit_bounds.json (PLACEHOLDER)."""
 
-    min_hours: float = Field(ge=0, allow_inf_nan=False)
-    max_hours: float = Field(gt=0, allow_inf_nan=False)
-    min_samples: int = Field(default=5, ge=1)
+    min_hours: float = Field(
+        default_factory=lambda: settings.transit_bounds().min_hours,
+        ge=0,
+        allow_inf_nan=False,
+    )
+    max_hours: float = Field(
+        default_factory=lambda: settings.transit_bounds().max_hours,
+        gt=0,
+        allow_inf_nan=False,
+    )
+    min_samples: int = Field(
+        default_factory=lambda: settings.transit_bounds().min_samples, ge=1
+    )
 
     @model_validator(mode="after")
     def ordered_bounds(self) -> Self:
@@ -150,13 +192,13 @@ class TravelRecord(Strict):
     transaction_type: TransactionType
     event_time_utc: UtcTimestamp
     vehicle_mode: VehicleMode = VehicleMode.UNKNOWN
-    data_label: DataLabel
-    season: str | None = None
+    data_status: DataStatus
+    season: Season | None = None
 
 
 class TravelTimeRequest(Strict):
-    records: list[TravelRecord]
-    rules: TravelRules
+    records: list[TravelRecord] = Field(max_length=MAX_TRAVEL_RECORDS)
+    rules: TravelRules = Field(default_factory=TravelRules)
 
     @model_validator(mode="after")
     def unique_record_ids(self) -> Self:
@@ -181,17 +223,24 @@ class ExcludedRecord(Strict):
     reason: ExcludeReason
 
 
+class LegMode(StrEnum):
+    BARGE = "BARGE"
+    TRUCK = "TRUCK"
+    UNKNOWN = "UNKNOWN"
+
+
 class TravelPair(Strict):
     container_number: str
     origin_record_id: str
     dest_record_id: str
-    origin_issuer: str
-    dest_issuer: str
+    origin_node: str
+    dest_node: str
+    mode: LegMode
     depart_utc: UtcTimestamp
     arrive_utc: UtcTimestamp
     travel_hours: float
-    season: str | None = None
-    data_label: DataLabel
+    season: Season | None = None
+    data_status: DataStatus
 
 
 class TravelCounts(Strict):
@@ -203,11 +252,13 @@ class TravelCounts(Strict):
 
 
 class SummaryRow(Strict):
-    """F10 (P1): distribution per (destination, season)."""
+    """F10 (P1): distribution per (leg, season, data status)."""
 
-    dest_issuer: str
-    season: str | None
-    data_label: DataLabel
+    origin_node: str
+    dest_node: str
+    mode: LegMode
+    season: Season | None
+    data_status: DataStatus
     n: int
     insufficient_data: bool
     min_hours: float | None = None

@@ -1,0 +1,147 @@
+{
+  "artifact": "TV1-08 BASE CONTROL regression (separate from locked evidence)",
+  "note": "Historical base-control-milp-v1.json is unchanged. Result equivalence and implementation-hash change are reported separately.",
+  "base_evidence": {
+    "path": "services/optimizer/evidence/base-control-milp-v1.json",
+    "sha256": "1a9a54a1385e6964df2bb718cec0fc129b49e7f63cf7c60337fc77aec769d218"
+  },
+  "input": {
+    "status": "INPUT_EQUIVALENT",
+    "artifact_sha256": {
+      "decision.json": "7221544550dd844214fb1ac2116d47e487648a336eacbafc32c18b950be44721",
+      "f5_input.json": "0afcf30a84cb44aabe048ed3e40180d52b29c654d2640e6e280c0433c364a524",
+      "manifest.json": "fc3e23a7981204816446db86a5fdba9edbfab9cc157a3c24616e2ccaa5a8f15a",
+      "preparation.json": "9cfa228dfeef0901e67e8329a3a941a28066ce5427298b8f685f9f0d9927e1cf",
+      "run_manifest.json": "c6f9ed8b28328825a7ff6101797caab590f017b4da6d0fae49ac1b87a85c5762",
+      "tv1_input.approved.json": "aee8c83aab74cfb390d21a6d74b924d664900a9a93ac9aace53768bddf3abf04",
+      "validation.json": "04cb860cc43e970ac663de1a8cb6edb13f45493724430e8cb9e9687d82ace98b",
+      "verification.json": "aef0be3c62f8bd296756f9b1fa43a65fc7e372abef5baef83612360723bed7b8"
+    }
+  },
+  "result": {
+    "status": "RESULT_EQUIVALENT",
+    "fields": [
+      "contract_version",
+      "scenario_id",
+      "data_status",
+      "solve_status",
+      "assignments",
+      "opened_trip_costs",
+      "metrics",
+      "diagnostics",
+      "verification",
+      "execution.seed",
+      "execution.time_budget_s",
+      "execution.objective_scale",
+      "execution.objective_scaled"
+    ],
+    "recorded_sha256": "b33c0db77648ed59a99f286a0983c18764ff0373db2b732c7c9d9b11df39f063",
+    "current_sha256": "b33c0db77648ed59a99f286a0983c18764ff0373db2b732c7c9d9b11df39f063",
+    "total_cost_vnd": "152556800",
+    "total_co2e_kg": "3000"
+  },
+  "implementation": {
+    "status": "IMPLEMENTATION_HASH_CHANGED",
+    "changed_files": [
+      "f5_input.py",
+      "milp.py",
+      "validator.py"
+    ],
+    "recorded_sha256": {
+      "milp.py": "2338647c077b2940ee40bef1008affbd9ade4b81c895e5b99fff26f02d009c24",
+      "f5_input.py": "fd57789c5999fbf33ec5fbd5b01e9df29e25f4e5e159f3d6f05f782ef9f61979",
+      "validator.py": "857a6bd71ec2cad472cadb4b0c20b9354ced38c61b7a524cc39015d9b1977ca2",
+      "research_base.py": "8e2146c9bfc3423ae081137981e63eaf73b433402784afa5b4d2917e01c500bd",
+      "f5-input.schema.json": "97fc13f1db2941c5e4d7d223d3cbfdd5de96d7d629a4d49a3a0532fe5a663b62"
+    },
+    "current_sha256": {
+      "f5-input.schema.json": "97fc13f1db2941c5e4d7d223d3cbfdd5de96d7d629a4d49a3a0532fe5a663b62",
+      "f5_input.py": "18e992fb79a8cfd4a725f8a8ae7fdcfa4640c02ed090855d46e934e0f4a90085",
+      "milp.py": "7fac2725919fac7821193ce9baf13e51a8ea79ffa90afdb1fadc68086e9467cb",
+      "research_base.py": "8e2146c9bfc3423ae081137981e63eaf73b433402784afa5b4d2917e01c500bd",
+      "validator.py": "685ae512a2bf5b57f087fd351968bbb45b1df6a6f61a7b19336a335e78ae2107"
+    }
+  },
+  "solver_version": {
+    "recorded": "ortools 9.15.6755; SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+    "current": "ortools 9.15.6755; SCIP 10.0.0 [LP solver: SoPlex 8.0.0]"
+  },
+  "provenance": {
+    "dataset_status": "SYNTHETIC",
+    "note": "head_commit is the base the worktree was created from. It contains the code that wrote this file only when code_commit is not null; otherwise the code is identified by source_snapshot_sha256 alone.",
+    "git": {
+      "available": true,
+      "head_commit": "4c27f3f9725336256ad6a16bc0bffda9765f9546",
+      "head_tree": "69455e10276abf4f8a85e3a63f9c27c1ec45fa0c",
+      "branch": "feature/tv1-08-multiobjective",
+      "working_tree_dirty": true,
+      "source_dirty": true,
+      "dirty_sources": [
+        "services/optimizer/scripts/check_base_regression.py",
+        "services/optimizer/src/bargelink_optimizer/base_regression.py",
+        "services/optimizer/src/bargelink_optimizer/emissions.py",
+        "services/optimizer/src/bargelink_optimizer/evidence_provenance.py",
+        "services/optimizer/src/bargelink_optimizer/milp.py",
+        "services/optimizer/src/bargelink_optimizer/multiobjective.py",
+        "services/optimizer/src/bargelink_optimizer/validator.py"
+      ],
+      "changed_paths_in_scope": [
+        "services/optimizer/MULTIOBJECTIVE_V1.md",
+        "services/optimizer/README.md",
+        "services/optimizer/evidence/base-control-regression-tv1-08.json",
+        "services/optimizer/evidence/multiobjective-synthetic-v1.json",
+        "services/optimizer/pyproject.toml",
+        "services/optimizer/scripts/check_base_regression.py",
+        "services/optimizer/scripts/run_multiobjective_synthetic.py",
+        "services/optimizer/src/bargelink_optimizer/base_regression.py",
+        "services/optimizer/src/bargelink_optimizer/emissions.py",
+        "services/optimizer/src/bargelink_optimizer/evidence_provenance.py",
+        "services/optimizer/src/bargelink_optimizer/milp.py",
+        "services/optimizer/src/bargelink_optimizer/multiobjective.py",
+        "services/optimizer/src/bargelink_optimizer/validator.py",
+        "services/optimizer/tests/oracle_f5.py",
+        "services/optimizer/tests/test_multiobjective.py",
+        "services/optimizer/tests/test_multiobjective_closure.py",
+        "services/optimizer/tests/test_multiobjective_oracle.py"
+      ],
+      "changed_paths_outside_scope": 3,
+      "code_commit": null
+    },
+    "source_snapshot_sha256": "0c2cbdecf3638449e8fc8228895eec2814fddf5f3d4e83981b7a311d3d47a85d",
+    "source_files_sha256": {
+      "services/optimizer/scripts/check_base_regression.py": "6c6161e9c1e03c7319e242dfb70891acd6da58370ead0a59df427bcd95cd6f43",
+      "services/optimizer/src/bargelink_optimizer/base_regression.py": "35b8d224b037289f46488c8ae10bf9121748fcf05dc82d71cc05013203863744",
+      "services/optimizer/src/bargelink_optimizer/emissions.py": "bbdd3f6af2272f77ab580a23dde39cbd76701e354926bfa0b12c15af5c5af260",
+      "services/optimizer/src/bargelink_optimizer/evidence_provenance.py": "cd8c6a9bda427a7ee4464b69fe2b4870ea0e1f673a6df542e217fad571ac1570",
+      "services/optimizer/src/bargelink_optimizer/f5-input.schema.json": "97fc13f1db2941c5e4d7d223d3cbfdd5de96d7d629a4d49a3a0532fe5a663b62",
+      "services/optimizer/src/bargelink_optimizer/f5_input.py": "18e992fb79a8cfd4a725f8a8ae7fdcfa4640c02ed090855d46e934e0f4a90085",
+      "services/optimizer/src/bargelink_optimizer/f7_benchmark.py": "37a62ee6b5fdb2088bf13281492104911a5f8ad31a37a5b5c6357a114d572be6",
+      "services/optimizer/src/bargelink_optimizer/milp.py": "7fac2725919fac7821193ce9baf13e51a8ea79ffa90afdb1fadc68086e9467cb",
+      "services/optimizer/src/bargelink_optimizer/multiobjective.py": "c5166ec90bad9094c94e9e487073d649d1b7ee74b42f68cabb7912c5b51af80f",
+      "services/optimizer/src/bargelink_optimizer/research_base.py": "8e2146c9bfc3423ae081137981e63eaf73b433402784afa5b4d2917e01c500bd",
+      "services/optimizer/src/bargelink_optimizer/validator.py": "685ae512a2bf5b57f087fd351968bbb45b1df6a6f61a7b19336a335e78ae2107"
+    },
+    "hash_basis": "SHA-256 of file bytes with CRLF read as LF",
+    "base_input_sha256": {
+      "decision.json": "7221544550dd844214fb1ac2116d47e487648a336eacbafc32c18b950be44721",
+      "f5_input.json": "0afcf30a84cb44aabe048ed3e40180d52b29c654d2640e6e280c0433c364a524",
+      "manifest.json": "fc3e23a7981204816446db86a5fdba9edbfab9cc157a3c24616e2ccaa5a8f15a",
+      "preparation.json": "9cfa228dfeef0901e67e8329a3a941a28066ce5427298b8f685f9f0d9927e1cf",
+      "run_manifest.json": "c6f9ed8b28328825a7ff6101797caab590f017b4da6d0fae49ac1b87a85c5762",
+      "tv1_input.approved.json": "aee8c83aab74cfb390d21a6d74b924d664900a9a93ac9aace53768bddf3abf04",
+      "validation.json": "04cb860cc43e970ac663de1a8cb6edb13f45493724430e8cb9e9687d82ace98b",
+      "verification.json": "aef0be3c62f8bd296756f9b1fa43a65fc7e372abef5baef83612360723bed7b8"
+    },
+    "locked_base_evidence": {
+      "path": "services/optimizer/evidence/base-control-milp-v1.json",
+      "sha256": "1a9a54a1385e6964df2bb718cec0fc129b49e7f63cf7c60337fc77aec769d218",
+      "expected_sha256": "1a9a54a1385e6964df2bb718cec0fc129b49e7f63cf7c60337fc77aec769d218"
+    },
+    "solver": {
+      "solver_version": "ortools 9.15.6755; SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+      "python": "3.11.17",
+      "python_implementation": "CPython",
+      "executable_platform": "win32"
+    }
+  }
+}

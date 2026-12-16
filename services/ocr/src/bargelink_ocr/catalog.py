@@ -1,8 +1,7 @@
-"""Static catalogues used by extraction/validation.
+"""Catalogues used by extraction/validation.
 
-TEMPORARY ISSUER LIST (waiting for TV2): ``ICD001`` and ``PORT001`` mirror the
-node ids in data/collection/manual_logistics_nodes.csv (still PENDING there).
-An issuer that is not listed is reported as UNKNOWN_ISSUER; it is never guessed.
+Facilities, nodes and event keywords come from config/nodes.json. An issuer that
+is not listed is reported as UNKNOWN_ISSUER; it is never guessed.
 """
 
 from __future__ import annotations
@@ -10,19 +9,9 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from bargelink_ocr.schemas import TransactionType
+from bargelink_ocr import settings
 
-ISSUERS: dict[str, str] = {"ICD001": "ICD", "PORT001": "PORT"}
 ISSUER_TOKEN = re.compile(r"\b([A-Z]{2,6}\d{3})\b")
-
-# Patterns on accent-stripped upper-case text. Tolerant of OCR look-alikes
-# (I/L/1/"(", O/0) so that "HA BAl" or "GATE-(N" still map to a transaction type.
-TRANSACTION_PATTERNS: dict[TransactionType, re.Pattern[str]] = {
-    TransactionType.GATE_OUT: re.compile(r"GATE[ \-]?[O0]UT|\bXUAT\b"),
-    TransactionType.GATE_IN: re.compile(
-        r"GATE[ \-]?[IL1(]N\b|\bHA BA[IL1]\b|\bNHAP BA[IL1]\b"
-    ),
-}
 
 TEXTUAL_DRY = {
     "20GP": 1,
@@ -60,4 +49,4 @@ def classify_size_type(code: str) -> SizeInfo:
 
 
 def issuer_known(code: str | None) -> bool:
-    return code in ISSUERS
+    return code in settings.nodes().facilities

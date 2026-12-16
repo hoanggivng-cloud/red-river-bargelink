@@ -1,0 +1,1397 @@
+{
+  "contract_version": "f5-offline.1",
+  "scenario_id": "HYB_LOW_DRY_R1",
+  "data_status": "synthetic",
+  "seed": 2026121101,
+  "generation_method": "TV2 hybrid-scenarios-v1-2026-12-11 build_hybrid.py; seed 2026121101; demand LOW; season dry; SOURCE_BASED TV2 prices/distances/capacities/factors + SYNTHETIC seeded lots + ASSUMED schedule/policy; research-only",
+  "road_costs": [
+    {
+      "shipment": "HYB_LOW_DRY_R1_L001",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TTL_LINEHAUL_REFERENCE",
+          "amount_vnd": 5166000
+        },
+        {
+          "code": "HICT_TRUCK_RECEIPT",
+          "amount_vnd": 1728000
+        },
+        {
+          "code": "HICT_YARD_TRUCK_FUEL",
+          "amount_vnd": 151200
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L002",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TTL_LINEHAUL_REFERENCE",
+          "amount_vnd": 4797000
+        },
+        {
+          "code": "HICT_TRUCK_RECEIPT",
+          "amount_vnd": 1242000
+        },
+        {
+          "code": "HICT_YARD_TRUCK_FUEL",
+          "amount_vnd": 108000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L003",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TTL_LINEHAUL_REFERENCE",
+          "amount_vnd": 4797000
+        },
+        {
+          "code": "HICT_TRUCK_RECEIPT",
+          "amount_vnd": 1242000
+        },
+        {
+          "code": "HICT_YARD_TRUCK_FUEL",
+          "amount_vnd": 108000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L004",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TTL_LINEHAUL_REFERENCE",
+          "amount_vnd": 4797000
+        },
+        {
+          "code": "HICT_TRUCK_RECEIPT",
+          "amount_vnd": 1242000
+        },
+        {
+          "code": "HICT_YARD_TRUCK_FUEL",
+          "amount_vnd": 108000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L005",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TTL_LINEHAUL_REFERENCE",
+          "amount_vnd": 4981500
+        },
+        {
+          "code": "HICT_TRUCK_RECEIPT",
+          "amount_vnd": 1728000
+        },
+        {
+          "code": "HICT_YARD_TRUCK_FUEL",
+          "amount_vnd": 151200
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L006",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TTL_LINEHAUL_REFERENCE",
+          "amount_vnd": 4674000
+        },
+        {
+          "code": "HICT_TRUCK_RECEIPT",
+          "amount_vnd": 1242000
+        },
+        {
+          "code": "HICT_YARD_TRUCK_FUEL",
+          "amount_vnd": 108000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L007",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TTL_LINEHAUL_REFERENCE",
+          "amount_vnd": 4674000
+        },
+        {
+          "code": "HICT_TRUCK_RECEIPT",
+          "amount_vnd": 1242000
+        },
+        {
+          "code": "HICT_YARD_TRUCK_FUEL",
+          "amount_vnd": 108000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L008",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TTL_LINEHAUL_REFERENCE",
+          "amount_vnd": 4674000
+        },
+        {
+          "code": "HICT_TRUCK_RECEIPT",
+          "amount_vnd": 1242000
+        },
+        {
+          "code": "HICT_YARD_TRUCK_FUEL",
+          "amount_vnd": 108000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L009",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TTL_LINEHAUL_REFERENCE",
+          "amount_vnd": 4981500
+        },
+        {
+          "code": "HICT_TRUCK_RECEIPT",
+          "amount_vnd": 1728000
+        },
+        {
+          "code": "HICT_YARD_TRUCK_FUEL",
+          "amount_vnd": 151200
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L010",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TTL_LINEHAUL_REFERENCE",
+          "amount_vnd": 5166000
+        },
+        {
+          "code": "HICT_TRUCK_RECEIPT",
+          "amount_vnd": 1728000
+        },
+        {
+          "code": "HICT_YARD_TRUCK_FUEL",
+          "amount_vnd": 151200
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L011",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TTL_LINEHAUL_REFERENCE",
+          "amount_vnd": 5166000
+        },
+        {
+          "code": "HICT_TRUCK_RECEIPT",
+          "amount_vnd": 1728000
+        },
+        {
+          "code": "HICT_YARD_TRUCK_FUEL",
+          "amount_vnd": 151200
+        }
+      ]
+    }
+  ],
+  "multimodal_costs": [
+    {
+      "shipment": "HYB_LOW_DRY_R1_L001",
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 2082000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 2600000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L001",
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 2082000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 2600000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L001",
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 2082000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "ICD_BARGE_LIFT_QV",
+          "amount_vnd": 690000
+        },
+        {
+          "code": "HICT_BARGE_LIFT",
+          "amount_vnd": 677160
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L002",
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1933000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L002",
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1933000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L002",
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1933000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "ICD_BARGE_LIFT_QV",
+          "amount_vnd": 470000
+        },
+        {
+          "code": "HICT_BARGE_LIFT",
+          "amount_vnd": 461160
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L003",
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1768000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L003",
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1768000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L003",
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1768000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "ICD_BARGE_LIFT_QV",
+          "amount_vnd": 470000
+        },
+        {
+          "code": "HICT_BARGE_LIFT",
+          "amount_vnd": 461160
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L004",
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1933000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L004",
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1933000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L004",
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1933000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "ICD_BARGE_LIFT_QV",
+          "amount_vnd": 470000
+        },
+        {
+          "code": "HICT_BARGE_LIFT",
+          "amount_vnd": 461160
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L005",
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1200000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 2600000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L005",
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1200000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 2600000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L005",
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1200000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "ICD_BARGE_LIFT_QV",
+          "amount_vnd": 690000
+        },
+        {
+          "code": "HICT_BARGE_LIFT",
+          "amount_vnd": 677160
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L006",
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L006",
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L006",
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "ICD_BARGE_LIFT_QV",
+          "amount_vnd": 470000
+        },
+        {
+          "code": "HICT_BARGE_LIFT",
+          "amount_vnd": 461160
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L007",
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 939000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L007",
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 939000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L007",
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 939000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "ICD_BARGE_LIFT_QV",
+          "amount_vnd": 470000
+        },
+        {
+          "code": "HICT_BARGE_LIFT",
+          "amount_vnd": 461160
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L008",
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L008",
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 1820000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L008",
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 900000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 820800
+        },
+        {
+          "code": "ICD_BARGE_LIFT_QV",
+          "amount_vnd": 470000
+        },
+        {
+          "code": "HICT_BARGE_LIFT",
+          "amount_vnd": 461160
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L009",
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1200000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 2600000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L009",
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1200000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 2600000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L009",
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1200000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "ICD_BARGE_LIFT_QV",
+          "amount_vnd": 690000
+        },
+        {
+          "code": "HICT_BARGE_LIFT",
+          "amount_vnd": 677160
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L010",
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1904000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 2600000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L010",
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1904000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 2600000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L010",
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 1904000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "ICD_BARGE_LIFT_QV",
+          "amount_vnd": 690000
+        },
+        {
+          "code": "HICT_BARGE_LIFT",
+          "amount_vnd": 677160
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L011",
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 2030000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 2600000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L011",
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 2030000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "MSC_BARGE_SLOT",
+          "amount_vnd": 2600000
+        }
+      ]
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R1_L011",
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "FEEDER_DERIVED",
+          "amount_vnd": 2030000
+        },
+        {
+          "code": "ICD_TRUCK_RECEIPT",
+          "amount_vnd": 1209600
+        },
+        {
+          "code": "ICD_BARGE_LIFT_QV",
+          "amount_vnd": 690000
+        },
+        {
+          "code": "HICT_BARGE_LIFT",
+          "amount_vnd": 677160
+        }
+      ]
+    }
+  ],
+  "trip_costs": [
+    {
+      "trip": "HYB_LOW_DRY_R1_J1",
+      "basis": "VND/trip",
+      "components": [
+        {
+          "code": "NO_CHARTER_FIXED",
+          "amount_vnd": 0
+        }
+      ]
+    },
+    {
+      "trip": "HYB_LOW_DRY_R1_J2",
+      "basis": "VND/trip",
+      "components": [
+        {
+          "code": "NO_CHARTER_FIXED",
+          "amount_vnd": 0
+        }
+      ]
+    },
+    {
+      "trip": "HYB_LOW_DRY_R1_C1",
+      "basis": "VND/trip",
+      "components": [
+        {
+          "code": "CHARTER_FIXED_ASSUMED",
+          "amount_vnd": 109200000
+        }
+      ]
+    }
+  ],
+  "model": {
+    "status": "synthetic",
+    "reason": "Research-only hybrid scenario: synthetic weekly lots, assumed barge schedule, source-based but unverified costs/distances; not real orders or bookings.",
+    "industrial_parks": [
+      "KCN001",
+      "KCN002",
+      "KCN003",
+      "KCN004",
+      "KCN005",
+      "KCN006",
+      "KCN007",
+      "KCN008"
+    ],
+    "icd": "ICD001",
+    "terminal": "PORT001",
+    "beta_bps": 1000,
+    "max_chartered_trips": 1,
+    "emission_cap_kgco2e": 5644,
+    "shipments": [
+      {
+        "id": "HYB_LOW_DRY_R1_L001",
+        "park": "KCN007",
+        "terminal": "PORT001",
+        "n20": 0,
+        "n40": 4,
+        "ready_at": "2027-01-04T03:30:00Z",
+        "cutoff_at": "2027-01-08T07:30:00Z",
+        "truck_vnd_per_container": 7045200,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 903
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_L002",
+        "park": "KCN007",
+        "terminal": "PORT001",
+        "n20": 4,
+        "n40": 0,
+        "ready_at": "2027-01-04T01:00:00Z",
+        "cutoff_at": "2027-01-06T17:00:00Z",
+        "truck_vnd_per_container": 6147000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 789
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_L003",
+        "park": "KCN004",
+        "terminal": "PORT001",
+        "n20": 1,
+        "n40": 0,
+        "ready_at": "2027-01-04T18:00:00Z",
+        "cutoff_at": "2027-01-10T20:00:00Z",
+        "truck_vnd_per_container": 6147000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 206
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_L004",
+        "park": "KCN007",
+        "terminal": "PORT001",
+        "n20": 1,
+        "n40": 0,
+        "ready_at": "2027-01-04T06:00:00Z",
+        "cutoff_at": "2027-01-06T22:00:00Z",
+        "truck_vnd_per_container": 6147000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 224
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_L005",
+        "park": "KCN002",
+        "terminal": "PORT001",
+        "n20": 0,
+        "n40": 1,
+        "ready_at": "2027-01-04T13:00:00Z",
+        "cutoff_at": "2027-01-09T00:00:00Z",
+        "truck_vnd_per_container": 6860700,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 175
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_L006",
+        "park": "KCN003",
+        "terminal": "PORT001",
+        "n20": 3,
+        "n40": 0,
+        "ready_at": "2027-01-04T17:30:00Z",
+        "cutoff_at": "2027-01-08T05:30:00Z",
+        "truck_vnd_per_container": 6024000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 545
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_L007",
+        "park": "KCN001",
+        "terminal": "PORT001",
+        "n20": 2,
+        "n40": 0,
+        "ready_at": "2027-01-04T19:30:00Z",
+        "cutoff_at": "2027-01-10T05:30:00Z",
+        "truck_vnd_per_container": 6024000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 324
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_L008",
+        "park": "KCN003",
+        "terminal": "PORT001",
+        "n20": 2,
+        "n40": 0,
+        "ready_at": "2027-01-04T13:30:00Z",
+        "cutoff_at": "2027-01-08T10:30:00Z",
+        "truck_vnd_per_container": 6024000,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 371
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_L009",
+        "park": "KCN001",
+        "terminal": "PORT001",
+        "n20": 0,
+        "n40": 3,
+        "ready_at": "2027-01-04T03:00:00Z",
+        "cutoff_at": "2027-01-09T18:00:00Z",
+        "truck_vnd_per_container": 6860700,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 800
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_L010",
+        "park": "KCN004",
+        "terminal": "PORT001",
+        "n20": 0,
+        "n40": 2,
+        "ready_at": "2027-01-04T02:30:00Z",
+        "cutoff_at": "2027-01-10T01:30:00Z",
+        "truck_vnd_per_container": 7045200,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 464
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_L011",
+        "park": "KCN006",
+        "terminal": "PORT001",
+        "n20": 0,
+        "n40": 3,
+        "ready_at": "2027-01-04T19:00:00Z",
+        "cutoff_at": "2027-01-08T06:00:00Z",
+        "truck_vnd_per_container": 7045200,
+        "penalty_vnd_per_container": 1500000,
+        "truck_kgco2e": 843
+      }
+    ],
+    "trips": [
+      {
+        "id": "HYB_LOW_DRY_R1_J1",
+        "icd": "ICD001",
+        "terminal": "PORT001",
+        "departure_at": "2027-01-05T03:00:00Z",
+        "arrival_at": "2027-01-05T17:00:00Z",
+        "capacity_teu": 36,
+        "fixed_vnd": 0,
+        "chartered": false
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_J2",
+        "icd": "ICD001",
+        "terminal": "PORT001",
+        "departure_at": "2027-01-08T03:00:00Z",
+        "arrival_at": "2027-01-08T17:00:00Z",
+        "capacity_teu": 36,
+        "fixed_vnd": 0,
+        "chartered": false
+      },
+      {
+        "id": "HYB_LOW_DRY_R1_C1",
+        "icd": "ICD001",
+        "terminal": "PORT001",
+        "departure_at": "2027-01-07T03:00:00Z",
+        "arrival_at": "2027-01-07T17:00:00Z",
+        "capacity_teu": 54,
+        "fixed_vnd": 109200000,
+        "chartered": true
+      }
+    ],
+    "pairs": [
+      {
+        "shipment": "HYB_LOW_DRY_R1_L001",
+        "trip": "HYB_LOW_DRY_R1_J1",
+        "multimodal_vnd_per_container": 5891600,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 564
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L001",
+        "trip": "HYB_LOW_DRY_R1_J2",
+        "multimodal_vnd_per_container": 5891600,
+        "p_bps": 10000,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 564
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L001",
+        "trip": "HYB_LOW_DRY_R1_C1",
+        "multimodal_vnd_per_container": 4658760,
+        "p_bps": 610,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 564
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L002",
+        "trip": "HYB_LOW_DRY_R1_J1",
+        "multimodal_vnd_per_container": 4573800,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 506
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L002",
+        "trip": "HYB_LOW_DRY_R1_J2",
+        "multimodal_vnd_per_container": 4573800,
+        "p_bps": 10000,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 506
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L002",
+        "trip": "HYB_LOW_DRY_R1_C1",
+        "multimodal_vnd_per_container": 3684960,
+        "p_bps": 10000,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 506
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L003",
+        "trip": "HYB_LOW_DRY_R1_J1",
+        "multimodal_vnd_per_container": 4408800,
+        "p_bps": 40,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 124
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L003",
+        "trip": "HYB_LOW_DRY_R1_J2",
+        "multimodal_vnd_per_container": 4408800,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 124
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L003",
+        "trip": "HYB_LOW_DRY_R1_C1",
+        "multimodal_vnd_per_container": 3519960,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 124
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L004",
+        "trip": "HYB_LOW_DRY_R1_J1",
+        "multimodal_vnd_per_container": 4573800,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 140
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L004",
+        "trip": "HYB_LOW_DRY_R1_J2",
+        "multimodal_vnd_per_container": 4573800,
+        "p_bps": 10000,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 140
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L004",
+        "trip": "HYB_LOW_DRY_R1_C1",
+        "multimodal_vnd_per_container": 3684960,
+        "p_bps": 10000,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 140
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L005",
+        "trip": "HYB_LOW_DRY_R1_J1",
+        "multimodal_vnd_per_container": 5009600,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 87
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L005",
+        "trip": "HYB_LOW_DRY_R1_J2",
+        "multimodal_vnd_per_container": 5009600,
+        "p_bps": 7420,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 87
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L005",
+        "trip": "HYB_LOW_DRY_R1_C1",
+        "multimodal_vnd_per_container": 3776760,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 87
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L006",
+        "trip": "HYB_LOW_DRY_R1_J1",
+        "multimodal_vnd_per_container": 3540800,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 282
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L006",
+        "trip": "HYB_LOW_DRY_R1_J2",
+        "multimodal_vnd_per_container": 3540800,
+        "p_bps": 10000,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 282
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L006",
+        "trip": "HYB_LOW_DRY_R1_C1",
+        "multimodal_vnd_per_container": 2651960,
+        "p_bps": 1700,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 282
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L007",
+        "trip": "HYB_LOW_DRY_R1_J1",
+        "multimodal_vnd_per_container": 3579800,
+        "p_bps": 1560,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 184
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L007",
+        "trip": "HYB_LOW_DRY_R1_J2",
+        "multimodal_vnd_per_container": 3579800,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 184
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L007",
+        "trip": "HYB_LOW_DRY_R1_C1",
+        "multimodal_vnd_per_container": 2690960,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 184
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L008",
+        "trip": "HYB_LOW_DRY_R1_J1",
+        "multimodal_vnd_per_container": 3540800,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 191
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L008",
+        "trip": "HYB_LOW_DRY_R1_J2",
+        "multimodal_vnd_per_container": 3540800,
+        "p_bps": 10000,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 191
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L008",
+        "trip": "HYB_LOW_DRY_R1_C1",
+        "multimodal_vnd_per_container": 2651960,
+        "p_bps": 80,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 191
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L009",
+        "trip": "HYB_LOW_DRY_R1_J1",
+        "multimodal_vnd_per_container": 5009600,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 398
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L009",
+        "trip": "HYB_LOW_DRY_R1_J2",
+        "multimodal_vnd_per_container": 5009600,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 398
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L009",
+        "trip": "HYB_LOW_DRY_R1_C1",
+        "multimodal_vnd_per_container": 3776760,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 398
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L010",
+        "trip": "HYB_LOW_DRY_R1_J1",
+        "multimodal_vnd_per_container": 5713600,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 273
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L010",
+        "trip": "HYB_LOW_DRY_R1_J2",
+        "multimodal_vnd_per_container": 5713600,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 273
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L010",
+        "trip": "HYB_LOW_DRY_R1_C1",
+        "multimodal_vnd_per_container": 4480760,
+        "p_bps": 0,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 273
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L011",
+        "trip": "HYB_LOW_DRY_R1_J1",
+        "multimodal_vnd_per_container": 5839600,
+        "p_bps": 760,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 499
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L011",
+        "trip": "HYB_LOW_DRY_R1_J2",
+        "multimodal_vnd_per_container": 5839600,
+        "p_bps": 10000,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 499
+      },
+      {
+        "shipment": "HYB_LOW_DRY_R1_L011",
+        "trip": "HYB_LOW_DRY_R1_C1",
+        "multimodal_vnd_per_container": 4606760,
+        "p_bps": 1340,
+        "drayage_h": 6,
+        "terminal_buffer_h": 6,
+        "kgco2e": 499
+      }
+    ],
+    "locks": []
+  }
+}

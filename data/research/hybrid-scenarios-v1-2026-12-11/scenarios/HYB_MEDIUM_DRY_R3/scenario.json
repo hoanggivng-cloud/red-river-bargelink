@@ -1,0 +1,672 @@
+{
+  "scenario_id": "HYB_MEDIUM_DRY_R3",
+  "scenario_version": "hybrid-v1",
+  "package_id": "hybrid-scenarios-v1-2026-12-11",
+  "random_seed": 2026121113,
+  "demand_level": "MEDIUM",
+  "season": "dry",
+  "season_mapping": {
+    "data19_season_id": "S2_DRY_OPERATING",
+    "status": "ASSUMED_PENDING_TV5 (DATA-19 tv1_mapping_status=PENDING_APPROVAL)"
+  },
+  "week_start_utc": "2027-01-18T00:00:00Z",
+  "data_status": "RESEARCH_SEMI_SYNTHETIC",
+  "verification_status": "NOT_VERIFIED_RESEARCH_ONLY",
+  "logistics_ready": false,
+  "demand": {
+    "target_teu": 87,
+    "generated_teu": 88,
+    "kcn_shares": {
+      "KCN001": 0.128474,
+      "KCN002": 0.084691,
+      "KCN003": 0.061526,
+      "KCN004": 0.049018,
+      "KCN005": 0.034755,
+      "KCN006": 0.21436,
+      "KCN007": 0.067268,
+      "KCN008": 0.359908
+    }
+  },
+  "shipments": [
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L001",
+      "park": "KCN007",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 1,
+      "teu": 2,
+      "net_kg_per_container": [
+        13200
+      ],
+      "net_kg_total": 13200,
+      "gross_kg_total": 16950,
+      "ready_at": "2027-01-18T14:30:00Z",
+      "cutoff_at": "2027-01-24T01:30:00Z",
+      "truck_kgco2e": 208,
+      "multimodal_kgco2e": 132
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L002",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 1,
+      "teu": 1,
+      "net_kg_per_container": [
+        14600
+      ],
+      "net_kg_total": 14600,
+      "gross_kg_total": 16800,
+      "ready_at": "2027-01-18T07:00:00Z",
+      "cutoff_at": "2027-01-22T20:00:00Z",
+      "truck_kgco2e": 221,
+      "multimodal_kgco2e": 121
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L003",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 4,
+      "teu": 4,
+      "net_kg_per_container": [
+        17100,
+        15500,
+        15200,
+        12600
+      ],
+      "net_kg_total": 60400,
+      "gross_kg_total": 69200,
+      "ready_at": "2027-01-18T05:00:00Z",
+      "cutoff_at": "2027-01-22T01:00:00Z",
+      "truck_kgco2e": 912,
+      "multimodal_kgco2e": 493
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L004",
+      "park": "KCN005",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 1,
+      "teu": 2,
+      "net_kg_per_container": [
+        13500
+      ],
+      "net_kg_total": 13500,
+      "gross_kg_total": 17250,
+      "ready_at": "2027-01-18T00:00:00Z",
+      "cutoff_at": "2027-01-21T17:00:00Z",
+      "truck_kgco2e": 231,
+      "multimodal_kgco2e": 140
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L005",
+      "park": "KCN006",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 1,
+      "teu": 1,
+      "net_kg_per_container": [
+        9900
+      ],
+      "net_kg_total": 9900,
+      "gross_kg_total": 12100,
+      "ready_at": "2027-01-18T01:00:00Z",
+      "cutoff_at": "2027-01-22T17:00:00Z",
+      "truck_kgco2e": 162,
+      "multimodal_kgco2e": 108
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L006",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 4,
+      "teu": 8,
+      "net_kg_per_container": [
+        21500,
+        15100,
+        11800,
+        19800
+      ],
+      "net_kg_total": 68200,
+      "gross_kg_total": 83200,
+      "ready_at": "2027-01-18T12:00:00Z",
+      "cutoff_at": "2027-01-24T06:00:00Z",
+      "truck_kgco2e": 1021,
+      "multimodal_kgco2e": 538
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L007",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 4,
+      "teu": 8,
+      "net_kg_per_container": [
+        9600,
+        12200,
+        16000,
+        9700
+      ],
+      "net_kg_total": 47500,
+      "gross_kg_total": 62500,
+      "ready_at": "2027-01-18T12:30:00Z",
+      "cutoff_at": "2027-01-23T19:30:00Z",
+      "truck_kgco2e": 733,
+      "multimodal_kgco2e": 419
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L008",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 2,
+      "teu": 4,
+      "net_kg_per_container": [
+        19400,
+        12300
+      ],
+      "net_kg_total": 31700,
+      "gross_kg_total": 39200,
+      "ready_at": "2027-01-18T02:00:00Z",
+      "cutoff_at": "2027-01-21T03:00:00Z",
+      "truck_kgco2e": 477,
+      "multimodal_kgco2e": 256
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L009",
+      "park": "KCN006",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 2,
+      "teu": 4,
+      "net_kg_per_container": [
+        22200,
+        20400
+      ],
+      "net_kg_total": 42600,
+      "gross_kg_total": 50100,
+      "ready_at": "2027-01-18T10:00:00Z",
+      "cutoff_at": "2027-01-23T14:00:00Z",
+      "truck_kgco2e": 654,
+      "multimodal_kgco2e": 379
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L010",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 1,
+      "teu": 1,
+      "net_kg_per_container": [
+        9700
+      ],
+      "net_kg_total": 9700,
+      "gross_kg_total": 11900,
+      "ready_at": "2027-01-18T03:00:00Z",
+      "cutoff_at": "2027-01-21T19:00:00Z",
+      "truck_kgco2e": 153,
+      "multimodal_kgco2e": 93
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L011",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 4,
+      "teu": 4,
+      "net_kg_per_container": [
+        10400,
+        14600,
+        10200,
+        16100
+      ],
+      "net_kg_total": 51300,
+      "gross_kg_total": 60100,
+      "ready_at": "2027-01-18T12:00:00Z",
+      "cutoff_at": "2027-01-24T07:00:00Z",
+      "truck_kgco2e": 786,
+      "multimodal_kgco2e": 441
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L012",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 2,
+      "teu": 4,
+      "net_kg_per_container": [
+        9300,
+        13300
+      ],
+      "net_kg_total": 22600,
+      "gross_kg_total": 30100,
+      "ready_at": "2027-01-18T08:00:00Z",
+      "cutoff_at": "2027-01-22T06:00:00Z",
+      "truck_kgco2e": 351,
+      "multimodal_kgco2e": 203
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L013",
+      "park": "KCN001",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 1,
+      "teu": 1,
+      "net_kg_per_container": [
+        14500
+      ],
+      "net_kg_total": 14500,
+      "gross_kg_total": 16700,
+      "ready_at": "2027-01-18T02:30:00Z",
+      "cutoff_at": "2027-01-23T06:30:00Z",
+      "truck_kgco2e": 212,
+      "multimodal_kgco2e": 112
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L014",
+      "park": "KCN001",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 4,
+      "teu": 4,
+      "net_kg_per_container": [
+        9400,
+        15600,
+        10500,
+        10200
+      ],
+      "net_kg_total": 45700,
+      "gross_kg_total": 54500,
+      "ready_at": "2027-01-18T14:00:00Z",
+      "cutoff_at": "2027-01-21T09:00:00Z",
+      "truck_kgco2e": 683,
+      "multimodal_kgco2e": 382
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L015",
+      "park": "KCN001",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 1,
+      "teu": 1,
+      "net_kg_per_container": [
+        9500
+      ],
+      "net_kg_total": 9500,
+      "gross_kg_total": 11700,
+      "ready_at": "2027-01-18T14:00:00Z",
+      "cutoff_at": "2027-01-22T15:00:00Z",
+      "truck_kgco2e": 145,
+      "multimodal_kgco2e": 86
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L016",
+      "park": "KCN006",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 3,
+      "teu": 3,
+      "net_kg_per_container": [
+        11900,
+        15100,
+        14600
+      ],
+      "net_kg_total": 41600,
+      "gross_kg_total": 48200,
+      "ready_at": "2027-01-18T18:00:00Z",
+      "cutoff_at": "2027-01-24T04:00:00Z",
+      "truck_kgco2e": 658,
+      "multimodal_kgco2e": 408
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L017",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 1,
+      "teu": 2,
+      "net_kg_per_container": [
+        14200
+      ],
+      "net_kg_total": 14200,
+      "gross_kg_total": 17950,
+      "ready_at": "2027-01-18T02:30:00Z",
+      "cutoff_at": "2027-01-22T08:30:00Z",
+      "truck_kgco2e": 216,
+      "multimodal_kgco2e": 119
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L018",
+      "park": "KCN006",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 2,
+      "teu": 4,
+      "net_kg_per_container": [
+        22500,
+        21600
+      ],
+      "net_kg_total": 44100,
+      "gross_kg_total": 51600,
+      "ready_at": "2027-01-18T08:30:00Z",
+      "cutoff_at": "2027-01-23T16:30:00Z",
+      "truck_kgco2e": 676,
+      "multimodal_kgco2e": 389
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L019",
+      "park": "KCN007",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 3,
+      "teu": 3,
+      "net_kg_per_container": [
+        14400,
+        9300,
+        15600
+      ],
+      "net_kg_total": 39300,
+      "gross_kg_total": 45900,
+      "ready_at": "2027-01-18T05:00:00Z",
+      "cutoff_at": "2027-01-21T10:00:00Z",
+      "truck_kgco2e": 620,
+      "multimodal_kgco2e": 394
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L020",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 1,
+      "teu": 2,
+      "net_kg_per_container": [
+        10600
+      ],
+      "net_kg_total": 10600,
+      "gross_kg_total": 14350,
+      "ready_at": "2027-01-18T11:00:00Z",
+      "cutoff_at": "2027-01-22T02:00:00Z",
+      "truck_kgco2e": 166,
+      "multimodal_kgco2e": 98
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L021",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 1,
+      "teu": 1,
+      "net_kg_per_container": [
+        18600
+      ],
+      "net_kg_total": 18600,
+      "gross_kg_total": 20800,
+      "ready_at": "2027-01-18T08:00:00Z",
+      "cutoff_at": "2027-01-22T11:00:00Z",
+      "truck_kgco2e": 277,
+      "multimodal_kgco2e": 144
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L022",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 3,
+      "teu": 6,
+      "net_kg_per_container": [
+        21600,
+        9000,
+        20700
+      ],
+      "net_kg_total": 51300,
+      "gross_kg_total": 62550,
+      "ready_at": "2027-01-18T09:00:00Z",
+      "cutoff_at": "2027-01-23T16:00:00Z",
+      "truck_kgco2e": 768,
+      "multimodal_kgco2e": 405
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L023",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 2,
+      "teu": 2,
+      "net_kg_per_container": [
+        10000,
+        9400
+      ],
+      "net_kg_total": 19400,
+      "gross_kg_total": 23800,
+      "ready_at": "2027-01-18T18:30:00Z",
+      "cutoff_at": "2027-01-21T17:30:00Z",
+      "truck_kgco2e": 306,
+      "multimodal_kgco2e": 185
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L024",
+      "park": "KCN001",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 1,
+      "teu": 2,
+      "net_kg_per_container": [
+        22200
+      ],
+      "net_kg_total": 22200,
+      "gross_kg_total": 25950,
+      "ready_at": "2027-01-18T14:30:00Z",
+      "cutoff_at": "2027-01-22T12:30:00Z",
+      "truck_kgco2e": 315,
+      "multimodal_kgco2e": 151
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L025",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 1,
+      "teu": 2,
+      "net_kg_per_container": [
+        17300
+      ],
+      "net_kg_total": 17300,
+      "gross_kg_total": 21050,
+      "ready_at": "2027-01-18T13:30:00Z",
+      "cutoff_at": "2027-01-23T19:30:00Z",
+      "truck_kgco2e": 259,
+      "multimodal_kgco2e": 136
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L026",
+      "park": "KCN006",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 2,
+      "teu": 4,
+      "net_kg_per_container": [
+        18700,
+        19400
+      ],
+      "net_kg_total": 38100,
+      "gross_kg_total": 45600,
+      "ready_at": "2027-01-18T19:30:00Z",
+      "cutoff_at": "2027-01-22T01:30:00Z",
+      "truck_kgco2e": 589,
+      "multimodal_kgco2e": 346
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L027",
+      "park": "KCN008",
+      "destination": "PORT001",
+      "container_ft": 20,
+      "n_containers": 4,
+      "teu": 4,
+      "net_kg_per_container": [
+        8000,
+        11900,
+        9200,
+        11500
+      ],
+      "net_kg_total": 40600,
+      "gross_kg_total": 49400,
+      "ready_at": "2027-01-18T19:30:00Z",
+      "cutoff_at": "2027-01-24T10:30:00Z",
+      "truck_kgco2e": 637,
+      "multimodal_kgco2e": 380
+    },
+    {
+      "lot_id": "HYB_MEDIUM_DRY_R3_L028",
+      "park": "KCN007",
+      "destination": "PORT001",
+      "container_ft": 40,
+      "n_containers": 2,
+      "teu": 4,
+      "net_kg_per_container": [
+        12300,
+        20800
+      ],
+      "net_kg_total": 33100,
+      "gross_kg_total": 40600,
+      "ready_at": "2027-01-18T06:30:00Z",
+      "cutoff_at": "2027-01-21T05:30:00Z",
+      "truck_kgco2e": 512,
+      "multimodal_kgco2e": 313
+    }
+  ],
+  "barge_schedules": [
+    {
+      "trip_id": "HYB_MEDIUM_DRY_R3_J1",
+      "trip_type": "SCHEDULED_SLOT_PURCHASE",
+      "chartered": false,
+      "origin": "ICD001",
+      "destination": "PORT001",
+      "departure_at": "2027-01-19T03:00:00Z",
+      "arrival_at": "2027-01-19T17:00:00Z",
+      "season": "dry",
+      "nominal_teu": 48,
+      "capacity_teu": 36,
+      "capacity_weight_kg": 937500,
+      "available_slots_teu": 36,
+      "cost_basis": "per container (MSC slot fee, USD x assumed FX)",
+      "slot_cost_vnd_per_container": {
+        "20": 1820000,
+        "40": 2600000
+      },
+      "fixed_charter_vnd": 0,
+      "departure_delay_h": {
+        "family": "triangular",
+        "low_h": 0,
+        "mode_h": 1,
+        "high_h": 6
+      }
+    },
+    {
+      "trip_id": "HYB_MEDIUM_DRY_R3_J2",
+      "trip_type": "SCHEDULED_SLOT_PURCHASE",
+      "chartered": false,
+      "origin": "ICD001",
+      "destination": "PORT001",
+      "departure_at": "2027-01-22T03:00:00Z",
+      "arrival_at": "2027-01-22T17:00:00Z",
+      "season": "dry",
+      "nominal_teu": 48,
+      "capacity_teu": 36,
+      "capacity_weight_kg": 937500,
+      "available_slots_teu": 36,
+      "cost_basis": "per container (MSC slot fee, USD x assumed FX)",
+      "slot_cost_vnd_per_container": {
+        "20": 1820000,
+        "40": 2600000
+      },
+      "fixed_charter_vnd": 0,
+      "departure_delay_h": {
+        "family": "triangular",
+        "low_h": 0,
+        "mode_h": 1,
+        "high_h": 6
+      }
+    },
+    {
+      "trip_id": "HYB_MEDIUM_DRY_R3_C1",
+      "trip_type": "FULL_CHARTER_OPTIONAL",
+      "chartered": true,
+      "origin": "ICD001",
+      "destination": "PORT001",
+      "departure_at": "2027-01-21T03:00:00Z",
+      "arrival_at": "2027-01-21T17:00:00Z",
+      "season": "dry",
+      "nominal_teu": 72,
+      "capacity_teu": 54,
+      "capacity_weight_kg": 1267200,
+      "available_slots_teu": 54,
+      "cost_basis": "fixed per trip (ASSUMED placeholder) + ICD/HICT barge lifts per container",
+      "slot_cost_vnd_per_container": {
+        "20": 931160,
+        "40": 1367160
+      },
+      "fixed_charter_vnd": 109200000,
+      "departure_delay_h": {
+        "family": "triangular",
+        "low_h": 0,
+        "mode_h": 1,
+        "high_h": 6
+      }
+    }
+  ],
+  "parameters": {
+    "cost": "parameters.csv rows FX_USD_VND, FEEDER_*, CHARTER_FIXED_VND_PER_TRIP, PENALTY_VND_PER_CONTAINER + sources in provenance.csv",
+    "time": "time_model.mc.json + parameters.csv PAIR_*, ICD_*, PLANNED_TRANSIT_H, SEASON_TRANSIT_FACTOR",
+    "emission": "parameters.csv ROAD_EMISSION_FACTOR_ID, BARGE_EMISSION_VESSEL_CLASS, BARGE_DISTANCE_KM",
+    "policy": {
+      "beta_bps": 1000,
+      "penalty_vnd_per_container": 1500000,
+      "max_chartered_trips": 1,
+      "epsilon_kgco2e": 11005,
+      "delta_vnd": 7755966,
+      "label": "ASSUMED PENDING_APPROVAL (TV1)"
+    }
+  },
+  "provenance": "provenance.csv (input pins) + data_dictionary.csv (label per field)",
+  "assumptions": "assumptions.csv",
+  "route_status": {
+    "KCN001": {
+      "ICD": "UNVERIFIED",
+      "PORT": "RESTRICTED"
+    },
+    "KCN005": {
+      "ICD": "UNVERIFIED",
+      "PORT": "RESTRICTED"
+    },
+    "KCN006": {
+      "ICD": "BLOCKED_ORIGIN_CONNECTOR",
+      "PORT": "BLOCKED_ORIGIN_CONNECTOR"
+    },
+    "KCN007": {
+      "ICD": "UNVERIFIED",
+      "PORT": "RESTRICTED"
+    },
+    "KCN008": {
+      "ICD": "UNVERIFIED",
+      "PORT": "RESTRICTED"
+    }
+  },
+  "diagnostics": {
+    "classification_tv2": "ADMISSIBLE_EXPECTED",
+    "eligible_pairs": 53,
+    "total_pairs": 84,
+    "lots_without_barge_option": [
+      "HYB_MEDIUM_DRY_R3_L026"
+    ],
+    "conservative_gross_kg_by_trip": {
+      "HYB_MEDIUM_DRY_R3_J1": 925050,
+      "HYB_MEDIUM_DRY_R3_J2": 505650,
+      "HYB_MEDIUM_DRY_R3_C1": 627650
+    },
+    "trips_over_conservative_gross_budget": [],
+    "all_lots_road_feasible": true,
+    "note": "Conservative gross = all ELIGIBLE lots per trip (TV1 admission rule), not the assigned load."
+  }
+}

@@ -62,7 +62,7 @@ def ratio(numerator: int, denominator: int) -> float | None:
 class SampleResult:
     sample_id: str
     source_kind: str
-    data_label: str
+    data_status: str
     defect: str
     status: str  # "evaluated" | "not_evaluated:<reason>"
     milliseconds: float | None = None
@@ -74,6 +74,10 @@ class SampleResult:
     predicted_can_confirm: bool | None = None
     expected_can_confirm: bool | None = None
     predicted_container_valid: bool | None = None
+    review_reasons: list[str] = field(default_factory=list)
+    can_confirm_at_extract: bool | None = None  # must always be False
+    cpu_milliseconds: float | None = None
+    suspected_suspension: bool = False
 
     @property
     def evaluated(self) -> bool:
@@ -123,6 +127,20 @@ def summarize(results: Sequence[SampleResult]) -> dict[str, Any]:
     out["can_confirm_agrees_with_expected"] = ratio(
         sum(1 for r in done if r.predicted_can_confirm == r.expected_can_confirm), n
     )
+    out["second_pass_reads"] = sum("SECOND_PASS_READ" in r.review_reasons for r in done)
+    out["flagged_not_in_plan"] = sum("NOT_IN_PLAN" in r.review_reasons for r in done)
+    # a wrong container that no automatic check would stop: not blocked, in plan
+    out["wrong_container_not_caught"] = sum(
+        1
+        for r in done
+        if r.predicted_can_confirm
+        and not (r.fields_match or {}).get("container_number")
+        and "NOT_IN_PLAN" not in r.review_reasons
+    )
+    out["auto_confirmable_at_extract"] = sum(
+        bool(r.can_confirm_at_extract) for r in done
+    )
+    out["suspected_suspensions"] = sum(r.suspected_suspension for r in done)
     times = [r.milliseconds for r in done if r.milliseconds is not None]
     out["milliseconds"] = {
         "p50": percentile(times, 50),

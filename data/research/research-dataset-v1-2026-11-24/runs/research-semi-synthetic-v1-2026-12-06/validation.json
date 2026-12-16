@@ -1,0 +1,50 @@
+{
+  "status": "PASS_CANDIDATE_NOT_APPROVED",
+  "checks": {
+    "json_valid": true,
+    "schema": "PASS f5-offline.1 (F5Input.model_validate)",
+    "data_status": "synthetic",
+    "industrial_parks": [
+      "KCN001",
+      "KCN002",
+      "KCN003",
+      "KCN004",
+      "KCN005",
+      "KCN006",
+      "KCN007",
+      "KCN008"
+    ],
+    "icd": "ICD001",
+    "terminal": "PORT001",
+    "shipments": 16,
+    "containers": 25,
+    "teu": 38,
+    "trips": 2,
+    "capacity_teu": [
+      48
+    ],
+    "pairs": 32,
+    "etd_before_eta": true,
+    "numeric_boolean_values_equal_base": true,
+    "string_fields_changed_vs_base": [
+      "scenario_id",
+      "generation_method",
+      "model.reason"
+    ],
+    "cost_component_sums_match_aggregates": true,
+    "contract_53_fields_classified": 53,
+    "base_f5_input_sha256_unchanged": true
+  },
+  "evidence_hash_mismatches": [
+    "TTL",
+    "TTL2",
+    "ANT",
+    "HL"
+  ],
+  "evidence_without_recorded_hash": [
+    "IDENTITY_NODES"
+  ],
+  "check_data_skill": "run separately (see report)",
+  "milp_executed": false,
+  "benchmark_executed": false
+}

@@ -10,7 +10,8 @@ from bargelink_ocr.redaction import strip_accents
 VN_TZ = timezone(timedelta(hours=7))  # Asia/Ho_Chi_Minh, no DST
 _DMY = re.compile(
     r"(?P<d>\d{1,2})[/\-.](?P<m>\d{1,2})[/\-.](?P<y>\d{4})"
-    r"[ T,]+(?P<H>\d{1,2})[:h](?P<M>\d{2})(?::(?P<S>\d{2}))?"
+    # OCR often reads the colon as "." or a space ("08.59", "09 44").
+    r"[ T,]+(?P<H>\d{1,2})(?:[:h.]| )(?P<M>\d{2})(?::(?P<S>\d{2}))?"
     r"\s*(?P<tz>Z|[+-]\d{2}:?\d{2})?"
 )
 _YMD = re.compile(

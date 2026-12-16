@@ -34,11 +34,39 @@ const cellText = (value: unknown): string =>
       ? String(value)
       : '';
 
+function isEligibleTv2Location(provenance: unknown): boolean {
+  if (provenance === null || provenance === undefined) return true;
+  if (typeof provenance !== 'object' || Array.isArray(provenance)) return false;
+  const record = provenance as Record<string, unknown>;
+  return (
+    record.verificationStatus !== 'PENDING' &&
+    record.fieldVerified === true &&
+    record.logisticsReady === true
+  );
+}
+
 @Injectable()
 export class ExcelImportService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async import(buffer: Buffer, dryRun: boolean) {
+  /**
+   * @param commit runs inside the import transaction after every row was
+   * written (authorization re-check and audit); throwing rolls everything back.
+   */
+  async import(
+    buffer: Buffer,
+    dryRun: boolean,
+    commit?: (
+      tx: Prisma.TransactionClient,
+      summary: {
+        rowCounts: Record<
+          'Locations' | 'Routes' | 'Tariffs' | 'Shipments',
+          number
+        >;
+        totalRows: number;
+      },
+    ) => Promise<void>,
+  ) {
     const rows = await readWorkbook(buffer);
     const workbookCounts: ImportCounts = {
       totalRows: rows.length,
@@ -90,7 +118,7 @@ export class ExcelImportService {
     const [existingLocations, existingRoutes] = await Promise.all([
       this.prisma.diemNut.findMany({
         where: { code: { in: locationCodes } },
-        select: { code: true, id: true },
+        select: { code: true, id: true, tv2Provenance: true },
       }),
       this.prisma.tuyen.findMany({
         where: { code: { in: routeCodes } },
@@ -99,6 +127,12 @@ export class ExcelImportService {
     ]);
     const locationIds = new Map(
       existingLocations.map((item) => [item.code, item.id]),
+    );
+    const eligibleLocations = new Map(
+      existingLocations.map((item) => [
+        item.code,
+        isEligibleTv2Location(item.tv2Provenance),
+      ]),
     );
     const routeIds = new Map(
       existingRoutes.map((item) => [item.code, item.id]),
@@ -109,17 +143,23 @@ export class ExcelImportService {
       issues.push({ sheet: row.sheet, row: row.row, field, message });
     for (const sheet of ORDER) {
       for (const row of rows.filter((item) => item.sheet === sheet)) {
+        const shipmentReference =
+          sheet === 'Shipments' ? cellText(row.values.referenceCode) : '';
         const keyField =
           sheet === 'Locations' || sheet === 'Routes'
             ? 'code'
             : sheet === 'Tariffs'
               ? 'code+validFrom'
-              : undefined;
+              : shipmentReference
+                ? 'referenceCode'
+                : undefined;
         if (keyField) {
           const key =
             sheet === 'Tariffs'
               ? `${cellText(row.values.code)}|${cellText(row.values.validFrom)}`
-              : cellText(row.values.code);
+              : sheet === 'Shipments'
+                ? shipmentReference
+                : cellText(row.values.code);
           const composite = `${sheet}:${key}`;
           if (rowKeys.has(composite))
             addIssue(
@@ -130,10 +170,21 @@ export class ExcelImportService {
           else rowKeys.set(composite, row);
         }
         try {
-          const entity = await this.prepare(sheet, row, locationIds, routeIds);
+          const entity = await this.prepare(
+            sheet,
+            row,
+            locationIds,
+            routeIds,
+            eligibleLocations,
+          );
           prepared.push({ ...row, entity });
-          if (sheet === 'Locations')
+          if (sheet === 'Locations') {
             locationIds.set(cellText(entity.code), cellText(entity.id));
+            eligibleLocations.set(
+              cellText(entity.code),
+              isEligibleTv2Location(entity.tv2Provenance),
+            );
+          }
           if (sheet === 'Routes')
             routeIds.set(cellText(entity.code), cellText(entity.id));
         } catch (error) {
@@ -209,6 +260,11 @@ export class ExcelImportService {
               }
               counts[item.sheet]++;
             }
+            activeRow = undefined;
+            await commit?.(tx, {
+              rowCounts: { ...counts },
+              totalRows: workbookCounts.totalRows,
+            });
           },
           {
             isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
@@ -261,6 +317,7 @@ export class ExcelImportService {
     row: ImportedRow,
     locations: Map<string, string>,
     routes: Map<string, string>,
+    eligibleLocations: Map<string, boolean>,
   ): Promise<Record<string, unknown>> {
     const v = row.values;
     for (const field of [
@@ -319,11 +376,10 @@ export class ExcelImportService {
         sourceRetrievedAt: this.dateValue(v.sourceRetrievedAt),
       };
     } else if (sheet === 'Routes') {
-      const originNodeId = this.locationId(cellText(v.originCode), locations);
-      const destinationNodeId = this.locationId(
-        cellText(v.destinationCode),
-        locations,
-      );
+      const originCode = cellText(v.originCode);
+      const destinationCode = cellText(v.destinationCode);
+      const originNodeId = this.locationId(originCode, locations);
+      const destinationNodeId = this.locationId(destinationCode, locations);
       if (
         originNodeId &&
         destinationNodeId &&
@@ -390,11 +446,29 @@ export class ExcelImportService {
         sourceRetrievedAt: this.dateValue(v.sourceRetrievedAt),
       };
     } else {
-      const originNodeId = this.locationId(cellText(v.originCode), locations);
-      const destinationNodeId = this.locationId(
-        cellText(v.destinationCode),
-        locations,
-      );
+      const originCode = cellText(v.originCode);
+      const destinationCode = cellText(v.destinationCode);
+      const originNodeId = this.locationId(originCode, locations);
+      const destinationNodeId = this.locationId(destinationCode, locations);
+      const inactiveIssues = (
+        [
+          ['originCode', originCode],
+          ['destinationCode', destinationCode],
+        ] as const
+      )
+        .filter(
+          ([, code]) =>
+            this.locationId(code, locations) &&
+            eligibleLocations.get(code) !== true,
+        )
+        .map(([field]) => ({
+          sheet: row.sheet,
+          row: row.row,
+          field,
+          message:
+            'TV2 research locations must be verified and logistics-ready before shipment use.',
+        }));
+      if (inactiveIssues.length) throw new RowValidationError(inactiveIssues);
       if (
         originNodeId &&
         destinationNodeId &&
@@ -534,6 +608,14 @@ export class ExcelImportService {
           .map((row) => cellText(row.values.code)),
       ),
     ];
+    const shipmentReferences = [
+      ...new Set(
+        rows
+          .filter((row) => row.sheet === 'Shipments')
+          .map((row) => cellText(row.values.referenceCode))
+          .filter(Boolean),
+      ),
+    ];
     const neededLocationCodes = [
       ...new Set(
         rows
@@ -564,6 +646,7 @@ export class ExcelImportService {
       existingTariffs,
       referencedLocations,
       referencedRoutes,
+      existingShipments,
     ] = await Promise.all([
       client.diemNut.findMany({
         where: { code: { in: locationCandidates } },
@@ -585,7 +668,14 @@ export class ExcelImportService {
         where: { code: { in: neededRouteCodes } },
         select: { code: true },
       }),
+      client.loHang.findMany({
+        where: { referenceCode: { in: shipmentReferences } },
+        select: { referenceCode: true },
+      }),
     ]);
+    const existingShipmentReferences = new Set(
+      existingShipments.map((item) => item.referenceCode),
+    );
     const existingLocationCodes = new Set(
       existingLocations.map((item) => item.code),
     );
@@ -629,6 +719,18 @@ export class ExcelImportService {
           field: 'validFrom',
           message:
             'Tariff code and validFrom already exist; upsert is not supported.',
+        });
+      if (
+        row.sheet === 'Shipments' &&
+        cellText(v.referenceCode) &&
+        existingShipmentReferences.has(cellText(v.referenceCode))
+      )
+        conflicts.push({
+          sheet: row.sheet,
+          row: row.row,
+          field: 'referenceCode',
+          message:
+            'Shipment referenceCode already exists; existing shipments are never overwritten.',
         });
       if (row.sheet === 'Routes' || row.sheet === 'Shipments') {
         const from = cellText(v.originCode);

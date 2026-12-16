@@ -21,7 +21,8 @@ GOOD = {
 
 
 def run(**overrides):
-    return validate_fields(ExtractedFields(**{**GOOD, **overrides}), now=NOW)
+    fields = ExtractedFields(**{**GOOD, **overrides})
+    return validate_fields(fields, now=NOW, event_time_confirmed=True)
 
 
 def codes(result):
@@ -102,7 +103,10 @@ def test_unknown_vehicle_warns_but_does_not_block():
 
 def test_low_confidence_goes_to_review_without_blocking():
     r = validate_fields(
-        ExtractedFields(**GOOD), confidence={"container_number": 0.5}, now=NOW
+        ExtractedFields(**GOOD),
+        confidence={"container_number": 0.5},
+        now=NOW,
+        event_time_confirmed=True,
     )
     assert r.needs_review == ["container_number"]
     assert r.can_confirm
@@ -138,11 +142,16 @@ def test_fixture_missing_time_blocks(fixture):
 def test_valid_fixtures_can_confirm(fixture, name):
     data, _ = fixture(name)
     result = extract_fields(read_text_pages(data)[0].text)
-    r = validate_fields(result.fields, extraction_errors=result.errors, now=NOW)
+    r = validate_fields(
+        result.fields,
+        extraction_errors=result.errors,
+        now=NOW,
+        event_time_confirmed=True,
+    )
     assert r.can_confirm, codes(r)
 
 
 def test_naive_reference_time_is_treated_as_utc():
     naive = datetime(2026, 11, 14)  # no tzinfo: must not crash
-    r = validate_fields(ExtractedFields(**GOOD), now=naive)
+    r = validate_fields(ExtractedFields(**GOOD), now=naive, event_time_confirmed=True)
     assert r.can_confirm

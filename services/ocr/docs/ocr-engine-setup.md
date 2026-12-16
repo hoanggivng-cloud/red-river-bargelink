@@ -1,36 +1,37 @@
-# Engine OCR cho ảnh/PDF scan (extra `[ocr]`) – cài đặt và giới hạn
+# Engine OCR cho ảnh/PDF scan (extra `[ocr]`) – cấu hình đang chạy
 
-Đường chính của service là **pdfplumber** (PDF có lớp chữ), luôn có. Ảnh và PDF scan cần extra `[ocr]`; thiếu extra thì `/v1/extract` trả 503 `OCR_ENGINE_UNAVAILABLE`, không trả kết quả giả. Không huấn luyện hay tinh chỉnh mô hình: chỉ dùng mô hình PaddleOCR công bố sẵn.
+Cập nhật 08/12/2026, khớp với code trên nhánh `feature/ocr-review-r3`. Bản trước (Paddle runtime, bộ phân loại hướng, lọc median) đã bỏ; lịch sử xem `verification-ocr.md` và `review-round2.md`.
 
-## Đã cài và chạy thật (máy dev Windows 11, Python 3.13.3, CPU, 12 luồng)
+PDF có lớp chữ đọc bằng **pdfplumber** và luôn có sẵn. Ảnh và PDF scan cần extra `[ocr]`; thiếu extra hoặc không nạp được model thì `/v1/extract` trả 503 `OCR_ENGINE_UNAVAILABLE`, không trả kết quả giả. Không huấn luyện hay tinh chỉnh mô hình.
 
-```powershell
-cd services/ocr
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -e ".[dev,ocr]"
-```
+## Model và runtime
 
-Module chấp nhận Python 3.11–3.13; bản kiểm chứng là 3.13.3. Hoàng đã bỏ yêu cầu riêng Python 3.11 ngày 15/11/2026. Không dùng `--ignore-requires-python`.
+| Thành phần | Giá trị |
+|---|---|
+| Tìm vùng chữ | `PP-OCRv6_medium_det` (bản ONNX chính thức), ảnh đưa vào ≤736 px cạnh dài |
+| Đọc chữ | `PP-OCRv6_medium_rec` (bản ONNX chính thức), từng dòng đã nắn thẳng |
+| Runtime | ONNX Runtime 1.32.0, 8 luồng (`BARGELINK_OCR_THREADS`); `BARGELINK_OCR_RUNTIME=paddle` để so sánh |
+| Không dùng | bộ phân loại hướng tài liệu, unwarping, textline-orientation, VietOCR, model `mobile` (chỉ giữ để so sánh) |
+| Nạp model | một lần khi service khởi động (warm-up), không nạp lại mỗi request |
 
-Phiên bản thực tế: paddleocr 3.7.0, paddlepaddle 3.3.1, opencv-python-headless 4.14.0.94, numpy 2.3.5. Mô hình tải lần đầu về `~/.paddlex` (PP-OCRv6 medium detection + recognition, cộng bộ phân loại hướng tài liệu); cần Internet lần đầu.
+Phiên bản ghim trong `pyproject.toml`: `paddleocr==3.7.0`, `paddlex==3.7.2`, `paddlepaddle==3.3.1`, `onnxruntime==1.32.0`, `opencv-contrib-python==4.10.0.84`, `numpy==2.3.5`. Chỉ có **một** bản OpenCV: `opencv-contrib-python` là bản PaddleX bắt buộc (`paddlex[ocr-core]`). Trước 08/12 còn ghim thêm `opencv-python-headless`; hai gói ghi đè cùng thư mục `cv2`, nên đã bỏ. CI kiểm tra trong image chỉ còn một gói OpenCV.
 
-Lệnh kiểm tra: `pytest tests/test_engine_optional.py tests/test_preprocess.py -q` (tự `skip` khi chưa cài extra).
+## Xử lý một trang
 
-## Quyết định kỹ thuật và lý do
+1. Tiền xử lý OpenCV: chỉnh nghiêng ±15°, cắt vùng nội dung, đưa cạnh dài về 1600 px. Không lọc nhiễu: lọc median 3×3 từng làm mất nét chữ mảnh và là nguyên nhân chính của số container đọc sai.
+2. Tìm vùng chữ một lần cho cả trang.
+3. Hướng trang: phần lớn dòng đứng thì xoay 90°. Đọc thử 5 dòng đầu, không thấy nhãn thì thử hướng lật 180°. Nếu cả hai hướng đều không rõ (trang nhiễu), đọc toàn trang cả hai hướng rồi chọn.
+4. Đọc **toàn trang** (mặc định từ 07/12). Lối tắt chỉ đọc vài dòng theo bố cục mẫu (`config/roi.json`) nay chỉ bật khi đặt `BARGELINK_OCR_ROI=1`, vì nó bỏ sót dòng khi bố cục khác.
+5. Số container sai: đọc lại riêng dòng đó với nhị phân hóa và tăng tương phản; chỉ nhận khi ra đúng một số hợp lệ (`SECOND_PASS_READ`).
 
-| Điểm | Quyết định | Lý do |
-|---|---|---|
-| `enable_mkldnn=False` | bắt buộc trên máy này | bật oneDNN làm paddlepaddle 3.3.1 sập: `ConvertPirAttribute2RuntimeAttribute not support ...` |
-| Model chỉ định tên rõ ràng | medium: `PP-OCRv6_medium_det/rec`; mobile: `PP-OCRv5_mobile_det`, `en_PP-OCRv5_mobile_rec` | không để model mặc định của thư viện thay đổi ngầm; bộ synthetic chỉ có ASCII |
-| Phân loại hướng tài liệu | bật | ảnh xoay 90/180/270° đọc đúng (3 test) |
-| Tiền xử lý OpenCV | median 3×3, chỉnh nghiêng ±15°, cắt vùng nội dung, thu nhỏ cạnh >2000 px | `tests/test_preprocess.py` (deskew ±1.5°/±3° còn dư ≤0,5°) |
-| Một predictor + khóa | các request OCR xếp hàng | predictor Paddle không an toàn đa luồng chưa kiểm chứng |
-| Trích trường chịu lỗi OCR | bỏ phụ thuộc dấu `:`, chấp nhận I/L/1/`(`, O/0, nhãn hơi sai | OCR thật trả `Transaction HA BAl (GATE-(N)` và `lssuer.`; xem `REAL_OCR_TEXT` trong `tests/test_extract_fields.py` |
+## Đã kiểm
 
-## Chưa làm / chưa đạt (ghi rõ)
+- 369 test qua (Python 3.13.3), gồm test engine thật; bộ ghim đã chạy toàn bộ test trên Python 3.11.18.
+- Image Docker Python 3.11 build và smoke test trên CI GitHub, kể cả khi **không có mạng** và khi **cố ý thiếu model** (`.github/workflows/ocr-docker.yml`).
+- Số đo độ chính xác và tốc độ: [review-round3.md](review-round3.md).
 
-- **VietOCR không được tích hợp** và chưa cài (kéo theo PyTorch, mô hình tải riêng). Bộ synthetic không có dấu tiếng Việt nên không thể đánh giá trung thực lợi ích của nó. Extra `[ocr]` chỉ cài stack PaddleOCR/OpenCV đang dùng; đã bỏ dependency VietOCR không sử dụng. Nhóm cần chốt phạm vi nếu bắt buộc cả PaddleOCR và VietOCR theo đề xuất gốc.
-- **Tốc độ chưa đạt ≤5 s/phiếu**: đo thật 25–50 s/ảnh trên CPU này (xem T13 trong `verification-ocr.md`).
-- **Docker `INSTALL_OCR=true` CHƯA được build**: máy này không có Docker. `Dockerfile` đã sửa (thêm `libgomp1`, thư mục home cho user không phải root, tải trước mô hình lúc build vì mạng runtime là `internal`) nhưng **chưa kiểm chứng**; xem bảng kiểm tra.
-- Chưa thử phiếu thật; chưa thử ảnh chụp mờ/lóa thật (chỉ ảnh synthetic bị làm xấu bằng mã).
-- Lần chạy test đầu tiên của ca xoay 90° mất ~45 phút (có thể do tải mô hình phân loại hướng qua mạng chậm; không tái hiện được ở các lần sau, nguyên nhân chưa xác định).
+## Chưa làm / giới hạn
+
+- Không có EIR thật; mọi số đo trên phiếu synthetic do nhóm tự thiết kế (chữ không dấu). VietOCR không tích hợp vì không đánh giá được.
+- Một engine phục vụ một trang mỗi lúc (khoảng 17 phiếu/phút trên máy dev). Nhiều yêu cầu cùng lúc thì phải xếp hàng.
+- Thiếu model và không có mạng thì service mất ~46 s mới sẵn sàng (bước warm-up thử tải model trước khi bỏ cuộc).

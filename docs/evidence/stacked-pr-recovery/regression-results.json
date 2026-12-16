@@ -1,0 +1,19 @@
+{
+  "backend-lint": 0,
+  "backend-typecheck": 0,
+  "backend-build": 0,
+  "backend-jest": 0,
+  "backend-e2e": 0,
+  "prisma-drift": 2,
+  "frontend-lint": 0,
+  "frontend-typecheck": 0,
+  "frontend-build": 0,
+  "frontend-test": 0,
+  "ocr-pytest": 0,
+  "optimizer-pytest": 0,
+  "postgres-auth-business-eir": 0,
+  "postgres-planning": 1,
+  "postgres-planning-final": 0,
+  "main-prisma-drift": 2,
+  "introduced-drift": 0
+}

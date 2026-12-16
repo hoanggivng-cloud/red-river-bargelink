@@ -5,7 +5,11 @@ import io
 import json
 import sys
 import unittest
+import hashlib
+from contextlib import nullcontext
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -29,6 +33,7 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT / 'data'))
+    sys.path.insert(0, str(ROOT / 'services/optimizer/src'))
     reports, logs = [], []
     for index, (name, excluded) in enumerate(CONFIG):
         spec = importlib.util.spec_from_file_location('tv2_existing_suite_' + str(index), ROOT / name)
@@ -37,15 +42,35 @@ def main():
         suite = unittest.defaultTestLoader.loadTestsFromModule(module)
         tests = [t for t in flatten(suite) if t._testMethodName not in excluded]
         stream = io.StringIO()
-        result = unittest.TextTestRunner(stream=stream, verbosity=2).run(unittest.TestSuite(tests))
+        fixture_adapter = None
+        context = nullcontext()
+        if hasattr(module, 'rd'):
+            # Old tests locate fixtures through a private-worktree constant. Use
+            # the active fixture directory ONLY after proving all8 pinned bytes.
+            # No source guard, validation result, payload or assertion is patched.
+            active = ROOT / 'services/optimizer'
+            lock = json.loads((ROOT / 'data/research/data-contract-v1-2026-11-24/f5_source_lock.json').read_text(encoding='utf-8'))
+            pins = {Path(name).name: expected for name, expected in lock['sha256'].items() if '/tests/fixtures/f5/' in name}
+            actual_files = {p.name: p for p in (active / 'tests/fixtures/f5').glob('*.json')}
+            if set(actual_files) != set(pins) or any(hashlib.sha256(actual_files[name].read_bytes()).hexdigest() != expected for name, expected in pins.items()):
+                raise ValueError('Active fixtures do not exactly match the frozen test inputs')
+            fixture_adapter = {'scope': 'TEST_ONLY_FIXTURE_LOOKUP', 'active_root': active.relative_to(ROOT).as_posix(), 'exact_hashes': pins, 'validation_or_source_guard_patch': False}
+            context = patch.object(module.rd.dc, 'TV1', active)
+        with context:
+            result = unittest.TextTestRunner(stream=stream, verbosity=2).run(unittest.TestSuite(tests))
         logs.append(name + '\n' + stream.getvalue())
         reports.append({'suite': name, 'selected': [t.id() for t in tests], 'not_run': sorted(excluded),
-                        'not_run_reason': 'Full original-root reproduction is outside snapshot arithmetic checks and remains blocked by preserved source drift',
+                        'not_run_reason': 'Explicit full-producer reproduction not selected; no fresh network/graph/exporter run. Do not count excluded tests as PASS.',
                         'tests_run': result.testsRun, 'failures': len(result.failures), 'errors': len(result.errors),
-                        'success': result.wasSuccessful()})
+                        'success': result.wasSuccessful(), 'fixture_adapter': fixture_adapter})
         print(name, result.testsRun, result.wasSuccessful())
-    (HERE / 'qa/existing-tests.log').write_text('\n'.join(logs), encoding='utf-8')
-    (HERE / 'qa/existing-tests.json').write_text(json.dumps(reports, indent=2) + '\n', encoding='utf-8')
+    from verify_notebooks import latest_report
+    output=latest_report().parent
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    (output / ('existing-tests-' + stamp + '.log')).write_text('\n'.join(logs), encoding='utf-8')
+    result_file = output / ('existing-tests-' + stamp + '.json')
+    result_file.write_text(json.dumps(reports, indent=2) + '\n', encoding='utf-8')
+    (output / 'existing-tests-latest.json').write_text(json.dumps({'result': result_file.relative_to(ROOT).as_posix()}) + '\n', encoding='utf-8')
     if not all(r['success'] for r in reports):
         raise SystemExit(1)
 

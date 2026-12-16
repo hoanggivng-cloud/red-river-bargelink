@@ -1,0 +1,297 @@
+{
+  "python": "3.13.5",
+  "original_source": {
+    "commit": "eeab7c339e0651dda556540d9859f74413965ed7",
+    "path": "data/research/node-coordinate-review-v1-2026-12-10/test_node_coordinate_review.py",
+    "git_blob_sha256": "10d41eb94f5240a859461d36e7b3e2108a75daa2e5af5e40c32ef9650c2d5175",
+    "node_assertion_lines": [
+      202,
+      307
+    ],
+    "docs_method_line": 360,
+    "docs_assertion_line": 369
+  },
+  "snapshot": "8b319a4",
+  "comparisons": {
+    "main": {
+      "head": "b35907d612c7fe80f6981cc167d2a1f3ae245847",
+      "native_node_suite_present": false,
+      "execution": "original assertions; review metadata from integration package; checkout ROOT varied",
+      "checks": {
+        "test_10_routes_and_protected_files": {
+          "status": "FAIL",
+          "error": ""
+        },
+        "test_16_integration_plan_only": {
+          "status": "FAIL",
+          "error": ""
+        },
+        "docs_clean": {
+          "status": "PASS"
+        }
+      },
+      "protected_drift": [
+        "apps/backend/.env.example",
+        "apps/backend/prisma/migrations/20261210000000_eir_review_confirmation_audit/migration.sql",
+        "apps/backend/prisma/schema.prisma",
+        "apps/backend/src/app.module.ts",
+        "apps/backend/src/config/environment.spec.ts",
+        "apps/backend/src/config/environment.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.errors.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.service.spec.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.service.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.integration.spec.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.module.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.repository.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.service.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.types.ts",
+        "apps/backend/src/eir-persistence/eir-review-snapshot.ts",
+        "apps/backend/src/eir-persistence/eir-review-validation.service.spec.ts",
+        "apps/backend/src/eir-persistence/eir-review-validation.service.ts",
+        "apps/backend/src/eir-upload/eir-upload.module.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.admission.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.admission.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.controller.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.controller.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.module.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.service.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.service.ts",
+        "apps/backend/src/main.ts",
+        "data/collection/kcn_bac_ninh_cu_evidence/16884c4ca76aa7ef.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/726c3e06f20d14d9.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/8ee1e79e5cf9a6fa.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/988bdc78a1e2014f.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/a9d5ee649917a313.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/b3000bd28f53bebe.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/c23f6a0a80e9d2f0.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/ce2af6c2e9c0428a.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/ef9d464e6e86a49f.html",
+        "data/collection/kcn_bac_ninh_cu_osm_queue.csv",
+        "data/collection/kcn_bac_ninh_cu_raw.csv",
+        "data/collection/kcn_bac_ninh_cu_report.json",
+        "data/research/identity-routing-v1-2026-11-22/protected_inputs.json",
+        "data/research/source-lock-v2-2026-12-10/README.md",
+        "data/research/source-lock-v2-2026-12-10/SHA256SUMS.external",
+        "data/research/source-lock-v2-2026-12-10/build_source_lock_v2.py",
+        "data/research/source-lock-v2-2026-12-10/eol_normalization.csv",
+        "data/research/source-lock-v2-2026-12-10/external_artifacts.json",
+        "data/research/source-lock-v2-2026-12-10/restore_snapshots.py",
+        "data/research/source-lock-v2-2026-12-10/source_lock_v2.json",
+        "data/research/source-lock-v2-2026-12-10/supersedes.csv",
+        "data/research/source-lock-v2-2026-12-10/test_source_lock.py",
+        "data/road_routing/research_routes.py",
+        "data/road_routing/road_access.py",
+        "data/source_lock.py"
+      ],
+      "app_drift": [
+        "apps/backend/.env.example",
+        "apps/backend/prisma/migrations/20261210000000_eir_review_confirmation_audit/migration.sql",
+        "apps/backend/prisma/schema.prisma",
+        "apps/backend/src/app.module.ts",
+        "apps/backend/src/config/environment.spec.ts",
+        "apps/backend/src/config/environment.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.errors.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.service.spec.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.service.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.integration.spec.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.module.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.repository.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.service.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.types.ts",
+        "apps/backend/src/eir-persistence/eir-review-snapshot.ts",
+        "apps/backend/src/eir-persistence/eir-review-validation.service.spec.ts",
+        "apps/backend/src/eir-persistence/eir-review-validation.service.ts",
+        "apps/backend/src/eir-upload/eir-upload.module.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.admission.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.admission.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.controller.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.controller.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.module.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.service.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.service.ts",
+        "apps/backend/src/main.ts"
+      ],
+      "data_drift": [
+        "data/collection/kcn_bac_ninh_cu_evidence/16884c4ca76aa7ef.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/726c3e06f20d14d9.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/8ee1e79e5cf9a6fa.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/988bdc78a1e2014f.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/a9d5ee649917a313.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/b3000bd28f53bebe.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/c23f6a0a80e9d2f0.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/ce2af6c2e9c0428a.html",
+        "data/collection/kcn_bac_ninh_cu_evidence/ef9d464e6e86a49f.html",
+        "data/collection/kcn_bac_ninh_cu_osm_queue.csv",
+        "data/collection/kcn_bac_ninh_cu_raw.csv",
+        "data/collection/kcn_bac_ninh_cu_report.json",
+        "data/research/identity-routing-v1-2026-11-22/protected_inputs.json",
+        "data/research/source-lock-v2-2026-12-10/README.md",
+        "data/research/source-lock-v2-2026-12-10/SHA256SUMS.external",
+        "data/research/source-lock-v2-2026-12-10/build_source_lock_v2.py",
+        "data/research/source-lock-v2-2026-12-10/eol_normalization.csv",
+        "data/research/source-lock-v2-2026-12-10/external_artifacts.json",
+        "data/research/source-lock-v2-2026-12-10/restore_snapshots.py",
+        "data/research/source-lock-v2-2026-12-10/source_lock_v2.json",
+        "data/research/source-lock-v2-2026-12-10/supersedes.csv",
+        "data/research/source-lock-v2-2026-12-10/test_source_lock.py",
+        "data/road_routing/research_routes.py",
+        "data/road_routing/road_access.py",
+        "data/source_lock.py"
+      ]
+    },
+    "DATA-18P": {
+      "head": "eeab7c339e0651dda556540d9859f74413965ed7",
+      "native_node_suite_present": true,
+      "execution": "original assertions; review metadata from integration package; checkout ROOT varied",
+      "checks": {
+        "test_10_routes_and_protected_files": {
+          "status": "PASS"
+        },
+        "test_16_integration_plan_only": {
+          "status": "PASS"
+        },
+        "docs_clean": {
+          "status": "PASS"
+        }
+      },
+      "protected_drift": [],
+      "app_drift": [],
+      "data_drift": []
+    },
+    "integration_before": {
+      "head": "5d2ec3eabfbf491969e6c8ec2a1e47c3dfc6b841",
+      "native_node_suite_present": true,
+      "execution": "original assertions; review metadata from integration package; checkout ROOT varied",
+      "checks": {
+        "test_10_routes_and_protected_files": {
+          "status": "FAIL",
+          "error": ""
+        },
+        "test_16_integration_plan_only": {
+          "status": "FAIL",
+          "error": ""
+        },
+        "docs_clean": {
+          "status": "FAIL",
+          "error": "'?? docs/data/' != ''\n- ?? docs/data/\n : protected paths changed"
+        }
+      },
+      "protected_drift": [
+        "apps/backend/.env.example",
+        "apps/backend/prisma/migrations/20261210000000_eir_review_confirmation_audit/migration.sql",
+        "apps/backend/prisma/schema.prisma",
+        "apps/backend/src/app.module.ts",
+        "apps/backend/src/config/environment.spec.ts",
+        "apps/backend/src/config/environment.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.errors.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.service.spec.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.service.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.integration.spec.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.module.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.repository.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.service.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.types.ts",
+        "apps/backend/src/eir-persistence/eir-review-snapshot.ts",
+        "apps/backend/src/eir-persistence/eir-review-validation.service.spec.ts",
+        "apps/backend/src/eir-persistence/eir-review-validation.service.ts",
+        "apps/backend/src/eir-upload/eir-upload.module.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.admission.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.admission.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.controller.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.controller.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.module.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.service.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.service.ts",
+        "apps/backend/src/main.ts"
+      ],
+      "app_drift": [
+        "apps/backend/.env.example",
+        "apps/backend/prisma/migrations/20261210000000_eir_review_confirmation_audit/migration.sql",
+        "apps/backend/prisma/schema.prisma",
+        "apps/backend/src/app.module.ts",
+        "apps/backend/src/config/environment.spec.ts",
+        "apps/backend/src/config/environment.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.errors.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.service.spec.ts",
+        "apps/backend/src/eir-persistence/eir-lifecycle.service.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.integration.spec.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.module.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.repository.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.service.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.types.ts",
+        "apps/backend/src/eir-persistence/eir-review-snapshot.ts",
+        "apps/backend/src/eir-persistence/eir-review-validation.service.spec.ts",
+        "apps/backend/src/eir-persistence/eir-review-validation.service.ts",
+        "apps/backend/src/eir-upload/eir-upload.module.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.admission.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.admission.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.controller.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.controller.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.module.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.service.spec.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.service.ts",
+        "apps/backend/src/main.ts"
+      ],
+      "data_drift": []
+    }
+  },
+  "app_difference_main_to_integration": [],
+  "uncommitted_inventory": [
+    {
+      "path": "data/integration_audit.py",
+      "sha256": "9ba3343e1e1949de271f1b40e49b5045cd98847af29116fef67167b0ea2f31d6"
+    },
+    {
+      "path": "data/integration_optimizer_probe.py",
+      "sha256": "ad7d0b8b2d1cc731a899026034ea015c1770d5de8f667bab00cda220dc5a5f6a"
+    },
+    {
+      "path": "data/integration_regression_comparison.py",
+      "sha256": "91cede8a066155cce8099a323cb7e0c902b14561bcb98f643c555a5d85e6c68c"
+    },
+    {
+      "path": "data/tests/test_tv2_integration.py",
+      "sha256": "9bd3f16d5662fb97c508b8ebbdd862a32466db528f8f595c782ff447545a6d0c"
+    },
+    {
+      "path": "data/tests/test_tv2_integration_contracts.py",
+      "sha256": "c6bbc7c05cbf88b19b4a810c8437dff903f8add890fcbc056896c64213e0b41d"
+    },
+    {
+      "path": "data/tests/test_tv2_protected_integration.py",
+      "sha256": "e5d03e240706d19602b0ed8aa64519063f26356442035f00c5a1e876c0bfa0ed"
+    },
+    {
+      "path": "docs/data/TV2_DATA_INTEGRATION_AUDIT.json",
+      "sha256": "95c1ba7d05bc31d20e1b6e0c98e2b3a8ec00366ef991282093377d2951990cd7"
+    },
+    {
+      "path": "docs/data/TV2_DATA_INTEGRATION_BASELINE_COMPARISON.json",
+      "sha256": "34dfee7b4fd7a719f134250ef2ae159e95394727e8b62ff9b9f549db28f30f3d"
+    },
+    {
+      "path": "docs/data/TV2_DATA_INTEGRATION_HANDOFF.md",
+      "sha256": "f2ad748f31eef767bc7a8563c3a6b7eba847f83dd9709897cea73e0ac09dd275"
+    },
+    {
+      "path": "docs/data/TV2_DATA_INTEGRATION_TEST_RESULTS.json",
+      "sha256": "c81262a4ce06ff379035640d5c57ce05c1802ab2765d5cbf6236cd945e6110ab"
+    },
+    {
+      "path": "docs/data/TV2_DATA_INTEGRATION_TEST_REVISION.json",
+      "sha256": "9bac3e68371847a016fbd5a8adbf44dd75e5ae007b0f8558484eb27e7a8eb682"
+    },
+    {
+      "path": "docs/data/tv2-base-tv1-v2-regression.json",
+      "sha256": "e8d6feb41c9b7fe05ce0792c10482e2d0b2faac45999965987ec7033739d6190"
+    },
+    {
+      "path": "docs/data/tv2-base-v1-regression.json",
+      "sha256": "e538332d920f00612b23ada83bd53cf9a8015888a5e2fd24ae94b59a3edbce56"
+    },
+    {
+      "path": "docs/data/tv2-integration-compatibility.csv",
+      "sha256": "5c011517b392ce2b1683de3cdc4e7cdba35babee262392789c51ff948df9fa28"
+    }
+  ]
+}

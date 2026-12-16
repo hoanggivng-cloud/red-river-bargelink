@@ -1,6 +1,6 @@
 {
   "container_number": "PDGU8414444",
-  "data_label": "synthetic",
+  "data_status": "SYNTHETIC",
   "defect": "missing_time",
   "event_time_local": null,
   "event_time_utc": null,

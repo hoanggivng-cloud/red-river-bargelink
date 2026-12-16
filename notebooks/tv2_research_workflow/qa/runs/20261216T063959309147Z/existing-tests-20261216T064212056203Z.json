@@ -1,0 +1,99 @@
+[
+  {
+    "suite": "data/tests/test_schedule_time.py",
+    "selected": [
+      "tv2_existing_suite_0.ScheduleTimeTests.test_cutoff_checks_acceptance_completion",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_deadline_checks_unload_not_only_arrival",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_early_arrival_waits_until_window",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_equality_inclusive_and_reserve_separate",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_hand_calculated_multimodal_and_calendar_wait",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_hand_calculated_road_durations",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_latest_ready_bounds_and_downstream_deadline",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_loading_constraint_separate_from_acceptance_cutoff",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_missed_selected_barge_no_next_departure_fabrication",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_missing_actual_not_zero_or_frequency_fallback",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_no_advertised_transit_addition_or_distance_dependence",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_reception_close_not_ignored",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_source_quotes_and_evidence_alignment",
+      "tv2_existing_suite_0.ScheduleTimeTests.test_timezone_and_invalid_durations"
+    ],
+    "not_run": [
+      "test_full_reproduction_and_coverage"
+    ],
+    "not_run_reason": "Explicit full-producer reproduction not selected; no fresh network/graph/exporter run. Do not count excluded tests as PASS.",
+    "tests_run": 14,
+    "failures": 0,
+    "errors": 0,
+    "success": true,
+    "fixture_adapter": null
+  },
+  {
+    "suite": "data/tests/test_capacity.py",
+    "selected": [
+      "tv2_existing_suite_1.CapacityTests.test_actual_missing_not_filled_from_nominal",
+      "tv2_existing_suite_1.CapacityTests.test_allocation_reconciliation_and_unknown_trip",
+      "tv2_existing_suite_1.CapacityTests.test_container_factors",
+      "tv2_existing_suite_1.CapacityTests.test_equal_teu_and_mass_boundaries",
+      "tv2_existing_suite_1.CapacityTests.test_invalid_inputs_rejected",
+      "tv2_existing_suite_1.CapacityTests.test_known_mass_lower_bound_can_prove_overload",
+      "tv2_existing_suite_1.CapacityTests.test_mass_over_despite_teu_fit",
+      "tv2_existing_suite_1.CapacityTests.test_missing_mass_is_not_zero",
+      "tv2_existing_suite_1.CapacityTests.test_mixed_lots_hand_calculation",
+      "tv2_existing_suite_1.CapacityTests.test_optional_container_and_layout_limits",
+      "tv2_existing_suite_1.CapacityTests.test_per_trip_cannot_borrow_other_boat_space",
+      "tv2_existing_suite_1.CapacityTests.test_source_quotes_numeric_and_temporal_scope",
+      "tv2_existing_suite_1.CapacityTests.test_split_across_distinct_trips_can_fit",
+      "tv2_existing_suite_1.CapacityTests.test_teu_over_without_mass_over",
+      "tv2_existing_suite_1.CapacityTests.test_three_levels_not_interchangeable",
+      "tv2_existing_suite_1.CapacityTests.test_time_and_capacity_results_separate"
+    ],
+    "not_run": [
+      "test_reproduce_outputs_and_old_inputs"
+    ],
+    "not_run_reason": "Explicit full-producer reproduction not selected; no fresh network/graph/exporter run. Do not count excluded tests as PASS.",
+    "tests_run": 16,
+    "failures": 0,
+    "errors": 0,
+    "success": true,
+    "fixture_adapter": null
+  },
+  {
+    "suite": "data/research/research-dataset-v1-2026-11-24/tests/test_research_dataset.py",
+    "selected": [
+      "tv2_existing_suite_2.DatasetTests.test_all_eight_existing_fixtures_validate_not_operational",
+      "tv2_existing_suite_2.DatasetTests.test_ambiguous_source_and_scenario_mismatch_block",
+      "tv2_existing_suite_2.DatasetTests.test_default_template_blocks_without_creating_orders",
+      "tv2_existing_suite_2.DatasetTests.test_invalid_numbers_rejected",
+      "tv2_existing_suite_2.DatasetTests.test_missing_road_time_never_zero",
+      "tv2_existing_suite_2.DatasetTests.test_missing_weight_and_budget_block",
+      "tv2_existing_suite_2.DatasetTests.test_no_pooling_between_trips",
+      "tv2_existing_suite_2.DatasetTests.test_road_deadline_boundary_and_late",
+      "tv2_existing_suite_2.DatasetTests.test_source_binding_exact_integer_and_lineage",
+      "tv2_existing_suite_2.DatasetTests.test_weight_aggregates_multiple_eligible_lots_per_trip"
+    ],
+    "not_run": [
+      "test_reproducible_blocked_artifacts",
+      "test_sources_use_frozen_package_and_keep_32_missing"
+    ],
+    "not_run_reason": "Explicit full-producer reproduction not selected; no fresh network/graph/exporter run. Do not count excluded tests as PASS.",
+    "tests_run": 10,
+    "failures": 0,
+    "errors": 0,
+    "success": true,
+    "fixture_adapter": {
+      "scope": "TEST_ONLY_FIXTURE_LOOKUP",
+      "active_root": "services/optimizer",
+      "exact_hashes": {
+        "all-multimodal.json": "acb1e554201dac930c27bf3c95bf86817ee17142f96e88703b9a4bd00504e2a4",
+        "all-road.json": "94c0a316c0dbe5bc555f61d4a6ac095455b089878434b1c7b085e0ec0bd8a1f0",
+        "capacity.json": "618ce223f87d4a7361588a8648d88760d4502a9201d6515b6427a3374a71e66c",
+        "infeasible.json": "02685f5f8ce6fbeb25a1abc0e30b59178c4ed4fb3dc75502601f88cd227deaea",
+        "late-cutoff.json": "59c5b5dbc5e68cd6b3c451c48e4f08640ca3525953638b8f4b4f3f44fc12a6ef",
+        "mixed.json": "1a027792cf7f3290ac2f49a8bf488dbbbdae19f5390ce308d2f906fd9479ce84",
+        "r7-cap.json": "f1f6bb4a97b6687187a5d4fa283a34a7dde6fddeaab6f63a8cf06b63172d2d42",
+        "risk-excluded.json": "a6063ea7f15e9dacdd6b190c97a9172748e8687fe31f2c7a3a92eec2257df5ae"
+      },
+      "validation_or_source_guard_patch": false
+    }
+  }
+]

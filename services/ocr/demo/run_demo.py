@@ -36,6 +36,7 @@ def show(title: str, response: Any) -> Any:
         f"tx={f.transaction_type.value if f.transaction_type else None} "
         f"time_utc={f.event_time_utc} vehicle={f.vehicle_mode.value}"
     )
+    print(f"   review={rec.review_reasons}")
     print(
         f"   status={rec.status.value} can_confirm={rec.can_confirm} "
         f"needs_review={rec.needs_review_fields}"
@@ -56,21 +57,25 @@ def run_case(name: str) -> Any:
     return process(data, f"demo-{name}", now=NOW)
 
 
+def blocked(rec: Any) -> bool:
+    return any(e.blocking for e in rec.validation_errors)
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     rec = show("1. Clean ICD receipt (PDF with text)", run_case("icd_valid_barge.pdf"))
-    assert rec.can_confirm and not rec.validation_errors
+    assert not blocked(rec) and not rec.can_confirm  # a person must confirm
 
     rec = show(
         "2. Clean port receipt, truck (PDF with text)", run_case("port_valid_truck.pdf")
     )
-    assert rec.can_confirm and rec.extracted_fields.vehicle_mode.value == "truck"
+    assert not blocked(rec) and rec.extracted_fields.vehicle_mode.value == "truck"
 
     rec = show("3. Wrong check digit -> blocked", run_case("icd_bad_check_digit.pdf"))
-    assert not rec.can_confirm and rec.suggestions == []
+    assert blocked(rec) and rec.suggestions == []
 
     rec = show("4. Missing date/time -> blocked", run_case("icd_missing_time.pdf"))
-    assert not rec.can_confirm
+    assert blocked(rec)
 
     # 5. A look-alike letter (O instead of 0), injected on purpose into a synthetic
     #    receipt: the service blocks it and only SUGGESTS the fix.
@@ -88,7 +93,7 @@ def main() -> int:
         process(pdf, "demo-typo", now=NOW),
     )
     if typo != good:
-        assert not rec.can_confirm
+        assert blocked(rec)
         assert [s.value for s in rec.suggestions] in ([good], [])
 
     # 6-7. Photo cases need the OCR engine.

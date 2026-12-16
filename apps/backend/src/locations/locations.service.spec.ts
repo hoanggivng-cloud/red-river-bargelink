@@ -25,6 +25,7 @@ const record: LocationRecord = {
   sourceName: 'locations-unit-test',
   sourceUrl: null,
   sourceRetrievedAt: null,
+  tv2Provenance: null,
   createdAt: new Date('2026-11-21T00:00:00.000Z'),
   updatedAt: new Date('2026-11-21T00:00:00.000Z'),
 };
@@ -153,6 +154,7 @@ describe('LocationsService', () => {
   });
 
   it('allows null for nullable fields and binds coordinate changes', async () => {
+    prisma.$queryRaw.mockResolvedValueOnce([{ tv2: false, research: false }]);
     prisma.$queryRaw.mockResolvedValueOnce([record]);
     await service.update(record.id, {
       longitude: 107,
@@ -160,7 +162,7 @@ describe('LocationsService', () => {
       province: null,
     });
 
-    const update = prisma.$queryRaw.mock.calls[0]?.[0] as Prisma.Sql;
+    const update = prisma.$queryRaw.mock.calls[1]?.[0] as Prisma.Sql;
     expect(update.sql).toContain('ST_SetSRID(ST_MakePoint');
     expect(update.sql).toContain('"cap_nhat_luc" = CURRENT_TIMESTAMP');
     expect(update.values).toContain(107);
@@ -177,12 +179,14 @@ describe('LocationsService', () => {
 
   it('returns 404 when deleting a missing location', async () => {
     prisma.$queryRaw.mockResolvedValueOnce([]);
+    prisma.$queryRaw.mockResolvedValueOnce([]);
     await expect(service.remove(record.id)).rejects.toBeInstanceOf(
       NotFoundException,
     );
   });
 
   it('maps an FK violation on delete to HTTP 409', async () => {
+    prisma.$queryRaw.mockResolvedValueOnce([{ tv2: false, research: false }]);
     prisma.$queryRaw.mockRejectedValueOnce({
       code: 'P2010',
       meta: {
@@ -196,5 +200,19 @@ describe('LocationsService', () => {
     await expect(service.remove(record.id)).rejects.toBeInstanceOf(
       ConflictException,
     );
+  });
+
+  it('refuses to edit or delete TV2-provenance and research-bound locations (D10)', async () => {
+    prisma.$queryRaw.mockResolvedValueOnce([{ tv2: true, research: false }]);
+    await expect(
+      service.update(record.id, { name: 'renamed' }),
+    ).rejects.toMatchObject({
+      response: { code: 'LOCATION_TV2_PROVENANCE_IMMUTABLE' },
+    });
+    prisma.$queryRaw.mockResolvedValueOnce([{ tv2: false, research: true }]);
+    await expect(service.remove(record.id)).rejects.toMatchObject({
+      response: { code: 'LOCATION_RESEARCH_BOUND_IMMUTABLE' },
+    });
+    expect(prisma.$queryRaw).toHaveBeenCalledTimes(2);
   });
 });

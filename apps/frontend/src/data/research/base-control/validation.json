@@ -1,0 +1,475 @@
+{
+  "status": "PASS_RESEARCH_ONLY",
+  "schema": "f5-offline.1",
+  "schema_validation": "PASS",
+  "field_coverage": 53,
+  "data_contract": "PASS",
+  "cost_reconciliation": "PASS",
+  "cost_source_events": 176,
+  "numeric_values_unchanged": true,
+  "shipments": 16,
+  "containers": 25,
+  "teu": 38,
+  "trips": 2,
+  "capacity_teu_each": 48,
+  "source_missing_road_prices_preserved": 32,
+  "route_profiles": 32,
+  "road_checks": [
+    {
+      "shipment": "SYN_KCN001_20",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-26T05:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN001_40",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-25T00:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN002_20",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-25T05:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN002_40",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-25T00:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN003_20",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-23T11:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN003_40",
+      "planned_arrival_utc": "2026-11-24T00:00:00Z",
+      "deadline_utc": "2026-11-25T05:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN004_20",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-25T00:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN004_40",
+      "planned_arrival_utc": "2026-11-24T00:00:00Z",
+      "deadline_utc": "2026-11-25T05:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN005_20",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-25T05:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN005_40",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-26T05:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN006_20",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-25T05:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN006_40",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-26T05:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN007_20",
+      "planned_arrival_utc": "2026-11-24T00:00:00Z",
+      "deadline_utc": "2026-11-25T05:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN007_40",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-23T11:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN008_20",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-23T11:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    },
+    {
+      "shipment": "SYN_KCN008_40",
+      "planned_arrival_utc": "2026-11-23T08:00:00Z",
+      "deadline_utc": "2026-11-23T11:00:00Z",
+      "status": "PASS",
+      "reason": "ALL_RUN_WAIT_HANDLING_BUFFER_INCLUDED_ONCE"
+    }
+  ],
+  "gross_checks": [
+    {
+      "trip": "SYN_J1",
+      "all_eligible_lots_gross_kg": "308000",
+      "available_container_gross_kg": "1000000",
+      "status": "PASS",
+      "reason": "CONSERVATIVE_ALL_ELIGIBLE_LOTS_TEST"
+    },
+    {
+      "trip": "SYN_J2",
+      "all_eligible_lots_gross_kg": "308000",
+      "available_container_gross_kg": "1000000",
+      "status": "PASS",
+      "reason": "CONSERVATIVE_ALL_ELIGIBLE_LOTS_TEST"
+    }
+  ],
+  "icd_loading_checks": [
+    {
+      "shipment": "SYN_KCN001_20",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN001_20",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN001_40",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN001_40",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN002_20",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN002_20",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN002_40",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN002_40",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN003_20",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN003_20",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN003_40",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T20:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T22:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN003_40",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T20:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T22:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN004_20",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN004_20",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN004_40",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T20:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T22:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN004_40",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T20:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T22:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN005_20",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN005_20",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN005_40",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN005_40",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN006_20",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN006_20",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN006_40",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN006_40",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN007_20",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T20:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T22:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN007_20",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T20:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T22:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN007_40",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN007_40",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN008_20",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN008_20",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN008_40",
+      "trip": "SYN_J1",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    },
+    {
+      "shipment": "SYN_KCN008_40",
+      "trip": "SYN_J2",
+      "accept_complete_utc": "2026-11-23T04:30:00+00:00",
+      "icd_cutoff_utc": "2026-11-24T01:00:00Z",
+      "earliest_loading_complete_utc": "2026-11-23T06:30:00+00:00",
+      "departure_utc": "2026-11-24T03:00:00+00:00",
+      "status": "PASS",
+      "basis": "SCHEDULE_BASE_SYNTHETIC_WINDOWS_NOT_REAL_CUTOFF"
+    }
+  ],
+  "scenario_consistency": "PASS",
+  "recovered_zip_members_verified": 56,
+  "protected_files": 520,
+  "research_approved": true,
+  "logistics_ready": false,
+  "milp_executed": false
+}

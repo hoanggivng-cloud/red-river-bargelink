@@ -1,0 +1,137 @@
+% preamble.tex – cấu hình chung cho báo cáo (biên dịch bằng XeLaTeX + biber)
+% Được nạp bởi main.tex ngay sau \documentclass.
+
+% ===================== Cờ bản nháp =====================
+\newif\ifdraft
+\draftfalse % main.tex đặt \drafttrue khi cần
+
+% ===================== Cỡ chữ 13pt =====================
+% extreport không hỗ trợ 13pt; scrextend tính lại toàn bộ thang cỡ chữ từ 13pt.
+\usepackage{scrextend}
+\changefontsizes{13pt}
+
+% ===================== Font & ngôn ngữ =====================
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+% Muốn dùng Times New Roman (đã cài trên máy) thì thay dòng trên bằng:
+% \setmainfont{Times New Roman}
+
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\usepackage{csquotes}
+\DeclareQuoteAlias{english}{vietnamese} % csquotes không có kiểu tiếng Việt; dùng ngoặc “ ” như tiếng Anh
+
+% ===================== Trang & đoạn =====================
+\usepackage[a4paper,left=3cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing % giãn dòng 1,5
+\usepackage{indentfirst}
+\setlength{\parindent}{1cm}
+
+% ===================== Tiêu đề chương =====================
+\usepackage{titlesec}
+% Chương có số: "CHƯƠNG n" rồi tên chương viết hoa, căn giữa, in đậm.
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\large\centering}
+  {CHƯƠNG \thechapter}
+  {0.5em}
+  {\MakeUppercase}
+% Chương không số (Mục lục, Tóm tắt, Tài liệu tham khảo...): căn giữa, in đậm, viết hoa.
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont\bfseries\large\centering}
+  {}
+  {0pt}
+  {\MakeUppercase}
+% Dùng \titlespacing (không dấu *) để đoạn đầu tiên sau mọi tiêu đề vẫn thụt 1 cm như các đoạn khác.
+\titlespacing{\chapter}{0pt}{0pt}{1.5em}
+\titlespacing{\section}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}
+\titlespacing{\subsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\titlespacing{\subsubsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+% ===================== Toán, hình, bảng =====================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{enumitem} % nhãn danh sách tùy chỉnh (MT1., MT2. ở Chương 1)
+% Đồng bộ thụt đầu dòng 1 cm: nhãn danh sách bắt đầu đúng vị trí thụt của đoạn văn (\parindent).
+\setlist{labelindent=\parindent, leftmargin=*}
+\setlist[description]{labelindent=\parindent, leftmargin=*, style=sameline}
+\usepackage[table]{xcolor}
+\usepackage[labelsep=period]{caption}
+% Chữ thẳng toàn bộ: \emph không in nghiêng.
+\renewcommand{\emph}[1]{#1}
+\usepackage{siunitx}
+\sisetup{
+  output-decimal-marker = {,},
+  group-separator = {.},
+  group-minimum-digits = 4
+}
+
+% ===================== Tài liệu tham khảo =====================
+% Chuẩn IEEE (gói biblatex-ieee): trích dẫn [1], [2]–[4] theo thứ tự xuất hiện;
+% danh mục theo thứ tự trích dẫn, viết tắt kiểu IEEE (vol., no., pp., et al., Accessed, [Online]. Available).
+% Tác giả: tối đa 6 người, từ 7 người trở lên ghi người đầu + et al.
+% defernumbers=true: số được gán khi in danh mục.
+\usepackage[
+  backend=biber,
+  style=ieee,
+  sorting=none,
+  defernumbers=true,
+  maxbibnames=6,
+  minbibnames=1,
+  maxcitenames=2,
+  mincitenames=1
+]{biblatex}
+\addbibresource{references/refs.bib}
+% biblatex-ieee chưa có mẫu cho @standard (iso14083) -> dùng mẫu của @manual.
+\DeclareBibliographyAlias{standard}{manual}
+% Tên tiếng Anh dài không ngắt âm tiết được → cho phép giãn khoảng trắng để tránh tràn lề.
+\appto{\bibsetup}{\sloppy}
+\setlength{\emergencystretch}{3em}
+% Toàn báo cáo dùng chữ thẳng: tên sách, tạp chí, hội nghị in thẳng thay vì in nghiêng;
+% tên bài báo vẫn đặt trong ngoặc kép theo IEEE.
+\DeclareFieldFormat*{journaltitle}{#1}
+\DeclareFieldFormat*{booktitle}{#1}
+\DeclareFieldFormat*{maintitle}{#1}
+\DeclareFieldFormat{title}{#1}
+\DeclareFieldFormat[book,manual,report,thesis,online,software,misc,standard]{title}{#1}
+% Giữ nguyên chữ hoa/thường của tên tài liệu như trong refs.bib: IEEE đổi sang sentence case
+% sẽ làm sai tên riêng tiếng Việt (Bắc Ninh, Hải Phòng) và tên phần mềm (SCIP, OR-Tools).
+\DeclareFieldFormat{titlecase}{#1}
+\DeclareFieldFormat{sentencecase}{#1}
+% Danh mục dùng chuỗi chuẩn IEEE tiếng Anh (vol., no., pp., et al., Accessed, [Online]. Available);
+% lời văn trong chương vẫn dùng chuỗi tiếng Việt (vietnamese.lbx), ví dụ "và cộng sự".
+\setotherlanguage{english}
+\AtBeginBibliography{\selectlanguage{english}}
+
+% ===================== Macro dự án =====================
+% Ghi chú việc cần làm: chữ đỏ, chỉ hiện khi bật nháp.
+\newcommand{\todo}[1]{\ifdraft\textcolor{red}{[TODO: #1]}\fi}
+% Số liệu chưa xác minh nguồn: tô nền cam khi nháp, in bình thường khi tắt nháp.
+% Chữ màu cam (không dùng \colorbox vì hộp màu không ngắt dòng được, gây tràn lề).
+\newcommand{\chuaxacminh}[1]{\ifdraft\textcolor{orange!85!black}{#1}\else #1\fi}
+% Số liệu giả lập: in kèm chỉ số trên "(gl)".
+\newcommand{\gialap}[1]{#1\textsuperscript{(gl)}}
+% CO2e trong văn bản.
+\newcommand{\COe}{CO\textsubscript{2}e}
+
+% Ký hiệu mô hình (dùng được cả trong và ngoài môi trường toán).
+% Lưu ý: docs/model/milp-spec.md và BA dùng c^R (xe tải) và c^B_{lj} (sà lan theo lô–chuyến);
+% \cT giữ theo spec báo cáo, nhóm chốt một bộ ký hiệu rồi dùng thống nhất.
+% \Cmiss, \Tswitch, \qn: mô hình hiện tại KHÔNG dùng (BA §10.2), chỉ dùng khi trình bày lý thuyết/hướng mở rộng.
+\newcommand{\cR}[1][]{\ensuremath{c^{R}_{#1}}}
+\newcommand{\cT}[1][]{\ensuremath{c^{T}_{#1}}}
+\newcommand{\cB}[1][]{\ensuremath{c^{B}_{#1}}}
+\newcommand{\Cmiss}[1][]{\ensuremath{C^{\mathrm{miss}}_{#1}}}
+\newcommand{\Tswitch}{\ensuremath{T_{\mathrm{switch}}}}
+\newcommand{\qn}{\ensuremath{q_{95}}}
+
+% ===================== Liên kết (nạp sau cùng) =====================
+\usepackage[hidelinks]{hyperref}

@@ -35,8 +35,12 @@ def upload(client: httpx.Client, name: str, file_id: str) -> dict[str, Any]:
     return dict(r.json())
 
 
-def validate(client: httpx.Client, fields: dict[str, Any]) -> dict[str, Any]:
-    r = client.post("/v1/validate", json={"extracted_fields": fields})
+def validate(
+    client: httpx.Client, fields: dict[str, Any], checked_time: bool = True
+) -> dict[str, Any]:
+    """``checked_time``: the user has ticked "event time is correct"."""
+    body = {"extracted_fields": fields, "event_time_confirmed": checked_time}
+    r = client.post("/v1/validate", json=body)
     r.raise_for_status()
     return dict(r.json())
 
@@ -51,8 +55,8 @@ def travel_record(file_id: str, entry: dict[str, Any]) -> dict[str, Any]:
         "transaction_type": f["transaction_type"],
         "event_time_utc": f["event_time_utc"] or "2026-10-12T01:35:00Z",
         "vehicle_mode": f["vehicle_mode"],
-        "data_label": "synthetic",
-        "season": "dry",
+        "data_status": "SYNTHETIC",
+        "season": "DRY",
     }
 
 
@@ -77,7 +81,10 @@ def main() -> int:
                 "can_confirm": rec["can_confirm"],
             }
             print(f"1. {file_id}: pending, can_confirm={rec['can_confirm']}")
-        assert store["f-icd"]["can_confirm"] and store["f-port"]["can_confirm"]
+        # nothing is confirmable until a person has checked the event time
+        assert not any(e["can_confirm"] for e in store.values())
+        unchecked = validate(client, store["f-icd"]["fields"], checked_time=False)
+        assert unchecked["can_confirm"] is False
 
         # 2. the wrong check digit cannot be confirmed.
         assert store["f-bad"]["can_confirm"] is False
@@ -95,6 +102,7 @@ def main() -> int:
         # and a plausible later time (this is a demo of editing, not of OCR).
         edited = dict(store["f-port"]["fields"], container_number="CSQU3054383")
         edited["event_time_utc"] = "2026-10-12T19:35:00Z"
+        edited["node_id"] = "PORT001_GATE"
         assert validate(client, edited)["can_confirm"] is True
         store["f-port"]["fields"] = edited
         for file_id in ("f-icd", "f-port"):  # the user clicks "confirm"

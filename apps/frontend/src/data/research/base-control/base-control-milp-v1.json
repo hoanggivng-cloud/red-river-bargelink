@@ -1,0 +1,204 @@
+{
+  "contract_version": "f5-offline.1",
+  "scenario_id": "TV1_BASE_CONTROL_APPROVED_20261124",
+  "data_status": "synthetic",
+  "solver_version": "ortools 9.15.6755; SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+  "solve_status": "OPTIMAL",
+  "assignments": [
+    {
+      "shipment_id": "SYN_KCN001_20",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "4670800",
+      "co2e_kg": "60",
+      "miss_probability": "0.0200"
+    },
+    {
+      "shipment_id": "SYN_KCN001_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "6879200",
+      "co2e_kg": "180",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN002_20",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "9521600",
+      "co2e_kg": "120",
+      "miss_probability": "0.0800"
+    },
+    {
+      "shipment_id": "SYN_KCN002_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "13758400",
+      "co2e_kg": "360",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN003_20",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "5850000",
+      "co2e_kg": "120",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN003_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "13758400",
+      "co2e_kg": "360",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN004_20",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "11700000",
+      "co2e_kg": "240",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN004_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "6879200",
+      "co2e_kg": "180",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN005_20",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "4760800",
+      "co2e_kg": "60",
+      "miss_probability": "0.0800"
+    },
+    {
+      "shipment_id": "SYN_KCN005_40",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "14079200",
+      "co2e_kg": "180",
+      "miss_probability": "0.0200"
+    },
+    {
+      "shipment_id": "SYN_KCN006_20",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "4760800",
+      "co2e_kg": "60",
+      "miss_probability": "0.0800"
+    },
+    {
+      "shipment_id": "SYN_KCN006_40",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J2",
+      "assignment_cost_vnd": "14079200",
+      "co2e_kg": "180",
+      "miss_probability": "0.0200"
+    },
+    {
+      "shipment_id": "SYN_KCN007_20",
+      "option": "MULTIMODAL",
+      "trip_id": "SYN_J1",
+      "assignment_cost_vnd": "9521600",
+      "co2e_kg": "120",
+      "miss_probability": "0.0800"
+    },
+    {
+      "shipment_id": "SYN_KCN007_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "6879200",
+      "co2e_kg": "180",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN008_20",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "11700000",
+      "co2e_kg": "240",
+      "miss_probability": null
+    },
+    {
+      "shipment_id": "SYN_KCN008_40",
+      "option": "ROAD",
+      "trip_id": null,
+      "assignment_cost_vnd": "13758400",
+      "co2e_kg": "360",
+      "miss_probability": null
+    }
+  ],
+  "opened_trip_costs": [
+    {
+      "trip_id": "SYN_J1",
+      "cost_vnd": "0"
+    },
+    {
+      "trip_id": "SYN_J2",
+      "cost_vnd": "0"
+    }
+  ],
+  "metrics": {
+    "total_cost_vnd": "152556800",
+    "total_co2e_kg": "3000"
+  },
+  "diagnostics": [],
+  "execution": {
+    "elapsed_s": 0.029538834001868963,
+    "seed": 20261124,
+    "time_budget_s": 45,
+    "objective_scale": "10000/4000000",
+    "solver_status_code": 0,
+    "solver_invoked": true,
+    "objective_scaled": "381392",
+    "solver_best_bound_scaled": 381392.0,
+    "branch_and_bound_nodes": 1
+  },
+  "verification": {
+    "violations": [],
+    "trip_loads": {
+      "SYN_J1": {
+        "teu": 11,
+        "gross_kg": 178000,
+        "containers40": 2
+      },
+      "SYN_J2": {
+        "teu": 4,
+        "gross_kg": 52000,
+        "containers40": 2
+      }
+    },
+    "total_cost_vnd": "152556800",
+    "total_co2e_kg": "3000"
+  },
+  "evidence": {
+    "recorded_at_utc": "2026-12-04T08:17:00.997919+00:00",
+    "python_version": "3.11.16",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "approval_scope": "APPROVED_RESEARCH_ONLY",
+    "milp_executed": true,
+    "source_artifact_sha256": {
+      "manifest.json": "fc3e23a7981204816446db86a5fdba9edbfab9cc157a3c24616e2ccaa5a8f15a",
+      "decision.json": "7221544550dd844214fb1ac2116d47e487648a336eacbafc32c18b950be44721",
+      "f5_input.json": "0afcf30a84cb44aabe048ed3e40180d52b29c654d2640e6e280c0433c364a524",
+      "tv1_input.approved.json": "aee8c83aab74cfb390d21a6d74b924d664900a9a93ac9aace53768bddf3abf04",
+      "validation.json": "04cb860cc43e970ac663de1a8cb6edb13f45493724430e8cb9e9687d82ace98b",
+      "verification.json": "aef0be3c62f8bd296756f9b1fa43a65fc7e372abef5baef83612360723bed7b8",
+      "run_manifest.json": "c6f9ed8b28328825a7ff6101797caab590f017b4da6d0fae49ac1b87a85c5762",
+      "preparation.json": "9cfa228dfeef0901e67e8329a3a941a28066ce5427298b8f685f9f0d9927e1cf"
+    },
+    "implementation_sha256": {
+      "milp.py": "2338647c077b2940ee40bef1008affbd9ade4b81c895e5b99fff26f02d009c24",
+      "f5_input.py": "fd57789c5999fbf33ec5fbd5b01e9df29e25f4e5e159f3d6f05f782ef9f61979",
+      "validator.py": "857a6bd71ec2cad472cadb4b0c20b9354ced38c61b7a524cc39015d9b1977ca2",
+      "research_base.py": "8e2146c9bfc3423ae081137981e63eaf73b433402784afa5b4d2917e01c500bd",
+      "f5-input.schema.json": "97fc13f1db2941c5e4d7d223d3cbfdd5de96d7d629a4d49a3a0532fe5a663b62"
+    }
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "contract_version": "f5-offline.1",
+  "scenario_id": "MC_SYNTHETIC_V1",
+  "data_status": "synthetic",
+  "seed": 20261208,
+  "generation_method": "SYNTHETIC - hand-authored TV1-07 test fixture. Not measured, not derived from any TV2 dataset, not a barge/ICD/terminal schedule, not in the approved dataset catalog.",
+  "model": {
+    "status": "synthetic",
+    "reason": "SYNTHETIC - hand-authored TV1-07 test fixture. Not measured, not derived from any TV2 dataset, not a barge/ICD/terminal schedule, not in the approved dataset catalog.",
+    "industrial_parks": [
+      "PARK_A",
+      "PARK_B",
+      "PARK_C"
+    ],
+    "icd": "ICD_SYN",
+    "terminal": "PORT_SYN",
+    "beta_bps": 1000,
+    "max_chartered_trips": 1,
+    "emission_cap_kgco2e": 1000000,
+    "shipments": [
+      {
+        "id": "LOT_ONTIME",
+        "park": "PARK_A",
+        "terminal": "PORT_SYN",
+        "n20": 2,
+        "n40": 0,
+        "ready_at": "2026-03-01T00:00:00Z",
+        "cutoff_at": "2026-03-05T00:00:00Z",
+        "truck_vnd_per_container": 6000000,
+        "penalty_vnd_per_container": 5000000,
+        "truck_kgco2e": 200
+      },
+      {
+        "id": "LOT_RISKY",
+        "park": "PARK_A",
+        "terminal": "PORT_SYN",
+        "n20": 1,
+        "n40": 0,
+        "ready_at": "2026-03-01T00:00:00Z",
+        "cutoff_at": "2026-03-02T20:00:00Z",
+        "truck_vnd_per_container": 6000000,
+        "penalty_vnd_per_container": 5000000,
+        "truck_kgco2e": 100
+      },
+      {
+        "id": "LOT_MODERATE",
+        "park": "PARK_A",
+        "terminal": "PORT_SYN",
+        "n20": 0,
+        "n40": 1,
+        "ready_at": "2026-03-01T00:00:00Z",
+        "cutoff_at": "2026-03-03T01:24:00Z",
+        "truck_vnd_per_container": 6000000,
+        "penalty_vnd_per_container": 5000000,
+        "truck_kgco2e": 100
+      },
+      {
+        "id": "LOT_GATE",
+        "park": "PARK_B",
+        "terminal": "PORT_SYN",
+        "n20": 1,
+        "n40": 0,
+        "ready_at": "2026-03-01T12:00:00Z",
+        "cutoff_at": "2026-03-05T00:00:00Z",
+        "truck_vnd_per_container": 6000000,
+        "penalty_vnd_per_container": 5000000,
+        "truck_kgco2e": 100
+      },
+      {
+        "id": "LOT_LATE",
+        "park": "PARK_C",
+        "terminal": "PORT_SYN",
+        "n20": 1,
+        "n40": 0,
+        "ready_at": "2026-03-01T00:00:00Z",
+        "cutoff_at": "2026-03-05T00:00:00Z",
+        "truck_vnd_per_container": 6000000,
+        "penalty_vnd_per_container": 5000000,
+        "truck_kgco2e": 100
+      }
+    ],
+    "trips": [
+      {
+        "id": "TRIP_1",
+        "icd": "ICD_SYN",
+        "terminal": "PORT_SYN",
+        "departure_at": "2026-03-02T02:00:00Z",
+        "arrival_at": "2026-03-02T14:00:00Z",
+        "capacity_teu": 8,
+        "fixed_vnd": 1000000,
+        "chartered": false
+      },
+      {
+        "id": "TRIP_2",
+        "icd": "ICD_SYN",
+        "terminal": "PORT_SYN",
+        "departure_at": "2026-03-03T02:00:00Z",
+        "arrival_at": "2026-03-03T14:00:00Z",
+        "capacity_teu": 8,
+        "fixed_vnd": 1000000,
+        "chartered": false
+      }
+    ],
+    "pairs": [
+      {
+        "shipment": "LOT_ONTIME",
+        "trip": "TRIP_1",
+        "multimodal_vnd_per_container": 4000000,
+        "p_bps": 500,
+        "drayage_h": 26,
+        "terminal_buffer_h": 1,
+        "kgco2e": 120
+      },
+      {
+        "shipment": "LOT_ONTIME",
+        "trip": "TRIP_2",
+        "multimodal_vnd_per_container": 4100000,
+        "p_bps": 500,
+        "drayage_h": 50,
+        "terminal_buffer_h": 1,
+        "kgco2e": 120
+      },
+      {
+        "shipment": "LOT_RISKY",
+        "trip": "TRIP_1",
+        "multimodal_vnd_per_container": 4000000,
+        "p_bps": 500,
+        "drayage_h": 26,
+        "terminal_buffer_h": 1,
+        "kgco2e": 60
+      },
+      {
+        "shipment": "LOT_RISKY",
+        "trip": "TRIP_2",
+        "multimodal_vnd_per_container": 4100000,
+        "p_bps": 500,
+        "drayage_h": 50,
+        "terminal_buffer_h": 1,
+        "kgco2e": 60
+      },
+      {
+        "shipment": "LOT_MODERATE",
+        "trip": "TRIP_1",
+        "multimodal_vnd_per_container": 4000000,
+        "p_bps": 500,
+        "drayage_h": 26,
+        "terminal_buffer_h": 1,
+        "kgco2e": 60
+      },
+      {
+        "shipment": "LOT_MODERATE",
+        "trip": "TRIP_2",
+        "multimodal_vnd_per_container": 4100000,
+        "p_bps": 500,
+        "drayage_h": 50,
+        "terminal_buffer_h": 1,
+        "kgco2e": 60
+      },
+      {
+        "shipment": "LOT_GATE",
+        "trip": "TRIP_1",
+        "multimodal_vnd_per_container": 4000000,
+        "p_bps": 500,
+        "drayage_h": 14,
+        "terminal_buffer_h": 1,
+        "kgco2e": 60
+      },
+      {
+        "shipment": "LOT_GATE",
+        "trip": "TRIP_2",
+        "multimodal_vnd_per_container": 4100000,
+        "p_bps": 500,
+        "drayage_h": 38,
+        "terminal_buffer_h": 1,
+        "kgco2e": 60
+      },
+      {
+        "shipment": "LOT_LATE",
+        "trip": "TRIP_1",
+        "multimodal_vnd_per_container": 4000000,
+        "p_bps": 500,
+        "drayage_h": 26,
+        "terminal_buffer_h": 1,
+        "kgco2e": 60
+      },
+      {
+        "shipment": "LOT_LATE",
+        "trip": "TRIP_2",
+        "multimodal_vnd_per_container": 4100000,
+        "p_bps": 500,
+        "drayage_h": 50,
+        "terminal_buffer_h": 1,
+        "kgco2e": 60
+      }
+    ]
+  },
+  "road_costs": [
+    {
+      "shipment": "LOT_ONTIME",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TRUCK_ALL_IN",
+          "amount_vnd": 6000000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_RISKY",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TRUCK_ALL_IN",
+          "amount_vnd": 6000000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_MODERATE",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TRUCK_ALL_IN",
+          "amount_vnd": 6000000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_GATE",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TRUCK_ALL_IN",
+          "amount_vnd": 6000000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_LATE",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "TRUCK_ALL_IN",
+          "amount_vnd": 6000000
+        }
+      ]
+    }
+  ],
+  "multimodal_costs": [
+    {
+      "shipment": "LOT_ONTIME",
+      "trip": "TRIP_1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "MULTIMODAL_ALL_IN",
+          "amount_vnd": 4000000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_ONTIME",
+      "trip": "TRIP_2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "MULTIMODAL_ALL_IN",
+          "amount_vnd": 4100000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_RISKY",
+      "trip": "TRIP_1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "MULTIMODAL_ALL_IN",
+          "amount_vnd": 4000000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_RISKY",
+      "trip": "TRIP_2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "MULTIMODAL_ALL_IN",
+          "amount_vnd": 4100000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_MODERATE",
+      "trip": "TRIP_1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "MULTIMODAL_ALL_IN",
+          "amount_vnd": 4000000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_MODERATE",
+      "trip": "TRIP_2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "MULTIMODAL_ALL_IN",
+          "amount_vnd": 4100000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_GATE",
+      "trip": "TRIP_1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "MULTIMODAL_ALL_IN",
+          "amount_vnd": 4000000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_GATE",
+      "trip": "TRIP_2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "MULTIMODAL_ALL_IN",
+          "amount_vnd": 4100000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_LATE",
+      "trip": "TRIP_1",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "MULTIMODAL_ALL_IN",
+          "amount_vnd": 4000000
+        }
+      ]
+    },
+    {
+      "shipment": "LOT_LATE",
+      "trip": "TRIP_2",
+      "basis": "VND/container",
+      "components": [
+        {
+          "code": "MULTIMODAL_ALL_IN",
+          "amount_vnd": 4100000
+        }
+      ]
+    }
+  ],
+  "trip_costs": [
+    {
+      "trip": "TRIP_1",
+      "basis": "VND/trip",
+      "components": [
+        {
+          "code": "BARGE_FIXED",
+          "amount_vnd": 1000000
+        }
+      ]
+    },
+    {
+      "trip": "TRIP_2",
+      "basis": "VND/trip",
+      "components": [
+        {
+          "code": "BARGE_FIXED",
+          "amount_vnd": 1000000
+        }
+      ]
+    }
+  ]
+}

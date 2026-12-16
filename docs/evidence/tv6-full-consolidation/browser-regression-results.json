@@ -1,0 +1,220 @@
+{
+ "_context": "Disposable PostgreSQL (synthetic accounts and EIR fixtures), FE feature/frontend-tv6-full-consolidation, BE identical to origin/main 1c03c0c. Generated 2026-12-15. Notes are truncated to 400 chars.",
+ "phase2_auth_eir": [
+  {
+   "case": "T1 login + logout (A, OCR_UPLOADER): HttpOnly cookie, no secret in storage, server session revoked",
+   "status": "PASS",
+   "note": "storage keys={\"l\":{},\"s\":{\"bargelink.ui_data_mode.v1\":\"api\"}}; after logout GET /auth/session=401; revoked rows=8"
+  },
+  {
+   "case": "T2 session restoration: reload + 2nd tab restore; logout in tab1 propagates to tab2",
+   "status": "PASS",
+   "note": "reload kept identity; tab2 restored from HttpOnly cookie; tab2 returned to login after tab1 logout (BroadcastChannel)"
+  },
+  {
+   "case": "T3a idle expiry (lastSeenAt -31 min in disposable DB) -> UI returns to login with message",
+   "status": "PASS",
+   "note": "api=401; message shown: yes"
+  },
+  {
+   "case": "T3b absolute expiry (absoluteExpiresAt in past) -> next action denied, UI returns to login",
+   "status": "PASS",
+   "note": "message shown: yes"
+  },
+  {
+   "case": "T3c server-side revoke (admin-style revokedAt) -> UI drops identity on next check",
+   "status": "PASS",
+   "note": "identity removed after revoke"
+  },
+  {
+   "case": "T4 role-specific UI: inventory enabled/disabled controls for 6 roles x 9 routes",
+   "status": "PASS",
+   "note": "upload file input enabled only for OCR_UPLOADER holders (A, C); matrix saved"
+  },
+  {
+   "case": "T5 A uploads synthetic text PDF -> NestJS -> OCR -> PostgreSQL pending; duplicate double-click sends 1 POST",
+   "status": "PASS",
+   "note": "POSTs=1; doc=fe95e6eb-e0be-4d7f-81ca-a65a5f425550; status=pending; label=synthetic; file=port_valid_truck.pdf; storage_key=NULL; attempts=1|pdfplumber"
+  },
+  {
+   "case": "T5b A re-uploads the same text PDF -> conflict handling, no duplicate row",
+   "status": "FAIL",
+   "note": "rows=20"
+  },
+  {
+   "case": "T5c A (uploader only) cannot review: controls disabled, direct confirm API 403",
+   "status": "PASS",
+   "note": "confirm button disabled, validate button disabled; direct POST confirm -> 403 AUTH_PERMISSION_DENIED; audits=0; snapshot keys=documentId,contentSha256,latestAttemptNumber,pageNumbers,reviewRevision,snapshotHash"
+  },
+  {
+   "case": "T6 B (EIR_REVIEWER) reviews A document: fields match fixture, validate, double-click confirm -> exactly 1 verified audit",
+   "status": "PASS",
+   "note": "upload input for B=disabled; OCR fields container=FHEU9066641 (truth FHEU9066641), txn=GATE_IN (truth GATE_IN), time=2026-10-12T08:35 (truth local 12/10/2026 08:35); confirm POSTs=1; audit=confirmed|86ec5748-b3d5-430e-9218-81cae742c999|86ec5748-b3d5-430e-9218-81cae742c999|verified|session|1|1|confirmed; doc=confirmed|045f408d-c9c8-4a2c-baca-d685ff04b188"
+  },
+  {
+   "case": "T6b B UI after confirm: status shown, decision controls no longer actionable, stale re-confirm 409",
+   "status": "PASS",
+   "note": "reject-after-confirm API=409 EIR_DOCUMENT_NOT_PENDING; audits=1; timeline shows verified: true"
+  },
+  {
+   "case": "T7 C (uploader+reviewer) uploads icd_valid_barge.pdf but cannot self-review (UI reason + API 403, no audit)",
+   "status": "FAIL",
+   "note": "btn=disabled api=400 {\"statusCode\":400,\"error\":\"Request Error\",\"message\":\"The EIR lifecycle command is invalid.\",\"path\":\"/api/v1/eirs/session/documents/0018ff88-cff2-4f86-be1b-5f907d6bb909/confirm\",\"timestamp\":\"2026-12-15T11:31:26.313Z\",\"code\":\"EIR_LIFECYCLE_INPUT_INVALID\"} audits=0"
+  },
+  {
+   "case": "T8 B rejects C document with reason -> REJECTED + 1 verified audit with reason",
+   "status": "PASS",
+   "note": "reject POSTs from UI=1; audit=rejected|t|verified|M6 synthetic reject probe|rejected"
+  },
+  {
+   "case": "T9 VIEWER at 390px: can read verified audit, upload/review disabled with explanation, no overflow",
+   "status": "FAIL",
+   "note": "[eir-V] click button \"Tải lại hồ sơ EIR\" -> disabled"
+  }
+ ],
+ "phase2c_corrected": [
+  {
+   "case": "T7 C (OCR_UPLOADER+EIR_REVIEWER) cannot self-review own upload: UI disabled with reason; API reject with valid snapshot -> 403; no audit",
+   "status": "PASS",
+   "note": "confirm disabled, reject disabled; UI reason=\"Đã lưu hồ sơ pending và uploader từ session PostgreSQL. | Bản gốc không được lưu để xem lại\n\nBản gốc không được lưu để tải lại trong luồng kiểm thử này. Hãy đối\"; eligibility={\"canReview\":false,\"reason\":\"Không được tự review hồ sơ đã tải lên.\"}; API=403 EIR_SELF_REVIEW_DENIED; audits=0"
+  },
+  {
+   "case": "T9a VIEWER (no eir:read): EIR workspace explains missing permission; session list API 403",
+   "status": "PASS",
+   "note": "message \"Cần phiên Backend có quyền đọc EIR\" + \"Chỉ OCR_UPLOADER có quyền tải lên\"=true; API 403 AUTH_PERMISSION_DENIED; overflow 390/390"
+  },
+  {
+   "case": "T9b ADMIN (eir:read, no upload/review) at 390px reads verified audit of A document",
+   "status": "PASS",
+   "note": "status confirmed shown=true; timeline mentions verified/session=true; upload disabled; confirm disabled; overflow 390/390"
+  }
+ ],
+ "phase6_planner": [
+  {
+   "case": "1440px login as m6.planner",
+   "status": "PASS",
+   "note": "ok"
+  },
+  {
+   "case": "1440px dashboard: totals from Backend (671 lô / 1.666 container / 2.694 TEU, 0 plans)",
+   "status": "PASS",
+   "note": "overflow 1425/1425; plans text: false"
+  },
+  {
+   "case": "1440px F2 shipments: list, pagination, search",
+   "status": "PASS",
+   "note": "page1 20 rows, page2 differs; search HYB_HIGH_WET_R2 -> 20 rows all matching; 671 shown; \"Thêm lô hàng\" disabled; overflow 1425/1425"
+  },
+  {
+   "case": "1440px F5 scenario switching: 30 scenarios (19 ADMITTED / 11 REJECTED), shipments follow scenario, create stays locked",
+   "status": "PASS",
+   "note": "HYB_MEDIUM_WET_R3: option 26 lô, rows 26, ADMITTED, readOnlyNotice=true, create=disabled | HYB_MEDIUM_DRY_R4: option 21 lô, rows 21, REJECTED, readOnlyNotice=true, create=disabled | HYB_HIGH_DRY_R1: option 30 lô, rows 30, REJECTED, readOnlyNotice=true, create=disabled; overflow 1425/1425"
+  },
+  {
+   "case": "1440px Hybrid research tab + Results (F6) + map markers + popup",
+   "status": "PASS",
+   "note": "hybrid tab loaded=true; leaflet markers=22, tiles=12; popup=\"\"; overflow 1425/1425"
+  },
+  {
+   "case": "1440px Hybrid scenario results navigation (offline evidence) F6 -> F7 -> F12",
+   "status": "PASS",
+   "note": "results len 7865; comparison canvases=2; what-if \"chưa chạy được\" notice=true; status mentions db/ocr=true; overflow cmp 1425/1425 wi 1425/1425"
+  },
+  {
+   "case": "1440px logout",
+   "status": "PASS",
+   "note": "login screen shown"
+  },
+  {
+   "case": "390px login as m6.planner",
+   "status": "PASS",
+   "note": "ok"
+  },
+  {
+   "case": "390px dashboard: totals from Backend (671 lô / 1.666 container / 2.694 TEU, 0 plans)",
+   "status": "PASS",
+   "note": "overflow 390/390; plans text: false"
+  },
+  {
+   "case": "390px F2 shipments: list, pagination, search",
+   "status": "PASS",
+   "note": "page1 20 rows, page2 differs; search HYB_HIGH_WET_R2 -> 20 rows all matching; 671 shown; \"Thêm lô hàng\" disabled; overflow 390/390"
+  },
+  {
+   "case": "390px F5 scenario switching: 30 scenarios (19 ADMITTED / 11 REJECTED), shipments follow scenario, create stays locked",
+   "status": "PASS",
+   "note": "HYB_MEDIUM_WET_R3: option 26 lô, rows 26, ADMITTED, readOnlyNotice=true, create=disabled | HYB_MEDIUM_DRY_R4: option 21 lô, rows 21, REJECTED, readOnlyNotice=true, create=disabled | HYB_HIGH_DRY_R1: option 30 lô, rows 30, REJECTED, readOnlyNotice=true, create=disabled; overflow 390/390"
+  },
+  {
+   "case": "390px Hybrid research tab + Results (F6) + map markers + popup",
+   "status": "PASS",
+   "note": "hybrid tab loaded=true; leaflet markers=21, tiles=4; popup=\"\"; overflow 390/390"
+  },
+  {
+   "case": "390px Hybrid scenario results navigation (offline evidence) F6 -> F7 -> F12",
+   "status": "PASS",
+   "note": "results len 7769; comparison canvases=2; what-if \"chưa chạy được\" notice=true; status mentions db/ocr=true; overflow cmp 390/390 wi 390/390"
+  },
+  {
+   "case": "390px logout",
+   "status": "PASS",
+   "note": "login screen shown"
+  },
+  {
+   "case": "no document overflow across routes",
+   "status": "PASS",
+   "note": "18 route/viewport checks"
+  },
+  {
+   "case": "no JS exceptions / unexpected console errors / failed requests",
+   "status": "PASS",
+   "note": "{\"ex\":[],\"ce\":[],\"fl\":[]}"
+  },
+  {
+   "case": "no business write requests from read-only browsing",
+   "status": "PASS",
+   "note": "[]"
+  },
+  {
+   "case": "frontend never calls Python directly",
+   "status": "PASS",
+   "note": "[]"
+  }
+ ],
+ "p2_planning": [
+  {
+   "case": "P2-1 PLANNER creates research plan HYB_MEDIUM_WET_R3 (cheapest) via real double-click: 1 plan persisted, idempotent",
+   "status": "PASS",
+   "note": "solved+saved in 341 ms; POSTs=1 statuses=201; plans 2->3; plan a6b7205e-1711-4ca0-b8bb-c6c269643339 succeeded|cheapest|287041000|8184.000; allocations=26"
+  },
+  {
+   "case": "P2-2 F6 results / F7 comparison / dashboard read the persisted plan",
+   "status": "PASS",
+   "note": "F6 shows plan: true (opts [\"api:a6b7205e-1711-4ca0-b8bb-c6c269643339 Kế hoạch a6b7…3339 · Hoàn tất tối ưu · Tối ưu chi phí\",\"6747af5d-a81b-4954-a564-ca35a3e43c9f HYB_MEDIUM_WET_R3_L004 · Xe tải\",\"59cbe912-ce8e-4503-a316-8250d43577b3 HYB_MEDIUM_WET_R3_L008 · Sà lan (HYB_MEDIUM_WET_R3_J1)\"]); F7 has plan: true, canvases=2; dashboard plans counter: 3"
+  },
+  {
+   "case": "P2-3 PLANNER on a REJECTED scenario: server refuses, no plan/allocation persisted",
+   "status": "PASS",
+   "note": "HYB_MEDIUM_DRY_R4: submit disabled; HTTP 201; UI \"\"; plans unchanged 3"
+  },
+  {
+   "case": "P2-4 VIEWER with gate ON: create disabled + read-only notice; forced POST 403; no plan",
+   "status": "PASS",
+   "note": "submit disabled; notice \"Chế độ chỉ đọc (synthetic)\"; API 403 AUTH_PERMISSION_DENIED"
+  }
+ ],
+ "text_pdf_1440": [
+  {
+   "case": "[base] text-PDF port_valid_truck.pdf: upload -> extraction -> validate -> confirm",
+   "status": "PASS",
+   "note": "HTTP 201 in 132 ms; pdfplumber|0.11.11; container=FHEU9066641 (truth FHEU9066641); txn=GATE_IN; size=22G1; audit=confirmed|t|verified|session"
+  }
+ ],
+ "text_pdf_390": [
+  {
+   "case": "[base] text-PDF port_valid_truck.pdf: upload -> extraction -> validate -> confirm",
+   "status": "PASS",
+   "note": "HTTP 201 in 132 ms; pdfplumber|0.11.11; container=FHEU9066641 (truth FHEU9066641); txn=GATE_IN; size=22G1; audit=confirmed|t|verified|session"
+  }
+ ]
+}

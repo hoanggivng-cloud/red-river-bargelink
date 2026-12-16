@@ -11,9 +11,11 @@ import argparse
 import ast
 import hashlib
 import heapq
+import importlib.util
 import json
 import math
 import re
+import sys
 from collections import Counter
 from decimal import Decimal
 from itertools import pairwise
@@ -505,12 +507,39 @@ def verify_old_path(graph, route, snaps):
     return proof
 
 
-def artifacts():
-    protected = read_json(OUT / "protected_inputs.json")
-    for name, expected in protected.items():
-        require(rr.digest(ROOT / name) == expected, "Protected file changed: " + name)
+class NotVerified(RuntimeError):
+    """A required external artefact (road.graphml) was not provided: the run is NOT_VERIFIED, never PASS."""
+
+
+def source_lock():
+    spec = importlib.util.spec_from_file_location("source_lock", ROOT / "data/source_lock.py")
+    lock = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lock)
+    return lock
+
+
+def verify_inputs(extra_roots=()):
+    """Source Lock v2 (TV2-DATA-18A): verify the historical snapshot and locate the locked original graph.
+
+    Every entry of protected_inputs.json is classified by data/source_lock.py; a FAIL raises SourceLockError.
+    The graph is read only from a copy whose hash equals the external lock (repo root first, then external roots).
+    """
+    lock = source_lock()
+    protected = lock.verify_historical_lock(OUT / "protected_inputs.json", ROOT, extra_roots, quiet=True)
+    graph_rel = rr.relative(rr.GRAPH)
+    expected = lock.load_json(ROOT / lock.LOCK_REL)["external_required"][graph_rel]["sha256"]
+    status, where = lock.check_external(graph_rel, expected, ROOT, extra_roots)
+    if status == "NOT_VERIFIED":
+        raise NotVerified(f"EXTERNAL_NOT_PROVIDED {graph_rel}: {where}; pass --external-root "
+                          f"or set {lock.EXTERNAL_ENV}")
+    require(status == "PASS", f"EXTERNAL_HASH_MISMATCH {graph_rel}: expected {expected}, found {where}")
+    return protected, lock.locate_external(graph_rel, ROOT, extra_roots)
+
+
+def artifacts(extra_roots=()):
+    protected, graph_path = verify_inputs(extra_roots)
     meta = read_json(rr.GRAPH_META)
-    graph_hash = rr.digest(rr.GRAPH)
+    graph_hash = rr.digest(graph_path)
     require(
         graph_hash
         == meta["graph_sha256"]
@@ -518,7 +547,7 @@ def artifacts():
         "Original graph hash mismatch; never substitute a new graph",
     )
     print("Loading exact original graph", flush=True)
-    graph, domains, inventory = rr.load_graph(rr.GRAPH)
+    graph, domains, inventory = rr.load_graph(graph_path)
     require(
         graph.number_of_nodes() == meta["graph_nodes"]
         and graph.number_of_edges() == meta["graph_edges"],
@@ -1022,14 +1051,67 @@ def artifacts():
     return files, validation
 
 
+def check_manifest(path, content):
+    """Compare the committed manifest (a build record anchored by tv2-pre-contract-audit) with a rebuild.
+
+    Every field must be equal, output_sha256 included, except input_sha256 values. A changed input hash is
+    accepted only when it is explained, and each explanation is reported:
+      CHECKOUT_EOL_ONLY       the recorded hash is the CRLF checkout of the bytes Git stores now;
+      SOURCE_LOCK_TRANSITION  a Source Lock v2 repo-managed file with a recorded transition (supersede);
+      BUILD_CODE_DRIFT        builder/test code outside the data lock (APPLICATION_SOURCE policy: reported).
+    Anything else (a data file changed without a lock record) fails.
+    """
+    require(path.is_file(), "Output differs: manifest.json (missing)")
+    recorded, rebuilt = read_json(path), json.loads(content)
+    require(
+        {k: v for k, v in recorded.items() if k != "input_sha256"}
+        == {k: v for k, v in rebuilt.items() if k != "input_sha256"}
+        and recorded["input_sha256"].keys() == rebuilt["input_sha256"].keys(),
+        "Output differs: manifest.json (fields other than input_sha256)",
+    )
+    lock_mod = source_lock()
+    lock = lock_mod.load_json(ROOT / lock_mod.LOCK_REL)
+    drift = {}
+    for rel, old in sorted(recorded["input_sha256"].items()):
+        new = rebuilt["input_sha256"][rel]
+        if old == new:
+            continue
+        body = (ROOT / rel).read_bytes()
+        if hashlib.sha256(body.replace(b"\n", b"\r\n")).hexdigest() == old and b"\r" not in body:
+            drift[rel] = "CHECKOUT_EOL_ONLY"
+        elif lock_mod.classify(lock, rel) == "REPO_MANAGED":
+            require(
+                lock_mod.transition_documented(lock, rel, old, new) and lock["repo_managed"][rel] == new,
+                f"Input changed without a Source Lock v2 record: {rel}",
+            )
+            drift[rel] = "SOURCE_LOCK_TRANSITION"
+        elif rel.endswith(".py") and lock_mod.classify(lock, rel) == "UNCLASSIFIED":
+            drift[rel] = "BUILD_CODE_DRIFT"
+        else:
+            raise ValueError(f"Input changed without explanation: {rel}")
+    return drift
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument(
+        "--external-root",
+        action="append",
+        default=[],
+        help="directory holding data/road_routing/evidence/road.graphml outside Git (repeatable)",
+    )
     args = parser.parse_args()
-    files, validation = artifacts()
+    try:
+        files, validation = artifacts(args.external_root)
+    except NotVerified as exc:
+        print("ROAD ACCESS NOT_VERIFIED: " + str(exc), file=sys.stderr, flush=True)
+        sys.exit(2)
     for name, content in files.items():
         path = OUT / name
-        if args.check:
+        if args.check and name == "manifest.json":
+            validation["manifest_input_drift"] = check_manifest(path, content)
+        elif args.check:
             require(
                 path.is_file() and path.read_bytes() == content,
                 "Output differs: " + name,
