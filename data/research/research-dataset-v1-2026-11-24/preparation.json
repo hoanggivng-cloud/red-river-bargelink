@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "blockers": [
+    "TV1_PROVISION_AND_RESEARCH_APPROVAL_REQUIRED",
+    "SHIPMENTS_DEADLINES_COST_RISK_CO2_POLICY_FIXTURE_REQUIRED"
+  ],
+  "f5_payload": null
+}

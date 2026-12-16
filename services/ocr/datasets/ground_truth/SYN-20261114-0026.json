@@ -1,0 +1,23 @@
+{
+  "container_number": "YUOU6927669",
+  "data_status": "SYNTHETIC",
+  "defect": "none",
+  "event_time_local": "23/09/2026 09:52",
+  "event_time_utc": "2026-09-23T02:52:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "ICD001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0013",
+  "placeholder_travel_hours": 22.9,
+  "receipt_no": "SYN-000026",
+  "sample_id": "SYN-20261114-0026",
+  "size_type_code": "22G1",
+  "source_kind": "pdf_scan",
+  "teu": 1,
+  "transaction_type": "GATE_OUT",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-0468"
+}

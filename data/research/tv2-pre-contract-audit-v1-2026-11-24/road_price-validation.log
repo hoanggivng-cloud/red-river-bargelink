@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "E:\DATTSM\data\road_price.py", line 700, in <module>
+    main()
+    ~~~~^^
+  File "E:\DATTSM\data\road_price.py", line 684, in main
+    result = artifacts()
+  File "E:\DATTSM\data\road_price.py", line 557, in artifacts
+    protection_count = verify_protected()
+  File "E:\DATTSM\data\road_price.py", line 139, in verify_protected
+    require(digest(ROOT / path) == expected, "Protected input changed: " + path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\DATTSM\data\road_price.py", line 25, in require
+    raise ValueError(message)
+ValueError: Protected input changed: data/research/handling-price-v1-2026-11-22/acquisition.json

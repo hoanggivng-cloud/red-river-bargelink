@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "E:\DATTSM\data\schedule_time.py", line 796, in <module>
+    main()
+    ~~~~^^
+  File "E:\DATTSM\data\schedule_time.py", line 777, in main
+    files, validation = generate()
+                        ~~~~~~~~^^
+  File "E:\DATTSM\data\schedule_time.py", line 354, in generate
+    require(
+    ~~~~~~~^
+        sha(ROOT / filename) == expected, "Protected input modified: " + filename
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\DATTSM\data\schedule_time.py", line 52, in require
+    raise ValueError(message)
+ValueError: Protected input modified: data/research/barge-price-v1-2026-11-23/acquisition.json

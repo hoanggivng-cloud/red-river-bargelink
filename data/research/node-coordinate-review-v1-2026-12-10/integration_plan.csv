@@ -1,0 +1,18 @@
+path,action,note
+data/collection/manual_coordinates.csv,UPDATE_AFTER_APPROVAL,"KCN001-003, KCN005, KCN006 2026-11-22 points (input of build_nodes.py); KCN004/007/008 unchanged"
+data/collection/manual_logistics_nodes.csv,UPDATE_AFTER_APPROVAL,"ICD001_GATE, PORT001_GATE 2026-11-22 points and PORT001_BERTH HICT 1A candidate with source (input of build_nodes.py)"
+data/geospatial/build_nodes.py,REVIEW,type map ICD_GATE/BARGE_TERMINAL/PORT_GATE/PORT_BERTH vs node types ICD/BERTH/TERMINAL
+data/processed/nodes_candidates.csv,REGENERATE_BY_SCRIPT,never edit by hand
+data/processed/nodes.csv,REGENERATE_BY_SCRIPT,header only today; VERIFIED allowlist stays empty
+data/processed/routes.csv,REGENERATE_BY_SCRIPT,16 road routes; endpoints move for all 16
+data/processed/waterway_research.csv,REGENERATE_BY_SCRIPT,endpoint PORT001_BERTH
+data/source_registry.csv,APPEND_AFTER_APPROVAL,rows from data/research/node-coordinate-review-v1-2026-12-10/source_registry.csv
+data/param_catalog.csv,APPEND_AFTER_APPROVAL,rows from data/research/node-coordinate-review-v1-2026-12-10/param_catalog.csv
+data/data_gaps.csv,CLOSE_AFTER_APPROVAL,GEO_GAP_PORT001_BERTH_latitude/longitude/source_url/accessed_at
+data/research/road-access-v1-2026-11-23/manifest.json,REGENERATE_WITH_TV1,byte-anchored by tv2-pre-contract-audit (31a7a677); data_contract.py checks it; run road_access.py only with --check until then
+data/research/road-access-v1-2026-11-23/alternative_routes.csv,REGENERATE_WITH_TV1,TV1 contract input (ROAD_ACCESS)
+data/research/identity-routing-v1-2026-11-22/nodes.csv,NO_CHANGE_OR_NEW_VERSION,keep as 22/11 record; PORT001_BERTH change goes into a new research version
+data/research/tv2-pre-contract-audit-v1-2026-11-24/manifest.json,UPDATE_WITH_TV1,anchor for the road-access manifest
+data/research/source-lock-v2-2026-12-10/source_lock_v2.json,REBUILD_NEW_VERSION,supersede rows for every regenerated protected input
+data/research/data-contract-v1-2026-11-24/manifest.json,UPDATE_WITH_TV1,TV1 contract inputs
+data/road_routing/evidence/road.graphml,NO_CHANGE,external artifact; graph unchanged

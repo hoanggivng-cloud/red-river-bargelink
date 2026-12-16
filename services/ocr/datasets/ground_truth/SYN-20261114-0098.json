@@ -1,0 +1,23 @@
+{
+  "container_number": "MOSU1263173",
+  "data_status": "SYNTHETIC",
+  "defect": "none",
+  "event_time_local": "21/10/2026 15:27",
+  "event_time_utc": "2026-10-21T08:27:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "ICD001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0049",
+  "placeholder_travel_hours": 13.7,
+  "receipt_no": "SYN-000098",
+  "sample_id": "SYN-20261114-0098",
+  "size_type_code": "42G1",
+  "source_kind": "image",
+  "teu": 2,
+  "transaction_type": "GATE_OUT",
+  "vehicle_mode": "truck",
+  "vehicle_name": "SYN-7393"
+}

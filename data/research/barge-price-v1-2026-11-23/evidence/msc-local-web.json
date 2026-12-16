@@ -1,0 +1,19 @@
+{
+  "doc_id": "MSC_LOCAL",
+  "source_url": "https://www.msc.com/-/media/files/msc-cargo/local-information/asia-pacific/vietnam/msc-vietnam_export-local-charge.pdf?hash=EEA5D819D8282BC9BCF86A189EEDD887&rev=9ebe78f8d6c148198084f71aa5e87753",
+  "requested_at_utc": "2026-11-22T18:34:31Z",
+  "acquisition_method": "web_tool_extract",
+  "is_original_pdf": false,
+  "original_pdf_sha256": null,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Internal Error ()\n【turn7view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://www.msc.com/-/media/files/msc-cargo/local-information/asia-pacific/vietnam/msc-vietnam_export-local-charge.pdf?hash=EEA5D819D8282BC9BCF86A189EEDD887&rev=9ebe78f8d6c148198084f71aa5e87753\",\"lineno\":null}); \nURL https://www.msc.com/-/media/files/msc-cargo/local-information/asia-pacific/vietnam/msc-vietnam_export-local-charge.pdf?hash=EEA5D819D8282BC9BCF86A189EEDD887&rev=9ebe78f8d6c148198084f71aa5e87753 is not accessible via this tool."
+      }
+    ],
+    "isError": false
+  },
+  "failed_at_utc": "2026-11-22T18:34:33Z",
+  "error": "Web extraction returned Internal Error; resource not acquired"
+}

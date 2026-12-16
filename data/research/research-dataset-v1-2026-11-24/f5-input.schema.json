@@ -1,0 +1,471 @@
+{
+  "$defs": {
+    "CostComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "pattern": ".*\\S.*",
+          "title": "Code",
+          "type": "string"
+        },
+        "amount_vnd": {
+          "minimum": 0,
+          "title": "Amount Vnd",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "code",
+        "amount_vnd"
+      ],
+      "title": "CostComponent",
+      "type": "object"
+    },
+    "Lock": {
+      "additionalProperties": false,
+      "properties": {
+        "shipment": {
+          "title": "Shipment",
+          "type": "string"
+        },
+        "option": {
+          "title": "Option",
+          "type": "string"
+        }
+      },
+      "required": [
+        "shipment",
+        "option"
+      ],
+      "title": "Lock",
+      "type": "object"
+    },
+    "MultimodalCosts": {
+      "additionalProperties": false,
+      "properties": {
+        "shipment": {
+          "minLength": 1,
+          "pattern": ".*\\S.*",
+          "title": "Shipment",
+          "type": "string"
+        },
+        "basis": {
+          "const": "VND/container",
+          "title": "Basis",
+          "type": "string"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/CostComponent"
+          },
+          "minItems": 1,
+          "title": "Components",
+          "type": "array"
+        },
+        "trip": {
+          "minLength": 1,
+          "pattern": ".*\\S.*",
+          "title": "Trip",
+          "type": "string"
+        }
+      },
+      "required": [
+        "shipment",
+        "basis",
+        "components",
+        "trip"
+      ],
+      "title": "MultimodalCosts",
+      "type": "object"
+    },
+    "Pair": {
+      "additionalProperties": false,
+      "properties": {
+        "shipment": {
+          "title": "Shipment",
+          "type": "string"
+        },
+        "trip": {
+          "title": "Trip",
+          "type": "string"
+        },
+        "multimodal_vnd_per_container": {
+          "minimum": 0,
+          "title": "Multimodal Vnd Per Container",
+          "type": "integer"
+        },
+        "p_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "P Bps",
+          "type": "integer"
+        },
+        "drayage_h": {
+          "minimum": 0,
+          "title": "Drayage H",
+          "type": "integer"
+        },
+        "terminal_buffer_h": {
+          "minimum": 0,
+          "title": "Terminal Buffer H",
+          "type": "integer"
+        },
+        "kgco2e": {
+          "minimum": 0,
+          "title": "Kgco2E",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "shipment",
+        "trip",
+        "multimodal_vnd_per_container",
+        "p_bps",
+        "drayage_h",
+        "terminal_buffer_h",
+        "kgco2e"
+      ],
+      "title": "Pair",
+      "type": "object"
+    },
+    "RoadCosts": {
+      "additionalProperties": false,
+      "properties": {
+        "shipment": {
+          "minLength": 1,
+          "pattern": ".*\\S.*",
+          "title": "Shipment",
+          "type": "string"
+        },
+        "basis": {
+          "const": "VND/container",
+          "title": "Basis",
+          "type": "string"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/CostComponent"
+          },
+          "minItems": 1,
+          "title": "Components",
+          "type": "array"
+        }
+      },
+      "required": [
+        "shipment",
+        "basis",
+        "components"
+      ],
+      "title": "RoadCosts",
+      "type": "object"
+    },
+    "Shipment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "park": {
+          "title": "Park",
+          "type": "string"
+        },
+        "terminal": {
+          "title": "Terminal",
+          "type": "string"
+        },
+        "n20": {
+          "minimum": 0,
+          "title": "N20",
+          "type": "integer"
+        },
+        "n40": {
+          "minimum": 0,
+          "title": "N40",
+          "type": "integer"
+        },
+        "ready_at": {
+          "format": "date-time",
+          "title": "Ready At",
+          "type": "string"
+        },
+        "cutoff_at": {
+          "format": "date-time",
+          "title": "Cutoff At",
+          "type": "string"
+        },
+        "truck_vnd_per_container": {
+          "minimum": 0,
+          "title": "Truck Vnd Per Container",
+          "type": "integer"
+        },
+        "penalty_vnd_per_container": {
+          "minimum": 0,
+          "title": "Penalty Vnd Per Container",
+          "type": "integer"
+        },
+        "truck_kgco2e": {
+          "minimum": 0,
+          "title": "Truck Kgco2E",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "park",
+        "terminal",
+        "n20",
+        "n40",
+        "ready_at",
+        "cutoff_at",
+        "truck_vnd_per_container",
+        "penalty_vnd_per_container",
+        "truck_kgco2e"
+      ],
+      "title": "Shipment",
+      "type": "object"
+    },
+    "ToyInput": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "synthetic",
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "industrial_parks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Industrial Parks",
+          "type": "array"
+        },
+        "icd": {
+          "title": "Icd",
+          "type": "string"
+        },
+        "terminal": {
+          "title": "Terminal",
+          "type": "string"
+        },
+        "beta_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Beta Bps",
+          "type": "integer"
+        },
+        "max_chartered_trips": {
+          "minimum": 0,
+          "title": "Max Chartered Trips",
+          "type": "integer"
+        },
+        "emission_cap_kgco2e": {
+          "minimum": 0,
+          "title": "Emission Cap Kgco2E",
+          "type": "integer"
+        },
+        "shipments": {
+          "items": {
+            "$ref": "#/$defs/Shipment"
+          },
+          "title": "Shipments",
+          "type": "array"
+        },
+        "trips": {
+          "items": {
+            "$ref": "#/$defs/Trip"
+          },
+          "title": "Trips",
+          "type": "array"
+        },
+        "pairs": {
+          "items": {
+            "$ref": "#/$defs/Pair"
+          },
+          "title": "Pairs",
+          "type": "array"
+        },
+        "locks": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Lock"
+          },
+          "title": "Locks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "industrial_parks",
+        "icd",
+        "terminal",
+        "beta_bps",
+        "max_chartered_trips",
+        "emission_cap_kgco2e",
+        "shipments",
+        "trips",
+        "pairs"
+      ],
+      "title": "ToyInput",
+      "type": "object"
+    },
+    "Trip": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "icd": {
+          "title": "Icd",
+          "type": "string"
+        },
+        "terminal": {
+          "title": "Terminal",
+          "type": "string"
+        },
+        "departure_at": {
+          "format": "date-time",
+          "title": "Departure At",
+          "type": "string"
+        },
+        "arrival_at": {
+          "format": "date-time",
+          "title": "Arrival At",
+          "type": "string"
+        },
+        "capacity_teu": {
+          "minimum": 0,
+          "title": "Capacity Teu",
+          "type": "integer"
+        },
+        "fixed_vnd": {
+          "minimum": 0,
+          "title": "Fixed Vnd",
+          "type": "integer"
+        },
+        "chartered": {
+          "title": "Chartered",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "icd",
+        "terminal",
+        "departure_at",
+        "arrival_at",
+        "capacity_teu",
+        "fixed_vnd",
+        "chartered"
+      ],
+      "title": "Trip",
+      "type": "object"
+    },
+    "TripCosts": {
+      "additionalProperties": false,
+      "properties": {
+        "trip": {
+          "minLength": 1,
+          "pattern": ".*\\S.*",
+          "title": "Trip",
+          "type": "string"
+        },
+        "basis": {
+          "const": "VND/trip",
+          "title": "Basis",
+          "type": "string"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/CostComponent"
+          },
+          "minItems": 1,
+          "title": "Components",
+          "type": "array"
+        }
+      },
+      "required": [
+        "trip",
+        "basis",
+        "components"
+      ],
+      "title": "TripCosts",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "f5-offline.1",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "scenario_id": {
+      "minLength": 1,
+      "pattern": ".*\\S.*",
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "data_status": {
+      "const": "synthetic",
+      "title": "Data Status",
+      "type": "string"
+    },
+    "generation_method": {
+      "minLength": 1,
+      "pattern": ".*\\S.*",
+      "title": "Generation Method",
+      "type": "string"
+    },
+    "seed": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "model": {
+      "$ref": "#/$defs/ToyInput"
+    },
+    "road_costs": {
+      "items": {
+        "$ref": "#/$defs/RoadCosts"
+      },
+      "title": "Road Costs",
+      "type": "array"
+    },
+    "multimodal_costs": {
+      "items": {
+        "$ref": "#/$defs/MultimodalCosts"
+      },
+      "title": "Multimodal Costs",
+      "type": "array"
+    },
+    "trip_costs": {
+      "items": {
+        "$ref": "#/$defs/TripCosts"
+      },
+      "title": "Trip Costs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_version",
+    "scenario_id",
+    "data_status",
+    "generation_method",
+    "seed",
+    "model",
+    "road_costs",
+    "multimodal_costs",
+    "trip_costs"
+  ],
+  "title": "F5Input",
+  "type": "object"
+}

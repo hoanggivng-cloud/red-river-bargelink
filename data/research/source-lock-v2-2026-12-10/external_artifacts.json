@@ -1,0 +1,26 @@
+{
+ "version": "external_artifacts_v1",
+ "storage_policy": "Not committed to Git (size). Kept outside the repository and located through an external root laid out like the repository (--external-root DIR or BARGELINK_EXTERNAL_DATA_ROOT). Verified by SHA-256 only; never regenerated or substituted silently.",
+ "artifacts": [
+  {
+   "path": "data/road_routing/evidence/road.graphml",
+   "required_by_data_builders": true,
+   "sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+   "size_bytes": 629429762,
+   "role": "OSM drive_service road graph read by identity-routing (research_routes.py) and road-access (road_access.py)",
+   "source": "built from corridor.osm.pbf by data/road_routing/calculate_routes.py:pbf_worker; metadata in data/road_routing/evidence/graph_manifest.json",
+   "version": "OSM snapshot 2026-10-23 (BBBike extract); 612279 nodes, 1424005 directed edges; OSMnx 2.1.1, osmium 4.3.2, networkx 3.7",
+   "reproduction": "see data/research/road-access-v1-2026-11-23/graph_reproduction.md; byte-identical rebuild status recorded in this package README"
+  },
+  {
+   "path": "osm/corridor.osm.pbf",
+   "required_by_data_builders": false,
+   "sha256": "a404a72828e014de439e3d7b2e9155ab4b89d68246fa1e1bc00abc94bee1a565",
+   "size_bytes": 42296602,
+   "role": "reproduction source of road.graphml and of the turn-restriction extract (extract_turns.py); not read by the research builders",
+   "source": "https://download.BBBike.org (manual extract; the exact extract URL was not recorded)",
+   "version": "osm_data_timestamp 2026-10-23T00:00:00Z; bbox W105.8 S20.6 E107.1 N21.4",
+   "reproduction": "not reproducible from the web: a new download is a different snapshot; keep the original bytes"
+  }
+ ]
+}

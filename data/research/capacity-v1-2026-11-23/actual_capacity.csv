@@ -1,0 +1,2 @@
+origin_id,dest_id,voyage_id,vessel_id,departure_utc,nominal_teu,operational_teu,bookable_teu,bookable_container_gross_kg,max_20ft_boxes,max_40ft_boxes,status,exact_od_vessel_confirmation,source_url,accessed_at,logistics_ready,f5_ready
+ICD001_BERTH,PORT001_BERTH,,,,,,,,,,MISSING,UNVERIFIED,,,false,false

@@ -1,0 +1,2 @@
+origin_id,dest_id,service_id,voyage_id,departure_utc,arrival_utc,frequency_per_week,running_h,icd_receiving_open_utc,icd_receiving_close_utc,icd_cutoff_utc,hict_receiving_open_utc,hict_cy_cutoff_utc,si_cutoff_utc,vgm_cutoff_utc,mother_vessel_eta_utc,capacity_available_teu,status,actual_time_result,service_existence,source_url,accessed_at,logistics_ready
+ICD001_BERTH,PORT001_BERTH,,,,,,,,,,,,,,,,MISSING,UNDETERMINED,ADVERTISED_CORRIDOR_NOT_DATED_OD_OPERATION_CONFIRMATION,,,false

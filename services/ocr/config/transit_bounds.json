@@ -1,0 +1,7 @@
+{
+  "status": "PLACEHOLDER",
+  "note": "PLACEHOLDER bounds, not measured transit times. Replace when TV2 provides sourced values.",
+  "min_hours": 8,
+  "max_hours": 30,
+  "min_samples": 5
+}

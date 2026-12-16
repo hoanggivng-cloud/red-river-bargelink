@@ -1,0 +1,15 @@
+{
+  "assumptions": 35,
+  "breakdown_rows": 528,
+  "f5_ready": false,
+  "logistics_ready": false,
+  "operational_feasibility_verified": false,
+  "protected_files": 301,
+  "registry_rows": 4883,
+  "result": "PASS_SCENARIO_CALCULATION_ONLY",
+  "road_missing_unchanged": 32,
+  "route_rows": 16,
+  "scenario_rows": 48,
+  "sensitivity_rows": 624,
+  "source_schemas": 12
+}

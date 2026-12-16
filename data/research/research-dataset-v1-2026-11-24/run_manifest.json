@@ -1,0 +1,53 @@
+{
+  "version": "RESEARCH_DATASET_V1",
+  "status": "BLOCKED",
+  "request_canonical_json_sha256": "c6e5e9ce5dbe9cb32a92100cb788df023e8733570b99babbeb522afdd1a7a68f",
+  "code_sha256": "641e6a0d0c8643e765f1344159d8b14765e4dab39a61118a50a081d75c6d361e",
+  "contract_manifest_sha256": "78ddf0d247184bc978939821b630aaffb87759bdabeb105cc27a6493ddc5cb4a",
+  "source_lock": {
+    "data/research/identity-routing-v1-2026-11-22/nodes.csv": {
+      "sha256": "7c92c2acb496a343cd13954df06cd14dfd0177f186ead550ea18402a287016da",
+      "origin": "UNCHANGED_FROZEN_SOURCE"
+    },
+    "data/research/identity-routing-v1-2026-11-22/routes.csv": {
+      "sha256": "9163310e0e2ab17bde760ec2a5cc0d47a413deb09a40aa46c79783fa330a4daa",
+      "origin": "UNCHANGED_FROZEN_SOURCE"
+    },
+    "data/research/road-access-v1-2026-11-23/alternative_routes.csv": {
+      "sha256": "087735021a5c33f9bb434cca4fb1cdde9a0350077ad7246fd57282553c6d3d72",
+      "origin": "ROAD_ACCESS_PINNED_VERSION"
+    },
+    "data/research/handling-price-v1-2026-11-22/fees.csv": {
+      "sha256": "6f544b62fd62f9ed3889e32c385297bd1a5a5a6694c95fd8fdf901321cb2f326",
+      "origin": "UNCHANGED_FROZEN_SOURCE"
+    },
+    "data/research/road-price-v1-2026-11-23/prices.csv": {
+      "sha256": "cdce568c18d5701ece39a327bf5ef149602a5e2e103da92332a2661e016b6500",
+      "origin": "UNCHANGED_FROZEN_SOURCE"
+    },
+    "data/research/barge-price-v1-2026-11-23/scenario_candidates.csv": {
+      "sha256": "d0ea89afd8128af1a1518d53fec68ba775a9fd4db9a04fb7241fcb4dd3dc733f",
+      "origin": "UNCHANGED_FROZEN_SOURCE"
+    },
+    "data/research/cost-model-v1-2026-11-23/scenario_results.csv": {
+      "sha256": "30464c492c03de0ace32be9066293f592111082ef339af1d384a23857c420e3d",
+      "origin": "UNCHANGED_FROZEN_SOURCE"
+    },
+    "data/research/schedule-time-v1-2026-11-23/scenario_times.csv": {
+      "sha256": "60b4ebff62e223d7a5a91e34d3d03a7b8916237c0c8042d1ce5e3c12d8fbc2d2",
+      "origin": "RECOVERED_ZIP"
+    },
+    "data/research/capacity-v1-2026-11-23/capacity_scenarios.csv": {
+      "sha256": "a6e9586f8fbf48bbd76374961c63568acb06fae8c605aa53c4d529a68ea183c0",
+      "origin": "RECOVERED_ZIP"
+    }
+  },
+  "output_sha256": {
+    "source_catalog.json": "b37e848f820072520269b9ae814a997cda05c679366ba923aa191562ad88c594",
+    "source_lock.json": "28ba703d7631be78b2b8f29937211b36617201639af71682d7e6cc4f03b8628a",
+    "fixture_compatibility.json": "d25ec329b1edaedfd1099cdca91696e95d331c433138a8ab7cf7bcf454d3c676",
+    "preparation.json": "ca1d760fad7e612e1645de29587a638c7346f4ece4d81c1aa02de7fdb1c321bb"
+  },
+  "logistics_ready": false,
+  "milp_executed": false
+}

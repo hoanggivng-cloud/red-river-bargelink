@@ -1,0 +1,444 @@
+{
+  "entries": {
+    ".claude/commands/check-data.md": {
+      "current_sha256": "cf35ec2035614cb3ef8c73aaa94524832f20e8856af13a351779daeacb867ab4",
+      "historical_sha256": "c9e36b6c806e22e4e809212f7d092b5d44abdb52f23ce92f2762b3a0df06163e"
+    },
+    ".claude/rules/data.md": {
+      "current_sha256": "8ab124ba249286fd360fc5864c8a65fb3e69a7876e8e18cb53eeb843ef0a0ea1",
+      "historical_sha256": "8ab124ba249286fd360fc5864c8a65fb3e69a7876e8e18cb53eeb843ef0a0ea1"
+    },
+    ".editorconfig": {
+      "current_sha256": "05f9463d683e5957ca2f7cad77a5fec2986298b1ea3c6ca314174805fa1aff44",
+      "historical_sha256": "05f9463d683e5957ca2f7cad77a5fec2986298b1ea3c6ca314174805fa1aff44"
+    },
+    ".env.example": {
+      "current_sha256": "9531b47abb71e0341775c8107a07434ec393811b6a4b00e6a3781120718e1b6d",
+      "historical_sha256": "9531b47abb71e0341775c8107a07434ec393811b6a4b00e6a3781120718e1b6d"
+    },
+    ".gitattributes": {
+      "current_sha256": "1ddc3f7a629666f4e44da60b7d132deea9afcc4f7992ed5ba42d836faa4495cd",
+      "historical_sha256": "58db77b8b4db14feb05313df817e5574f89f8beeeb155ed27d06936aa7d5554d"
+    },
+    ".github/CODEOWNERS": {
+      "current_sha256": "982b1d87b3c22e5d12223f4fe80005a3131bf3b59df5f9001b0cd3ee4efddb06",
+      "historical_sha256": "982b1d87b3c22e5d12223f4fe80005a3131bf3b59df5f9001b0cd3ee4efddb06"
+    },
+    ".github/ISSUE_TEMPLATE/bug_report.yml": {
+      "current_sha256": "632fbabb8ead3eba81a0d171d289194f3462904a8d957a01bb87a66d46a841f4",
+      "historical_sha256": "632fbabb8ead3eba81a0d171d289194f3462904a8d957a01bb87a66d46a841f4"
+    },
+    ".github/ISSUE_TEMPLATE/feature_request.yml": {
+      "current_sha256": "0f008961ba46be4a653673f8eb612534ac6d070f082b6b4506b729e90fcd7c5d",
+      "historical_sha256": "0f008961ba46be4a653673f8eb612534ac6d070f082b6b4506b729e90fcd7c5d"
+    },
+    ".github/ISSUE_TEMPLATE/task.yml": {
+      "current_sha256": "a28b68af19e93be64ab36c06fe85b3529900d266afbfcf6446bcd74b98133ae8",
+      "historical_sha256": "a28b68af19e93be64ab36c06fe85b3529900d266afbfcf6446bcd74b98133ae8"
+    },
+    ".github/pull_request_template.md": {
+      "current_sha256": "2f37bc42cabff13b5a587c91870671d55313a11d4b200d4e795100a479dffa95",
+      "historical_sha256": "2f37bc42cabff13b5a587c91870671d55313a11d4b200d4e795100a479dffa95"
+    },
+    ".github/workflows/ci.yml": {
+      "current_sha256": "39805cb0196f3e124a8319641b32db90e83f08caeba68baa74d34b1a3928257c",
+      "historical_sha256": "573d3db71cc1b061403c667b9f948e3e002a78c63948f3469d236ffb08623659"
+    },
+    ".gitignore": {
+      "current_sha256": "dbb866bd991f56299cb08d1e178bdb8b85ebf194114755bdf78022120d07415f",
+      "historical_sha256": "cb9202882db3f5a34976dddbacf54f4e33a213ed6b36bd63aa38152ce6b19f12"
+    },
+    ".nvmrc": {
+      "current_sha256": "b911698dc3cf3227d34d0ad6727f1c4408791203c9665de99ab959331a1fb07d",
+      "historical_sha256": "b911698dc3cf3227d34d0ad6727f1c4408791203c9665de99ab959331a1fb07d"
+    },
+    "CONTRIBUTING.md": {
+      "current_sha256": "c4e5268c367672e6d3bbe0f6bfcf7f2133123b751ae5bbf7d2c745dda005b1fe",
+      "historical_sha256": "c4e5268c367672e6d3bbe0f6bfcf7f2133123b751ae5bbf7d2c745dda005b1fe"
+    },
+    "README.md": {
+      "current_sha256": "dd00a30f62a3f7c202555b9f2dfad116f7b5538b6d55ad746d0892fd16bb95b3",
+      "historical_sha256": "960e72c1229d6776c7fee84e4572d66392b54ef2197acad78a394f9989629421"
+    },
+    "apps/backend/.dockerignore": {
+      "current_sha256": "1f86329c335dcf9bb31dc74dfec866bf8e6da418a4024c0722e2db28b772b23c",
+      "historical_sha256": "1f86329c335dcf9bb31dc74dfec866bf8e6da418a4024c0722e2db28b772b23c"
+    },
+    "apps/backend/.env.example": {
+      "current_sha256": "c0969f341f879cb7bc7b476ac0e1272df4593172d14faa26cc22433a8afa5ebc",
+      "historical_sha256": "8d3c1c94cac48e60c92d7d54df43341684b21200fd81a14961e4c09cbde1482f"
+    },
+    "apps/backend/.prettierignore": {
+      "current_sha256": "9bb0f4aa4a154206ec0e036e8033c236230531f81080b8359afabcc9300e366c",
+      "historical_sha256": "9bb0f4aa4a154206ec0e036e8033c236230531f81080b8359afabcc9300e366c"
+    },
+    "apps/backend/.prettierrc": {
+      "current_sha256": "30d23aaa5811720602dec802795cbc172c65bc56eb8c683fc5b12c10dcb05563",
+      "historical_sha256": "30d23aaa5811720602dec802795cbc172c65bc56eb8c683fc5b12c10dcb05563"
+    },
+    "apps/backend/Dockerfile": {
+      "current_sha256": "ec1685ef4a67b21be23318033fd76bdad7396ce2283d74181493a10917a27767",
+      "historical_sha256": "ec1685ef4a67b21be23318033fd76bdad7396ce2283d74181493a10917a27767"
+    },
+    "apps/backend/README.md": {
+      "current_sha256": "0e0ee447ec765c19ab2dda0fb45447a4289c0d3695d1b08c33887f5ded7d3fe7",
+      "historical_sha256": "0e0ee447ec765c19ab2dda0fb45447a4289c0d3695d1b08c33887f5ded7d3fe7"
+    },
+    "apps/backend/eslint.config.mjs": {
+      "current_sha256": "aa7ef7ae0eff6f31d8a6f849cf96e50a2fea1581931d95f8919304114c7331a2",
+      "historical_sha256": "aa7ef7ae0eff6f31d8a6f849cf96e50a2fea1581931d95f8919304114c7331a2"
+    },
+    "apps/backend/nest-cli.json": {
+      "current_sha256": "84dc81177a0db2270bd71242b910f07982c56eec68285694c9cbffc3911912ba",
+      "historical_sha256": "84dc81177a0db2270bd71242b910f07982c56eec68285694c9cbffc3911912ba"
+    },
+    "apps/backend/package-lock.json": {
+      "current_sha256": "e96c7f21481415aab76d21f705a44ef91a7c3a8d0979e9954fbb81ce53ddc1d6",
+      "historical_sha256": "596e5038672fb2c6bd231268e6b8bcfdff1cf471ee33d5ba499500d4972eba7f"
+    },
+    "apps/backend/package.json": {
+      "current_sha256": "81ece7514dbb986dccaa250c12738aebf9cbe8e6ee86b992ccc0710714b107e7",
+      "historical_sha256": "0d5da05e31f3939e8bd55e044adfd41fafe4ebc34b4489d549b867419e4037b3"
+    },
+    "apps/backend/prisma.config.ts": {
+      "current_sha256": "73fac2f20a36449ffb09da5cf51cb311fd4e0fa438f7f5bf256d9e837b3c96bf",
+      "historical_sha256": "73fac2f20a36449ffb09da5cf51cb311fd4e0fa438f7f5bf256d9e837b3c96bf"
+    },
+    "apps/backend/prisma/migrations/20261015000000_enable_postgis/migration.sql": {
+      "current_sha256": "a6f930447ac37ac87795cfa0652ad6d44f6cf683422cb0226f00b181e33fb1bd",
+      "historical_sha256": "a6f930447ac37ac87795cfa0652ad6d44f6cf683422cb0226f00b181e33fb1bd"
+    },
+    "apps/backend/prisma/migrations/migration_lock.toml": {
+      "current_sha256": "1db17a8d051aa136110736752c5e1f8b7ed92b6ea8e803112fbbe2497047c210",
+      "historical_sha256": "1db17a8d051aa136110736752c5e1f8b7ed92b6ea8e803112fbbe2497047c210"
+    },
+    "apps/backend/prisma/schema.prisma": {
+      "current_sha256": "9dcc705853d79c2a2ef90efc768119048329d967736d34fe588f479110c6b664",
+      "historical_sha256": "67617beb797b369d2d8658270d5fd10a4e571118be5c5bd71898d0c159cb84d0"
+    },
+    "apps/backend/prisma/seed.ts": {
+      "current_sha256": "f1058922487cc1a4d4e6114cc78888809bcc45537c6e63084b479f6776b915a9",
+      "historical_sha256": "f1058922487cc1a4d4e6114cc78888809bcc45537c6e63084b479f6776b915a9"
+    },
+    "apps/backend/src/app.module.ts": {
+      "current_sha256": "39428af449bcc03fa99abcc67ad921207f0ae6369ebcac322b99f6ddf42d973f",
+      "historical_sha256": "8124be8a31c4044920af2ad2a4242fa2ecbda145c1698fd293363d97b16ba99b"
+    },
+    "apps/backend/src/common/http-exception.filter.ts": {
+      "current_sha256": "77da26cc89f275267b2706f1fbe939ad0b2ccb32ec4e05dd8c213e2f077ab9e1",
+      "historical_sha256": "85349ee550137bc0f2ce3a96bff43336abcc356353e36d74faaec11aac74bc2d"
+    },
+    "apps/backend/src/common/logging.interceptor.ts": {
+      "current_sha256": "8a20dadf52528d0f3717069a1448611450c68bddbf38989a885bc537a4d9c5a6",
+      "historical_sha256": "8a20dadf52528d0f3717069a1448611450c68bddbf38989a885bc537a4d9c5a6"
+    },
+    "apps/backend/src/config/environment.ts": {
+      "current_sha256": "73e68389525bf3adf5d63e96a6c12e83906600815d41e14602e8304ff60e2cb0",
+      "historical_sha256": "dca518373f3e73b948fae2ea450476fdc3708e583295cc08641111692bdcf9e8"
+    },
+    "apps/backend/src/health/health.controller.spec.ts": {
+      "current_sha256": "06b55eb221ba0518e1525ba904b3ac6062caf784638b153e2938591a94b9c6e1",
+      "historical_sha256": "06b55eb221ba0518e1525ba904b3ac6062caf784638b153e2938591a94b9c6e1"
+    },
+    "apps/backend/src/health/health.controller.ts": {
+      "current_sha256": "9e2b01a5437628215a8e484607b307061e6a2abe640800fa0d256f6f4047dbd2",
+      "historical_sha256": "9e2b01a5437628215a8e484607b307061e6a2abe640800fa0d256f6f4047dbd2"
+    },
+    "apps/backend/src/health/health.module.ts": {
+      "current_sha256": "f5f5eda19139c1afec43f7c8b7f37111862a828f1b8dd070ffb3eaa120612d94",
+      "historical_sha256": "b90eb734b5969762fe5be9a45b1b45fa5762ec05440e05f821eb6d159b19ae7c"
+    },
+    "apps/backend/src/health/health.service.spec.ts": {
+      "current_sha256": "b73148daa943d5ee842ab87d58ff209c65b86537ecf3328e11be85541947b2c7",
+      "historical_sha256": "b73148daa943d5ee842ab87d58ff209c65b86537ecf3328e11be85541947b2c7"
+    },
+    "apps/backend/src/health/health.service.ts": {
+      "current_sha256": "c8c03e0da7144908e296f7b85c9204466ca82db8d66f465fcf0dd3c50d0eeb3c",
+      "historical_sha256": "c8c03e0da7144908e296f7b85c9204466ca82db8d66f465fcf0dd3c50d0eeb3c"
+    },
+    "apps/backend/src/integrations/python-health.client.spec.ts": {
+      "current_sha256": "923d2852b36b6d18a9bc70d8ddafb8d24b4fd77bea44b581e17b6f7c58f33ffb",
+      "historical_sha256": "923d2852b36b6d18a9bc70d8ddafb8d24b4fd77bea44b581e17b6f7c58f33ffb"
+    },
+    "apps/backend/src/integrations/python-health.client.ts": {
+      "current_sha256": "cead90a0b1600462b549eb8214d0cb378a2409d07fd3728bb7158fd5515f1c5c",
+      "historical_sha256": "cead90a0b1600462b549eb8214d0cb378a2409d07fd3728bb7158fd5515f1c5c"
+    },
+    "apps/backend/src/main.ts": {
+      "current_sha256": "27bfe0dff7f7442158041c699d73c60d612800296605c4a8e1eafeeaac1a8578",
+      "historical_sha256": "27bfe0dff7f7442158041c699d73c60d612800296605c4a8e1eafeeaac1a8578"
+    },
+    "apps/backend/src/prisma/prisma.service.ts": {
+      "current_sha256": "f7a9d2b8f2fd63c9db4209b57b665f23d038bac80705e8ad6dd502876548c04f",
+      "historical_sha256": "f7a9d2b8f2fd63c9db4209b57b665f23d038bac80705e8ad6dd502876548c04f"
+    },
+    "apps/backend/src/setup.ts": {
+      "current_sha256": "4a187884ff9ece75e1fac6887443ce69c280bd5b3cc8862870af8a0082253b5e",
+      "historical_sha256": "4a187884ff9ece75e1fac6887443ce69c280bd5b3cc8862870af8a0082253b5e"
+    },
+    "apps/backend/test/app.e2e-spec.ts": {
+      "current_sha256": "1aaf2d12d4cc9b896abb0bb514edf4fe1854c24fc23dedd1284ac7e3ff49a98a",
+      "historical_sha256": "1aaf2d12d4cc9b896abb0bb514edf4fe1854c24fc23dedd1284ac7e3ff49a98a"
+    },
+    "apps/backend/test/jest-e2e.json": {
+      "current_sha256": "8263868744540f44fb89e142ba721cd92f64918b6b97b115f1f672dba5a1d2bc",
+      "historical_sha256": "8263868744540f44fb89e142ba721cd92f64918b6b97b115f1f672dba5a1d2bc"
+    },
+    "apps/backend/tsconfig.build.json": {
+      "current_sha256": "38223cc6c3dd64d5d30da57cb88a36269fe99f95124c92523e8c0c7bc0b17f3e",
+      "historical_sha256": "38223cc6c3dd64d5d30da57cb88a36269fe99f95124c92523e8c0c7bc0b17f3e"
+    },
+    "apps/backend/tsconfig.json": {
+      "current_sha256": "9c52b75fdca4519e64782c38c3d745aaf14d21d1b6ebc65af3eae0d97aab3b16",
+      "historical_sha256": "9c52b75fdca4519e64782c38c3d745aaf14d21d1b6ebc65af3eae0d97aab3b16"
+    },
+    "apps/frontend/.dockerignore": {
+      "current_sha256": "51b683467baace87247effed923b8aaecc559168ba0efbb43fd4714a8dc19362",
+      "historical_sha256": "51b683467baace87247effed923b8aaecc559168ba0efbb43fd4714a8dc19362"
+    },
+    "apps/frontend/.env.example": {
+      "current_sha256": "4c2a2818afab53a07694eaf70377f8c9b67593e88da91b8277a4b445e78032d3",
+      "historical_sha256": "4c2a2818afab53a07694eaf70377f8c9b67593e88da91b8277a4b445e78032d3"
+    },
+    "apps/frontend/.gitignore": {
+      "current_sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+      "historical_sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+    },
+    "apps/frontend/Dockerfile": {
+      "current_sha256": "ff285f4a8a34968db9a2a9a0b813967ecd2a7c20be2640acbd13d7557f5a0b6b",
+      "historical_sha256": "ff285f4a8a34968db9a2a9a0b813967ecd2a7c20be2640acbd13d7557f5a0b6b"
+    },
+    "apps/frontend/README.md": {
+      "current_sha256": "becb35a6f50570d5115eb9534a52be722f29ef91889844a13b97d1ff7662c6b8",
+      "historical_sha256": "becb35a6f50570d5115eb9534a52be722f29ef91889844a13b97d1ff7662c6b8"
+    },
+    "apps/frontend/eslint.config.js": {
+      "current_sha256": "a7800e24023a6bb71449ea2035a1c1876766ce0caa9258ed4007ff24c0b98354",
+      "historical_sha256": "a7800e24023a6bb71449ea2035a1c1876766ce0caa9258ed4007ff24c0b98354"
+    },
+    "apps/frontend/index.html": {
+      "current_sha256": "dc67aee2898789856c970c5ed15201e3ff5010311167f29249dfb048b3244a3d",
+      "historical_sha256": "dc67aee2898789856c970c5ed15201e3ff5010311167f29249dfb048b3244a3d"
+    },
+    "apps/frontend/package-lock.json": {
+      "current_sha256": "15aec28693035eb654ee276c1bb7e04d4c94cec72923bde68a5534f5a6c22c1b",
+      "historical_sha256": "15aec28693035eb654ee276c1bb7e04d4c94cec72923bde68a5534f5a6c22c1b"
+    },
+    "apps/frontend/package.json": {
+      "current_sha256": "2e18659aaf807c7e081cb4c928af6f7c82ad94e3b817e2cc9cbd45007b5eb7e5",
+      "historical_sha256": "2e18659aaf807c7e081cb4c928af6f7c82ad94e3b817e2cc9cbd45007b5eb7e5"
+    },
+    "apps/frontend/src/App.css": {
+      "current_sha256": "45cf71b2f76a72cc0d3609a3815a4cef976c92979c1dc5043aa3f4dae0b45cbe",
+      "historical_sha256": "45cf71b2f76a72cc0d3609a3815a4cef976c92979c1dc5043aa3f4dae0b45cbe"
+    },
+    "apps/frontend/src/App.tsx": {
+      "current_sha256": "711b7d30032de1faa0e94aca45b4e85d81ce89c7411bf9ac45d08c7cab14784d",
+      "historical_sha256": "711b7d30032de1faa0e94aca45b4e85d81ce89c7411bf9ac45d08c7cab14784d"
+    },
+    "apps/frontend/src/api/client.ts": {
+      "current_sha256": "65fdd8c88e66c3ac92f454658cfc6c5faed88b4e586d911d823233da0dbb19f6",
+      "historical_sha256": "65fdd8c88e66c3ac92f454658cfc6c5faed88b4e586d911d823233da0dbb19f6"
+    },
+    "apps/frontend/src/index.css": {
+      "current_sha256": "1ce50f159a8a85a51c8522e30f9057e688bb351a6e3b7adf41e4d024c47d2699",
+      "historical_sha256": "1ce50f159a8a85a51c8522e30f9057e688bb351a6e3b7adf41e4d024c47d2699"
+    },
+    "apps/frontend/src/main.tsx": {
+      "current_sha256": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2",
+      "historical_sha256": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2"
+    },
+    "apps/frontend/tsconfig.app.json": {
+      "current_sha256": "1b246d31e9698193a0876e8c2522c7956253374b6be831ba24f42f5480711749",
+      "historical_sha256": "1b246d31e9698193a0876e8c2522c7956253374b6be831ba24f42f5480711749"
+    },
+    "apps/frontend/tsconfig.json": {
+      "current_sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "historical_sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+    },
+    "apps/frontend/tsconfig.node.json": {
+      "current_sha256": "8e04d5d603fdaa9eac3e5d5b0f98f0dc1696ee2fae2852470dcd23e42e798d82",
+      "historical_sha256": "8e04d5d603fdaa9eac3e5d5b0f98f0dc1696ee2fae2852470dcd23e42e798d82"
+    },
+    "apps/frontend/vite.config.ts": {
+      "current_sha256": "e1eefd0ed1639c88d1213884ef760516884db9e168190e223fee6b063ad3e088",
+      "historical_sha256": "e1eefd0ed1639c88d1213884ef760516884db9e168190e223fee6b063ad3e088"
+    },
+    "docker-compose.yml": {
+      "current_sha256": "40872a68022a29b91f16110d71fee671fa92200928cf8d01d3fe66d65df71bfc",
+      "historical_sha256": "40872a68022a29b91f16110d71fee671fa92200928cf8d01d3fe66d65df71bfc"
+    },
+    "docs/adr/0001-nestjs-backend.md": {
+      "current_sha256": "a1b1fa11030e3f5fd9756514e686f8e511b277b9770f6795c2b519d123ecd823",
+      "historical_sha256": "a1b1fa11030e3f5fd9756514e686f8e511b277b9770f6795c2b519d123ecd823"
+    },
+    "docs/api/ocr-contract.md": {
+      "current_sha256": "4f3edbf96d21411043274d6b1a1dde04b5207e5a8e699b1d263e70a526ab0a29",
+      "historical_sha256": "36c17f5f6f3954518b6c60c9e11539e9a3c84cfd84f28b42e11152f9475d3f1c"
+    },
+    "docs/api/optimizer-contract.md": {
+      "current_sha256": "74b805ee42b51cfa793875ce799484332dea107648698cdcd8201fca41f3cac4",
+      "historical_sha256": "74b805ee42b51cfa793875ce799484332dea107648698cdcd8201fca41f3cac4"
+    },
+    "docs/architecture.md": {
+      "current_sha256": "ca7b2bfbbfdf8528269dd87f952d739d81f2fd04888e6b6a8f361134c160167b",
+      "historical_sha256": "e2e450b4fdfbb79a8055fd13c06a74d99a63750e16c158225418f91be857e597"
+    },
+    "docs/labels.md": {
+      "current_sha256": "2ea916ac2fe0c1afa309e2f02696f34d54a6e016b0beccd52f0191e3630a3f7b",
+      "historical_sha256": "2ea916ac2fe0c1afa309e2f02696f34d54a6e016b0beccd52f0191e3630a3f7b"
+    },
+    "docs/model/milp-spec.md": {
+      "current_sha256": "34ed8702ee47d6a0efe1d3a262e5162ff92d10ccb58e4c9858abd8b9fcd48f2f",
+      "historical_sha256": "34ed8702ee47d6a0efe1d3a262e5162ff92d10ccb58e4c9858abd8b9fcd48f2f"
+    },
+    "docs/repository-tree.md": {
+      "current_sha256": "b220cb763ef426014ec98f99925b4e9efcdafebff2ab4f8ba57928af6ad76e80",
+      "historical_sha256": "b220cb763ef426014ec98f99925b4e9efcdafebff2ab4f8ba57928af6ad76e80"
+    },
+    "docs/requirements/.gitkeep": {
+      "current_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "historical_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "docs/requirements/README.md": {
+      "current_sha256": "6d9969de82405a49fea8148defe633fa4d56036242dff05c85f4e314ca85e607",
+      "historical_sha256": "6d9969de82405a49fea8148defe633fa4d56036242dff05c85f4e314ca85e607"
+    },
+    "docs/uat/.gitkeep": {
+      "current_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "historical_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "docs/uat/README.md": {
+      "current_sha256": "92348b8a17f29306224b9e2aab2143143e4b4ff44d32048c6b63fd03e273b2c3",
+      "historical_sha256": "92348b8a17f29306224b9e2aab2143143e4b4ff44d32048c6b63fd03e273b2c3"
+    },
+    "docs/verification.md": {
+      "current_sha256": "722431abc556c86836626aed80992d333a47ef75ff2f001f8e35084c657c10db",
+      "historical_sha256": "722431abc556c86836626aed80992d333a47ef75ff2f001f8e35084c657c10db"
+    },
+    "infra/db/init/001-postgis.sql": {
+      "current_sha256": "a6f930447ac37ac87795cfa0652ad6d44f6cf683422cb0226f00b181e33fb1bd",
+      "historical_sha256": "a6f930447ac37ac87795cfa0652ad6d44f6cf683422cb0226f00b181e33fb1bd"
+    },
+    "services/ocr/.dockerignore": {
+      "current_sha256": "115672cdb64e545c3d1435d839099311e5272e411aa910a74fd0fa0dbe45a45a",
+      "historical_sha256": "bbca9c5291961cad6baeef32db1f7813fe0af8a4c1022a9474ff0384b9f269b0"
+    },
+    "services/ocr/Dockerfile": {
+      "current_sha256": "7e68a3c3415c10f67d5db4c9aff414c1807ddf2c08884f3cb18d32b410fdc16c",
+      "historical_sha256": "935155bc29749c81cdfa11e52fe1e982466caaa36cc4e9e4edc42e7b979b5e83"
+    },
+    "services/ocr/README.md": {
+      "current_sha256": "dc23ef565c8e7d604e21175d3ed244426e33a935d37736312d83ec4d697cd88a",
+      "historical_sha256": "b368957df478c30db12402ef72391ed8944154948409858af49d4747a0c03027"
+    },
+    "services/ocr/pyproject.toml": {
+      "current_sha256": "52d43937ebf806ceaacd59b977a5034fef63cd7c98eb16db95c21218b13d9a55",
+      "historical_sha256": "594f922b9f92c144ffeddc093969f54a5a17bc1b5e5625fb34663d1215310dc6"
+    },
+    "services/ocr/src/bargelink_ocr/__init__.py": {
+      "current_sha256": "53641320ca589a471ec2cddfa84d17f6f1347b6ea2d8ff0614df526f93b79031",
+      "historical_sha256": "53641320ca589a471ec2cddfa84d17f6f1347b6ea2d8ff0614df526f93b79031"
+    },
+    "services/ocr/src/bargelink_ocr/app.py": {
+      "current_sha256": "e78932caed8e9a16538b06e908d226bbbf54eee3558ffae26112c502c9f3b961",
+      "historical_sha256": "8b3d452b90a689c50bc6eea325e0a8166d688048dc69444d3c0f5f301b5e5017"
+    },
+    "services/ocr/src/bargelink_ocr/iso6346.py": {
+      "current_sha256": "a346369cf5c7ded21727438ea566135cb3284ac6b013d76a1019e8a29a3073a4",
+      "historical_sha256": "a346369cf5c7ded21727438ea566135cb3284ac6b013d76a1019e8a29a3073a4"
+    },
+    "services/ocr/tests/test_health.py": {
+      "current_sha256": "895c1bfa0a464eca3d5b88056bc75461a65edbfa6730a81ace10958849c491b5",
+      "historical_sha256": "895c1bfa0a464eca3d5b88056bc75461a65edbfa6730a81ace10958849c491b5"
+    },
+    "services/ocr/tests/test_iso6346.py": {
+      "current_sha256": "1f8a5d2cc343b4e132a407d47889656523655638cbee78a1fd64d26722e78c8d",
+      "historical_sha256": "1f8a5d2cc343b4e132a407d47889656523655638cbee78a1fd64d26722e78c8d"
+    },
+    "services/optimizer/.dockerignore": {
+      "current_sha256": "bbca9c5291961cad6baeef32db1f7813fe0af8a4c1022a9474ff0384b9f269b0",
+      "historical_sha256": "bbca9c5291961cad6baeef32db1f7813fe0af8a4c1022a9474ff0384b9f269b0"
+    },
+    "services/optimizer/Dockerfile": {
+      "current_sha256": "17402ccc7497fabbba570fac61243a45f0e626db5b4de296f0445296f57a1548",
+      "historical_sha256": "17402ccc7497fabbba570fac61243a45f0e626db5b4de296f0445296f57a1548"
+    },
+    "services/optimizer/README.md": {
+      "current_sha256": "da70e4a04bcf7a6132b7a805ccf51a15392a41cef289e2dfc307ece2e6d10cca",
+      "historical_sha256": "8334ca7023e5ed8ecbbaf34eb00af31c0e20d47c4c3cdda302e47bdd3422080d"
+    },
+    "services/optimizer/pyproject.toml": {
+      "current_sha256": "145444e36c9c8e8452d16c3eda3b79fbd89f9f9c81b3784eb56aff18a27a1800",
+      "historical_sha256": "960ab3f51065826b3cd9fa30b9992efeaf4dc04deccf1b406e53eada2eda70a7"
+    },
+    "services/optimizer/src/bargelink_optimizer/__init__.py": {
+      "current_sha256": "181414914b1d34397332a0d52a18e85d0b3a80059a99debcba953ca40600fcc1",
+      "historical_sha256": "181414914b1d34397332a0d52a18e85d0b3a80059a99debcba953ca40600fcc1"
+    },
+    "services/optimizer/src/bargelink_optimizer/app.py": {
+      "current_sha256": "57853e1a4a15cfa28f5e15faf56e2bcbad2fe82f197cfe312d24e557907caa16",
+      "historical_sha256": "8a9c6de7254e9aed6270822068e0fd2bd770af0dd86ed640517a79e76ba3294b"
+    },
+    "services/optimizer/src/bargelink_optimizer/breakeven.py": {
+      "current_sha256": "497fde7e9215ec2bb3045544ea1d1be7126ce0cdae09bd1348bbac41d4165b13",
+      "historical_sha256": "497fde7e9215ec2bb3045544ea1d1be7126ce0cdae09bd1348bbac41d4165b13"
+    },
+    "services/optimizer/src/bargelink_optimizer/emissions.py": {
+      "current_sha256": "0f07f6482833c250273f32d7da19fc9fdbcb6b89dd41895a49511d91016bb66c",
+      "historical_sha256": "0f07f6482833c250273f32d7da19fc9fdbcb6b89dd41895a49511d91016bb66c"
+    },
+    "services/optimizer/src/bargelink_optimizer/milp.py": {
+      "current_sha256": "2338647c077b2940ee40bef1008affbd9ade4b81c895e5b99fff26f02d009c24",
+      "historical_sha256": "0304aa70ea915d9e930614d26824209b9358e22662365d0887be997a20b96752"
+    },
+    "services/optimizer/src/bargelink_optimizer/simulation.py": {
+      "current_sha256": "725e1ac4a6056a6a6edc8a4c30d0096659a0165cefec117f4befbdb7741fff14",
+      "historical_sha256": "725e1ac4a6056a6a6edc8a4c30d0096659a0165cefec117f4befbdb7741fff14"
+    },
+    "services/optimizer/src/bargelink_optimizer/units.py": {
+      "current_sha256": "124c1a0de8fa58a384b11a224a7cfb61cc7163907a7931c60ddd551b7b5ad1e8",
+      "historical_sha256": "124c1a0de8fa58a384b11a224a7cfb61cc7163907a7931c60ddd551b7b5ad1e8"
+    },
+    "services/optimizer/src/bargelink_optimizer/validator.py": {
+      "current_sha256": "857a6bd71ec2cad472cadb4b0c20b9354ced38c61b7a524cc39015d9b1977ca2",
+      "historical_sha256": "6d0a630cda2ffa2541356ddef399ea0249c8a84f551b844ba1d46286615da0a5"
+    },
+    "services/optimizer/tests/test_health.py": {
+      "current_sha256": "cc8a96ac60b77e551e4c4d611a21a09c0c0e8a336805be2991b2f61d800e9452",
+      "historical_sha256": "cc8a96ac60b77e551e4c4d611a21a09c0c0e8a336805be2991b2f61d800e9452"
+    },
+    "services/optimizer/tests/test_units.py": {
+      "current_sha256": "3511d31f52d595b0d0f665482e7a4348ce7383c179fdef3a5e743dd461a69218",
+      "historical_sha256": "3511d31f52d595b0d0f665482e7a4348ce7383c179fdef3a5e743dd461a69218"
+    },
+    "tests/README.md": {
+      "current_sha256": "7ee56a7a1a369b48fff641728d651f355511a7c314aad24a83c0683bd61c8529",
+      "historical_sha256": "7ee56a7a1a369b48fff641728d651f355511a7c314aad24a83c0683bd61c8529"
+    }
+  },
+  "git_head": "a78c5632ec5418de7a171ef194e843d751b989c3",
+  "purpose": "informational drift trace for non-data files; not a gate",
+  "skipped_secret_or_build_artifact": [
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/__init__.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/app.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/breakeven.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/breakeven_api.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/emissions.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f5_cli.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f5_models.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f5_offline.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f7_baselines.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f7_benchmark.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f7_charts.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/milp.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/simulation.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/toy_milp.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/toy_validator.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/units.py",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/validator.py",
+    "apps/backend/.env",
+    "apps/backend/tsconfig.build.tsbuildinfo"
+  ],
+  "version": "app_source_snapshot_v1"
+}

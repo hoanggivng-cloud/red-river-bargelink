@@ -1,0 +1,31 @@
+{
+  "created_at_utc": "2026-11-23T06:21:58Z",
+  "f5_ready": false,
+  "input_sha256": {
+    "data/cost_model.py": "55f46030ee9f30d116110b0a39f08e95f441bec632c16d493d8cd76e107cb6bb",
+    "data/research/cost-model-v1-2026-11-23/calculation_context.json": "0bf95ec2ca51fde73f4c0155bac358b0c4115bcf038123864fd771d182ca48a2",
+    "data/research/cost-model-v1-2026-11-23/creation.json": "d37ffbd6b5566d0fbfcb88d95bedd748f4f57c497bb97b46d27cfdee02d9cb27",
+    "data/research/cost-model-v1-2026-11-23/event_mapping.csv": "e45c57ccaa89c1fc157b9ace17ca62c16cc9df5b64d617b72e01334904dc5b2f",
+    "data/research/cost-model-v1-2026-11-23/model_config.json": "20670c34cdb11c4e53adcb5da8e892fa0140694c633d5e89a8edc8952b844fe1",
+    "data/research/cost-model-v1-2026-11-23/protected_inputs.json": "ad5b2335cb939cd5aa7e131bb903a9131d361b1877592d6f07995fcd21c666b0",
+    "data/research/cost-model-v1-2026-11-23/report.md": "88200f165a4784a9662f9055d2fef95b49f466039013d786a51257056d4870b3",
+    "data/tests/test_cost_model.py": "a070642b5474b25322a1753143d4c1c9c622db206cbbea086e9cc61c2096c987"
+  },
+  "logistics_ready": false,
+  "output_sha256": {
+    "assumptions.csv": "605d48ae5124271ed3e5eb09166494cbc1109f80da793777de1409b8155626c6",
+    "calculation_evidence.json": "9157200ce8749f69692d506b3b419f2d32021d06b27718e38d0c3de61d52655d",
+    "cost_breakdown.csv": "0949c11878f0de48b68fa73564487e5cdd469c3affe2815eedb8a53d79ca90cc",
+    "input_schema_audit.csv": "ee1498df5d96bd1405269f4f24dd0c81ba16e40e34432741b66378360cc92fa5",
+    "param_catalog.csv": "4240278bbbcc87de04e286bff98c63b6ac0e58109e82c5a30efcf2d55c487615",
+    "route_audit.csv": "01c90011d2a69f63918fd1d663ccc2da24697cebb8928454d73841c6269db5a4",
+    "scenario_results.csv": "30464c492c03de0ace32be9066293f592111082ef339af1d384a23857c420e3d",
+    "schema.json": "aaf42d4f9cab86f7f9cc15b4fcc11e051b04890cbf6cd820ffa5728e1fb59bd0",
+    "sensitivity.csv": "92b5a01be64f44e130fe6f9d7fddca66825acd8688f8c911336486c9faded1ee",
+    "source_registry.csv": "13e34c074e60a9e69c0abc00dd53c59ca7bb32d43f235721ac64a2099176d8f1",
+    "validation.json": "20ebb9d4ad5a70c99b93832e57f7eba9a08400d581c56f1b8e12ee354d1a7dcb"
+  },
+  "protected_files": 301,
+  "reproduce": ".tools/road-routing/Scripts/python.exe data/cost_model.py --check",
+  "schema_version": "cost-model.1"
+}

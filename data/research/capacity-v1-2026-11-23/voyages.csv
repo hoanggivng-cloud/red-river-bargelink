@@ -1,0 +1,3 @@
+voyage_id,physical_vessel_id,departure_from,status,origin_id,dest_id,departure_utc,actual_vessel_assignment,schedule_evidence_file,logistics_ready
+SYN_J1,SYN_BOAT_A,SCHEDULE_TIME_V1.synthetic_windows.departure,synthetic,ICD001_BERTH,PORT001_BERTH,2026-11-24T03:00:00Z,MISSING,data/research/schedule-time-v1-2026-11-23/model_config.json,false
+SYN_J2,SYN_BOAT_B,SCHEDULE_TIME_V1.synthetic_windows.departure,synthetic,ICD001_BERTH,PORT001_BERTH,2026-11-24T03:00:00Z,MISSING,data/research/schedule-time-v1-2026-11-23/model_config.json,false

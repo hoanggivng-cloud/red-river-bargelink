@@ -1,0 +1,54 @@
+f5_path,owner,unit,required,source,tv1_value,reason,source_ref,status
+contract_version,TV1,identifier/text,True,Existing F5 offline envelope and explicit TV1 generation metadata,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+scenario_id,TV1,identifier/text,True,Existing F5 offline envelope and explicit TV1 generation metadata,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+data_status,TV1,identifier/text,True,Existing F5 offline envelope and explicit TV1 generation metadata,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+generation_method,TV1,identifier/text,True,Existing F5 offline envelope and explicit TV1 generation metadata,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+seed,TV1,identifier/text,True,Existing F5 offline envelope and explicit TV1 generation metadata,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.status,TV1,identifier/text,True,Existing F5 offline envelope and explicit TV1 generation metadata,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.reason,TV1,identifier/text,True,Existing F5 offline envelope and explicit TV1 generation metadata,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.industrial_parks[],TV2 + TV1 facility ID mapping,identifier/text,True,IDENTITY.nodes.node_id; KCN001..008/ICD001/PORT001 facility grouping,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.icd,TV2 + TV1 facility ID mapping,identifier/text,True,IDENTITY.nodes.node_id; KCN001..008/ICD001/PORT001 facility grouping,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.terminal,TV2 + TV1 facility ID mapping,identifier/text,True,IDENTITY.nodes.node_id; KCN001..008/ICD001/PORT001 facility grouping,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.beta_bps,TV1,basis_point,True,TV1 risk model/scenario and risk policy; not supplied by TV2 TIME,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.max_chartered_trips,TV1,identifier/text,True,Explicit TV1 scenario fixture/policy,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.emission_cap_kgco2e,TV1,kgCO2e whole lot,True,TV1 emissions inputs/policy; TV2 has no calibrated emissions dataset,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.shipments[].id,TV1,identifier/text,True,Explicit TV1 scenario fixture/policy,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.shipments[].park,TV2 + TV1 facility ID mapping,identifier/text,True,IDENTITY.nodes.node_id; KCN001..008/ICD001/PORT001 facility grouping,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.shipments[].terminal,TV2 + TV1 facility ID mapping,identifier/text,True,IDENTITY.nodes.node_id; KCN001..008/ICD001/PORT001 facility grouping,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.shipments[].n20,TV1,container,True,TV1 shipment fixture/input; CAPACITY fixtures are logic examples only,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.shipments[].n40,TV1,container,True,TV1 shipment fixture/input; CAPACITY fixtures are logic examples only,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.shipments[].ready_at,TV1,UTC datetime,True,TV1 shipment ready and HICT CY-ready deadline; actual booking absent,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.shipments[].cutoff_at,TV1,UTC datetime,True,TV1 shipment ready and HICT CY-ready deadline; actual booking absent,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.shipments[].truck_vnd_per_container,TV1,VND/container,True,ROAD_PRICE.prices.price_vnd; COST_MODEL symbolic coefficients; HANDLING.fees; BARGE.scenario_candidates,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.shipments[].penalty_vnd_per_container,TV1,VND/container,True,ROAD_PRICE.prices.price_vnd; COST_MODEL symbolic coefficients; HANDLING.fees; BARGE.scenario_candidates,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.shipments[].truck_kgco2e,TV1,kgCO2e whole lot,True,TV1 emissions inputs/policy; TV2 has no calibrated emissions dataset,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.trips[].id,TV1,identifier/text,True,Explicit TV1 scenario fixture/policy,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.trips[].icd,TV2 + TV1 facility ID mapping,identifier/text,True,IDENTITY.nodes.node_id; KCN001..008/ICD001/PORT001 facility grouping,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.trips[].terminal,TV2 + TV1 facility ID mapping,identifier/text,True,IDENTITY.nodes.node_id; KCN001..008/ICD001/PORT001 facility grouping,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.trips[].departure_at,TV1,UTC datetime,True,SCHEDULE_TIME scenario selected_departure_utc/barge_arrival_utc; actual_schedule MISSING,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.trips[].arrival_at,TV1,UTC datetime,True,SCHEDULE_TIME scenario selected_departure_utc/barge_arrival_utc; actual_schedule MISSING,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.trips[].capacity_teu,TV2,TEU/trip,True,CAPACITY.capacity_scenarios.available_teu,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.trips[].fixed_vnd,TV1,VND/trip,True,ROAD_PRICE.prices.price_vnd; COST_MODEL symbolic coefficients; HANDLING.fees; BARGE.scenario_candidates,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.trips[].chartered,TV1,identifier/text,True,Explicit TV1 scenario fixture/policy,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.pairs[].shipment,TV1,identifier/text,True,Explicit TV1 scenario fixture/policy,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.pairs[].trip,TV1,identifier/text,True,Explicit TV1 scenario fixture/policy,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.pairs[].multimodal_vnd_per_container,TV1,VND/container,True,ROAD_PRICE.prices.price_vnd; COST_MODEL symbolic coefficients; HANDLING.fees; BARGE.scenario_candidates,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.pairs[].p_bps,TV1,basis_point,True,TV1 risk model/scenario and risk policy; not supplied by TV2 TIME,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.pairs[].drayage_h,TV1,h integer,True,SCHEDULE_TIME.time_components + selected case/trip milestones,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.pairs[].terminal_buffer_h,TV1,h integer,True,SCHEDULE_TIME.time_components + selected case/trip milestones,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.pairs[].kgco2e,TV1,kgCO2e whole lot,True,TV1 emissions inputs/policy; TV2 has no calibrated emissions dataset,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.locks[].shipment,TV1,identifier/text,True,Explicit TV1 scenario fixture/policy,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+model.locks[].option,TV1,identifier/text,True,Explicit TV1 scenario fixture/policy,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+road_costs[].shipment,TV1,identifier/text,True,TV1 ID joins + TV2 event accounting ledger,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+road_costs[].basis,TV1,identifier/text,True,TV1 ID joins + TV2 event accounting ledger,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+road_costs[].components[].code,TV1,identifier/text,True,TV1 ID joins + TV2 event accounting ledger,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+road_costs[].components[].amount_vnd,TV1,VND/container,True,ROAD_PRICE.prices.price_vnd; COST_MODEL symbolic coefficients; HANDLING.fees; BARGE.scenario_candidates,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+multimodal_costs[].shipment,TV1,identifier/text,True,TV1 ID joins + TV2 event accounting ledger,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+multimodal_costs[].basis,TV1,identifier/text,True,TV1 ID joins + TV2 event accounting ledger,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+multimodal_costs[].components[].code,TV1,identifier/text,True,TV1 ID joins + TV2 event accounting ledger,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+multimodal_costs[].components[].amount_vnd,TV1,VND/container,True,ROAD_PRICE.prices.price_vnd; COST_MODEL symbolic coefficients; HANDLING.fees; BARGE.scenario_candidates,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+multimodal_costs[].trip,TV1,identifier/text,True,TV1 ID joins + TV2 event accounting ledger,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+trip_costs[].trip,TV1,identifier/text,True,TV1 ID joins + TV2 event accounting ledger,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+trip_costs[].basis,TV1,identifier/text,True,TV1 ID joins + TV2 event accounting ledger,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+trip_costs[].components[].code,TV1,identifier/text,True,TV1 ID joins + TV2 event accounting ledger,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING
+trip_costs[].components[].amount_vnd,TV1,VND/trip,True,ROAD_PRICE.prices.price_vnd; COST_MODEL symbolic coefficients; HANDLING.fees; BARGE.scenario_candidates,,,,REQUIRES_TV1_FIXTURE_OR_EXPLICIT_SOURCE_BINDING

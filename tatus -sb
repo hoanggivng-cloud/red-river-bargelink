@@ -1,0 +1,5 @@
+  feat/tv1-tv2-integration[m af1c6f0 [[34morigin/feat/tv1-tv2-integration[m] feat: integrate TV1 optimizer contract and TV2 logistics data
+  feat/tv2-logistics-data [m d38bb85 [[34morigin/feat/tv2-logistics-data[m] docs(data): audit location evidence and road access
+  feature/data-locations  [m 7b701fd [[34morigin/feature/data-locations[m]  data tọa độ các cảng
+  feature/optimizer-f4    [m 86c4611 [[34morigin/feature/optimizer-f4[m] feat(optimizer): implement MILP toy solver and validator
+* [32mmain                    [m 33a134d [[34morigin/main[m] Delete docs/requirements/SRS_v0.1.md

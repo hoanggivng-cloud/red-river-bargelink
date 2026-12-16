@@ -1,0 +1,13 @@
+gap_id,field,status,required_public_evidence,impact,logistics_ready
+ST_G01,exact_od_current_service,UNVERIFIED,Carrier or terminal dated operating notice naming Que Vo to HICT,No current exact OD operational confirmation,false
+ST_G02,barge_departure_arrival,MISSING,Dated public voyage timetable with ETD ETA timezone and revision date,Cannot pick an actual voyage,false
+ST_G03,icd_receiving_and_cutoff,MISSING,Voyage specific dry laden export receiving window and acceptance cutoff,May miss selected barge,false
+ST_G04,hict_receiving_and_cy_cutoff,MISSING,Mother vessel booking and terminal query including ETA dry drop-off CY close and barge reception applicability,Seven day policy alone insufficient,false
+ST_G05,si_vgm_customs,MISSING,Booking and official documentation deadlines plus completion timestamps,Physical CY readiness alone does not ensure export acceptance,false
+ST_G06,road_actual_times_16_od,MISSING,Anonymized timestamp observations or public comparable journey data by time of day season and truck type,All road run and queue values remain missing,false
+ST_G07,barge_actual_running,MISSING,Exact OD timestamp observations direction season and waterway conditions,Generic 10h and bundled 2 days not exact measurements,false
+ST_G08,queues_and_handling,MISSING,Timestamped ICD and HICT receipt loading berth wait unloading boundaries,No calibrated delay distributions,false
+ST_G09,truck_access,UNVERIFIED,Vehicle dimensions gross weights permits and conditional route compliance,OSM filtered paths not valid container route certification,false
+ST_G10,capacity_booking,MISSING,Dated allocatable capacity and booking acceptance confirmation,Cannot confirm shipment can board,false
+ST_G11,policy_granularity,UNVERIFIED,Booking specific seven day reception interpretation and later revisions,Do not infer exact 168h window or free storage,false
+ST_G12,calendar_and_buffer,MISSING,Official operating calendars holiday notices and observed variability,Scenario buffer is synthetic not reliability guarantee,false

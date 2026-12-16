@@ -1,0 +1,51 @@
+name: OCR Docker image
+on:
+  pull_request:
+    paths:
+      - 'services/ocr/**'
+      - '.github/workflows/ocr-docker.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'services/ocr/**'
+      - '.github/workflows/ocr-docker.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (Python 3.11, with the OCR extra; models fetched at build)
+        run: >-
+          docker build
+          --build-arg PYTHON_VERSION=3.11
+          --build-arg INSTALL_OCR=true
+          -t bargelink-ocr:ci
+          services/ocr
+      - name: Only one OpenCV distribution is installed
+        run: >-
+          docker run --rm bargelink-ocr:ci
+          sh -c "pip list 2>/dev/null | grep -i opencv; test \$(pip list 2>/dev/null | grep -ci opencv) -eq 1"
+      - name: Offline run - five receipts, wrong format, truncated image, caller timeout
+        run: |
+          docker run -d --name ocr --network none bargelink-ocr:ci
+          docker cp services/ocr/tests/fixtures ocr:/tmp/fixtures
+          docker cp services/ocr/scripts/smoke_test.py ocr:/tmp/smoke_test.py
+          docker exec ocr python /tmp/smoke_test.py --url http://127.0.0.1:8000 \
+            --fixtures /tmp/fixtures --mode offline
+      - name: Models missing (offline) - PDF text works, photos get 503
+        run: |
+          docker run -d --name ocr-nomodel --network none \
+            -e HOME=/tmp/empty -e PADDLE_PDX_CACHE_HOME=/tmp/empty bargelink-ocr:ci
+          docker cp services/ocr/tests/fixtures ocr-nomodel:/tmp/fixtures
+          docker cp services/ocr/scripts/smoke_test.py ocr-nomodel:/tmp/smoke_test.py
+          docker exec ocr-nomodel python /tmp/smoke_test.py --url http://127.0.0.1:8000 \
+            --fixtures /tmp/fixtures --mode model-missing
+      - name: Service logs
+        if: always()
+        run: |
+          docker logs ocr || true
+          docker logs ocr-nomodel || true

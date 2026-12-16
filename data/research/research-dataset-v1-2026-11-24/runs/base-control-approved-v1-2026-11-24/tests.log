@@ -1,0 +1,81 @@
+data/research/data-contract-v1-2026-11-24/tests
+test_actual_schema_rejects_missing_price_and_fractional_hours (test_data_contract.ContractTests.test_actual_schema_rejects_missing_price_and_fractional_hours) ... ok
+test_capacity_time_and_external_guards (test_data_contract.ContractTests.test_capacity_time_and_external_guards) ... ok
+test_complete_explicit_research_policy (test_data_contract.ContractTests.test_complete_explicit_research_policy) ... ok
+test_cost_double_count_or_wrong_code_rejected (test_data_contract.ContractTests.test_cost_double_count_or_wrong_code_rejected) ... ok
+test_existing_eight_fixtures_use_actual_schema (test_data_contract.ContractTests.test_existing_eight_fixtures_use_actual_schema) ... ok
+test_missing_assumption_and_silent_zero_blocked (test_data_contract.ContractTests.test_missing_assumption_and_silent_zero_blocked) ... ok
+test_routes_require_explicit_exception_and_never_known_ban (test_data_contract.ContractTests.test_routes_require_explicit_exception_and_never_known_ban) ... ok
+test_scenario_mix_rejected (test_data_contract.ContractTests.test_scenario_mix_rejected) ... ok
+test_source_data_cannot_be_exported (test_data_contract.ContractTests.test_source_data_cannot_be_exported) ... ok
+test_trusted_snapshot_preserves_32_missing (test_data_contract.ContractTests.test_trusted_snapshot_preserves_32_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.045s
+
+OK
+
+data/research/research-dataset-v1-2026-11-24/tests
+test_all_eight_existing_fixtures_validate_not_operational (test_research_dataset.DatasetTests.test_all_eight_existing_fixtures_validate_not_operational) ... ok
+test_ambiguous_source_and_scenario_mismatch_block (test_research_dataset.DatasetTests.test_ambiguous_source_and_scenario_mismatch_block) ... ok
+test_default_template_blocks_without_creating_orders (test_research_dataset.DatasetTests.test_default_template_blocks_without_creating_orders) ... ok
+test_invalid_numbers_rejected (test_research_dataset.DatasetTests.test_invalid_numbers_rejected) ... ok
+test_missing_road_time_never_zero (test_research_dataset.DatasetTests.test_missing_road_time_never_zero) ... ok
+test_missing_weight_and_budget_block (test_research_dataset.DatasetTests.test_missing_weight_and_budget_block) ... ok
+test_no_pooling_between_trips (test_research_dataset.DatasetTests.test_no_pooling_between_trips) ... ok
+test_reproducible_blocked_artifacts (test_research_dataset.DatasetTests.test_reproducible_blocked_artifacts) ... ok
+test_road_deadline_boundary_and_late (test_research_dataset.DatasetTests.test_road_deadline_boundary_and_late) ... ok
+test_source_binding_exact_integer_and_lineage (test_research_dataset.DatasetTests.test_source_binding_exact_integer_and_lineage) ... ok
+test_sources_use_frozen_package_and_keep_32_missing (test_research_dataset.DatasetTests.test_sources_use_frozen_package_and_keep_32_missing) ... ok
+test_weight_aggregates_multiple_eligible_lots_per_trip (test_research_dataset.DatasetTests.test_weight_aggregates_multiple_eligible_lots_per_trip) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.106s
+
+OK
+
+data/research/tv1-scenario-inputs-v1-2026-11-24/tests
+test_all_numeric_assumptions_and_53_contract_fields_filled (test_tv1_inputs.TV1InputsTests.test_all_numeric_assumptions_and_53_contract_fields_filled) ... ok
+test_cost_reconciliation_and_both_signs (test_tv1_inputs.TV1InputsTests.test_cost_reconciliation_and_both_signs) ... ok
+test_coverage_and_actual_f5_schema (test_tv1_inputs.TV1InputsTests.test_coverage_and_actual_f5_schema) ... ok
+test_fixed_seed_reproduces_every_generated_byte (test_tv1_inputs.TV1InputsTests.test_fixed_seed_reproduces_every_generated_byte) ... ok
+test_hypothetical_approval_contract_probe_only (test_tv1_inputs.TV1InputsTests.test_hypothetical_approval_contract_probe_only) ... ok
+test_independent_deadline_gross_and_icd_checks (test_tv1_inputs.TV1InputsTests.test_independent_deadline_gross_and_icd_checks) ... ok
+test_no_known_forbidden_routes_and_explicit_profile_allowlist (test_tv1_inputs.TV1InputsTests.test_no_known_forbidden_routes_and_explicit_profile_allowlist) ... ok
+test_risk_deadline_and_whole_lot_emissions_units (test_tv1_inputs.TV1InputsTests.test_risk_deadline_and_whole_lot_emissions_units) ... ok
+test_source_road_price_stays_missing (test_tv1_inputs.TV1InputsTests.test_source_road_price_stays_missing) ... ok
+test_unapproved_configuration_cannot_export (test_tv1_inputs.TV1InputsTests.test_unapproved_configuration_cannot_export) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.213s
+
+OK
+
+data/research/tv1-scenario-signoff-v1-2026-11-24/tests
+test_approval_and_source_protection (test_signoff.SignoffTests.test_approval_and_source_protection) ... ok
+test_capacity_exact_boundary_and_overload_single_trip (test_signoff.SignoffTests.test_capacity_exact_boundary_and_overload_single_trip) ... ok
+test_counts_and_no_solver_feasible_witness (test_signoff.SignoffTests.test_counts_and_no_solver_feasible_witness) ... ok
+test_deadline_and_icd_exact_boundary_plus_one_second (test_signoff.SignoffTests.test_deadline_and_icd_exact_boundary_plus_one_second) ... ok
+test_emissions_exact_boundary_and_one_kg_failure (test_signoff.SignoffTests.test_emissions_exact_boundary_and_one_kg_failure) ... ok
+test_risk_conversion_and_independent_r4_effect (test_signoff.SignoffTests.test_risk_conversion_and_independent_r4_effect) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.080s
+
+OK
+
+data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/tests
+test_cost_conflict_and_double_count_fail (test_base_export.BaseExportTests.test_cost_conflict_and_double_count_fail) ... ok
+test_historical_prices_and_source_status_unchanged (test_base_export.BaseExportTests.test_historical_prices_and_source_status_unchanged) ... ok
+test_only_new_request_approved_and_numeric_parameters_unchanged (test_base_export.BaseExportTests.test_only_new_request_approved_and_numeric_parameters_unchanged) ... ok
+test_pipeline_contract_and_independent_prechecks (test_base_export.BaseExportTests.test_pipeline_contract_and_independent_prechecks) ... ok
+test_reproduction_bytes_and_real_schema (test_base_export.BaseExportTests.test_reproduction_bytes_and_real_schema) ... ok
+test_road_unknown_not_silently_permitted_and_source_data_blocked (test_base_export.BaseExportTests.test_road_unknown_not_silently_permitted_and_source_data_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.333s
+
+OK
+
+Original TV2 CLI --check
+{"artifacts": 6, "status": "PASS_RESEARCH_ONLY", "milp_executed": false}

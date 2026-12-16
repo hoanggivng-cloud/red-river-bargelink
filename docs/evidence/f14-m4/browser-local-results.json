@@ -1,0 +1,134 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "source": "fa8a48ff32dc681961c195e158066429a5a5446e + working M4",
+  "results": [
+    {
+      "case": "wrong credentials",
+      "status": "PASS"
+    },
+    {
+      "case": "real login and live dashboard",
+      "status": "PASS"
+    },
+    {
+      "case": "credentialed direct-loopback CORS and HttpOnly cookie",
+      "status": "PASS"
+    },
+    {
+      "case": "refresh restoration",
+      "status": "PASS"
+    },
+    {
+      "case": "dashboard/F2 pagination-search/F5 30 scenarios/F3 locked",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "case": "dashboard/F2 pagination-search/F5 30 scenarios/F3 locked",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "case": "multi-tab restore, shared CSRF and logout propagation",
+      "status": "PASS"
+    },
+    {
+      "case": "CSRF rejection without replay, explicit session verification",
+      "status": "PASS"
+    },
+    {
+      "case": "all five Backend roles; capability false keeps planning disabled",
+      "status": "PASS"
+    },
+    {
+      "case": "server-side idle expiry and revocation remove verified UI identity",
+      "status": "PASS"
+    },
+    {
+      "case": "explicit unverified Demo, mock EIR, 3D transport map and remount/logout",
+      "map": {
+        "leaflet": true,
+        "vehicles": 3
+      },
+      "status": "PASS"
+    }
+  ],
+  "cookie": {
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "Strict"
+  },
+  "businessWrites": [],
+  "javascriptExceptions": [],
+  "consoleErrors": [],
+  "failedNetwork": [],
+  "expectedAuthErrors": [
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/login",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/logout",
+      "status": 403
+    },
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/me",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3352/api/v1/auth/me",
+      "status": 401
+    }
+  ],
+  "httpsBrowser": "NOT_TESTED",
+  "f10CapabilityOff": "Unavailable view, no enabled seed shortcut at 390/1440",
+  "fixtureCounts": {
+    "scenarios": 30,
+    "shipments": 671,
+    "containers": 1666,
+    "teu": 2694,
+    "trips": 90,
+    "tariffs": 2774,
+    "plans": 0
+  },
+  "businessFingerprintsUnchanged": true,
+  "sourceCommit": "78707f1247b0b85bf9829a69bd337e0fc4db7154",
+  "sourceFilesSha256": {
+    "apps/frontend/src/context/authSession.ts": "6bb5e09df9dca6b7f6ac734d2118f12e35fa16567cdc187903f32e77e2704c0f",
+    "apps/frontend/src/context/authController.ts": "e8bd3bd27aafa24f2b3d5246f9de73587602ca2b9b3d2660d1cfc1827651ae2c",
+    "apps/frontend/src/api/auth.ts": "9c030bfb43e3a5bce3b0d3646e14784c921b7ca3e6b424f7d5926776a2ca7fd8",
+    "apps/frontend/src/api/client.ts": "d8b7067fad9b5671b696b3c3d00b224e3e65ff77d6b70a097454109c8e0a6ba7"
+  }
+}

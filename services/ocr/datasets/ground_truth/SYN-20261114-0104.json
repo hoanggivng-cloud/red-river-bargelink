@@ -1,0 +1,23 @@
+{
+  "container_number": "JTTU9162548",
+  "data_status": "SYNTHETIC",
+  "defect": "none",
+  "event_time_local": "14/10/2026 08:35",
+  "event_time_utc": "2026-10-14T01:35:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "ICD001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0052",
+  "placeholder_travel_hours": 9.0,
+  "receipt_no": "SYN-000104",
+  "sample_id": "SYN-20261114-0104",
+  "size_type_code": "20GP",
+  "source_kind": "pdf_scan",
+  "teu": 1,
+  "transaction_type": "GATE_OUT",
+  "vehicle_mode": "truck",
+  "vehicle_name": "SYN-1843"
+}

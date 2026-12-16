@@ -1,0 +1,553 @@
+{
+  "scenario_id": "HYB_LOW_DRY_R4",
+  "external_checks": {
+    "road_times": {
+      "HYB_LOW_DRY_R4_L001": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L002": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L003": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L004": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L005": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L006": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L007": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L008": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L009": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L010": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L011": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L012": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      },
+      "HYB_LOW_DRY_R4_L013": {
+        "planned_elapsed_h": 8,
+        "reason": "Hybrid ASSUMED full ROAD elapsed (same 8 h convention as BASE); exact road times MISSING",
+        "source_ref": "hybrid_config ROAD_PLANNED_ELAPSED_H"
+      }
+    },
+    "shipment_gross": {
+      "HYB_LOW_DRY_R4_L001": {
+        "kg_per_lot": 52850,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L001]"
+      },
+      "HYB_LOW_DRY_R4_L002": {
+        "kg_per_lot": 53200,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L002]"
+      },
+      "HYB_LOW_DRY_R4_L003": {
+        "kg_per_lot": 41200,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L003]"
+      },
+      "HYB_LOW_DRY_R4_L004": {
+        "kg_per_lot": 56300,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L004]"
+      },
+      "HYB_LOW_DRY_R4_L005": {
+        "kg_per_lot": 13800,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L005]"
+      },
+      "HYB_LOW_DRY_R4_L006": {
+        "kg_per_lot": 49100,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L006]"
+      },
+      "HYB_LOW_DRY_R4_L007": {
+        "kg_per_lot": 41000,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L007]"
+      },
+      "HYB_LOW_DRY_R4_L008": {
+        "kg_per_lot": 11000,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L008]"
+      },
+      "HYB_LOW_DRY_R4_L009": {
+        "kg_per_lot": 20750,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L009]"
+      },
+      "HYB_LOW_DRY_R4_L010": {
+        "kg_per_lot": 19150,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L010]"
+      },
+      "HYB_LOW_DRY_R4_L011": {
+        "kg_per_lot": 24700,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L011]"
+      },
+      "HYB_LOW_DRY_R4_L012": {
+        "kg_per_lot": 72300,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L012]"
+      },
+      "HYB_LOW_DRY_R4_L013": {
+        "kg_per_lot": 17850,
+        "reason": "SYNTHETIC net cargo (triangular, seeded) + ASSUMED tare",
+        "source_ref": "scenario.json lots[HYB_LOW_DRY_R4_L013]"
+      }
+    },
+    "trip_weight_budgets": {
+      "HYB_LOW_DRY_R4_J1": {
+        "available_container_gross_kg": 937500,
+        "reason": "DERIVED published DWT x bookable share x ASSUMED season factor; DWT is not a certified cargo allowance",
+        "source_ref": "capacity-v1 TC011_DWT/ND54_DWT + hybrid_config"
+      },
+      "HYB_LOW_DRY_R4_J2": {
+        "available_container_gross_kg": 937500,
+        "reason": "DERIVED published DWT x bookable share x ASSUMED season factor; DWT is not a certified cargo allowance",
+        "source_ref": "capacity-v1 TC011_DWT/ND54_DWT + hybrid_config"
+      },
+      "HYB_LOW_DRY_R4_C1": {
+        "available_container_gross_kg": 1267200,
+        "reason": "DERIVED published DWT x bookable share x ASSUMED season factor; DWT is not a certified cargo allowance",
+        "source_ref": "capacity-v1 TC011_DWT/ND54_DWT + hybrid_config"
+      }
+    }
+  },
+  "icd_loading_checks": [
+    {
+      "shipment": "HYB_LOW_DRY_R4_L001",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T14:00:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T15:00:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L001",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T14:00:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T15:00:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L001",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T14:00:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T15:00:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L002",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T09:30:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T10:30:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L002",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T09:30:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T10:30:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L002",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T09:30:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T10:30:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L003",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T21:30:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T22:30:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L003",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T21:30:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T22:30:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L003",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T21:30:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T22:30:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L004",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T10:30:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T11:30:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L004",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T10:30:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T11:30:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L004",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T10:30:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T11:30:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L005",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T09:00:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T10:00:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L005",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T09:00:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T10:00:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L005",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T09:00:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T10:00:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L006",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T21:30:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T22:30:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L006",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T21:30:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T22:30:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L006",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T21:30:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T22:30:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L007",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T12:00:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T13:00:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L007",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T12:00:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T13:00:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L007",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T12:00:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T13:00:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L008",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T19:30:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T20:30:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L008",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T19:30:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T20:30:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L008",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T19:30:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T20:30:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L009",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T03:00:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T04:00:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L009",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T03:00:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T04:00:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L009",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T03:00:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T04:00:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L010",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T15:00:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T16:00:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L010",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T15:00:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T16:00:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L010",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T15:00:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T16:00:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L011",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T18:30:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T19:30:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L011",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T18:30:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T19:30:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L011",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T18:30:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T19:30:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L012",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T20:30:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T21:30:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L012",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T20:30:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T21:30:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L012",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T20:30:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T21:30:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L013",
+      "trip": "HYB_LOW_DRY_R4_J1",
+      "accept_complete_utc": "2027-01-25T18:30:00Z",
+      "icd_cutoff_utc": "2027-01-26T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T19:30:00Z",
+      "departure_utc": "2027-01-26T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L013",
+      "trip": "HYB_LOW_DRY_R4_J2",
+      "accept_complete_utc": "2027-01-25T18:30:00Z",
+      "icd_cutoff_utc": "2027-01-29T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T19:30:00Z",
+      "departure_utc": "2027-01-29T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    },
+    {
+      "shipment": "HYB_LOW_DRY_R4_L013",
+      "trip": "HYB_LOW_DRY_R4_C1",
+      "accept_complete_utc": "2027-01-25T18:30:00Z",
+      "icd_cutoff_utc": "2027-01-28T01:00:00Z",
+      "earliest_loading_complete_utc": "2027-01-25T19:30:00Z",
+      "departure_utc": "2027-01-28T03:00:00Z",
+      "status": "PASS",
+      "basis": "HYBRID_ASSUMED_ICD_WINDOW_NOT_REAL_CUTOFF (accept=ready+T01 mode; load=+T02 mode; ICD cut-off=departure-2h ASSUMED)"
+    }
+  ],
+  "solver_mode_parameters": {
+    "epsilon_kgco2e": 4968,
+    "delta_vnd": 3870558,
+    "label": "ASSUMED PENDING_APPROVAL (TV1)"
+  }
+}

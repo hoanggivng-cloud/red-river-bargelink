@@ -1,0 +1,23 @@
+{
+  "container_number": "WIXU4710043",
+  "data_status": "SYNTHETIC",
+  "defect": "bad_check_digit",
+  "event_time_local": "14/09/2026 13:20",
+  "event_time_utc": "2026-09-14T06:20:00Z",
+  "expected_can_confirm": false,
+  "generator_seed": 20261114,
+  "iso6346_valid": false,
+  "issuer_code": "ICD001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0008",
+  "placeholder_travel_hours": 28.4,
+  "receipt_no": "SYN-000016",
+  "sample_id": "SYN-20261114-0016",
+  "size_type_code": "42G1",
+  "source_kind": "pdf_scan",
+  "teu": 2,
+  "transaction_type": "GATE_OUT",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-6510"
+}

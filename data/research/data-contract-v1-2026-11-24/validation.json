@@ -1,0 +1,11 @@
+{
+  "schema": "EXPORTED_FROM_EXISTING_F5Input",
+  "contract_version": "f5-offline.1",
+  "datasets_read": 9,
+  "recovered_files_verified": 56,
+  "source_data_export": "BLOCKED",
+  "research_dataset": "BLOCKED_PENDING_EXPLICIT_TV1_FIXTURE_AND_POLICY",
+  "missing_road_prices": 32,
+  "logistics_ready": false,
+  "milp_executed": false
+}

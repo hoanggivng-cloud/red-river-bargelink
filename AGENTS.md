@@ -2,6 +2,7 @@
 
 > Bối cảnh dự án cho mọi AI agent (Claude Code, Cursor, Copilot, Codex…). Đọc file này trước khi làm bất kỳ việc gì.
 > Giữ file < 200 dòng. Cập nhật mục "Quyết định đã chốt" mỗi khi nhóm chốt điều gì mới.
+> Đọc [PROJECT_MEMORY.md](PROJECT_MEMORY.md) trước khi tiếp tục; bộ nhớ có ngày và phạm vi nhánh, phải đối chiếu với Git hiện tại.
 
 ## 1. Dự án
 - **Tên:** Red River BargeLink – hệ thống tối ưu phân bổ container xuất khẩu giữa xe tải và sà lan, tuyến Bắc Ninh – Hải Phòng.
@@ -72,9 +73,34 @@ Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm rà
 | 19/10/2026 | Không phỏng vấn, không xin báo giá doanh nghiệp. Dữ liệu chỉ từ nguồn công khai, bài báo và giả lập (phương án dự phòng mục 5.3 bản đề xuất) |
 | 19/10/2026 | Phí cao tốc: Nghị định 130/2024 chỉ áp dụng cao tốc do Nhà nước đầu tư; trạm BOT tra biểu phí riêng |
 | 19/10/2026 | Một người đảm nhận cả TV1 và TV2 |
+| 16/11/2026 | Người dùng xác nhận phụ trách TV1 + TV2; tác vụ hiện tại chỉ sửa pipeline TV2, giữ nguyên F4/F5 và routing baseline |
+| 22/11/2026 | TV1/TV2 chọn KCN001 tại 21.154216, 106.130375 làm REFERENCE_ACCESS_POINT cho nghiên cứu; giữ PENDING, không xác nhận cổng chính thức; chỉ ghi hồ sơ/registry đề xuất, giữ dữ liệu gốc và 16 tuyến baseline |
+| 22/11/2026 | Chọn KCN002 tại 21.124054, 106.222169 làm REFERENCE_ACCESS_POINT nghiên cứu ở lối vào đường Võ Văn Kiệt nối QL18; giữ PENDING/logistics_ready=false, chỉ ghi hồ sơ/registry đề xuất, giữ baseline và 16 tuyến |
+| 22/11/2026 | Chọn KCN003 tại 21.138441, 106.178677 làm REFERENCE_ACCESS_POINT nghiên cứu; Street View 05/2025 theo người dùng, lối vào đường Võ Nguyên Giáp; giữ PENDING/logistics_ready=false, baseline và 16 tuyến không đổi |
+| 22/11/2026 | KCN004 giữ 21.202861, 106.000222 làm REFERENCE_ACCESS_POINT nghiên cứu vì chưa xác định cổng chung; giữ PENDING/logistics_ready=false, không xác nhận cổng hoặc quyền xe container; baseline và routing giữ nguyên |
+| 22/11/2026 | KCN005 chọn 21.209353, 105.963097 làm REFERENCE_ACCESS_POINT chỉ cho Yên Phong II-C (Viglacera), không đại diện mọi phân khu; giữ PENDING/logistics_ready=false, chỉ ghi hồ sơ/registry đề xuất, baseline và routing giữ nguyên |
+| 22/11/2026 | KCN006 chọn 21.119255, 105.999263 làm REFERENCE_ACCESS_POINT nghiên cứu gần đường lớn; giữ PENDING/logistics_ready=false, không xác nhận quyền xe container; chỉ ghi hồ sơ/registry đề xuất, baseline và routing giữ nguyên |
+| 22/11/2026 | Chốt KCN007 21.101399/105.988489 và KCN008 21.130999/106.098371; duyệt 12 điểm cho nghiên cứu trong identity-routing-v1-2026-11-22, dùng RESEARCH_APPROVED riêng và giữ PENDING/logistics_ready=false; cho phép tính 16 tuyến mới bằng graph OSM hiện có, giữ baseline/F4/F5/stash |
+| 11/12/2026 | Người dùng thống nhất không áp ngưỡng container cứng: F4 tính hòa vốn theo chi phí/đơn vị/số chuyến; F5 phân bổ theo mục tiêu và ràng buộc hiện có, không dùng n* để chặn chuyến. Chỉ đồng bộ BA/README, không đổi core/contract/dữ liệu hoặc phê duyệt vận hành |
+| 13/12/2026 | CORS hỗ trợ danh sách FRONTEND_ORIGINS theo môi trường; local cho localhost và 127.0.0.1, LAN/domain khai báo rõ; giữ tương thích biến đơn khi chạy NestJS trực tiếp |
+| 14/12/2026 | Người dùng giao nối cả dữ liệu và chọn lô → tối ưu → lưu → kết quả; triển khai luồng nghiên cứu Hybrid riêng trên DB test, giữ nhãn synthetic/PENDING/logistics_ready=false, BASE v1/v2 và dữ liệu nguồn không đổi |
+| 14/12/2026 | F4 dùng Scenario → Lô → Chuyến, giữ cả so chi phí và hòa vốn động bằng lõi f4.1; không cộng phí tùy ý, không tự chia phí charter, thiếu phí/phạm vi thì chặn kết luận; F5 MILP và trạng thái phê duyệt không đổi |
+| 14/12/2026 | Người dùng cho phép F4 Total Logistics Cost theo giả định nghiên cứu có căn cứ và công khai nguồn/độ nhạy; thêm overlay riêng, không sửa Hybrid/f4.1/F5. Charter tính toàn tập lô, không chia phí xuống lô; kết quả chưa được xác minh vận hành |
+| 14/12/2026 | User approved experimental F4-F5-F7 TLC pipeline on a separate branch; separate terminal fees BASE with disclosed toll/storage/charter assumptions, per-pair risk and charter once per trip; not official cost approval. Preserve original Hybrid/default flow and frozen MILP/core contracts; no push/merge. |
+| 14/12/2026 | User authorized multi-scenario TLC E2E for the 19 source-admitted Hybrid scenarios on an independent test DB. Use a pinned per-scenario registry, retain original admission/validator and 11 gross rejections; legacy remains default, assumptions are not officially approved, no MILP/core-contract/Hybrid changes or push/merge. |
 | (chờ chốt) | Phạm vi KCN: Bắc Ninh cũ (trước sáp nhập Bắc Giang), đề xuất 7 cụm: Quế Võ, Yên Phong, VSIP Bắc Ninh, Tiên Sơn, Đại Đồng–Hoàn Sơn, Thuận Thành, Gia Bình |
+| 14/12/2026 | F7 Mô phỏng và Backend Hybrid dùng chung bố cục Frontend; giữ nguyên nghiệp vụ/API/DB/F4/F5/TLC default. ALL_ROAD vi phạm R7 vẫn là tham chiếu có cảnh báo; không thay dữ liệu thiếu bằng 0/Mock hoặc tạo heuristic. |
+| 14/12/2026 | F4 Backend dùng một trang ba bước: checkbox chọn lô → chuyến được Backend kiểm tra → so sánh; phần trăm chuyển chính xác sang bps, giữ cấu hình và pipeline TLC/f4.1/F5/Hybrid. Nguồn/giả định/độ nhạy thu gọn; không tự suy đoán khả năng ghép hoặc ngưỡng hòa vốn chung. |
+| 14/12/2026 | Người dùng giao hoàn thiện gross-allocation.v1 và E2E mới chỉ trong TLC thử nghiệm: từ chối gross=0 cho lô có container, giữ mặc định/legacy bảo thủ, registry riêng và DB độc lập; đây là cho phép triển khai kiểm thử, không phải phê duyệt chính sách của TV1. |
+| 16/12/2026 | PR #88: người dùng yêu cầu Frontend giữ bản main, conflict ngoài Frontend ưu tiên nhánh PR; bảo toàn thay đổi chưa commit và worktree main-merge cũ. |
+| 16/12/2026 | Resolve open PR #90/#91/#94/#95/#96/#97 conflicts without losing work: keep main application/UI/data, preserve source variants in docs/archive with SHA-256/Git blob manifests; keep unique documentation. |
 
 ## 9. Câu hỏi còn mở
 - Chọn solver chính: OR-Tools hay PuLP + CBC.
 - Văn bản gốc phí hạ tầng cảng Hải Phòng đang hiệu lực.
 - Cảng đích đại diện cho khu Đình Vũ.
+
+## 10. Bộ nhớ tiến độ
+- Đầu phiên đọc PROJECT_MEMORY.md; kiểm tra nhánh, status và commit mới trước khi dùng kết quả cũ.
+- Sau công việc đáng kể, cập nhật memory với kết quả kiểm tra thực chạy và bước tiếp theo; không dùng báo cáo lịch sử để tự đánh PASS.
+- Bảo toàn sửa đổi chưa commit và stash; không tự apply/pop/drop stash, commit hoặc push khi chưa được giao.

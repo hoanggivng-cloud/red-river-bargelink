@@ -1,0 +1,7 @@
+[
+  {
+    "manifest": "data\\research\\capacity-v1-2026-11-23\\manifest.json",
+    "missing_input": "AGENTS.md",
+    "expected_sha256": "a474580e6004be2fb82c9efdba1a37b1e9a36e6cabf66d511f7ac4086e01aecc"
+  }
+]

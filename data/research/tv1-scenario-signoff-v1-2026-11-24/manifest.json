@@ -1,0 +1,20 @@
+{
+  "version": "tv1-scenario-signoff-v1-2026-11-24",
+  "research_approved": false,
+  "milp_run": false,
+  "sha256": {
+    "data/research/tv1-scenario-inputs-v1-2026-11-24/manifest.json": "8d4c942ff1bb33deb099ee127c38460fe68205050c296299f6fa5e237a04e631",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/.gitattributes": "8c2e9e6cc53f60e1064c9a1d60450ab9bdb16293192a5bdda7155c6a338789a4",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/audit.json": "0227292d894302a6c59bcfc86ae57c50af30ca6743841699f16571cad0b0844c",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/audit.py": "b29422cc622db1888145884a16b0b716e8d195e2bfc8073e4ce53df67733ab40",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/cost_audit.csv": "f80e6537324de262ea9b49f83200f3f065f785dae2b762ae25299b2d868d7569",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/field_audit.csv": "b494257566aa1dfc8dfb0aed5ed49c2d753198492af08554109eb432f12ea32c",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/pair_audit.csv": "76ba6a23c286f87e43835844935aa2c8bb4c4ce92afaf2c6083ec8d333a51a8c",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/report.md": "94669f53bad44fe6f79d46b6e02aba3a4240b69509b414b123f39704d5a96e2d",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/signoff.csv": "b2ee2650f44b428999557ca094fef50ee9c7b52e8004e7886da5d8bd11ac4ff7",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/source_lock.json": "778aca485e98e09ac9f40425d988ed96f87b6645adf9b118798347b67dc51b01",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/tests/test_signoff.py": "ded44e1f55da8355377a64bf07ed10235fce68cc0d8687d054aed154c6ddc65c",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/tests.log": "e22bbb15291bc5455e843e906f4d68d9a2eb3c5b75615faa3caca11bfc3c89e2",
+    "data/research/tv1-scenario-signoff-v1-2026-11-24/verification.md": "95aba3a4d6f0128b244b6c26e69e4706c229cfccc373cbeaa2b6c435ee4ca711"
+  }
+}

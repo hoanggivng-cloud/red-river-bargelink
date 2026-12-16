@@ -1,37 +1,18 @@
-# Kiểm thử Foundation thực tế
+# Kiểm thử Red River BargeLink
 
-Owner: TV4 + TV5; TV1 quản lý CI. Chỉ kiểm tra foundation; không có test hay code nghiệp vụ W2–W8.
+Thư mục này giữ tài liệu kiểm thử chung và `domain-schema-v1.sql`; test thực thi nằm trong từng module.
 
-## Điều kiện
+| Phạm vi | Vị trí / lệnh từ thư mục module |
+|---|---|
+| Backend | `apps/backend`: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` |
+| Frontend | `apps/frontend`: `npm run lint`, `npm run typecheck`, `npm run build`; chọn `test:*` theo chức năng |
+| Optimizer/OCR | `services/<service>`: cài dev dependencies, `ruff check .`, `pytest` |
+| Dữ liệu | Hướng dẫn check/rebuild theo [mục lục dữ liệu](../docs/data/README.md); không sửa hash/expected để ép PASS |
 
-Stack Compose đang chạy, migration đã áp dụng, `apps/backend/.env` trỏ DB local (mặc định localhost:5433). Backend local cần `npm ci` và `npm run build` để integration test nạp Prisma Client đã biên dịch. Không commit `.env`. Browser mặc định là Chrome có sẵn, chạy headless, profile test riêng. Xem [Playwright browsers](https://playwright.dev/docs/browsers#google-chrome--microsoft-edge).
+Đã có test xuyên service: [F5 Backend–Python interop](../services/optimizer/tests/interop/README.md), các integration spec trong `apps/backend/src/integrations/` và [browser demo F4/F5](../docs/evidence/optimizer-live-browser/README.md). Cần service/cấu hình và cờ opt-in tương ứng; suite mặc định không bao gồm mọi test tích hợp/hiệu năng.
 
-Từ repo root, PowerShell:
+Test có mock, fixture hoặc synthetic chỉ chứng minh đúng trong phạm vi đó. Phân biệt real HTTP với solver/transport giả lập; không ghi PASS cho test skip/chưa chạy. Các báo cáo bằng chứng là kết quả của phiên được ghi, không phải lần chạy hiện tại.
 
-```powershell
-Push-Location apps/backend
-npm ci
-npm run build
-npx prisma migrate status
-Pop-Location
-Push-Location tests
-npm ci
-npm run lint
-npm run wait
-npm test
-Pop-Location
-```
+F4 cần đối chiếu ngưỡng tính theo phí/số chuyến, không dùng một ngưỡng container cố định làm expected chung. F5 không dùng ngưỡng F4 làm ràng buộc; mọi phương án vẫn phải thỏa constraint theo mode. Các nguyên tắc này mô tả model đang có, không phải báo cáo chạy test mới.
 
-Mỗi lệnh phải thành công trước khi chạy lệnh tiếp theo. Trên macOS/Linux (chưa chạy thử), dùng `cd` thay Push/Pop-Location. `npm run test:integration` và `npm run test:e2e` chạy từng nhóm riêng.
-
-Nếu đổi port/origin, đặt `TEST_API_URL` (gồm `/api/v1`), `TEST_FRONTEND_URL` và `DATABASE_URL` tương ứng. Để dùng Edge đặt `PLAYWRIGHT_CHANNEL=msedge`. CI đặt `PLAYWRIGHT_CHANNEL=chromium` và cài browser bằng `npx playwright install --with-deps chromium`; cấu hình GitHub đã thêm nhưng chưa chạy hosted.
-
-## Phạm vi và an toàn dữ liệu
-
-- 6 integration test: kết nối Prisma, truy vấn PostGIS không ghi dữ liệu, checksum/trạng thái migration, health của stack thật, CORS, lỗi 404 và Swagger.
-- 3 browser e2e: React gọi API thật và refresh; loading/network error/retry; hiển thị trạng thái degraded. Hai nhánh lỗi được intercept riêng trong browser, không dừng container hoặc tác động DB. Chỉ test đầu và lần retry của test thứ hai dùng API thật.
-- Tests không tự tạo/migrate/reset DB, không seed, không dừng container và không xóa volume. DB có thể là môi trường phát triển hiện tại; chỉ đọc. Migration an toàn do người chạy chủ động thực hiện riêng sau khi kiểm tra status.
-- Screenshot/trace khi lỗi nằm trong `test-results/` (gitignore). Không lưu dữ liệu khách hàng hoặc log thông tin xác thực.
-- `foundation-live` trong GitHub Actions dựng stack riêng trên runner, chỉ dùng `prisma migrate deploy`, không reset hoặc xóa volume. `npm run wait` đợi tất cả dependency up trước khi test.
-
-Lệnh, số test và giới hạn kiểm chứng: [báo cáo kiểm thử môi trường thật](../docs/foundation-live-verification.md).
+[UAT](../docs/uat/README.md) do TV4 quản lý riêng. Không coi test kỹ thuật, health check hoặc có code là đã nghiệm thu nghiệp vụ.

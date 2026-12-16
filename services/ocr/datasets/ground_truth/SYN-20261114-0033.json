@@ -1,0 +1,23 @@
+{
+  "container_number": "XIKU1756494",
+  "data_status": "SYNTHETIC",
+  "defect": "none",
+  "event_time_local": "10/11/2026 01:08",
+  "event_time_utc": "2026-11-09T18:08:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "PORT001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0016",
+  "placeholder_travel_hours": 12.0,
+  "receipt_no": "SYN-000033",
+  "sample_id": "SYN-20261114-0033",
+  "size_type_code": "40GP",
+  "source_kind": "pdf_text",
+  "teu": 2,
+  "transaction_type": "GATE_IN",
+  "vehicle_mode": "truck",
+  "vehicle_name": "SYN-8493"
+}

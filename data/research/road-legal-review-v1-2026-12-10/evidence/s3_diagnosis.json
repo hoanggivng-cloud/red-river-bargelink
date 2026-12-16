@@ -1,0 +1,1928 @@
+{
+ "version": "road-legal-review-v1-2026-12-10/s3-diagnosis",
+ "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+ "method": "reverse BFS from PORT001_GATE without turn restrictions (superset of the turn-aware S3 search); three passes: UNKNOWN only, S2 legal-name only, S3 = both; frontier = removed edges entering the S3-reachable set",
+ "graph_node_count": 612279,
+ "passes": {
+  "UNKNOWN_ONLY": {
+   "reachable_node_count": 599424,
+   "origins_reachable": {
+    "KCN001": true,
+    "KCN002": true,
+    "KCN003": true,
+    "KCN004": true,
+    "KCN005": true,
+    "KCN006": true,
+    "KCN007": true,
+    "KCN008": true,
+    "KCN006_CONNECTOR_CANDIDATE": false
+   }
+  },
+  "LEGAL_ONLY_S2": {
+   "reachable_node_count": 600768,
+   "origins_reachable": {
+    "KCN001": true,
+    "KCN002": true,
+    "KCN003": true,
+    "KCN004": true,
+    "KCN005": true,
+    "KCN006": true,
+    "KCN007": true,
+    "KCN008": true,
+    "KCN006_CONNECTOR_CANDIDATE": false
+   }
+  },
+  "S3_UNKNOWN_PLUS_LEGAL": {
+   "reachable_node_count": 1321,
+   "origins_reachable": {
+    "KCN001": false,
+    "KCN002": false,
+    "KCN003": false,
+    "KCN004": false,
+    "KCN005": false,
+    "KCN006": false,
+    "KCN007": false,
+    "KCN008": false,
+    "KCN006_CONNECTOR_CANDIDATE": false
+   }
+  }
+ },
+ "s3_reachable_node_count": 1321,
+ "frontier_edge_count": 138,
+ "frontier_groups": [
+  {
+   "group": "(unnamed) | CONTRACT_UNKNOWN | {\"access\": \"permit\"}",
+   "edges": 98
+  },
+  {
+   "group": "Đường Đình Vũ | S2_LEGAL_NAME | {}",
+   "edges": 38
+  },
+  {
+   "group": "Đường cao tốc Hà Nội - Hải Phòng | CONTRACT_UNKNOWN | {\"maxheight\": \"4.5\"}",
+   "edges": 1
+  },
+  {
+   "group": "Cầu Lạch Tray; Đường cao tốc Hà Nội - Hải Phòng | CONTRACT_UNKNOWN | {\"maxheight\": \"4.5\"}",
+   "edges": 1
+  }
+ ],
+ "frontier_edges": [
+  {
+   "edge_id": "12595283427-12595283425-0",
+   "osmid": "[1360576518, 1360576519]",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8004136,
+   "lon": 106.8147136
+  },
+  {
+   "edge_id": "12595283484-12595283482-0",
+   "osmid": "1360584010",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8031252,
+   "lon": 106.8095628
+  },
+  {
+   "edge_id": "12595283487-12595283485-0",
+   "osmid": "1360584011",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8050918,
+   "lon": 106.8109207
+  },
+  {
+   "edge_id": "12595283490-12595283488-0",
+   "osmid": "1360584012",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8051611,
+   "lon": 106.8133676
+  },
+  {
+   "edge_id": "12595283493-12595283491-0",
+   "osmid": "1360584013",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8036525,
+   "lon": 106.8146136
+  },
+  {
+   "edge_id": "12595285779-12595285778-0",
+   "osmid": "1360580296",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7957346,
+   "lon": 106.79978
+  },
+  {
+   "edge_id": "12595325399-12595325398-0",
+   "osmid": "1360582901",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8014911,
+   "lon": 106.8111926
+  },
+  {
+   "edge_id": "12595370660-12595450403-0",
+   "osmid": "1360605018",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7924487,
+   "lon": 106.8149503
+  },
+  {
+   "edge_id": "12595379946-12595379938-0",
+   "osmid": "1360591489",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7910752,
+   "lon": 106.8142411
+  },
+  {
+   "edge_id": "12595379951-12595379942-0",
+   "osmid": "1360591490",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7909793,
+   "lon": 106.8106799
+  },
+  {
+   "edge_id": "12595411332-12595411330-0",
+   "osmid": "1360610280",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7946208,
+   "lon": 106.8098931
+  },
+  {
+   "edge_id": "12595411337-12595470793-0",
+   "osmid": "1360610980",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7961842,
+   "lon": 106.812938
+  },
+  {
+   "edge_id": "12595411341-12595470798-0",
+   "osmid": "1360610981",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7947157,
+   "lon": 106.8148856
+  },
+  {
+   "edge_id": "12595413589-12595413586-0",
+   "osmid": "1360605017",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7923479,
+   "lon": 106.8099557
+  },
+  {
+   "edge_id": "12595470792-12595470790-0",
+   "osmid": "1360610979",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7961349,
+   "lon": 106.8108092
+  },
+  {
+   "edge_id": "12595487216-12595487214-0",
+   "osmid": "1360613381",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7922694,
+   "lon": 106.8150946
+  },
+  {
+   "edge_id": "12595487219-12595487217-0",
+   "osmid": "1360613382",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7961957,
+   "lon": 106.8134359
+  },
+  {
+   "edge_id": "12595487225-12595487223-0",
+   "osmid": "1360613383",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7987697,
+   "lon": 106.8147642
+  },
+  {
+   "edge_id": "12595532179-12595532178-0",
+   "osmid": "1360619529",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7915493,
+   "lon": 106.8046522
+  },
+  {
+   "edge_id": "12595532189-12595532187-0",
+   "osmid": "1360619531",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7929034,
+   "lon": 106.8046151
+  },
+  {
+   "edge_id": "12595555883-12595555873-0",
+   "osmid": "1360619303",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7955827,
+   "lon": 106.8044216
+  },
+  {
+   "edge_id": "12595555884-12595555869-0",
+   "osmid": "1360619302",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.797665,
+   "lon": 106.8043614
+  },
+  {
+   "edge_id": "12595625521-12595625519-0",
+   "osmid": "1360628210",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7975048,
+   "lon": 106.7962594
+  },
+  {
+   "edge_id": "12595662933-12595662931-0",
+   "osmid": "1360629844",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8022101,
+   "lon": 106.7930068
+  },
+  {
+   "edge_id": "12597544754-12597544752-0",
+   "osmid": "1360811135",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.798575,
+   "lon": 106.7891962
+  },
+  {
+   "edge_id": "12597544761-12597544759-0",
+   "osmid": "1360811137",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7952911,
+   "lon": 106.7865632
+  },
+  {
+   "edge_id": "12597544761-12833077423-0",
+   "osmid": "1360811132",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7970092,
+   "lon": 106.7869158
+  },
+  {
+   "edge_id": "12597544790-12597544788-0",
+   "osmid": "1360811144",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7958473,
+   "lon": 106.7863366
+  },
+  {
+   "edge_id": "12597591904-12597591902-0",
+   "osmid": "1360811146",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7948619,
+   "lon": 106.7844854
+  },
+  {
+   "edge_id": "12597664768-12597664765-0",
+   "osmid": "1360824887",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7984337,
+   "lon": 106.7838712
+  },
+  {
+   "edge_id": "12597664772-12597664769-0",
+   "osmid": "1360824888",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7984603,
+   "lon": 106.7848022
+  },
+  {
+   "edge_id": "12597664782-12597664780-0",
+   "osmid": "1360824889",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.796892,
+   "lon": 106.7863081
+  },
+  {
+   "edge_id": "12597664786-12597664783-0",
+   "osmid": "1360824890",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7978634,
+   "lon": 106.7862817
+  },
+  {
+   "edge_id": "12597676258-12597676256-0",
+   "osmid": "1360821383",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7984176,
+   "lon": 106.7790195
+  },
+  {
+   "edge_id": "12597687606-12597687604-0",
+   "osmid": "1360820502",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8013656,
+   "lon": 106.7982269
+  },
+  {
+   "edge_id": "12597687609-12597687607-0",
+   "osmid": "1360820503",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8017521,
+   "lon": 106.7985212
+  },
+  {
+   "edge_id": "12597688700-12597688696-0",
+   "osmid": "1360821271",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7948054,
+   "lon": 106.7818502
+  },
+  {
+   "edge_id": "12597693310-12597693314-0",
+   "osmid": "1360821273",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7972986,
+   "lon": 106.7797025
+  },
+  {
+   "edge_id": "12597693310-12597693315-0",
+   "osmid": "1360821274",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7983724,
+   "lon": 106.7817293
+  },
+  {
+   "edge_id": "12597701829-12597701826-0",
+   "osmid": "1360825527",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7989414,
+   "lon": 106.7797674
+  },
+  {
+   "edge_id": "12597701836-12597701834-0",
+   "osmid": "1360825529",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7992037,
+   "lon": 106.7795489
+  },
+  {
+   "edge_id": "12597701841-12597701837-0",
+   "osmid": "1360825530",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7983619,
+   "lon": 106.7773732
+  },
+  {
+   "edge_id": "12597701848-12597701842-0",
+   "osmid": "1360825531",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7991725,
+   "lon": 106.7762514
+  },
+  {
+   "edge_id": "12597701862-12597701860-0",
+   "osmid": "1360825535",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8003972,
+   "lon": 106.7762173
+  },
+  {
+   "edge_id": "12597703261-12597703259-0",
+   "osmid": "1360824909",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7986109,
+   "lon": 106.7910419
+  },
+  {
+   "edge_id": "12597703261-12597703268-0",
+   "osmid": "1360824910",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7986094,
+   "lon": 106.79059
+  },
+  {
+   "edge_id": "12597707180-12597707178-0",
+   "osmid": "1360826375",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8022909,
+   "lon": 106.7794693
+  },
+  {
+   "edge_id": "12597707183-12597707181-0",
+   "osmid": "1360826376",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8018935,
+   "lon": 106.7796811
+  },
+  {
+   "edge_id": "12597707191-12597707188-0",
+   "osmid": "1360826378",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8002224,
+   "lon": 106.77973
+  },
+  {
+   "edge_id": "12597712113-12597712110-0",
+   "osmid": "1360825860",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.801359,
+   "lon": 106.7761906
+  },
+  {
+   "edge_id": "12597712140-12597712138-0",
+   "osmid": "1360825867",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7992234,
+   "lon": 106.7863443
+  },
+  {
+   "edge_id": "12597712163-12597712160-0",
+   "osmid": "1360825872",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7987266,
+   "lon": 106.7875557
+  },
+  {
+   "edge_id": "12597712197-12597712195-0",
+   "osmid": "1360827706",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8045755,
+   "lon": 106.7851509
+  },
+  {
+   "edge_id": "12597717549-12597717547-0",
+   "osmid": "1360829068",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8038766,
+   "lon": 106.7896392
+  },
+  {
+   "edge_id": "12597717569-12597717567-0",
+   "osmid": "1360829072",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8048496,
+   "lon": 106.7958771
+  },
+  {
+   "edge_id": "12597717576-12597753479-0",
+   "osmid": "1360830556",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8079668,
+   "lon": 106.8145133
+  },
+  {
+   "edge_id": "12597726810-12597726808-0",
+   "osmid": "1360827389",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8044755,
+   "lon": 106.7814896
+  },
+  {
+   "edge_id": "12597726857-12597726855-0",
+   "osmid": "1360827398",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8045272,
+   "lon": 106.7833813
+  },
+  {
+   "edge_id": "12597726860-12597726858-0",
+   "osmid": "1360827399",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8045458,
+   "lon": 106.7840619
+  },
+  {
+   "edge_id": "12597729514-12597729511-0",
+   "osmid": "1360828148",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8000817,
+   "lon": 106.7863194
+  },
+  {
+   "edge_id": "12597729533-12597729530-0",
+   "osmid": "1360828152",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8015448,
+   "lon": 106.7862769
+  },
+  {
+   "edge_id": "12597729536-12597729534-0",
+   "osmid": "1360828153",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8023334,
+   "lon": 106.786254
+  },
+  {
+   "edge_id": "12597737814-12597737810-0",
+   "osmid": "1360828720",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8028685,
+   "lon": 106.7862384
+  },
+  {
+   "edge_id": "12597737818-12597737815-0",
+   "osmid": "1360828721",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8046227,
+   "lon": 106.786871
+  },
+  {
+   "edge_id": "12597737843-12597737841-0",
+   "osmid": "1360828726",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8025411,
+   "lon": 106.7896774
+  },
+  {
+   "edge_id": "12597746299-12597746296-0",
+   "osmid": "1360832698",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8099197,
+   "lon": 106.8145836
+  },
+  {
+   "edge_id": "12597753480-12597753471-0",
+   "osmid": "1360830556",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.807848,
+   "lon": 106.8094388
+  },
+  {
+   "edge_id": "12597753496-12597753504-0",
+   "osmid": "1360830559",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8068648,
+   "lon": 106.81191
+  },
+  {
+   "edge_id": "12597770120-12597770118-0",
+   "osmid": "1360832702",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.811307,
+   "lon": 106.8159015
+  },
+  {
+   "edge_id": "12597782229-12597782225-0",
+   "osmid": "1360834215",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8113215,
+   "lon": 106.8165326
+  },
+  {
+   "edge_id": "12597782232-12597782230-0",
+   "osmid": "1360834216",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8113474,
+   "lon": 106.8176535
+  },
+  {
+   "edge_id": "12597782244-12597782241-0",
+   "osmid": "1360834219",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8113702,
+   "lon": 106.8186448
+  },
+  {
+   "edge_id": "12597782247-12597782245-0",
+   "osmid": "1360834220",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8114008,
+   "lon": 106.8199695
+  },
+  {
+   "edge_id": "12597782251-12597782248-0",
+   "osmid": "1360834221",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8114226,
+   "lon": 106.8209162
+  },
+  {
+   "edge_id": "12597782254-12597782252-0",
+   "osmid": "1360834222",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8129203,
+   "lon": 106.8218276
+  },
+  {
+   "edge_id": "12597917817-12597917816-0",
+   "osmid": "1360853693",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8144424,
+   "lon": 106.8217803
+  },
+  {
+   "edge_id": "12598091809-12598091807-0",
+   "osmid": "1360877361",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8157068,
+   "lon": 106.8150296
+  },
+  {
+   "edge_id": "12598091838-12598091835-0",
+   "osmid": "1360877368",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.811292,
+   "lon": 106.815251
+  },
+  {
+   "edge_id": "12598091841-12598091839-0",
+   "osmid": "1360877369",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8129632,
+   "lon": 106.8144926
+  },
+  {
+   "edge_id": "12598098560-12598098558-0",
+   "osmid": "1360881836",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8112116,
+   "lon": 106.8117616
+  },
+  {
+   "edge_id": "12598098576-12598098575-0",
+   "osmid": "1360881840",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8111828,
+   "lon": 106.8105103
+  },
+  {
+   "edge_id": "12598098579-12598098578-0",
+   "osmid": "1360881841",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8137969,
+   "lon": 106.8092043
+  },
+  {
+   "edge_id": "12598098582-12598098580-0",
+   "osmid": "1360881842",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8137132,
+   "lon": 106.8092065
+  },
+  {
+   "edge_id": "12598117590-12598117588-0",
+   "osmid": "1360880933",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8157034,
+   "lon": 106.8131131
+  },
+  {
+   "edge_id": "12598168402-12598117599-0",
+   "osmid": "1360880936",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8132848,
+   "lon": 106.8143254
+  },
+  {
+   "edge_id": "12598181913-12598181911-0",
+   "osmid": "1360882787",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8144362,
+   "lon": 106.8093221
+  },
+  {
+   "edge_id": "12598181937-12598181934-0",
+   "osmid": "1360882792",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8136067,
+   "lon": 106.8070119
+  },
+  {
+   "edge_id": "12598181943-12598181942-0",
+   "osmid": "1360882794",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8146171,
+   "lon": 106.809183
+  },
+  {
+   "edge_id": "12598181963-12598181962-0",
+   "osmid": "1360882799",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8156687,
+   "lon": 106.8084346
+  },
+  {
+   "edge_id": "12598190955-12598190953-0",
+   "osmid": "1360883517",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8158656,
+   "lon": 106.810633
+  },
+  {
+   "edge_id": "12598192784-7026224807-0",
+   "osmid": "1360885666",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8160716,
+   "lon": 106.8059958
+  },
+  {
+   "edge_id": "12598206106-12598206105-0",
+   "osmid": "1360885672",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8160384,
+   "lon": 106.8024238
+  },
+  {
+   "edge_id": "12598213357-12598213355-0",
+   "osmid": "1360887415",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8156639,
+   "lon": 106.7996944
+  },
+  {
+   "edge_id": "12598264468-12598264466-0",
+   "osmid": "1360896333",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.819836,
+   "lon": 106.8011463
+  },
+  {
+   "edge_id": "12598264471-12598264469-0",
+   "osmid": "1360896334",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8198368,
+   "lon": 106.8004147
+  },
+  {
+   "edge_id": "12598302791-7025988368-0",
+   "osmid": "751560356",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8167181,
+   "lon": 106.7950462
+  },
+  {
+   "edge_id": "12598302791-7025988407-0",
+   "osmid": "751560356",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.8174125,
+   "lon": 106.7950549
+  },
+  {
+   "edge_id": "12598302952-7025876323-0",
+   "osmid": "750026054",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8186048,
+   "lon": 106.7904789
+  },
+  {
+   "edge_id": "12833077422-12833077423-0",
+   "osmid": "1360811132",
+   "name": "",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "access": "permit"
+   },
+   "lat": 20.7970092,
+   "lon": 106.7869158
+  },
+  {
+   "edge_id": "3494717559-4911090662-0",
+   "osmid": "499928894",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8272975,
+   "lon": 106.7815649
+  },
+  {
+   "edge_id": "3876148817-8338964247-0",
+   "osmid": "[384313748, 384313747, 1154756212, 755907887]",
+   "name": "Cầu Lạch Tray; Đường cao tốc Hà Nội - Hải Phòng",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "maxheight": "4.5"
+   },
+   "lat": 20.7979831,
+   "lon": 106.7530641
+  },
+  {
+   "edge_id": "4911090660-5958521206-0",
+   "osmid": "499928894",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8224774,
+   "lon": 106.7882235
+  },
+  {
+   "edge_id": "5927816990-7013473846-0",
+   "osmid": "627908110",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.835197,
+   "lon": 106.7703396
+  },
+  {
+   "edge_id": "5927817001-10132441734-0",
+   "osmid": "1174527832",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8438562,
+   "lon": 106.7551367
+  },
+  {
+   "edge_id": "5958521205-5927816783-0",
+   "osmid": "627908110",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8225546,
+   "lon": 106.7883553
+  },
+  {
+   "edge_id": "7013473830-7013473853-0",
+   "osmid": "499928894",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8311567,
+   "lon": 106.7759212
+  },
+  {
+   "edge_id": "7013473841-7013473809-0",
+   "osmid": "750026053",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8356636,
+   "lon": 106.7691309
+  },
+  {
+   "edge_id": "7013473842-7013473847-0",
+   "osmid": "499928894",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8350666,
+   "lon": 106.7702537
+  },
+  {
+   "edge_id": "7013473843-7026769457-0",
+   "osmid": "627908110",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8363269,
+   "lon": 106.7687065
+  },
+  {
+   "edge_id": "7013473844-7026769458-0",
+   "osmid": "750026054",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8364232,
+   "lon": 106.7687897
+  },
+  {
+   "edge_id": "7013473860-7013493879-0",
+   "osmid": "750026053",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8282114,
+   "lon": 106.7800305
+  },
+  {
+   "edge_id": "7013473862-7013473852-0",
+   "osmid": "627908110",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8312879,
+   "lon": 106.776014
+  },
+  {
+   "edge_id": "7013473863-7013473851-0",
+   "osmid": "750026054",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8313979,
+   "lon": 106.7760994
+  },
+  {
+   "edge_id": "7013473864-7013473865-0",
+   "osmid": "750026054",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8275275,
+   "lon": 106.7817519
+  },
+  {
+   "edge_id": "7013473866-7013473867-0",
+   "osmid": "627908110",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.827422,
+   "lon": 106.7816706
+  },
+  {
+   "edge_id": "7013474201-7013474191-0",
+   "osmid": "750026053",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8224154,
+   "lon": 106.7881199
+  },
+  {
+   "edge_id": "7013474218-7013473832-0",
+   "osmid": "750026053",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8364088,
+   "lon": 106.7680875
+  },
+  {
+   "edge_id": "7013474235-7063004786-0",
+   "osmid": "750026053",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8431732,
+   "lon": 106.7582168
+  },
+  {
+   "edge_id": "7013474254-7025876372-0",
+   "osmid": "750026054",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8226197,
+   "lon": 106.7884515
+  },
+  {
+   "edge_id": "7025876374-7025876335-0",
+   "osmid": "750026054",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8201798,
+   "lon": 106.7897415
+  },
+  {
+   "edge_id": "7025876375-7025876336-0",
+   "osmid": "627908110",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8201375,
+   "lon": 106.7896128
+  },
+  {
+   "edge_id": "7025876376-5930254015-0",
+   "osmid": "499928894",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8156622,
+   "lon": 106.7948553
+  },
+  {
+   "edge_id": "7025876377-7025988367-0",
+   "osmid": "750026053",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8163904,
+   "lon": 106.7921689
+  },
+  {
+   "edge_id": "7026086981-7026102011-0",
+   "osmid": "587395576",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8156601,
+   "lon": 106.7981708
+  },
+  {
+   "edge_id": "7026102006-5930254008-0",
+   "osmid": "499927712",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8157971,
+   "lon": 106.7950877
+  },
+  {
+   "edge_id": "7026102006-7013474237-0",
+   "osmid": "750026054",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8159033,
+   "lon": 106.7951436
+  },
+  {
+   "edge_id": "7026564433-7026496774-0",
+   "osmid": "750026053",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8412544,
+   "lon": 106.7610415
+  },
+  {
+   "edge_id": "7026564441-3507247915-0",
+   "osmid": "499928894",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.839851,
+   "lon": 106.763266
+  },
+  {
+   "edge_id": "7026754804-7026564435-0",
+   "osmid": "750026053",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8381292,
+   "lon": 106.7655657
+  },
+  {
+   "edge_id": "7026754805-7026564436-0",
+   "osmid": "499928894",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8382165,
+   "lon": 106.7656686
+  },
+  {
+   "edge_id": "7026754826-7026564440-0",
+   "osmid": "750026053",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8397836,
+   "lon": 106.7631777
+  },
+  {
+   "edge_id": "7026754852-7026564439-0",
+   "osmid": "750026054",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8400607,
+   "lon": 106.763445
+  },
+  {
+   "edge_id": "7026754853-5927816992-0",
+   "osmid": "627908110",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8399758,
+   "lon": 106.7633755
+  },
+  {
+   "edge_id": "7063004794-5927817010-0",
+   "osmid": "499928894",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8437413,
+   "lon": 106.7564551
+  },
+  {
+   "edge_id": "8340838102-8338964267-0",
+   "osmid": "[368906624, 749336813]",
+   "name": "Đường cao tốc Hà Nội - Hải Phòng",
+   "highway": "",
+   "excluded_as": [
+    "CONTRACT_UNKNOWN"
+   ],
+   "limit_tags": {
+    "maxheight": "4.5"
+   },
+   "lat": 20.802722,
+   "lon": 106.752153
+  },
+  {
+   "edge_id": "8657881970-7013473845-0",
+   "osmid": "750026054",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8352973,
+   "lon": 106.7704017
+  },
+  {
+   "edge_id": "8657905919-5928560774-0",
+   "osmid": "750026053",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.831076,
+   "lon": 106.7758592
+  },
+  {
+   "edge_id": "8658072867-5927816687-0",
+   "osmid": "1174527831",
+   "name": "Đường Đình Vũ",
+   "highway": "",
+   "excluded_as": [
+    "S2_LEGAL_NAME"
+   ],
+   "limit_tags": {},
+   "lat": 20.8436251,
+   "lon": 106.7551883
+  }
+ ]
+}

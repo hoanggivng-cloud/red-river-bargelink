@@ -1,0 +1,51 @@
+{
+  "contract_version": "0.3-proposed",
+  "file_id": "file-0001",
+  "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_kind": "pdf_text",
+  "page_count": 1,
+  "engine": {
+    "name": "pdfplumber",
+    "version": "0.11"
+  },
+  "timings_ms": {
+    "total": 41.5
+  },
+  "synthetic_marker_detected": true,
+  "records": [
+    {
+      "page": 1,
+      "status": "pending",
+      "extracted_fields": {
+        "container_number": "CSQU3054383",
+        "size_type_code": "22G1",
+        "teu": 1,
+        "issuer_code": "ICD001",
+        "transaction_type": "GATE_OUT",
+        "node_id": "ICD001_GATE",
+        "event_time_utc": "2026-10-12T01:35:00Z",
+        "event_time_raw": "12/10/2026 08:35",
+        "vehicle_mode": "barge"
+      },
+      "confidence_by_field": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "validation_errors": [],
+      "suggestions": [],
+      "needs_review_fields": [
+        "event_time_utc"
+      ],
+      "review_required": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm": false,
+      "masked_image": null
+    }
+  ]
+}

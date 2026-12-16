@@ -1,133 +1,1058 @@
 {
   "TEST_DATA": "SYNTHETIC TEST DATA ONLY - NOT REAL TARIFFS. Do not use for planning, reports, source_registry or production.",
   "fixture_status": "synthetic",
-  "fixture_version": "0.3",
-  "generation_method": "Round numbers chosen by hand by TV1 so results can be computed mentally; no source, no random seed. Expected values were computed by hand (docs/model/f4-breakeven-spec.md section 5) and must match calculate_breakeven exactly.",
-  "spec": "docs/model/f4-breakeven-spec.md",
+  "fixture_version": "f4.1",
+  "generation_method": "Round numbers chosen by hand by TV1 so results can be computed mentally; no source, no random seed. Expected values were computed by hand (docs/model/f4-breakeven-spec.md section 5) and must match calculate_breakeven exactly. Contract f4.1 shape: base is a full POST /v1/breakeven body; R_EXPRESSWAY, R_PORT_INFRA, M_DISCHARGE and M_PORT_INFRA declare mandatory cost codes the hand calculation does not model (NOT_APPLICABLE / INCLUDED_IN, so they add 0).",
+  "spec": "docs/model/f4-breakeven-spec.md; contract docs/api/optimizer-contract.md (F4 f4.1)",
   "patch_semantics": "Each case starts from base. input_patch replaces top-level fields; item_patch merges fields into the cost item with that item_id; remove_items deletes items; add_items appends items.",
   "base": {
+    "contract_version": "f4.1",
+    "request_id": "f4f4f4f4-0000-4000-8000-000000000000",
     "lot_id": "SYN-BASE",
-    "containers": {"40FT": 20},
+    "containers": {
+      "40FT": 20
+    },
     "cost_items": [
-      {"item_id": "R_TRUCK", "applies_to": "ROAD", "basis": "PER_CONTAINER", "unit": "VND/container", "amount_vnd": 6000000, "status": "synthetic"},
-      {"item_id": "M_DRAYAGE", "applies_to": "MULTIMODAL", "basis": "PER_CONTAINER", "unit": "VND/container", "amount_vnd": 1500000, "status": "synthetic"},
-      {"item_id": "M_ICD_HANDLING", "applies_to": "MULTIMODAL", "basis": "PER_CONTAINER", "unit": "VND/container", "amount_vnd": 1200000, "status": "synthetic"},
-      {"item_id": "M_BARGE_FREIGHT", "applies_to": "MULTIMODAL", "basis": "PER_TEU", "unit": "VND/TEU", "amount_vnd": 500000, "status": "synthetic"},
-      {"item_id": "M_BARGE_TRIP", "applies_to": "MULTIMODAL", "basis": "PER_TRIP", "unit": "VND/trip", "amount_vnd": 30000000, "status": "synthetic"},
-      {"item_id": "C_PORT_TERMINAL", "applies_to": "COMMON", "basis": "PER_CONTAINER", "unit": "VND/container", "amount_vnd": 2000000, "status": "synthetic"}
+      {
+        "item_id": "R_TRUCK",
+        "cost_code": "truck_kcn_port",
+        "scope": "ROAD",
+        "applies_to": "ALL",
+        "basis": "PER_CONTAINER",
+        "unit": "VND/container",
+        "amount_vnd": 6000000,
+        "status": "synthetic",
+        "applicability": "APPLIES"
+      },
+      {
+        "item_id": "R_EXPRESSWAY",
+        "cost_code": "expressway_fee",
+        "scope": "ROAD",
+        "applies_to": "ALL",
+        "basis": "PER_CONTAINER",
+        "unit": "VND/container",
+        "amount_vnd": null,
+        "status": "synthetic",
+        "applicability": "NOT_APPLICABLE"
+      },
+      {
+        "item_id": "R_PORT_INFRA",
+        "cost_code": "port_infra_fee",
+        "scope": "ROAD",
+        "applies_to": "ALL",
+        "basis": "PER_CONTAINER",
+        "unit": "VND/container",
+        "amount_vnd": null,
+        "status": "synthetic",
+        "applicability": "NOT_APPLICABLE"
+      },
+      {
+        "item_id": "M_DRAYAGE",
+        "cost_code": "truck_kcn_icd",
+        "scope": "MULTIMODAL",
+        "applies_to": "ALL",
+        "basis": "PER_CONTAINER",
+        "unit": "VND/container",
+        "amount_vnd": 1500000,
+        "status": "synthetic",
+        "applicability": "APPLIES"
+      },
+      {
+        "item_id": "M_ICD_HANDLING",
+        "cost_code": "lift_icd",
+        "scope": "MULTIMODAL",
+        "applies_to": "ALL",
+        "basis": "PER_CONTAINER",
+        "unit": "VND/container",
+        "amount_vnd": 1200000,
+        "status": "synthetic",
+        "applicability": "APPLIES"
+      },
+      {
+        "item_id": "M_BARGE_FREIGHT",
+        "cost_code": "barge_freight",
+        "scope": "MULTIMODAL",
+        "applies_to": "ALL",
+        "basis": "PER_TEU",
+        "unit": "VND/TEU",
+        "amount_vnd": 500000,
+        "status": "synthetic",
+        "applicability": "APPLIES"
+      },
+      {
+        "item_id": "M_BARGE_TRIP",
+        "cost_code": "barge_freight",
+        "scope": "MULTIMODAL",
+        "applies_to": "ALL",
+        "basis": "PER_TRIP",
+        "unit": "VND/trip",
+        "amount_vnd": 30000000,
+        "status": "synthetic",
+        "applicability": "APPLIES"
+      },
+      {
+        "item_id": "M_DISCHARGE",
+        "cost_code": "barge_discharge_port",
+        "scope": "MULTIMODAL",
+        "applies_to": "ALL",
+        "basis": "PER_TEU",
+        "unit": "VND/TEU",
+        "amount_vnd": null,
+        "status": "synthetic",
+        "applicability": "INCLUDED_IN",
+        "included_in": "M_BARGE_FREIGHT"
+      },
+      {
+        "item_id": "M_PORT_INFRA",
+        "cost_code": "port_infra_fee",
+        "scope": "MULTIMODAL",
+        "applies_to": "ALL",
+        "basis": "PER_CONTAINER",
+        "unit": "VND/container",
+        "amount_vnd": null,
+        "status": "synthetic",
+        "applicability": "NOT_APPLICABLE"
+      },
+      {
+        "item_id": "C_PORT_TERMINAL",
+        "cost_code": "terminal_handling",
+        "scope": "COMMON",
+        "applies_to": "ALL",
+        "basis": "PER_CONTAINER",
+        "unit": "VND/container",
+        "amount_vnd": 2000000,
+        "status": "synthetic",
+        "applicability": "APPLIES"
+      }
     ],
     "barge_capacity_teu": 100,
     "capacity_status": "synthetic",
-    "risk": {"miss_probability": "0.05", "penalty_vnd_per_container": 10000000, "risk_beta": "0.10", "status": "synthetic"}
+    "risk": {
+      "miss_probability": "0.05",
+      "penalty_vnd_per_container": 10000000,
+      "risk_beta": "0.10",
+      "status": "synthetic"
+    },
+    "allow_synthetic": true
   },
   "cases": [
-    {"case_id": "C1", "title": "Road cheaper (10 x 40FT, below break-even)",
-     "input_patch": {"containers": {"40FT": 10}},
-     "expected": {"status": "OK", "recommendation": "ROAD", "barge_trips": 1, "road_cost_vnd": 80000000,
-       "multimodal_cost_vnd": 92000000, "common_cost_vnd": 20000000, "delta_vnd": -12000000,
-       "breakeven_min_containers": 17, "max_miss_probability_for_breakeven": "-7/100"}},
-    {"case_id": "C2", "title": "Multimodal cheaper (base, 20 x 40FT)",
-     "expected": {"status": "OK", "recommendation": "MULTIMODAL", "barge_trips": 1, "total_teu": 40,
-       "road_cost_vnd": 160000000, "multimodal_cost_vnd": 154000000, "common_cost_vnd": 40000000,
-       "delta_vnd": 6000000, "unit_margin_vnd_per_container": 1800000, "fixed_difference_vnd": 0,
-       "trip_fixed_cost_vnd": 30000000, "breakeven_containers_continuous": "50/3",
-       "breakeven_min_containers": 17, "max_miss_probability_for_breakeven": "2/25"}},
-    {"case_id": "C3", "title": "Equal cost (15 x 40FT, trip 27M)",
-     "input_patch": {"containers": {"40FT": 15}}, "item_patch": {"M_BARGE_TRIP": {"amount_vnd": 27000000}},
-     "expected": {"status": "OK", "recommendation": "INDIFFERENT", "road_cost_vnd": 120000000,
-       "multimodal_cost_vnd": 120000000, "delta_vnd": 0, "breakeven_containers_continuous": "15",
-       "breakeven_min_containers": 15, "max_miss_probability_for_breakeven": "1/20"}},
-    {"case_id": "C4a", "title": "Valid break-even: 16 containers is one short",
-     "input_patch": {"containers": {"40FT": 16}},
-     "expected": {"status": "OK", "recommendation": "ROAD", "road_cost_vnd": 128000000,
-       "multimodal_cost_vnd": 129200000, "delta_vnd": -1200000, "breakeven_min_containers": 17}},
-    {"case_id": "C4b", "title": "Valid break-even: 17 containers is the first win",
-     "input_patch": {"containers": {"40FT": 17}},
-     "expected": {"status": "OK", "recommendation": "MULTIMODAL", "road_cost_vnd": 136000000,
-       "multimodal_cost_vnd": 135400000, "delta_vnd": 600000, "breakeven_min_containers": 17}},
-    {"case_id": "C5a", "title": "No break-even: road unit cost below multimodal variable cost",
-     "item_patch": {"R_TRUCK": {"amount_vnd": 4000000}},
-     "expected": {"status": "NO_BREAKEVEN", "recommendation": "ROAD", "unit_margin_vnd_per_container": -200000,
-       "road_cost_vnd": 120000000, "multimodal_cost_vnd": 154000000, "delta_vnd": -34000000,
-       "breakeven_containers_continuous": null, "breakeven_min_containers": null}},
-    {"case_id": "C5b", "title": "No break-even: full 30-TEU trip cannot recover the trip cost",
-     "input_patch": {"containers": {"40FT": 15}, "barge_capacity_teu": 30},
-     "expected": {"status": "NO_BREAKEVEN", "recommendation": "ROAD", "barge_trips": 1,
-       "road_cost_vnd": 120000000, "multimodal_cost_vnd": 123000000, "delta_vnd": -3000000,
-       "breakeven_containers_continuous": "50/3", "breakeven_min_containers": null}},
-    {"case_id": "C6a", "title": "Zero quantity", "input_patch": {"containers": {"20FT": 0, "40FT": 0}},
-     "expected_error": "INVALID_INPUT"},
-    {"case_id": "C6b", "title": "Negative quantity", "input_patch": {"containers": {"40FT": -1}},
-     "expected_error": "INVALID_INPUT"},
-    {"case_id": "C7", "title": "Mixed 10 x 20FT + 10 x 40FT, type-specific rates, odd capacity 25 TEU",
-     "input_patch": {"lot_id": "SYN-MIXED", "containers": {"20FT": 10, "40FT": 10}, "barge_capacity_teu": 25},
-     "remove_items": ["R_TRUCK", "M_DRAYAGE"],
-     "add_items": [
-       {"item_id": "R_TRUCK_20", "applies_to": "ROAD", "basis": "PER_CONTAINER", "unit": "VND/container", "amount_vnd": 4000000, "container_type": "20FT", "status": "synthetic"},
-       {"item_id": "R_TRUCK_40", "applies_to": "ROAD", "basis": "PER_CONTAINER", "unit": "VND/container", "amount_vnd": 6000000, "container_type": "40FT", "status": "synthetic"},
-       {"item_id": "M_DRAYAGE_20", "applies_to": "MULTIMODAL", "basis": "PER_CONTAINER", "unit": "VND/container", "amount_vnd": 1000000, "container_type": "20FT", "status": "synthetic"},
-       {"item_id": "M_DRAYAGE_40", "applies_to": "MULTIMODAL", "basis": "PER_CONTAINER", "unit": "VND/container", "amount_vnd": 1500000, "container_type": "40FT", "status": "synthetic"}],
-     "expected": {"status": "OK", "recommendation": "ROAD", "total_teu": 30, "barge_trips": 2,
-       "road_cost_vnd": 140000000, "multimodal_cost_vnd": 174000000, "common_cost_vnd": 40000000,
-       "delta_vnd": -34000000, "unit_margin_vnd_per_container": null, "breakeven_min_containers": null,
-       "max_miss_probability_for_breakeven": "-3/25"}},
-    {"case_id": "C8a", "title": "Fixed trip cost steps: 25 x 40FT on 40-TEU barge needs 2 trips",
-     "input_patch": {"containers": {"40FT": 25}, "barge_capacity_teu": 40, "scan_max_containers": 60},
-     "expected": {"status": "OK", "recommendation": "ROAD", "barge_trips": 2, "road_cost_vnd": 200000000,
-       "multimodal_cost_vnd": 215000000, "delta_vnd": -15000000, "breakeven_min_containers": 17,
-       "multimodal_win_ranges": [[17, 20], [34, 40], [50, 60]]}},
-    {"case_id": "C8b", "title": "Fixed trip cost steps: 34 x 40FT, 2 trips, multimodal wins narrowly",
-     "input_patch": {"containers": {"40FT": 34}, "barge_capacity_teu": 40},
-     "expected": {"status": "OK", "recommendation": "MULTIMODAL", "barge_trips": 2, "road_cost_vnd": 272000000,
-       "multimodal_cost_vnd": 270800000, "delta_vnd": 1200000}},
-    {"case_id": "C8c", "title": "Odd capacity: 3 x 40FT on 3-TEU barge needs 3 trips, not ceil(6/3)=2",
-     "input_patch": {"containers": {"40FT": 3}, "barge_capacity_teu": 3},
-     "expected": {"status": "NO_BREAKEVEN", "recommendation": "ROAD", "barge_trips": 3, "road_cost_vnd": 24000000,
-       "multimodal_cost_vnd": 108600000, "delta_vnd": -84600000, "breakeven_min_containers": null}},
-    {"case_id": "C9a", "title": "Invalid: negative cost", "item_patch": {"M_DRAYAGE": {"amount_vnd": -1}}, "expected_error": "INVALID_INPUT"},
-    {"case_id": "C9b", "title": "Invalid: miss_probability > 1", "input_patch": {"risk": {"miss_probability": "1.2", "penalty_vnd_per_container": 10000000, "risk_beta": "0.10", "status": "synthetic"}}, "expected_error": "INVALID_INPUT"},
-    {"case_id": "C9c", "title": "Invalid: risk_beta > 1", "input_patch": {"risk": {"miss_probability": "0.05", "penalty_vnd_per_container": 10000000, "risk_beta": "1.5", "status": "synthetic"}}, "expected_error": "INVALID_INPUT"},
-    {"case_id": "C9d", "title": "Invalid: unsupported container type", "input_patch": {"containers": {"45FT": 2}}, "expected_error": "INVALID_INPUT"},
-    {"case_id": "C9e", "title": "Invalid: unknown field", "input_patch": {"distance_km_guess": 100}, "expected_error": "INVALID_INPUT"},
-    {"case_id": "C9f", "title": "Invalid: PER_TRIP on road", "item_patch": {"R_TRUCK": {"basis": "PER_TRIP", "unit": "VND/trip"}}, "expected_error": "INVALID_INPUT"},
-    {"case_id": "C9g", "title": "Invalid: container_type on a PER_TEU item", "item_patch": {"M_BARGE_FREIGHT": {"container_type": "40FT"}}, "expected_error": "INVALID_INPUT"},
-    {"case_id": "C9h", "title": "Invalid: boolean amount", "item_patch": {"R_TRUCK": {"amount_vnd": true}}, "expected_error": "INVALID_INPUT"},
-    {"case_id": "C9i", "title": "Invalid: NaN amount", "item_patch": {"R_TRUCK": {"amount_vnd": "NaN"}}, "expected_error": "INVALID_INPUT"},
-    {"case_id": "C9j", "title": "Double counting: terminal fee declared twice",
-     "add_items": [{"item_id": "C_PORT_TERMINAL", "applies_to": "ROAD", "basis": "PER_CONTAINER", "unit": "VND/container", "amount_vnd": 2000000, "status": "synthetic"}],
-     "expected_error": "DUPLICATE_COST_ITEM"},
-    {"case_id": "C10a", "title": "Unit mismatch: PER_TEU basis with VND/container unit", "item_patch": {"M_BARGE_FREIGHT": {"unit": "VND/container"}}, "expected_error": "COST_UNIT_MISMATCH"},
-    {"case_id": "C10b", "title": "Unit mismatch: USD instead of VND", "item_patch": {"R_TRUCK": {"unit": "USD/container"}}, "expected_error": "COST_UNIT_MISMATCH"},
-    {"case_id": "X1", "title": "Missing tariff stays NULL: INSUFFICIENT_DATA", "item_patch": {"R_TRUCK": {"amount_vnd": null}},
-     "expected": {"status": "INSUFFICIENT_DATA", "recommendation": null, "road_cost_vnd": null, "multimodal_cost_vnd": null,
-       "delta_vnd": null, "missing_inputs": ["cost_items[R_TRUCK].amount_vnd"]}},
-    {"case_id": "X2", "title": "Risk above beta (R4)", "input_patch": {"risk": {"miss_probability": "0.15", "penalty_vnd_per_container": 10000000, "risk_beta": "0.10", "status": "synthetic"}},
-     "expected": {"status": "BARGE_RISK_INFEASIBLE", "recommendation": "ROAD", "road_cost_vnd": 160000000,
-       "multimodal_cost_vnd": 174000000, "delta_vnd": -14000000, "unit_margin_vnd_per_container": 800000,
-       "breakeven_containers_continuous": "75/2", "breakeven_min_containers": 38}},
-    {"case_id": "X3", "title": "Barge capacity below one 40FT container", "input_patch": {"containers": {"40FT": 5}, "barge_capacity_teu": 1},
-     "expected": {"status": "BARGE_CAPACITY_INFEASIBLE", "recommendation": "ROAD", "road_cost_vnd": 40000000,
-       "multimodal_cost_vnd": null, "barge_trips": null}},
-    {"case_id": "X4", "title": "Zero trip cost: break-even from the first container", "input_patch": {"containers": {"40FT": 1}},
-     "item_patch": {"M_BARGE_TRIP": {"amount_vnd": 0}},
-     "expected": {"status": "OK", "recommendation": "MULTIMODAL", "road_cost_vnd": 8000000, "multimodal_cost_vnd": 6200000,
-       "delta_vnd": 1800000, "breakeven_containers_continuous": "0", "breakeven_min_containers": 1}},
-    {"case_id": "X5", "title": "Zero penalty: p* undefined", "input_patch": {"risk": {"miss_probability": "0.05", "penalty_vnd_per_container": 0, "risk_beta": "0.10", "status": "synthetic"}},
-     "expected": {"status": "OK", "recommendation": "MULTIMODAL", "multimodal_cost_vnd": 144000000, "delta_vnd": 16000000,
-       "unit_margin_vnd_per_container": 2300000, "breakeven_containers_continuous": "300/23",
-       "breakeven_min_containers": 14, "max_miss_probability_for_breakeven": null}},
-    {"case_id": "X6", "title": "Road per-lot fee: multimodal wins only small lots (1..50)",
-     "input_patch": {"scan_max_containers": 60}, "item_patch": {"R_TRUCK": {"amount_vnd": 4000000}},
-     "add_items": [{"item_id": "R_LOT_FEE", "applies_to": "ROAD", "basis": "PER_LOT", "unit": "VND/lot", "amount_vnd": 40000000, "status": "synthetic"}],
-     "expected": {"status": "OK", "recommendation": "MULTIMODAL", "road_cost_vnd": 160000000, "multimodal_cost_vnd": 154000000,
-       "delta_vnd": 6000000, "fixed_difference_vnd": 40000000, "unit_margin_vnd_per_container": -200000,
-       "breakeven_containers_continuous": null, "breakeven_min_containers": 1, "multimodal_win_ranges": [[1, 50]]}},
-    {"case_id": "X7", "title": "Common terminal fee cancels in delta", "item_patch": {"C_PORT_TERMINAL": {"amount_vnd": 9999999}},
-     "expected": {"status": "OK", "recommendation": "MULTIMODAL", "road_cost_vnd": 319999980, "multimodal_cost_vnd": 313999980,
-       "common_cost_vnd": 199999980, "delta_vnd": 6000000}},
-    {"case_id": "X8", "title": "Rounding: half-up away from zero at output only", "input_patch": {"containers": {"40FT": 1}},
-     "item_patch": {"M_DRAYAGE": {"amount_vnd": "1500000.5"}},
-     "expected": {"status": "OK", "recommendation": "ROAD", "road_cost_vnd": 8000000, "multimodal_cost_vnd": 36200001,
-       "delta_vnd": -28200001}}
+    {
+      "case_id": "C1",
+      "title": "Road cheaper (10 x 40FT, below break-even)",
+      "input_patch": {
+        "containers": {
+          "40FT": 10
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "ROAD",
+        "barge_trips": 1,
+        "road_cost_vnd": 80000000,
+        "multimodal_cost_vnd": 92000000,
+        "common_cost_vnd": 20000000,
+        "delta_vnd": -12000000,
+        "breakeven_min_containers": 17,
+        "max_miss_probability_for_breakeven": "-7/100"
+      }
+    },
+    {
+      "case_id": "C2",
+      "title": "Multimodal cheaper (base, 20 x 40FT)",
+      "expected": {
+        "status": "OK",
+        "recommendation": "MULTIMODAL",
+        "barge_trips": 1,
+        "total_teu": 40,
+        "road_cost_vnd": 160000000,
+        "multimodal_cost_vnd": 154000000,
+        "common_cost_vnd": 40000000,
+        "delta_vnd": 6000000,
+        "unit_margin_vnd_per_container": 1800000,
+        "fixed_difference_vnd": 0,
+        "trip_fixed_cost_vnd": 30000000,
+        "breakeven_containers_continuous": "50/3",
+        "breakeven_min_containers": 17,
+        "max_miss_probability_for_breakeven": "2/25"
+      }
+    },
+    {
+      "case_id": "C3",
+      "title": "Equal cost (15 x 40FT, trip 27M)",
+      "input_patch": {
+        "containers": {
+          "40FT": 15
+        }
+      },
+      "item_patch": {
+        "M_BARGE_TRIP": {
+          "amount_vnd": 27000000
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "INDIFFERENT",
+        "road_cost_vnd": 120000000,
+        "multimodal_cost_vnd": 120000000,
+        "delta_vnd": 0,
+        "breakeven_containers_continuous": "15",
+        "breakeven_min_containers": 15,
+        "max_miss_probability_for_breakeven": "1/20"
+      }
+    },
+    {
+      "case_id": "C4a",
+      "title": "Valid break-even: 16 containers is one short",
+      "input_patch": {
+        "containers": {
+          "40FT": 16
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "ROAD",
+        "road_cost_vnd": 128000000,
+        "multimodal_cost_vnd": 129200000,
+        "delta_vnd": -1200000,
+        "breakeven_min_containers": 17
+      }
+    },
+    {
+      "case_id": "C4b",
+      "title": "Valid break-even: 17 containers is the first win",
+      "input_patch": {
+        "containers": {
+          "40FT": 17
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "MULTIMODAL",
+        "road_cost_vnd": 136000000,
+        "multimodal_cost_vnd": 135400000,
+        "delta_vnd": 600000,
+        "breakeven_min_containers": 17
+      }
+    },
+    {
+      "case_id": "C5a",
+      "title": "No break-even: road unit cost below multimodal variable cost",
+      "item_patch": {
+        "R_TRUCK": {
+          "amount_vnd": 4000000
+        }
+      },
+      "expected": {
+        "status": "NO_BREAKEVEN",
+        "recommendation": "ROAD",
+        "unit_margin_vnd_per_container": -200000,
+        "road_cost_vnd": 120000000,
+        "multimodal_cost_vnd": 154000000,
+        "delta_vnd": -34000000,
+        "breakeven_containers_continuous": null,
+        "breakeven_min_containers": null
+      }
+    },
+    {
+      "case_id": "C5b",
+      "title": "No break-even: full 30-TEU trip cannot recover the trip cost",
+      "input_patch": {
+        "containers": {
+          "40FT": 15
+        },
+        "barge_capacity_teu": 30
+      },
+      "expected": {
+        "status": "NO_BREAKEVEN",
+        "recommendation": "ROAD",
+        "barge_trips": 1,
+        "road_cost_vnd": 120000000,
+        "multimodal_cost_vnd": 123000000,
+        "delta_vnd": -3000000,
+        "breakeven_containers_continuous": "50/3",
+        "breakeven_min_containers": null
+      }
+    },
+    {
+      "case_id": "C6a",
+      "title": "Zero quantity",
+      "input_patch": {
+        "containers": {
+          "20FT": 0,
+          "40FT": 0
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "C6b",
+      "title": "Negative quantity",
+      "input_patch": {
+        "containers": {
+          "40FT": -1
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "C7",
+      "title": "Mixed 10 x 20FT + 10 x 40FT, type-specific rates, odd capacity 25 TEU",
+      "input_patch": {
+        "lot_id": "SYN-MIXED",
+        "containers": {
+          "20FT": 10,
+          "40FT": 10
+        },
+        "barge_capacity_teu": 25
+      },
+      "remove_items": [
+        "R_TRUCK",
+        "M_DRAYAGE"
+      ],
+      "add_items": [
+        {
+          "item_id": "R_TRUCK_20",
+          "cost_code": "truck_kcn_port",
+          "scope": "ROAD",
+          "applies_to": "20",
+          "basis": "PER_CONTAINER",
+          "unit": "VND/container",
+          "amount_vnd": 4000000,
+          "status": "synthetic",
+          "applicability": "APPLIES"
+        },
+        {
+          "item_id": "R_TRUCK_40",
+          "cost_code": "truck_kcn_port",
+          "scope": "ROAD",
+          "applies_to": "40",
+          "basis": "PER_CONTAINER",
+          "unit": "VND/container",
+          "amount_vnd": 6000000,
+          "status": "synthetic",
+          "applicability": "APPLIES"
+        },
+        {
+          "item_id": "M_DRAYAGE_20",
+          "cost_code": "truck_kcn_icd",
+          "scope": "MULTIMODAL",
+          "applies_to": "20",
+          "basis": "PER_CONTAINER",
+          "unit": "VND/container",
+          "amount_vnd": 1000000,
+          "status": "synthetic",
+          "applicability": "APPLIES"
+        },
+        {
+          "item_id": "M_DRAYAGE_40",
+          "cost_code": "truck_kcn_icd",
+          "scope": "MULTIMODAL",
+          "applies_to": "40",
+          "basis": "PER_CONTAINER",
+          "unit": "VND/container",
+          "amount_vnd": 1500000,
+          "status": "synthetic",
+          "applicability": "APPLIES"
+        }
+      ],
+      "expected": {
+        "status": "OK",
+        "recommendation": "ROAD",
+        "total_teu": 30,
+        "barge_trips": 2,
+        "road_cost_vnd": 140000000,
+        "multimodal_cost_vnd": 174000000,
+        "common_cost_vnd": 40000000,
+        "delta_vnd": -34000000,
+        "unit_margin_vnd_per_container": null,
+        "breakeven_min_containers": null,
+        "max_miss_probability_for_breakeven": "-3/25"
+      }
+    },
+    {
+      "case_id": "C8a",
+      "title": "Fixed trip cost steps: 25 x 40FT on 40-TEU barge needs 2 trips",
+      "input_patch": {
+        "containers": {
+          "40FT": 25
+        },
+        "barge_capacity_teu": 40,
+        "scan_max_containers": 60
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "ROAD",
+        "barge_trips": 2,
+        "road_cost_vnd": 200000000,
+        "multimodal_cost_vnd": 215000000,
+        "delta_vnd": -15000000,
+        "breakeven_min_containers": 17,
+        "multimodal_win_ranges": [
+          [
+            17,
+            20
+          ],
+          [
+            34,
+            40
+          ],
+          [
+            50,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "C8b",
+      "title": "Fixed trip cost steps: 34 x 40FT, 2 trips, multimodal wins narrowly",
+      "input_patch": {
+        "containers": {
+          "40FT": 34
+        },
+        "barge_capacity_teu": 40
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "MULTIMODAL",
+        "barge_trips": 2,
+        "road_cost_vnd": 272000000,
+        "multimodal_cost_vnd": 270800000,
+        "delta_vnd": 1200000
+      }
+    },
+    {
+      "case_id": "C8c",
+      "title": "Odd capacity: 3 x 40FT on 3-TEU barge needs 3 trips, not ceil(6/3)=2",
+      "input_patch": {
+        "containers": {
+          "40FT": 3
+        },
+        "barge_capacity_teu": 3
+      },
+      "expected": {
+        "status": "NO_BREAKEVEN",
+        "recommendation": "ROAD",
+        "barge_trips": 3,
+        "road_cost_vnd": 24000000,
+        "multimodal_cost_vnd": 108600000,
+        "delta_vnd": -84600000,
+        "breakeven_min_containers": null
+      }
+    },
+    {
+      "case_id": "C9a",
+      "title": "Invalid: negative cost",
+      "item_patch": {
+        "M_DRAYAGE": {
+          "amount_vnd": -1
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "C9b",
+      "title": "Invalid: miss_probability > 1",
+      "input_patch": {
+        "risk": {
+          "miss_probability": "1.2",
+          "penalty_vnd_per_container": 10000000,
+          "risk_beta": "0.10",
+          "status": "synthetic"
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "C9c",
+      "title": "Invalid: risk_beta > 1",
+      "input_patch": {
+        "risk": {
+          "miss_probability": "0.05",
+          "penalty_vnd_per_container": 10000000,
+          "risk_beta": "1.5",
+          "status": "synthetic"
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "C9d",
+      "title": "Invalid: unsupported container type",
+      "input_patch": {
+        "containers": {
+          "45FT": 2
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "C9e",
+      "title": "Invalid: unknown field",
+      "input_patch": {
+        "distance_km_guess": 100
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "C9f",
+      "title": "Invalid: PER_TRIP on road",
+      "item_patch": {
+        "R_TRUCK": {
+          "basis": "PER_TRIP",
+          "unit": "VND/trip"
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "C9g",
+      "title": "Invalid: applies_to 40 on a PER_TEU item",
+      "item_patch": {
+        "M_BARGE_FREIGHT": {
+          "applies_to": "40"
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "C9h",
+      "title": "Invalid: boolean amount",
+      "item_patch": {
+        "R_TRUCK": {
+          "amount_vnd": true
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "C9i",
+      "title": "Invalid: NaN string amount",
+      "item_patch": {
+        "R_TRUCK": {
+          "amount_vnd": "NaN"
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "C9j",
+      "title": "Double counting: terminal fee declared twice",
+      "add_items": [
+        {
+          "item_id": "C_PORT_TERMINAL",
+          "cost_code": "terminal_handling",
+          "scope": "COMMON",
+          "applies_to": "ALL",
+          "basis": "PER_CONTAINER",
+          "unit": "VND/container",
+          "amount_vnd": 2000000,
+          "status": "synthetic",
+          "applicability": "APPLIES"
+        }
+      ],
+      "expected_error": "DUPLICATE_COST_ITEM"
+    },
+    {
+      "case_id": "C10a",
+      "title": "Unit mismatch: PER_TEU basis with VND/container unit",
+      "item_patch": {
+        "M_BARGE_FREIGHT": {
+          "unit": "VND/container"
+        }
+      },
+      "expected_error": "COST_UNIT_MISMATCH"
+    },
+    {
+      "case_id": "C10b",
+      "title": "Unit mismatch: USD instead of VND",
+      "item_patch": {
+        "R_TRUCK": {
+          "unit": "USD/container"
+        }
+      },
+      "expected_error": "COST_UNIT_MISMATCH"
+    },
+    {
+      "case_id": "X1",
+      "title": "Missing tariff stays NULL: INSUFFICIENT_DATA",
+      "item_patch": {
+        "R_TRUCK": {
+          "amount_vnd": null
+        }
+      },
+      "expected": {
+        "status": "INSUFFICIENT_DATA",
+        "recommendation": null,
+        "road_cost_vnd": null,
+        "multimodal_cost_vnd": null,
+        "delta_vnd": null,
+        "missing_inputs": [
+          "cost_items[R_TRUCK].amount_vnd"
+        ]
+      }
+    },
+    {
+      "case_id": "X2",
+      "title": "Risk above beta (R4)",
+      "input_patch": {
+        "risk": {
+          "miss_probability": "0.15",
+          "penalty_vnd_per_container": 10000000,
+          "risk_beta": "0.10",
+          "status": "synthetic"
+        }
+      },
+      "expected": {
+        "status": "BARGE_RISK_INFEASIBLE",
+        "recommendation": "ROAD",
+        "road_cost_vnd": 160000000,
+        "multimodal_cost_vnd": 174000000,
+        "delta_vnd": -14000000,
+        "unit_margin_vnd_per_container": 800000,
+        "breakeven_containers_continuous": "75/2",
+        "breakeven_min_containers": 38
+      }
+    },
+    {
+      "case_id": "X3",
+      "title": "Barge capacity below one 40FT container",
+      "input_patch": {
+        "containers": {
+          "40FT": 5
+        },
+        "barge_capacity_teu": 1
+      },
+      "expected": {
+        "status": "BARGE_CAPACITY_INFEASIBLE",
+        "recommendation": "ROAD",
+        "road_cost_vnd": 40000000,
+        "multimodal_cost_vnd": null,
+        "barge_trips": null
+      }
+    },
+    {
+      "case_id": "X4",
+      "title": "Zero trip cost: break-even from the first container",
+      "input_patch": {
+        "containers": {
+          "40FT": 1
+        }
+      },
+      "item_patch": {
+        "M_BARGE_TRIP": {
+          "amount_vnd": 0
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "MULTIMODAL",
+        "road_cost_vnd": 8000000,
+        "multimodal_cost_vnd": 6200000,
+        "delta_vnd": 1800000,
+        "breakeven_containers_continuous": "0",
+        "breakeven_min_containers": 1
+      }
+    },
+    {
+      "case_id": "X5",
+      "title": "Zero penalty: p* undefined",
+      "input_patch": {
+        "risk": {
+          "miss_probability": "0.05",
+          "penalty_vnd_per_container": 0,
+          "risk_beta": "0.10",
+          "status": "synthetic"
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "MULTIMODAL",
+        "multimodal_cost_vnd": 144000000,
+        "delta_vnd": 16000000,
+        "unit_margin_vnd_per_container": 2300000,
+        "breakeven_containers_continuous": "300/23",
+        "breakeven_min_containers": 14,
+        "max_miss_probability_for_breakeven": null
+      }
+    },
+    {
+      "case_id": "X6",
+      "title": "Road per-lot fee: multimodal wins only small lots (1..50)",
+      "input_patch": {
+        "scan_max_containers": 60
+      },
+      "item_patch": {
+        "R_TRUCK": {
+          "amount_vnd": 4000000
+        }
+      },
+      "add_items": [
+        {
+          "item_id": "R_LOT_FEE",
+          "cost_code": "truck_kcn_port",
+          "scope": "ROAD",
+          "applies_to": "ALL",
+          "basis": "PER_LOT",
+          "unit": "VND/lot",
+          "amount_vnd": 40000000,
+          "status": "synthetic",
+          "applicability": "APPLIES"
+        }
+      ],
+      "expected": {
+        "status": "OK",
+        "recommendation": "MULTIMODAL",
+        "road_cost_vnd": 160000000,
+        "multimodal_cost_vnd": 154000000,
+        "delta_vnd": 6000000,
+        "fixed_difference_vnd": 40000000,
+        "unit_margin_vnd_per_container": -200000,
+        "breakeven_containers_continuous": null,
+        "breakeven_min_containers": 1,
+        "multimodal_win_ranges": [
+          [
+            1,
+            50
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "X7",
+      "title": "Common terminal fee cancels in delta",
+      "item_patch": {
+        "C_PORT_TERMINAL": {
+          "amount_vnd": 9999999
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "MULTIMODAL",
+        "road_cost_vnd": 319999980,
+        "multimodal_cost_vnd": 313999980,
+        "common_cost_vnd": 199999980,
+        "delta_vnd": 6000000
+      }
+    },
+    {
+      "case_id": "X8",
+      "title": "Fractional VND amount is rejected (integer VND only)",
+      "input_patch": {
+        "containers": {
+          "40FT": 1
+        }
+      },
+      "item_patch": {
+        "M_DRAYAGE": {
+          "amount_vnd": 1500000.5
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "M1",
+      "title": "Mandatory item missing: expressway_fee not declared",
+      "remove_items": [
+        "R_EXPRESSWAY"
+      ],
+      "expected": {
+        "status": "INSUFFICIENT_DATA",
+        "recommendation": null,
+        "road_cost_vnd": null,
+        "breakdown": [],
+        "missing_inputs": [
+          "cost_items[ROAD.expressway_fee.40]"
+        ]
+      }
+    },
+    {
+      "case_id": "M2",
+      "title": "Mandatory coverage per container type: no 20ft road truck rate",
+      "input_patch": {
+        "containers": {
+          "20FT": 2,
+          "40FT": 10
+        }
+      },
+      "remove_items": [
+        "R_TRUCK"
+      ],
+      "add_items": [
+        {
+          "item_id": "R_TRUCK_40",
+          "cost_code": "truck_kcn_port",
+          "scope": "ROAD",
+          "applies_to": "40",
+          "basis": "PER_CONTAINER",
+          "unit": "VND/container",
+          "amount_vnd": 6000000,
+          "status": "synthetic",
+          "applicability": "APPLIES"
+        }
+      ],
+      "expected": {
+        "status": "INSUFFICIENT_DATA",
+        "missing_inputs": [
+          "cost_items[ROAD.truck_kcn_port.20]"
+        ]
+      }
+    },
+    {
+      "case_id": "M3",
+      "title": "NOT_APPLICABLE mandatory item counts as declared, adds 0",
+      "item_patch": {
+        "M_ICD_HANDLING": {
+          "applicability": "NOT_APPLICABLE",
+          "amount_vnd": null
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "MULTIMODAL",
+        "multimodal_cost_vnd": 130000000,
+        "delta_vnd": 30000000
+      }
+    },
+    {
+      "case_id": "M4",
+      "title": "Invalid: cost_code outside the scope catalogue",
+      "item_patch": {
+        "C_PORT_TERMINAL": {
+          "scope": "ROAD"
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "M5",
+      "title": "Double counting: second truck_kcn_port PER_CONTAINER rate overlapping ALL",
+      "add_items": [
+        {
+          "item_id": "R_TRUCK_DUP",
+          "cost_code": "truck_kcn_port",
+          "scope": "ROAD",
+          "applies_to": "40",
+          "basis": "PER_CONTAINER",
+          "unit": "VND/container",
+          "amount_vnd": 6000000,
+          "status": "synthetic",
+          "applicability": "APPLIES"
+        }
+      ],
+      "expected_error": "DUPLICATE_COST_ITEM"
+    },
+    {
+      "case_id": "M6",
+      "title": "Double counting: NOT_APPLICABLE and APPLIES for the same fee",
+      "add_items": [
+        {
+          "item_id": "R_EXPRESSWAY_2",
+          "cost_code": "expressway_fee",
+          "scope": "ROAD",
+          "applies_to": "ALL",
+          "basis": "PER_LOT",
+          "unit": "VND/lot",
+          "amount_vnd": 1,
+          "status": "synthetic",
+          "applicability": "APPLIES"
+        }
+      ],
+      "expected_error": "DUPLICATE_COST_ITEM"
+    },
+    {
+      "case_id": "M7",
+      "title": "Invalid: included_in names an unknown item",
+      "item_patch": {
+        "M_DISCHARGE": {
+          "included_in": "NOPE"
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "M8",
+      "title": "Invalid: included_in names an item of another scope",
+      "item_patch": {
+        "M_DISCHARGE": {
+          "included_in": "R_TRUCK"
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "M9",
+      "title": "Invalid: NOT_APPLICABLE item with an amount",
+      "item_patch": {
+        "R_EXPRESSWAY": {
+          "amount_vnd": 1
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "M10",
+      "title": "Invalid: reserved breakdown item_id",
+      "item_patch": {
+        "R_TRUCK": {
+          "item_id": "risk_expected_penalty"
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "L1",
+      "title": "Invalid: probability with 7 fractional digits",
+      "input_patch": {
+        "risk": {
+          "miss_probability": "0.0500001",
+          "penalty_vnd_per_container": 10000000,
+          "risk_beta": "0.10",
+          "status": "synthetic"
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "L2",
+      "title": "Invalid: probability as a JSON number",
+      "input_patch": {
+        "risk": {
+          "miss_probability": 0.05,
+          "penalty_vnd_per_container": 10000000,
+          "risk_beta": "0.10",
+          "status": "synthetic"
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "L3",
+      "title": "Probability with exactly 6 fractional digits is accepted",
+      "input_patch": {
+        "risk": {
+          "miss_probability": "0.050000",
+          "penalty_vnd_per_container": 10000000,
+          "risk_beta": "0.10",
+          "status": "synthetic"
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "MULTIMODAL"
+      }
+    },
+    {
+      "case_id": "L4",
+      "title": "Invalid: amount above 10^12 VND",
+      "item_patch": {
+        "R_TRUCK": {
+          "amount_vnd": 1000000000001
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "L5",
+      "title": "Amount of exactly 10^12 VND is accepted",
+      "input_patch": {
+        "containers": {
+          "40FT": 1
+        }
+      },
+      "item_patch": {
+        "R_TRUCK": {
+          "amount_vnd": 1000000000000
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "road_cost_vnd": 1000002000000
+      }
+    },
+    {
+      "case_id": "L6",
+      "title": "Invalid: multimodal total above 10^15 VND (freight line alone is 10^15)",
+      "input_patch": {
+        "containers": {
+          "40FT": 500
+        }
+      },
+      "item_patch": {
+        "M_BARGE_FREIGHT": {
+          "amount_vnd": 1000000000000
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "L7",
+      "title": "Invalid: more than 500 containers",
+      "input_patch": {
+        "containers": {
+          "20FT": 1,
+          "40FT": 500
+        }
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "L8",
+      "title": "Invalid: scan_max_containers above 500",
+      "input_patch": {
+        "scan_max_containers": 501
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "V1",
+      "title": "Unsupported contract_version",
+      "input_patch": {
+        "contract_version": "f4.0"
+      },
+      "expected_error": "UNSUPPORTED_VERSION"
+    },
+    {
+      "case_id": "V2",
+      "title": "Invalid: request_id is not a UUID v4",
+      "input_patch": {
+        "request_id": "SYN-F4-C2"
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "V3",
+      "title": "Invalid: allow_synthetic is not a boolean",
+      "input_patch": {
+        "allow_synthetic": "true"
+      },
+      "expected_error": "INVALID_INPUT"
+    },
+    {
+      "case_id": "P1",
+      "title": "Port infrastructure fee: ROAD 250000/container, MULTIMODAL 50% (125000) - synthetic amounts",
+      "item_patch": {
+        "R_PORT_INFRA": {
+          "applicability": "APPLIES",
+          "amount_vnd": 250000
+        },
+        "M_PORT_INFRA": {
+          "applicability": "APPLIES",
+          "amount_vnd": 125000
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "recommendation": "MULTIMODAL",
+        "road_cost_vnd": 165000000,
+        "multimodal_cost_vnd": 156500000,
+        "common_cost_vnd": 40000000,
+        "delta_vnd": 8500000,
+        "unit_margin_vnd_per_container": 1925000,
+        "breakeven_containers_continuous": "1200/77",
+        "breakeven_min_containers": 16,
+        "max_miss_probability_for_breakeven": "37/400"
+      }
+    }
   ]
 }

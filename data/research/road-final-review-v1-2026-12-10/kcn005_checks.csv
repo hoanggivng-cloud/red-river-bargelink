@@ -1,0 +1,7 @@
+node_id,check,result,status
+KCN005,Q1 graph connection park <-> snap,"168/172 park road nodes reach snap 11688125505; 168/172 reached from it (contract blocked edges removed, 4 km box)",CONNECTED_IN_GRAPH
+KCN005,Q2 locked point vs park polygon,"Khu Công Nghiệp Yên Phong II C (way/1257183934): inside=false, distance 404.0 m",OUTSIDE
+KCN005,"Q3 access=no/private, hgv=no within 1.5 km or in park",0 directed edges BLOCKED: ,NONE_IN_GRAPH_TAGS
+KCN005,Q4 maxweight/maxheight/hgv:conditional within 1.5 km or in park,0 directed edges,NONE_IN_GRAPH_TAGS
+KCN005,Q5 official gate evidence,no official source on the truck gate found (DATA-18R/18C); *.bacninh.gov.vn needs manual collection,MISSING
+KCN005,Q6 alternative routes reduce restrictions,"ICD: original 13 BLOCKED access=no edges (Phố Cổng Tiền area) -> contract candidate 0 blocked, +25 m; PORT: same path, 3 UNKNOWN edges remain (maxheight 4.75 Hầm chui Khả Lễ, hgv>=15t Cầu Hồ, maxweight 20 Cầu Lạc Long)",ICD_IMPROVED_PORT_UNCHANGED

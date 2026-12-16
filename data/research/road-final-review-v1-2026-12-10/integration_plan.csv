@@ -1,0 +1,10 @@
+path,action,note
+data/research/identity-routing-v1-2026-11-22/snaps.csv,NEW_VERSION_AFTER_APPROVAL,KCN006 connector 3328106640 replaces nearest-node snap only after owner approval
+data/research/identity-routing-v1-2026-11-22/routes.csv,NEW_VERSION_AFTER_APPROVAL,ROAD_KCN006_* recomputed from the connector; never edit by hand
+data/research/road-access-v1-2026-11-23/*,REGENERATE_WITH_TV1,manifest byte-anchored by tv2-pre-contract-audit (31a7a677); data_contract.py checks it
+data/research/road-access-v1-2026-11-23/vehicle_profiles.json,NEEDS_DATA,"gross/height/width of the container tractor-trailer to decide maxweight 20, hgv>=15 t, maxheight 4.75"
+data/processed/routes.csv,REGENERATE_BY_SCRIPT,16 road routes with DATA-18C endpoints; truck_access_status stays UNVERIFIED
+data/processed/nodes_candidates.csv,REGENERATE_BY_SCRIPT,DATA-18C coordinates via data/collection inputs
+data/source_registry.csv,APPEND_AFTER_APPROVAL,Hải Phòng truck-zone legal text; Cầu Hồ current notice (manual collection)
+data/research/source-lock-v2-2026-12-10/source_lock_v2.json,REBUILD_NEW_VERSION,after any regenerated protected input
+data/road_routing/evidence/road.graphml,NO_CHANGE,locked external graph

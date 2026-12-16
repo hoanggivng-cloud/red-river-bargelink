@@ -1,0 +1,124 @@
+/* F3 saved EIR records (LiveEirHistory): TV6 cards, queue and field list. */
+.eir-history__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.eir-history__note p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.eir-history__note a {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.eir-history__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.eir-history .eir-readonly-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px 16px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.eir-history .eir-readonly-controls legend {
+  padding: 0 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.eir-history__queue {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.eir-history__queue-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.eir-history .eir-queue-item:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.eir-history__attempt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eir-history__attempt-title {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--navy-900);
+}
+
+.eir-history__page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.eir-history__page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.eir-history__page-head h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--navy-900);
+}
+
+.eir-history .f4-stale-banner p {
+  margin: 0;
+}
+
+.eir-history .detail-row dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .eir-history__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .eir-history .eir-readonly-controls .btn {
+    flex: 1 1 100%;
+  }
+
+  .eir-history__page {
+    padding: 12px;
+  }
+}

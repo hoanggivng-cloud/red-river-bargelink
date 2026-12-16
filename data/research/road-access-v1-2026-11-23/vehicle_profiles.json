@@ -1,0 +1,4 @@
+[
+  {"profile_id":"CONTAINER_20FT_UNKNOWN","container_ft":20,"vehicle_class":"hgv_articulated","gross_t":null,"height_m":null,"width_m":null,"length_m":null,"axle_load_t":null,"rated_gross_t":null,"permission":null,"edge_traversal_time_utc":null,"status":"MISSING_VEHICLE_SPECIFICATION","logistics_ready":false},
+  {"profile_id":"CONTAINER_40FT_UNKNOWN","container_ft":40,"vehicle_class":"hgv_articulated","gross_t":null,"height_m":null,"width_m":null,"length_m":null,"axle_load_t":null,"rated_gross_t":null,"permission":null,"edge_traversal_time_utc":null,"status":"MISSING_VEHICLE_SPECIFICATION","logistics_ready":false}
+]

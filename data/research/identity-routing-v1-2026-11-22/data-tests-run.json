@@ -1,0 +1,16 @@
+{
+  "command": [
+    "E:\\DATTSM\\.tools\\road-routing\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "data/tests",
+    "-p",
+    "test_*.py"
+  ],
+  "started_at_utc": "2026-11-22T12:53:20+00:00",
+  "completed_at_utc": "2026-11-22T12:53:46+00:00",
+  "elapsed_seconds": 25.380912200023886,
+  "exit_code": 0
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "fixture": "all-multimodal.json",
+    "sha256": "acb1e554201dac930c27bf3c95bf86817ee17142f96e88703b9a4bd00504e2a4",
+    "schema_status": "PASS",
+    "data_status": "synthetic",
+    "milp_executed": false,
+    "approved_tv2_dataset": false
+  },
+  {
+    "fixture": "all-road.json",
+    "sha256": "94c0a316c0dbe5bc555f61d4a6ac095455b089878434b1c7b085e0ec0bd8a1f0",
+    "schema_status": "PASS",
+    "data_status": "synthetic",
+    "milp_executed": false,
+    "approved_tv2_dataset": false
+  },
+  {
+    "fixture": "capacity.json",
+    "sha256": "618ce223f87d4a7361588a8648d88760d4502a9201d6515b6427a3374a71e66c",
+    "schema_status": "PASS",
+    "data_status": "synthetic",
+    "milp_executed": false,
+    "approved_tv2_dataset": false
+  },
+  {
+    "fixture": "infeasible.json",
+    "sha256": "02685f5f8ce6fbeb25a1abc0e30b59178c4ed4fb3dc75502601f88cd227deaea",
+    "schema_status": "PASS",
+    "data_status": "synthetic",
+    "milp_executed": false,
+    "approved_tv2_dataset": false
+  },
+  {
+    "fixture": "late-cutoff.json",
+    "sha256": "59c5b5dbc5e68cd6b3c451c48e4f08640ca3525953638b8f4b4f3f44fc12a6ef",
+    "schema_status": "PASS",
+    "data_status": "synthetic",
+    "milp_executed": false,
+    "approved_tv2_dataset": false
+  },
+  {
+    "fixture": "mixed.json",
+    "sha256": "1a027792cf7f3290ac2f49a8bf488dbbbdae19f5390ce308d2f906fd9479ce84",
+    "schema_status": "PASS",
+    "data_status": "synthetic",
+    "milp_executed": false,
+    "approved_tv2_dataset": false
+  },
+  {
+    "fixture": "r7-cap.json",
+    "sha256": "f1f6bb4a97b6687187a5d4fa283a34a7dde6fddeaab6f63a8cf06b63172d2d42",
+    "schema_status": "PASS",
+    "data_status": "synthetic",
+    "milp_executed": false,
+    "approved_tv2_dataset": false
+  },
+  {
+    "fixture": "risk-excluded.json",
+    "sha256": "a6063ea7f15e9dacdd6b190c97a9172748e8687fe31f2c7a3a92eec2257df5ae",
+    "schema_status": "PASS",
+    "data_status": "synthetic",
+    "milp_executed": false,
+    "approved_tv2_dataset": false
+  }
+]

@@ -1,0 +1,8 @@
+# DATA-20F / DATA-20C: evidence archived locally but not redistributed (reuse licence not verified).
+# Keep in step with LOCAL_ONLY_META in build_emission_parameters.py. URL, publisher, access time, SHA-256,
+# source reference and reason are pinned there and in manifest.json (local_only_evidence).
+/evidence/worldbank-vn-road-freight-2019.pdf
+/evidence/worldbank-vn-road-freight-2019.pdftotext.txt
+/evidence/sfc-glec-v3.3-news-13311209.html.gz
+/evidence/sfc-glec-crosswalk-v3.3-vs-v3.2.pdf
+/evidence/sfc-glec-crosswalk-v3.3-vs-v3.2.pdftotext.txt

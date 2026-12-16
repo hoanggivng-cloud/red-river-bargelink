@@ -1,0 +1,43 @@
+{
+  "historical_original_recovery": {
+    "status": "PASS",
+    "initial_files": 38,
+    "additional_capacity_files": 17,
+    "agents_dependencies": 1,
+    "total": 56,
+    "unrecoverable": 0
+  },
+  "mandatory_replacement_provenance_v2": 0,
+  "fresh_corroboration_documents": 5,
+  "fresh_quotes_reobserved": 30,
+  "recovered_snapshot_regression": {
+    "status": "PASS",
+    "tests": 138,
+    "failures": 0,
+    "errors": 0
+  },
+  "recovered_snapshot_validations": {
+    "status": "PASS",
+    "bundles": 6
+  },
+  "original_workspace_regression": {
+    "status": "FAIL",
+    "tests_run": 126,
+    "failures": 2,
+    "errors": 8,
+    "reason": "Original protected bytes intentionally unchanged"
+  },
+  "data_contract_design": {
+    "status": "PASS",
+    "condition": "Use authenticated recovered snapshot as a separately versioned source; preserve MISSING and UNVERIFIED flags"
+  },
+  "f5_handover": {
+    "status": "BLOCKED",
+    "reason": "Consumer/source mapping has not been selected or implemented; no F5 integration authorized"
+  },
+  "operational_readiness": {
+    "status": "BLOCKED"
+  },
+  "logistics_ready": false,
+  "original_protected_writes": 0
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /_login
+Disallow: /_login.aspx

@@ -1,0 +1,90 @@
+[
+  {
+    "group": "original",
+    "check": "regression",
+    "exit_code": 1,
+    "tail": [
+      "----------------------------------------------------------------------",
+      "Ran 126 tests in 30.989s",
+      "",
+      "FAILED (failures=2, errors=8)"
+    ]
+  },
+  {
+    "group": "original",
+    "check": "collection",
+    "exit_code": 0,
+    "tail": [
+      "----------------------------------------------------------------------",
+      "Ran 7 tests in 0.007s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "group": "original",
+    "check": "handling_price",
+    "exit_code": 1,
+    "tail": [
+      "    ^",
+      "  File \"E:\\DATTSM\\data\\handling_price.py\", line 58, in require",
+      "    raise ValueError(message)",
+      "ValueError: Acquired source bytes changed"
+    ]
+  },
+  {
+    "group": "original",
+    "check": "road_price",
+    "exit_code": 1,
+    "tail": [
+      "    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"E:\\DATTSM\\data\\road_price.py\", line 25, in require",
+      "    raise ValueError(message)",
+      "ValueError: Protected input changed: data/research/handling-price-v1-2026-11-22/acquisition.json"
+    ]
+  },
+  {
+    "group": "original",
+    "check": "barge_price",
+    "exit_code": 1,
+    "tail": [
+      "    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"E:\\DATTSM\\data\\barge_price.py\", line 22, in require",
+      "    raise ValueError(message)",
+      "ValueError: Protected input changed: data/research/handling-price-v1-2026-11-22/acquisition.json"
+    ]
+  },
+  {
+    "group": "original",
+    "check": "cost_model",
+    "exit_code": 1,
+    "tail": [
+      "    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"E:\\DATTSM\\data\\cost_model.py\", line 30, in require",
+      "    raise ValueError(message)",
+      "ValueError: Protected source changed: data/research/barge-price-v1-2026-11-23/acquisition.json"
+    ]
+  },
+  {
+    "group": "original",
+    "check": "schedule_time",
+    "exit_code": 1,
+    "tail": [
+      "    ^",
+      "  File \"E:\\DATTSM\\data\\schedule_time.py\", line 52, in require",
+      "    raise ValueError(message)",
+      "ValueError: Protected input modified: data/research/barge-price-v1-2026-11-23/acquisition.json"
+    ]
+  },
+  {
+    "group": "original",
+    "check": "capacity",
+    "exit_code": 1,
+    "tail": [
+      "    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"E:\\DATTSM\\data\\schedule_time.py\", line 52, in require",
+      "    raise ValueError(message)",
+      "ValueError: Protected file changed: data/research/barge-price-v1-2026-11-23/acquisition.json"
+    ]
+  }
+]

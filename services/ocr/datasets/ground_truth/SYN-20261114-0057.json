@@ -1,0 +1,23 @@
+{
+  "container_number": "LCVU8758955",
+  "data_status": "SYNTHETIC",
+  "defect": "none",
+  "event_time_local": "11/11/2026 00:19",
+  "event_time_utc": "2026-11-10T17:19:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "PORT001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0028",
+  "placeholder_travel_hours": 18.1,
+  "receipt_no": "SYN-000057",
+  "sample_id": "SYN-20261114-0057",
+  "size_type_code": "42G1",
+  "source_kind": "image",
+  "teu": 2,
+  "transaction_type": "GATE_IN",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-0753"
+}

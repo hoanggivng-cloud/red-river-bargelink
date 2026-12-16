@@ -1,0 +1,65 @@
+{
+  "contract_version": "0.3-proposed",
+  "file_id": "file-0003",
+  "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "source_kind": "pdf_text",
+  "page_count": 1,
+  "engine": {
+    "name": "pdfplumber",
+    "version": "0.11"
+  },
+  "timings_ms": {
+    "total": 35.0
+  },
+  "synthetic_marker_detected": true,
+  "records": [
+    {
+      "page": 1,
+      "status": "pending",
+      "extracted_fields": {
+        "container_number": "CSQU3054384",
+        "size_type_code": "22G1",
+        "teu": 1,
+        "issuer_code": "ICD001",
+        "transaction_type": "GATE_OUT",
+        "node_id": "ICD001_GATE",
+        "event_time_utc": null,
+        "event_time_raw": null,
+        "vehicle_mode": "unknown"
+      },
+      "confidence_by_field": {
+        "container_number": 1.0,
+        "size_type_code": 1.0,
+        "issuer_code": 1.0,
+        "transaction_type": 1.0,
+        "event_time_utc": 1.0,
+        "vehicle_mode": 1.0
+      },
+      "validation_errors": [
+        {
+          "field": "container_number",
+          "code": "ISO6346_CHECK_DIGIT",
+          "message": "Chữ số kiểm tra ISO 6346 không khớp.",
+          "blocking": true
+        },
+        {
+          "field": "event_time_utc",
+          "code": "MISSING_FIELD",
+          "message": "Không tìm thấy ngày giờ trên phiếu.",
+          "blocking": true
+        }
+      ],
+      "suggestions": [],
+      "needs_review_fields": [
+        "container_number",
+        "event_time_utc"
+      ],
+      "review_required": false,
+      "review_reasons": [
+        "EVENT_TIME_UNCONFIRMED"
+      ],
+      "can_confirm": false,
+      "masked_image": null
+    }
+  ]
+}

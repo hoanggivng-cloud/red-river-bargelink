@@ -1,0 +1,18 @@
+{
+  "tv1_worktree_head": "b192e685402c9edd065e8c4ead98483307ae0a16",
+  "sha256": {
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f5_models.py": "3f01fdd0f0053b2bf4804259eee3cf8ca4c91af864f2c195d7a1fdf33b2a5230",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/toy_milp.py": "f295ce9ccfd82053fb0635b09c177359314364db5d98476bc6bb2deca0a17c4f",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/toy_validator.py": "b17aa56641be45a04f032b4e8fd237ba2902c782941393507cce5c660aa8226e",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/validator.py": "a10b816b646ac3844643531cc6211a35175694a9d9372f5c11e766c49a93cfe7",
+    ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/milp.py": "feb8d8df75deddcf91fe977c6838e6afa1e6d366e58ae0b4443a963628c49d7b",
+    ".cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/all-multimodal.json": "acb1e554201dac930c27bf3c95bf86817ee17142f96e88703b9a4bd00504e2a4",
+    ".cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/all-road.json": "94c0a316c0dbe5bc555f61d4a6ac095455b089878434b1c7b085e0ec0bd8a1f0",
+    ".cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/capacity.json": "618ce223f87d4a7361588a8648d88760d4502a9201d6515b6427a3374a71e66c",
+    ".cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/infeasible.json": "02685f5f8ce6fbeb25a1abc0e30b59178c4ed4fb3dc75502601f88cd227deaea",
+    ".cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/late-cutoff.json": "59c5b5dbc5e68cd6b3c451c48e4f08640ca3525953638b8f4b4f3f44fc12a6ef",
+    ".cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/mixed.json": "1a027792cf7f3290ac2f49a8bf488dbbbdae19f5390ce308d2f906fd9479ce84",
+    ".cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/r7-cap.json": "f1f6bb4a97b6687187a5d4fa283a34a7dde6fddeaab6f63a8cf06b63172d2d42",
+    ".cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/risk-excluded.json": "a6063ea7f15e9dacdd6b190c97a9172748e8687fe31f2c7a3a92eec2257df5ae"
+  }
+}

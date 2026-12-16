@@ -1,0 +1,176 @@
+{
+  "package_id": "TIME_PARAMETERS_V1",
+  "task": "TV2-DATA-19A",
+  "extended_by": "TV2-DATA-19B (evidence verification, 2026-12-08); TV2-DATA-19F (evidence rights and TV1 handoff, 2026-12-10)",
+  "created_on": "2026-12-08",
+  "package_status": "CANDIDATE_PENDING_REVIEW",
+  "approved": false,
+  "activated_on_backend": false,
+  "logistics_ready": false,
+  "research_status": "RESEARCH_COMPLETE_NOT_SUFFICIENT_FOR_OPERATIONAL_MONTE_CARLO",
+  "operational_mc_ready": false,
+  "tv1_handoff": "data/research/time-parameters-v1-2026-12-08/HANDOFF_TV1.md",
+  "real_verified_values": 0,
+  "real_verified_values_scope": "rows of time_parameters.csv; no time duration is verified, so this stays 0",
+  "evidence_register": {
+    "file": "data/research/time-parameters-v1-2026-12-08/evidence_register.csv",
+    "rows": 15,
+    "real_verified_items": 5,
+    "real_verified_scope": "non-duration facts only: the legal season dates (primary text) and one superseded HICT receiving-window notice",
+    "counts": {
+      "data_status": {
+        "REAL_VERIFIED": 5,
+        "REAL_UNVERIFIED": 10
+      },
+      "use_decision": {
+        "SEASON_DEFINITION": 4,
+        "CORROBORATION_ONLY": 2,
+        "HISTORICAL_REFERENCE": 1,
+        "CONTEXT_ONLY": 3,
+        "REFERENCE_ONLY": 2,
+        "NOT_USED_INSUFFICIENT": 3
+      }
+    }
+  },
+  "season_table": "data/research/time-parameters-v1-2026-12-08/season_boundaries.csv",
+  "local_only_evidence": {
+    "reason": "redistribution right not verified: the publisher page shows only a copyright line and an attribution request ('ghi rõ nguồn ... khi phát hành'), no licence for a full-text copy in a Git repository",
+    "decided_on": "2026-12-10",
+    "in_git": "not tracked from DATA-19F on (listed in the package .gitignore); still present in the pushed commit 751930f, history is not rewritten",
+    "verification": "byte, original-hash and quote checks run where the file exists; a clean checkout keeps URL, access time, sha256 and quote only",
+    "files": {
+      "data/research/time-parameters-v1-2026-12-08/evidence/baochinhphu-qd1936-season-news-2026-10-15.html.gz": {
+        "sha256_recorded": "2b530e60ad8e6db261aa5af6ae75e0615326fcd97f2c59ce9ec1e2fb071e8e8c",
+        "evidence_ids": [
+          "EV19B_BCP_SEASON_NEWS"
+        ],
+        "publisher": "Báo Điện tử Chính phủ - Cục Thông tin và Truyền thông Chính phủ",
+        "rights_evidence": "footer of the archived page: 'Bản quyền thuộc Báo Điện tử Chính phủ - Cục Thông tin và Truyền thông Chính phủ. Ghi rõ nguồn ... khi phát hành lại thông tin từ các nguồn này.' (an attribution condition for republishing information, not a licence for a full-page copy)"
+      },
+      "data/research/time-parameters-v1-2026-12-08/evidence/hict-notice-export-receiving-2023-12-08.pdf": {
+        "sha256_recorded": "c1e852d00a0145016063f56a4288af76d52f68a93e12e550fdb397060eae0012",
+        "evidence_ids": [
+          "EV19B_HICT_RECEIVING_2023"
+        ],
+        "publisher": "Công ty TNHH Cảng Công-ten-nơ Quốc tế Hải Phòng (HICT)",
+        "rights_evidence": "signed notice PDF linked from the HICT page above; same copyright line, no licence"
+      },
+      "data/research/time-parameters-v1-2026-12-08/evidence/hict-notice-export-receiving-2023-12-11.html.gz": {
+        "sha256_recorded": "109f47d2ecf558e4c8f1340af9a7a8633528400eed8d2caac5a6067d5738fd0d",
+        "evidence_ids": [
+          "EV19B_HICT_RECEIVING_2023"
+        ],
+        "publisher": "Công ty TNHH Cảng Công-ten-nơ Quốc tế Hải Phòng (HICT)",
+        "rights_evidence": "footer of the archived page: '© Copyright 2018 – Công ty TNHH Cảng Công-ten-nơ Quốc tế Hải Phòng (HICT)'; no terms of use or licence found"
+      },
+      "data/research/time-parameters-v1-2026-12-08/evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdf": {
+        "sha256_recorded": "df182ec8399cfdb63053ba2c8fc48be91b862a0ed8d0b5db4ac3a3e716973735",
+        "evidence_ids": [
+          "EV19B_TCCT_FLOOD_CURRENT_BINH_BRIDGE",
+          "EV19B_TCCT_HP_INLAND_WAIT_UP_TO_15H"
+        ],
+        "publisher": "Tạp chí Công Thương - Các kết quả nghiên cứu (Bộ Công Thương)",
+        "rights_evidence": "article page https://nckh.tapchicongthuong.vn/j/nckh/articles/2247 (read 2026-12-10): 'Chủ sở hữu bản quyền 2025 Tạp chí Công Thương - Các kết quả nghiên cứu'; meta DC.Rights 'Copyright 2025 Tạp chí Công Thương - Các kết quả nghiên cứu'; footer 'Ghi rõ nguồn \"Tạp chí Công Thương\" khi phát hành từ Website này.'; policies page lists no open licence"
+      },
+      "data/research/time-parameters-v1-2026-12-08/evidence/tapchicongthuong-bac-ninh-hai-phong-so14-2025.pdftotext.txt": {
+        "sha256_recorded": "9e081438b6d0bfbf88a7c2ab960f924a5ea1f3913dadbefa5568c3821bdcca2d",
+        "evidence_ids": [
+          "EV19B_TCCT_FLOOD_CURRENT_BINH_BRIDGE",
+          "EV19B_TCCT_HP_INLAND_WAIT_UP_TO_15H"
+        ],
+        "publisher": "derived full text of the Tạp chí Công Thương PDF (pdftotext -raw)",
+        "rights_evidence": "same as the PDF: a full-text derivative carries the same restriction"
+      }
+    }
+  },
+  "claims": "Prepared mapping and status labels only; no duration here is verified operational data. BASE control, registry, catalog and historical manifests are untouched.",
+  "mc_contract": {
+    "schema": "mc-time-model.v1",
+    "status": "COMMITTED_AND_PUSHED_ON_FEATURE_BRANCH_NOT_MERGED_TO_MAIN",
+    "read_on": "2026-12-08",
+    "rechecked_on": "2026-12-10",
+    "read_from": ".cache/worktrees/tv1-postmerge/services/optimizer (2026-12-08, files then uncommitted)",
+    "git_state_2026_12_10": {
+      "committed_in": "4c27f3f feat(optimizer): implement Monte Carlo v1 risk simulation and tests",
+      "pushed_branch": "origin/feature/tv1-postmerge-integration (head 4c27f3f)",
+      "merged_to_origin_main": false,
+      "origin_main_checked": "e7c6887 (MONTE_CARLO_V1.md and tests/fixtures/mc/time_model.json absent; simulation.py differs)",
+      "later_local_unpushed_tv1_commits_same_bytes": [
+        "75050cc (F5 v2 contract freeze)",
+        "2197e02 (F5 HTTP v2 endpoint)"
+      ],
+      "http_v2_time_model_admission": "2197e02 http_v2.py APPROVED_TIME_MODEL_SHA256 = frozenset(): every monte_carlo request is refused (PROVENANCE_NOT_ALLOWED); DATA-19 adds no hash there"
+    },
+    "note": "The three files read on 2026-12-08 are byte-identical to the fingerprints below and to the committed blobs listed above. The fingerprints are NOT an official pin of the contract: it is not merged and may still change.",
+    "read_time_fingerprint_sha256_not_a_pin": {
+      "services/optimizer/MONTE_CARLO_V1.md": "db1fdd01eec653a8c6623072e2d93f1283f82c001426ff14eae2d8ee0865e847",
+      "services/optimizer/tests/fixtures/mc/time_model.json": "8974022e57a795549a55c2c64e8d0f7b242eeadb3ec70ba271916b1c1e320e48",
+      "services/optimizer/src/bargelink_optimizer/simulation.py": "7821a995dc777c27fb891732c88747b52d66d6118c53746353527debd47df92c"
+    },
+    "valid_season_labels_in_tv1_contract": [
+      "dry",
+      "wet",
+      "all_year"
+    ],
+    "season_labels_rejected_by_tv1": [
+      "flood",
+      "monsoon",
+      "Dry"
+    ],
+    "season_labels_status": "PENDING_APPROVAL: the label set equals the Prisma enum Season, but which label applies to which date or trip, and the day->season rule, are PENDING_TV5_APPROVAL; no navigation-condition boundary has a source (a legal reservoir-operation definition exists in season_boundaries.csv, adoption pending)",
+    "max_duration_h": 720
+  },
+  "inputs_sha256": {
+    "data/research/schedule-time-v1-2026-11-23/actual_schedule.csv": "17926088a780aa2e47e34584067488a12ef3f701842870fa07b238617a4f0f00",
+    "data/research/schedule-time-v1-2026-11-23/assumptions.csv": "3c823ac327a53906b7040e8ac4376dec95c0408eb13ef5157064178f12be8ff0",
+    "data/research/schedule-time-v1-2026-11-23/evidence/cma-campaign-web.json": "193d4ed7678b53790343e9bc2c0baee535e7d71b795ae677bdb0a08d33ed9726",
+    "data/research/schedule-time-v1-2026-11-23/evidence/hict-receiving-web.json": "2c5b0b764fb9b68be104b73e389bd562802f3cf45ac9eaa6888d088574644b35",
+    "data/research/schedule-time-v1-2026-11-23/evidence/namduong-transit.html": "225b04695c9b4d81a0f8cd25091e78d9254167680b77d224fc0560cb209a765c",
+    "data/research/schedule-time-v1-2026-11-23/road_times.csv": "352e5f4ff5023ab95d59ed06fc1f650fb3ac7ea6983f4ae97870371707da1a07",
+    "data/research/schedule-time-v1-2026-11-23/source_registry.csv": "629bbb08055eecc36fbaac4df21c514140e896bb1c10d9dd02bf9c6d088e6c7b",
+    "data/research/schedule-time-v1-2026-11-23/sources.csv": "de32f0b9164e2e2383794b8fb03305dee6f8c27221ea981a7c9cd03da7a7e90e",
+    "data/research/time-parameters-v1-2026-12-08/evidence/carrier-port-cutoff-extract-2026-12-08.csv": "5449bb28b86ffa5d87eca41a109441f3c569a7d6586ad0dae245a34743de2814",
+    "data/research/time-parameters-v1-2026-12-08/evidence/chinhphu-qd1936-decision-2026-10-06.pdf": "0252aad5867a07064a87943d359ea2b8eaf458d2bcc5c6113987d4d1c4c438fd",
+    "data/research/time-parameters-v1-2026-12-08/evidence/chinhphu-qd1936-decision-2026-10-06.pdftotext.txt": "9861a0af0ec4d84daa90169668b546c824c05d5aa6de854de64c4c54d18906f1",
+    "data/research/time-parameters-v1-2026-12-08/evidence/chinhphu-qd1936-quy-trinh-2026-10-06.pdf": "a203547d6b151ec74be1bc03c50d58435446434a5c27bafbb74e2e60a8feda50",
+    "data/research/time-parameters-v1-2026-12-08/evidence/chinhphu-qd1936-quy-trinh-2026-10-06.pdftotext.txt": "03ba07c4967fe5aa9c9b7a128a2eb64d9bf54a001ca7513f3f10dc3dc583db6e",
+    "data/research/time-parameters-v1-2026-12-08/evidence/robots/baochinhphu.vn.robots.txt.gz": "3b131b8d506e5b7d55d27480d56b7396d2869fc0989f80bcd207ed784459eb54",
+    "data/research/time-parameters-v1-2026-12-08/evidence/robots/datafiles.chinhphu.vn.robots.txt.gz": "4a0a0aa1b0e5f6fae2a5781726a37b61b22e4d9dc55d576cf413416405d46da6",
+    "data/research/time-parameters-v1-2026-12-08/evidence/robots/diendandoanhnghiep.vn.robots.txt.gz": "dc9452cb07f2cada87f9a8158c4caab3e0b5a923c353958967e33bfb724db9ef",
+    "data/research/time-parameters-v1-2026-12-08/evidence/robots/hict.net.vn.robots.txt.gz": "c3fecae92f27ca4e1ae612b067864a6099fe638450a872b77d72099419530892",
+    "data/research/time-parameters-v1-2026-12-08/evidence/robots/nckh.tapchicongthuong.vn.robots.txt.gz": "8da56e4edcd09be9bb1750a7a903d6f6d14e032272bc476d31d4bb8d72a41c2e",
+    "data/research/time-parameters-v1-2026-12-08/evidence/robots/saigonnewport.com.vn.robots.txt.gz": "6acf9fe82024deb885d953405eff218aa316be5046dcac264e00f8157e26a0a3",
+    "data/research/time-parameters-v1-2026-12-08/evidence/robots/thuvienphapluat.vn.robots.txt.gz": "b2b857469dcdd1f84fe7f36394884e6962f6aff865c98ba8a75d452a757e0fd7",
+    "data/research/time-parameters-v1-2026-12-08/evidence/robots/vanban.chinhphu.vn.robots.txt.gz": "b5696834f5c8753a1903dd578f8fc1a62e81cc62e1d93fce71a0c0b8d005f1a0",
+    "data/research/time-parameters-v1-2026-12-08/evidence/robots/www.facebook.com.robots.txt.gz": "7ada38d7d20f1d92f8e52e9f2b6cd5fe3ee84f209d56078e21285616426bedb7",
+    "data/research/time-parameters-v1-2026-12-08/evidence/web-extracts-2026-12-08.csv": "8dabefc0b6be095ca7b19371d9cc9c81306e341684fbed8af1013a03e1495fb2",
+    "data/research/time-parameters-v1-2026-12-08/evidence_register.csv": "82193eb8e674f812010b9be08a31cd1ab689e35c24bf94d6f3535f37468da69b",
+    "data/research/time-parameters-v1-2026-12-08/season_boundaries.csv": "4ac9085c45a47a7debd72d41be8eb1e05e51761211ff0b17c460c6bc1fd75837"
+  },
+  "outputs_sha256": {
+    "data/research/time-parameters-v1-2026-12-08/time_parameters.csv": "a74fca42cb121f04cb7c40633a833c990c8336f13525daa5e7a650c0eef3eff7"
+  },
+  "row_counts": {
+    "rows": 35,
+    "data_status": {
+      "SYNTHETIC": 16,
+      "MISSING": 10,
+      "ESTIMATED": 1,
+      "REAL_UNVERIFIED": 7,
+      "N/A": 1
+    },
+    "ready_for_mc": {
+      "NOT_APPLICABLE": 6,
+      "SYNTHETIC_ONLY": 11,
+      "NO_MISSING": 8,
+      "REFERENCE_ONLY": 7,
+      "NO_PENDING_APPROVAL": 3
+    }
+  },
+  "pending_decisions": [
+    "season label for these rows (TV1 now accepts only dry/wet/all_year, flood rejected) and the day->season rule: PENDING_APPROVAL (TV5); a legal reservoir-operation definition (flood 15/6-31/10, dry 01/11-14/6) exists in season_boundaries.csv but it is not a navigation-condition boundary and no time effect is evidenced",
+    "TV1: which stress-test bundle belongs to which mc-time-model.v1 component (factory_load, wait_open, ICD queue placement)",
+    "TV1/TV5: whether a synthetic LOW/BASE/HIGH triangular may be passed to the model at all, and how Backend would carry time_distributions",
+    "TV1/TV5: whether shipments[].cutoff_at may follow a carrier port cut-off rule"
+  ]
+}

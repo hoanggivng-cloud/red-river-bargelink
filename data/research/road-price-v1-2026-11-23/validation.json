@@ -1,0 +1,14 @@
+{
+  "accepted_prices": 0,
+  "f5_ready": false,
+  "logistics_ready": false,
+  "missing_prices": 32,
+  "protected_files": 239,
+  "reference_records": 24,
+  "registry_parameters": 34,
+  "required_prices": 32,
+  "result": "PASS_WITH_MISSING_DATA",
+  "scope": "structure, 32-slot completeness, source quotes/numbers/units, original source hashes, protection and reproducibility",
+  "source_documents": 7,
+  "source_fidelity": "HTML row and paragraph matches only; commercial validity/endpoint/payer not established"
+}

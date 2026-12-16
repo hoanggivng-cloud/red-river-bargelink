@@ -1,0 +1,9 @@
+{
+  "doc_id": "HICT_SHIPS",
+  "source_url": "https://eport.hict.net.vn/Ships",
+  "requested_at_utc": "2026-11-23T07:11:28Z",
+  "checked_at_utc": "2026-11-23T07:11:30Z",
+  "method": "WEB_TOOL_EXTRACT_NOT_ORIGINAL_BYTES",
+  "result": "Internal Error ()\nciteturn43view0 [wordlim: 200] Source: open({\"ref_id\":\"https://eport.hict.net.vn/Ships\",\"lineno\":null}); \nFailed to fetch https://eport.hict.net.vn/Ships: (400) Timeout fetching",
+  "error": "Failed web extraction; no access success claimed"
+}

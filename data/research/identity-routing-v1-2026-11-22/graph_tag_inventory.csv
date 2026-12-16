@@ -1,0 +1,154 @@
+﻿domain,tag,value,directed_records
+edge,access,"['customers', 'permit']",2
+edge,access,customers,88
+edge,access,destination,78
+edge,access,no,1101
+edge,access,permissive,267
+edge,access,permit,449
+edge,access,yes,1033
+edge,est_width,3m,68
+edge,est_width,4m,4
+edge,hgv,"['no', 'yes']",5
+edge,hgv,destination,14
+edge,hgv,no,4012
+edge,hgv,yes,986
+edge,hgv:conditional,"no @ (06:00-09:00,16:00-19:30)",22
+edge,hgv:conditional,"no @ (06:00-09:00,16:30-19:30)",2
+edge,hgv:conditional,no @ (06:00-09:00; 16:30-19:30),60
+edge,hgv:conditional,no @ (06:00-21:00),14
+edge,hgv:conditional,no @ (weight>=15),2
+edge,maxheight,1.8,6
+edge,maxheight,1.95,2
+edge,maxheight,12,4
+edge,maxheight,13,2
+edge,maxheight,2,20
+edge,maxheight,2.2,14
+edge,maxheight,2.3,11
+edge,maxheight,2.4,2
+edge,maxheight,2.5,11
+edge,maxheight,2.6,4
+edge,maxheight,2.7,2
+edge,maxheight,2.8,4
+edge,maxheight,3,42
+edge,maxheight,3.0,2
+edge,maxheight,3.2,25
+edge,maxheight,3.3,18
+edge,maxheight,3.5,33
+edge,maxheight,3.7,7
+edge,maxheight,3.75,16
+edge,maxheight,3.8,2
+edge,maxheight,3.9,2
+edge,maxheight,4,108
+edge,maxheight,4.2,2
+edge,maxheight,4.3,11
+edge,maxheight,4.5,181
+edge,maxheight,4.7,6
+edge,maxheight,4.75,208
+edge,maxheight,4.9,2
+edge,maxheight,5,24
+edge,maxheight,5.5,4
+edge,maxheight,"['4.5', '4.75']",2
+edge,maxheight,"['4.7', '4.75']",1
+edge,maxheight,below_default,6
+edge,maxheight,default,32
+edge,maxweight,1,92
+edge,maxweight,1.5,34
+edge,maxweight,10,233
+edge,maxweight,12,3
+edge,maxweight,13,22
+edge,maxweight,15,2
+edge,maxweight,16,3
+edge,maxweight,18,33
+edge,maxweight,2,14
+edge,maxweight,2.5,710
+edge,maxweight,20,6
+edge,maxweight,26,2
+edge,maxweight,3,68
+edge,maxweight,3.2,2
+edge,maxweight,3.5,40
+edge,maxweight,30,42
+edge,maxweight,4.5,38
+edge,maxweight,4.75,1
+edge,maxweight,5,177
+edge,maxweight,6,39
+edge,maxweight,7.5,8
+edge,maxweight,8,24
+edge,maxweight,9,20
+edge,maxweight,"['13', '3.2']",1
+edge,maxweight,"['3.2', '13']",1
+edge,maxwidth,0,2
+edge,maxwidth,0.5,6
+edge,maxwidth,0.7,2
+edge,maxwidth,0.8,4
+edge,maxwidth,1,92
+edge,maxwidth,1.1,4
+edge,maxwidth,1.2,38
+edge,maxwidth,1.3,32
+edge,maxwidth,1.5,328
+edge,maxwidth,1.95,3
+edge,maxwidth,2,333
+edge,maxwidth,2.02,2
+edge,maxwidth,2.2,71
+edge,maxwidth,2.5,98
+edge,maxwidth,3,350
+edge,maxwidth,3.4,4
+edge,maxwidth,3.5,2
+edge,maxwidth,3.95,1
+edge,maxwidth,4,37
+edge,maxwidth,7,23
+edge,maxwidth,"['1.5', '3']",2
+edge,maxwidth,"['2', '1.5']",2
+edge,maxwidth,"['2', '3']",4
+edge,maxwidth,"['2', '3.5']",2
+edge,maxwidth,"['2.2', '3']",2
+edge,maxwidth,"['2.5', '1']",2
+edge,maxwidth,"['3', '1.5']",2
+edge,motor_vehicle,customers,2
+edge,motor_vehicle,designated,2
+edge,motor_vehicle,destination,68
+edge,motor_vehicle,permissive,28
+edge,motor_vehicle,permit,10
+edge,motor_vehicle,private,20
+edge,motor_vehicle,yes,661
+edge,width,0.76,2
+edge,width,1,8
+edge,width,1.2,2
+edge,width,1.5,70
+edge,width,1.5 m,6
+edge,width,1.6,8
+edge,width,11,14
+edge,width,11.25,2
+edge,width,12,42
+edge,width,16 m,4
+edge,width,2,72
+edge,width,2 m,16
+edge,width,"2,45",2
+edge,width,2.1,4
+edge,width,2.25,2
+edge,width,2.4,2
+edge,width,2.5,18
+edge,width,20,2
+edge,width,3,60
+edge,width,3 m,130
+edge,width,3-4 m,14
+edge,width,3.5,10
+edge,width,30,4
+edge,width,4,46
+edge,width,4 m,70
+edge,width,4.1,4
+edge,width,4.4,2
+edge,width,4.75,4
+edge,width,5,80
+edge,width,5 m,38
+edge,width,5.5,10
+edge,width,5.6,5
+edge,width,5.7,2
+edge,width,6,49
+edge,width,6 m,203
+edge,width,6.4,6
+edge,width,7,3
+edge,width,7.2,18
+edge,width,8,16
+edge,width,9,27
+edge,width,"['11.4', '8']",2
+edge,width,"['5.6', '4.75']",1

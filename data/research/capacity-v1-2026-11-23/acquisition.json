@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://namduongjsc.com.vn/",
+    "attempted_at_utc": "2026-11-23T07:39:09Z",
+    "robots_url": "https://namduongjsc.com.vn/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T07:39:10Z",
+    "http_status": 200,
+    "final_url": "https://namduongjsc.com.vn/",
+    "content_type": "text/html; charset=utf-8",
+    "size_bytes": 95230,
+    "evidence_file": "data/research/capacity-v1-2026-11-23/evidence/namduong-2026.html",
+    "sha256": "d011712d3e0e291662b07d5a605d4e80ba7caae39f750e8003fb4aa084284af9"
+  },
+  {
+    "url": "https://saigonnewport.com.vn/tin-tuc/pdf/hoat-dong-kinh-doanh/cong-ty-co-phan-van-tai-thuy-tan-cang-ha-thuy-thanh-cong-2-sa-lan-moi.html",
+    "attempted_at_utc": "2026-11-23T07:39:14Z",
+    "robots_url": "https://saigonnewport.com.vn/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T07:39:15Z",
+    "http_status": 200,
+    "final_url": "https://saigonnewport.com.vn/tin-tuc/pdf/hoat-dong-kinh-doanh/cong-ty-co-phan-van-tai-thuy-tan-cang-ha-thuy-thanh-cong-2-sa-lan-moi.html",
+    "content_type": "text/html; charset=UTF-8",
+    "size_bytes": 92524,
+    "evidence_file": "data/research/capacity-v1-2026-11-23/evidence/snp-launch-2022.html",
+    "sha256": "84274d86b1d1183be83f4085144e4bf2aebc0f4c9d4390cad63a44f8f01d3cc8"
+  },
+  {
+    "url": "https://saigonnewport.com.vn/tin-tuc/hoat-dong-kinh-doanh/van-tai-thuy-tan-cang-dua-vao-khai-thac-2-sa-lan-moi-tai-khu-vuc-phia-bac.html",
+    "attempted_at_utc": "2026-11-23T07:39:29Z",
+    "robots_url": "https://saigonnewport.com.vn/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T07:39:30Z",
+    "http_status": 200,
+    "final_url": "https://saigonnewport.com.vn/tin-tuc/hoat-dong-kinh-doanh/van-tai-thuy-tan-cang-dua-vao-khai-thac-2-sa-lan-moi-tai-khu-vuc-phia-bac.html",
+    "content_type": "text/html; charset=UTF-8",
+    "size_bytes": 152080,
+    "evidence_file": "data/research/capacity-v1-2026-11-23/evidence/snp-handover-2022.html",
+    "sha256": "75e482ec43f087f9595db1bd40bdc8c1b24a36006c25a8063ecb305c345f0cdf"
+  },
+  {
+    "url": "https://saigonnewport.com.vn/tin-tuc/hoat-dong-kinh-doanh/cuc-duong-thuy-noi-dia-cung-tan-cang-sai-gon-khao-sat-tuyen-van-tai-hang-hoa-ket-noi-hai-phong-bac-ninh.html",
+    "attempted_at_utc": "2026-11-23T07:39:33Z",
+    "robots_url": "https://saigonnewport.com.vn/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T07:39:35Z",
+    "http_status": 200,
+    "final_url": "https://saigonnewport.com.vn/tin-tuc/hoat-dong-kinh-doanh/cuc-duong-thuy-noi-dia-cung-tan-cang-sai-gon-khao-sat-tuyen-van-tai-hang-hoa-ket-noi-hai-phong-bac-ninh.html",
+    "content_type": "text/html; charset=UTF-8",
+    "size_bytes": 153558,
+    "evidence_file": "data/research/capacity-v1-2026-11-23/evidence/snp-survey-2022.html",
+    "sha256": "4ea1cd915e710030bcb3efc0a39112390420079f24b6723bbcf3ca02aec6becc"
+  },
+  {
+    "url": "https://saigonnewport.com.vn/tin-tuc/hoat-dong-kinh-doanh/icd-tan-cang-que-vo-tiep-nhan-lo-cont-hang-cang-dich-dau-tien-cua-hang-tau-one.html",
+    "attempted_at_utc": "2026-11-23T07:40:04Z",
+    "robots_url": "https://saigonnewport.com.vn/robots.txt",
+    "robots_status": 200,
+    "robots_allowed": true,
+    "accessed_at": "2026-11-23T07:40:06Z",
+    "http_status": 200,
+    "final_url": "https://saigonnewport.com.vn/tin-tuc/hoat-dong-kinh-doanh/icd-tan-cang-que-vo-tiep-nhan-lo-cont-hang-cang-dich-dau-tien-cua-hang-tau-one.html",
+    "content_type": "text/html; charset=UTF-8",
+    "size_bytes": 143699,
+    "evidence_file": "data/research/capacity-v1-2026-11-23/evidence/snp-icd-limit-2023.html",
+    "sha256": "0ffd8f3c0812a699fdcf41b28e08221a476317c1df4b1c7b15afa482f5adbad5"
+  }
+]

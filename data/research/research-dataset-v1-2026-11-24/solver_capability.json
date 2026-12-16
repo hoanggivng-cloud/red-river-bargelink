@@ -1,0 +1,6 @@
+{
+  "ortools_version": "9.15.6755",
+  "scip_supported": true,
+  "solver_run": false,
+  "milp_integration": false
+}

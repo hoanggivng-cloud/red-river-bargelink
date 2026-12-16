@@ -1,0 +1,23 @@
+{
+  "container_number": "NCAU8137778",
+  "data_status": "SYNTHETIC",
+  "defect": "none",
+  "event_time_local": "22/11/2026 08:20",
+  "event_time_utc": "2026-11-22T01:20:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "ICD001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0038",
+  "placeholder_travel_hours": 19.5,
+  "receipt_no": "SYN-000076",
+  "sample_id": "SYN-20261114-0076",
+  "size_type_code": "40GP",
+  "source_kind": "pdf_scan",
+  "teu": 2,
+  "transaction_type": "GATE_OUT",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-5840"
+}

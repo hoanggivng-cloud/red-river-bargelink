@@ -1,0 +1,28 @@
+{
+  "status": "NB02_PASS_AUTHENTICATED_INPUT_VIEW",
+  "direct_checkout": "BLOCKED_COLLECTION_HTML_HASH_MISMATCH",
+  "source_branch": "test/optimizer-f5-base-audit",
+  "source_commit": "47dbb401d2aea2d2c60374c15da26a995a5a87a5",
+  "repair_branch": "fix/data-tv2-nb02-validation",
+  "clean_runs": 2,
+  "checks_per_run": 13,
+  "recorded_execution_check": "PASS",
+  "ruff": "PASS",
+  "git_diff_check": "PASS",
+  "algorithm_changed": false,
+  "original_source_data_changed": false,
+  "other_notebooks_changed": false,
+  "sha256": {
+    "attempt-1-sandbox.json": "2d93fc7fc2568becaa8fa89b3fd0b3cca5564a223843823bc716bdffb6dd035c",
+    "attempt-2-checkout-provenance.json": "980cfac1040f21d6d8568a4bdc59f78c92ca8b986528e4b5ea8bff8022986c32",
+    "environment.json": "3a40e473d68396d456f716e5aee917d799e233bb0ecc400d5cfb777238c4f036",
+    "execution.json": "95e79009446673d6fa98a151ae1c8106fb0a5e28925639cba7307a67559d283b",
+    "input_view.json": "095207a895de8f563b75ca3197c01fe8c0bc650c1c763f279089605fb89cfc62",
+    "integrity.json": "4d51ff858a385892294fef2bbcefe6792e16a6e50ae13ec74fec8bdf4901b144",
+    "protected_before.json": "de4a523ffbbaac27287d16c128ee3050f21e3008f63ef20501e1d58b7eeb81c9",
+    "validate_nb02.py": "dd10423fa9c86cabf5bae46c4167be3f6ddb24ba8d70f37eee1abb5e721984d3"
+  },
+  "notebook_sha256": "f2a654b5ca452b394142cad7f1653beb02802aa92ba6efaf17229b5f79fc575f",
+  "logistics_ready": false,
+  "commit_push_performed": false
+}

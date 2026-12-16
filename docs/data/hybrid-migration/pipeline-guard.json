@@ -1,0 +1,190 @@
+{
+  "layer_a": {
+    "problems": [],
+    "status": "PASS"
+  },
+  "layer_b": {
+    "changed": [],
+    "entries": 397,
+    "external_mismatch": [],
+    "external_missing": [],
+    "historical_snapshots": {
+      "data/research/barge-price-v1-2026-11-23/protected_inputs.json": {
+        "counts": {
+          "APPLICATION_SOURCE": 51,
+          "EXTERNAL_REQUIRED": 1,
+          "HISTORICAL_ONLY": 18,
+          "REPO_MANAGED": 201,
+          "SECRET_EXCLUDED": 1
+        },
+        "entries": 272,
+        "status": "PASS"
+      },
+      "data/research/capacity-v1-2026-11-23/protected_inputs.json": {
+        "counts": {
+          "APPLICATION_SOURCE": 53,
+          "EXTERNAL_REQUIRED": 1,
+          "HISTORICAL_ONLY": 18,
+          "REPO_MANAGED": 291,
+          "SECRET_EXCLUDED": 1
+        },
+        "entries": 364,
+        "status": "PASS"
+      },
+      "data/research/cost-model-v1-2026-11-23/protected_inputs.json": {
+        "counts": {
+          "APPLICATION_SOURCE": 51,
+          "EXTERNAL_REQUIRED": 1,
+          "HISTORICAL_ONLY": 18,
+          "REPO_MANAGED": 230,
+          "SECRET_EXCLUDED": 1
+        },
+        "entries": 301,
+        "status": "PASS"
+      },
+      "data/research/identity-routing-v1-2026-11-22/protected_inputs.json": {
+        "counts": {
+          "APPLICATION_SOURCE": 51,
+          "EXTERNAL_REQUIRED": 1,
+          "HISTORICAL_ONLY": 18,
+          "REPO_MANAGED": 71,
+          "SECRET_EXCLUDED": 1
+        },
+        "entries": 142,
+        "status": "PASS"
+      },
+      "data/research/road-access-v1-2026-11-23/protected_inputs.json": {
+        "counts": {
+          "APPLICATION_SOURCE": 104,
+          "EXTERNAL_REQUIRED": 1,
+          "HISTORICAL_ONLY": 18,
+          "REPO_MANAGED": 396,
+          "SECRET_EXCLUDED": 1
+        },
+        "entries": 520,
+        "status": "PASS"
+      },
+      "data/research/road-price-v1-2026-11-23/protected_inputs.json": {
+        "counts": {
+          "APPLICATION_SOURCE": 51,
+          "EXTERNAL_REQUIRED": 1,
+          "HISTORICAL_ONLY": 18,
+          "REPO_MANAGED": 168,
+          "SECRET_EXCLUDED": 1
+        },
+        "entries": 239,
+        "status": "PASS"
+      },
+      "data/research/schedule-time-v1-2026-11-23/protected_inputs.json": {
+        "counts": {
+          "APPLICATION_SOURCE": 51,
+          "EXTERNAL_REQUIRED": 1,
+          "HISTORICAL_ONLY": 18,
+          "REPO_MANAGED": 252,
+          "SECRET_EXCLUDED": 1
+        },
+        "entries": 323,
+        "status": "PASS"
+      }
+    },
+    "lock": "source_lock_v2",
+    "manifest_problems": [],
+    "missing": [],
+    "status": "PASS",
+    "superseded": 25
+  },
+  "layer_c": {
+    "changed_since_app_snapshot": [
+      ".claude/commands/check-data.md",
+      ".gitattributes",
+      ".github/workflows/ci.yml",
+      "README.md",
+      "apps/backend/.env.example",
+      "apps/backend/.prettierrc",
+      "apps/backend/eslint.config.mjs",
+      "apps/backend/nest-cli.json",
+      "apps/backend/prisma/schema.prisma",
+      "apps/backend/src/app.module.ts",
+      "apps/backend/src/config/environment.ts",
+      "apps/backend/src/main.ts",
+      "apps/frontend/index.html",
+      "apps/frontend/package-lock.json",
+      "apps/frontend/package.json",
+      "apps/frontend/src/App.css",
+      "apps/frontend/src/App.tsx",
+      "apps/frontend/src/api/client.ts",
+      "apps/frontend/src/index.css",
+      "apps/frontend/vite.config.ts",
+      "docker-compose.yml",
+      "docs/api/ocr-contract.md",
+      "docs/uat/README.md",
+      "services/ocr/Dockerfile",
+      "services/ocr/README.md",
+      "services/ocr/pyproject.toml",
+      "services/ocr/src/bargelink_ocr/app.py"
+    ],
+    "drift": [
+      ".claude/commands/check-data.md",
+      ".gitattributes",
+      ".github/workflows/ci.yml",
+      ".gitignore",
+      "README.md",
+      "apps/backend/.env.example",
+      "apps/backend/.prettierrc",
+      "apps/backend/eslint.config.mjs",
+      "apps/backend/nest-cli.json",
+      "apps/backend/package-lock.json",
+      "apps/backend/package.json",
+      "apps/backend/prisma/schema.prisma",
+      "apps/backend/src/app.module.ts",
+      "apps/backend/src/common/http-exception.filter.ts",
+      "apps/backend/src/config/environment.ts",
+      "apps/backend/src/health/health.module.ts",
+      "apps/backend/src/main.ts",
+      "apps/backend/tsconfig.build.tsbuildinfo (missing)",
+      "apps/frontend/index.html",
+      "apps/frontend/package-lock.json",
+      "apps/frontend/package.json",
+      "apps/frontend/src/App.css",
+      "apps/frontend/src/App.tsx",
+      "apps/frontend/src/api/client.ts",
+      "apps/frontend/src/index.css",
+      "apps/frontend/vite.config.ts",
+      "docker-compose.yml",
+      "docs/api/ocr-contract.md",
+      "docs/architecture.md",
+      "docs/uat/README.md",
+      "services/ocr/.dockerignore",
+      "services/ocr/Dockerfile",
+      "services/ocr/README.md",
+      "services/ocr/pyproject.toml",
+      "services/ocr/src/bargelink_ocr/app.py",
+      "services/optimizer/README.md",
+      "services/optimizer/pyproject.toml",
+      "services/optimizer/src/bargelink_optimizer/app.py",
+      "services/optimizer/src/bargelink_optimizer/milp.py",
+      "services/optimizer/src/bargelink_optimizer/validator.py"
+    ],
+    "status": "INFORMATIONAL",
+    "worktree_local_not_applicable": [
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/__init__.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/app.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/breakeven.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/breakeven_api.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/emissions.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f5_cli.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f5_models.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f5_offline.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f7_baselines.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f7_benchmark.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f7_charts.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/milp.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/simulation.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/toy_milp.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/toy_validator.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/units.py (missing)",
+      ".cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/validator.py (missing)"
+    ]
+  },
+  "status": "PASS"
+}

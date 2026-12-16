@@ -1,0 +1,23 @@
+{
+  "container_number": "PUWU9294151",
+  "data_status": "SYNTHETIC",
+  "defect": "none",
+  "event_time_local": "22/09/2026 13:57",
+  "event_time_utc": "2026-09-22T06:57:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "ICD001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 270,
+  "pair_group": "PG-20261114-0037",
+  "placeholder_travel_hours": 29.2,
+  "receipt_no": "SYN-000074",
+  "sample_id": "SYN-20261114-0074",
+  "size_type_code": "40GP",
+  "source_kind": "pdf_scan",
+  "teu": 2,
+  "transaction_type": "GATE_OUT",
+  "vehicle_mode": "truck",
+  "vehicle_name": "SYN-4275"
+}

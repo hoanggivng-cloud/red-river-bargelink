@@ -1,0 +1,153 @@
+[
+  {
+    "file": "data/research/capacity-v1-2026-11-23/actual_capacity.csv",
+    "historical_sha256": "804065949fd6f0c537601b422e6162983583f3eff9b300163b7b4252da475154",
+    "observed_sha256": "ad5b853953d2f390ef6fd138aefd38833821465d39f63207459cf8b15daa98c2",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/allocation_fixtures.csv",
+    "historical_sha256": "759264641b131cb3550b62bbdbd90ed8bf3a9b1d150eb75cdba4fd8ad98e05b4",
+    "observed_sha256": "71347cc77fd8adfe450971610a27dc622e0b6e9773cada53d21577bb674a7535",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/allocation_time_checks.csv",
+    "historical_sha256": "cae8ba9e3836c732e511f9dd6bcea6abacf717d159fe1e36cdc636ec09c738e4",
+    "observed_sha256": "e2c0e2f167b78d056a56c3611ff77220a1f87f7a847cbaaabbe3801e26216719",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/assumptions.csv",
+    "historical_sha256": "452597e577305c2c98f5c7519b4639eae9599987346dc4ca83ef1078a4be8701",
+    "observed_sha256": "441ea208ec7c0f64a74464f95c69a2bf52338bef818f8f8acb2e47f1297ebfeb",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/capacity_checks.csv",
+    "historical_sha256": "fab86884ad55dca168d84f6c8738c57922399f76e1d3e0dfe84eff66d10cd1cd",
+    "observed_sha256": "c431ed47389e600fe39a016612a4206866a21b477cd4d792745b0509ecf063f0",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/capacity_scenarios.csv",
+    "historical_sha256": "a6e9586f8fbf48bbd76374961c63568acb06fae8c605aa53c4d529a68ea183c0",
+    "observed_sha256": "68e9324dbe3c5972b2b2aa4b1177db87cf2e0e6421b7a367df62e31d41bf43b0",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/input_schema_audit.csv",
+    "historical_sha256": "69dce595edb214301c891d61652b5df54f712db72050df8d7fe219d1d1830238",
+    "observed_sha256": "6fd015e8c51120f60dc43f96cbf8f290cde0850aa9ea22b3219ec08350355767",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/lot_reconciliation.csv",
+    "historical_sha256": "190aef2e3f560148f9a65169b34d9f1ce3cba465c4b1561ad49e51844f71d1fe",
+    "observed_sha256": "1124ee14d1244ab2f3ead00efe7e73b467079c002560ec99295282f380bd2904",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/param_catalog.csv",
+    "historical_sha256": "35d4164bc7054972b52bdfc78a5d98e3ed8e44c7859c7da7971e9e5ef34826a7",
+    "observed_sha256": "7ca89744561ec8556468ce97b3e1f6ab06f46be406f5c4eb4c795ea6ca19cb3d",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/shipment_fixtures.csv",
+    "historical_sha256": "d5e10e16ebbced26e8d31698b1af4756d354d46a4bcb6243f45b6ac9c8414acc",
+    "observed_sha256": "994b7df7a4be93f11117ff30368a65d1410150d6b992f2104204178b7b950946",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/source_documents.csv",
+    "historical_sha256": "c50ff2d976da4defcd38b3153c75ddb01e6637012546b8894bf9d8b30e360533",
+    "observed_sha256": "09f12ad5441fe667a9eff5645a6172fc337973eb74213eea249a5882c432068f",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/source_parameters.csv",
+    "historical_sha256": "de9ebdc5549c5c432e24935e89032f49bd7b2d59061762a0c5cd60bdc6dcc723",
+    "observed_sha256": "f777f1866729bfc39e781588fc0897083f2271db6cfadd1d5da4b69fbd0a4a87",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/source_registry.csv",
+    "historical_sha256": "2bae1b088b9cb1ecfbdc1b2e202f4e94a2bb7bc67cd500a01a9cc712a9a83fef",
+    "observed_sha256": "cea9cac5056d3db3a87ac822b4117f077aac5937de56d7cbd24568f1223fdad6",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/vessel_references.csv",
+    "historical_sha256": "f3c81aa4694e7939a9612e2f72702030d306ab0bad141c13b4ac7cc90f49610e",
+    "observed_sha256": "7c8c2239dd1ca6215db90e92dd80f63211030d71c674d1acfb1fb9494627a6b9",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/voyages.csv",
+    "historical_sha256": "edaf0d89e98238bc4b89859e57e588597031a2c96d8a0e3658b7669ac0b58dbf",
+    "observed_sha256": "518ff4ded58279316a1236a6b8e9331e6403c218d474ce80cc1021dff5f1c287",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY historical manifest output_sha256 and Git canonical bytes",
+    "method": "LF to CRLF inversion, exact expected hash required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/acquisition.json",
+    "historical_sha256": "c6f9c857ff3714584acd6d641d19e3bd54ae8bdc5555663e6f1cefd82dbd530f",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY manifest input_sha256",
+    "method": "LF to CRLF inversion; exact historical SHA required"
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/protected_inputs.json",
+    "historical_sha256": "d17430d07e3ca5e23566553ecea0108f5fa330396a70492b5543de83b0c25ac9",
+    "classification": "CHECKOUT_EOL_ONLY",
+    "recovery_status": "PASS_EXACT_HASH",
+    "source": "CAPACITY manifest input_sha256",
+    "method": "LF to CRLF inversion; exact historical SHA required"
+  }
+]

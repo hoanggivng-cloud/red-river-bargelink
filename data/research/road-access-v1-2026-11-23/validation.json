@@ -1,0 +1,35 @@
+{
+  "candidate_od_distance_changed": 5,
+  "candidate_od_found": 16,
+  "candidate_profile_classifications": {
+    "NEEDS_VERIFICATION": 16,
+    "OSM_NO_RESTRICTION_FOUND": 16
+  },
+  "current_container_routes_verified": 0,
+  "f5_ready": false,
+  "graph_edges": 1424005,
+  "graph_nodes": 612279,
+  "graph_sha256": "63115a4f3c41e1bd25916cc789182942b2f2443ecfeef0bf1d67372ae2787c16",
+  "historical_hash_drift_classifications": {
+    "CHECKOUT_EOL_ONLY": 32,
+    "UNEXPLAINED": 6
+  },
+  "historical_hash_drift_files": 38,
+  "logistics_ready": false,
+  "od_count": 16,
+  "original_paths_checked": 32,
+  "pbf_turn_relations": 1047,
+  "protected_files": 520,
+  "raw_profile_classifications": {
+    "NEEDS_VERIFICATION": 10,
+    "OSM_NO_RESTRICTION_FOUND": 12,
+    "OSM_RESTRICTED": 10
+  },
+  "research_v1_pushed_to_tv2": false,
+  "snap_points_matched": 10,
+  "turn_states_from_original_pbf": true,
+  "unroutable_od": 0,
+  "unsupported_turn_relations": 174,
+  "validation_status": "INTERNAL_CHECKS_PASS_SOURCE_PROVENANCE_UNRESOLVED",
+  "vehicle_profiles": 2
+}

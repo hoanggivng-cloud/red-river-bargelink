@@ -1,0 +1,49 @@
+{
+  "scope": "Remaining local documentation handoff; no app/data/schema/lock changes.",
+  "main_merge": {
+    "state": "historical unfinished merge retained in original worktree",
+    "nonconflict_staged_files": 662,
+    "all_staged_blobs_in_remote_history": true,
+    "conflicts": [
+      "README.md",
+      "PROJECT_MEMORY.md"
+    ]
+  },
+  "migration_archive": {
+    "base": "81b313345b3e05aa2cfae5db851a9d22537491f2",
+    "historical_date": "2026-12-11",
+    "original_files": {
+      "admission.json": "4c5c6b8b8ca4e10377101a62a0ebeaa038be27bd4c6cc2220696c43f57ef6b07",
+      "audit_dependencies.py": "8894e105300a1875e3679a0d68d760257750cfbd919ad82e36981326725116f9",
+      "dependencies.json": "0ee2702605a4758eb0ccbd154d307ddec0a93f028590a74aeabfd42973e1e9e6",
+      "pipeline-guard.json": "df3f54caae02b1ab26a5a84f5d9196eb4483eeeeb283b2523ae54a28a0f3677d",
+      "probe_admission.py": "086fcda4f2aea9a80a800b4fce131d74f14097eea4c380ee3484195e70937c8c",
+      "REPORT.md": "44dcb7ff2c14c61f612c5098e7032396b96487e8db8bdc8a5cc0aea4bf7a2f36",
+      "verification.txt": "162d2ebe005f635f7c33562e96c8d9f432d9aa5699537edd359e2e14436007d6"
+    }
+  },
+  "nb02_archive": {
+    "source_commit": "e8c6e3b29266f423ed76167c704633ecdedc7cce",
+    "excluded_working_diff": "Unrelated F5 report pasted into NB02 sentence; clean committed report retained."
+  },
+  "nb03_working_diff": "Only four execution_count values reset to null. Current delivered notebook already freshly executed; no source logic missing.",
+  "stashes": "Two stashes inspected read-only; report draft and historical F4/data WIP. Not applied or published as runtime changes.",
+  "git_actions": "No stage/commit/push/merge/stash mutation in this handoff.",
+  "historical_p04": {
+    "missing_current_param_ids": 76,
+    "exported_rows_each_csv": 76,
+    "all_source_status": "synthetic",
+    "all_exported_fields_match_stash": true,
+    "publication_path": "docs/audit/historical-f5-provenance",
+    "active_registry_modified": false
+  },
+  "verification": {
+    "python_ast": 2,
+    "python_help_exit0": 2,
+    "parsed_json": 4,
+    "new_handoff_links": 10,
+    "notebook_bytes_equal_latest_full_run": 14,
+    "p04_exact_rows_per_csv": 76,
+    "no_new_notebook_solver_db_uat_execution": true
+  }
+}

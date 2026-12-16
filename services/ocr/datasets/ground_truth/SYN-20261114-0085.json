@@ -1,0 +1,23 @@
+{
+  "container_number": "XIIU8133992",
+  "data_status": "SYNTHETIC",
+  "defect": "none",
+  "event_time_local": "12/09/2026 15:09",
+  "event_time_utc": "2026-09-12T08:09:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "PORT001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 180,
+  "pair_group": "PG-20261114-0042",
+  "placeholder_travel_hours": 21.9,
+  "receipt_no": "SYN-000085",
+  "sample_id": "SYN-20261114-0085",
+  "size_type_code": "40HC",
+  "source_kind": "pdf_scan",
+  "teu": 2,
+  "transaction_type": "GATE_IN",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-2298"
+}

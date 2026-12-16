@@ -1,0 +1,23 @@
+{
+  "container_number": "NIOU0641586",
+  "data_status": "SYNTHETIC",
+  "defect": "none",
+  "event_time_local": "05/11/2026 11:41",
+  "event_time_utc": "2026-11-05T04:41:00Z",
+  "expected_can_confirm": true,
+  "generator_seed": 20261114,
+  "iso6346_valid": true,
+  "issuer_code": "ICD001",
+  "note": "synthetic; placeholder times are not measured transit times",
+  "orientation_deg": 0,
+  "pair_group": "PG-20261114-0033",
+  "placeholder_travel_hours": 16.4,
+  "receipt_no": "SYN-000066",
+  "sample_id": "SYN-20261114-0066",
+  "size_type_code": "40GP",
+  "source_kind": "pdf_scan",
+  "teu": 2,
+  "transaction_type": "GATE_OUT",
+  "vehicle_mode": "barge",
+  "vehicle_name": "SYN-2234"
+}

@@ -1,0 +1,24 @@
+{
+  "contract_version": "f5-offline.1",
+  "scenario_id": null,
+  "data_status": "synthetic",
+  "generation_method": null,
+  "seed": null,
+  "model": {
+    "status": "synthetic",
+    "reason": null,
+    "industrial_parks": [],
+    "icd": null,
+    "terminal": null,
+    "beta_bps": null,
+    "max_chartered_trips": null,
+    "emission_cap_kgco2e": null,
+    "shipments": [],
+    "trips": [],
+    "pairs": [],
+    "locks": []
+  },
+  "road_costs": [],
+  "multimodal_costs": [],
+  "trip_costs": []
+}

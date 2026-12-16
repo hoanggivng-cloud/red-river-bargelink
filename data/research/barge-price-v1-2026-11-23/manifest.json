@@ -1,0 +1,38 @@
+{
+  "as_of_local": "2026-11-23",
+  "f5_ready": false,
+  "input_sha256": {
+    "data/barge_price.py": "d43cc527e021e7b3184eacc3c14f8d849e9384f6faa006b3b45b048826058030",
+    "data/research/barge-price-v1-2026-11-23/acquisition.json": "015a78e9dbe16ab0c39ae466e705a6ed844e7044f6314136a74a6edc3252e33a",
+    "data/research/barge-price-v1-2026-11-23/evidence/cma-network-web.json": "82f06bf2c8a842cf5dc931cbad08b2e1e43812be9d3bd92fc5ee914399464c3d",
+    "data/research/barge-price-v1-2026-11-23/evidence/msc-export-aug-web.json": "5f412869d38616d00a50ab1332c52c4b39439f1c032bff4779829067e2e86207",
+    "data/research/barge-price-v1-2026-11-23/evidence/msc-export-may-web.json": "08f920fb949e93bb95c320e436538b1abe3e421d01f6e8f231d90a16427fa941",
+    "data/research/barge-price-v1-2026-11-23/evidence/msc-link-web.json": "4f444d23cd7b1c1520ca00be49395d6740d0a8d9be115263696617847782f6ef",
+    "data/research/barge-price-v1-2026-11-23/evidence/msc-local-web-success.json": "d1991acca936b7bab607cf8f09ef589783eb78292ac20f83c2b6500b5db8716f",
+    "data/research/barge-price-v1-2026-11-23/evidence/msc-local-web.json": "4ed21136245fe682a14af709240402eeb98e2ad1653571d883f575b82ebb2378",
+    "data/research/barge-price-v1-2026-11-23/evidence/msc-robots-web.json": "2b53849c73834ccaddaa48d078af8adb5416f20a41d3e6a1f3dac3720be405c5",
+    "data/research/barge-price-v1-2026-11-23/evidence/msc-vietnam-web.json": "e0ab1356e3215e99efe1c8ee20f5c9f3ca32a0b874752a69e189447150f89fe9",
+    "data/research/barge-price-v1-2026-11-23/evidence/www.cma-cgm.com-robots.txt": "5f1a4d68bc50d2394b6518d0483670ef78d700fc57e1038ad290928f4db6b9b1",
+    "data/research/barge-price-v1-2026-11-23/facts.json": "1c4511fae300199ccfa61d5049c7d6cc82f1d3da546b5c5f833acf5848cf7940",
+    "data/research/barge-price-v1-2026-11-23/fetch_sources.py": "13780b01be309c976290d5f664aef359e38b8f51c4bfe15077c135b3561988df",
+    "data/research/barge-price-v1-2026-11-23/protected_inputs.json": "9ac5c5223046fe857164e77ce37e44d9bef176a9e5349324da32bf445cb603b0",
+    "data/research/barge-price-v1-2026-11-23/report.md": "32628dc27a78d46aba37d4d158e34991a3226ae42ef0dacad12228fc69130db6",
+    "data/research/barge-price-v1-2026-11-23/search_log.md": "b873c84eb2c6d6c674f44aeaa048700499081ec23e6ab281dc1089c08419587a",
+    "data/tests/test_barge_price.py": "d72549085ee018fc104fc0d434a890e8584c3174da4ac803c9c1a76dbee1dd96"
+  },
+  "original_pdf_sha256": null,
+  "output_sha256": {
+    "cost_boundaries.csv": "3244cb1a8178e3f90afa2a527231b8beff14222523b2967128706afad69d6133",
+    "data_gaps.csv": "46b11498ac08e0d3511840cfaeca676511d86b19d9b03e70ba9767ad67b014c1",
+    "param_catalog.csv": "b78f33633b6c84458020a28d6f4dc88c21eedcb5643f8c112fe536d8e73bedad",
+    "scenario_candidates.csv": "d0ea89afd8128af1a1518d53fec68ba775a9fd4db9a04fb7241fcb4dd3dc733f",
+    "schema.json": "9a2c8a1c4a77479c2fbca086d83525d3c9c6d54d984f72c163ca36c1a56f0c85",
+    "source_registry.csv": "4c6151977bb4dd75f2b91c4c97c80e4d8f2b8ba2e2c551347f59e571129368f7",
+    "sources.csv": "5d1b2c43d57b9791989414af83597eb99577121369f9978937f9fec758dcf4a6",
+    "tariffs.csv": "42c5f181b2c9a18b3250d42b2d97bcf311029b08fc8ad2f1523f7bdaafe1a56a",
+    "validation.json": "32a39a0b2d500038562463fa099a37bd9dc991dc16e61c50bf133dc4aa91d0c8"
+  },
+  "protected_files": 272,
+  "reproduce": ".tools/road-routing/Scripts/python.exe data/barge_price.py --check",
+  "schema_version": "barge-price.1"
+}

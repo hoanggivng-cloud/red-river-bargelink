@@ -1,0 +1,53 @@
+{
+  "package": "node-coordinate-review-v1-2026-12-10",
+  "stage": "DATA-18C candidate coordinates locked (owner decision 2026-12-10); not applied to operational data",
+  "owner_decision_date": "2026-12-10",
+  "base_commit": "8b319a4",
+  "external_inputs": {
+    "corridor.osm.pbf": "a404a72828e014de439e3d7b2e9155ab4b89d68246fa1e1bc00abc94bee1a565"
+  },
+  "inputs_sha256": {
+    "data/research/node-coordinate-review-v1-2026-12-10/coordinate_comparison.csv": "1c64a3a9d52d5c353a2379534e15b4e440025241b1bb41e2ab2323ed0f0cfbe5",
+    "data/research/node-coordinate-review-v1-2026-12-10/node_provenance.csv": "fba8b66523db1b959c9e52994075076848b75c09b1ff7d815a1cedefdafca4a9",
+    "data/research/node-coordinate-review-v1-2026-12-10/osm_feature_checks.csv": "c557b6a93b30790e7c6a15533084d42eb4882e9f54246817a9682527a5a8be4e",
+    "data/research/node-coordinate-review-v1-2026-12-10/affected_routes.csv": "494c0b979ba339e610dcd178e8f2a41ae2e5bd70610d2688114bc2b0d59614c8",
+    "data/research/node-coordinate-review-v1-2026-12-10/source_registry.csv": "754c3e21cb117fa05cc552ce4a8030355edb695464e0953b2e32ea0c73743bb9",
+    "data/research/node-coordinate-review-v1-2026-12-10/param_catalog.csv": "44ddc078f75049ecbf1a6e5a2f56b27134bc6201a943f49891fed223e98a45f6",
+    "data/research/node-coordinate-review-v1-2026-12-10/coordinate_decisions.csv": "35a0321d17cef2c372959737909d05e77c4fd283365cb042ae8f314336c8c1aa",
+    "data/research/node-coordinate-review-v1-2026-12-10/route_conditions.csv": "c7dd7a25606a6e5de5367cbb2e733f8d41cb4ea23db8c8f7ec0a4b83f9a46049",
+    "data/research/node-coordinate-review-v1-2026-12-10/integration_plan.csv": "82651066abbd66e172f9462243c7597bc0d259954cda2cc7018c6b0661d84b56",
+    "data/research/node-coordinate-review-v1-2026-12-10/evidence_register.csv": "99d417145429863c04f788ef8a58da0a32dadb25e58a9f28bb08f9eb9cf67aef",
+    "data/research/node-coordinate-review-v1-2026-12-10/evidence/hict_berth_coordinates_wgs84.csv": "a22852618b3952bbadb81c5edf64c141fa8d89bfc1414a0d57d1605b5d2cbfe2",
+    "data/research/node-coordinate-review-v1-2026-12-10/evidence/hict_berth_coordinates_wgs84.md": "5545be6f76402f5fb87266d67225775faf3b17fce4c0e34d735e15e9e8cb0264",
+    "data/research/node-coordinate-review-v1-2026-12-10/evidence/osm_context_2026-10-23.json": "aa861cc57b7ecf5276948ba0a626bd8be1db060ece2386aff6abce31078cc72d",
+    "data/research/node-coordinate-review-v1-2026-12-10/evidence/access_check_2026-10-23.json": "8509889289f7f878bdd0bc896de602c01beeedcef8a20579a1da979bc0e65e3e",
+    "data/research/node-coordinate-review-v1-2026-12-10/build_review.py": "978dd71b7c3f1ea1af637505a2efe82ba87ca1a866eecdc07bebad8b696318e4",
+    "data/research/node-coordinate-review-v1-2026-12-10/build_registry.py": "18fd5c5b8ac5cc73e48e03283e1d2f2dedc0f2759a46d80a11432a5493a56ce8",
+    "data/research/node-coordinate-review-v1-2026-12-10/build_decisions.py": "d603dc72b87f111d864deefd37e9b507d86c02e30b36a2f8236d24a0fea3aaf8",
+    "data/research/node-coordinate-review-v1-2026-12-10/access_check.py": "fffd507ceccc8c2b7cb8e2cae0c0f69deb119a22ed7ee6c57f89725f100b1d6f",
+    "data/research/node-coordinate-review-v1-2026-12-10/osm_context_extract.py": "38189663d789ced96342266eb5a10f65aa2220386b988d719a4a49906567c606",
+    "data/research/node-coordinate-review-v1-2026-12-10/test_node_coordinate_review.py": "c81752cb63a1fc4069782bc60e2b7e4ecd456768b66714971ffc90e3e4a60c6f",
+    "data/research/node-coordinate-review-v1-2026-12-10/.gitignore": "9d3e05a3d8b92d4c4ba7e9e0e8e6dde7ba80cc9dc71819b17eec2843d28d2bc7"
+  },
+  "local_only_evidence": {
+    "note": "Archived by the author but not redistributed in the repository (reuse licence not verified). URL, access time, publisher and SHA-256 are kept here and in evidence_register.csv.",
+    "files": {
+      "data/research/node-coordinate-review-v1-2026-12-10/evidence/hict_700-TB-HICT_2025-05-15.pdf": {
+        "sha256": "57678e9016bfb40f8069509bcb65c63734cce51aed1bcddb61563390d7f4ef52",
+        "evidence_id": "EV18R_HICT_700TB_2025",
+        "source_url": "https://hict.net.vn/thong-bao/ThongBaoFile/c4d29be4-e36e-4da0-bbd0-73209f8cc678.pdf",
+        "accessed_at": "2026-12-09T20:40:33Z",
+        "publisher": "Công ty TNHH Cảng Công-ten-nơ Quốc tế Hải Phòng (HICT)",
+        "reason": "NOT_REDISTRIBUTED_LICENCE_NOT_VERIFIED: hict.net.vn shows '© Copyright 2018 – Công ty TNHH Cảng Công-ten-nơ Quốc tế Hải Phòng (HICT)' and grants no reuse licence; the file is archived by the author only"
+      },
+      "data/research/node-coordinate-review-v1-2026-12-10/evidence/hict_layout_map_vn.svg": {
+        "sha256": "fa85f1a16835eb0780ed50619118374c657029c01289a125723b3efbdfdb00b0",
+        "evidence_id": "EV18R_HICT_LAYOUT_SVG",
+        "source_url": "https://hict.net.vn/dich-vu/Pages/vi-tri-va-so-do-cang.aspx",
+        "accessed_at": "2026-12-09T20:34:16Z",
+        "publisher": "Công ty TNHH Cảng Công-ten-nơ Quốc tế Hải Phòng (HICT)",
+        "reason": "NOT_REDISTRIBUTED_LICENCE_NOT_VERIFIED: hict.net.vn shows '© Copyright 2018 – Công ty TNHH Cảng Công-ten-nơ Quốc tế Hải Phòng (HICT)' and grants no reuse licence; the file is archived by the author only"
+      }
+    }
+  }
+}

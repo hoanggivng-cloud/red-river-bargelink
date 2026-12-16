@@ -1,0 +1,12 @@
+test_area_conflict_and_accessory (test_crawl_kcn_bac_ninh_cu.CollectionTests.test_area_conflict_and_accessory) ... ok
+test_exact_identity (test_crawl_kcn_bac_ninh_cu.CollectionTests.test_exact_identity) ... ok
+test_explicit_industrial_portion (test_crawl_kcn_bac_ninh_cu.CollectionTests.test_explicit_industrial_portion) ... ok
+test_inline_labels_and_corporate_address (test_crawl_kcn_bac_ninh_cu.CollectionTests.test_inline_labels_and_corporate_address) ... ok
+test_no_phase_sum_or_status_inference (test_crawl_kcn_bac_ninh_cu.CollectionTests.test_no_phase_sum_or_status_inference) ... ok
+test_pagination_json_and_parameters (test_crawl_kcn_bac_ninh_cu.CollectionTests.test_pagination_json_and_parameters) ... ok
+test_pagination_traversal (test_crawl_kcn_bac_ninh_cu.CollectionTests.test_pagination_traversal) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.007s
+
+OK

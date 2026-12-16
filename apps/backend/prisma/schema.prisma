@@ -9,4 +9,574 @@ datasource db {
   provider = "postgresql"
 }
 
-// Domain models deliberately deferred to TV5 (W2).
+enum DataLabel {
+  real
+  estimated
+  synthetic
+
+  @@map("data_label")
+}
+
+enum NodeType {
+  industrial_cluster
+  icd
+  seaport
+  inland_port
+  other
+
+  @@map("node_type")
+}
+
+enum TransportMode {
+  road
+  waterway
+
+  @@map("transport_mode")
+}
+
+enum FeeKind {
+  linehaul
+  fixed_trip
+  variable
+  first_mile
+  last_mile
+  handling
+  other
+
+  @@map("fee_kind")
+}
+
+enum FeeBasis {
+  per_container
+  per_teu
+  per_trip
+
+  @@map("fee_basis")
+}
+
+enum Season {
+  dry
+  wet
+  all_year
+
+  @@map("season")
+}
+
+enum PlanStatus {
+  queued
+  running
+  succeeded
+  feasible
+  infeasible
+  timed_out
+  failed
+
+  @@map("plan_status")
+}
+
+enum PlanAttemptStatus {
+  running
+  succeeded
+  feasible
+  infeasible
+  timed_out
+  failed
+  abandoned
+
+  @@map("plan_attempt_status")
+}
+
+enum ObjectiveMode {
+  cheapest
+  balanced
+  green
+
+  @@map("objective_mode")
+}
+
+enum AssignmentMode {
+  truck
+  barge
+
+  @@map("assignment_mode")
+}
+
+enum EirStatus {
+  pending
+  confirmed
+  rejected
+
+  @@map("eir_status")
+}
+
+enum EirReviewEventType {
+  confirmed
+  rejected
+
+  @@map("eir_review_event_type")
+}
+
+enum EirActorVerification {
+  verified
+  unverified
+
+  @@map("eir_actor_verification")
+}
+
+model ResearchScenario {
+  id               String   @id @db.VarChar(64)
+  packageId        String   @db.VarChar(100)
+  manifestSha256   String   @db.Char(64)
+  sourceSnapshot   Json     @db.JsonB
+  uuidBindings     Json     @db.JsonB
+  importedAt       DateTime @default(now()) @db.Timestamptz(6)
+
+  @@map("research_scenario")
+}
+
+model DiemNut {
+  id                String      @id @default(uuid()) @db.Uuid
+  code              String      @unique(map: "diem_nut_ma_key") @map("ma") @db.VarChar(64)
+  name              String      @map("ten") @db.VarChar(200)
+  nodeType          NodeType    @map("loai")
+  province          String?     @map("tinh_thanh") @db.VarChar(100)
+  address           String?     @map("dia_chi") @db.VarChar(500)
+  geom              Unsupported("geometry(Point, 4326)") @map("geom")
+  isActive          Boolean     @default(true) @map("dang_hoat_dong")
+  dataLabel         DataLabel   @map("nhan_du_lieu")
+  sourceName        String      @map("ten_nguon") @db.VarChar(200)
+  sourceUrl         String?     @map("url_nguon") @db.VarChar(1000)
+  sourceRetrievedAt DateTime?   @map("lay_nguon_luc") @db.Timestamptz(6)
+  tv2Provenance     Json?       @map("tv2_provenance") @db.JsonB
+  createdAt         DateTime    @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt         DateTime    @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  routesFrom        Tuyen[]     @relation("tuyen_diem_di")
+  routesTo          Tuyen[]     @relation("tuyen_diem_den")
+  shipmentsFrom     LoHang[]    @relation("lo_hang_diem_di")
+  shipmentsTo       LoHang[]    @relation("lo_hang_diem_den")
+  // TV2 source inventory is archived separately; location-level provenance is in tv2Provenance.
+
+  @@map("diem_nut")
+}
+
+model Tv2SourceInventory {
+  id                       String             @id @default(uuid()) @db.Uuid
+  datasetKey               String             @unique(map: "tv2_source_inventory_dataset_key_key") @map("dataset_key") @db.VarChar(100)
+  category                 String             @db.VarChar(40)
+  version                  String             @db.VarChar(180)
+  sourceBranch             String             @map("source_branch") @db.VarChar(120)
+  sourceBranchSha          String             @map("source_branch_sha") @db.Char(40)
+  artifactRevisionCommit   String             @map("artifact_revision_commit") @db.Char(40)
+  artifactPath             String             @map("artifact_path") @db.VarChar(300)
+  artifactSha256           String             @map("artifact_sha256") @db.Char(64)
+  manifestPath             String             @map("manifest_path") @db.VarChar(300)
+  manifestSha256           String             @map("manifest_sha256") @db.Char(64)
+  recordCount              Int                @map("record_count")
+  verificationSummary      String             @map("verification_summary") @db.Text
+  importReadiness          String             @map("import_readiness") @db.Text
+  inConsolidatedBranch     Boolean            @map("in_consolidated_branch")
+  currentLiveStatus        String             @map("current_live_status") @db.Text
+  notes                    String             @db.Text
+  createdAt                DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime           @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  researchRoutes           Tv2ResearchRoute[]
+
+  @@index([category, datasetKey], map: "tv2_source_inventory_category_idx")
+  @@map("tv2_source_inventory")
+}
+
+model Tv2ResearchRoute {
+  id                       String             @id @default(uuid()) @db.Uuid
+  datasetKey               String             @map("dataset_key") @db.VarChar(100)
+  recordId                 String             @map("record_id") @db.VarChar(100)
+  sourceBranch             String             @map("source_branch") @db.VarChar(120)
+  sourceBranchSha          String             @map("source_branch_sha") @db.Char(40)
+  artifactRevisionCommit   String             @map("artifact_revision_commit") @db.Char(40)
+  artifactPath             String             @map("artifact_path") @db.VarChar(300)
+  artifactSha256           String             @map("artifact_sha256") @db.Char(64)
+  verificationStatus       String             @map("verification_status") @db.VarChar(80)
+  operationalStatus       String             @map("operational_status") @db.VarChar(80)
+  logisticsReady          Boolean            @map("logistics_ready")
+  sourceRecord            Json               @map("source_record") @db.JsonB
+  createdAt                DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime           @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  sourceInventory          Tv2SourceInventory @relation(fields: [datasetKey], references: [datasetKey], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([datasetKey, recordId], map: "tv2_research_route_dataset_record_key")
+  @@index([verificationStatus, operationalStatus], map: "tv2_research_route_status_idx")
+  @@map("tv2_research_route")
+}
+
+model Tuyen {
+  id                String          @id @default(uuid()) @db.Uuid
+  code              String          @unique(map: "tuyen_ma_key") @map("ma") @db.VarChar(64)
+  originNodeId      String          @map("diem_di_id") @db.Uuid
+  destinationNodeId String          @map("diem_den_id") @db.Uuid
+  mode              TransportMode   @map("loai_phuong_thuc")
+  distanceKm        Decimal?        @map("khoang_cach_km") @db.Decimal(10, 2)
+  durationHours     Decimal?        @map("thoi_gian_gio") @db.Decimal(8, 2)
+  dataLabel         DataLabel       @map("nhan_du_lieu")
+  sourceName        String          @map("ten_nguon") @db.VarChar(200)
+  sourceUrl         String?         @map("url_nguon") @db.VarChar(1000)
+  sourceRetrievedAt DateTime?       @map("lay_nguon_luc") @db.Timestamptz(6)
+  createdAt         DateTime        @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt         DateTime        @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  originNode        DiemNut        @relation("tuyen_diem_di", fields: [originNodeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  destinationNode   DiemNut        @relation("tuyen_diem_den", fields: [destinationNodeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  tariffs           BieuPhi[]
+  bargeTrips        ChuyenSaLan[]
+
+  @@index([originNodeId, destinationNodeId, mode], map: "tuyen_diem_di_den_mode_idx")
+  @@map("tuyen")
+}
+
+model BieuPhi {
+  id                String        @id @default(uuid()) @db.Uuid
+  code              String        @map("ma") @db.VarChar(64)
+  name              String        @map("ten") @db.VarChar(200)
+  mode              TransportMode @map("loai_phuong_thuc")
+  feeKind           FeeKind       @map("loai_phi")
+  basis             FeeBasis      @map("don_vi_tinh")
+  amountVnd         Decimal       @map("so_tien_vnd") @db.Decimal(18, 0)
+  routeId           String?       @map("tuyen_id") @db.Uuid
+  validFrom         DateTime      @map("hieu_luc_tu") @db.Timestamptz(6)
+  validTo           DateTime?     @map("hieu_luc_den") @db.Timestamptz(6)
+  dataLabel         DataLabel     @map("nhan_du_lieu")
+  sourceName        String        @map("ten_nguon") @db.VarChar(200)
+  sourceUrl         String?       @map("url_nguon") @db.VarChar(1000)
+  sourceRetrievedAt DateTime?     @map("lay_nguon_luc") @db.Timestamptz(6)
+  createdAt         DateTime      @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt         DateTime      @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  route             Tuyen?        @relation(fields: [routeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([code, validFrom], map: "bieu_phi_ma_hieu_luc_tu_key")
+  @@index([routeId, mode, feeKind, validFrom, validTo], map: "bieu_phi_lookup_idx")
+  @@map("bieu_phi")
+}
+
+model ChuyenSaLan {
+  id                String       @id @default(uuid()) @db.Uuid
+  code              String       @unique(map: "chuyen_sa_lan_ma_key") @map("ma") @db.VarChar(64)
+  routeId           String       @map("tuyen_id") @db.Uuid
+  departsAt         DateTime     @map("roi_cang_luc") @db.Timestamptz(6)
+  arrivesAt         DateTime     @map("du_kien_den_luc") @db.Timestamptz(6)
+  capacityTeu       Int          @map("suc_chua_teu")
+  season            Season       @map("mua")
+  fullCharter       Boolean      @default(false) @map("thue_nguyen_chuyen")
+  dataLabel         DataLabel    @map("nhan_du_lieu")
+  sourceName        String       @map("ten_nguon") @db.VarChar(200)
+  sourceUrl         String?      @map("url_nguon") @db.VarChar(1000)
+  sourceRetrievedAt DateTime?    @map("lay_nguon_luc") @db.Timestamptz(6)
+  createdAt         DateTime     @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt         DateTime     @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  route             Tuyen        @relation(fields: [routeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignments      PhanBo[]
+
+  @@index([routeId, departsAt], map: "chuyen_sa_lan_tuyen_roi_cang_idx")
+  @@map("chuyen_sa_lan")
+}
+
+model LoHang {
+  id                String       @id @default(uuid()) @db.Uuid
+  referenceCode     String?      @map("ma_tham_chieu") @db.VarChar(100)
+  originNodeId      String       @map("diem_di_id") @db.Uuid
+  destinationNodeId String       @map("diem_den_id") @db.Uuid
+  containers20ft    Int          @map("container_20ft")
+  containers40ft    Int          @map("container_40ft")
+  readyAt           DateTime     @map("san_sang_luc") @db.Timestamptz(6)
+  cutoffAt          DateTime     @map("cutoff_luc") @db.Timestamptz(6)
+  dataLabel         DataLabel    @map("nhan_du_lieu")
+  sourceName        String       @map("ten_nguon") @db.VarChar(200)
+  sourceUrl         String?      @map("url_nguon") @db.VarChar(1000)
+  sourceRetrievedAt DateTime?    @map("lay_nguon_luc") @db.Timestamptz(6)
+  createdAt         DateTime     @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt         DateTime     @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  originNode        DiemNut      @relation("lo_hang_diem_di", fields: [originNodeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  destinationNode   DiemNut      @relation("lo_hang_diem_den", fields: [destinationNodeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignments       PhanBo[]
+  eirDocuments      PhieuEir[]
+
+  @@index([originNodeId, destinationNodeId, readyAt, cutoffAt], map: "lo_hang_route_window_idx")
+  @@index([cutoffAt], map: "lo_hang_cutoff_idx")
+  @@map("lo_hang")
+}
+
+model KeHoach {
+  id                   String         @id @default(uuid()) @db.Uuid
+  basedOnPlanId        String?        @map("ke_hoach_goc_id") @db.Uuid
+  status               PlanStatus     @map("trang_thai")
+  objectiveMode        ObjectiveMode  @map("muc_tieu")
+  riskBeta             Decimal        @map("risk_beta") @db.Decimal(5, 4)
+  emissionLimitKg      Decimal?       @map("gioi_han_phat_thai_kg") @db.Decimal(18, 3)
+  windowStart          DateTime       @map("cua_so_tu") @db.Timestamptz(6)
+  windowEnd            DateTime       @map("cua_so_den") @db.Timestamptz(6)
+  randomSeed           BigInt?        @map("seed")
+  solverVersion        String?        @map("phien_ban_solver") @db.VarChar(100)
+  inputSnapshot        Json           @map("snapshot_dau_vao") @db.JsonB
+  inputSnapshotSha256  String?        @map("snapshot_dau_vao_sha256") @db.Char(64)
+  outputSnapshot       Json?          @map("snapshot_dau_ra") @db.JsonB
+  totalCostVnd         Decimal?       @map("tong_chi_phi_vnd") @db.Decimal(18, 0)
+  totalCo2eKg          Decimal?       @map("tong_co2e_kg") @db.Decimal(18, 3)
+  idempotencyScope     String?        @map("idempotency_scope") @db.VarChar(128)
+  idempotencyKeySha256 String?        @map("idempotency_key_sha256") @db.Char(64)
+  requestFingerprint   String?        @map("request_fingerprint") @db.Char(64)
+  attemptCount         Int            @default(0) @map("attempt_count")
+  leaseOwner           String?        @map("lease_owner") @db.VarChar(128)
+  leaseExpiresAt       DateTime?      @map("lease_expires_at") @db.Timestamptz(6)
+  activeRequestId      String?        @map("active_request_id") @db.Uuid
+  finalizedAt          DateTime?      @map("finalized_at") @db.Timestamptz(6)
+  createdAt            DateTime       @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  updatedAt            DateTime       @default(now()) @updatedAt @map("cap_nhat_luc") @db.Timestamptz(6)
+  basedOnPlan          KeHoach?       @relation("ke_hoach_chay_lai", fields: [basedOnPlanId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  reruns               KeHoach[]      @relation("ke_hoach_chay_lai")
+  assignments          PhanBo[]
+  attempts             KeHoachAttempt[]
+
+  @@unique([idempotencyScope, idempotencyKeySha256], map: "ke_hoach_idempotency_scope_key_sha256_key")
+  @@index([status, createdAt], map: "ke_hoach_status_created_idx")
+  @@index([basedOnPlanId], map: "ke_hoach_goc_idx")
+  @@map("ke_hoach")
+}
+
+model KeHoachAttempt {
+  id                   String            @id @default(uuid()) @db.Uuid
+  planId               String            @map("ke_hoach_id") @db.Uuid
+  attemptNumber        Int               @map("attempt_number")
+  requestId            String            @unique(map: "ke_hoach_attempt_request_id_key") @map("request_id") @db.Uuid
+  responseRequestId    String?           @unique(map: "ke_hoach_attempt_response_request_id_key") @map("response_request_id") @db.Uuid
+  workerId             String            @map("worker_id") @db.VarChar(128)
+  status               PlanAttemptStatus @default(running) @map("trang_thai")
+  leaseExpiresAt       DateTime          @map("lease_expires_at") @db.Timestamptz(6)
+  dispatchStartedAt    DateTime?         @map("dispatch_started_at") @db.Timestamptz(6)
+  startedAt            DateTime          @default(now()) @map("bat_dau_luc") @db.Timestamptz(6)
+  finishedAt           DateTime?         @map("ket_thuc_luc") @db.Timestamptz(6)
+  errorCode            String?           @map("ma_loi") @db.VarChar(80)
+  resultSnapshotSha256 String?            @map("snapshot_ket_qua_sha256") @db.Char(64)
+  plan                 KeHoach           @relation(fields: [planId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "ke_hoach_attempt_plan_fkey")
+
+  @@unique([planId, attemptNumber], map: "ke_hoach_attempt_plan_number_key")
+  @@index([planId, startedAt], map: "ke_hoach_attempt_plan_started_idx")
+  @@map("ke_hoach_attempt")
+}
+
+model PhanBo {
+  id               String          @id @default(uuid()) @db.Uuid
+  planId           String          @map("ke_hoach_id") @db.Uuid
+  shipmentId       String          @map("lo_hang_id") @db.Uuid
+  mode             AssignmentMode  @map("phuong_thuc")
+  bargeTripId      String?         @map("chuyen_sa_lan_id") @db.Uuid
+  costVnd          Decimal?        @map("chi_phi_vnd") @db.Decimal(18, 0)
+  co2eKg           Decimal?        @map("co2e_kg") @db.Decimal(18, 3)
+  missProbability  Decimal?        @map("xac_suat_lo_tau") @db.Decimal(5, 4)
+  createdAt        DateTime        @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  plan             KeHoach         @relation(fields: [planId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  shipment         LoHang          @relation(fields: [shipmentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  bargeTrip        ChuyenSaLan?    @relation(fields: [bargeTripId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([planId, shipmentId], map: "phan_bo_ke_hoach_lo_hang_key")
+  @@index([shipmentId], map: "phan_bo_lo_hang_idx")
+  @@index([bargeTripId], map: "phan_bo_chuyen_sa_lan_idx")
+  @@map("phan_bo")
+}
+
+model PhieuEir {
+  id                String        @id @default(uuid()) @db.Uuid
+  shipmentId        String?       @map("lo_hang_id") @db.Uuid
+  storageKey        String?       @unique(map: "phieu_eir_storage_key_key") @map("storage_key") @db.VarChar(500)
+  originalFilename  String?       @map("ten_file_goc") @db.VarChar(255)
+  mimeType          String        @map("mime_type") @db.VarChar(100)
+  fileSizeBytes     BigInt        @map("kich_thuoc_bytes")
+  sha256            String        @map("sha256") @db.Char(64)
+  status            EirStatus     @default(pending) @map("trang_thai")
+  dataLabel         DataLabel     @map("nhan_du_lieu")
+  uploadedAt        DateTime      @default(now()) @map("tai_len_luc") @db.Timestamptz(6)
+  confirmedAt       DateTime?     @map("xac_nhan_luc") @db.Timestamptz(6)
+  confirmedFields   Json?         @map("du_lieu_da_xac_nhan") @db.JsonB
+  uploaderUserId    String?       @map("uploader_user_id") @db.Uuid
+  idempotencyKeySha256 String?    @map("idempotency_key_sha256") @db.Char(64)
+  requestFingerprint String?      @map("request_fingerprint") @db.Char(64)
+  duplicateOfId     String?       @map("duplicate_of_id") @db.Uuid
+  uploader          AuthUser?     @relation("EirUploader", fields: [uploaderUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  shipment          LoHang?       @relation(fields: [shipmentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  duplicateOf       PhieuEir?     @relation("EirDuplicateOf", fields: [duplicateOfId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "phieu_eir_duplicate_of_fkey")
+  duplicates        PhieuEir[]    @relation("EirDuplicateOf")
+  original          EirOriginalDocument?
+  records           BanGhiEir[]
+  reviewAudits      EirReviewAudit[]
+
+  @@unique([uploaderUserId, idempotencyKeySha256], map: "phieu_eir_uploader_idempotency_key")
+  @@index([sha256, status], map: "phieu_eir_sha256_status_idx")
+  @@index([uploaderUserId], map: "phieu_eir_uploader_idx")
+  @@index([shipmentId, status], map: "phieu_eir_lo_hang_status_idx")
+  @@map("phieu_eir")
+}
+
+model EirOriginalDocument {
+  eirId          String   @id(map: "eir_original_document_pkey") @map("phieu_eir_id") @db.Uuid
+  content        Bytes    @map("noi_dung")
+  sha256         String   @db.Char(64)
+  mimeType       String   @map("mime_type") @db.VarChar(100)
+  sizeBytes      Int      @map("kich_thuoc_bytes")
+  storedAt       DateTime @default(now()) @map("luu_luc") @db.Timestamptz(6)
+  retainUntil    DateTime @map("het_han_luc") @db.Timestamptz(6)
+  eir            PhieuEir @relation(fields: [eirId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "eir_original_document_phieu_eir_fkey")
+
+  @@index([retainUntil], map: "eir_original_document_het_han_idx")
+  @@map("eir_original_document")
+}
+
+model EirReviewAudit {
+  id                  String               @id @default(uuid()) @db.Uuid
+  eirId               String               @map("phieu_eir_id") @db.Uuid
+  eventType           EirReviewEventType   @map("event_type")
+  occurredAt          DateTime             @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  sourceAttemptNumber Int                  @map("source_attempt_number")
+  revision            Int
+  resultingStatus     EirStatus            @map("resulting_status")
+  reason              String?              @db.VarChar(500)
+  safeContext         Json                 @map("safe_context") @db.JsonB
+  reviewerUserId      String?              @map("reviewer_user_id") @db.Uuid
+  reviewer            AuthUser?            @relation("EirReviewer", fields: [reviewerUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  actorId             String?              @map("actor_id") @db.VarChar(100)
+  actorVerification   EirActorVerification @default(unverified) @map("actor_verification")
+  actorSource         String               @default("local_demo") @map("actor_source") @db.VarChar(50)
+  eir                 PhieuEir             @relation(fields: [eirId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([reviewerUserId], map: "eir_review_audit_reviewer_idx")
+  @@unique([eirId, revision], map: "eir_review_audit_document_revision_key")
+  @@index([eirId, occurredAt], map: "eir_review_audit_document_time_idx")
+  @@map("eir_review_audit")
+}
+
+model BanGhiEir {
+  id                 String      @id @default(uuid()) @db.Uuid
+  eirId              String      @map("phieu_eir_id") @db.Uuid
+  attemptNumber      Int         @map("lan_thu")
+  ocrProvider        String?     @map("ocr_provider") @db.VarChar(100)
+  ocrVersion         String?     @map("ocr_version") @db.VarChar(100)
+  extractedFields    Json        @map("du_lieu_trich_xuat") @db.JsonB
+  confidenceByField  Json?       @map("confidence_theo_truong") @db.JsonB
+  validationErrors   Json?       @map("loi_xac_thuc") @db.JsonB
+  confirmedFields    Json?       @map("du_lieu_da_xac_nhan") @db.JsonB
+  confirmedBy        String?     @map("nguoi_xac_nhan_id") @db.VarChar(100)
+  createdAt          DateTime    @default(now()) @map("tao_luc") @db.Timestamptz(6)
+  confirmedAt        DateTime?  @map("xac_nhan_luc") @db.Timestamptz(6)
+  eir                PhieuEir    @relation(fields: [eirId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([eirId, attemptNumber], map: "ban_ghi_eir_phieu_lan_thu_key")
+  @@index([eirId, createdAt], map: "ban_ghi_eir_phieu_tao_luc_idx")
+  @@map("ban_ghi_eir")
+}
+
+// F14 M2: additive auth-only storage. Legacy EIR identity is unchanged.
+enum AuthRole {
+  ADMIN
+  PLANNER
+  OCR_UPLOADER
+  EIR_REVIEWER
+  VIEWER
+  CATALOG_EDITOR
+  SHIPMENT_EDITOR
+}
+
+enum AuthEventType {
+  LOGIN_SUCCESS
+  LOGIN_FAILURE
+  RATE_LIMITED
+  LOGOUT
+  SESSION_REVOKED
+  ACCESS_DENIED
+  USER_PROVISIONED
+}
+
+enum AuthThrottleKind {
+  ACCOUNT
+  PEER
+}
+
+model AuthUser {
+  id                 String        @id @default(uuid()) @db.Uuid
+  usernameNormalized String        @unique @db.VarChar(64)
+  displayName        String        @db.VarChar(100)
+  passwordHash       String        @db.Text
+  roles              AuthRole[]
+  active             Boolean       @default(true)
+  authVersion        Int           @default(1)
+  createdAt          DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt          DateTime      @updatedAt @db.Timestamptz(6)
+  uploadedEirs       PhieuEir[]       @relation("EirUploader")
+  reviewedEirs       EirReviewAudit[] @relation("EirReviewer")
+  sessions           AuthSession[]
+  actorEvents        AuthEvent[]   @relation("AuthEventActor")
+  targetEvents       AuthEvent[]   @relation("AuthEventTarget")
+
+  @@map("auth_user")
+  businessWrites    BusinessWriteAudit[] @relation("BusinessWriteActor")
+}
+
+model AuthSession {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @db.Uuid
+  tokenHash         String    @unique @db.Char(64)
+  csrfNonce         String    @db.VarChar(43)
+  csrfHash          String    @db.Char(64)
+  csrfKeyId         String    @db.VarChar(32)
+  userAuthVersion   Int
+  createdAt         DateTime  @default(now()) @db.Timestamptz(6)
+  lastSeenAt        DateTime  @default(now()) @db.Timestamptz(6)
+  absoluteExpiresAt DateTime  @db.Timestamptz(6)
+  revokedAt         DateTime? @db.Timestamptz(6)
+  user              AuthUser  @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, revokedAt])
+  @@index([absoluteExpiresAt])
+  @@index([lastSeenAt])
+  @@index([revokedAt])
+  @@map("auth_session")
+}
+
+model AuthEvent {
+  id             String        @id @default(uuid()) @db.Uuid
+  type           AuthEventType
+  actorUserId    String?       @db.Uuid
+  targetUserId   String?       @db.Uuid
+  occurredAt     DateTime      @default(now()) @db.Timestamptz(6)
+  safeReasonCode String        @db.VarChar(64)
+  requestId      String        @db.Uuid
+  actor          AuthUser?     @relation("AuthEventActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+  target         AuthUser?     @relation("AuthEventTarget", fields: [targetUserId], references: [id], onDelete: Restrict)
+
+  @@index([occurredAt])
+  @@index([targetUserId, occurredAt])
+  @@map("auth_event")
+}
+
+model AuthLoginThrottle {
+  kind            AuthThrottleKind
+  keyHash         String           @db.Char(64)
+  windowStartedAt DateTime         @db.Timestamptz(6)
+  count           Int
+  blockedUntil    DateTime?        @db.Timestamptz(6)
+
+  @@id([kind, keyHash])
+  @@index([windowStartedAt])
+  @@index([blockedUntil])
+  @@map("auth_login_throttle")
+}
+
+model BusinessWriteAudit {
+  id                String   @id(map: "business_write_audit_pkey") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorUserId       String   @map("actor_user_id") @db.Uuid
+  action            String   @db.VarChar(64)
+  resourceType      String   @map("resource_type") @db.VarChar(32)
+  resourceId        String?  @map("resource_id") @db.Uuid
+  permission        String   @db.VarChar(64)
+  permissionVersion String   @map("permission_version") @db.VarChar(64)
+  occurredAt        DateTime @default(dbgenerated("clock_timestamp()")) @map("occurred_at") @db.Timestamptz(6)
+  context           Json     @default("{}") @db.JsonB
+  actor             AuthUser @relation("BusinessWriteActor", fields: [actorUserId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "business_write_audit_actor_fkey")
+
+  @@index([resourceType, resourceId, occurredAt], map: "business_write_audit_resource_idx")
+  @@index([actorUserId, occurredAt], map: "business_write_audit_actor_idx")
+  @@map("business_write_audit")
+}

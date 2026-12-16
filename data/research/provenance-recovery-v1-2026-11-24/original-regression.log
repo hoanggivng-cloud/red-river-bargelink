@@ -1,0 +1,304 @@
+test_artifacts_and_old_dataset_integrity (test_barge_price.BargePriceTests.test_artifacts_and_old_dataset_integrity) ... ERROR
+test_august_link_extends_window_without_changing_fee (test_barge_price.BargePriceTests.test_august_link_extends_window_without_changing_fee) ... ok
+test_bundle_and_schedule_must_remain_unverified (test_barge_price.BargePriceTests.test_bundle_and_schedule_must_remain_unverified) ... ok
+test_changed_numeric_quote_is_rejected (test_barge_price.BargePriceTests.test_changed_numeric_quote_is_rejected) ... ok
+test_container_tariff_is_not_charter_cost_or_teu_rate (test_barge_price.BargePriceTests.test_container_tariff_is_not_charter_cost_or_teu_rate) ... ok
+test_expiry_inclusive_boundaries_and_future (test_barge_price.BargePriceTests.test_expiry_inclusive_boundaries_and_future) ... ok
+test_export_laden_dry_not_import_or_wrong_equipment (test_barge_price.BargePriceTests.test_export_laden_dry_not_import_or_wrong_equipment) ... ok
+test_failed_web_read_and_fake_original_hash_rejected (test_barge_price.BargePriceTests.test_failed_web_read_and_fake_original_hash_rejected) ... ok
+test_invented_validity_not_supported_by_source_is_rejected (test_barge_price.BargePriceTests.test_invented_validity_not_supported_by_source_is_rejected) ... ok
+test_no_fabricated_exchange_rate_or_vat_percentage (test_barge_price.BargePriceTests.test_no_fabricated_exchange_rate_or_vat_percentage) ... ok
+test_no_future_use_after_december (test_barge_price.BargePriceTests.test_no_future_use_after_december) ... ok
+test_old_document_never_becomes_current_quote (test_barge_price.BargePriceTests.test_old_document_never_becomes_current_quote) ... ok
+test_actual_missing_not_filled_from_nominal (test_capacity.CapacityTests.test_actual_missing_not_filled_from_nominal) ... ok
+test_allocation_reconciliation_and_unknown_trip (test_capacity.CapacityTests.test_allocation_reconciliation_and_unknown_trip) ... ok
+test_container_factors (test_capacity.CapacityTests.test_container_factors) ... ok
+test_equal_teu_and_mass_boundaries (test_capacity.CapacityTests.test_equal_teu_and_mass_boundaries) ... ok
+test_invalid_inputs_rejected (test_capacity.CapacityTests.test_invalid_inputs_rejected) ... ok
+test_known_mass_lower_bound_can_prove_overload (test_capacity.CapacityTests.test_known_mass_lower_bound_can_prove_overload) ... ok
+test_mass_over_despite_teu_fit (test_capacity.CapacityTests.test_mass_over_despite_teu_fit) ... ok
+test_missing_mass_is_not_zero (test_capacity.CapacityTests.test_missing_mass_is_not_zero) ... ok
+test_mixed_lots_hand_calculation (test_capacity.CapacityTests.test_mixed_lots_hand_calculation) ... ok
+test_optional_container_and_layout_limits (test_capacity.CapacityTests.test_optional_container_and_layout_limits) ... ok
+test_per_trip_cannot_borrow_other_boat_space (test_capacity.CapacityTests.test_per_trip_cannot_borrow_other_boat_space) ... ok
+test_reproduce_outputs_and_old_inputs (test_capacity.CapacityTests.test_reproduce_outputs_and_old_inputs) ... ERROR
+test_source_quotes_numeric_and_temporal_scope (test_capacity.CapacityTests.test_source_quotes_numeric_and_temporal_scope) ... ok
+test_split_across_distinct_trips_can_fit (test_capacity.CapacityTests.test_split_across_distinct_trips_can_fit) ... ok
+test_teu_over_without_mass_over (test_capacity.CapacityTests.test_teu_over_without_mass_over) ... ok
+test_three_levels_not_interchangeable (test_capacity.CapacityTests.test_three_levels_not_interchangeable) ... ok
+test_time_and_capacity_results_separate (test_capacity.CapacityTests.test_time_and_capacity_results_separate) ... ok
+test_break_even_equalities_and_sign (test_cost_model.CostModelTests.test_break_even_equalities_and_sign) ... ok
+test_bundled_and_duplicate_events_cannot_be_charged (test_cost_model.CostModelTests.test_bundled_and_duplicate_events_cannot_be_charged) ... ok
+test_date_fx_and_vat_source_guards (test_cost_model.CostModelTests.test_date_fx_and_vat_source_guards) ... ok
+test_exclusive_vat_explicit_and_msc_tax_not_invented (test_cost_model.CostModelTests.test_exclusive_vat_explicit_and_msc_tax_not_invented) ... ok
+test_hand_computed_cash_thresholds_for_six_cases (test_cost_model.CostModelTests.test_hand_computed_cash_thresholds_for_six_cases) ... ok
+test_inclusive_vat_not_added_twice (test_cost_model.CostModelTests.test_inclusive_vat_not_added_twice) ... ok
+test_missing_totals_not_filled_by_stress_gap (test_cost_model.CostModelTests.test_missing_totals_not_filled_by_stress_gap) ... ok
+test_multimodal_not_assumed_always_cheaper (test_cost_model.CostModelTests.test_multimodal_not_assumed_always_cheaper) ... ok
+test_no_distance_based_trucking_calibration (test_cost_model.CostModelTests.test_no_distance_based_trucking_calibration) ... ok
+test_reproducible_artifacts_and_protected_source_integrity (test_cost_model.CostModelTests.test_reproducible_artifacts_and_protected_source_integrity) ... ERROR
+test_sensitivity_slopes_and_unmodelled_cost_can_flip_base40 (test_cost_model.CostModelTests.test_sensitivity_slopes_and_unmodelled_cost_can_flip_base40) ... ok
+test_source_schemas_and_original_missing_approvals (test_cost_model.CostModelTests.test_source_schemas_and_original_missing_approvals) ... ok
+test_new_contract_field_requires_review (test_f5_readiness.F5ReadinessTests.test_new_contract_field_requires_review) ... ok
+test_removed_contract_field_requires_review (test_f5_readiness.F5ReadinessTests.test_removed_contract_field_requires_review) ... ok
+test_reproducible_and_preserves_input_bytes (test_f5_readiness.F5ReadinessTests.test_reproducible_and_preserves_input_bytes) ... ok
+test_centroid_never_official (test_geospatial.GeospatialTests.test_centroid_never_official) ... ok
+test_coordinate_type_semantics (test_geospatial.GeospatialTests.test_coordinate_type_semantics) ... ok
+test_duplicate_ids_rejected (test_geospatial.GeospatialTests.test_duplicate_ids_rejected) ... ok
+test_evidence_registry_and_no_original_mutation (test_geospatial.GeospatialTests.test_evidence_registry_and_no_original_mutation) ... ok
+test_manual_logistics_duplicate_is_rejected (test_geospatial.GeospatialTests.test_manual_logistics_duplicate_is_rejected) ... ok
+test_manual_logistics_facility_and_pending (test_geospatial.GeospatialTests.test_manual_logistics_facility_and_pending) ... ok
+test_missing_source_and_outside_coordinates_rejected (test_geospatial.GeospatialTests.test_missing_source_and_outside_coordinates_rejected) ... ok
+test_mvp_twelve_complete_candidates (test_geospatial.GeospatialTests.test_mvp_twelve_complete_candidates) ... ok
+test_staging_and_official_separated (test_geospatial.GeospatialTests.test_staging_and_official_separated) ... ok
+test_artifacts_reproduce_without_changing_existing_files (test_handling_price.HandlingPriceTests.test_artifacts_reproduce_without_changing_existing_files) ... ERROR
+test_duplicate_facts_rejected (test_handling_price.HandlingPriceTests.test_duplicate_facts_rejected) ... FAIL
+test_edited_source_digest_rejected (test_handling_price.HandlingPriceTests.test_edited_source_digest_rejected) ... ok
+test_events_do_not_publish_invented_zero_or_total (test_handling_price.HandlingPriceTests.test_events_do_not_publish_invented_zero_or_total) ... ok
+test_fuel_thresholds_and_no_extrapolation (test_handling_price.HandlingPriceTests.test_fuel_thresholds_and_no_extrapolation) ... ok
+test_infrastructure_separate_and_not_assumed_discounted (test_handling_price.HandlingPriceTests.test_infrastructure_separate_and_not_assumed_discounted) ... ok
+test_local_sources_and_real_utc_are_required (test_handling_price.HandlingPriceTests.test_local_sources_and_real_utc_are_required) ... ERROR
+test_no_automatic_costs_or_unproven_reverse_direction (test_handling_price.HandlingPriceTests.test_no_automatic_costs_or_unproven_reverse_direction) ... ok
+test_registries_have_same_columns_and_unique_links (test_handling_price.HandlingPriceTests.test_registries_have_same_columns_and_unique_links) ... ERROR
+test_surcharge_excludes_vat_while_base_includes (test_handling_price.HandlingPriceTests.test_surcharge_excludes_vat_while_base_includes) ... ok
+test_wrong_value_rejected_even_if_token_exists (test_handling_price.HandlingPriceTests.test_wrong_value_rejected_even_if_token_exists) ... FAIL
+test_yard_amendment_supersedes_old_price_only (test_handling_price.HandlingPriceTests.test_yard_amendment_supersedes_old_price_only) ... ok
+test_actual_snapshot_pipeline_and_preservation (test_normalize_locations.NormalizationTests.test_actual_snapshot_pipeline_and_preservation) ... ok
+test_area_and_vietnamese_quote (test_normalize_locations.NormalizationTests.test_area_and_vietnamese_quote) ... ok
+test_coordinate_validation (test_normalize_locations.NormalizationTests.test_coordinate_validation) ... ok
+test_corrupted_snapshot_is_rejected (test_normalize_locations.NormalizationTests.test_corrupted_snapshot_is_rejected) ... ok
+test_identity_preserves_distinct_parks (test_normalize_locations.NormalizationTests.test_identity_preserves_distinct_parks) ... ok
+test_manual_does_not_replace_verified_coordinates (test_normalize_locations.NormalizationTests.test_manual_does_not_replace_verified_coordinates) ... ok
+test_manual_invalid_rows_rejected (test_normalize_locations.NormalizationTests.test_manual_invalid_rows_rejected) ... ok
+test_osm_centroid_rejected (test_normalize_locations.NormalizationTests.test_osm_centroid_rejected) ... ok
+test_registry_quotes_units_and_numbers (test_normalize_locations.NormalizationTests.test_registry_quotes_units_and_numbers) ... ok
+test_utc_offset_required (test_normalize_locations.NormalizationTests.test_utc_offset_required) ... ok
+test_corrupt_evidence_aborts_before_generating_views (test_pipeline.PipelineTests.test_corrupt_evidence_aborts_before_generating_views) ... ok
+test_differing_existing_csv_is_never_overwritten (test_pipeline.PipelineTests.test_differing_existing_csv_is_never_overwritten) ... ok
+test_recreate_three_missing_views_and_preserve_existing_files (test_pipeline.PipelineTests.test_recreate_three_missing_views_and_preserve_existing_files) ... ok
+test_delta_serialization_has_no_negative_zero (test_research_routes.ResearchRoutingTests.test_delta_serialization_has_no_negative_zero) ... ok
+test_directed_parallel_keys_and_filtered_detour (test_research_routes.ResearchRoutingTests.test_directed_parallel_keys_and_filtered_detour) ... ok
+test_graphml_loader_preserves_direction_and_raw_list_tags (test_research_routes.ResearchRoutingTests.test_graphml_loader_preserves_direction_and_raw_list_tags) ... ok
+test_no_snap_for_berths_and_nearest_projected_node (test_research_routes.ResearchRoutingTests.test_no_snap_for_berths_and_nearest_projected_node) ... ok
+test_saved_artifacts_hashes_and_every_route_proof (test_research_routes.ResearchRoutingTests.test_saved_artifacts_hashes_and_every_route_proof) ... ok
+test_saved_registry_catalog_quotes_and_numeric_evidence (test_research_routes.ResearchRoutingTests.test_saved_registry_catalog_quotes_and_numeric_evidence) ... ok
+test_scalar_list_and_conditional_policy (test_research_routes.ResearchRoutingTests.test_scalar_list_and_conditional_policy) ... ok
+test_shortest_lengths_match_independent_networkx (test_research_routes.ResearchRoutingTests.test_shortest_lengths_match_independent_networkx) ... ok
+test_twelve_approvals_preserve_pending_and_partition_scope (test_research_routes.ResearchRoutingTests.test_twelve_approvals_preserve_pending_and_partition_scope) ... ok
+test_bad_conditional_syntax_not_guessed (test_road_access.RoadAccessTests.test_bad_conditional_syntax_not_guessed) ... ok
+test_conditional_unknown_not_removed_or_permitted (test_road_access.RoadAccessTests.test_conditional_unknown_not_removed_or_permitted) ... ok
+test_directed_router_agrees_with_networkx_without_turns (test_road_access.RoadAccessTests.test_directed_router_agrees_with_networkx_without_turns) ... ok
+test_hgv_precedence_not_blanket_general_ban (test_road_access.RoadAccessTests.test_hgv_precedence_not_blanket_general_ban) ... ok
+test_merged_access_lists_not_blindly_banned (test_road_access.RoadAccessTests.test_merged_access_lists_not_blindly_banned) ... ok
+test_no_turn_causes_correct_alternative (test_road_access.RoadAccessTests.test_no_turn_causes_correct_alternative) ... ok
+test_numeric_dimensions_and_units (test_road_access.RoadAccessTests.test_numeric_dimensions_and_units) ... ok
+test_only_turn_and_mode_exception (test_road_access.RoadAccessTests.test_only_turn_and_mode_exception) ... ok
+test_parallel_key_and_unroutable (test_road_access.RoadAccessTests.test_parallel_key_and_unroutable) ... ok
+test_private_and_purpose_need_evidence (test_road_access.RoadAccessTests.test_private_and_purpose_need_evidence) ... ok
+test_saved_profiles_and_outputs_not_operational_approval (test_road_access.RoadAccessTests.test_saved_profiles_and_outputs_not_operational_approval) ... ok
+test_turn_conditional_and_merged_way_stay_unknown (test_road_access.RoadAccessTests.test_turn_conditional_and_merged_way_stay_unknown) ... ok
+test_unknown_barrier_or_other_context_not_silent_allow (test_road_access.RoadAccessTests.test_unknown_barrier_or_other_context_not_silent_allow) ... ok
+test_unknown_edge_can_only_produce_unadjudicated_candidate (test_road_access.RoadAccessTests.test_unknown_edge_can_only_produce_unadjudicated_candidate) ... ok
+test_unparsed_directional_and_missing_limits_unknown (test_road_access.RoadAccessTests.test_unparsed_directional_and_missing_limits_unknown) ... ok
+test_unresolved_conditional_can_override_base_ban (test_road_access.RoadAccessTests.test_unresolved_conditional_can_override_base_ban) ... ok
+test_weight_limit_uses_actual_combination_and_equality (test_road_access.RoadAccessTests.test_weight_limit_uses_actual_combination_and_equality) ... ok
+setUpClass (test_road_price.RoadPriceTests) ... ERROR
+test_disconnected_and_one_way_not_reversed (test_road_routing.RoadRoutingTests.test_disconnected_and_one_way_not_reversed) ... ok
+test_no_default_weight_or_nonpositive_edge_length (test_road_routing.RoadRoutingTests.test_no_default_weight_or_nonpositive_edge_length) ... ok
+test_pbf_tag_filter_matches_osmnx_drive_service (test_road_routing.RoadRoutingTests.test_pbf_tag_filter_matches_osmnx_drive_service) ... ok
+test_production_csv_nulls_ids_provenance_and_no_real_duration (test_road_routing.RoadRoutingTests.test_production_csv_nulls_ids_provenance_and_no_real_duration) ... ok
+test_shortest_directed_network_distance_and_parallel_edge (test_road_routing.RoadRoutingTests.test_shortest_directed_network_distance_and_parallel_edge) ... ok
+test_waterway_never_fabricated (test_road_routing.RoadRoutingTests.test_waterway_never_fabricated) ... ok
+test_zero_same_node_and_missing_osm_identity_rejected (test_road_routing.RoadRoutingTests.test_zero_same_node_and_missing_osm_identity_rejected) ... ok
+test_cutoff_checks_acceptance_completion (test_schedule_time.ScheduleTimeTests.test_cutoff_checks_acceptance_completion) ... ok
+test_deadline_checks_unload_not_only_arrival (test_schedule_time.ScheduleTimeTests.test_deadline_checks_unload_not_only_arrival) ... ok
+test_early_arrival_waits_until_window (test_schedule_time.ScheduleTimeTests.test_early_arrival_waits_until_window) ... ok
+test_equality_inclusive_and_reserve_separate (test_schedule_time.ScheduleTimeTests.test_equality_inclusive_and_reserve_separate) ... ok
+test_full_reproduction_and_coverage (test_schedule_time.ScheduleTimeTests.test_full_reproduction_and_coverage) ... ERROR
+test_hand_calculated_multimodal_and_calendar_wait (test_schedule_time.ScheduleTimeTests.test_hand_calculated_multimodal_and_calendar_wait) ... ok
+test_hand_calculated_road_durations (test_schedule_time.ScheduleTimeTests.test_hand_calculated_road_durations) ... ok
+test_latest_ready_bounds_and_downstream_deadline (test_schedule_time.ScheduleTimeTests.test_latest_ready_bounds_and_downstream_deadline) ... ok
+test_loading_constraint_separate_from_acceptance_cutoff (test_schedule_time.ScheduleTimeTests.test_loading_constraint_separate_from_acceptance_cutoff) ... ok
+test_missed_selected_barge_no_next_departure_fabrication (test_schedule_time.ScheduleTimeTests.test_missed_selected_barge_no_next_departure_fabrication) ... ok
+test_missing_actual_not_zero_or_frequency_fallback (test_schedule_time.ScheduleTimeTests.test_missing_actual_not_zero_or_frequency_fallback) ... ok
+test_no_advertised_transit_addition_or_distance_dependence (test_schedule_time.ScheduleTimeTests.test_no_advertised_transit_addition_or_distance_dependence) ... ok
+test_reception_close_not_ignored (test_schedule_time.ScheduleTimeTests.test_reception_close_not_ignored) ... ok
+test_source_quotes_and_evidence_alignment (test_schedule_time.ScheduleTimeTests.test_source_quotes_and_evidence_alignment) ... ok
+test_timezone_and_invalid_durations (test_schedule_time.ScheduleTimeTests.test_timezone_and_invalid_durations) ... ok
+
+======================================================================
+ERROR: test_artifacts_and_old_dataset_integrity (test_barge_price.BargePriceTests.test_artifacts_and_old_dataset_integrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DATTSM\data\tests\test_barge_price.py", line 123, in test_artifacts_and_old_dataset_integrity
+    for name, body in b.artifacts().items():
+                      ~~~~~~~~~~~^^
+  File "E:\DATTSM\data\barge_price.py", line 375, in artifacts
+    protected_count = verify_protected()
+  File "E:\DATTSM\data\barge_price.py", line 79, in verify_protected
+    require(digest(ROOT / name) == expected, "Protected input changed: " + name)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\DATTSM\data\barge_price.py", line 22, in require
+    raise ValueError(message)
+ValueError: Protected input changed: data/research/handling-price-v1-2026-11-22/acquisition.json
+
+======================================================================
+ERROR: test_reproduce_outputs_and_old_inputs (test_capacity.CapacityTests.test_reproduce_outputs_and_old_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DATTSM\data\tests\test_capacity.py", line 206, in test_reproduce_outputs_and_old_inputs
+    files, validation = cap.generate()
+                        ~~~~~~~~~~~~^^
+  File "E:\DATTSM\data\capacity.py", line 267, in generate
+    require(sha(ROOT / filename) == expected, "Protected file changed: " + filename)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\DATTSM\data\schedule_time.py", line 52, in require
+    raise ValueError(message)
+ValueError: Protected file changed: data/research/barge-price-v1-2026-11-23/acquisition.json
+
+======================================================================
+ERROR: test_reproducible_artifacts_and_protected_source_integrity (test_cost_model.CostModelTests.test_reproducible_artifacts_and_protected_source_integrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DATTSM\data\tests\test_cost_model.py", line 150, in test_reproducible_artifacts_and_protected_source_integrity
+    for name, body in c.artifacts().items():
+                      ~~~~~~~~~~~^^
+  File "E:\DATTSM\data\cost_model.py", line 667, in artifacts
+    protected = verify_protected()
+  File "E:\DATTSM\data\cost_model.py", line 65, in verify_protected
+    require(digest(ROOT / name) == expected, "Protected source changed: " + name)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\DATTSM\data\cost_model.py", line 30, in require
+    raise ValueError(message)
+ValueError: Protected source changed: data/research/barge-price-v1-2026-11-23/acquisition.json
+
+======================================================================
+ERROR: test_artifacts_reproduce_without_changing_existing_files (test_handling_price.HandlingPriceTests.test_artifacts_reproduce_without_changing_existing_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DATTSM\data\tests\test_handling_price.py", line 134, in test_artifacts_reproduce_without_changing_existing_files
+    expected = h.artifacts()
+  File "E:\DATTSM\data\handling_price.py", line 566, in artifacts
+    acquired = validate_facts(data, acquisition)
+  File "E:\DATTSM\data\handling_price.py", line 85, in validate_facts
+    require(
+    ~~~~~~~^
+        digest(ROOT / record["evidence_file"]) == record["sha256"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "Acquired source bytes changed",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\DATTSM\data\handling_price.py", line 58, in require
+    raise ValueError(message)
+ValueError: Acquired source bytes changed
+
+======================================================================
+ERROR: test_local_sources_and_real_utc_are_required (test_handling_price.HandlingPriceTests.test_local_sources_and_real_utc_are_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DATTSM\data\tests\test_handling_price.py", line 22, in test_local_sources_and_real_utc_are_required
+    h.validate_facts(self.data, self.acquisition)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\DATTSM\data\handling_price.py", line 85, in validate_facts
+    require(
+    ~~~~~~~^
+        digest(ROOT / record["evidence_file"]) == record["sha256"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "Acquired source bytes changed",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\DATTSM\data\handling_price.py", line 58, in require
+    raise ValueError(message)
+ValueError: Acquired source bytes changed
+
+======================================================================
+ERROR: test_registries_have_same_columns_and_unique_links (test_handling_price.HandlingPriceTests.test_registries_have_same_columns_and_unique_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DATTSM\data\tests\test_handling_price.py", line 113, in test_registries_have_same_columns_and_unique_links
+    result = h.artifacts()
+  File "E:\DATTSM\data\handling_price.py", line 566, in artifacts
+    acquired = validate_facts(data, acquisition)
+  File "E:\DATTSM\data\handling_price.py", line 85, in validate_facts
+    require(
+    ~~~~~~~^
+        digest(ROOT / record["evidence_file"]) == record["sha256"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "Acquired source bytes changed",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\DATTSM\data\handling_price.py", line 58, in require
+    raise ValueError(message)
+ValueError: Acquired source bytes changed
+
+======================================================================
+ERROR: setUpClass (test_road_price.RoadPriceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DATTSM\data\tests\test_road_price.py", line 18, in setUpClass
+    cls.parsed, cls.sources = r.read_sources(cls.observations)
+                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "E:\DATTSM\data\road_price.py", line 152, in read_sources
+    require(
+    ~~~~~~~^
+        digest(ROOT / record["evidence_file"]) == record["sha256"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "Acquired source hash mismatch",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\DATTSM\data\road_price.py", line 25, in require
+    raise ValueError(message)
+ValueError: Acquired source hash mismatch
+
+======================================================================
+ERROR: test_full_reproduction_and_coverage (test_schedule_time.ScheduleTimeTests.test_full_reproduction_and_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DATTSM\data\tests\test_schedule_time.py", line 230, in test_full_reproduction_and_coverage
+    files, validation = st.generate()
+                        ~~~~~~~~~~~^^
+  File "E:\DATTSM\data\schedule_time.py", line 354, in generate
+    require(
+    ~~~~~~~^
+        sha(ROOT / filename) == expected, "Protected input modified: " + filename
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\DATTSM\data\schedule_time.py", line 52, in require
+    raise ValueError(message)
+ValueError: Protected input modified: data/research/barge-price-v1-2026-11-23/acquisition.json
+
+======================================================================
+FAIL: test_duplicate_facts_rejected (test_handling_price.HandlingPriceTests.test_duplicate_facts_rejected)
+----------------------------------------------------------------------
+ValueError: Acquired source bytes changed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\DATTSM\data\tests\test_handling_price.py", line 45, in test_duplicate_facts_rejected
+    with self.assertRaisesRegex(ValueError, "Duplicate fact"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Duplicate fact" does not match "Acquired source bytes changed"
+
+======================================================================
+FAIL: test_wrong_value_rejected_even_if_token_exists (test_handling_price.HandlingPriceTests.test_wrong_value_rejected_even_if_token_exists)
+----------------------------------------------------------------------
+ValueError: Acquired source bytes changed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\DATTSM\data\tests\test_handling_price.py", line 33, in test_wrong_value_rejected_even_if_token_exists
+    with self.assertRaisesRegex(ValueError, "transcription"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "transcription" does not match "Acquired source bytes changed"
+
+----------------------------------------------------------------------
+Ran 126 tests in 30.989s
+
+FAILED (failures=2, errors=8)

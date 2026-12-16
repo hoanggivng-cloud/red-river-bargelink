@@ -1,0 +1,12 @@
+{
+  "contract_version": "f4.1",
+  "request_id": "f4f4f4f4-0000-4000-8000-000000000009",
+  "status": "ERROR",
+  "code": "SYNTHETIC_NOT_ALLOWED",
+  "message": "Dữ liệu mô phỏng chưa được cho phép.",
+  "missing_inputs": [],
+  "details": {
+    "allow_synthetic": false,
+    "data_status": "synthetic"
+  }
+}

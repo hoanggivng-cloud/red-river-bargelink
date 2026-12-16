@@ -1,0 +1,3 @@
+extract_id,source_url,accessed_at,retrieval_method,transcribed_text
+X01,https://manarah.sa/FEBE/article/2/2/95/50/inland-vessels-emission-inventory-distribution-and,2026-12-08T05:10:00Z,WEB_SEARCH_OR_PAGE_EXTRACT_HAND_TRANSCRIBED_NOT_ORIGINAL_BYTES,"The results show that CO2 has the most significant contribution to the gas volume emitted: 103.21 tons/day. Remarkably, bulk carriers are the largest emission vehicle, accounting for more than 97% of total emissions"
+X02,https://www.climatiq.io/data/source/glec,2026-12-08T04:30:00Z,WEB_SEARCH_OR_PAGE_EXTRACT_HAND_TRANSCRIBED_NOT_ORIGINAL_BYTES,"Default CO2e intensities by mode, from the GLEC Framework v3.2, the industry method behind ISO 14083."

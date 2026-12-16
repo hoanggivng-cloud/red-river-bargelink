@@ -1,0 +1,15 @@
+test_actual_schema_rejects_missing_price_and_fractional_hours (test_data_contract.ContractTests.test_actual_schema_rejects_missing_price_and_fractional_hours) ... ok
+test_capacity_time_and_external_guards (test_data_contract.ContractTests.test_capacity_time_and_external_guards) ... ok
+test_complete_explicit_research_policy (test_data_contract.ContractTests.test_complete_explicit_research_policy) ... ok
+test_cost_double_count_or_wrong_code_rejected (test_data_contract.ContractTests.test_cost_double_count_or_wrong_code_rejected) ... ok
+test_existing_eight_fixtures_use_actual_schema (test_data_contract.ContractTests.test_existing_eight_fixtures_use_actual_schema) ... ok
+test_missing_assumption_and_silent_zero_blocked (test_data_contract.ContractTests.test_missing_assumption_and_silent_zero_blocked) ... ok
+test_routes_require_explicit_exception_and_never_known_ban (test_data_contract.ContractTests.test_routes_require_explicit_exception_and_never_known_ban) ... ok
+test_scenario_mix_rejected (test_data_contract.ContractTests.test_scenario_mix_rejected) ... ok
+test_source_data_cannot_be_exported (test_data_contract.ContractTests.test_source_data_cannot_be_exported) ... ok
+test_trusted_snapshot_preserves_32_missing (test_data_contract.ContractTests.test_trusted_snapshot_preserves_32_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.033s
+
+OK
