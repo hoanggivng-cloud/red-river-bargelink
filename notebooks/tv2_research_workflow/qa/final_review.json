@@ -1,0 +1,976 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "13 distinct notebooks executed",
+      "result": "PASS"
+    },
+    {
+      "check": "Exact canonical notebook file inventory",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: cell 01-01",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: error-free cell 01-01",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: cell 01-03",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: error-free cell 01-03",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: cell 01-05",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: error-free cell 01-05",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: cell 01-08",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: error-free cell 01-08",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: cell 01-11",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: error-free cell 01-11",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: cell 01-14",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: error-free cell 01-14",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: cell 01-18",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: error-free cell 01-18",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: cell 01-21",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: error-free cell 01-21",
+      "result": "PASS"
+    },
+    {
+      "check": "01_Source_Collection: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: cell 02-01",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: error-free cell 02-01",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: cell 02-03",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: error-free cell 02-03",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: cell 02-05",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: error-free cell 02-05",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: cell 02-08",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: error-free cell 02-08",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: cell 02-11",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: error-free cell 02-11",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: cell 02-14",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: error-free cell 02-14",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: cell 02-18",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: error-free cell 02-18",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: cell 02-21",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: error-free cell 02-21",
+      "result": "PASS"
+    },
+    {
+      "check": "02_Logistics_Locations: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: cell 03-01",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: error-free cell 03-01",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: cell 03-03",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: error-free cell 03-03",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: cell 03-05",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: error-free cell 03-05",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: cell 03-08",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: error-free cell 03-08",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: cell 03-11",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: error-free cell 03-11",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: cell 03-14",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: error-free cell 03-14",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: cell 03-18",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: error-free cell 03-18",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: cell 03-21",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: error-free cell 03-21",
+      "result": "PASS"
+    },
+    {
+      "check": "03_Road_Routing: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: cell 04-01",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: error-free cell 04-01",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: cell 04-03",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: error-free cell 04-03",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: cell 04-05",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: error-free cell 04-05",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: cell 04-08",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: error-free cell 04-08",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: cell 04-11",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: error-free cell 04-11",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: cell 04-15",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: error-free cell 04-15",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: cell 04-18",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: error-free cell 04-18",
+      "result": "PASS"
+    },
+    {
+      "check": "04_Road_Access: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: cell 05-01",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: error-free cell 05-01",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: cell 05-03",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: error-free cell 05-03",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: cell 05-05",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: error-free cell 05-05",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: cell 05-08",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: error-free cell 05-08",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: cell 05-11",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: error-free cell 05-11",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: cell 05-15",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: error-free cell 05-15",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: cell 05-18",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: error-free cell 05-18",
+      "result": "PASS"
+    },
+    {
+      "check": "05_Road_Price_Eligibility: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: cell 06-01",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: error-free cell 06-01",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: cell 06-03",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: error-free cell 06-03",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: cell 06-05",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: error-free cell 06-05",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: cell 06-08",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: error-free cell 06-08",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: cell 06-11",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: error-free cell 06-11",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: cell 06-15",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: error-free cell 06-15",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: cell 06-18",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: error-free cell 06-18",
+      "result": "PASS"
+    },
+    {
+      "check": "06_Handling_Cost: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: cell 07-01",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: error-free cell 07-01",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: cell 07-03",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: error-free cell 07-03",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: cell 07-05",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: error-free cell 07-05",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: cell 07-08",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: error-free cell 07-08",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: cell 07-11",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: error-free cell 07-11",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: cell 07-15",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: error-free cell 07-15",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: cell 07-18",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: error-free cell 07-18",
+      "result": "PASS"
+    },
+    {
+      "check": "07_Barge_Transportation_Cost: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: cell 08-01",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: error-free cell 08-01",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: cell 08-03",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: error-free cell 08-03",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: cell 08-05",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: error-free cell 08-05",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: cell 08-08",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: error-free cell 08-08",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: cell 08-11",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: error-free cell 08-11",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: cell 08-15",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: error-free cell 08-15",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: cell 08-18",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: error-free cell 08-18",
+      "result": "PASS"
+    },
+    {
+      "check": "08_Schedule_Transit_Time: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: cell 09-01",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: error-free cell 09-01",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: cell 09-03",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: error-free cell 09-03",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: cell 09-05",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: error-free cell 09-05",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: cell 09-08",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: error-free cell 09-08",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: cell 09-11",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: error-free cell 09-11",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: cell 09-15",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: error-free cell 09-15",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: cell 09-18",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: error-free cell 09-18",
+      "result": "PASS"
+    },
+    {
+      "check": "09_Barge_Capacity: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: cell 10-01",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: error-free cell 10-01",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: cell 10-03",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: error-free cell 10-03",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: cell 10-05",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: error-free cell 10-05",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: cell 10-08",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: error-free cell 10-08",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: cell 10-11",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: error-free cell 10-11",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: cell 10-14",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: error-free cell 10-14",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: cell 10-18",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: error-free cell 10-18",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: cell 10-21",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: error-free cell 10-21",
+      "result": "PASS"
+    },
+    {
+      "check": "10_Cost_Model_Sensitivity: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: cell 11-01",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: error-free cell 11-01",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: cell 11-03",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: error-free cell 11-03",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: cell 11-05",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: error-free cell 11-05",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: cell 11-08",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: error-free cell 11-08",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: cell 11-11",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: error-free cell 11-11",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: cell 11-15",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: error-free cell 11-15",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: cell 11-18",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: error-free cell 11-18",
+      "result": "PASS"
+    },
+    {
+      "check": "11_Provenance_Validation: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: cell 12-01",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: error-free cell 12-01",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: cell 12-03",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: error-free cell 12-03",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: cell 12-05",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: error-free cell 12-05",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: cell 12-08",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: error-free cell 12-08",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: cell 12-11",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: error-free cell 12-11",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: cell 12-15",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: error-free cell 12-15",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: cell 12-18",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: error-free cell 12-18",
+      "result": "PASS"
+    },
+    {
+      "check": "12_F5_Data_Contract: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: all 11 sections",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: no Markdown placeholders",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: cell 13-01",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: error-free cell 13-01",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: cell 13-04",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: error-free cell 13-04",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: cell 13-06",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: error-free cell 13-06",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: cell 13-09",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: error-free cell 13-09",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: cell 13-12",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: error-free cell 13-12",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: cell 13-15",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: error-free cell 13-15",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: cell 13-20",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: error-free cell 13-20",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: cell 13-23",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: error-free cell 13-23",
+      "result": "PASS"
+    },
+    {
+      "check": "13_Approved_Research_Dataset: real assertions",
+      "result": "PASS"
+    },
+    {
+      "check": "Three informative plots rendered as PNG",
+      "result": "PASS"
+    },
+    {
+      "check": "Notebook package below 5 MiB",
+      "result": "PASS"
+    },
+    {
+      "check": "All existing file bytes preserved; memory append only",
+      "result": "PASS"
+    },
+    {
+      "check": "No new files outside the notebook directory",
+      "result": "PASS"
+    },
+    {
+      "check": "Branch preserved",
+      "result": "PASS"
+    },
+    {
+      "check": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "code_cells_executed": 96,
+  "notebook_assertions": 86,
+  "rendered_plots": [
+    "03_Road_Routing",
+    "09_Barge_Capacity",
+    "10_Cost_Model_Sensitivity"
+  ],
+  "total_notebook_bytes": 1653037,
+  "protected_files": 1915,
+  "changed_outside_authorized_append": [],
+  "memory_append_only": [
+    "PROJECT_MEMORY.md"
+  ],
+  "full_original_root_pipeline": "BLOCKED_PRESERVED_SOURCE_DRIFT",
+  "new_collection_graph_build_or_milp": "NOT_RUN"
+}

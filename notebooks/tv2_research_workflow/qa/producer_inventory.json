@@ -1,0 +1,1258 @@
+[
+  {
+    "file": "data/barge_price.py",
+    "sha256": "c9e4e0b77d3b6391b086b6c3058e25cf031c25f6751e9bd1130ba67d66e8203c",
+    "definitions": [
+      {
+        "name": "require",
+        "line": 20
+      },
+      {
+        "name": "digest",
+        "line": 25
+      },
+      {
+        "name": "read_json",
+        "line": 30
+      },
+      {
+        "name": "jbytes",
+        "line": 34
+      },
+      {
+        "name": "csvbytes",
+        "line": 40
+      },
+      {
+        "name": "extract_text",
+        "line": 50
+      },
+      {
+        "name": "temporal_status",
+        "line": 66
+      },
+      {
+        "name": "verify_protected",
+        "line": 76
+      },
+      {
+        "name": "sources",
+        "line": 83
+      },
+      {
+        "name": "tariff_rows",
+        "line": 160
+      },
+      {
+        "name": "scenario_candidates",
+        "line": 234
+      },
+      {
+        "name": "validate",
+        "line": 265
+      },
+      {
+        "name": "artifacts",
+        "line": 374
+      },
+      {
+        "name": "main",
+        "line": 510
+      }
+    ]
+  },
+  {
+    "file": "data/capacity.py",
+    "sha256": "3c2fbdbf0c0decdb20a75ae98545a48d30db6ec21b992151def397eb7ca652af",
+    "definitions": [
+      {
+        "name": "amount",
+        "line": 34
+      },
+      {
+        "name": "fmt",
+        "line": 47
+      },
+      {
+        "name": "teu_factor",
+        "line": 51
+      },
+      {
+        "name": "derive_available",
+        "line": 57
+      },
+      {
+        "name": "check_trip",
+        "line": 96
+      },
+      {
+        "name": "validate_case",
+        "line": 183
+      },
+      {
+        "name": "source_facts",
+        "line": 215
+      },
+      {
+        "name": "generate",
+        "line": 264
+      },
+      {
+        "name": "main",
+        "line": 789
+      }
+    ]
+  },
+  {
+    "file": "data/collection/crawl_kcn_bac_ninh_cu.py",
+    "sha256": "a25df9321143d959b985f9335e201a5a11afa84a49b1b44223749cdf6c282cf3",
+    "definitions": [
+      {
+        "name": "norm",
+        "line": 25
+      },
+      {
+        "name": "identity",
+        "line": 31
+      },
+      {
+        "name": "clean",
+        "line": 35
+      },
+      {
+        "name": "html_text",
+        "line": 39
+      },
+      {
+        "name": "payloads",
+        "line": 50
+      },
+      {
+        "name": "page_url",
+        "line": 63
+      },
+      {
+        "name": "allowed",
+        "line": 71
+      },
+      {
+        "name": "Crawler",
+        "line": 76
+      },
+      {
+        "name": "extract",
+        "line": 153
+      },
+      {
+        "name": "write_csv",
+        "line": 222
+      },
+      {
+        "name": "main",
+        "line": 229
+      }
+    ]
+  },
+  {
+    "file": "data/cost_model.py",
+    "sha256": "c8ace533a5d8a647504838b5e1ec29b7de371682283c6d8db277e6335e97367d",
+    "definitions": [
+      {
+        "name": "require",
+        "line": 28
+      },
+      {
+        "name": "read_json",
+        "line": 33
+      },
+      {
+        "name": "digest",
+        "line": 37
+      },
+      {
+        "name": "jbytes",
+        "line": 42
+      },
+      {
+        "name": "csvbytes",
+        "line": 48
+      },
+      {
+        "name": "number",
+        "line": 58
+      },
+      {
+        "name": "verify_protected",
+        "line": 62
+      },
+      {
+        "name": "load_sources",
+        "line": 69
+      },
+      {
+        "name": "fee",
+        "line": 222
+      },
+      {
+        "name": "cash_parts",
+        "line": 234
+      },
+      {
+        "name": "evaluate",
+        "line": 252
+      },
+      {
+        "name": "validate_events",
+        "line": 388
+      },
+      {
+        "name": "delta",
+        "line": 401
+      },
+      {
+        "name": "outcome",
+        "line": 405
+      },
+      {
+        "name": "break_even_barge_usd",
+        "line": 415
+      },
+      {
+        "name": "assumptions",
+        "line": 419
+      },
+      {
+        "name": "generate",
+        "line": 508
+      },
+      {
+        "name": "artifacts",
+        "line": 666
+      },
+      {
+        "name": "main",
+        "line": 838
+      }
+    ]
+  },
+  {
+    "file": "data/data_contract.py",
+    "sha256": "5cc6ebc39a97363b9df2eee80c9fc6e789724d739d4f9a77ef59a53ae4da2098",
+    "definitions": [
+      {
+        "name": "sha",
+        "line": 20
+      },
+      {
+        "name": "require",
+        "line": 24
+      },
+      {
+        "name": "Snapshot",
+        "line": 29
+      },
+      {
+        "name": "numeric_paths",
+        "line": 106
+      },
+      {
+        "name": "validate_research",
+        "line": 119
+      },
+      {
+        "name": "main",
+        "line": 259
+      }
+    ]
+  },
+  {
+    "file": "data/geospatial/build_nodes.py",
+    "sha256": "c047818cdcd9eb2067d82657de4602805e4f8d79219fa11b6d43d0ae9307a513",
+    "definitions": [
+      {
+        "name": "classify",
+        "line": 36
+      },
+      {
+        "name": "validate",
+        "line": 45
+      },
+      {
+        "name": "manual_logistics",
+        "line": 79
+      },
+      {
+        "name": "main",
+        "line": 109
+      }
+    ]
+  },
+  {
+    "file": "data/handling_price.py",
+    "sha256": "d88da8a9cd400d1b4b99e6ec921646d4ca5992a9e424db416b93175750c581ef",
+    "definitions": [
+      {
+        "name": "digest",
+        "line": 23
+      },
+      {
+        "name": "jbytes",
+        "line": 28
+      },
+      {
+        "name": "csvbytes",
+        "line": 34
+      },
+      {
+        "name": "read_json",
+        "line": 44
+      },
+      {
+        "name": "html_text",
+        "line": 48
+      },
+      {
+        "name": "require",
+        "line": 56
+      },
+      {
+        "name": "verify_routing",
+        "line": 61
+      },
+      {
+        "name": "validate_facts",
+        "line": 80
+      },
+      {
+        "name": "fuel_tier",
+        "line": 141
+      },
+      {
+        "name": "build_fee_rows",
+        "line": 159
+      },
+      {
+        "name": "event_mapping",
+        "line": 438
+      },
+      {
+        "name": "validate_fees",
+        "line": 538
+      },
+      {
+        "name": "artifacts",
+        "line": 563
+      },
+      {
+        "name": "main",
+        "line": 737
+      }
+    ]
+  },
+  {
+    "file": "data/normalize_locations.py",
+    "sha256": "0ac5300b2177b476896332bf5bbb582f20f82b03f239393096ff7d9a903f91fd",
+    "definitions": [
+      {
+        "name": "text",
+        "line": 32
+      },
+      {
+        "name": "key",
+        "line": 36
+      },
+      {
+        "name": "read_csv",
+        "line": 42
+      },
+      {
+        "name": "write_csv",
+        "line": 53
+      },
+      {
+        "name": "utc",
+        "line": 61
+      },
+      {
+        "name": "url_valid",
+        "line": 68
+      },
+      {
+        "name": "area",
+        "line": 72
+      },
+      {
+        "name": "number_in_quote",
+        "line": 81
+      },
+      {
+        "name": "validate_coordinates",
+        "line": 94
+      },
+      {
+        "name": "safe_evidence",
+        "line": 107
+      },
+      {
+        "name": "validate_osm",
+        "line": 114
+      },
+      {
+        "name": "inventory",
+        "line": 136
+      },
+      {
+        "name": "merge_manual",
+        "line": 142
+      },
+      {
+        "name": "build",
+        "line": 206
+      },
+      {
+        "name": "quality_markdown",
+        "line": 364
+      },
+      {
+        "name": "main",
+        "line": 412
+      }
+    ]
+  },
+  {
+    "file": "data/pipeline.py",
+    "sha256": "d244421cb4a0864eca9b61e5fb8894f034a8214eddb0e0bcf3b2f73bb6a2127c",
+    "definitions": [
+      {
+        "name": "digest",
+        "line": 41
+      },
+      {
+        "name": "inside",
+        "line": 49
+      },
+      {
+        "name": "verify_sources",
+        "line": 56
+      },
+      {
+        "name": "csv_value",
+        "line": 89
+      },
+      {
+        "name": "equivalent",
+        "line": 101
+      },
+      {
+        "name": "run_stage",
+        "line": 112
+      },
+      {
+        "name": "rebuild",
+        "line": 127
+      },
+      {
+        "name": "copy_inputs",
+        "line": 142
+      },
+      {
+        "name": "publish",
+        "line": 175
+      },
+      {
+        "name": "workspace",
+        "line": 204
+      },
+      {
+        "name": "main",
+        "line": 221
+      }
+    ]
+  },
+  {
+    "file": "data/research/barge-price-v1-2026-11-23/fetch_sources.py",
+    "sha256": "13780b01be309c976290d5f664aef359e38b8f51c4bfe15077c135b3561988df",
+    "definitions": [
+      {
+        "name": "now",
+        "line": 18
+      },
+      {
+        "name": "fetch",
+        "line": 22
+      },
+      {
+        "name": "main",
+        "line": 33
+      }
+    ]
+  },
+  {
+    "file": "data/research/capacity-v1-2026-11-23/fetch_sources.py",
+    "sha256": "13780b01be309c976290d5f664aef359e38b8f51c4bfe15077c135b3561988df",
+    "definitions": [
+      {
+        "name": "now",
+        "line": 18
+      },
+      {
+        "name": "fetch",
+        "line": 22
+      },
+      {
+        "name": "main",
+        "line": 33
+      }
+    ]
+  },
+  {
+    "file": "data/research/data-contract-v1-2026-11-24/build_mapping.py",
+    "sha256": "af9722ff9b47b278e4545df36b66f0a5698c2d85cb8d286f5f39650360f7d4be",
+    "definitions": [
+      {
+        "name": "walk",
+        "line": 13
+      }
+    ]
+  },
+  {
+    "file": "data/research/data-contract-v1-2026-11-24/tests/test_data_contract.py",
+    "sha256": "357fa7e7cd8a49ca518a70c4d37457a03461be3d2557b013c54cf9a795c1e76a",
+    "definitions": [
+      {
+        "name": "fixture",
+        "line": 18
+      },
+      {
+        "name": "ContractTests",
+        "line": 78
+      }
+    ]
+  },
+  {
+    "file": "data/research/handling-price-v1-2026-11-22/fetch_sources.py",
+    "sha256": "13780b01be309c976290d5f664aef359e38b8f51c4bfe15077c135b3561988df",
+    "definitions": [
+      {
+        "name": "now",
+        "line": 18
+      },
+      {
+        "name": "fetch",
+        "line": 22
+      },
+      {
+        "name": "main",
+        "line": 33
+      }
+    ]
+  },
+  {
+    "file": "data/research/provenance-recovery-v1-2026-11-24/fetch_sources.py",
+    "sha256": "13780b01be309c976290d5f664aef359e38b8f51c4bfe15077c135b3561988df",
+    "definitions": [
+      {
+        "name": "now",
+        "line": 18
+      },
+      {
+        "name": "fetch",
+        "line": 22
+      },
+      {
+        "name": "main",
+        "line": 33
+      }
+    ]
+  },
+  {
+    "file": "data/research/provenance-recovery-v1-2026-11-24/prepare_mirror.py",
+    "sha256": "90f3a33a7773af3303f0b75d486e2b5122b5554e66c81b2ebf9a085a0ee3ad70",
+    "definitions": [
+      {
+        "name": "digest",
+        "line": 15
+      },
+      {
+        "name": "main",
+        "line": 20
+      }
+    ]
+  },
+  {
+    "file": "data/research/provenance-recovery-v1-2026-11-24/recover.py",
+    "sha256": "5d9813527abcb0920f03c0745204d2ea87a2839082c2aafc6e345e3884bdd069",
+    "definitions": [
+      {
+        "name": "digest",
+        "line": 21
+      },
+      {
+        "name": "git_body",
+        "line": 25
+      },
+      {
+        "name": "html_candidates",
+        "line": 29
+      },
+      {
+        "name": "build",
+        "line": 60
+      },
+      {
+        "name": "main",
+        "line": 117
+      }
+    ]
+  },
+  {
+    "file": "data/research/provenance-recovery-v1-2026-11-24/run_checks.py",
+    "sha256": "75b3bb05d46805c4a44fbae522a8a63b142efac57bb5e94ae759a57437e03abd",
+    "definitions": [
+      {
+        "name": "main",
+        "line": 12
+      }
+    ]
+  },
+  {
+    "file": "data/research/provenance-recovery-v1-2026-11-24/test_recovery.py",
+    "sha256": "b037ff1b3288b3775e4e095a564071b66608eb29f995cec844c66a4c26cf9609",
+    "definitions": [
+      {
+        "name": "RecoveryTests",
+        "line": 14
+      }
+    ]
+  },
+  {
+    "file": "data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/export_base.py",
+    "sha256": "bd239e891d4a98053451830066d3c234a95088514293533e81f438696d711e92",
+    "definitions": [
+      {
+        "name": "packed",
+        "line": 27
+      },
+      {
+        "name": "csv_bytes",
+        "line": 31
+      },
+      {
+        "name": "check_manifests",
+        "line": 39
+      },
+      {
+        "name": "exact",
+        "line": 61
+      },
+      {
+        "name": "reconcile_costs",
+        "line": 70
+      },
+      {
+        "name": "build",
+        "line": 217
+      },
+      {
+        "name": "main",
+        "line": 461
+      }
+    ]
+  },
+  {
+    "file": "data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/tests/test_base_export.py",
+    "sha256": "bb86b4f1fde6fe43c070d42646fc2c0aaee19dd4beaaaae5725a5d33af04a99c",
+    "definitions": [
+      {
+        "name": "BaseExportTests",
+        "line": 15
+      }
+    ]
+  },
+  {
+    "file": "data/research/research-dataset-v1-2026-11-24/runs/base-control-approved-v1-2026-11-24/verify_run.py",
+    "sha256": "b9dba28189e320c206c7972ac58c8be29ffd4b6341d6b85e9d3319eee70cc2a0",
+    "definitions": [
+      {
+        "name": "main",
+        "line": 16
+      }
+    ]
+  },
+  {
+    "file": "data/research/research-dataset-v1-2026-11-24/tests/test_research_dataset.py",
+    "sha256": "90096ade3812c7bc290a722097f2fed9b4752128dfa4c716f57c9904846d2e7f",
+    "definitions": [
+      {
+        "name": "model",
+        "line": 18
+      },
+      {
+        "name": "DatasetTests",
+        "line": 24
+      }
+    ]
+  },
+  {
+    "file": "data/research/road-price-v1-2026-11-23/fetch_sources.py",
+    "sha256": "13780b01be309c976290d5f664aef359e38b8f51c4bfe15077c135b3561988df",
+    "definitions": [
+      {
+        "name": "now",
+        "line": 18
+      },
+      {
+        "name": "fetch",
+        "line": 22
+      },
+      {
+        "name": "main",
+        "line": 33
+      }
+    ]
+  },
+  {
+    "file": "data/research/schedule-time-v1-2026-11-23/fetch_sources.py",
+    "sha256": "13780b01be309c976290d5f664aef359e38b8f51c4bfe15077c135b3561988df",
+    "definitions": [
+      {
+        "name": "now",
+        "line": 18
+      },
+      {
+        "name": "fetch",
+        "line": 22
+      },
+      {
+        "name": "main",
+        "line": 33
+      }
+    ]
+  },
+  {
+    "file": "data/research/tv1-scenario-inputs-v1-2026-11-24/tests/test_tv1_inputs.py",
+    "sha256": "3f31fd574116c831e2566dd7a04d9f1bf1b06e9aaf16660d568d33204294bc5c",
+    "definitions": [
+      {
+        "name": "TV1InputsTests",
+        "line": 15
+      }
+    ]
+  },
+  {
+    "file": "data/research/tv1-scenario-inputs-v1-2026-11-24/verify.py",
+    "sha256": "568350dff10f9ec3bdcbabb36e71441549cef4f3769f9a957b36275ea30eb92b",
+    "definitions": [
+      {
+        "name": "digest",
+        "line": 16
+      },
+      {
+        "name": "checks",
+        "line": 20
+      },
+      {
+        "name": "main",
+        "line": 42
+      }
+    ]
+  },
+  {
+    "file": "data/research/tv1-scenario-signoff-v1-2026-11-24/audit.py",
+    "sha256": "b29422cc622db1888145884a16b0b716e8d195e2bfc8073e4ce53df67733ab40",
+    "definitions": [
+      {
+        "name": "time_ok",
+        "line": 21
+      },
+      {
+        "name": "icd_check",
+        "line": 31
+      },
+      {
+        "name": "witness",
+        "line": 35
+      },
+      {
+        "name": "audit",
+        "line": 52
+      },
+      {
+        "name": "main",
+        "line": 207
+      }
+    ]
+  },
+  {
+    "file": "data/research/tv1-scenario-signoff-v1-2026-11-24/tests/test_signoff.py",
+    "sha256": "ded44e1f55da8355377a64bf07ed10235fce68cc0d8687d054aed154c6ddc65c",
+    "definitions": [
+      {
+        "name": "SignoffTests",
+        "line": 16
+      }
+    ]
+  },
+  {
+    "file": "data/research/tv2-pre-contract-audit-v1-2026-11-24/audit.py",
+    "sha256": "fa6e6340ca39921db6db410ef169cbd2a3dff0f7f163ce506d8275b7a883a9b7",
+    "definitions": [
+      {
+        "name": "digest",
+        "line": 20
+      },
+      {
+        "name": "save",
+        "line": 24
+      },
+      {
+        "name": "write",
+        "line": 32
+      },
+      {
+        "name": "table",
+        "line": 41
+      },
+      {
+        "name": "main",
+        "line": 49
+      }
+    ]
+  },
+  {
+    "file": "data/research/tv2-pre-contract-audit-v1-2026-11-24/run_tests.py",
+    "sha256": "3aa886383d589f1c47abd33a194c55e6763189d6fe75956f1800cff59f824394",
+    "definitions": [
+      {
+        "name": "leaves",
+        "line": 13
+      },
+      {
+        "name": "main",
+        "line": 21
+      }
+    ]
+  },
+  {
+    "file": "data/research_dataset.py",
+    "sha256": "641e6a0d0c8643e765f1344159d8b14765e4dab39a61118a50a081d75c6d361e",
+    "definitions": [
+      {
+        "name": "verify_contract",
+        "line": 31
+      },
+      {
+        "name": "sources",
+        "line": 52
+      },
+      {
+        "name": "number",
+        "line": 59
+      },
+      {
+        "name": "utc",
+        "line": 71
+      },
+      {
+        "name": "road_deadlines",
+        "line": 77
+      },
+      {
+        "name": "eligible",
+        "line": 120
+      },
+      {
+        "name": "weight_precheck",
+        "line": 132
+      },
+      {
+        "name": "assign",
+        "line": 190
+      },
+      {
+        "name": "convert",
+        "line": 200
+      },
+      {
+        "name": "prepare",
+        "line": 279
+      },
+      {
+        "name": "artifacts",
+        "line": 416
+      },
+      {
+        "name": "main",
+        "line": 461
+      }
+    ]
+  },
+  {
+    "file": "data/road_price.py",
+    "sha256": "ead816457a5304b87567f9c4db7d4f2ee8e758bb6881972f5a8740d8a62cfca6",
+    "definitions": [
+      {
+        "name": "require",
+        "line": 23
+      },
+      {
+        "name": "digest",
+        "line": 28
+      },
+      {
+        "name": "read_json",
+        "line": 33
+      },
+      {
+        "name": "read_csv",
+        "line": 37
+      },
+      {
+        "name": "jbytes",
+        "line": 42
+      },
+      {
+        "name": "csvbytes",
+        "line": 48
+      },
+      {
+        "name": "SourceHTML",
+        "line": 58
+      },
+      {
+        "name": "parse_source",
+        "line": 104
+      },
+      {
+        "name": "money",
+        "line": 114
+      },
+      {
+        "name": "source_row",
+        "line": 126
+      },
+      {
+        "name": "verify_protected",
+        "line": 136
+      },
+      {
+        "name": "read_sources",
+        "line": 143
+      },
+      {
+        "name": "references",
+        "line": 192
+      },
+      {
+        "name": "rejection_reasons",
+        "line": 352
+      },
+      {
+        "name": "build_prices",
+        "line": 383
+      },
+      {
+        "name": "validate_prices",
+        "line": 459
+      },
+      {
+        "name": "registry_rows",
+        "line": 485
+      },
+      {
+        "name": "artifacts",
+        "line": 556
+      },
+      {
+        "name": "main",
+        "line": 678
+      }
+    ]
+  },
+  {
+    "file": "data/road_routing/extract_turns.py",
+    "sha256": "35b0775dcfa9a984810174f3037bc59d87e7f48a903997b6db5ef55d546dfb66",
+    "definitions": [
+      {
+        "name": "Turns",
+        "line": 14
+      },
+      {
+        "name": "main",
+        "line": 40
+      }
+    ]
+  },
+  {
+    "file": "data/road_routing/research_routes.py",
+    "sha256": "54fddcd2085fe49a22b106bd9acd182b181aed3c042d98d4c59f139eb195c6d2",
+    "definitions": [
+      {
+        "name": "read_csv",
+        "line": 59
+      },
+      {
+        "name": "digest",
+        "line": 70
+      },
+      {
+        "name": "jbytes",
+        "line": 78
+      },
+      {
+        "name": "csvbytes",
+        "line": 84
+      },
+      {
+        "name": "decimals",
+        "line": 94
+      },
+      {
+        "name": "verify_protected",
+        "line": 99
+      },
+      {
+        "name": "relative",
+        "line": 109
+      },
+      {
+        "name": "tag_values",
+        "line": 113
+      },
+      {
+        "name": "forbidden",
+        "line": 124
+      },
+      {
+        "name": "relevant",
+        "line": 133
+      },
+      {
+        "name": "validate_nodes",
+        "line": 139
+      },
+      {
+        "name": "load_selection",
+        "line": 164
+      },
+      {
+        "name": "load_graph",
+        "line": 242
+      },
+      {
+        "name": "snap_nodes",
+        "line": 296
+      },
+      {
+        "name": "reverse_tree",
+        "line": 325
+      },
+      {
+        "name": "path_edges",
+        "line": 347
+      },
+      {
+        "name": "compute_routes",
+        "line": 372
+      },
+      {
+        "name": "baseline_check",
+        "line": 508
+      },
+      {
+        "name": "make_report",
+        "line": 533
+      },
+      {
+        "name": "build_artifacts",
+        "line": 684
+      },
+      {
+        "name": "main",
+        "line": 935
+      }
+    ]
+  },
+  {
+    "file": "data/road_routing/road_access.py",
+    "sha256": "3f19a554dc34393cbd1b8d4cf4209b03915b7698cd78f8a90b9100b5252e71f3",
+    "definitions": [
+      {
+        "name": "read_json",
+        "line": 38
+      },
+      {
+        "name": "require",
+        "line": 42
+      },
+      {
+        "name": "scalar",
+        "line": 47
+      },
+      {
+        "name": "measure",
+        "line": 60
+      },
+      {
+        "name": "conditional",
+        "line": 87
+      },
+      {
+        "name": "classify",
+        "line": 116
+      },
+      {
+        "name": "screen_graph",
+        "line": 215
+      },
+      {
+        "name": "candidate_tree",
+        "line": 232
+      },
+      {
+        "name": "path_screen",
+        "line": 262
+      },
+      {
+        "name": "osm_ids",
+        "line": 298
+      },
+      {
+        "name": "turn_index",
+        "line": 310
+      },
+      {
+        "name": "check_turn",
+        "line": 363
+      },
+      {
+        "name": "turn_candidate_tree",
+        "line": 382
+      },
+      {
+        "name": "turn_path",
+        "line": 428
+      },
+      {
+        "name": "turns_on_path",
+        "line": 449
+      },
+      {
+        "name": "add_turn_summary",
+        "line": 457
+      },
+      {
+        "name": "verify_old_path",
+        "line": 474
+      },
+      {
+        "name": "artifacts",
+        "line": 508
+      },
+      {
+        "name": "main",
+        "line": 1025
+      }
+    ]
+  },
+  {
+    "file": "data/schedule_time.py",
+    "sha256": "43f986b31564fbcdf07c531280fbb2bd1713d0a7cfd72dff74eb6c196e5a8bdc",
+    "definitions": [
+      {
+        "name": "require",
+        "line": 50
+      },
+      {
+        "name": "read_json",
+        "line": 55
+      },
+      {
+        "name": "read_csv",
+        "line": 59
+      },
+      {
+        "name": "sha",
+        "line": 64
+      },
+      {
+        "name": "json_bytes",
+        "line": 69
+      },
+      {
+        "name": "csv_bytes",
+        "line": 75
+      },
+      {
+        "name": "parse",
+        "line": 83
+      },
+      {
+        "name": "stamp",
+        "line": 89
+      },
+      {
+        "name": "hours",
+        "line": 93
+      },
+      {
+        "name": "elapsed",
+        "line": 105
+      },
+      {
+        "name": "actual_check",
+        "line": 113
+      },
+      {
+        "name": "evaluate",
+        "line": 121
+      },
+      {
+        "name": "Text",
+        "line": 265
+      },
+      {
+        "name": "normal",
+        "line": 284
+      },
+      {
+        "name": "source_records",
+        "line": 288
+      },
+      {
+        "name": "generate",
+        "line": 351
+      },
+      {
+        "name": "main",
+        "line": 769
+      }
+    ]
+  },
+  {
+    "file": "data/tv1_scenario_inputs.py",
+    "sha256": "f40852c3e3a3cb0afcbfa6ba03fe04c8365e09ac5589a75b1da082b906581b61",
+    "definitions": [
+      {
+        "name": "rationale",
+        "line": 20
+      },
+      {
+        "name": "field_values",
+        "line": 46
+      },
+      {
+        "name": "money",
+        "line": 58
+      },
+      {
+        "name": "generate",
+        "line": 66
+      },
+      {
+        "name": "main",
+        "line": 485
+      }
+    ]
+  }
+]

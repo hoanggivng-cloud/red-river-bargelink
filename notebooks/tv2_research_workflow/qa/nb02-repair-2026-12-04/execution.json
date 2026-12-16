@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "cwd": "E:\\DATTSM\\.cache\\tv2-nb02-validation\\runtime\\source-view",
+      "status": "PASS",
+      "code_cells": 8,
+      "counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "errors": 0,
+      "result": {
+        "accessed_at_missing": 12,
+        "baseline_locations": 8,
+        "changed_coordinates": 8,
+        "coordinate_source_rows": 24,
+        "endpoint_comparison_rows": 12,
+        "logistics_ready": [
+          "false"
+        ],
+        "research_approval_status": [
+          "RESEARCH_APPROVED"
+        ],
+        "research_points": 12,
+        "source_url_missing": 11,
+        "validation_checks": 13,
+        "validation_passed": 13,
+        "verification_status": [
+          "PENDING"
+        ]
+      },
+      "failure": null,
+      "elapsed_seconds": 34.32799999999952
+    },
+    {
+      "cwd": "E:\\DATTSM\\.cache\\tv2-nb02-validation\\runtime\\source-view\\notebooks\\tv2_research_workflow",
+      "status": "PASS",
+      "code_cells": 8,
+      "counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "errors": 0,
+      "result": {
+        "accessed_at_missing": 12,
+        "baseline_locations": 8,
+        "changed_coordinates": 8,
+        "coordinate_source_rows": 24,
+        "endpoint_comparison_rows": 12,
+        "logistics_ready": [
+          "false"
+        ],
+        "research_approval_status": [
+          "RESEARCH_APPROVED"
+        ],
+        "research_points": 12,
+        "source_url_missing": 11,
+        "validation_checks": 13,
+        "validation_passed": 13,
+        "verification_status": [
+          "PENDING"
+        ]
+      },
+      "failure": null,
+      "elapsed_seconds": 9.421999999998661
+    }
+  ],
+  "notebook_sha256": "f2a654b5ca452b394142cad7f1653beb02802aa92ba6efaf17229b5f79fc575f",
+  "notebook_bytes": 161414,
+  "no_producer_or_source_changes": true
+}

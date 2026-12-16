@@ -1,0 +1,575 @@
+[
+  {
+    "notebook": "01_Source_Collection.ipynb",
+    "started_at_utc": "2026-11-29T15:38:06.961565+00:00",
+    "status": "PASS",
+    "code_cells": 8,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "Metadata có tài liệu nguồn",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Evidence có expected digest đều khớp",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "URL và ngày truy cập không được tự điền",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Registry có quote",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 4,
+    "finished_at_utc": "2026-11-29T15:38:10.973181+00:00"
+  },
+  {
+    "notebook": "02_Logistics_Locations.ipynb",
+    "started_at_utc": "2026-11-29T15:38:10.987236+00:00",
+    "status": "PASS",
+    "code_cells": 8,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "normalize_locations.build khớp danh mục nền",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "load_selection tái tạo đúng các trường CSV",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "ID duy nhất",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Đủ 8 KCN và 4 điểm gate/berth",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Giữ PENDING và false",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "KCN005 chỉ II-C",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 6,
+    "finished_at_utc": "2026-11-29T15:38:15.937680+00:00"
+  },
+  {
+    "notebook": "03_Road_Routing.ipynb",
+    "started_at_utc": "2026-11-29T15:38:15.950688+00:00",
+    "status": "PASS",
+    "code_cells": 8,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "16 OD độc lập",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Chuỗi cạnh có hướng liên tục",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Tổng cạnh khớp khoảng cách, sai số ≤ 1e-8 km",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Không bịa thời gian từ km",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 4,
+    "finished_at_utc": "2026-11-29T15:38:20.435225+00:00"
+  },
+  {
+    "notebook": "04_Road_Access.ipynb",
+    "started_at_utc": "2026-11-29T15:38:20.447239+00:00",
+    "status": "PASS",
+    "code_cells": 7,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "Giới hạn xe thiếu context phải UNKNOWN hoặc BLOCKED",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "32 profile rows ứng với 16 OD",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Không nâng logistics_ready",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Operational vẫn NEEDS_VERIFICATION",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 4,
+    "finished_at_utc": "2026-11-29T15:38:24.781790+00:00"
+  },
+  {
+    "notebook": "05_Road_Price_Eligibility.ipynb",
+    "started_at_utc": "2026-11-29T15:38:24.812794+00:00",
+    "status": "PASS",
+    "code_cells": 7,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "Producer tái tạo đúng 32 slot và mọi trường",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Giá nguồn vẫn trống",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Không tự đưa giá vào mô hình",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 3,
+    "finished_at_utc": "2026-11-29T15:38:28.321290+00:00"
+  },
+  {
+    "notebook": "06_Handling_Cost.ipynb",
+    "started_at_utc": "2026-11-29T15:38:28.335813+00:00",
+    "status": "PASS",
+    "code_cells": 7,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "Tái tạo mọi fee row và trường",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Fee ID duy nhất",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Không tự đưa phí vào hóa đơn",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 3,
+    "finished_at_utc": "2026-11-29T15:38:32.070798+00:00"
+  },
+  {
+    "notebook": "07_Barge_Transportation_Cost.ipynb",
+    "started_at_utc": "2026-11-29T15:38:32.097727+00:00",
+    "status": "PASS",
+    "code_cells": 7,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "Hiệu lực đúng mốc lịch sử",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Nguồn chưa được duyệt tự động",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Không tự tạo VND hoặc charter",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 3,
+    "finished_at_utc": "2026-11-29T15:38:35.943515+00:00"
+  },
+  {
+    "notebook": "08_Schedule_Transit_Time.ipynb",
+    "started_at_utc": "2026-11-29T15:38:35.953590+00:00",
+    "status": "PASS",
+    "code_cells": 7,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "Mọi trường evaluate khớp CSV",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Actual road time giữ MISSING",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Không nâng actual thành kết quả fixture",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Fixture đều synthetic",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 4,
+    "finished_at_utc": "2026-11-29T15:38:39.987510+00:00"
+  },
+  {
+    "notebook": "09_Barge_Capacity.ipynb",
+    "started_at_utc": "2026-11-29T15:38:40.011954+00:00",
+    "status": "PASS",
+    "code_cells": 7,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "LOW/available_teu khớp từng chuyến",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "LOW/available_container_gross_kg khớp từng chuyến",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "BASE/available_teu khớp từng chuyến",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "BASE/available_container_gross_kg khớp từng chuyến",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "HIGH/available_teu khớp từng chuyến",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "HIGH/available_container_gross_kg khớp từng chuyến",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "TEU từng dòng kiểm tra đúng",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Kết quả kiểm vẫn chưa operational",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 8,
+    "finished_at_utc": "2026-11-29T15:38:43.958223+00:00"
+  },
+  {
+    "notebook": "10_Cost_Model_Sensitivity.ipynb",
+    "started_at_utc": "2026-11-29T15:38:43.972934+00:00",
+    "status": "PASS",
+    "code_cells": 8,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "K khớp LOW/20",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "K khớp LOW/40",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "K khớp BASE/20",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "K khớp BASE/40",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "K khớp HIGH/20",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "K khớp HIGH/40",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Không biến thiếu giá thành tổng thực tế",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Mọi delta sensitivity khớp Decimal",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 8,
+    "finished_at_utc": "2026-11-29T15:38:48.082336+00:00"
+  },
+  {
+    "notebook": "11_Provenance_Validation.ipynb",
+    "started_at_utc": "2026-11-29T15:38:48.092336+00:00",
+    "status": "PASS",
+    "code_cells": 7,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "Tất cả ZIP members khớp historical SHA",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Inventory không trùng tên",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Header lịch sử được đọc đúng digest",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Toàn manifest BASE giữ nguyên byte",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 4,
+    "finished_at_utc": "2026-11-29T15:38:51.815362+00:00"
+  },
+  {
+    "notebook": "12_F5_Data_Contract.ipynb",
+    "started_at_utc": "2026-11-29T15:38:51.829358+00:00",
+    "status": "PASS",
+    "code_cells": 7,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "BASE qua schema JSON đóng băng",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Mapping field path duy nhất",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/f5_models.py",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/toy_milp.py",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/toy_validator.py",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/validator.py",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/src/bargelink_optimizer/milp.py",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/all-multimodal.json",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/all-road.json",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/capacity.json",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/infeasible.json",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/late-cutoff.json",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/mixed.json",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/r7-cap.json",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Khóa F5: .cache/worktrees/f5-offline/services/optimizer/tests/fixtures/f5/risk-excluded.json",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Pydantic thật nhận f5-offline.1",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Guard sidecar nghiên cứu thực thi",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 17,
+    "finished_at_utc": "2026-11-29T15:38:55.661639+00:00"
+  },
+  {
+    "notebook": "13_Approved_Research_Dataset.ipynb",
+    "started_at_utc": "2026-11-29T15:38:55.675726+00:00",
+    "status": "PASS",
+    "code_cells": 8,
+    "all_code_executed": true,
+    "checks": [
+      {
+        "check": "BASE: 16 lô, 25 cont, 38 TEU",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Giữ approval nghiên cứu",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Payload vẫn synthetic",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "BASE source digest: IDENTITY",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "BASE source digest: ROUTING",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "BASE source digest: ROAD_ACCESS",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "BASE source digest: HANDLING_PRICE",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "BASE source digest: ROAD_PRICE",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "BASE source digest: BARGE_PRICE",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "BASE source digest: COST_MODEL",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "BASE source digest: SCHEDULE",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "BASE source digest: CAPACITY",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Producer PASS_RESEARCH_ONLY",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Payload tái tạo bằng payload đã duyệt",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Giữ logistics_ready=false",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Ledger BASE tái tạo byte-identical",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "prepare tái tạo đúng toàn bộ kết quả",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      },
+      {
+        "check": "Guard root dừng đúng sai khác đã kiểm",
+        "result": "PASS",
+        "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+      }
+    ],
+    "checks_executed": 18,
+    "finished_at_utc": "2026-11-29T15:39:00.268499+00:00"
+  }
+]
