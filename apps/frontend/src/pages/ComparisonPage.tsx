@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { ExperimentalCostComparison } from '../components/comparison/ExperimentalCostComparison'
+import { SavedTlcPlans } from '../components/comparison/SavedTlcPlans'
 import { formatApiError, isAbortError } from '../api/client'
 import { UnifiedComparison } from '../components/comparison/UnifiedComparison'
 import { comparisonBundleView } from '../components/comparison/comparisonPresentation'
@@ -36,7 +37,7 @@ import {
 import {
   buildF7ComparisonBundle,
 } from '../utils/comparisonHelpers'
-import { loadComparisonPlan, readComparisonSelection, resolveComparisonTarget } from '../utils/comparisonPlanRequest'
+import { loadComparisonPlan, readComparisonSelection, resolveComparisonTarget, savedResearchCostKind } from '../utils/comparisonPlanRequest'
 import {
   formatDateTimeVn,
 } from '../utils/formatters'
@@ -194,7 +195,7 @@ function PlanComparisonPage() {
   const tabPlanId = hashState.explicitEmpty ? 'none' : hashState.planId
   const tabSource = hashState.source ?? undefined
 
-  if (tab === 'comparison' && dataMode === 'api' && !foreignSourceBlocked && activeLoadedPlan?.detail.inputSnapshot.costAlignment != null) {
+  if (tab === 'comparison' && dataMode === 'api' && !foreignSourceBlocked && activeLoadedPlan && savedResearchCostKind(activeLoadedPlan.detail) === 'tlc') {
     return <ExperimentalCostComparison planId={effectiveServicePlanId} />
   }
 
@@ -427,13 +428,16 @@ function PlanComparisonPage() {
                 <InfoIcon size={18} />
                 <div>
                   <p className="f4-warning-box__title">
-                    {activeLoadedPlan.apiBaselineNotImplemented
+                    {savedResearchCostKind(activeLoadedPlan.detail) === 'legacy'
+                      ? 'Kế hoạch Hybrid gốc chưa lưu đối chứng'
+                      : activeLoadedPlan.apiBaselineNotImplemented
                       ? 'Chờ Backend triển khai API đối chứng F7'
                       : 'Không tải được dữ liệu đối chứng'}
                   </p>
                   <p className="f4-warning-box__desc">
                     {activeLoadedPlan.apiBaselineNotice}
                   </p>
+                  {dataMode === 'api' && savedResearchCostKind(activeLoadedPlan.detail) === 'legacy' && <SavedTlcPlans plan={activeLoadedPlan.detail} />}
                 </div>
               </div>
             )}

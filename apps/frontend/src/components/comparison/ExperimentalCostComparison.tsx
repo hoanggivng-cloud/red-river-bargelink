@@ -8,6 +8,7 @@ import { navigateToHash, getComparisonHash } from '../../config/navigation'
 import { fetchAllPaginated, formatPlanShortId } from '../../utils/planningHelpers'
 import { UnifiedComparison } from './UnifiedComparison'
 import { tlcComparisonView } from './tlcComparisonView'
+import { savedResearchCostKind } from '../../utils/comparisonPlanRequest'
 
 type Metrics = { total_cost_vnd: string; total_co2e_kg: string }
 type Plan = { metrics: Metrics; verification: { violations: string[] }; assignments: { shipment_id: string; option: 'ROAD' | 'MULTIMODAL'; trip_id: string | null }[] }
@@ -29,7 +30,8 @@ export function ExperimentalCostComparison({ planId }: { planId?: string | null 
   useEffect(() => {
     const controller = new AbortController()
     fetchAllPaginated((page, signal) => listPlans({ page, limit: 50 }, signal), controller.signal)
-      .then(({ items }) => { if (!controller.signal.aborted) setPlans(items) })
+      .then(({ items }) => Promise.all(items.map(p => getPlanDetail(p.id, controller.signal))))
+      .then(details => { if (!controller.signal.aborted) setPlans(details.filter(p => savedResearchCostKind(p) === 'tlc')) })
       .catch(() => { if (!controller.signal.aborted) setPlans([]) })
     return () => controller.abort()
   }, [])
@@ -49,7 +51,7 @@ export function ExperimentalCostComparison({ planId }: { planId?: string | null 
     <PageHeader title="So sánh phương án" subtitle="Đối chiếu kết quả nghiên cứu trên cùng kịch bản và đầu vào đã lưu." stageLabel="Backend – Nghiên cứu Hybrid" stageTone="info" actions={<div className="f6-header-controls">
       <select className="f6-plan-select" aria-label="Chọn kế hoạch F7 để so sánh" value={planId} onChange={e => navigateToHash(getComparisonHash(e.target.value, 'api'))}>
         {!plans.some(p => p.id === planId) && <option value={planId}>Kế hoạch {formatPlanShortId(planId)}</option>}
-        {plans.map(p => <option key={p.id} value={p.id}>Kế hoạch {formatPlanShortId(p.id)}</option>)}
+        {plans.map(p => <option key={p.id} value={p.id}>TLC · {formatPlanShortId(p.id)}</option>)}
       </select>
       <button type="button" className="btn btn--secondary" onClick={() => { setResponse(null); setReload(n => n + 1) }}>Tải lại</button>
       <a className="btn btn--secondary" href={`#/results?source=api&planId=${encodeURIComponent(planId)}`}>Xem kết quả</a>

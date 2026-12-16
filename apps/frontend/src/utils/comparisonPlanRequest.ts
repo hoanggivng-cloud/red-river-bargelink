@@ -1,6 +1,20 @@
 import { ApiClientError, formatApiError, isAbortError } from '../api/client'
 import { getHashQueryParam, type ResultsSourceQuery } from '../config/navigation'
 import type { CatalogAndShipmentDataService, DataMode } from '../services/dataService'
+import type { PlanDetailRecord } from '../types/planning'
+
+export function savedResearchCostKind(detail: PlanDetailRecord): 'tlc' | 'legacy' | null {
+  if (detail.inputSnapshot.snapshotVersion !== 'research-planning.v1') return null
+  return detail.inputSnapshot.costAlignment != null ? 'tlc' : 'legacy'
+}
+
+export function sameSavedShipmentScope(a: PlanDetailRecord, b: PlanDetailRecord): boolean {
+  if (typeof a.inputSnapshot.scenarioId !== 'string' || a.inputSnapshot.scenarioId !== b.inputSnapshot.scenarioId) return false
+  const ids = (p: PlanDetailRecord) => p.assignments.map(row => row.shipmentId).sort()
+  const left = ids(a), right = ids(b)
+  return left.length > 0 && new Set(left).size === left.length && new Set(right).size === right.length &&
+    left.length === right.length && left.every((id, i) => id === right[i])
+}
 
 export function readComparisonSelection(hash: string): {
   planId: string
@@ -51,6 +65,15 @@ export async function loadComparisonPlan(
       kind: 'response',
       message: 'Phản hồi chi tiết không khớp kế hoạch F7 đã chọn.',
     })
+  }
+  const costKind = savedResearchCostKind(detail)
+  if (costKind !== null) {
+    return {
+      detail, baselineResponse: null, apiBaselineNotImplemented: false,
+      apiBaselineNotice: costKind === 'legacy'
+        ? 'Kế hoạch Hybrid gốc chưa lưu đối chứng ALL_ROAD. Chi phí MILP và kết quả kiểm tra giữ theo kế hoạch này; chọn một kế hoạch TLC đã lưu để xem so sánh đầy đủ.'
+        : null,
+    }
   }
   try {
     const baselineResponse = await service.getPlanComparisonBaselines(detail.id, signal)

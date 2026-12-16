@@ -1,5 +1,11 @@
 # Bộ nhớ dự án — Red River BargeLink
 
+## F7 saved-plan consistency — 2026-12-16
+
+- Branch `fix/frontend-f7-plan-consistency` from local `1d47a4d`; user requested a scoped fix and commit, with push left to the user. Preserved pre-existing auth source/config, AGENTS and memory edits. No DB writes, re-solving, backend changes, generated reports or runtime restart.
+- F7 now reads stored research validator results only after scenario/hash, UUID allocations and exact totals agree. Research plans skip the generic unimplemented baseline API; TLC retains the dedicated comparison endpoint. Legacy explicitly states that ALL_ROAD was not saved, omits empty chart columns and offers explicit links to stored TLC plans with the same scenario and shipment cohort. TLC selector lists TLC plans only; no automatic plan substitution or fabricated baseline.
+- Fresh Frontend checks: typecheck/build passed; full suite 220 passed, 14 opt-in skipped, 0 failures. New F7 cases cover valid/missing/mismatched validator and cohort isolation. Live read-only API reconciliation: 24 stored plans, all 22 feasible plans match validator and total cost; 3 TLC comparisons available and 19 legacy plans retain absent baselines. No browser E2E claimed.
+
 ## PR #88 conflict resolution — 2026-12-16
 
 - Isolated worktree `.cache/worktrees/pr88-conflicts`, branch `fix/infra-pr88-conflicts`, merges `origin/main@9ae6a4e` into PR head `abccb4c`. User requested old Frontend and new non-Frontend. Six conflicts reproduced: five Frontend files take main; PROJECT_MEMORY takes PR head, with this checkpoint added. All Frontend ultimately restored to main to avoid incompatible auto-merged F4 selection changes; Backend/services/data match main without manual edits.

@@ -193,6 +193,8 @@ export type F6PlanResultBundle = {
   dataOrigin: F6PlanDataOrigin
   domainDataStatus: DomainDataStatus
   researchSummary: ResearchBaseControlSummary | null
+  /** Validator result reconciled with the saved research input and allocations. */
+  validatorViolationsCount?: number | null
   /** Untrusted Mock scope declaration, verified against F6 allocations before F7 use. */
   comparisonScope?: unknown
   allocations: F6AllocationViewRecord[]

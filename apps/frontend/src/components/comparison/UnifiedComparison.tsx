@@ -9,6 +9,7 @@ export function UnifiedComparison({ view, children }: { view: ComparisonView; ch
   const [unit, setUnit] = useState<SplitUnit>('teu')
   const milp = view.rows.find(r => r.key === 'milp')
   const invalid = view.rows.find(r => r.key === 'all_road' && r.referenceInvalid)
+  const hasReference = view.rows.some(r => r.key === 'all_road' && r.cost !== null)
   const labels = { shipments: 'Số lô', containers: 'Số container', teu: 'TEU' }
   const unitLabel = { shipments: 'lô', containers: 'container', teu: 'TEU' }[unit]
   return <div className="f7-unified page-stack">
@@ -23,7 +24,7 @@ export function UnifiedComparison({ view, children }: { view: ComparisonView; ch
     <section className="f7-overview" aria-label="Chỉ số tổng quan MILP">
       <div><span>{view.costLabel} · MILP</span><strong>{displayMetric(milp?.cost)}</strong><small>VND</small></div>
       <div><span>Tổng CO₂e vận chuyển · MILP</span><strong>{displayMetric(milp?.co2)}</strong><small>kg CO₂e</small></div>
-      <div><span>Chênh lệch chi phí · ALL_ROAD − MILP</span><strong>{displayMetric(view.delta.vnd)}</strong><small>VND · {displayMetric(view.delta.percent)}{view.delta.percent == null ? '' : '%'}</small></div>
+      <div><span>Chênh lệch chi phí · ALL_ROAD − MILP</span><strong>{hasReference ? displayMetric(view.delta.vnd) : 'Chưa lưu đối chứng'}</strong><small>{hasReference ? `VND · ${displayMetric(view.delta.percent)}${view.delta.percent == null ? '' : '%'}` : 'Kế hoạch này chưa có ALL_ROAD'}</small></div>
       <div><span>Kiểm tra ràng buộc · MILP</span><strong className="f7-validation-value">{milp?.validation ?? 'Chưa có kết quả'}</strong><small>Theo kết quả nguồn</small></div>
     </section>
     <p className="cell-secondary">{view.costNote}</p>
@@ -39,7 +40,7 @@ export function UnifiedComparison({ view, children }: { view: ComparisonView; ch
         {(['cost', 'co2'] as const).map(metric => <SingleMetricColumnChart key={metric} compact variant="neon3d"
           title={metric === 'cost' ? view.costLabel === 'Tổng chi phí TLC' ? 'Tổng chi phí logistics (VND)' : 'Tổng chi phí theo nguồn (VND)' : 'Phát thải vận chuyển (kg CO₂e)'}
           subtitle="Các phương án trên cùng phạm vi kế hoạch." unitLabel={metric === 'cost' ? 'VND' : 'kg CO₂e'}
-          items={view.rows.map(row => ({ alt: { key: row.key, label: row.label, shortLabel: row.key === 'all_road' ? 'ALL_ROAD' : row.key === 'milp' ? 'MILP' : 'Luật kinh nghiệm', accentColor: row.key === 'milp' ? 'var(--alternative-milp)' : row.key === 'all_road' ? 'var(--alternative-reference)' : 'var(--alternative-heuristic)', availability: 'available', availabilityReason: row.referenceInvalid ? 'Phương án tham chiếu không khả thi' : null },
+          items={view.rows.filter(row => row[metric] !== null).map(row => ({ alt: { key: row.key, label: row.label, shortLabel: row.key === 'all_road' ? 'ALL_ROAD' : row.key === 'milp' ? 'MILP' : 'Luật kinh nghiệm', accentColor: row.key === 'milp' ? 'var(--alternative-milp)' : row.key === 'all_road' ? 'var(--alternative-reference)' : 'var(--alternative-heuristic)', availability: 'available', availabilityReason: row.referenceInvalid ? 'Phương án tham chiếu không khả thi' : null },
             numericValue: row[metric] != null && row[metric]!.trim() !== '' && Number.isFinite(Number(row[metric])) ? Number(row[metric]) : null,
             displayValue: displayMetric(row[metric]), subValue: row.referenceInvalid ? 'Tham chiếu không khả thi' : '', referenceInvalid: row.referenceInvalid }))} />)}
       </div>

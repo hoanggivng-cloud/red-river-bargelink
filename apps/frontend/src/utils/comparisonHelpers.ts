@@ -150,7 +150,7 @@ export function buildOptimalAlternativeFromBundle(bundle: F6PlanResultBundle): F
     planStatus: bundle.planStatus,
     solverStatus: isPending ? null : bundle.solverStatus,
     solverVersion: bundle.solverVersion,
-    validatorViolationsCount: bundle.researchSummary?.validatorViolationsCount ?? null,
+    validatorViolationsCount: bundle.researchSummary?.validatorViolationsCount ?? bundle.validatorViolationsCount ?? null,
   }
   if (isPending || feasible === null) {
     return {
