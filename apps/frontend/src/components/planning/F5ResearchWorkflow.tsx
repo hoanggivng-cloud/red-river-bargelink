@@ -54,23 +54,6 @@ export function F5ResearchWorkflow() {
   const sourceRejected = scenario?.admission.status === 'REJECTED'
   const canCreate = access.canWrite && (!sourceRejected || (costVariant !== 'LEGACY' && scenario?.tlc?.available === true))
   const reading = access.canRead && !!savedId && plan?.id !== savedId && !error
-  const betaBps = riskPercentToBps(beta)
-  const boundText = mode === 'balanced' ? epsilon : delta
-  const bound = Number(boundText)
-  const configIssue = !selected.length ? 'Chọn ít nhất một lô hàng ở bước 1.'
-    : betaBps === null ? 'Nhập rủi ro từ 0 đến 100%, tối đa hai chữ số thập phân.'
-    : mode !== 'cheapest' && (!boundText.trim() || !Number.isSafeInteger(bound) || bound < 0)
-      ? mode === 'balanced' ? 'Nhập giới hạn phát thải là số nguyên không âm.' : 'Nhập ngân sách tăng thêm là số nguyên không âm.'
-      : ''
-  const blockedReason = !access.canWrite ? writeReason || 'Bạn chưa có quyền tạo kế hoạch.'
-    : !canCreate ? 'Kịch bản chưa qua kiểm tra đầu vào cho phạm vi chi phí đang chọn. Xem lý do bên dưới hoặc chọn kịch bản khác.'
-    : configIssue
-  const objectiveDescription = mode === 'cheapest'
-    ? 'Tìm phương án có tổng chi phí thấp nhất trong các lựa chọn đáp ứng ràng buộc. Hệ thống có thể chọn xe tải, sà lan hoặc kết hợp cả hai.'
-    : mode === 'balanced'
-      ? 'Tìm phương án có chi phí thấp nhất nhưng tổng phát thải không vượt mức bạn nhập. Giới hạn quá thấp có thể khiến không có phương án khả thi.'
-      : 'Tìm phương án có phát thải thấp nhất, với tổng chi phí không vượt chi phí tối thiểu cộng ngân sách tăng thêm bạn cho phép.'
-  const demandLabels = { LOW: 'Nhu cầu thấp', MEDIUM: 'Nhu cầu vừa', HIGH: 'Nhu cầu cao' }
 
   useEffect(() => {
     if (!access.canRead) return
@@ -130,6 +113,7 @@ export function F5ResearchWorkflow() {
       setError('Chỉ được duyệt dữ liệu; chưa có quyền tạo hoặc lưu kế hoạch nghiên cứu.')
       return
     }
+    const betaBps = riskPercentToBps(beta), boundText = mode === 'balanced' ? epsilon : delta, bound = Number(boundText)
     if (!scenario || !selected.length || !selected.every(id => scenario.shipments.some(s => s.id === id)) || betaBps === null || (mode !== 'cheapest' && (!boundText.trim() || !Number.isSafeInteger(bound) || bound < 0))) {
       setError('Chọn lô thuộc đúng kịch bản, nhập rủi ro từ 0 đến 100% (tối đa hai chữ số thập phân) và giới hạn hợp lệ.'); return
     }
@@ -179,23 +163,18 @@ export function F5ResearchWorkflow() {
     {
       number: 2,
       title: 'Thiết lập tham số',
-      detail: configIssue || `Rủi ro tối đa ${beta}%`,
+      detail: `β=${beta || '—'}%`,
       state: plan ? 'completed' : selected.length > 0 ? 'active' : 'pending',
     },
     {
       number: 3,
       title: 'Tạo kế hoạch',
-      detail: plan ? 'Đã lưu lần chạy' : busy ? 'Đang tính và lưu…' : blockedReason ? 'Cần hoàn tất thiết lập' : 'Sẵn sàng gửi yêu cầu',
-      state: plan ? 'completed' : busy ? 'active' : !blockedReason ? 'active' : 'pending',
+      detail: plan ? 'Đã lưu kế hoạch' : busy ? 'Đang giải & lưu…' : 'Sẵn sàng tối ưu',
+      state: plan ? 'completed' : busy ? 'active' : selected.length > 0 ? 'active' : 'pending',
     },
   ]
 
   return <div className="f5-workflow">
-    <aside className="f5-start-guide" aria-label="Cách lập kế hoạch tuần">
-      <h2>Bạn muốn giao những lô nào trong tuần?</h2>
-      <p>Chọn bộ dữ liệu và lô hàng → đặt mục tiêu, mức rủi ro → bấm lập kế hoạch. Hệ thống sẽ chọn xe tải hoặc chuyến sà lan cho từng lô, kiểm tra ràng buộc và lưu kết quả để bạn mở lại.</p>
-      <p className="field-hint">Hiện dùng bộ dữ liệu nghiên cứu đã nhập. Lô tự thêm ở mục Lô hàng chưa tự đưa vào bộ tối ưu này. Bạn không cần tính hòa vốn trước và không cần tự chọn chuyến sà lan ở bước này.</p>
-    </aside>
     {scenario && (
       <>
         <div className="f5-kpi-grid" aria-label="Tổng hợp lô hàng đang chọn">
@@ -246,17 +225,17 @@ export function F5ResearchWorkflow() {
     ) : (
       <div className="f5-workspace-grid">
         <SectionCard
-          title="1. Chọn hàng cần giao"
-          description="Chọn bộ dữ liệu trước, sau đó đánh dấu lô cần lập kế hoạch. Khi đổi bộ dữ liệu, toàn bộ lô trong bộ mới được chọn sẵn."
+          title="1. Danh sách lô hàng kịch bản"
+          description={`Kịch bản ${scenario.id} (${scenario.season === 'dry' ? 'Mùa khô' : 'Mùa lũ'}) · dữ liệu nghiên cứu synthetic.`}
           headerRight={
             <div className="catalog-actions">
               <button
                 type="button"
                 className="btn btn--secondary btn--sm"
                 disabled={busy || reading}
-                onClick={() => { invalidate(); setSelected(previous => Array.from(new Set([...previous, ...visibleLots.map(s => s.id)]))) }}
+                onClick={() => { invalidate(); setSelected(visibleLots.map(s => s.id)) }}
               >
-                Chọn các lô đang hiển thị
+                Chọn tất cả
               </button>
               <button
                 type="button"
@@ -269,20 +248,6 @@ export function F5ResearchWorkflow() {
             </div>
           }
         >
-          <label className="form-field f5-scenario-picker">
-            <span>Bộ dữ liệu nghiên cứu</span>
-            <select aria-label="Kịch bản nghiên cứu" className="field-select" value={scenarioId} disabled={busy || reading} onChange={e => { changeScenario(e.target.value); setLotSearch(''); setOriginFilter('all') }}>
-              {(['LOW', 'MEDIUM', 'HIGH'] as const).map(tier => (
-                <optgroup key={tier} label={demandLabels[tier]}>
-                  {visibleScenarios.filter(s => s.demandTier === tier).map(s => (
-                    <option key={s.id} value={s.id}>{demandLabels[s.demandTier]} · {s.season === 'dry' ? 'Mùa khô' : 'Mùa lũ'} · {s.shipments.length} lô · {s.id.split('_').at(-1)} · {s.admission.status === 'ADMITTED' ? 'Đã qua kiểm tra đầu vào' : 'Có vướng mắc đầu vào'}</option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-            <span className="field-hint">Tuần bắt đầu {formatDateTimeVn(scenario.weekStart)} · Giờ Việt Nam. Mỗi bộ chứa lô, lịch chuyến và giả định riêng; không ghép lô từ các bộ khác nhau.</span>
-          </label>
-          <p className="field-hint">1 container 20ft = 1 TEU; 1 container 40ft = 2 TEU. Số lô không phải số xe.</p>
           <div className="f5-shipment-picker">
             <div className="f5-table-toolbar">
               <input
@@ -367,16 +332,14 @@ export function F5ResearchWorkflow() {
                   })}
                 </tbody>
               </table>
-              {!visibleLots.length && <p role="status">Không có lô khớp bộ lọc. Xóa từ khóa hoặc chọn tất cả KCN để xem lại.</p>}
             </div>
-            <p className="field-hint">Đang hiển thị {visibleLots.length}/{scenario.shipments.length} lô. Bộ lọc không tự bỏ các lô đã chọn ở ngoài danh sách đang xem.</p>
           </div>
         </SectionCard>
 
         <SectionCard
-          title="2. Chọn mục tiêu và mức rủi ro"
-          description="Hệ thống chọn phương án vận chuyển cho các lô đã đánh dấu. Bạn quyết định ưu tiên và giới hạn cần giữ."
-          headerRight={<StatusBadge tone={sourceRejected ? 'warning' : 'info'}>{sourceRejected ? 'Có vướng mắc đầu vào' : 'Đã qua kiểm tra đầu vào'}</StatusBadge>}
+          title="2. Thiết lập kế hoạch vận tải"
+          description="Cấu hình mục tiêu, ngưỡng rủi ro và kiểm tra nguồn nghiên cứu."
+          headerRight={<StatusBadge tone={sourceRejected ? 'warning' : 'info'}>{scenario.admission.status}</StatusBadge>}
         >
           {error && <p role="alert" className="form-error-banner">{error}</p>}
           {access.canRead && !access.canWrite && (
@@ -386,6 +349,21 @@ export function F5ResearchWorkflow() {
           <form className="catalog-form" onSubmit={e => { void submit(e) }}>
             <fieldset className="f5-fieldset" disabled={busy || reading}>
               <div className="catalog-form">
+                <label className="form-field">
+                  <span>Kịch bản nghiên cứu</span>
+                  <select aria-label="Kịch bản nghiên cứu" className="field-select" value={scenarioId} onChange={e => changeScenario(e.target.value)}>
+                    {(['LOW', 'MEDIUM', 'HIGH'] as const).map(tier => (
+                      <optgroup key={tier} label={tier}>
+                        {visibleScenarios.filter(s => s.demandTier === tier).map(s => (
+                          <option key={s.id} value={s.id}>
+                            {s.id} · {s.shipments.length} lô · {s.season === 'dry' ? 'Mùa khô' : 'Mùa lũ'} · {s.admission.status}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                </label>
+
                 <div className="form-grid-2">
                   <label className="form-field">
                     <span>Mục tiêu tối ưu</span>
@@ -396,34 +374,29 @@ export function F5ResearchWorkflow() {
                     </select>
                   </label>
                   <label className="form-field">
-                    <span>Rủi ro lỡ tàu tối đa cho mỗi lô (%)</span>
-                    <input aria-label="Giới hạn rủi ro (%)" aria-describedby="f5-risk-help" className="field-input" type="text" inputMode="decimal" value={beta} onChange={e => { invalidate(); setBeta(e.target.value) }} />
-                    <span id="f5-risk-help" className="field-hint">Loại lựa chọn sà lan có xác suất lỡ tàu lớn hơn mức này. Giảm mức rủi ro sẽ thu hẹp lựa chọn; đây không phải tỷ lệ lô được phép giao trễ.</span>
+                    <span>Giới hạn rủi ro (%)</span>
+                    <input aria-label="Giới hạn rủi ro (%)" className="field-input" type="text" inputMode="decimal" value={beta} onChange={e => { invalidate(); setBeta(e.target.value) }} />
+                    <span className="field-hint">Tối đa 100%, đến 0,01%</span>
                   </label>
                 </div>
-
-                <p className="f5-objective-help">{objectiveDescription}</p>
 
                 {mode === 'balanced' && (
                   <label className="form-field">
                     <span>Giới hạn phát thải (kg CO₂e)</span>
                     <input className="field-input" type="number" min="0" step="1" value={epsilon} onChange={e => { invalidate(); setEpsilon(e.target.value) }} required />
-                    <span className="field-hint">Áp dụng cho toàn bộ tập lô đã chọn. Giá trị điền sẵn lấy từ bộ dữ liệu nghiên cứu; khi đổi số lô, bạn cần xem lại giới hạn này.</span>
                   </label>
                 )}
                 {mode === 'green' && (
                   <label className="form-field">
                     <span>Ngân sách tăng so với chi phí thấp nhất (đồng)</span>
                     <input className="field-input" type="number" min="0" step="1" value={delta} onChange={e => { invalidate(); setDelta(e.target.value) }} required />
-                    <span className="field-hint">Đây là số tiền được chi thêm, không phải tổng ngân sách. Nhập 0 nghĩa là không chấp nhận tăng chi phí để giảm phát thải. Giá trị điền sẵn lấy từ bộ dữ liệu.</span>
                   </label>
                 )}
 
                 <details className="integration-diagnostics">
-                  <summary>Nâng cao: phạm vi chi phí và nguồn dữ liệu</summary>
+                  <summary>Phạm vi chi phí &amp; admission nghiên cứu</summary>
                   <div className="integration-diagnostics__content">
                     <p>Admission ({scenario.admission.policyVersion}): <strong>{scenario.admission.status}</strong>{scenario.admission.reason ? ` — ${scenario.admission.reason}` : ''}. Không phải phê duyệt vận hành.</p>
-                    <p>Mã bộ dữ liệu: {scenario.id}. Giới hạn số chuyến thuê và các điều kiện về lịch, sức chứa, tải trọng lấy từ bộ này; hệ thống kiểm tra lại khi chạy.</p>
                     <label className="form-field">
                       <span>Phạm vi chi phí</span>
                       <select className="field-select" value={costVariant} onChange={e => { invalidate(); setCostVariant(e.target.value) }}>
@@ -431,23 +404,19 @@ export function F5ResearchWorkflow() {
                         {scenario.tlc?.available && scenario.tlc.variants.map(v => <option key={v} value={v}>Tổng chi phí logistics thử nghiệm · {v}</option>)}
                       </select>
                     </label>
-                    <p>{costVariant === 'LEGACY' ? 'Đang dùng các hệ số chi phí Hybrid gốc. Tổng tiền có thể khác phần Hòa vốn TLC vì phạm vi phí khác nhau; không so trực tiếp hai tổng này. Đối chứng toàn bộ xe tải chỉ hiện khi máy chủ cung cấp.' : 'Chi phí logistics theo giả định nghiên cứu. Chưa phải báo giá hay mức tiết kiệm vận hành đã xác minh.'}</p>
+                    <p>{costVariant === 'LEGACY' ? 'Không tự bổ sung đối chứng toàn bộ xe tải nếu máy chủ chưa cung cấp.' : 'Chi phí logistics theo giả định nghiên cứu. Chưa phải báo giá hay mức tiết kiệm vận hành đã xác minh.'}</p>
                     {!scenario.tlc?.available && <p>Tổng chi phí logistics chưa được nhận cho kịch bản này.</p>}
                   </div>
                 </details>
 
-                <div className="f5-review" aria-label="Kiểm tra trước khi tạo kế hoạch">
-                  <h3>3. Kiểm tra và tạo kế hoạch</h3>
-                  <p>{selected.length} lô · {containers} container · {teu} TEU · {mode === 'cheapest' ? 'Chi phí thấp nhất' : mode === 'balanced' ? 'Chi phí thấp nhất trong giới hạn phát thải' : 'Phát thải thấp nhất trong giới hạn chi phí'} · Rủi ro tối đa {beta || '—'}%.</p>
-                  <p className="field-hint">Bấm nút sẽ gửi yêu cầu tối ưu và lưu lần chạy. Sau khi hoàn tất, xem lô đi xe tải, lô đi sà lan và trạng thái kiểm tra bên dưới. Nếu vô nghiệm, hệ thống lưu trạng thái nhưng không có phân bổ khả thi.</p>
-                  {mode === 'balanced' && <p>Phát thải tối đa cho tập lô: {epsilon || 'Chưa nhập'} kg CO₂e.</p>}
-                  {mode === 'green' && <p>Cho phép tăng chi phí tối đa: {delta || 'Chưa nhập'} đồng so với phương án chi phí thấp nhất.</p>}
-                  <p>Phạm vi chi phí: {costVariant === 'LEGACY' ? 'Hybrid gốc' : `Logistics thử nghiệm · ${costVariant}`}.</p>
-                  {blockedReason && <p id="f5-blocked-reason" role="status" className="f5-blocked-reason">{blockedReason}</p>}
-                  {sourceRejected && <p className="field-hint">{scenario.admission.reason?.includes('gross') ? 'Bộ dữ liệu có vướng mắc ở kiểm tra tải trọng của mô hình gốc.' : 'Máy chủ ghi nhận vướng mắc đầu vào của bộ dữ liệu này.'} Lý do gốc được giữ trong phần Nâng cao; thay lựa chọn trên giao diện không tự phê duyệt dữ liệu.</p>}
+                <div className="f5-window-summary">
+                  <div>
+                    <span>Tổng đang chọn</span>
+                    <strong>{selected.length} lô · {containers} container · {teu} TEU</strong>
+                  </div>
                 </div>
 
-                <button className="btn btn--primary f5-primary-cta" type="submit" aria-describedby={blockedReason ? 'f5-blocked-reason' : undefined} disabled={!!blockedReason || busy}>
+                <button className="btn btn--primary f5-primary-cta" type="submit" disabled={!canCreate || !selected.length || busy}>
                   {busy ? 'Đang tối ưu và lưu…' : 'Lập kế hoạch tối ưu'}
                 </button>
               </div>

@@ -1,9 +1,15 @@
 import { AuthModule } from '../auth/auth.module';
-import { EirSessionController, EirSessionGate } from './eir-session.controller';
+import {
+  EirSessionController,
+  EirSessionGate,
+  EirSessionStatisticsController,
+} from './eir-session.controller';
+import { EirSessionStatisticsService } from './eir-session-statistics.service';
 import { Module } from '@nestjs/common';
 import { EirPersistenceModule } from '../eir-persistence/eir-persistence.module';
 import { EirUploadModule } from '../eir-upload/eir-upload.module';
 import { IntegrationsModule } from '../integrations/integrations.module';
+import { PrismaModule } from '../prisma/prisma.module';
 import {
   EirWorkflowAccessGuard,
   EirWorkflowAdmission,
@@ -26,9 +32,11 @@ import { EirWorkflowService } from './eir-workflow.service';
     EirUploadModule,
     EirPersistenceModule,
     IntegrationsModule,
+    PrismaModule,
   ],
   controllers: [
     EirSessionController,
+    EirSessionStatisticsController,
     EirWorkflowController,
     EirBrowserReadController,
     EirLocalDemoController,
@@ -41,6 +49,7 @@ import { EirWorkflowService } from './eir-workflow.service';
     EirLocalDemoGuard,
     EirWorkflowService,
     EirLocalDemoService,
+    EirSessionStatisticsService,
   ],
 })
 export class EirWorkflowModule {}

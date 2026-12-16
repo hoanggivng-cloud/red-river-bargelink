@@ -74,7 +74,21 @@ export class ShipmentResponseDto {
   updatedAt!: Date;
 }
 
+export class ShipmentFilteredTotalsDto {
+  @ApiProperty() containers20ft!: number;
+  @ApiProperty() containers40ft!: number;
+  @ApiProperty() containerCount!: number;
+  @ApiProperty({ description: '20 ft = 1 TEU, 40 ft = 2 TEU' })
+  teuTotal!: number;
+}
+
 export class ShipmentListMetaDto {
+  @ApiProperty({
+    type: ShipmentFilteredTotalsDto,
+    description: 'Sums over all rows matching the filter, across every page.',
+  })
+  filteredTotals!: ShipmentFilteredTotalsDto;
+
   @ApiProperty()
   page!: number;
 

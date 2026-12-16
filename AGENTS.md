@@ -92,6 +92,8 @@ Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm rà
 | 14/12/2026 | F7 Mô phỏng và Backend Hybrid dùng chung bố cục Frontend; giữ nguyên nghiệp vụ/API/DB/F4/F5/TLC default. ALL_ROAD vi phạm R7 vẫn là tham chiếu có cảnh báo; không thay dữ liệu thiếu bằng 0/Mock hoặc tạo heuristic. |
 | 14/12/2026 | F4 Backend dùng một trang ba bước: checkbox chọn lô → chuyến được Backend kiểm tra → so sánh; phần trăm chuyển chính xác sang bps, giữ cấu hình và pipeline TLC/f4.1/F5/Hybrid. Nguồn/giả định/độ nhạy thu gọn; không tự suy đoán khả năng ghép hoặc ngưỡng hòa vốn chung. |
 | 14/12/2026 | Người dùng giao hoàn thiện gross-allocation.v1 và E2E mới chỉ trong TLC thử nghiệm: từ chối gross=0 cho lô có container, giữ mặc định/legacy bảo thủ, registry riêng và DB độc lập; đây là cho phép triển khai kiểm thử, không phải phê duyệt chính sách của TV1. |
+| 16/12/2026 | PR #88: người dùng yêu cầu Frontend giữ bản main, conflict ngoài Frontend ưu tiên nhánh PR; bảo toàn thay đổi chưa commit và worktree main-merge cũ. |
+| 16/12/2026 | Resolve open PR #90/#91/#94/#95/#96/#97 conflicts without losing work: keep main application/UI/data, preserve source variants in docs/archive with SHA-256/Git blob manifests; keep unique documentation. |
 
 ## 9. Câu hỏi còn mở
 - Chọn solver chính: OR-Tools hay PuLP + CBC.

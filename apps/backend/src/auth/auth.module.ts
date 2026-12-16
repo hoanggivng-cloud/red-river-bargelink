@@ -7,6 +7,7 @@ import { PrismaModule } from '../prisma/prisma.module';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { PasswordHasher } from './password-hasher';
+import { BusinessWriteAuditService } from './business-write-audit.service';
 import {
   AuthBoundaryGuard,
   CsrfGuard,
@@ -21,6 +22,7 @@ import {
     BusinessAuthorizationGuard,
     ExcelImportAuthorizationInterceptor,
     PasswordHasher,
+    BusinessWriteAuditService,
     AuthBoundaryGuard,
     CsrfGuard,
     SessionAuthGuard,
@@ -34,6 +36,7 @@ import {
     CsrfGuard,
     PermissionGuard,
     AuthService,
+    BusinessWriteAuditService,
   ],
 })
 export class AuthModule {}

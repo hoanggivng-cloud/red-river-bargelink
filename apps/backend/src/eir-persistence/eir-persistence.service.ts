@@ -7,7 +7,10 @@ import {
   type OcrExtractResponse,
 } from '../integrations/ocr-extraction.client';
 import { validateEirUpload } from '../eir-upload/eir-upload.service';
-import { EirPersistenceRepository } from './eir-persistence.repository';
+import {
+  EirPersistenceRepository,
+  type EirSessionUploadOptions,
+} from './eir-persistence.repository';
 import type {
   EirAttemptEnvelopeV1,
   PendingEirReadback,
@@ -60,7 +63,8 @@ export class EirPersistenceService {
   async createPending(
     input: PersistPendingEirInput,
     context?: AuthContext,
-  ): Promise<PendingEirReadback> {
+    session?: Omit<EirSessionUploadOptions, 'original'>,
+  ): Promise<PendingEirReadback & { replayed: boolean }> {
     validateEirUpload(input.file);
     if (!DATA_LABELS.has(input.dataLabel))
       throw new BadRequestException({
@@ -97,6 +101,7 @@ export class EirPersistenceService {
           envelope,
         },
         context,
+        session ? { ...session, original: input.file.buffer } : undefined,
       );
       this.repository.saveLocalPreview?.(
         created.document.id,
@@ -106,6 +111,7 @@ export class EirPersistenceService {
         document: created.document,
         attemptNumber: created.attemptNumber,
         ocrResult,
+        replayed: created.replayed,
       };
     } catch (error) {
       if (error instanceof HttpException) throw error;
@@ -212,6 +218,34 @@ export class EirPersistenceService {
 
   readLocalPreview(documentId: string) {
     return this.repository.readLocalPreview(documentId);
+  }
+
+  findSessionIdempotent(
+    uploaderUserId: string,
+    idempotencyKeySha256: string,
+    requestFingerprint: string,
+  ) {
+    return this.repository.findSessionIdempotent(
+      uploaderUserId,
+      idempotencyKeySha256,
+      requestFingerprint,
+    );
+  }
+
+  findActiveDuplicates(sha256: string, excludeId?: string) {
+    return this.repository.findActiveDuplicates(sha256, excludeId);
+  }
+
+  findOriginalMetadata(documentId: string) {
+    return this.repository.findOriginalMetadata(documentId);
+  }
+
+  readOriginal(documentId: string) {
+    return this.repository.readOriginal(documentId);
+  }
+
+  purgeExpiredOriginals(dryRun: boolean) {
+    return this.repository.purgeExpiredOriginals(dryRun);
   }
 
   readReviewRevision(documentId: string): Promise<number> {

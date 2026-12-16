@@ -97,7 +97,7 @@ export function ShipmentsPage() {
 
 function ShipmentsWorkspace() {
   const { dataService, dataMode, mockSimulation } = useDataMode()
-  const writeAccess = useCatalogWriteAccess()
+  const writeAccess = useCatalogWriteAccess('shipmentWrite')
   const [page, setPage] = useState(1)
   const [limit, setLimit] = useState(20)
   const [searchInput, setSearchInput] = useState('')
@@ -338,7 +338,7 @@ function ShipmentsWorkspace() {
         }
       />
 
-      <ReadOnlyWriteNotice scope="Lô hàng" />
+      <ReadOnlyWriteNotice scope="Lô hàng" action="shipmentWrite" />
 
       <FeedbackBanner
         feedback={feedback}
@@ -350,7 +350,11 @@ function ShipmentsWorkspace() {
         description={
           loading || loadError
             ? 'Giờ hiển thị theo giờ Việt Nam (UTC+7).'
-            : `${meta.total} lô · trang này ${pageContainerTotal} container, ${pageTeuTotal} TEU · giờ Việt Nam (UTC+7).`
+            : `${meta.total} lô khớp bộ lọc${
+                meta.filteredTotals
+                  ? ` · tổng mọi trang: ${meta.filteredTotals.containerCount} container / ${meta.filteredTotals.teuTotal} TEU`
+                  : ''
+              } · trang ${meta.page}/${Math.max(1, meta.totalPages)}: ${items.length} lô, ${pageContainerTotal} container / ${pageTeuTotal} TEU · giờ Việt Nam (UTC+7).`
         }
       >
         <div className="catalog-toolbar">

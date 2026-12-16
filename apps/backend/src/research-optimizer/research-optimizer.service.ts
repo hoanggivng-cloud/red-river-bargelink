@@ -1,4 +1,5 @@
 import {
+  BadGatewayException,
   BadRequestException,
   Injectable,
   ServiceUnavailableException,
@@ -7,7 +8,63 @@ import { ConfigService } from '@nestjs/config';
 import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { BreakEvenOptimizerClient } from '../integrations/breakeven-optimizer.client';
+import {
+  BreakEvenConfigurationError,
+  BreakEvenInvalidResponseError,
+  BreakEvenNetworkError,
+  BreakEvenOptimizerClient,
+  BreakEvenRequestValidationError,
+  BreakEvenTimeoutError,
+  BreakEvenUpstreamError,
+} from '../integrations/breakeven-optimizer.client';
+
+/**
+ * F4 failures keep their failure status but carry an actionable code instead of
+ * a generic 500. Nothing is retried or substituted with a fallback result.
+ */
+export function mapF4Failure(error: unknown): unknown {
+  if (error instanceof BreakEvenUpstreamError) {
+    if (error.error.code === 'SYNTHETIC_NOT_ALLOWED')
+      return new ServiceUnavailableException({
+        code: 'OPTIMIZER_SYNTHETIC_NOT_ALLOWED',
+        message:
+          'The optimizer service refuses synthetic inputs. Start it with OPTIMIZER_ALLOW_SYNTHETIC=true for the isolated research demo.',
+        upstreamCode: error.error.code,
+      });
+    return new BadGatewayException({
+      code: 'OPTIMIZER_REJECTED',
+      message: `The optimizer rejected the break-even request (${error.error.code}).`,
+      upstreamCode: error.error.code,
+      upstreamStatus: error.upstreamStatus,
+    });
+  }
+  if (error instanceof BreakEvenTimeoutError)
+    return new ServiceUnavailableException({
+      code: 'OPTIMIZER_TIMEOUT',
+      message: 'The optimizer did not answer within the time limit.',
+    });
+  if (error instanceof BreakEvenNetworkError)
+    return new ServiceUnavailableException({
+      code: 'OPTIMIZER_UNAVAILABLE',
+      message: 'The optimizer service is not reachable.',
+    });
+  if (error instanceof BreakEvenConfigurationError)
+    return new ServiceUnavailableException({
+      code: 'OPTIMIZER_NOT_CONFIGURED',
+      message: 'The optimizer client is not configured on the Backend.',
+    });
+  if (error instanceof BreakEvenInvalidResponseError)
+    return new BadGatewayException({
+      code: 'OPTIMIZER_INVALID_RESPONSE',
+      message: 'The optimizer response did not match contract f4.1.',
+    });
+  if (error instanceof BreakEvenRequestValidationError)
+    return new BadRequestException({
+      code: 'OPTIMIZER_REQUEST_INVALID',
+      message: error.message,
+    });
+  return error;
+}
 import type { F4Request } from '../integrations/f4-wire';
 import {
   F5_V2_BASE_INPUT_SHA256,
@@ -105,8 +162,12 @@ export class ResearchOptimizerService {
       '../integrations/fixtures/f4/multimodal.request.json',
     );
     const request = JSON.parse(readFileSync(fixturePath, 'utf8')) as F4Request;
-    const result = await this.f4.calculate(request);
-    return jsonBigIntSafe(result);
+    try {
+      const result = await this.f4.calculate(request);
+      return jsonBigIntSafe(result);
+    } catch (error) {
+      throw mapF4Failure(error);
+    }
   }
 
   private loadPinnedBase() {

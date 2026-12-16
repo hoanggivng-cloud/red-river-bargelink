@@ -236,6 +236,7 @@ jobs:
           npm test -- --runTestsByPath
           src/auth/auth.integration.spec.ts
           src/auth/business-authorization.integration.spec.ts
+          src/auth/business-writes.integration.spec.ts
           src/eir-workflow/eir-session.integration.spec.ts
           src/eir-persistence/eir-verified.integration.spec.ts
           --runInBand
@@ -301,6 +302,14 @@ jobs:
             END;
           END $$;
           SQL
+      - name: Verify F3 integrity migration keeps legacy EIR rows unchanged
+        run: |
+          createdb -h 127.0.0.1 -U postgres bargelink_eir_f3_upgrade_test
+          bash scripts/ci/verify-eir-f3-integrity-upgrade.sh \
+            postgresql://postgres:postgres@127.0.0.1:5432/bargelink_eir_f3_upgrade_test
+      - name: Drop isolated F3 integrity upgrade database
+        if: always()
+        run: dropdb -h 127.0.0.1 -U postgres --if-exists bargelink_eir_f3_upgrade_test
       - name: Drop isolated EIR upgrade database
         if: always()
         run: dropdb -h 127.0.0.1 -U postgres --if-exists bargelink_eir_upgrade_test

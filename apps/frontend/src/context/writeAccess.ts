@@ -1,4 +1,5 @@
 import { resolveBusinessAccess } from './businessAccess'
+import type { AuthState } from './authSession'
 import type { ServerCapabilities } from '../api/capabilities'
 import type { DataMode } from '../services/dataService'
 
@@ -18,12 +19,17 @@ export const READ_ONLY_REASON =
 
 /**
  * Mock mode writes only to the in-browser simulation store. Backend mode
- * writes only when the server explicitly reports catalogWrites=true; loading
- * and errors fail closed.
+ * writes only when the server explicitly reports catalogWrites=true AND the
+ * verified session carries the action's permission; loading and errors fail
+ * closed.
  */
+export type CatalogWriteAction = 'catalogWrite' | 'shipmentWrite' | 'shipmentImport'
+
 export function resolveCatalogWriteAccess(
   dataMode: DataMode,
   capabilities: CapabilitiesState,
+  action: CatalogWriteAction = 'catalogWrite',
+  auth?: AuthState,
 ): CatalogWriteAccess {
-  return resolveBusinessAccess('catalogWrite', dataMode, capabilities)
+  return resolveBusinessAccess(action, dataMode, capabilities, auth)
 }
