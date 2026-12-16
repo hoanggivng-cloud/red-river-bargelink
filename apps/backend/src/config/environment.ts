@@ -1,3 +1,7 @@
+import { validateAuthEnvironment } from '../auth/auth.config';
+import { validateLocalStorePath } from '../eir-persistence/eir-local-file-store';
+import { parseFrontendOrigins } from './cors-origins';
+
 export function validateEnvironment(env: Record<string, unknown>) {
   const result = { ...env };
   const booleanSetting = (key: string, fallback: boolean): boolean => {
@@ -13,6 +17,21 @@ export function validateEnvironment(env: Record<string, unknown>) {
     result[key] = parsed;
     return parsed;
   };
+  const researchPlanningEnabled = booleanSetting(
+    'RESEARCH_PLANNING_ENABLED',
+    false,
+  );
+  const researchScenarioReadEnabled = booleanSetting(
+    'RESEARCH_SCENARIO_READ_ENABLED',
+    false,
+  );
+  if (
+    (researchPlanningEnabled || researchScenarioReadEnabled) &&
+    !['development', 'test'].includes(String(env.NODE_ENV))
+  )
+    throw new Error(
+      'Research scenario reads and planning are allowed only in development or test.',
+    );
   const integerSetting = (
     key: string,
     fallback: number,
@@ -86,12 +105,49 @@ export function validateEnvironment(env: Record<string, unknown>) {
     throw new Error(
       'EIR_REVIEW_MUTATIONS_ENABLED is allowed only in development or test.',
     );
+  const catalogWritesEnabled = booleanSetting('CATALOG_WRITES_ENABLED', false);
+  if (
+    catalogWritesEnabled &&
+    env.NODE_ENV !== 'development' &&
+    env.NODE_ENV !== 'test'
+  )
+    throw new Error(
+      'CATALOG_WRITES_ENABLED is allowed only in development or test.',
+    );
   const eirUploadDevToken = env.EIR_UPLOAD_DEV_TOKEN ?? '';
   if (typeof eirUploadDevToken !== 'string')
     throw new Error('Invalid EIR_UPLOAD_DEV_TOKEN');
   result.EIR_UPLOAD_DEV_TOKEN = eirUploadDevToken;
   result.EIR_REVIEW_MUTATIONS_ENABLED = eirReviewMutationsEnabled;
   result.EIR_BROWSER_READ_ENABLED = eirBrowserReadEnabled;
+  const eirLocalDemoEnabled = booleanSetting('EIR_LOCAL_DEMO_ENABLED', false);
+  if (
+    eirLocalDemoEnabled &&
+    env.NODE_ENV !== 'development' &&
+    env.NODE_ENV !== 'test'
+  )
+    throw new Error(
+      'EIR_LOCAL_DEMO_ENABLED is allowed only in development or test.',
+    );
+  result.EIR_LOCAL_DEMO_ENABLED = eirLocalDemoEnabled;
+  const eirLocalStorePath = env.EIR_LOCAL_STORE_PATH ?? '';
+  if (typeof eirLocalStorePath !== 'string')
+    throw new Error('Invalid EIR_LOCAL_STORE_PATH');
+  if (
+    eirLocalStorePath.trim().length > 0 &&
+    env.NODE_ENV !== 'development' &&
+    env.NODE_ENV !== 'test'
+  )
+    throw new Error(
+      'EIR_LOCAL_STORE_PATH is allowed only in development or test.',
+    );
+  if (eirLocalDemoEnabled && !eirLocalStorePath.trim())
+    throw new Error(
+      'EIR_LOCAL_STORE_PATH is required when EIR_LOCAL_DEMO_ENABLED=true.',
+    );
+  if (eirLocalStorePath.trim())
+    validateLocalStorePath(eirLocalStorePath.trim());
+  result.EIR_LOCAL_STORE_PATH = eirLocalStorePath.trim();
   if (eirUploadEnabled) {
     if (env.NODE_ENV !== 'development' && env.NODE_ENV !== 'test')
       throw new Error(
@@ -170,7 +226,6 @@ export function validateEnvironment(env: Record<string, unknown>) {
   for (const [key, fallback] of Object.entries({
     OPTIMIZER_URL: 'http://localhost:8001',
     OCR_URL: 'http://localhost:8002',
-    FRONTEND_ORIGIN: 'http://localhost:5173',
   })) {
     const value = env[key] ?? fallback;
     if (typeof value !== 'string') throw new Error(`Invalid ${key}`);
@@ -183,6 +238,7 @@ export function validateEnvironment(env: Record<string, unknown>) {
     new URL(result.OPTIMIZER_URL as string).protocol !== 'https:'
   )
     throw new Error('OPTIMIZER_URL must use HTTPS in production');
+  result.FRONTEND_ORIGINS = parseFrontendOrigins(env);
   const database =
     env.DATABASE_URL ??
     'postgresql://bargelink:change_me@localhost:5433/bargelink';
@@ -190,5 +246,20 @@ export function validateEnvironment(env: Record<string, unknown>) {
   if (!['postgres:', 'postgresql:'].includes(new URL(database).protocol))
     throw new Error('Invalid DATABASE_URL');
   result.DATABASE_URL = database;
+  const sessionEir = booleanSetting('EIR_SESSION_WORKFLOW_ENABLED', false);
+  Object.assign(result, validateAuthEnvironment(env));
+  if (
+    sessionEir &&
+    (result.AUTH_ENABLED !== true ||
+      result.AUTH_COOKIE_PROFILE !== 'loopback_http' ||
+      !['development', 'test'].includes(String(env.NODE_ENV)) ||
+      eirUploadEnabled ||
+      eirReviewMutationsEnabled ||
+      eirLocalDemoEnabled ||
+      eirLocalStorePath.trim())
+  )
+    throw new Error(
+      'EIR session workflow requires isolated loopback auth without legacy EIR gates/storage.',
+    );
   return result;
 }

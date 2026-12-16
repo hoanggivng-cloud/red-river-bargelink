@@ -755,7 +755,21 @@ export const mockDataService: CatalogAndShipmentDataService = {
         (a, b) =>
           new Date(a.cutoffAt).getTime() - new Date(b.cutoffAt).getTime(),
       )
-    return paginate(filtered, query.page, query.limit)
+    const page = paginate(filtered, query.page, query.limit)
+    const containers20ft = filtered.reduce((n, s) => n + s.containers20ft, 0)
+    const containers40ft = filtered.reduce((n, s) => n + s.containers40ft, 0)
+    return {
+      ...page,
+      meta: {
+        ...page.meta,
+        filteredTotals: {
+          containers20ft,
+          containers40ft,
+          containerCount: containers20ft + containers40ft,
+          teuTotal: containers20ft + 2 * containers40ft,
+        },
+      },
+    }
   },
 
   async getShipment(id: string, signal?: AbortSignal) {

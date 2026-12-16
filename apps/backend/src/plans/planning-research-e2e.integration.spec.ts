@@ -152,7 +152,7 @@ databaseDescribe('Approved BASE research E2E (isolated PostGIS)', () => {
       PLANNING_WORKER_ENABLED: true,
       OPTIMIZER_INTEGRATION_VERIFIED: true,
       PLANNING_WORKER_ID: 'TEST_ONLY_RESEARCH_WORKER',
-      FRONTEND_ORIGIN: 'http://localhost',
+      FRONTEND_ORIGINS: ['http://localhost'],
     });
     // Gates apply to this controlled mock only. runOnce never starts a polling loop.
     worker = new PlanningWorker(

@@ -7,18 +7,16 @@ import {
   getPageFromHash,
   type PageId,
 } from './config/navigation'
-import {
-  clearDemoSession,
-  readDemoSession,
-  startDemoSession,
-  type UiSession,
-} from './context/authSession'
+import type { UiSession } from './context/authSession'
+import { useAuthSession } from './context/useAuthSession'
+import { startAuthentication, signIn, signOut, enterDemoPreview, restoreAuthentication } from './context/authController'
 import { DataModeProvider } from './context/DataModeContext'
 import { useDataMode } from './context/useDataMode'
 import { useHealthStatus } from './hooks/useHealthStatus'
 import { LoginPage } from './pages/LoginPage'
 import { OverviewPage } from './pages/OverviewPage'
 import { SystemStatusPage } from './pages/SystemStatusPage'
+import { readStoredDataMode } from './context/dataModePreference'
 import './App.css'
 
 const CatalogPage = lazy(() => import('./pages/CatalogPage').then(({ CatalogPage }) => ({ default: CatalogPage })))
@@ -58,15 +56,9 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, { failed: boo
   }
 }
 
-function AppContent({
-  uiSession,
-  onStartDemoSession,
-  onClearDemoSession,
-}: {
-  uiSession: UiSession | null
-  onStartDemoSession: (session: UiSession) => void
-  onClearDemoSession: () => void
-}) {
+function AppContent() {
+  const auth = useAuthSession()
+  const uiSession:UiSession|null = auth.session
   const [hash, setHash] = useState<string>(() => window.location.hash)
   const { setDataMode } = useDataMode()
   const { state: healthState, refresh: refreshHealth } = useHealthStatus()
@@ -74,7 +66,7 @@ function AppContent({
   const activePage: PageId = getPageFromHash(hash)
   const showSystemStatus = isSystemStatusHash(hash)
   const isBrowser = typeof document !== 'undefined'
-  const showLoginScreen = isLoginHash(hash) || (isBrowser && uiSession === null)
+  const showLoginScreen = (isLoginHash(hash) && uiSession === null) || (isBrowser && uiSession === null)
 
   useEffect(() => {
     if (!window.location.hash) {
@@ -98,22 +90,12 @@ function AppContent({
       : `${showSystemStatus ? 'Trạng thái hệ thống' : currentPage.name} · Điều phối Vận tải`
   }, [currentPage.name, showLoginScreen, showSystemStatus])
 
-  const handleEnterDemo = (rememberMe: boolean) => {
-    const nextSession = startDemoSession(rememberMe)
-    setDataMode('mock')
-    onStartDemoSession(nextSession)
-    if (!hash || isLoginHash(hash)) {
-      window.location.hash = '#/overview'
-      setHash('#/overview')
-    }
+  const navigateAfterLogin = () => {
+    if (!hash || isLoginHash(hash)) {window.location.hash='#/overview';setHash('#/overview')}
   }
-
-  const handleLogout = () => {
-    clearDemoSession()
-    onClearDemoSession()
-    window.location.hash = '#/login'
-    setHash('#/login')
-  }
+  const handleEnterDemo = () => {enterDemoPreview();setDataMode('mock');navigateAfterLogin()}
+  const handleLogin = async (username:string,password:string) => {await signIn(username,password);setDataMode('api');navigateAfterLogin()}
+  const handleLogout = () => {void signOut().then(()=>{window.location.hash='#/login';setHash('#/login')}).catch(()=>{})}
 
   const renderPage = () => {
     if (showSystemStatus) {
@@ -140,7 +122,7 @@ function AppContent({
   }
 
   return showLoginScreen ? (
-    <LoginPage onEnterDemo={handleEnterDemo} />
+    <LoginPage onEnterDemo={handleEnterDemo} onLogin={auth.kind==='unavailable' ? undefined : handleLogin} busy={auth.busy} sessionMessage={auth.message} onRetry={() => { void restoreAuthentication(true) }} />
   ) : (
     <AppShell
       activePage={activePage}
@@ -149,7 +131,11 @@ function AppContent({
       healthState={healthState}
       session={uiSession}
       onLogout={handleLogout}
+      authBusy={auth.busy}
+      onRefreshSession={() => { void restoreAuthentication(true) }}
     >
+      {uiSession?.kind==='demo_preview' && <p className="auth-preview-notice" role="status">Mô phỏng · Danh tính chưa xác minh. Chế độ Demo không cấp quyền ghi Backend.</p>}
+      {auth.message && uiSession?.kind==='authenticated' && <p className="auth-preview-notice" role="alert">{auth.message}</p>}
       <PageErrorBoundary key={activePage}>
         <Suspense fallback={
           <StateNotice
@@ -166,16 +152,6 @@ function AppContent({
 }
 
 export default function App() {
-  const [uiSession, setUiSession] = useState<UiSession | null>(() => readDemoSession())
-  const initialMode = typeof document !== 'undefined' && uiSession !== null ? 'mock' : 'api'
-
-  return (
-    <DataModeProvider initialMode={initialMode}>
-      <AppContent
-        uiSession={uiSession}
-        onStartDemoSession={setUiSession}
-        onClearDemoSession={() => setUiSession(null)}
-      />
-    </DataModeProvider>
-  )
+  useEffect(() => startAuthentication(), [])
+  return <DataModeProvider initialMode={readStoredDataMode() ?? 'api'}><AppContent /></DataModeProvider>
 }

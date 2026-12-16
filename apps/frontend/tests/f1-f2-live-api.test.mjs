@@ -58,6 +58,9 @@ async function startBackend(databaseUrl) {
       DATABASE_URL: databaseUrl,
       PORT: String(port),
       NODE_ENV: 'development',
+      // Writes are default-deny server-side; this disposable *_test database is
+      // the only place the suite enables them (loopback-only, dev/test-only).
+      CATALOG_WRITES_ENABLED: 'true',
       PLANNING_WORKER_ENABLED: 'false',
       OPTIMIZER_INTEGRATION_VERIFIED: 'false',
       FRONTEND_ORIGIN: 'http://127.0.0.1:5173',

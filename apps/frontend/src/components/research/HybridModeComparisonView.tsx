@@ -11,6 +11,7 @@ import {
   getHybridComparisonHash,
   getHybridPlanningHash,
   getHybridResultsHash,
+  getWhatIfResearchHash,
   HYBRID_MODE_META,
   resolveHybridScenario,
   type HybridModeComparison,
@@ -123,6 +124,11 @@ export function HybridModeComparisonView({ requestedScenarioId }: { requestedSce
             {comparison && (
               <button type="button" className="btn btn--secondary" onClick={() => navigateToHash(getHybridResultsHash(scenario.scenarioId, 'cheapest'))}>
                 Xem phân bổ chi tiết (F6)
+              </button>
+            )}
+            {comparison && (
+              <button type="button" className="btn btn--secondary" onClick={() => navigateToHash(getWhatIfResearchHash(scenario.scenarioId))}>
+                Đối chiếu với kịch bản khác (F12)
               </button>
             )}
           </div>

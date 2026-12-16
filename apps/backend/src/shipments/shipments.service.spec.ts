@@ -52,8 +52,11 @@ describe('ShipmentsService', () => {
       create: jest.Mock;
       update: jest.Mock;
       delete: jest.Mock;
+      aggregate: jest.Mock;
     };
     diemNut: { findMany: jest.Mock };
+    $transaction: jest.Mock;
+    $queryRaw: jest.Mock;
   };
   let service: ShipmentsService;
 
@@ -66,8 +69,13 @@ describe('ShipmentsService', () => {
         create: jest.fn(),
         update: jest.fn(),
         delete: jest.fn(),
+        aggregate: jest.fn().mockResolvedValue({
+          _sum: { containers20ft: null, containers40ft: null },
+        }),
       },
       diemNut: { findMany: jest.fn() },
+      $transaction: jest.fn((ops: Array<Promise<unknown>>) => Promise.all(ops)),
+      $queryRaw: jest.fn().mockResolvedValue([{ bound: false }]),
     };
     service = new ShipmentsService(prisma as unknown as PrismaService);
   });
@@ -75,6 +83,9 @@ describe('ShipmentsService', () => {
   it('lists with stable pagination, search and supported filters', async () => {
     prisma.loHang.findMany.mockResolvedValueOnce([shipment]);
     prisma.loHang.count.mockResolvedValueOnce(21);
+    prisma.loHang.aggregate.mockResolvedValueOnce({
+      _sum: { containers20ft: 33, containers40ft: 20 },
+    });
     const query = Object.assign(new ListShipmentsQueryDto(), {
       page: 2,
       limit: 10,
@@ -92,12 +103,26 @@ describe('ShipmentsService', () => {
       originNode: origin,
       destinationNode: destination,
     });
+    // Filter totals cover every matching row, not only the returned page.
     expect(result.meta).toEqual({
       page: 2,
       limit: 10,
       total: 21,
       totalPages: 3,
+      filteredTotals: {
+        containers20ft: 33,
+        containers40ft: 20,
+        containerCount: 53,
+        teuTotal: 73,
+      },
     });
+    const aggregate = prisma.loHang.aggregate.mock.calls as unknown as Array<
+      [Prisma.LoHangAggregateArgs]
+    >;
+    expect(aggregate[0][0].where).toEqual(
+      (prisma.loHang.findMany.mock.calls[0] as [Prisma.LoHangFindManyArgs])[0]
+        .where,
+    );
     const calls = prisma.loHang.findMany.mock.calls as unknown as Array<
       [Prisma.LoHangFindManyArgs]
     >;
@@ -312,5 +337,19 @@ describe('ShipmentsService', () => {
     await expect(service.remove(shipment.id)).rejects.toBeInstanceOf(
       ConflictException,
     );
+  });
+
+  it('refuses to change or delete a research-bound shipment (D10)', async () => {
+    prisma.$queryRaw.mockResolvedValue([{ bound: true }]);
+    await expect(
+      service.update(shipment.id, { containers20ft: 1 }),
+    ).rejects.toMatchObject({
+      response: { code: 'RESEARCH_SHIPMENT_IMMUTABLE' },
+    });
+    await expect(service.remove(shipment.id)).rejects.toMatchObject({
+      response: { code: 'RESEARCH_SHIPMENT_IMMUTABLE' },
+    });
+    expect(prisma.loHang.update).not.toHaveBeenCalled();
+    expect(prisma.loHang.delete).not.toHaveBeenCalled();
   });
 });

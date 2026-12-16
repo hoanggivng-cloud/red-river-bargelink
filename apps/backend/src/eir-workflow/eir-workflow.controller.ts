@@ -1,3 +1,6 @@
+import type { AuthRequest } from '../auth/auth.types';
+import { Req } from '@nestjs/common';
+import { BusinessMutation } from '../auth/business-policy';
 import {
   BadRequestException,
   Body,
@@ -76,6 +79,10 @@ export class EirWorkflowController {
   ) {}
 
   @Post()
+  @BusinessMutation('eir:upload', {
+    flag: 'EIR_UPLOAD_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.CREATED)
   @UseInterceptors(
     FileInterceptor('file', {
@@ -119,6 +126,7 @@ export class EirWorkflowController {
     },
   })
   async upload(
+    @Req() request: AuthRequest,
     @UploadedFile() file: Express.Multer.File | undefined,
     @Body() body: Record<string, unknown>,
   ) {
@@ -137,13 +145,16 @@ export class EirWorkflowController {
           !UUID_PATTERN.test(body.shipmentId)))
     )
       throw invalidRequest();
-    const result = await this.workflow.uploadAndPersist({
-      file,
-      dataLabel: body.dataLabel,
-      ...(typeof body.shipmentId === 'string'
-        ? { shipmentId: body.shipmentId }
-        : {}),
-    });
+    const result = await this.workflow.uploadAndPersist(
+      {
+        file,
+        dataLabel: body.dataLabel,
+        ...(typeof body.shipmentId === 'string'
+          ? { shipmentId: body.shipmentId }
+          : {}),
+      },
+      request.auth,
+    );
     return this.mapCreated(result);
   }
 
@@ -174,6 +185,10 @@ export class EirWorkflowController {
   }
 
   @Post(':documentId/validate')
+  @BusinessMutation('eir:validate', {
+    flag: 'EIR_REVIEW_MUTATIONS_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Validate a page-scoped edited candidate.' })
   async validate(
@@ -192,9 +207,14 @@ export class EirWorkflowController {
   }
 
   @Post(':documentId/confirm')
+  @BusinessMutation('eir:review', {
+    flag: 'EIR_REVIEW_MUTATIONS_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Revalidate all pages and confirm atomically.' })
   async confirm(
+    @Req() request: AuthRequest,
     @Param('documentId') documentId: string,
     @Body() body: unknown,
   ) {
@@ -205,13 +225,21 @@ export class EirWorkflowController {
       'expectedRevision',
       'pages',
     ]);
-    return this.lifecycle.confirm({ documentId, ...input });
+    return this.lifecycle.confirm({ documentId, ...input }, request.auth);
   }
 
   @Post(':documentId/reject')
+  @BusinessMutation('eir:review', {
+    flag: 'EIR_REVIEW_MUTATIONS_ENABLED',
+    requiresM5: true,
+  })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Reject a pending document with a reason.' })
-  async reject(@Param('documentId') documentId: string, @Body() body: unknown) {
+  async reject(
+    @Param('documentId') documentId: string,
+    @Body() body: unknown,
+    @Req() request: AuthRequest,
+  ) {
     assertDocumentId(documentId);
     const input = assertBody(body, [
       'expectedAttemptNumber',
@@ -219,7 +247,7 @@ export class EirWorkflowController {
       'expectedRevision',
       'reason',
     ]);
-    return this.lifecycle.reject({ documentId, ...input });
+    return this.lifecycle.reject({ documentId, ...input }, request.auth);
   }
 
   private mapCreated(

@@ -4,7 +4,6 @@ import {
   AlertCircleIcon,
   AnchorIcon,
   InfoIcon,
-  NavIcon,
   RefreshIcon,
 } from '../components/icons/AppIcons'
 import { BargeCostAllocationPanel } from '../components/results/BargeCostAllocationPanel'
@@ -42,7 +41,15 @@ import {
   type PlanSummaryRecord,
 } from '../types/planning'
 import type { ShipmentRecord } from '../types/shipments'
-import { formatDateTimeVn, formatShortEntityId, formatVndString } from '../utils/formatters'
+import { formatDateTimeVn, formatShortEntityId } from '../utils/formatters'
+import {
+  formatDecimalVi,
+  formatKgCo2eValue,
+  formatPercentVi,
+  formatProbabilityPercent,
+  formatTeu,
+  formatVnd,
+} from '../utils/numberFormat'
 import {
   buildF6PlanBundle,
   fetchAllPaginated,
@@ -58,6 +65,12 @@ import {
   type F6AllocationFilters,
   type F6MapModel,
 } from '../utils/resultsViewHelpers'
+import {
+  buildF6FullRouteNetwork,
+  isSegmentHighlighted,
+  type F6AggregatedRouteSegment,
+  type F6MapFilterState,
+} from '../utils/f6FullRouteMap'
 import { getHybridResultsHash, parseHybridMode } from '../utils/hybridResearch'
 
 const CorridorLeafletMap = lazy(
@@ -89,7 +102,7 @@ function formatTripCapSummaryList(
     .map((t) =>
       t.utilizationPercent !== null
         ? `${t.code}: ${t.usedTeu}/${t.capacityTeu} TEU`
-        : `${t.code}: tải ${t.usedTeu ?? '—'} TEU, sức chứa ${t.capacityTeu ?? '—'} TEU`,
+        : `${t.code}: tải ${formatTeu(t.usedTeu, 'chưa rõ')}, sức chứa ${formatTeu(t.capacityTeu, 'chưa có dữ liệu')}`,
     )
     .join(' · ')
 }
@@ -185,13 +198,23 @@ function PlanResultsPage() {
   })
   const [selectionState, setSelectionState] = useState<{
     scopeKey: string
-    shipmentId: string | null
+    shipmentIds: string[]
     nodeCode: string | null
+    segmentId: string | null
   }>({
     scopeKey: '',
-    shipmentId: null,
+    shipmentIds: [],
     nodeCode: null,
+    segmentId: null,
   })
+  const [mapFilterState, setMapFilterState] = useState<{
+    scopeKey: string
+    filter: F6MapFilterState
+  }>({
+    scopeKey: '',
+    filter: { kind: 'all' },
+  })
+  const [isMapExpanded, setIsMapExpanded] = useState(false)
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -370,6 +393,7 @@ function PlanResultsPage() {
       ? buildF6PlanBundle(activePlanDetail, currentLookups?.shipments ?? [], loadedDetail.origin)
       : null
   }, [activePlanDetail, currentLookups?.shipments, loadedDetail, researchResult])
+  const isPersistedResearchPlan = activePlanDetail?.inputSnapshot.snapshotVersion === 'research-planning.v1'
 
   const currentPlanScopeKey = f6Bundle
     ? `${f6Bundle.dataOrigin}:${f6Bundle.planId}:${mockVersion}`
@@ -390,10 +414,31 @@ function PlanResultsPage() {
     })
   }
 
-  const activeSelection =
-    selectionState.scopeKey === currentPlanScopeKey
-      ? selectionState
-      : { scopeKey: currentPlanScopeKey, shipmentId: null, nodeCode: null }
+  const activeSelection = useMemo(
+    () =>
+      selectionState.scopeKey === currentPlanScopeKey
+        ? selectionState
+        : { scopeKey: currentPlanScopeKey, shipmentIds: [], nodeCode: null, segmentId: null },
+    [selectionState, currentPlanScopeKey],
+  )
+
+  const activeMapFilter: F6MapFilterState = useMemo(
+    () =>
+      mapFilterState.scopeKey === currentPlanScopeKey
+        ? mapFilterState.filter
+        : { kind: 'all' },
+    [mapFilterState, currentPlanScopeKey],
+  )
+
+  const updateMapFilter = (next: F6MapFilterState) => {
+    setMapFilterState({ scopeKey: currentPlanScopeKey, filter: next })
+    setSelectionState({
+      scopeKey: currentPlanScopeKey,
+      shipmentIds: [],
+      nodeCode: null,
+      segmentId: null,
+    })
+  }
 
   const kpis = f6Bundle ? computeF6PlanKpis(f6Bundle) : null
   const tripSummaries = f6Bundle ? buildF6TripCapacitySummaries(f6Bundle) : []
@@ -421,16 +466,45 @@ function PlanResultsPage() {
     [f6Bundle, currentLookups?.locations],
   )
 
+  const fullRouteNetwork = useMemo(
+    () => (f6Bundle ? buildF6FullRouteNetwork(f6Bundle, mapModel) : null),
+    [f6Bundle, mapModel],
+  )
+
+  const selectedSegment: F6AggregatedRouteSegment | null =
+    fullRouteNetwork && activeSelection.segmentId
+      ? (fullRouteNetwork.segments.find((s) => s.id === activeSelection.segmentId) ?? null)
+      : null
+
+  const visibleSegmentsInPanel = useMemo(() => {
+    if (!fullRouteNetwork) return []
+    if (activeSelection.shipmentIds.length > 0) {
+      return fullRouteNetwork.segments.filter((s) =>
+        s.shipmentIds.some((id) => activeSelection.shipmentIds.includes(id)),
+      )
+    }
+    if (activeMapFilter.kind === 'none') return []
+    return fullRouteNetwork.segments.filter((s) =>
+      isSegmentHighlighted(s, activeMapFilter, null, null),
+    )
+  }, [fullRouteNetwork, activeMapFilter, activeSelection.shipmentIds])
+
   const filteredAllocations = f6Bundle
     ? filterF6Allocations(f6Bundle.allocations, activeFilters)
     : []
 
+  const selectedAllocations: F6AllocationViewRecord[] = useMemo(
+    () =>
+      f6Bundle && activeSelection.shipmentIds.length > 0
+        ? f6Bundle.allocations.filter((a) =>
+            activeSelection.shipmentIds.includes(a.shipmentId),
+          )
+        : [],
+    [f6Bundle, activeSelection.shipmentIds],
+  )
+
   const selectedAllocation: F6AllocationViewRecord | null =
-    f6Bundle && activeSelection.shipmentId
-      ? (f6Bundle.allocations.find(
-          (a) => a.shipmentId === activeSelection.shipmentId,
-        ) ?? null)
-      : null
+    selectedAllocations.length === 1 ? selectedAllocations[0] : null
 
   const selectedAllocationEndpoints = selectedAllocation
     ? mapModel.endpointsByAllocationId.get(selectedAllocation.allocationId)
@@ -464,20 +538,64 @@ function PlanResultsPage() {
       ? `${dataMode === 'api' ? 'api' : 'mock'}:${effectiveServicePlanId}`
       : ''
 
-  const handleSelectShipment = (shipmentId: string) => {
+  const handleToggleShipmentSelection = (shipmentId: string) => {
+    const exists = activeSelection.shipmentIds.includes(shipmentId)
+    const nextIds = exists
+      ? activeSelection.shipmentIds.filter((id) => id !== shipmentId)
+      : [...activeSelection.shipmentIds, shipmentId]
     setSelectionState({
       scopeKey: currentPlanScopeKey,
-      shipmentId:
-        activeSelection.shipmentId === shipmentId ? null : shipmentId,
+      shipmentIds: nextIds,
       nodeCode: null,
+      segmentId: null,
     })
+    if (nextIds.length === 0) {
+      setMapFilterState({ scopeKey: currentPlanScopeKey, filter: { kind: 'none' } })
+    }
+  }
+
+  const handleToggleFilteredShipments = () => {
+    if (filteredAllocations.length === 0) return
+    const filteredIds = filteredAllocations.map((a) => a.shipmentId)
+    const allFilteredSelected = filteredIds.every((id) =>
+      activeSelection.shipmentIds.includes(id),
+    )
+    const nextIds = allFilteredSelected
+      ? activeSelection.shipmentIds.filter((id) => !filteredIds.includes(id))
+      : Array.from(new Set([...activeSelection.shipmentIds, ...filteredIds]))
+    setSelectionState({
+      scopeKey: currentPlanScopeKey,
+      shipmentIds: nextIds,
+      nodeCode: null,
+      segmentId: null,
+    })
+    if (nextIds.length === 0) {
+      setMapFilterState({ scopeKey: currentPlanScopeKey, filter: { kind: 'none' } })
+    }
+  }
+
+  const handleSelectShipment = (shipmentId: string) => {
+    const isSoleSelected =
+      activeSelection.shipmentIds.length === 1 &&
+      activeSelection.shipmentIds[0] === shipmentId
+    const nextIds = isSoleSelected ? [] : [shipmentId]
+    setSelectionState({
+      scopeKey: currentPlanScopeKey,
+      shipmentIds: nextIds,
+      nodeCode: null,
+      segmentId: null,
+    })
+    if (nextIds.length === 0) {
+      setMapFilterState({ scopeKey: currentPlanScopeKey, filter: { kind: 'none' } })
+    }
   }
 
   const handleSelectNode = (nodeCode: string | null) => {
     setSelectionState({
       scopeKey: currentPlanScopeKey,
-      shipmentId: null,
+      shipmentIds: [],
       nodeCode,
+      segmentId: null,
     })
     if (nodeCode && nodeCode.startsWith('KCN')) {
       updateFilters({ originCode: nodeCode })
@@ -486,24 +604,36 @@ function PlanResultsPage() {
     }
   }
 
+  const handleSelectSegment = (segmentId: string | null) => {
+    setSelectionState({
+      scopeKey: currentPlanScopeKey,
+      shipmentIds: [],
+      nodeCode: null,
+      segmentId: activeSelection.segmentId === segmentId ? null : segmentId,
+    })
+  }
+
   const handleSelectTrip = (tripId: string | 'all' | 'none') => {
     updateFilters({ tripId })
     if (tripId === 'all' || tripId === 'none') {
       setSelectionState({
         scopeKey: currentPlanScopeKey,
-        shipmentId: null,
+        shipmentIds: [],
         nodeCode: null,
+        segmentId: null,
       })
       return
     }
-    const firstTripShipment = f6Bundle?.allocations.find(
-      (a) => a.bargeTripId === tripId,
-    )
-    if (firstTripShipment) {
+    const tripShipmentIds =
+      f6Bundle?.allocations
+        .filter((a) => a.bargeTripId === tripId)
+        .map((a) => a.shipmentId) ?? []
+    if (tripShipmentIds.length > 0) {
       setSelectionState({
         scopeKey: currentPlanScopeKey,
-        shipmentId: firstTripShipment.shipmentId,
+        shipmentIds: tripShipmentIds,
         nodeCode: null,
+        segmentId: null,
       })
     }
   }
@@ -511,8 +641,8 @@ function PlanResultsPage() {
   return (
     <div className="page-stack">
       <PageHeader
-        title="Kết quả vận chuyển"
-        subtitle="Theo dõi kết quả phân bổ lô hàng, bản đồ hành lang và lịch trình chuyến sà lan."
+        title="Kết quả vận tải"
+        subtitle="Kết quả vận chuyển theo lô hàng, bản đồ hành lang và lịch trình chuyến sà lan."
         actions={
           <div className="action-row">
             <select
@@ -785,10 +915,10 @@ function PlanResultsPage() {
                   dot
                 >
                   {f6Bundle.dataOrigin === 'real_read_api'
-                    ? 'Nguồn dữ liệu: Kế hoạch đã lưu'
+                    ? 'Kế hoạch đã lưu'
                     : f6Bundle.dataOrigin === 'research_base_control'
-                      ? 'Nguồn dữ liệu: Nghiên cứu TV1 (BASE CONTROL)'
-                      : 'Nguồn dữ liệu: Mô phỏng · synthetic'}
+                      ? 'Nghiên cứu TV1 (BASE CONTROL)'
+                      : 'Mô phỏng · synthetic'}
                 </StatusBadge>
                 <span className="f6-summary-meta">
                   {f6Bundle.domainDataStatus === 'synthetic'
@@ -805,25 +935,25 @@ function PlanResultsPage() {
                   {f6Bundle.solverStatus
                     ? SOLVER_STATUS_META[f6Bundle.solverStatus].label
                     : 'Chưa có solver'}
+                  {' · '}
+                  {OBJECTIVE_MODE_META[f6Bundle.objectiveMode].shortLabel}
                 </span>
               </div>
-
-              <EntityIdPill id={f6Bundle.planId} label="Plan ID" />
             </div>
 
             <div className="f6-kpi-grid">
               <KpiCard
-                label="Lô hàng & phương thức"
+                label="Tổng lô hàng"
                 value={kpis.shipmentCount}
                 unit="lô"
-                accent="navy"
-                hint={`${kpis.roadCount} xe tải · ${kpis.bargeCount} đa phương thức${kpis.bargeSharePercent !== null ? ` (${kpis.bargeSharePercent}%)` : ''}`}
+                accent="blue"
+                hint={`${kpis.roadCount} đường bộ · ${kpis.bargeCount} đa phương thức${kpis.bargeSharePercent !== null ? ` (${formatPercentVi(kpis.bargeSharePercent, 0)})` : ''}`}
               />
               <KpiCard
-                label="Container & TEU"
+                label="Container và TEU"
                 value={kpis.teuTotal ?? '—'}
                 unit="TEU"
-                accent="cyan"
+                accent="navy"
                 hint={
                   kpis.containers20ft !== null && kpis.containers40ft !== null
                     ? `${kpis.containerCount ?? '—'} cont (${kpis.containers20ft}×20ft · ${kpis.containers40ft}×40ft)`
@@ -831,20 +961,16 @@ function PlanResultsPage() {
                 }
               />
               <KpiCard
-                label="Chi phí vận tải"
-                value={
-                  kpis.totalCostVnd !== null
-                    ? formatVndString(kpis.totalCostVnd)
-                    : 'Chưa có dữ liệu'
-                }
-                accent="teal"
-                hint="Tổng chi phí dự kiến toàn kế hoạch"
+                label="Tổng chi phí vận tải"
+                value={formatVnd(kpis.totalCostVnd)}
+                accent="road"
+                hint="Tổng chi phí theo phạm vi kế hoạch"
               />
               <KpiCard
-                label="Phát thải & chuyến sà lan"
-                value={kpis.totalCo2eKg !== null ? kpis.totalCo2eKg : 'Chưa có dữ liệu'}
-                unit={kpis.totalCo2eKg !== null ? 'kgCO₂e' : undefined}
-                accent="green"
+                label="Tổng phát thải CO₂e"
+                value={formatDecimalVi(kpis.totalCo2eKg) ?? 'Chưa có dữ liệu'}
+                unit={formatDecimalVi(kpis.totalCo2eKg) !== null ? 'kgCO₂e' : undefined}
+                accent="barge"
                 hint={`Chuyến: ${formatTripCapSummaryList(tripSummaries)}`}
                 hintTitle={formatTripCapSummaryList(tripSummaries)}
               />
@@ -852,21 +978,15 @@ function PlanResultsPage() {
 
             <SectionCard
               title="Bản đồ hành lang vận tải"
-              description="Vị trí KCN Bắc Ninh, ICD Quế Võ và cảng TC-HICT theo tọa độ nguồn."
+              description="Toàn bộ hành trình xe tải (OSM) và sà lan từ các KCN Bắc Ninh → ICD Quế Võ → TC-HICT."
               headerRight={
-                selectedAllocation ? (
+                (selectedAllocations.length > 0 || selectedSegment || selectedNode || activeMapFilter.kind !== 'all') ? (
                   <button
                     type="button"
                     className="btn btn--secondary btn--sm"
-                    onClick={() =>
-                      setSelectionState({
-                        scopeKey: currentPlanScopeKey,
-                        shipmentId: null,
-                        nodeCode: null,
-                      })
-                    }
+                    onClick={() => updateMapFilter({ kind: 'all' })}
                   >
-                    Bỏ chọn lô {selectedAllocation.shipmentReferenceCode ?? ''}
+                    Hiển thị toàn bộ kế hoạch
                   </button>
                 ) : (
                   <StatusBadge tone="neutral">
@@ -875,7 +995,87 @@ function PlanResultsPage() {
                 )
               }
             >
-              <div className="f6-map-layout">
+              {fullRouteNetwork && (
+                <div className="f6-map-filters" role="region" aria-label="Bộ lọc tuyến bản đồ">
+                  <div className="f6-map-filter-pills">
+                    <button
+                      type="button"
+                      className={`btn btn--sm ${activeMapFilter.kind === 'all' && selectedAllocations.length === 0 && !selectedSegment ? 'btn--primary' : 'btn--secondary'}`}
+                      onClick={() => updateMapFilter({ kind: 'all' })}
+                    >
+                      Toàn bộ ({fullRouteNetwork.totalLots} lô)
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn btn--sm ${activeMapFilter.kind === 'truck' && selectedAllocations.length === 0 ? 'btn--primary' : 'btn--secondary'}`}
+                      onClick={() => updateMapFilter({ kind: 'truck' })}
+                    >
+                      Xe tải trực tiếp ({fullRouteNetwork.roadLots})
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn btn--sm ${activeMapFilter.kind === 'barge' && selectedAllocations.length === 0 ? 'btn--primary' : 'btn--secondary'}`}
+                      onClick={() => updateMapFilter({ kind: 'barge' })}
+                    >
+                      Kết hợp sà lan ({fullRouteNetwork.multimodalLots})
+                    </button>
+                    {tripSummaries.map((trip) => (
+                      <button
+                        key={trip.tripId}
+                        type="button"
+                        className={`btn btn--sm ${activeMapFilter.kind === 'trip' && activeMapFilter.tripId === trip.tripId && selectedAllocations.length === 0 ? 'btn--primary' : 'btn--secondary'}`}
+                        onClick={() => updateMapFilter({ kind: 'trip', tripId: trip.tripId })}
+                      >
+                        Chuyến {trip.code} ({trip.shipmentCount} lô · {trip.usedTeu ?? '—'} TEU)
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      className={`btn btn--sm ${activeMapFilter.kind === 'none' && selectedAllocations.length === 0 && !selectedSegment && !selectedNode ? 'btn--primary' : 'btn--secondary'}`}
+                      onClick={() => updateMapFilter({ kind: 'none' })}
+                    >
+                      Chỉ bản đồ nền
+                    </button>
+                    {selectedAllocations.length > 0 && (
+                      <button
+                        type="button"
+                        className="btn btn--secondary btn--sm"
+                        onClick={() => updateMapFilter({ kind: 'none' })}
+                      >
+                        Bỏ chọn ({selectedAllocations.length} lô)
+                      </button>
+                    )}
+                  </div>
+                  <label className="f6-map-lot-select">
+                    <span className="cell-secondary">Theo lô:</span>
+                    <select
+                      className="field-select f6-map-lot-select__control"
+                      value={selectedAllocations.length === 1 ? selectedAllocations[0].shipmentId : ''}
+                      onChange={(e) => {
+                        const val = e.target.value
+                        if (!val) {
+                          updateMapFilter({ kind: 'none' })
+                        } else {
+                          setSelectionState({ scopeKey: currentPlanScopeKey, shipmentIds: [val], nodeCode: null, segmentId: null })
+                        }
+                      }}
+                    >
+                      <option value="">
+                        {selectedAllocations.length > 1
+                          ? `— Đang chọn ${selectedAllocations.length} lô —`
+                          : '— Chọn nhanh một lô —'}
+                      </option>
+                      {f6Bundle.allocations.map((row) => (
+                        <option key={row.allocationId} value={row.shipmentId}>
+                          {row.shipmentReferenceCode ?? formatPlanShortId(row.shipmentId)} · {row.mode === 'barge' ? `Sà lan (${row.bargeTripSummary?.code ?? '—'})` : 'Xe tải'}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              )}
+
+              <div className={`f6-map-layout${isMapExpanded ? ' f6-map-layout--expanded' : ''}`}>
                 <div className="f6-map-primary">
                   <Suspense
                     fallback={
@@ -889,15 +1089,152 @@ function PlanResultsPage() {
                     <CorridorLeafletMap
                       mapModel={mapModel}
                       selectedAllocation={selectedAllocation}
+                      selectedAllocations={selectedAllocations}
                       selectedNodeCode={activeSelection.nodeCode}
                       onSelectNode={handleSelectNode}
                       onSelectShipment={handleSelectShipment}
+                      routeNetwork={fullRouteNetwork}
+                      filter={activeMapFilter}
+                      selectedSegmentId={activeSelection.segmentId}
+                      onSelectSegment={handleSelectSegment}
+                      isExpanded={isMapExpanded}
+                      onToggleExpand={() => setIsMapExpanded((v) => !v)}
                     />
                   </Suspense>
                 </div>
 
-                <aside className="f6-journey-panel" aria-label="Chi tiết hành trình">
-                  {selectedAllocation ? (
+                <aside className="f6-journey-panel" aria-label="Chi tiết hành trình và tuyến">
+                  {selectedSegment ? (
+                    <div className="page-stack">
+                      <div className="f6-journey-panel__head">
+                        <div>
+                          <div className="cell-secondary">
+                            {selectedSegment.mode === 'barge' ? 'Chặng sà lan / trung chuyển' : 'Tuyến đường bộ'}
+                            {selectedSegment.tripLabel ? ` · Chuyến ${selectedSegment.tripLabel}` : ''}
+                          </div>
+                          <strong>{selectedSegment.fromCode} → {selectedSegment.toCode}</strong>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn--secondary btn--sm"
+                          onClick={() => handleSelectSegment(null)}
+                        >
+                          Đóng
+                        </button>
+                      </div>
+                      <StatusBadge tone={selectedSegment.geometryKind === 'osm_verified' ? 'info' : 'neutral'}>
+                        {selectedSegment.geometryLabel}
+                      </StatusBadge>
+                      <dl className="f6-twin-spec-list">
+                        <div className="f6-twin-spec-row">
+                          <dt>Số lô / Container</dt>
+                          <dd className="f6-num">{selectedSegment.lotCount} lô · {selectedSegment.containerCount ?? '—'} cont</dd>
+                        </div>
+                        <div className="f6-twin-spec-row">
+                          <dt>Tổng TEU</dt>
+                          <dd className="f6-num">{selectedSegment.teuTotal ?? '—'} TEU</dd>
+                        </div>
+                        <div className="f6-twin-spec-row">
+                          <dt>Khoảng cách OSM</dt>
+                          <dd className="f6-num">{selectedSegment.distanceKm !== null ? `${selectedSegment.distanceKm} km` : 'Chưa có hình học'}</dd>
+                        </div>
+                        <div className="f6-twin-spec-row">
+                          <dt>Tổng CO₂e các lô</dt>
+                          <dd className="f6-num">{formatKgCo2eValue(selectedSegment.allocationsTotalCo2eKg)}</dd>
+                        </div>
+                        <div className="f6-twin-spec-row">
+                          <dt>Tổng chi phí các lô qua tuyến</dt>
+                          <dd className="f6-num">{formatVnd(selectedSegment.allocationsTotalCostVnd?.toString() ?? null)}</dd>
+                        </div>
+                      </dl>
+                      <div className="f6-twin-spec-note">Không chia giả chi phí xuống từng chặng.</div>
+                      <div>
+                        <div className="cell-secondary" style={{ marginBottom: 6 }}>Các lô sử dụng tuyến này (bấm để xem cả hành trình):</div>
+                        <div className="f6-node-shipments">
+                          {selectedSegment.allocations.map((row) => (
+                            <button
+                              key={row.allocationId}
+                              type="button"
+                              className="btn btn--secondary btn--sm"
+                              onClick={() => handleSelectShipment(row.shipmentId)}
+                            >
+                              {row.shipmentReferenceCode ?? formatPlanShortId(row.shipmentId)} ({row.teuTotal ?? '—'} TEU)
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ) : selectedAllocations.length > 1 ? (
+                    <div className="page-stack">
+                      <div className="f6-journey-panel__head">
+                        <div>
+                          <div className="cell-secondary">Đa lô hàng đang chọn</div>
+                          <strong>{selectedAllocations.length} lô hàng · {visibleSegmentsInPanel.length} chặng</strong>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn--secondary btn--sm"
+                          onClick={() => updateMapFilter({ kind: 'none' })}
+                        >
+                          Bỏ chọn
+                        </button>
+                      </div>
+                      <dl className="f6-twin-spec-list">
+                        <div className="f6-twin-spec-row">
+                          <dt>Cơ cấu phương thức</dt>
+                          <dd className="f6-num">
+                            {selectedAllocations.filter((a) => a.mode === 'truck').length} xe tải ·{' '}
+                            {selectedAllocations.filter((a) => a.mode === 'barge').length} đa phương thức
+                          </dd>
+                        </div>
+                        <div className="f6-twin-spec-row">
+                          <dt>Tổng TEU đang hiển thị</dt>
+                          <dd className="f6-num">
+                            {selectedAllocations.reduce((sum, a) => sum + (a.teuTotal ?? 0), 0)} TEU
+                          </dd>
+                        </div>
+                      </dl>
+                      <div>
+                        <div className="cell-secondary" style={{ marginBottom: 6 }}>
+                          Các lô đang bật (bấm để bỏ chọn từng lô):
+                        </div>
+                        <div className="f6-node-shipments">
+                          {selectedAllocations.map((row) => (
+                            <button
+                              key={row.allocationId}
+                              type="button"
+                              className="btn btn--secondary btn--sm"
+                              onClick={() => handleToggleShipmentSelection(row.shipmentId)}
+                              title="Bấm để bỏ chọn lô này khỏi bản đồ"
+                            >
+                              {row.shipmentReferenceCode ?? formatPlanShortId(row.shipmentId)} ({row.teuTotal ?? '—'} TEU) ×
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="f6-segment-list">
+                        {visibleSegmentsInPanel.map((seg) => (
+                          <button
+                            key={seg.id}
+                            type="button"
+                            className={`f6-segment-item f6-segment-item--${seg.mode}`}
+                            onClick={() => handleSelectSegment(seg.id)}
+                          >
+                            <div className="f6-segment-item__top">
+                              <strong>{seg.fromCode} → {seg.toCode}</strong>
+                              <span className={`f6-step-tag f6-step-tag--${seg.mode}`}>
+                                {seg.tripLabel ? `Sà lan ${seg.tripLabel}` : seg.mode === 'road' ? 'Xe tải' : 'Trung chuyển'}
+                              </span>
+                            </div>
+                            <div className="f6-segment-item__meta">
+                              <span>{seg.lotCount} lô toàn tuyến · {seg.teuTotal ?? '—'} TEU</span>
+                              <span>{seg.geometryKind === 'osm_verified' ? `${seg.distanceKm ?? ''} km OSM` : 'Minh họa nét đứt'}</span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : selectedAllocation ? (
                     <div className="page-stack">
                       <div className="f6-journey-panel__head">
                         <div>
@@ -929,127 +1266,134 @@ function PlanResultsPage() {
                         </div>
                       )}
 
-                      <div className="f6-journey-steps">
+                      <ol className="f6-timeline" aria-label="Tiến trình chặng vận chuyển">
                         {selectedAllocation.mode === 'truck' ? (
-                          <div className="f6-journey-step f6-journey-step--road">
-                            <span className="f6-step-tag f6-step-tag--road">
-                              Chặng xe tải trực tiếp
-                            </span>
-                            <strong className="f6-step-route">
-                              {selectedAllocationEndpoints?.originCode ?? '—'} →{' '}
-                              {selectedAllocationEndpoints?.truckDestCode ?? '—'}
-                            </strong>
-                            <span className="cell-secondary">
-                              {selectedAllocation.originNode?.name ?? 'Chưa có dữ liệu'} →{' '}
-                              {selectedAllocation.destinationNode?.name ?? 'Chưa có dữ liệu'}
-                            </span>
-                          </div>
-                        ) : (
-                          <>
-                            <div className="f6-journey-step f6-journey-step--road">
+                          <li className="f6-timeline__item f6-timeline__item--road">
+                            <span className="f6-timeline__dot" aria-hidden="true" />
+                            <div className="f6-timeline__body">
                               <span className="f6-step-tag f6-step-tag--road">
-                                Chặng 1 · Xe tải
+                                Đường bộ trực tiếp · KCN → Cổng cảng
                               </span>
                               <strong className="f6-step-route">
                                 {selectedAllocationEndpoints?.originCode ?? '—'} →{' '}
-                                {selectedAllocationEndpoints?.icdGateCode ?? '—'}
+                                {selectedAllocationEndpoints?.truckDestCode ?? '—'}
                               </strong>
-                            </div>
-                            <div className="f6-journey-step f6-journey-step--barge">
-                              <span
-                                className="f6-step-tag f6-step-tag--barge"
-                                title={
-                                  selectedAllocation.bargeTripId
-                                    ? `ID đầy đủ chuyến sà lan: ${selectedAllocation.bargeTripId}`
-                                    : undefined
-                                }
-                              >
-                                Chặng 2 · Sà lan (
-                                {selectedAllocation.bargeTripId
-                                  ? formatShortEntityId(
-                                      selectedAllocation.bargeTripId,
-                                    )
-                                  : 'Chưa có dữ liệu'}
-                                )
+                              <span className="cell-secondary">
+                                {selectedAllocation.originNode?.name ?? 'Chưa có dữ liệu'} →{' '}
+                                {selectedAllocation.destinationNode?.name ?? 'Chưa có dữ liệu'}
                               </span>
-                              <strong className="f6-step-route">
-                                {selectedAllocationEndpoints?.icdBerthCode ?? '—'}{' '}
-                                →{' '}
-                                {selectedAllocationEndpoints?.bargeDestCode ??
-                                  '—'}
-                              </strong>
-                              {selectedAllocation.bargeTripSummary?.departureAt && (
-                                <span className="cell-secondary">
-                                  ETD{' '}
-                                  {formatDateTimeVn(
-                                    selectedAllocation.bargeTripSummary.departureAt,
-                                  )}{' '}
-                                  → ETA{' '}
-                                  {formatDateTimeVn(
-                                    selectedAllocation.bargeTripSummary.arrivalAt,
-                                  )}
-                                </span>
-                              )}
                             </div>
+                          </li>
+                        ) : (
+                          <>
+                            <li className="f6-timeline__item f6-timeline__item--road">
+                              <span className="f6-timeline__dot" aria-hidden="true" />
+                              <div className="f6-timeline__body">
+                                <span className="f6-step-tag f6-step-tag--road">
+                                  Chặng 1 · KCN → Cổng ICD (Xe tải OSM)
+                                </span>
+                                <strong className="f6-step-route">
+                                  {selectedAllocationEndpoints?.originCode ?? '—'} →{' '}
+                                  {selectedAllocationEndpoints?.icdGateCode ?? '—'}
+                                </strong>
+                              </div>
+                            </li>
+                            <li className="f6-timeline__item f6-timeline__item--barge">
+                              <span className="f6-timeline__dot" aria-hidden="true" />
+                              <div className="f6-timeline__body">
+                                <span className="f6-step-tag f6-step-tag--barge">
+                                  Chặng 2 · Cổng ICD → Bến thủy ICD (Minh họa)
+                                </span>
+                                <strong className="f6-step-route">
+                                  {selectedAllocationEndpoints?.icdGateCode ?? '—'} →{' '}
+                                  {selectedAllocationEndpoints?.icdBerthCode ?? '—'}
+                                </strong>
+                              </div>
+                            </li>
+                            <li className="f6-timeline__item f6-timeline__item--barge">
+                              <span className="f6-timeline__dot" aria-hidden="true" />
+                              <div className="f6-timeline__body">
+                                <span
+                                  className="f6-step-tag f6-step-tag--barge"
+                                  title={
+                                    selectedAllocation.bargeTripId
+                                      ? `ID đầy đủ chuyến sà lan: ${selectedAllocation.bargeTripId}`
+                                      : undefined
+                                  }
+                                >
+                                  Chặng 3 · Sà lan ({selectedAllocation.bargeTripSummary?.code ?? (selectedAllocation.bargeTripId ? formatShortEntityId(selectedAllocation.bargeTripId) : '—')}) — Minh họa
+                                </span>
+                                <strong className="f6-step-route">
+                                  {selectedAllocationEndpoints?.icdBerthCode ?? '—'}{' '}
+                                  →{' '}
+                                  {selectedAllocationEndpoints?.bargeDestCode ??
+                                    '—'}
+                                </strong>
+                                {selectedAllocation.bargeTripSummary?.departureAt && (
+                                  <span className="cell-secondary">
+                                    ETD{' '}
+                                    {formatDateTimeVn(
+                                      selectedAllocation.bargeTripSummary.departureAt,
+                                    )}{' '}
+                                    → ETA{' '}
+                                    {formatDateTimeVn(
+                                      selectedAllocation.bargeTripSummary.arrivalAt,
+                                    )}
+                                  </span>
+                                )}
+                              </div>
+                            </li>
                           </>
                         )}
-                      </div>
+                      </ol>
 
-                      <div className="f6-journey-metrics">
-                        <div className="f6-journey-metric-grid">
-                          <div className="f6-journey-metric-box">
-                            <span>Container / TEU</span>
-                            <strong className="f6-num">
-                              {selectedAllocation.containers20ft ?? '—'}×20 ·{' '}
-                              {selectedAllocation.containers40ft ?? '—'}×40 ({selectedAllocation.teuTotal ?? '—'} TEU)
-                            </strong>
-                          </div>
-                          <div className="f6-journey-metric-box">
-                            <span>Rủi ro lỡ tàu</span>
-                            <strong className="f6-num">
-                              p = {selectedAllocation.missProbability ?? 'Chưa có'}
-                            </strong>
-                          </div>
+                      <dl className="f6-twin-spec-list">
+                        <div className="f6-twin-spec-row">
+                          <dt>Container / TEU</dt>
+                          <dd className="f6-num">
+                            {selectedAllocation.containers20ft ?? '—'}×20 ·{' '}
+                            {selectedAllocation.containers40ft ?? '—'}×40 ({selectedAllocation.teuTotal ?? '—'} TEU)
+                          </dd>
                         </div>
-                        <div className="f6-journey-metric-grid">
-                          <div className="f6-journey-metric-box">
-                            <span>Chi phí</span>
-                            <strong className="f6-num">
-                              {selectedAllocation.costVnd !== null
-                                ? formatVndString(selectedAllocation.costVnd)
-                                : 'Chưa có dữ liệu'}
-                            </strong>
-                          </div>
-                          <div className="f6-journey-metric-box">
-                            <span>Phát thải CO₂e</span>
-                            <strong className="f6-num">
-                              {selectedAllocation.co2eKg !== null
-                                ? `${selectedAllocation.co2eKg} kgCO₂e`
-                                : 'Chưa có dữ liệu'}
-                            </strong>
-                          </div>
+                        <div className="f6-twin-spec-row">
+                          <dt>Rủi ro lỡ tàu</dt>
+                          <dd className="f6-num">
+                            {formatProbabilityPercent(selectedAllocation.missProbability, 2, 'Chưa có')}
+                          </dd>
                         </div>
-                        <div className="f6-journey-metric-box">
-                          <span>Cửa sổ lô hàng</span>
-                          <strong className="cell-secondary">
+                        <div className="f6-twin-spec-row">
+                          <dt>Chi phí</dt>
+                          <dd className="f6-num">
+                            {formatVnd(selectedAllocation.costVnd)}
+                          </dd>
+                        </div>
+                        <div className="f6-twin-spec-row">
+                          <dt>Phát thải CO₂e</dt>
+                          <dd className="f6-num">
+                            {formatKgCo2eValue(selectedAllocation.co2eKg)}
+                          </dd>
+                        </div>
+                        <div className="f6-twin-spec-row">
+                          <dt>Cửa sổ lô hàng</dt>
+                          <dd className="cell-secondary">
                             {selectedAllocation.readyAt &&
                             selectedAllocation.cutoffAt
                               ? `${formatDateTimeVn(selectedAllocation.readyAt)} → ${formatDateTimeVn(selectedAllocation.cutoffAt)}`
                               : 'Chưa có dữ liệu'}
-                          </strong>
+                          </dd>
                         </div>
-                        <div className="f6-journey-metric-box">
-                          <span>Route ID</span>
-                          <strong
+                        <div className="f6-twin-spec-row">
+                          <dt>Route ID</dt>
+                          <dd
                             className="cell-secondary cell-mono"
                             title={selectedAllocation.routeId ?? undefined}
                           >
                             {selectedAllocation.routeId
                               ? formatShortEntityId(selectedAllocation.routeId)
                               : 'Chưa có dữ liệu'}
-                          </strong>
+                          </dd>
                         </div>
-                      </div>
+                      </dl>
                     </div>
                   ) : selectedNode ? (
                     <div className="page-stack">
@@ -1061,23 +1405,23 @@ function PlanResultsPage() {
                           </strong>
                         </div>
                       </div>
-                      <div className="f6-journey-metrics">
-                        <div>
-                          <span>WGS84</span>
-                          <strong className="cell-mono">
+                      <dl className="f6-twin-spec-list">
+                        <div className="f6-twin-spec-row">
+                          <dt>WGS84</dt>
+                          <dd className="cell-mono">
                             {selectedNode.latitude.toFixed(6)},{' '}
                             {selectedNode.longitude.toFixed(6)}
-                          </strong>
+                          </dd>
                         </div>
-                        <div>
-                          <span>Xác minh</span>
-                          <strong>{selectedNode.verificationStatus}</strong>
+                        <div className="f6-twin-spec-row">
+                          <dt>Xác minh</dt>
+                          <dd>{selectedNode.verificationStatus}</dd>
                         </div>
-                        <div>
-                          <span>Lô đi qua điểm này</span>
-                          <strong>{selectedNode.linkedShipmentIds.length} lô</strong>
+                        <div className="f6-twin-spec-row">
+                          <dt>Lô đi qua điểm này</dt>
+                          <dd>{selectedNode.linkedShipmentIds.length} lô</dd>
                         </div>
-                      </div>
+                      </dl>
                       {selectedNode.linkedShipmentIds.length > 0 && (
                         <div className="f6-node-shipments">
                           {selectedNode.linkedShipmentIds.slice(0, 6).map((sid) => {
@@ -1099,17 +1443,64 @@ function PlanResultsPage() {
                         </div>
                       )}
                     </div>
-                  ) : (
-                    <div className="f6-journey-empty">
-                      <span className="f6-journey-empty__icon" aria-hidden="true">
-                        <NavIcon pageId="results" size={22} />
-                      </span>
-                      <strong>Đối chiếu hành trình lô hàng</strong>
-                      <p>
-                        Chọn một dòng trong bảng phân bổ hoặc click marker trên
-                        bản đồ để tô sáng KCN, ICD Quế Võ, TC-HICT và chuyến sà
-                        lan tương ứng.
+                  ) : activeMapFilter.kind === 'none' ? (
+                    <div className="f6-basemap-hint page-stack">
+                      <div className="f6-journey-panel__head">
+                        <div>
+                          <div className="cell-secondary">Trạng thái bản đồ</div>
+                          <strong>Chỉ hiển thị bản đồ nền</strong>
+                        </div>
+                        <StatusBadge tone="neutral">0 tuyến</StatusBadge>
+                      </div>
+                      <p className="cell-secondary">
+                        Chưa có lô hàng nào được chọn và bản đồ không ở chế độ toàn bộ kế hoạch. Hãy chọn một hoặc nhiều lô ở bảng bên dưới hoặc bật lại toàn bộ kế hoạch.
                       </p>
+                      <button
+                        type="button"
+                        className="btn btn--primary btn--sm"
+                        onClick={() => updateMapFilter({ kind: 'all' })}
+                      >
+                        Hiển thị toàn bộ kế hoạch
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="f6-segment-list-panel">
+                      <div className="f6-journey-panel__head">
+                        <div>
+                          <div className="cell-secondary">Danh sách tuyến vận chuyển</div>
+                          <strong>
+                            {activeMapFilter.kind === 'trip'
+                              ? `Chuyến ${tripSummaries.find((t) => t.tripId === activeMapFilter.tripId)?.code ?? activeMapFilter.tripId}`
+                              : activeMapFilter.kind === 'truck'
+                                ? 'Xe tải trực tiếp'
+                                : activeMapFilter.kind === 'barge'
+                                  ? 'Vận tải kết hợp sà lan'
+                                  : 'Toàn bộ kế hoạch'}
+                          </strong>
+                        </div>
+                        <StatusBadge tone="neutral">{visibleSegmentsInPanel.length} tuyến</StatusBadge>
+                      </div>
+                      <div className="f6-segment-list">
+                        {visibleSegmentsInPanel.map((seg) => (
+                          <button
+                            key={seg.id}
+                            type="button"
+                            className={`f6-segment-item f6-segment-item--${seg.mode}`}
+                            onClick={() => handleSelectSegment(seg.id)}
+                          >
+                            <div className="f6-segment-item__top">
+                              <strong>{seg.fromCode} → {seg.toCode}</strong>
+                              <span className={`f6-step-tag f6-step-tag--${seg.mode}`}>
+                                {seg.tripLabel ? `Sà lan ${seg.tripLabel}` : seg.mode === 'road' ? 'Xe tải' : 'Trung chuyển'}
+                              </span>
+                            </div>
+                            <div className="f6-segment-item__meta">
+                              <span>{seg.lotCount} lô · {seg.containerCount ?? '—'} cont · {seg.teuTotal ?? '—'} TEU</span>
+                              <span>{seg.geometryKind === 'osm_verified' ? `${seg.distanceKm ?? ''} km OSM` : 'Minh họa nét đứt'}</span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </aside>
@@ -1129,19 +1520,23 @@ function PlanResultsPage() {
               {f6Bundle.allocations.some((row) => row.mode === 'barge' && !row.bargeTripId) && (
                 <p role="status">Có lô đa phương thức chưa có Barge Trip ID để xếp lịch.</p>
               )}
-              <BargeGanttPanel
+              {isPersistedResearchPlan ? <p role="note">Kế hoạch nghiên cứu bán giả lập đã lưu. Lịch chuyến là giả định, chưa được duyệt vận hành; không hiển thị Gantt như lịch chạy thật.</p> : <BargeGanttPanel
                 ganttModel={ganttModel}
                 tripSummaries={tripSummaries}
                 selectedTripId={activeFilters.tripId}
-                selectedShipmentId={activeSelection.shipmentId}
+                selectedShipmentId={
+                  activeSelection.shipmentIds.length === 1
+                    ? activeSelection.shipmentIds[0]
+                    : null
+                }
                 onSelectTrip={handleSelectTrip}
                 onSelectShipment={handleSelectShipment}
-              />
+              />}
             </SectionCard>
 
             <SectionCard
               title="Phân bổ lô hàng"
-              description={`Hiển thị ${filteredAllocations.length}/${f6Bundle.allocations.length} phân bổ. Chọn một dòng để đồng bộ bản đồ & Gantt.`}
+              description={`Hiển thị ${filteredAllocations.length}/${f6Bundle.allocations.length} phân bổ. Chọn một hoặc nhiều lô để đồng bộ bản đồ.`}
               headerRight={
                 (activeFilters.search ||
                   activeFilters.originCode !== 'all' ||
@@ -1228,6 +1623,19 @@ function PlanResultsPage() {
                   <table className="data-table f6-alloc-table">
                     <thead>
                       <tr>
+                        <th scope="col" className="f6-alloc-check-col">
+                          <input
+                            type="checkbox"
+                            aria-label="Chọn hoặc bỏ chọn toàn bộ lô đang hiển thị"
+                            checked={
+                              filteredAllocations.length > 0 &&
+                              filteredAllocations.every((row) =>
+                                activeSelection.shipmentIds.includes(row.shipmentId),
+                              )
+                            }
+                            onChange={handleToggleFilteredShipments}
+                          />
+                        </th>
                         <th scope="col">Mã lô</th>
                         <th scope="col">Xuất phát</th>
                         <th scope="col">Trung chuyển</th>
@@ -1242,16 +1650,28 @@ function PlanResultsPage() {
                     </thead>
                     <tbody>
                       {filteredAllocations.map((row) => {
-                        const isSelected =
-                          activeSelection.shipmentId === row.shipmentId
+                        const isSelected = activeSelection.shipmentIds.includes(
+                          row.shipmentId,
+                        )
                         return (
                           <tr
                             key={row.allocationId}
                             className={
                               isSelected ? 'f6-row--selected' : 'f6-row--clickable'
                             }
-                            onClick={() => handleSelectShipment(row.shipmentId)}
+                            onClick={() => handleToggleShipmentSelection(row.shipmentId)}
                           >
+                            <td className="f6-alloc-check-col">
+                              <input
+                                type="checkbox"
+                                checked={isSelected}
+                                aria-label={`Chọn lô ${row.shipmentReferenceCode ?? formatPlanShortId(row.shipmentId)}`}
+                                onClick={(e) => e.stopPropagation()}
+                                onChange={() =>
+                                  handleToggleShipmentSelection(row.shipmentId)
+                                }
+                              />
+                            </td>
                             <td>
                               <div className="cell-primary">
                                 {row.shipmentReferenceCode ??
@@ -1280,15 +1700,17 @@ function PlanResultsPage() {
                                 : '—'}
                             </td>
                             <td>
-                              <StatusBadge
-                                tone={
-                                  row.mode === 'barge' ? 'info' : 'neutral'
+                              <span
+                                className={
+                                  row.mode === 'barge'
+                                    ? 'f6-mode-pill f6-mode-pill--barge'
+                                    : 'f6-mode-pill f6-mode-pill--road'
                                 }
                               >
                                 {row.mode === 'barge'
                                   ? 'Đa phương thức'
                                   : 'Xe tải trực tiếp'}
-                              </StatusBadge>
+                              </span>
                             </td>
                             <td className="f6-num">
                               {row.containers20ft ?? '—'} · {row.containers40ft ?? '—'} ({row.teuTotal ?? '—'} TEU)
@@ -1315,17 +1737,13 @@ function PlanResultsPage() {
                               )}
                             </td>
                             <td className="f6-num">
-                              {row.costVnd !== null
-                                ? formatVndString(row.costVnd)
-                                : 'Chưa có'}
+                              {formatVnd(row.costVnd, 'Chưa có')}
                             </td>
                             <td className="f6-num">
-                              {row.co2eKg !== null
-                                ? `${row.co2eKg} kgCO₂e`
-                                : 'Chưa có'}
+                              {formatKgCo2eValue(row.co2eKg, 'Chưa có')}
                             </td>
                             <td className="f6-num">
-                              {row.missProbability ?? '—'}
+                              {formatProbabilityPercent(row.missProbability, 2, '—')}
                             </td>
                           </tr>
                         )
@@ -1351,6 +1769,9 @@ function PlanResultsPage() {
                 </span>
               </summary>
               <div className="f6-details-accordion__body">
+                <div>
+                  <EntityIdPill id={f6Bundle.planId} label="Plan ID" />
+                </div>
                 <div>
                   <strong>Hình học tuyến:</strong> {mapModel.geometryNotice}
                 </div>

@@ -1,0 +1,24 @@
+{
+  "package_id": "f4-total-logistics-v1-2026-12-14",
+  "status": "RESEARCH_ASSUMED_NOT_VERIFIED",
+  "contract": "f4.1",
+  "inputs": {
+    "data/research/handling-price-v1-2026-11-22/fees.csv": "6f544b62fd62f9ed3889e32c385297bd1a5a5a6694c95fd8fdf901321cb2f326",
+    "data/research/handling-price-v1-2026-11-22/fuel_tiers.csv": "5a3325a8bf4736f058c1a5cc2825f23b0c589c3fa2f78145143a0310aa1f0caa",
+    "data/research/handling-price-v1-2026-11-22/source_registry.csv": "339e9675b051d393391cef4e75e473d31cf6855d2d074ea20c332c3137486ca7",
+    "data/research/barge-price-v1-2026-11-23/tariffs.csv": "42c5f181b2c9a18b3250d42b2d97bcf311029b08fc8ad2f1523f7bdaafe1a56a",
+    "data/research/barge-price-v1-2026-11-23/source_registry.csv": "4c6151977bb4dd75f2b91c4c97c80e4d8f2b8ba2e2c551347f59e571129368f7",
+    "data/research/road-price-v1-2026-11-23/reference_prices.csv": "d9bc9ff88da3339703a7c04acf7a05f278cf38a6b8528a1d844b1ea9ab5b310a",
+    "data/research/road-price-v1-2026-11-23/source_registry.csv": "994053121bf53c21f6d0062d9b7185828f8343a504298146fdca77c578cd38f3",
+    "data/research/hybrid-scenarios-v1-2026-12-11/parameters.csv": "d8826be37fa9f17235cb8735dd5cda402d08d02fb1575aee1ebc1915ad14f693",
+    "data/research/hybrid-scenarios-v1-2026-12-11/hybrid_config.json": "f6966e2892c0cd5d723c9ac5caec3a23bc238721970ee1bc690323412b7bb36b",
+    "data/research/cost-model-v1-2026-11-23/model_config.json": "20670c34cdb11c4e53adcb5da8e892fa0140694c633d5e89a8edc8952b844fe1",
+    "data/research/cost-model-v1-2026-11-23/source_registry.csv": "13e34c074e60a9e69c0abc00dd53c59ca7bb32d43f235721ac64a2099176d8f1"
+  },
+  "builder_sha256": "ce21ac4e0a0a7b19f4ec3b14b223f3b3a9b007924c3b012286775cc66b3404e7",
+  "outputs": {
+    "profile.json": "f6759f269a4cecbff44b15dce29455be86d9a3e98bc8fd559c3d07c985292cb1",
+    "source_registry.csv": "b4f09684302c343a97b1b230d9fcfc0455a51b1fba2a6840fd6216fcb2d50051",
+    "calculation_evidence.json": "d17147c3f99bec2b2d186e4e6b0550013373de9f2c08f9dd1d7c2b956824bcb2"
+  }
+}

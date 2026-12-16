@@ -1,0 +1,81 @@
+.f7-unified { min-width: 0; }
+.f7-source-label { background: rgba(37, 99, 166, 0.09); color: var(--accent-primary); border: 1px solid rgba(37, 99, 166, 0.16); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.f7-plan-info { display: grid; grid-template-columns: 1.1fr 1fr 1.4fr; gap: 22px; margin: 0 0 16px; }
+.f7-plan-info dt { color: var(--text-secondary); font-size: 12px; margin-bottom: 6px; }
+.f7-plan-info dd { margin: 0; font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+.f7-overview { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 22px 24px; box-shadow: var(--shadow-card); }
+.f7-overview > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.f7-overview span, .f7-overview small { font-size: 12px; color: var(--text-secondary); }
+.f7-overview strong { font-size: var(--type-kpi); font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.f7-overview .f7-validation-value { font-size: 22px; }
+.f7-reference-notice { background: var(--bg-surface); border: 1px solid rgba(185, 138, 67, 0.28); border-radius: var(--radius-lg); padding: 16px 20px; color: var(--accent-amber); box-shadow: 0 2px 10px rgba(15, 38, 66, 0.03); }
+.f7-reference-notice p { margin: 6px 0 0; font-size: 13px; color: var(--accent-amber); }
+.f7-charts-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.f7-charts-showcase__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.f7-charts-showcase__title {
+  margin: 0;
+  font-size: var(--type-section);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.f7-charts-showcase__sub {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.f7-unified .f7-chart-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card); border-radius: var(--radius-lg); }
+.f7-unified .f7-chart-svg { width: 100%; min-width: 0; }
+.f7-unified .f7-split-card .f7-stacked-list { gap: 18px; }
+.f7-unified .f7-split-card .f7-stacked-row { gap: 8px; }
+.f7-unified .f7-stacked-row__meta strong { color: var(--text-primary); font-weight: 600; }
+.f7-unified .f7-split-numbers { font-size: var(--type-body); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+.f7-stacked-track-wrap { position: relative; width: 100%; }
+.f7-stacked-track--neon3d { height: 14px; border: 1px solid var(--border-subtle); background: var(--bg-muted); }
+.f7-stacked-seg--neon3d {
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 36%);
+}
+.f7-stacked-seg--neon3d:is(:hover, :focus-visible, .f7-stacked-seg--hovered) { filter: brightness(0.9); }
+.f7-stacked-seg--neon3d:focus-visible { outline-offset: -2px; }
+.f7-split-tooltip { z-index: 16; min-width: 195px; }
+
+.f7-split-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--type-body);
+  color: var(--text-secondary);
+}
+.f7-split-legend > span { display: inline-flex; align-items: center; gap: 7px; }
+.f7-split-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+.f7-split-dot--barge { background: var(--barge-color); }
+.f7-split-dot--road { background: var(--road-color); }
+.f7-technical { overflow-wrap: anywhere; }
+.f7-technical pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; max-height: 480px; overflow: auto; }
+.f7-technical details { padding: 12px 0; }
+.f7-technical summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 1100px) { .f7-overview { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 640px) {
+  .f7-plan-info { grid-template-columns: 1fr; gap: 16px; }
+  .f7-overview { gap: 22px 14px; padding: 20px 16px; }
+  .f7-overview .f7-validation-value { font-size: 18px; }
+  .f7-unified .f7-charts-two-col { grid-template-columns: minmax(0,1fr); }
+  .f7-unified .f7-stacked-row__meta { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .f7-unified .f7-denom-tabs { flex-wrap: wrap; }
+}

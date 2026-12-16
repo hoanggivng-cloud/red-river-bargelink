@@ -123,6 +123,17 @@ enum EirActorVerification {
   @@map("eir_actor_verification")
 }
 
+model ResearchScenario {
+  id               String   @id @db.VarChar(64)
+  packageId        String   @db.VarChar(100)
+  manifestSha256   String   @db.Char(64)
+  sourceSnapshot   Json     @db.JsonB
+  uuidBindings     Json     @db.JsonB
+  importedAt       DateTime @default(now()) @db.Timestamptz(6)
+
+  @@map("research_scenario")
+}
+
 model DiemNut {
   id                String      @id @default(uuid()) @db.Uuid
   code              String      @unique(map: "diem_nut_ma_key") @map("ma") @db.VarChar(64)
@@ -381,12 +392,37 @@ model PhieuEir {
   uploadedAt        DateTime      @default(now()) @map("tai_len_luc") @db.Timestamptz(6)
   confirmedAt       DateTime?     @map("xac_nhan_luc") @db.Timestamptz(6)
   confirmedFields   Json?         @map("du_lieu_da_xac_nhan") @db.JsonB
+  uploaderUserId    String?       @map("uploader_user_id") @db.Uuid
+  idempotencyKeySha256 String?    @map("idempotency_key_sha256") @db.Char(64)
+  requestFingerprint String?      @map("request_fingerprint") @db.Char(64)
+  duplicateOfId     String?       @map("duplicate_of_id") @db.Uuid
+  uploader          AuthUser?     @relation("EirUploader", fields: [uploaderUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   shipment          LoHang?       @relation(fields: [shipmentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  duplicateOf       PhieuEir?     @relation("EirDuplicateOf", fields: [duplicateOfId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "phieu_eir_duplicate_of_fkey")
+  duplicates        PhieuEir[]    @relation("EirDuplicateOf")
+  original          EirOriginalDocument?
   records           BanGhiEir[]
   reviewAudits      EirReviewAudit[]
 
+  @@unique([uploaderUserId, idempotencyKeySha256], map: "phieu_eir_uploader_idempotency_key")
+  @@index([sha256, status], map: "phieu_eir_sha256_status_idx")
+  @@index([uploaderUserId], map: "phieu_eir_uploader_idx")
   @@index([shipmentId, status], map: "phieu_eir_lo_hang_status_idx")
   @@map("phieu_eir")
+}
+
+model EirOriginalDocument {
+  eirId          String   @id(map: "eir_original_document_pkey") @map("phieu_eir_id") @db.Uuid
+  content        Bytes    @map("noi_dung")
+  sha256         String   @db.Char(64)
+  mimeType       String   @map("mime_type") @db.VarChar(100)
+  sizeBytes      Int      @map("kich_thuoc_bytes")
+  storedAt       DateTime @default(now()) @map("luu_luc") @db.Timestamptz(6)
+  retainUntil    DateTime @map("het_han_luc") @db.Timestamptz(6)
+  eir            PhieuEir @relation(fields: [eirId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "eir_original_document_phieu_eir_fkey")
+
+  @@index([retainUntil], map: "eir_original_document_het_han_idx")
+  @@map("eir_original_document")
 }
 
 model EirReviewAudit {
@@ -399,11 +435,14 @@ model EirReviewAudit {
   resultingStatus     EirStatus            @map("resulting_status")
   reason              String?              @db.VarChar(500)
   safeContext         Json                 @map("safe_context") @db.JsonB
+  reviewerUserId      String?              @map("reviewer_user_id") @db.Uuid
+  reviewer            AuthUser?            @relation("EirReviewer", fields: [reviewerUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   actorId             String?              @map("actor_id") @db.VarChar(100)
   actorVerification   EirActorVerification @default(unverified) @map("actor_verification")
   actorSource         String               @default("local_demo") @map("actor_source") @db.VarChar(50)
   eir                 PhieuEir             @relation(fields: [eirId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
+  @@index([reviewerUserId], map: "eir_review_audit_reviewer_idx")
   @@unique([eirId, revision], map: "eir_review_audit_document_revision_key")
   @@index([eirId, occurredAt], map: "eir_review_audit_document_time_idx")
   @@map("eir_review_audit")
@@ -427,4 +466,117 @@ model BanGhiEir {
   @@unique([eirId, attemptNumber], map: "ban_ghi_eir_phieu_lan_thu_key")
   @@index([eirId, createdAt], map: "ban_ghi_eir_phieu_tao_luc_idx")
   @@map("ban_ghi_eir")
+}
+
+// F14 M2: additive auth-only storage. Legacy EIR identity is unchanged.
+enum AuthRole {
+  ADMIN
+  PLANNER
+  OCR_UPLOADER
+  EIR_REVIEWER
+  VIEWER
+  CATALOG_EDITOR
+  SHIPMENT_EDITOR
+}
+
+enum AuthEventType {
+  LOGIN_SUCCESS
+  LOGIN_FAILURE
+  RATE_LIMITED
+  LOGOUT
+  SESSION_REVOKED
+  ACCESS_DENIED
+  USER_PROVISIONED
+}
+
+enum AuthThrottleKind {
+  ACCOUNT
+  PEER
+}
+
+model AuthUser {
+  id                 String        @id @default(uuid()) @db.Uuid
+  usernameNormalized String        @unique @db.VarChar(64)
+  displayName        String        @db.VarChar(100)
+  passwordHash       String        @db.Text
+  roles              AuthRole[]
+  active             Boolean       @default(true)
+  authVersion        Int           @default(1)
+  createdAt          DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt          DateTime      @updatedAt @db.Timestamptz(6)
+  uploadedEirs       PhieuEir[]       @relation("EirUploader")
+  reviewedEirs       EirReviewAudit[] @relation("EirReviewer")
+  sessions           AuthSession[]
+  actorEvents        AuthEvent[]   @relation("AuthEventActor")
+  targetEvents       AuthEvent[]   @relation("AuthEventTarget")
+
+  @@map("auth_user")
+  businessWrites    BusinessWriteAudit[] @relation("BusinessWriteActor")
+}
+
+model AuthSession {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @db.Uuid
+  tokenHash         String    @unique @db.Char(64)
+  csrfNonce         String    @db.VarChar(43)
+  csrfHash          String    @db.Char(64)
+  csrfKeyId         String    @db.VarChar(32)
+  userAuthVersion   Int
+  createdAt         DateTime  @default(now()) @db.Timestamptz(6)
+  lastSeenAt        DateTime  @default(now()) @db.Timestamptz(6)
+  absoluteExpiresAt DateTime  @db.Timestamptz(6)
+  revokedAt         DateTime? @db.Timestamptz(6)
+  user              AuthUser  @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, revokedAt])
+  @@index([absoluteExpiresAt])
+  @@index([lastSeenAt])
+  @@index([revokedAt])
+  @@map("auth_session")
+}
+
+model AuthEvent {
+  id             String        @id @default(uuid()) @db.Uuid
+  type           AuthEventType
+  actorUserId    String?       @db.Uuid
+  targetUserId   String?       @db.Uuid
+  occurredAt     DateTime      @default(now()) @db.Timestamptz(6)
+  safeReasonCode String        @db.VarChar(64)
+  requestId      String        @db.Uuid
+  actor          AuthUser?     @relation("AuthEventActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+  target         AuthUser?     @relation("AuthEventTarget", fields: [targetUserId], references: [id], onDelete: Restrict)
+
+  @@index([occurredAt])
+  @@index([targetUserId, occurredAt])
+  @@map("auth_event")
+}
+
+model AuthLoginThrottle {
+  kind            AuthThrottleKind
+  keyHash         String           @db.Char(64)
+  windowStartedAt DateTime         @db.Timestamptz(6)
+  count           Int
+  blockedUntil    DateTime?        @db.Timestamptz(6)
+
+  @@id([kind, keyHash])
+  @@index([windowStartedAt])
+  @@index([blockedUntil])
+  @@map("auth_login_throttle")
+}
+
+model BusinessWriteAudit {
+  id                String   @id(map: "business_write_audit_pkey") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorUserId       String   @map("actor_user_id") @db.Uuid
+  action            String   @db.VarChar(64)
+  resourceType      String   @map("resource_type") @db.VarChar(32)
+  resourceId        String?  @map("resource_id") @db.Uuid
+  permission        String   @db.VarChar(64)
+  permissionVersion String   @map("permission_version") @db.VarChar(64)
+  occurredAt        DateTime @default(dbgenerated("clock_timestamp()")) @map("occurred_at") @db.Timestamptz(6)
+  context           Json     @default("{}") @db.JsonB
+  actor             AuthUser @relation("BusinessWriteActor", fields: [actorUserId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "business_write_audit_actor_fkey")
+
+  @@index([resourceType, resourceId, occurredAt], map: "business_write_audit_resource_idx")
+  @@index([actorUserId, occurredAt], map: "business_write_audit_actor_idx")
+  @@map("business_write_audit")
 }

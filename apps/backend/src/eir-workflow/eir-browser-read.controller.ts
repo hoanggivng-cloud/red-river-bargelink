@@ -96,6 +96,7 @@ export class EirBrowserReadController {
         eventType: event.eventType,
         occurredAt: event.occurredAt.toISOString(),
         revision: event.revision,
+        sourceAttemptNumber: event.sourceAttemptNumber,
         resultingStatus: event.resultingStatus,
         reason: event.reason,
         actorVerification: event.actorVerification,

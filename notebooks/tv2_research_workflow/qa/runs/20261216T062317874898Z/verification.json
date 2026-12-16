@@ -1,0 +1,731 @@
+{
+  "head": "18cb942e7c965f966d46104b041f2efbcae3e59e",
+  "branch": "docs/ba-current-main-alignment",
+  "python": "3.11.17 (main, Oct 14 2026, 01:04:22) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "E:\\DATTSM\\.cache\\tv2-notebooks-env\\Scripts\\python.exe",
+  "dependencies": {
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.2",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "ipykernel": "7.4.0",
+    "pydantic": "2.14.4",
+    "jsonschema": "4.26.0",
+    "pyproj": "3.7.2",
+    "networkx": "3.6.1",
+    "beautifulsoup4": "4.15.0"
+  },
+  "selection": null,
+  "expected_inventory": [
+    "01_Source_Collection.ipynb",
+    "02_Logistics_Locations.ipynb",
+    "03_Road_Routing.ipynb",
+    "04_Road_Access.ipynb",
+    "05_Road_Price_Eligibility.ipynb",
+    "06_Handling_Cost.ipynb",
+    "07_Barge_Transportation_Cost.ipynb",
+    "08_Schedule_Transit_Time.ipynb",
+    "09_Barge_Capacity.ipynb",
+    "10_Cost_Model_Sensitivity.ipynb",
+    "11_Provenance_Validation.ipynb",
+    "12_F5_Data_Contract.ipynb",
+    "13_Approved_Research_Dataset.ipynb",
+    "14_Source_and_Coordinate_Ledger.ipynb"
+  ],
+  "execution": [
+    {
+      "notebook": "01_Source_Collection.ipynb",
+      "source_sha256": "c0ebfbfa491683df23e3e79dfe64e49a67072c27eaf94fac7e8a283d97f6a1fe",
+      "started_at_utc": "2026-12-16T06:23:52.824112+00:00",
+      "checks": [
+        {
+          "check": "Metadata có tài liệu nguồn",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Evidence có expected digest đều khớp",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "URL và ngày truy cập không được tự điền",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Registry có quote",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [],
+      "status": "PASS",
+      "code_cells": 9,
+      "checks_executed": 4,
+      "notebook_sha256": "e9e513c2a7582d042bcfba5b4242ebd20db238843c9f8971b6b9bf3022e47d9e",
+      "finished_at_utc": "2026-12-16T06:24:17.207229+00:00"
+    },
+    {
+      "notebook": "02_Logistics_Locations.ipynb",
+      "source_sha256": "8be95690a23cb04b1ea9966662c4c37a8626aa6149b7ca40a99ba61f0390edeb",
+      "started_at_utc": "2026-12-16T06:24:17.229323+00:00",
+      "checks": [
+        {
+          "check": "normalize_locations.build khớp danh mục nền",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "load_selection tái tạo đúng các trường CSV",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Nguồn tọa độ có đúng hai trường cho mỗi điểm",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Endpoint comparison đủ và duy nhất theo nodes",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Tọa độ mới trong comparison khớp nodes",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Cờ đổi tọa độ khớp old/new, không suy snap",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "ID duy nhất",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Đủ 8 KCN và 4 điểm gate/berth",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Giữ PENDING và false",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "KCN005 chỉ II-C",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Nghiên cứu đã duyệt nhưng chưa operational verified",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "CRS đúng schema nghiên cứu",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Vai trò KCN là reference access, không tự gán cổng chính thức",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "node-coordinate-review-v1-2026-12-10: không nâng logistics_ready",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [],
+      "status": "PASS",
+      "code_cells": 9,
+      "checks_executed": 14,
+      "notebook_sha256": "b05b8eb8246e924e84d307061fc6fe3b812b9ba6d6ac6a9ba26a728b943ae34e",
+      "finished_at_utc": "2026-12-16T06:24:34.171924+00:00"
+    },
+    {
+      "notebook": "03_Road_Routing.ipynb",
+      "source_sha256": "7b357c71eafbde46249aaf2132172c34571d892671ea738a4baad50ba315af15",
+      "started_at_utc": "2026-12-16T06:24:34.192847+00:00",
+      "checks": [
+        {
+          "check": "16 OD độc lập",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Chuỗi cạnh có hướng liên tục",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Tổng cạnh khớp khoảng cách, sai số ≤ 1e-8 km",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Proof bao phủ đúng tập route ID",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Không bịa thời gian từ km",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "road-final-review-v1-2026-12-10: không nâng logistics_ready",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "node-coordinate-review-v1-2026-12-10: không nâng logistics_ready",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [],
+      "status": "PASS",
+      "code_cells": 9,
+      "checks_executed": 7,
+      "notebook_sha256": "56d88a993f78085d6248a2c38a43f4a1385024dcf2f0df03694ea195566ef537",
+      "finished_at_utc": "2026-12-16T06:24:43.192840+00:00"
+    },
+    {
+      "notebook": "04_Road_Access.ipynb",
+      "source_sha256": "1577de1d67b3b4e1bf9c492eea6a1a64916358b2e401e2b75ee2f89ae9dfca00",
+      "started_at_utc": "2026-12-16T06:24:43.223063+00:00",
+      "checks": [
+        {
+          "check": "Giới hạn xe thiếu context phải UNKNOWN hoặc BLOCKED",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "32 profile rows ứng với 16 OD",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Không nâng logistics_ready",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Operational vẫn NEEDS_VERIFICATION",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "road-final-review-v1-2026-12-10: không nâng logistics_ready",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [],
+      "status": "PASS",
+      "code_cells": 8,
+      "checks_executed": 5,
+      "notebook_sha256": "157fd196aaed887b99270b2656c997ffad4d1206a9a0e5d884401c2da17f7506",
+      "finished_at_utc": "2026-12-16T06:24:53.133539+00:00"
+    },
+    {
+      "notebook": "05_Road_Price_Eligibility.ipynb",
+      "source_sha256": "5c73b5f55ec6d8bed2fb3295cbc39015cfc78762b9b1a62d0d46c6080678be5d",
+      "started_at_utc": "2026-12-16T06:24:53.151888+00:00",
+      "checks": [
+        {
+          "check": "Producer tái tạo đúng 32 slot và mọi trường",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Giá nguồn vẫn trống",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Không tự đưa giá vào mô hình",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [],
+      "status": "PASS",
+      "code_cells": 8,
+      "checks_executed": 3,
+      "notebook_sha256": "423c984b182a850f172947c887575a08aa8d1657e77e1ccb6f183ee26c6048c9",
+      "finished_at_utc": "2026-12-16T06:24:59.902789+00:00"
+    },
+    {
+      "notebook": "06_Handling_Cost.ipynb",
+      "source_sha256": "ff6a66c32e812bacfd5ded4e6d20c47444e6078fe3d0c36269b973d92f5c7d7a",
+      "started_at_utc": "2026-12-16T06:24:59.923933+00:00",
+      "checks": [
+        {
+          "check": "Tái tạo mọi fee row và trường",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Fee ID duy nhất",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Không tự đưa phí vào hóa đơn",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [],
+      "status": "PASS",
+      "code_cells": 8,
+      "checks_executed": 3,
+      "notebook_sha256": "05f1ab1bbc107ce50b479917be1b58a4da7f2b30fffe41136515acc883240c57",
+      "finished_at_utc": "2026-12-16T06:25:07.235778+00:00"
+    },
+    {
+      "notebook": "07_Barge_Transportation_Cost.ipynb",
+      "source_sha256": "2e8b1bf0c55c5d407949c71a808a0c6f0b11879ca875cbb43f1f06b7a0c900e2",
+      "started_at_utc": "2026-12-16T06:25:07.258986+00:00",
+      "checks": [
+        {
+          "check": "Hiệu lực đúng mốc lịch sử",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Nguồn chưa được duyệt tự động",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Không tự tạo VND hoặc charter",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [],
+      "status": "PASS",
+      "code_cells": 8,
+      "checks_executed": 3,
+      "notebook_sha256": "40fb7a0bafcce414f0302f8ee338238bf157330d1a0fd551958f854ab5ec5e96",
+      "finished_at_utc": "2026-12-16T06:25:13.423388+00:00"
+    },
+    {
+      "notebook": "08_Schedule_Transit_Time.ipynb",
+      "source_sha256": "648558bea9381d5e959d3ff6a3090d69fbeb3dbd51fccba735801882b9f8ae18",
+      "started_at_utc": "2026-12-16T06:25:13.449256+00:00",
+      "status": "FAIL",
+      "error": "An error occurred while executing the following cell:\n------------------\nactual_road=rows('time','road_times.csv')\ntime_fields=[c for c in actual_road if c in ('duration_h','running_h','travel_time_h','min_h','mode_h','max_h','road_time_h')]\ncheck('Actual road time có cột thời gian và mọi giá trị còn thiếu', bool(time_fields) and actual_road[time_fields].eq('').all().all())\ncheck('Actual road time giữ MISSING theo từng dòng', actual_road.status.eq('MISSING').all())\nactual_schedule=rows('time','actual_schedule.csv')\ncheck('Actual departure/arrival không lấy từ fixture', actual_schedule[['departure_utc','arrival_utc']].eq('').all().all())\nledger_all=rows('time','time_components.csv')\ncomplete=saved.loc[saved.physical_elapsed_h.ne('')].copy()\ntotals=ledger_all.assign(duration_h=lambda d:d.duration_h.astype(float)).groupby('case_id').duration_h.sum()\ncheck('Ledger tổng đúng mọi hành trình hoàn tất', all(abs(totals[r['case_id']]-float(r['physical_elapsed_h']))<1e-8 for r in complete.to_dict('records')))\nincomplete=saved.loc[saved.physical_elapsed_h.eq('')]\ncheck('Hành trình dở dang có trạng thái lỗi và lý do', incomplete.result.eq('SYNTHETIC_TIME_FAIL').all() and incomplete.failure_reasons.ne('').all())\ndisplay(incomplete[['case_id','result','failure_reasons']])\ncounts = saved.groupby(['scenario', 'mode', 'result']).size().rename('cases').to_frame()\ndisplay(counts)\nexample = saved[(saved.origin_id == 'KCN001') & (saved.container_ft == '20')].copy()\ndisplay(example[['scenario', 'mode', 'result', 'physical_elapsed_h', 'planned_elapsed_h', 'deadline_slack_h', 'failure_reasons']])\ncheck('Không nâng actual thành kết quả fixture', saved.actual_time_result.eq('UNDETERMINED').all())\ncheck('Fixture đều synthetic', saved.status.eq('synthetic').all())\n------------------\n\n\n\u001b[31m---------------------------------------------------------------------------\u001b[39m\n\u001b[31mAssertionError\u001b[39m                            Traceback (most recent call last)\n\u001b[36mCell\u001b[39m\u001b[36m \u001b[39m\u001b[32mIn[5]\u001b[39m\u001b[32m, line 3\u001b[39m\n\u001b[32m      1\u001b[39m actual_road=rows(\u001b[33m'time'\u001b[39m,\u001b[33m'road_times.csv'\u001b[39m)\n\u001b[32m      2\u001b[39m time_fields=[c \u001b[38;5;28;01mfor\u001b[39;00m c \u001b[38;5;28;01min\u001b[39;00m actual_road \u001b[38;5;28;01mif\u001b[39;00m c \u001b[38;5;28;01min\u001b[39;00m (\u001b[33m'duration_h'\u001b[39m,\u001b[33m'running_h'\u001b[39m,\u001b[33m'travel_time_h'\u001b[39m,\u001b[33m'min_h'\u001b[39m,\u001b[33m'mode_h'\u001b[39m,\u001b[33m'max_h'\u001b[39m,\u001b[33m'road_time_h'\u001b[39m)]\n\u001b[32m----> \u001b[39m\u001b[32m3\u001b[39m check(\u001b[33m'Actual road time có cột thời gian và mọi giá trị còn thiếu'\u001b[39m, bool(time_fields) \u001b[38;5;28;01mand\u001b[39;00m actual_road[time_fields].eq(\u001b[33m''\u001b[39m).all().all())\n\u001b[32m      4\u001b[39m check(\u001b[33m'Actual road time giữ MISSING theo từng dòng'\u001b[39m, actual_road.status.eq(\u001b[33m'MISSING'\u001b[39m).all())\n\u001b[32m      5\u001b[39m actual_schedule=rows(\u001b[33m'time'\u001b[39m,\u001b[33m'actual_schedule.csv'\u001b[39m)\n\u001b[32m      6\u001b[39m check(\u001b[33m'Actual departure/arrival không lấy từ fixture'\u001b[39m, actual_schedule[[\u001b[33m'departure_utc'\u001b[39m,\u001b[33m'arrival_utc'\u001b[39m]].eq(\u001b[33m''\u001b[39m).all().all())\n\n\u001b[36mFile \u001b[39m\u001b[32mE:\\DATTSM\\.cache\\worktrees\\ba-current-main-alignment\\notebooks\\tv2_research_workflow\\workflow_support.py:269\u001b[39m, in \u001b[36mcheck\u001b[39m\u001b[34m(label, condition, scope)\u001b[39m\n\u001b[32m    267\u001b[39m CHECKS.append({\u001b[33m\"\u001b[39m\u001b[33mcheck\u001b[39m\u001b[33m\"\u001b[39m: label, \u001b[33m\"\u001b[39m\u001b[33mresult\u001b[39m\u001b[33m\"\u001b[39m: \u001b[33m\"\u001b[39m\u001b[33mPASS\u001b[39m\u001b[33m\"\u001b[39m \u001b[38;5;28;01mif\u001b[39;00m passed \u001b[38;5;28;01melse\u001b[39;00m \u001b[33m\"\u001b[39m\u001b[33mFAIL\u001b[39m\u001b[33m\"\u001b[39m, \u001b[33m\"\u001b[39m\u001b[33mscope\u001b[39m\u001b[33m\"\u001b[39m: scope})\n\u001b[32m    268\u001b[39m \u001b[38;5;28;01mif\u001b[39;00m \u001b[38;5;129;01mnot\u001b[39;00m passed:\n\u001b[32m--> \u001b[39m\u001b[32m269\u001b[39m     \u001b[38;5;28;01mraise\u001b[39;00m \u001b[38;5;167;01mAssertionError\u001b[39;00m(label)\n\n\u001b[31mAssertionError\u001b[39m: Actual road time có cột thời gian và mọi giá trị còn thiếu\n",
+      "finished_at_utc": "2026-12-16T06:25:22.277341+00:00"
+    },
+    {
+      "notebook": "09_Barge_Capacity.ipynb",
+      "source_sha256": "0b962bf6e659b51fd86d13ea5fa8c3374188007aaadb86d48988e1a898be546e",
+      "started_at_utc": "2026-12-16T06:25:22.303631+00:00",
+      "checks": [
+        {
+          "check": "LOW/available_teu khớp từng chuyến",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "LOW/available_container_gross_kg khớp từng chuyến",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "BASE/available_teu khớp từng chuyến",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "BASE/available_container_gross_kg khớp từng chuyến",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "HIGH/available_teu khớp từng chuyến",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "HIGH/available_container_gross_kg khớp từng chuyến",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "TEU từng dòng kiểm tra đúng",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Kết quả kiểm vẫn chưa operational",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Capacity check key duy nhất",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "check_trip tái lập toàn bộ fixture và mọi trường kết quả",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Không dùng nominal/DWT làm actual bookable",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [],
+      "status": "PASS",
+      "code_cells": 8,
+      "checks_executed": 11,
+      "notebook_sha256": "2c3467fbb6bc6bdd6ea3610168efa79f02e57bab8dab73a1ae7d3daac2a16f9f",
+      "finished_at_utc": "2026-12-16T06:25:29.651734+00:00"
+    },
+    {
+      "notebook": "10_Cost_Model_Sensitivity.ipynb",
+      "source_sha256": "b3524f0b128d7ef990f682434fc541a62f04f920cd8b36c6b25991ad5d77db05",
+      "started_at_utc": "2026-12-16T06:25:29.663921+00:00",
+      "checks": [
+        {
+          "check": "K khớp LOW/20",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "K khớp LOW/40",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "K khớp BASE/20",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "K khớp BASE/40",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "K khớp HIGH/20",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "K khớp HIGH/40",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Không biến thiếu giá thành tổng thực tế",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Mọi delta sensitivity khớp Decimal",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [],
+      "status": "PASS",
+      "code_cells": 9,
+      "checks_executed": 8,
+      "notebook_sha256": "69dd90e4a5a30a28eae884f4a04f105e11fc266f1f63bd193cb2356f815f4e94",
+      "finished_at_utc": "2026-12-16T06:25:33.167094+00:00"
+    },
+    {
+      "notebook": "11_Provenance_Validation.ipynb",
+      "source_sha256": "874f8facdcdb3e95c8293f5dcdf323f36a41dafa87aa2915afd8a24f8d6f4461",
+      "started_at_utc": "2026-12-16T06:25:33.179404+00:00",
+      "checks": [
+        {
+          "check": "Tất cả ZIP members khớp historical SHA",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Inventory không trùng tên",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Header lịch sử được đọc đúng digest",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Toàn manifest BASE giữ nguyên byte",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [
+        {
+          "finding": "Current Source Lock v2",
+          "status": "NOT_VERIFIED",
+          "detail": "Có pin thiếu/lệch; không sửa pin/nguồn hoặc tính notebook execution là source PASS."
+        },
+        {
+          "finding": "External graph",
+          "status": "NOT_RUN",
+          "detail": "Không tải hoặc đọc lại graph; không suy hash graph từ proof route."
+        }
+      ],
+      "status": "PASS",
+      "code_cells": 8,
+      "checks_executed": 4,
+      "notebook_sha256": "dd05d69311fecd171ecdbbd74e751f5f1a46187e3d3e1f37aec0f12c6f04e74a",
+      "finished_at_utc": "2026-12-16T06:25:38.744436+00:00"
+    },
+    {
+      "notebook": "12_F5_Data_Contract.ipynb",
+      "source_sha256": "78b193e1e0ed78922a515c33d20716d2c8fe97651c18da51f290f340228fcae9",
+      "started_at_utc": "2026-12-16T06:25:38.778772+00:00",
+      "checks": [
+        {
+          "check": "BASE qua schema JSON đóng băng",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Mapping field path duy nhất",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Mapping bao phủ đúng mọi field lá schema đóng băng",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Schema lá active main khớp contract mapping",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Active main F5Input nhận BASE f5-offline.1",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "data_contract dùng đúng active F5Input",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Guard sidecar thực thi",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Source field mapping bao phủ toàn bộ cột, không bỏ sót/thêm",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Source field mapping không lặp khóa",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [
+        {
+          "finding": "Historical private-worktree pins",
+          "status": "HISTORICAL_ONLY",
+          "detail": "Không yêu cầu private checkout tồn tại; không suy các pin này đã khớp main."
+        }
+      ],
+      "status": "PASS",
+      "code_cells": 8,
+      "checks_executed": 9,
+      "notebook_sha256": "bd7359299838fe0ab1c69ee864a295690b39be90a9c75f1a69a300a9d2a53b8c",
+      "finished_at_utc": "2026-12-16T06:25:45.444742+00:00"
+    },
+    {
+      "notebook": "13_Approved_Research_Dataset.ipynb",
+      "source_sha256": "726145bbcff84061864bb5626bceef7bfe12f6287d4b8485962360ae4eac45ec",
+      "started_at_utc": "2026-12-16T06:25:45.476113+00:00",
+      "checks": [
+        {
+          "check": "BASE: 16 lô, 25 cont, 38 TEU",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Giữ approval nghiên cứu",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Payload vẫn synthetic",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Active model schema nhận payload trước pure prepare",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "BASE source digest: IDENTITY",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "BASE source digest: ROUTING",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "BASE source digest: ROAD_ACCESS",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "BASE source digest: HANDLING_PRICE",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "BASE source digest: ROAD_PRICE",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "BASE source digest: BARGE_PRICE",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "BASE source digest: COST_MODEL",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "BASE source digest: SCHEDULE",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "BASE source digest: CAPACITY",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Producer PASS_RESEARCH_ONLY",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Payload tái tạo bằng payload đã duyệt",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Giữ logistics_ready=false",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Ledger BASE tái tạo byte-identical",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "prepare tái tạo đúng toàn bộ kết quả",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [
+        {
+          "finding": "Legacy rd.verify_contract",
+          "status": "BLOCKED",
+          "detail": "[Errno 2] No such file or directory: 'E:\\\\DATTSM\\\\.cache\\\\worktrees\\\\ba-current-main-alignment\\\\.cache\\\\worktrees\\\\f5-offline\\\\services\\\\optimizer\\\\src\\\\bargelink_optimizer\\\\f5_models.py'"
+        },
+        {
+          "finding": "Legacy root source loader",
+          "status": "BLOCKED",
+          "detail": "[Errno 2] No such file or directory: 'E:\\\\DATTSM\\\\.cache\\\\worktrees\\\\ba-current-main-alignment\\\\.cache\\\\worktrees\\\\f5-offline\\\\services\\\\optimizer\\\\src\\\\bargelink_optimizer\\\\f5_models.py'"
+        }
+      ],
+      "status": "PASS",
+      "code_cells": 9,
+      "checks_executed": 18,
+      "notebook_sha256": "e265e5a079e9a3a99882c7d45bcea341feb8c9fa5a0cb8dd5f9b7d2d75310a5a",
+      "finished_at_utc": "2026-12-16T06:25:52.565830+00:00"
+    },
+    {
+      "notebook": "14_Source_and_Coordinate_Ledger.ipynb",
+      "source_sha256": "96a972e9387ff5bc1731f19c6c71eaa5d081a802c5ada5bef26610ea8b9369cc",
+      "started_at_utc": "2026-12-16T06:25:52.595684+00:00",
+      "checks": [
+        {
+          "check": "Dòng web có URL/accessed_at/quote",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Historical coordinate ledger đủ node và bbox",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "Historical coordinates chưa logistics ready",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        },
+        {
+          "check": "node-coordinate-review-v1-2026-12-10: không nâng logistics_ready",
+          "result": "PASS",
+          "scope": "Kiểm tra nội bộ; không xác nhận vận hành"
+        }
+      ],
+      "findings": [
+        {
+          "finding": "Fresh URL/quote/visual recheck",
+          "status": "NOT_RUN",
+          "detail": "Không gọi mạng, không render lại PDF scan hoặc xác nhận kiểm bằng mắt trong lần chạy notebook này."
+        },
+        {
+          "finding": "Visual approval",
+          "status": "PENDING_HUMAN_REVIEW",
+          "detail": "Các nhận xét AI trong ledger cũ không phải xác nhận reviewer/nghiệm thu mới."
+        },
+        {
+          "finding": "Registry scope",
+          "status": "VERSIONED",
+          "detail": "Ledger 04/12 không bao phủ toàn bộ registry hiện tại/Hybrid/TLC. Chưa có báo giá đúng OD hoặc phê duyệt vận hành."
+        }
+      ],
+      "status": "PASS",
+      "code_cells": 10,
+      "checks_executed": 4,
+      "notebook_sha256": "675b3d2ed3387d3841535c9a681bce0b8ab3b0af8d468d5a234b4e531fd8449f",
+      "finished_at_utc": "2026-12-16T06:26:00.622397+00:00"
+    }
+  ],
+  "integrity": {
+    "protected_files": 2237,
+    "changed_or_missing": [],
+    "added_outside_scope": [],
+    "status": "PASS"
+  },
+  "scope": "Local snapshot arithmetic/read-only reconstruction; network, graph rebuild, solver, DB E2E and UAT NOT_RUN"
+}

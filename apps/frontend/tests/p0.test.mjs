@@ -44,21 +44,31 @@ function renderRoute(App, hash) {
 test('P0 direct routes resolve through the App shell and lazy pages', async () => {
   const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
   for (const [hash, expected] of [
-    ['#/overview', /Tổng quan điều phối vận tải/],
+    ['#/overview', /page-header__title">Tổng quan<\/h1>/],
     ['#/shipments', /Quản lý lô hàng/],
-    ['#/eir', /Số hóa và đối soát EIR/],
-    ['#/planning?tab=f4', /Đầu vào tính hòa vốn nhanh/],
-    ['#/planning?tab=f5', /Cấu hình bài toán tối ưu tuần/],
+    ['#/eir?tab=digitize', /Số hóa và đối soát EIR/],
+    ['#/eir', /Lịch sử EIR/],
+    ['#/planning?tab=f4', /1\. Chọn hàng cần vận chuyển/],
+    ['#/planning?tab=f5', /Thiết lập kế hoạch vận tải/],
     ['#/results', /Kết quả vận chuyển/],
     ['#/comparison', /So sánh phương án/],
-    ['#/what-if', /Phân tích độ nhạy/],
-    ['#/catalog', /Danh mục và dữ liệu nguồn/],
+    ['#/what-if', /So sánh kịch bản nghiên cứu/],
+    ['#/catalog', /page-header__title">Danh mục<\/h1>/],
     ['#/system-status', /Trạng thái hệ thống/],
   ]) {
     const markup = await renderRoute(App, hash)
     assert.match(markup, expected, hash)
     assert.doesNotMatch(markup, /class="feature-tag"|TV6-\d{2}/, hash)
   }
+})
+
+test('AUD-03: legacy F5 without server plan-create capability offers an input check, not a run', async () => {
+  const { DataModeProvider } = await vite.ssrLoadModule('/src/context/DataModeContext.tsx')
+  const { WeeklyPlanningPanel } = await vite.ssrLoadModule('/src/components/planning/WeeklyPlanningPanel.tsx')
+  const markup = renderToStaticMarkup(createElement(DataModeProvider, { initialMode: 'api' }, createElement(WeeklyPlanningPanel)))
+  assert.match(markup, /Kiểm tra dữ liệu đầu vào/)
+  assert.doesNotMatch(markup, /Kiểm tra &amp; chạy lập kế hoạch tuần/)
+  assert.doesNotMatch(markup, /Decimal\(|f5-input-mapper|Chờ TV1|Hỗ trợ v1/)
 })
 
 test('F1 Mock location CRUD, filtered pagination, empty, error and abort', async () => {
@@ -162,6 +172,25 @@ test('F2 Mock validates container counts and cutoff; CRUD and Excel dry-run pres
   } finally {
     resetMockStore()
   }
+})
+
+test('F2 filtered totals cover every page, while page totals stay separate', async () => {
+  const service = mock.mockDataService
+  const all = await service.listShipments({ page: 1, limit: 100 })
+  const first = await service.listShipments({ page: 1, limit: 2 })
+  const containers = all.data.reduce((n, s) => n + s.containers20ft + s.containers40ft, 0)
+  const teu = all.data.reduce((n, s) => n + s.containers20ft + 2 * s.containers40ft, 0)
+  assert.ok(all.meta.total > 2, 'mock needs more than one page')
+  assert.deepEqual(
+    [first.meta.filteredTotals.containerCount, first.meta.filteredTotals.teuTotal],
+    [containers, teu],
+  )
+  const pageContainers = first.data.reduce((n, s) => n + s.containers20ft + s.containers40ft, 0)
+  assert.ok(pageContainers < containers)
+  const source = readFileSync(new URL('../src/pages/ShipmentsPage.tsx', import.meta.url), 'utf8')
+  assert.match(source, /lô khớp bộ lọc/)
+  assert.match(source, /tổng mọi trang: \$\{meta\.filteredTotals\.containerCount\} container/)
+  assert.match(source, /trang \$\{meta\.page\}\/\$\{Math\.max\(1, meta\.totalPages\)\}: \$\{items\.length\} lô/)
 })
 
 test('F3 accepts a local PDF and reports empty, unsupported and unreadable files', async () => {

@@ -10,6 +10,8 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import type { AuthContext } from '../auth/auth.types';
+import { HttpException } from '@nestjs/common';
 import type { OcrExtractedFields } from '../integrations/ocr-extraction.client';
 import {
   OcrValidationError,
@@ -42,6 +44,7 @@ export interface EirPageCandidateInput {
   pageNumber: number;
   editedFields: OcrValidationFields;
   eventTimeConfirmed?: boolean;
+  multiContainerResolved?: boolean;
 }
 
 interface EirSnapshotCommandInput {
@@ -65,7 +68,7 @@ export interface EirLifecycleCommandResult {
   sourceAttemptNumber: number;
   revision: number;
   occurredAt: string;
-  actorVerification: 'unverified';
+  actorVerification: 'unverified' | 'verified';
 }
 
 function invalidInput(): BadRequestException {
@@ -126,7 +129,12 @@ function validateConfirmInput(
     if (
       Object.keys(page).some(
         (key) =>
-          !['pageNumber', 'editedFields', 'eventTimeConfirmed'].includes(key),
+          ![
+            'pageNumber',
+            'editedFields',
+            'eventTimeConfirmed',
+            'multiContainerResolved',
+          ].includes(key),
       ) ||
       !Number.isSafeInteger(page.pageNumber) ||
       Number(page.pageNumber) < 1 ||
@@ -134,7 +142,9 @@ function validateConfirmInput(
       page.editedFields === null ||
       Array.isArray(page.editedFields) ||
       ('eventTimeConfirmed' in page &&
-        typeof page.eventTimeConfirmed !== 'boolean')
+        typeof page.eventTimeConfirmed !== 'boolean') ||
+      ('multiContainerResolved' in page &&
+        typeof page.multiContainerResolved !== 'boolean')
     )
       throw invalidInput();
     try {
@@ -204,6 +214,7 @@ function hasMultiContainerAmbiguity(input: {
 }
 
 function mapPersistenceError(error: unknown): never {
+  if (error instanceof HttpException) throw error;
   if (error instanceof EirLifecyclePersistenceError) {
     if (error.code === 'EIR_CONFIRMATION_PAYLOAD_REQUIRED')
       throw new BadRequestException({
@@ -261,7 +272,10 @@ export class EirLifecycleService {
     private readonly config: ConfigService,
   ) {}
 
-  async confirm(value: unknown): Promise<EirLifecycleCommandResult> {
+  async confirm(
+    value: unknown,
+    context?: AuthContext,
+  ): Promise<EirLifecycleCommandResult> {
     validateConfirmInput(value);
     const input = value;
     await this.assertPending(input.documentId);
@@ -311,7 +325,10 @@ export class EirLifecycleService {
       if (
         hasMultiContainerAmbiguity({
           fields: result.candidateFields,
-          reviewReasons: result.originalRecord.review_reasons,
+          reviewReasons:
+            pageInput.multiContainerResolved === true
+              ? []
+              : result.originalRecord.review_reasons,
           validationReasons: result.validation.review_reasons,
           validationErrorCodes: result.validation.validation_errors.map(
             (validationError) => validationError.code,
@@ -376,11 +393,18 @@ export class EirLifecycleService {
       input.documentId,
       input.expectedAttemptNumber,
       'confirmed',
-      () => this.repository.confirmPendingDocument(writeInput),
+      () =>
+        context
+          ? this.repository.confirmVerifiedDocument(writeInput, context)
+          : this.repository.confirmPendingDocument(writeInput),
+      context ? 'verified' : 'unverified',
     );
   }
 
-  async reject(value: unknown): Promise<EirLifecycleCommandResult> {
+  async reject(
+    value: unknown,
+    context?: AuthContext,
+  ): Promise<EirLifecycleCommandResult> {
     validateRejectInput(value);
     const input = value;
     await this.assertPending(input.documentId);
@@ -402,7 +426,11 @@ export class EirLifecycleService {
       input.documentId,
       input.expectedAttemptNumber,
       'rejected',
-      () => this.repository.rejectPendingDocument(writeInput),
+      () =>
+        context
+          ? this.repository.rejectVerifiedDocument(writeInput, context)
+          : this.repository.rejectPendingDocument(writeInput),
+      context ? 'verified' : 'unverified',
     );
   }
 
@@ -445,8 +473,11 @@ export class EirLifecycleService {
         this.config.get<string>('NODE_ENV', ''),
       ) ||
       !(
-        this.config.get<boolean>('EIR_BROWSER_READ_ENABLED', false) ||
-        this.config.get<boolean>('EIR_REVIEW_MUTATIONS_ENABLED', false)
+        this.config.get<boolean>('EIR_BROWSER_READ_ENABLED', false) === true ||
+        this.config.get<boolean>('EIR_REVIEW_MUTATIONS_ENABLED', false) ===
+          true ||
+        this.config.get<boolean>('EIR_LOCAL_DEMO_ENABLED', false) === true ||
+        this.config.get<boolean>('EIR_SESSION_WORKFLOW_ENABLED', false) === true
       )
     )
       throw new NotFoundException({
@@ -457,7 +488,12 @@ export class EirLifecycleService {
 
   private assertLocalBoundary(): void {
     if (
-      !this.config.get<boolean>('EIR_REVIEW_MUTATIONS_ENABLED', false) ||
+      !(
+        this.config.get<boolean>('EIR_REVIEW_MUTATIONS_ENABLED', false) ===
+          true ||
+        this.config.get<boolean>('EIR_LOCAL_DEMO_ENABLED', false) === true ||
+        this.config.get<boolean>('EIR_SESSION_WORKFLOW_ENABLED', false) === true
+      ) ||
       !['development', 'test'].includes(this.config.get<string>('NODE_ENV', ''))
     )
       throw new NotFoundException({
@@ -514,9 +550,16 @@ export class EirLifecycleService {
     attemptNumber: number,
     status: 'confirmed' | 'rejected',
     write: () => Promise<EirLifecycleWriteResult>,
+    verification: 'verified' | 'unverified' = 'unverified',
   ): Promise<EirLifecycleCommandResult> {
     try {
-      return this.result(documentId, attemptNumber, status, await write());
+      return this.result(
+        documentId,
+        attemptNumber,
+        status,
+        await write(),
+        verification,
+      );
     } catch (error) {
       mapPersistenceError(error);
     }
@@ -527,6 +570,7 @@ export class EirLifecycleService {
     attemptNumber: number,
     status: 'confirmed' | 'rejected',
     write: EirLifecycleWriteResult,
+    verification: 'verified' | 'unverified',
   ): EirLifecycleCommandResult {
     return {
       documentId,
@@ -534,7 +578,7 @@ export class EirLifecycleService {
       sourceAttemptNumber: attemptNumber,
       revision: write.revision,
       occurredAt: write.occurredAt.toISOString(),
-      actorVerification: 'unverified',
+      actorVerification: verification,
     };
   }
 }

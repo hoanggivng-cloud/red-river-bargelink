@@ -34,9 +34,13 @@ function encodeCell(value: ReportCell, ref: string, header: boolean): string {
   if (value === null) return `<c r="${ref}"/>`
   const raw = typeof value === 'object' ? value.decimal : String(value)
   const isNumber = typeof value === 'number' || typeof value === 'object'
-  if (isNumber && /^\d+(?:\.\d+)?$/.test(raw)) {
-    const normalized = raw.replace(/^0+(?=\d)/, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')
-    const digits = normalized.replace('.', '').replace(/^0+/, '').length
+  // Signed decimals stay numeric too (e.g. a negative CO₂e delta), so Excel can compute on them.
+  if (isNumber && /^-?\d+(?:\.\d+)?$/.test(raw)) {
+    const negative = raw.startsWith('-')
+    const unsigned = (negative ? raw.slice(1) : raw)
+      .replace(/^0+(?=\d)/, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')
+    const normalized = negative && unsigned !== '0' ? `-${unsigned}` : unsigned
+    const digits = unsigned.replace('.', '').replace(/^0+/, '').length
     if (digits <= 15 && String(Number(normalized)) === normalized) return `<c r="${ref}" t="n"><v>${normalized}</v></c>`
   }
   // Explicit inline strings are never interpreted as formulas or external links.

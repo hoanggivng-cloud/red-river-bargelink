@@ -1,1 +1,0 @@
-"""Internal ocr service."""

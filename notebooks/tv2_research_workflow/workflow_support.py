@@ -37,6 +37,7 @@ BASE = RESEARCH / VERSIONS["dataset"] / "runs/base-control-approved-v1-2026-11-2
 CHECKS: list[dict] = []
 READS: list[dict] = []
 PACKAGE_AUDIT: list[dict] = []
+FINDINGS: list[dict] = []
 pd.set_option("display.max_colwidth", 100)
 pd.set_option("display.max_rows", 16)
 pd.set_option("display.max_columns", 10)
@@ -58,7 +59,107 @@ def file_sha(filename):
 
 
 def json_file(filename):
-    return json.loads(Path(filename).read_text(encoding="utf-8-sig"))
+    filename = Path(filename)
+    body = filename.read_bytes()
+    READS.append({"file": filename.relative_to(ROOT).as_posix(),
+                  "origin": "WORKSPACE_JSON_OBSERVED_NOT_PIN_VERIFIED", "sha256": sha(body)})
+    return json.loads(body.decode("utf-8-sig"))
+
+
+def finding(label, status, detail):
+    """A blocked historical path is a finding, never a passing assertion."""
+    item = {"finding": label, "status": status, "detail": detail}
+    FINDINGS.append(item)
+    display(pd.DataFrame([item]))
+    return item
+
+
+def active_f5_model():
+    """Import the model in this checkout, without a private worktree or solver."""
+    module = importlib.import_module("bargelink_optimizer.f5_models")
+    origin = Path(module.__file__).resolve()
+    if not origin.is_relative_to(ROOT / "services/optimizer/src"):
+        raise RuntimeError("F5 model came from another checkout: " + str(origin))
+    READS.append({"file": origin.relative_to(ROOT).as_posix(),
+                  "origin": "ACTIVE_F5_MODEL", "sha256": file_sha(origin)})
+    return module.F5Input
+
+
+def schema_leaves(schema):
+    """Resolve local refs/arrays to every leaf path, including optional branches."""
+    leaves = set()
+    def walk(node, prefix, seen):
+        if "$ref" in node:
+            ref = node["$ref"]
+            if not ref.startswith("#/$defs/") or ref in seen:
+                raise ValueError("Unsupported or recursive schema reference: " + ref)
+            walk(schema["$defs"][ref.rsplit("/", 1)[1]], prefix, seen | {ref})
+        elif "properties" in node:
+            for name, child in node["properties"].items():
+                walk(child, f"{prefix}.{name}" if prefix else name, seen)
+        elif "items" in node:
+            walk(node["items"], prefix + "[]", seen)
+        elif "anyOf" in node or "oneOf" in node:
+            for child in node.get("anyOf", node.get("oneOf", [])):
+                if child.get("type") != "null": walk(child, prefix, seen)
+        else:
+            leaves.add(prefix)
+    walk(schema, "", set())
+    return leaves
+
+
+def current_alignment(groups=()):
+    """Expose current package versions separately from historical snapshot reads."""
+    packages = {
+        "coordinates": ("node-coordinate-review-v1-2026-12-10", "coordinate_decisions.csv"),
+        "road": ("road-final-review-v1-2026-12-10", "route_review.csv"),
+        "legal": ("road-legal-review-v1-2026-12-10", "README.md"),
+        "time": ("time-parameters-v1-2026-12-08", "time_parameters.csv"),
+        "emissions": ("emission-factors-v1-2026-12-08", "emission_parameters.csv"),
+        "hybrid": ("hybrid-scenarios-v1-2026-12-11", "solver_results.csv"),
+        "tlc": ("tlc-alignment-experimental-v1-2026-12-14", "F4-F5-cost-matrix.csv"),
+    }
+    for group in groups:
+        bundle, name = packages[group]
+        filename = RESEARCH / bundle / name
+        if not filename.is_file(): raise FileNotFoundError(filename)
+        body = filename.read_bytes()
+        READS.append({"file": filename.relative_to(ROOT).as_posix(),
+                      "origin": "CURRENT_VERSION_OBSERVED_NOT_HISTORICAL_REPLACEMENT", "sha256": sha(body)})
+        print("Current package:", bundle, "| SHA256:", sha(body))
+        if filename.suffix == ".csv":
+            frame = pd.read_csv(io.BytesIO(body), dtype=str, keep_default_na=False)
+            if frame.empty: raise ValueError("Empty current input: " + str(filename))
+            if "logistics_ready" in frame:
+                check(bundle + ": không nâng logistics_ready", frame.logistics_ready.eq("false").all())
+            if group == "coordinates":
+                columns = [c for c in ("node_id", "decided_lat", "decided_lon", "coordinate_role", "source_status", "verification_status", "logistics_ready") if c in frame]
+                display(frame[columns])
+            else:
+                display(frame.head(8))
+            if group == "hybrid":
+                display(frame.groupby(["prepare_problem", "solve_status"], dropna=False).size().to_frame("historical result rows"))
+    print("Current research HTTP: Hybrid → NestJS → MILP/validator → PostgreSQL. "
+          "F4 độc lập F5; LEGACY mặc định, TLC opt-in; ALL_ROAD vi phạm R7 chỉ là tham chiếu cảnh báo. "
+          "Không tự tạo heuristic, không mở feature gates, không phải lượt E2E mới.")
+
+
+def current_lock_report():
+    lock = json_file(RESEARCH / "source-lock-v2-2026-12-10/source_lock_v2.json")
+    records = []
+    for name, expected in lock["repo_managed"].items():
+        filename = ROOT / name
+        observed = file_sha(filename) if filename.is_file() else None
+        records.append({"file": name, "expected_sha256": expected, "observed_sha256": observed,
+                        "status": "MISSING" if observed is None else "MATCH" if observed == expected else "HASH_MISMATCH"})
+    frame = pd.DataFrame(records)
+    display(frame.status.value_counts().to_frame("repo-managed pins"))
+    failed = frame.loc[frame.status.ne("MATCH")]
+    if not failed.empty:
+        display(failed)
+        finding("Current Source Lock v2", "NOT_VERIFIED", "Có pin thiếu/lệch; không sửa pin/nguồn hoặc tính notebook execution là source PASS.")
+    finding("External graph", "NOT_RUN", "Không tải hoặc đọc lại graph; không suy hash graph từ proof route.")
+    return frame
 
 
 def authenticated_package_bytes(filename, expected):
@@ -176,6 +277,9 @@ def validation():
     display(pd.DataFrame(CHECKS))
     print(f"Đã thực thi {len(CHECKS)} kiểm tra; PASS={sum(x['result'] == 'PASS' for x in CHECKS)}")
     print("TV2_CHECKS_JSON:" + json.dumps(CHECKS, ensure_ascii=True))
+    if FINDINGS:
+        display(pd.DataFrame(FINDINGS))
+    print("TV2_FINDINGS_JSON:" + json.dumps(FINDINGS, ensure_ascii=True))
 
 
 def profile(frame, label):
@@ -250,6 +354,6 @@ def bar(frame, x, y, title, unit):
     plt.close(fig)
 
 
-for directory in (ROOT / "data", ROOT / "data/road_routing"):
+for directory in (ROOT / "data", ROOT / "data/road_routing", ROOT / "services/optimizer/src"):
     if str(directory) not in sys.path:
         sys.path.insert(0, str(directory))

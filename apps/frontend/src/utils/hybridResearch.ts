@@ -9,6 +9,7 @@ import {
 } from '../data/hybridResearchPreview'
 import type { ReportCell, ReportTable } from './planReport'
 import { formatVndString } from './formatters'
+import { formatKgCo2eValue } from './numberFormat'
 
 /**
  * Pure helpers for the Hybrid research views (F5 explorer, F7 mode
@@ -94,6 +95,18 @@ export function getHybridResultsHash(scenarioId?: string | null, mode?: HybridMo
   return `#/results?${params.toString()}`
 }
 
+/**
+ * F12 research comparison (What-if) with scenario A — and optionally its mode —
+ * preselected, so the reader keeps the scenario they were looking at.
+ */
+export function getWhatIfResearchHash(scenarioId?: string | null, mode?: HybridMode | null): string {
+  const params = new URLSearchParams()
+  if (scenarioId) params.set('a', scenarioId)
+  if (scenarioId && mode) params.set('modeA', mode)
+  const query = params.toString()
+  return query ? `#/what-if?${query}` : '#/what-if'
+}
+
 export function parseHybridMode(value: string | null): HybridMode | null {
   return (HYBRID_MODES as readonly string[]).includes(value ?? '') ? (value as HybridMode) : null
 }
@@ -172,11 +185,10 @@ export function compareHybridModes(scenario: HybridScenarioPreview): HybridModeC
   }
 }
 
-const viInteger = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 })
 const viPercent = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 export function formatKgCo2e(value: string): string {
-  return `${viInteger.format(BigInt(value))} kgCO₂e`
+  return formatKgCo2eValue(value, value)
 }
 
 function signed(value: string, format: (absolute: string) => string): string {

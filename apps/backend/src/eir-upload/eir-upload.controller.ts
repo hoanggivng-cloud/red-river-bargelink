@@ -1,3 +1,4 @@
+import { BusinessMutation } from '../auth/business-policy';
 import {
   BadRequestException,
   Controller,
@@ -32,6 +33,7 @@ export class EirUploadController {
   constructor(private readonly uploads: EirUploadService) {}
 
   @Post('extract')
+  @BusinessMutation('eir:upload', { flag: 'EIR_UPLOAD_ENABLED' })
   @HttpCode(HttpStatus.OK)
   @UseInterceptors(
     FileInterceptor('file', {

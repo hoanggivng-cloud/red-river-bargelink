@@ -931,6 +931,7 @@
               "$ref": "#/components/schemas/TravelRecord"
             },
             "type": "array",
+            "maxItems": 10000,
             "title": "Records"
           },
           "rules": {

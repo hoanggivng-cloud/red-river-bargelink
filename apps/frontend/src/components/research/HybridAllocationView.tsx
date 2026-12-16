@@ -21,6 +21,7 @@ import {
   getHybridComparisonHash,
   getHybridPlanningHash,
   getHybridResultsHash,
+  getWhatIfResearchHash,
   HYBRID_CHECK_LABELS,
   HYBRID_MODE_META,
   HYBRID_OPTION_LABELS,
@@ -422,6 +423,11 @@ export function HybridAllocationView({
             {scenario.admission.status === 'ADMITTED' && (
               <button type="button" className="btn btn--secondary" onClick={() => navigateToHash(getHybridComparisonHash(scenario.scenarioId))}>
                 So sánh 3 mode (F7)
+              </button>
+            )}
+            {scenario.admission.status === 'ADMITTED' && (
+              <button type="button" className="btn btn--secondary" onClick={() => navigateToHash(getWhatIfResearchHash(scenario.scenarioId, mode))}>
+                Đối chiếu với kịch bản khác (F12)
               </button>
             )}
           </div>

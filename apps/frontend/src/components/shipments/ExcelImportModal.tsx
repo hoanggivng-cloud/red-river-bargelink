@@ -10,6 +10,7 @@ import type { ExcelImportSuccessResponse } from '../../types/shipments'
 import { AlertCircleIcon, CheckCircleIcon, InfoIcon } from '../icons/AppIcons'
 import { ModalDialog } from '../ui/ModalDialog'
 import { StatusBadge } from '../ui/StatusBadge'
+import { useCatalogWriteAccess } from '../../context/useCatalogWriteAccess'
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
@@ -63,6 +64,9 @@ export function ExcelImportModal({
   onImported,
 }: ExcelImportModalProps) {
   const { dataService, dataMode } = useDataMode()
+  // Shipment rows need shipment:import; Backend additionally requires
+  // catalog:write when the workbook carries Locations/Routes/Tariffs rows.
+  const writeAccess = useCatalogWriteAccess('shipmentImport')
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [fileError, setFileError] = useState<string | null>(null)
   const [dryRunResult, setDryRunResult] =
@@ -203,7 +207,8 @@ export function ExcelImportModal({
           <button
             type="button"
             className="btn btn--primary"
-            disabled={!dryRunResult || !confirmedRealImport || busy}
+            disabled={!dryRunResult || !confirmedRealImport || busy || !writeAccess.canWrite}
+            title={writeAccess.reason ?? undefined}
             onClick={runCommitImport}
           >
             {runningMode === 'commit'
@@ -214,6 +219,11 @@ export function ExcelImportModal({
       }
     >
       <div className="import-modal">
+        {dataMode === 'api' && !writeAccess.canWrite && writeAccess.reason && (
+          <div className="form-note" role="note">
+            <strong>Chỉ kiểm tra, không ghi:</strong> {writeAccess.reason} Bước 1 vẫn kiểm tra workbook với Backend mà không lưu dữ liệu.
+          </div>
+        )}
         {dataMode === 'mock' && (
           <div className="form-note">
             <strong>Chế độ mô phỏng:</strong> Các thao tác chỉ minh họa giao diện, không kiểm tra workbook với Backend và không ghi dữ liệu.

@@ -1,0 +1,21 @@
+TV2 Hybrid migration preflight - 2026-12-11
+
+VERDICT: HYBRID_MIGRATION_BLOCKED
+Migration branch base: 81b313345b3e05aa2cfae5db851a9d22537491f2
+Hybrid source: 9e7ac3266e90f488dd6c8d05eb65b965657fa584
+
+PASS: audit Python files parsed with ast.parse (no bytecode written).
+PASS: all three JSON audit artifacts parsed.
+PASS: dependency inventory records no deleted files and no hybrid input hash problems.
+PASS: admission artifact contains all 30 scenarios, 19 admitted and 11 admission rejections.
+PASS: saved Pipeline Guard artifact has status PASS with explicit original external root.
+PASS: tracked Git diff --check and new audit file whitespace checks (including JSON).
+PASS: bounded secret-pattern scan of new audit artifacts had no matches.
+
+No runtime files, research data, manifests, locks, evidence or expected results changed.
+No BASE files deleted. No commit or push by this task.
+main and existing Hybrid worktree clean; stash preserved.
+Migration status: modified PROJECT_MEMORY.md and new docs/data/hybrid-migration/ only.
+
+These checks validate report integrity, not migration completion.
+Runtime/contract/environment blockers and actual failed/skipped tests: REPORT.md.

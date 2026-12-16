@@ -1,4 +1,4 @@
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { getHashQueryParam, navigateToHash } from '../../config/navigation'
 import { getHybridResearchPreview, type HybridResearchPreview } from '../../data/hybridResearchPreview'
 import {
@@ -11,6 +11,7 @@ import {
   getHybridComparisonHash,
   getHybridPlanningHash,
   getHybridResultsHash,
+  getWhatIfResearchHash,
   resolveHybridScenario,
   type HybridFilters,
 } from '../../utils/hybridResearch'
@@ -26,6 +27,7 @@ import {
   HybridScenarioMeta,
 } from './HybridResearchParts'
 import { HybridResearchReportPanel } from './HybridResearchReportPanel'
+import { HybridAllocationChart, HybridDesignMatrix, HybridResearchFlowDiagram } from './HybridOverviewCharts'
 
 function subscribeToHash(onChange: () => void) {
   window.addEventListener('hashchange', onChange)
@@ -69,6 +71,16 @@ function FilterGroup<T extends string>({
   )
 }
 
+function scrollToDetail(target: HTMLElement | null) {
+  if (!target || typeof window === 'undefined') return
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  // Wait one frame so the newly selected scenario has rendered before measuring.
+  window.requestAnimationFrame(() => {
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    target.focus({ preventScroll: true })
+  })
+}
+
 function loadPreview(): { preview: HybridResearchPreview | null; error: string | null } {
   try {
     return { preview: getHybridResearchPreview(), error: null }
@@ -81,6 +93,16 @@ export function HybridScenarioExplorer() {
   const { preview, error } = useMemo(() => loadPreview(), [])
   const hash = useSyncExternalStore(subscribeToHash, readHash, readHash)
   const [filters, setFilters] = useState<HybridFilters>(DEFAULT_HYBRID_FILTERS)
+  const detailRef = useRef<HTMLDivElement | null>(null)
+  const pendingScroll = useRef<string | null>(null)
+  const selectedId = preview ? (resolveHybridScenario(preview, getHashQueryParam(hash, 'scenario'))?.scenarioId ?? null) : null
+
+  // After "Xem" (or a chart click), bring the scenario detail and report into view.
+  useEffect(() => {
+    if (!selectedId || pendingScroll.current !== selectedId) return
+    pendingScroll.current = null
+    scrollToDetail(detailRef.current)
+  }, [selectedId])
 
   if (!preview) {
     return (
@@ -95,6 +117,14 @@ export function HybridScenarioExplorer() {
   const visible = filterHybridScenarios(preview.scenarios, filters)
   const totalTeu = preview.scenarios.reduce((sum, row) => sum + row.teu, 0)
   const comparison = selected ? compareHybridModes(selected) : null
+  const openScenario = (scenarioId: string) => {
+    if (scenarioId === selected?.scenarioId) {
+      scrollToDetail(detailRef.current)
+      return
+    }
+    pendingScroll.current = scenarioId
+    navigateToHash(getHybridPlanningHash(scenarioId))
+  }
   const setFilter = <K extends keyof HybridFilters>(key: K, value: HybridFilters[K]) =>
     setFilters((current) => ({ ...current, [key]: value }))
 
@@ -112,6 +142,16 @@ export function HybridScenarioExplorer() {
           <KpiCard label="REJECTED" value={preview.counts.rejected} accent="amber" hint="Bị TV1 từ chối ở admission" />
           <KpiCard label="Tổng TEU" value={new Intl.NumberFormat('vi-VN').format(totalTeu)} unit="TEU" accent="teal" />
         </div>
+      </SectionCard>
+
+      <HybridDesignMatrix preview={preview} selectedId={selected?.scenarioId ?? null} onOpen={openScenario} />
+      <HybridAllocationChart preview={preview} onOpen={openScenario} />
+      <HybridResearchFlowDiagram preview={preview} />
+
+      <SectionCard
+        title="Danh sách 30 kịch bản"
+        description="Lọc theo mức nhu cầu, mùa và admission; bấm Xem để mở chi tiết và báo cáo."
+      >
         <div className="hybrid-filters">
           <FilterGroup
             label="Mức nhu cầu"
@@ -185,7 +225,7 @@ export function HybridScenarioExplorer() {
                       <button
                         type="button"
                         className="btn btn--secondary btn--sm"
-                        onClick={() => navigateToHash(getHybridPlanningHash(row.scenarioId))}
+                        onClick={() => openScenario(row.scenarioId)}
                       >
                         Xem
                       </button>
@@ -209,6 +249,7 @@ export function HybridScenarioExplorer() {
         <StateNotice kind="empty" title="Chưa chọn kịch bản" description="Chọn một kịch bản trong bảng để xem chi tiết." />
       )}
 
+      <div ref={detailRef} className="hybrid-detail-anchor page-stack" tabIndex={-1} aria-label="Chi tiết kịch bản đã chọn">
       {selected && (
         <SectionCard
           title={`Kịch bản ${selected.scenarioId}`}
@@ -229,6 +270,13 @@ export function HybridScenarioExplorer() {
                   onClick={() => navigateToHash(getHybridComparisonHash(selected.scenarioId))}
                 >
                   So sánh 3 mode (F7)
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--secondary"
+                  onClick={() => navigateToHash(getWhatIfResearchHash(selected.scenarioId))}
+                >
+                  Đối chiếu với kịch bản khác (F12)
                 </button>
               </div>
             </>
@@ -260,6 +308,7 @@ export function HybridScenarioExplorer() {
       )}
 
       {selected && <HybridResearchReportPanel preview={preview} scenario={selected} />}
+      </div>
     </div>
   )
 }

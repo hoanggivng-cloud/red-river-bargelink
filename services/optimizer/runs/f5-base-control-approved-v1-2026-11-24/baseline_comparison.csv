@@ -1,5 +1,0 @@
-baseline_name,feasible,status,cost_vnd,co2_kgco2e,violations,barge_teu,road_teu,notes
-F5_OPTIMAL_MILP,True,OPTIMAL,152556800,3000,NONE,15,23,Exact SCIP solution
-ALL_ROAD,False,NO_FEASIBLE_PLAN,N/A,3780,"R7",0,38,Infeasible: exceeds emission cap 3024 kgCO2e (+756 kg)
-ALL_MULTIMODAL,False,NO_FEASIBLE_PLAN,N/A,N/A,R3_TIMELINESS,38,0,Infeasible: SYN_KCN003_20 and others have early cutoff
-GREEDY,True,FEASIBLE,152556800,3000,NONE,15,23,Opens 1 trip (SYN_J1) with 15 TEU; exact same cost since F_j=0

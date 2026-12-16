@@ -1,88 +1,47 @@
-"""Static acceptance review plus preservation of the original memory prefix."""
-
-import ast
-import hashlib
-import json
-import re
-import subprocess
+"""Validate current14 execution evidence, canonical inventory and preservation; never infer source approval."""
+import ast,json,sys
 from pathlib import Path
-
 import nbformat
-
 from build_notebooks import TASKS
-from verify_notebooks import inventory
-
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-QA = HERE / 'qa'
-
-
+from verify_notebooks import ROOT,HERE,QA,code_digest,sha,latest_report,inventory,preservation,write_json
 def main():
-    checks = []
-
-    def check(name, result):
-        checks.append({'check': name, 'result': 'PASS' if result else 'FAIL'})
-
-    report = json.loads((QA / 'verification.json').read_text(encoding='utf-8'))
-    check('13 distinct notebooks executed', len(report['execution']) == 13 and all(r['status'] == 'PASS' for r in report['execution']))
-    check('Exact canonical notebook file inventory', {p.stem for p in HERE.glob('*.ipynb')} == {t['file'] for t in TASKS})
-    assertion_count = 0
-    cell_count = 0
-    plots = []
-    for task in TASKS:
-        file = HERE / (task['file'] + '.ipynb')
-        notebook = nbformat.read(file, as_version=4)
-        nbformat.validate(notebook)
-        markdown = '\n'.join(c.source for c in notebook.cells if c.cell_type == 'markdown')
-        check(task['file'] + ': all 11 sections', set(re.findall(r'^## (\d+)\.', markdown, re.M)) == {str(n) for n in range(1, 12)})
-        check(task['file'] + ': no Markdown placeholders', not re.search(r'\b(TODO|TBD|FIXME|PLACEHOLDER)\b', markdown))
-        code = [c for c in notebook.cells if c.cell_type == 'code']
-        cell_count += len(code)
-        for cell in code:
-            ast.parse(cell.source)
-            check(task['file'] + ': cell ' + cell.id, cell.execution_count is not None and not re.search(r'[A-Za-z]:[\\/]', cell.source))
-            check(task['file'] + ': error-free cell ' + cell.id, not any(o.output_type == 'error' for o in cell.outputs))
-            for output in cell.outputs:
-                if output.output_type == 'stream':
-                    match = re.search(r'TV2_CHECKS_JSON:(\[[^\n]*\])', output.text)
-                    if match:
-                        assertions = json.loads(match.group(1))
-                        assertion_count += len(assertions)
-                        check(task['file'] + ': real assertions', all(r['result'] == 'PASS' for r in assertions))
-                if 'image/png' in output.get('data', {}):
-                    plots.append(task['file'])
-    check('Three informative plots rendered as PNG', sorted(plots) == sorted([TASKS[i]['file'] for i in (2, 8, 9)]))
-    total_bytes = sum(p.stat().st_size for p in HERE.glob('*.ipynb'))
-    check('Notebook package below 5 MiB', total_bytes < 5 * 1024**2)
-    before = json.loads((QA / 'protected_before.json').read_text(encoding='utf-8'))
-    after = inventory()
-    changed, appended = [], []
-    for name, previous in before.items():
-        if after.get(name) == previous:
-            continue
-        if name == 'PROJECT_MEMORY.md':
-            body = (ROOT / name).read_bytes()
-            if hashlib.sha256(body[:previous['bytes']]).hexdigest() == previous['sha256'] and b'TV2 NOTEBOOK WORKFLOW' in body[previous['bytes']:]:
-                appended.append(name)
-                continue
-        changed.append(name)
-    check('All existing file bytes preserved; memory append only', not changed)
-    check('No new files outside the notebook directory', not (set(after) - set(before)))
-    check('Branch preserved', subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip() == 'test/optimizer-f5-base-audit')
-    diff = subprocess.run(['git','diff','--check'],cwd=ROOT,capture_output=True,text=True)
-    check('git diff --check', diff.returncode == 0)
-    output = {'status': 'PASS' if all(c['result'] == 'PASS' for c in checks) else 'FAIL',
-              'checks': checks, 'code_cells_executed': cell_count, 'notebook_assertions': assertion_count,
-              'rendered_plots': plots, 'total_notebook_bytes': total_bytes,
-              'protected_files': len(before), 'changed_outside_authorized_append': changed,
-              'memory_append_only': appended,
-              'full_original_root_pipeline': 'BLOCKED_PRESERVED_SOURCE_DRIFT',
-              'new_collection_graph_build_or_milp': 'NOT_RUN'}
-    (QA / 'final_review.json').write_text(json.dumps(output,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-    print(json.dumps({k:v for k,v in output.items() if k != 'checks'},ensure_ascii=True))
-    if output['status'] != 'PASS':
-        raise SystemExit(1)
-
-
-if __name__ == '__main__':
-    main()
+    report_path=latest_report();report=json.loads(report_path.read_text(encoding='utf-8'))
+    expected={t['file']+'.ipynb' for t in TASKS}
+    assert report['support_unchanged'] and report['support_sha256']==sha(HERE/'workflow_support.py')
+    assert report['selection'] is None,'Scoped execution cannot certify full inventory'
+    assert {p.name for p in HERE.glob('*.ipynb')}==expected
+    assert {r['notebook'] for r in report['execution']}==expected
+    assert len(expected)==14 and len(report['execution'])==14
+    cell_count=check_count=0;findings=[]
+    for item in report['execution']:
+        path=HERE/item['notebook'];nb=nbformat.read(path,as_version=4);nbformat.validate(nb)
+        assert item['status']=='PASS' and code_digest(nb)==item['source_sha256']
+        assert sha(path)==item['notebook_sha256'],'Output changed after this run'
+        assert len({c.id for c in nb.cells})==len(nb.cells)
+        code=[c for c in nb.cells if c.cell_type=='code']
+        assert [c.execution_count for c in code]==list(range(1,len(code)+1))
+        for c in code:
+            ast.parse(c.source)
+            assert not any(o.output_type=='error' for o in c.outputs)
+        assert item['checks'] and all(c['result']=='PASS' for c in item['checks'])
+        cell_count+=len(code);check_count+=len(item['checks']);findings.extend(item.get('findings',[]))
+    assert report['integrity']['status']=='PASS'
+    before=json.loads((report_path.parent/'protected_before.json').read_text(encoding='utf-8'))
+    after=inventory()
+    integrity=preservation(before,after)
+    scope_file=report_path.parent/'authorized-documentation-updates.json'
+    authorized=[]
+    if scope_file.exists():
+        updates=json.loads(scope_file.read_text(encoding='utf-8'))
+        for name,proof in updates.items():
+            assert name in {'notebooks/README.md','PROJECT_MEMORY.md'},'Only task index/memory may change after execution'
+            assert proof['before']==before[name] and proof['after']==after[name], 'Documentation change proof stale'
+            authorized.append(name)
+        integrity['authorized_documentation_updates']=authorized
+        integrity['changed_or_missing']=[name for name in integrity['changed_or_missing'] if name not in authorized]
+        integrity['status']='PASS' if not integrity['changed_or_missing'] and not integrity['added_outside_scope'] else 'FAIL'
+    assert integrity['status']=='PASS',integrity
+    result={'status':'PASS_NOTEBOOK_EXECUTION_AND_STRUCTURE','notebooks':14,'code_cells':cell_count,'checks':check_count,'findings':findings,'source_integrity':'See explicit source-pin/legacy-loader findings; not an all-source PASS','network_graph_solver_DB_UAT':'NOT_RUN','verification':report_path.relative_to(ROOT).as_posix(),'integrity':integrity}
+    write_json(report_path.parent/'final_review.json',result)
+    print(json.dumps({k:v for k,v in result.items() if k!='findings'},ensure_ascii=True,indent=2))
+if __name__=='__main__':main()

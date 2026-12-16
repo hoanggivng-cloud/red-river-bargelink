@@ -1,0 +1,566 @@
+{
+  "84": {
+    "head": "cf6e71b53162dd26fc8032948392692741f3d1d6",
+    "ancestor": true,
+    "files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "headBlob": "8be628ea39f892d9548f56567bd5856b831110ad",
+        "mainBlob": "8be628ea39f892d9548f56567bd5856b831110ad",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/package-lock.json",
+        "headBlob": "f78d2508f796b61f3b16531ca69a5b60813c966e",
+        "mainBlob": "f78d2508f796b61f3b16531ca69a5b60813c966e",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/package.json",
+        "headBlob": "03d5db1b74ad149e2670055722f920c40f94c635",
+        "mainBlob": "03d5db1b74ad149e2670055722f920c40f94c635",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/prisma/migrations/20261216000000_eir_session_idempotency_original/migration.sql",
+        "headBlob": "191d97cb56e24eab8bd05a716b063f5c76800740",
+        "mainBlob": "191d97cb56e24eab8bd05a716b063f5c76800740",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/prisma/schema.prisma",
+        "headBlob": "7059ef1e5c7c4e32d56196938fc85d04dcc72737",
+        "mainBlob": "7059ef1e5c7c4e32d56196938fc85d04dcc72737",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/scripts/ci/verify-eir-f3-integrity-upgrade.sh",
+        "headBlob": "e5746c1fd7a677b0dc624bee13f8a27f19af55e2",
+        "mainBlob": "e5746c1fd7a677b0dc624bee13f8a27f19af55e2",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/scripts/cleanup-eir-originals.ts",
+        "headBlob": "b516a264255d336777399ce32a64bd380aa4345c",
+        "mainBlob": "b516a264255d336777399ce32a64bd380aa4345c",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/auth/auth.integration.spec.ts",
+        "headBlob": "afa3baf8c7cbe8ca1f4333841d06a2cf9b0fe588",
+        "mainBlob": "afa3baf8c7cbe8ca1f4333841d06a2cf9b0fe588",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/auth/auth.service.ts",
+        "headBlob": "2208eb3e38a1fd0c1a284a7187d9d171bf59afd9",
+        "mainBlob": "2208eb3e38a1fd0c1a284a7187d9d171bf59afd9",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/eir-persistence/eir-local-file-store.ts",
+        "headBlob": "492e5bba201203901785dce36849b5c1321af07d",
+        "mainBlob": "492e5bba201203901785dce36849b5c1321af07d",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/eir-persistence/eir-persistence.integration.spec.ts",
+        "headBlob": "bf65b15d3cb3d2f1295d9ce67c73c752f3f8dff9",
+        "mainBlob": "bf65b15d3cb3d2f1295d9ce67c73c752f3f8dff9",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/eir-persistence/eir-persistence.repository.ts",
+        "headBlob": "59265dc2594902ab52323125f6c7ec46a33d783b",
+        "mainBlob": "59265dc2594902ab52323125f6c7ec46a33d783b",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/eir-persistence/eir-persistence.service.spec.ts",
+        "headBlob": "bbe3ddcd60c9d1032646c5d893b968d5cb4ba85f",
+        "mainBlob": "bbe3ddcd60c9d1032646c5d893b968d5cb4ba85f",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/eir-persistence/eir-persistence.service.ts",
+        "headBlob": "5dad19f7238e34b2f8b87f0c83ce76f0e6fb00cf",
+        "mainBlob": "5dad19f7238e34b2f8b87f0c83ce76f0e6fb00cf",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/eir-workflow/eir-session.controller.ts",
+        "headBlob": "9f547e575f98a295dfad45c29636bace065c13e3",
+        "mainBlob": "9f547e575f98a295dfad45c29636bace065c13e3",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/eir-workflow/eir-session.integration.spec.ts",
+        "headBlob": "dbb3b43b5554ae955acedd5739789493a235d190",
+        "mainBlob": "dbb3b43b5554ae955acedd5739789493a235d190",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/eir-workflow/eir-workflow.service.spec.ts",
+        "headBlob": "1670558772c01e959c5a90e98ceebd6c6f5e2a40",
+        "mainBlob": "1670558772c01e959c5a90e98ceebd6c6f5e2a40",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/eir-workflow/eir-workflow.service.ts",
+        "headBlob": "a3e7740762cfb0f99cc4187e792067c4533972ce",
+        "mainBlob": "a3e7740762cfb0f99cc4187e792067c4533972ce",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/research-optimizer/research-optimizer.service.spec.ts",
+        "headBlob": "e532b37901b5e4441c64995d52c3fded2d096757",
+        "mainBlob": "e532b37901b5e4441c64995d52c3fded2d096757",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/research-optimizer/research-optimizer.service.ts",
+        "headBlob": "ab9fe39ae0fdca1cd3a23ecd2670f877396e883b",
+        "mainBlob": "ab9fe39ae0fdca1cd3a23ecd2670f877396e883b",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/shipments/dto/shipment-response.dto.ts",
+        "headBlob": "c639d9145e0866743fdd6fdabdf97dacaf420fb8",
+        "mainBlob": "c639d9145e0866743fdd6fdabdf97dacaf420fb8",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/shipments/shipments.service.spec.ts",
+        "headBlob": "ba51fbb84c0209336c9917bf0d37d497758f69cd",
+        "mainBlob": "ba51fbb84c0209336c9917bf0d37d497758f69cd",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/backend/src/shipments/shipments.service.ts",
+        "headBlob": "e65947e801ffaff6fba88872cc9d63d2665a8dcf",
+        "mainBlob": "e65947e801ffaff6fba88872cc9d63d2665a8dcf",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/frontend/src/api/client.ts",
+        "headBlob": "7566ddfc2e9413226793ab3ce6295cf9446dfa3d",
+        "mainBlob": "7566ddfc2e9413226793ab3ce6295cf9446dfa3d",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/frontend/src/api/eirSession.ts",
+        "headBlob": "353b222c34bd07e706edb48bd46f1b57cb0cfce9",
+        "mainBlob": "353b222c34bd07e706edb48bd46f1b57cb0cfce9",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/frontend/src/components/eir/SessionEirOriginalPreview.tsx",
+        "headBlob": "f0d7d160661b7af1d89c4a4c97ff0067392f0bcc",
+        "mainBlob": "f0d7d160661b7af1d89c4a4c97ff0067392f0bcc",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/frontend/src/components/eir/SessionEirWorkspace.tsx",
+        "headBlob": "1c555edf0deab5761ce5e71d65d14203f84a75ac",
+        "mainBlob": "1c555edf0deab5761ce5e71d65d14203f84a75ac",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/frontend/src/components/eir/sessionEirWorkspace.css",
+        "headBlob": "25ca211df087ddaf1a0acb52f520ad6ff22bda35",
+        "mainBlob": "25ca211df087ddaf1a0acb52f520ad6ff22bda35",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/frontend/src/pages/ShipmentsPage.tsx",
+        "headBlob": "d7be00d38fefbbcadbdf627a29008d0544f771c3",
+        "mainBlob": "d7be00d38fefbbcadbdf627a29008d0544f771c3",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/frontend/src/services/mockDataService.ts",
+        "headBlob": "274c4433d2c54f3859d8e787909a723e582cb77c",
+        "mainBlob": "274c4433d2c54f3859d8e787909a723e582cb77c",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/frontend/tests/eir-session.test.mjs",
+        "headBlob": "5681cc4ae719aa4d38e455b7e4291cefd2c78f23",
+        "mainBlob": "5681cc4ae719aa4d38e455b7e4291cefd2c78f23",
+        "sameAsMain": true
+      },
+      {
+        "path": "apps/frontend/tests/p0.test.mjs",
+        "headBlob": "8707a09725278692add9a3fa91f48f4579944575",
+        "mainBlob": "8707a09725278692add9a3fa91f48f4579944575",
+        "sameAsMain": true
+      },
+      {
+        "path": "docs/api/f14-operator-session-auth-proposal-v1.md",
+        "headBlob": "46a822e66e40ec06ace0b116b20962845e54dced",
+        "mainBlob": "46a822e66e40ec06ace0b116b20962845e54dced",
+        "sameAsMain": true
+      },
+      {
+        "path": "docs/api/f3-eir-session-integrity-v1.md",
+        "headBlob": "07f7a6733ed6196b8cd9f76f4bf8966914afc287",
+        "mainBlob": "07f7a6733ed6196b8cd9f76f4bf8966914afc287",
+        "sameAsMain": true
+      },
+      {
+        "path": "docs/decisions/f14-mvp-implementer-decisions-v1.md",
+        "headBlob": "8541a4b2a8f6eae656d82c1f7b326662082353e1",
+        "mainBlob": "8541a4b2a8f6eae656d82c1f7b326662082353e1",
+        "sameAsMain": true
+      },
+      {
+        "path": "docs/security/dependency-advisories-2026-12-16.md",
+        "headBlob": "6e61600ecfeab9511994688345f44b522c06c6c5",
+        "mainBlob": "6e61600ecfeab9511994688345f44b522c06c6c5",
+        "sameAsMain": true
+      }
+    ]
+  },
+  "85": {
+    "head": "d9ad81b209b1ade05d9f44c6b3544aae49aed650",
+    "ancestor": false,
+    "files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "headBlob": "369c500fa6a9814a66e080762037dbc678be3df4",
+        "mainBlob": "8be628ea39f892d9548f56567bd5856b831110ad",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/prisma/migrations/20261216100000_business_write_roles/migration.sql",
+        "headBlob": "94744e7e840b7aa2db90c92c63a857c7ed258d22",
+        "mainBlob": null,
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/prisma/migrations/20261216100100_business_write_audit/migration.sql",
+        "headBlob": "f880a9b77f52f26c2b15c02fc5099a9ad5f00d4a",
+        "mainBlob": null,
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/prisma/schema.prisma",
+        "headBlob": "6ecba903000b52cadcd58fbc4e667621251bed84",
+        "mainBlob": "7059ef1e5c7c4e32d56196938fc85d04dcc72737",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/auth/auth.config.ts",
+        "headBlob": "793294cafc4e5060d17c681d2d1cc1e181a0abae",
+        "mainBlob": "255b62c7bd3313772af7e5ed38c803f3479819d2",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/auth/auth.module.ts",
+        "headBlob": "29246f6b508f64d55b8f02e0e56b6ba03ebfb42c",
+        "mainBlob": "99f430a926d2b888884ea7276fc8a37800b01cff",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/auth/auth.permissions.ts",
+        "headBlob": "0d3ed3ee73acb94dfe1f936bd4d0fad701b4742a",
+        "mainBlob": "1c76b7bd6198031c644bdd70b4eb0012f319bcc3",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/auth/auth.spec.ts",
+        "headBlob": "c7bb4c664e13caf090ce77719cd0e0303e301002",
+        "mainBlob": "3ca89f0372d362fd95e533c7e9063e6206f17b19",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/auth/business-write-audit.service.ts",
+        "headBlob": "6312bf8dd31532ea7fb585b2ce0b59ed065d08e8",
+        "mainBlob": null,
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/auth/business-writes.integration.spec.ts",
+        "headBlob": "b722dbd573d7c4bbc8fcaa8a6f7b8aab3a612b78",
+        "mainBlob": null,
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/capabilities/capabilities.controller.ts",
+        "headBlob": "6d4d5385f50b90177d00176512accb9ba28d3f18",
+        "mainBlob": "d11c5727605c7dedeac9d0c1121ac3b275cc0ebe",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/common/catalog-write.guard.spec.ts",
+        "headBlob": "f4b641a2a20eb7f3d0824e2d302870da3955151f",
+        "mainBlob": "041464768051625b6e2ca16a51422a1b1d060e1f",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/common/catalog-write.guard.ts",
+        "headBlob": "7a33e487a0e1c3e9457d2cea18f0c245eed15bc6",
+        "mainBlob": "bb7c8284fa78e3b3d20fa1e56c3376f1a794badb",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/common/research-protection.ts",
+        "headBlob": "954a820a9c14f0b663b9ba64451d95d34be9ccfc",
+        "mainBlob": null,
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/imports/excel-import.service.spec.ts",
+        "headBlob": "ee5341abd59424f2d60a746e5db6aaa9f4304829",
+        "mainBlob": "2ae14e90ff62649a18f66a2bd378ae916090f872",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/imports/excel-import.service.ts",
+        "headBlob": "17d5e3607dbbe23b412bf65f44cad5ad6897bc4c",
+        "mainBlob": "c1d809d304c5564500849e57513f769544bbc3a2",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/imports/imports.controller.ts",
+        "headBlob": "59243545a2278346b14a3f7013abe4810410ad60",
+        "mainBlob": "46e045b2a9a5f7fa8847ce7f294cc3d393a368d6",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/locations/locations.controller.spec.ts",
+        "headBlob": "6e42ebd87981662e566b3f95a0d77485cea10137",
+        "mainBlob": "7ccb59690e05fbb70bc505b0551b7b5bdf81d1c7",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/locations/locations.controller.ts",
+        "headBlob": "9e2ab7113647f9b3d95ae5180c2fbf98dba65a16",
+        "mainBlob": "0278d295d9b4dea4e026b8455903d3c6011479d7",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/locations/locations.module.ts",
+        "headBlob": "c0d320b9c47bc61db1c71232129883bac893db6c",
+        "mainBlob": "fcf6cb9d612bf17364adb2e71c15d1cfe51c67dd",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/locations/locations.service.spec.ts",
+        "headBlob": "d27326d2898c92cda3830a554a77b77510d0333c",
+        "mainBlob": "34592e0d6edc7ed8e043958e94eb95d26c86bf2e",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/locations/locations.service.ts",
+        "headBlob": "ba857da45d3c4b41d0653ae4b4c3a7bdd6d43d4d",
+        "mainBlob": "0e3c9361f59b2a876d575d843ba6b17b8079aa79",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/routes/routes.controller.spec.ts",
+        "headBlob": "1974e2eceeb7b9d48abcb0c964da21338ea6be13",
+        "mainBlob": "6f9e71a01c37e93559263215784c9c24ecb087a3",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/routes/routes.controller.ts",
+        "headBlob": "7f87c73185ff39932bfb6aaa3ad1cf899ecd6df9",
+        "mainBlob": "c1f4dccb662564e6d77ba3352c22f332f82c7be0",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/routes/routes.module.ts",
+        "headBlob": "6731d8aaef5c392674321d37da806130f441b617",
+        "mainBlob": "2d039f1cb8342d57f896d49c5053fd64aac7e98a",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/routes/routes.service.ts",
+        "headBlob": "52b629064d67b0a62ad6d6ff759122444f58722c",
+        "mainBlob": "e98040fac6ba8a5c456dd5c45f80ee58b6842f4d",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/shipments/shipments.controller.spec.ts",
+        "headBlob": "49a46317d3b6ffd6413f55bd66cdd8bf4bad9913",
+        "mainBlob": "a35688b9a5c61ea132afe2626e987f929be59ce4",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/shipments/shipments.controller.ts",
+        "headBlob": "39d07f690cc1e738906dd50f09126ac44a7492ad",
+        "mainBlob": "46089ab402dc30b8878110a6476c02764d5ee1c4",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/shipments/shipments.module.ts",
+        "headBlob": "06cc49ee8eb73a64e00415f508769e1a4d545d48",
+        "mainBlob": "bc108eaf9e9e829ec13c65ad042e25e022c0b77f",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/shipments/shipments.service.spec.ts",
+        "headBlob": "f85e526f50ea24bfee381bc7b042622379956893",
+        "mainBlob": "ba51fbb84c0209336c9917bf0d37d497758f69cd",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/shipments/shipments.service.ts",
+        "headBlob": "5f800c5b731c2a6b90d5a44a5f5fac47cb69bbf9",
+        "mainBlob": "e65947e801ffaff6fba88872cc9d63d2665a8dcf",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/tariffs/tariffs.controller.spec.ts",
+        "headBlob": "d41e60ca36222e1124da8585646787a5cbfd137b",
+        "mainBlob": "8475479485865e4f5534a063cf653ac2b765058a",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/tariffs/tariffs.controller.ts",
+        "headBlob": "cc49c77bdcfca9800a204d205c73546dd4bb5011",
+        "mainBlob": "4b41f3fe9dc12e8d203bc9edf9439a06108dd22c",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/tariffs/tariffs.module.ts",
+        "headBlob": "686a9eff0c9901ae0a36c09680c1b89283e62bb7",
+        "mainBlob": "070539004ba6babe61064dbb328698ca2547366c",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/tariffs/tariffs.service.ts",
+        "headBlob": "7d9ed90afb479cd0b086fe87fe747266d0c676c7",
+        "mainBlob": "210be50f2ff7da540f061ba21d9527504bae9a1f",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/src/components/shipments/ExcelImportModal.tsx",
+        "headBlob": "7613c487cbc6aac5e11b17d85f1465bdb04a0691",
+        "mainBlob": "3070e062dc7a160d01fdeab3ae16ad37c0d146db",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/src/components/ui/ReadOnlyWriteNotice.tsx",
+        "headBlob": "47a57544e18cdf82c3ce710c1aa6e762ae593ac4",
+        "mainBlob": "e9016c97ed5b3b16c0990ba7c2c66af0b57dd39e",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/src/context/authSession.ts",
+        "headBlob": "b5d85edb6a4771993462acf3d6fa78b8938ba58b",
+        "mainBlob": "d1c64252b71f4c17313164e5a7dbbce8aa806b58",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/src/context/businessAccess.ts",
+        "headBlob": "b1a7e5a7a575b4839936615a925af7a300508aff",
+        "mainBlob": "3fd3ca5759b6ad84351127d1613df2bd3b7b1dd7",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/src/context/useCatalogWriteAccess.ts",
+        "headBlob": "0064d42c878f350398341a132f68bc6715599d86",
+        "mainBlob": "91e2ef8e5469d22c73958af196e4811a52250007",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/src/context/writeAccess.ts",
+        "headBlob": "9cd18be33800e2193d86f6e6a044032cc6f8c443",
+        "mainBlob": "39063399cd52f855dad2396ba2749636f4602224",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/src/pages/ShipmentsPage.tsx",
+        "headBlob": "fb41f2b2c266dedca1332f46799144ea590225da",
+        "mainBlob": "d7be00d38fefbbcadbdf627a29008d0544f771c3",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/tests/f14-session.test.mjs",
+        "headBlob": "cd424bc7671c4ec3101ec550af2451238dfaa6ca",
+        "mainBlob": "71619cfe4e1009cb2ea83b36ff2dae863bed673e",
+        "sameAsMain": false
+      },
+      {
+        "path": "docs/api/f14-business-rbac-mvp-v1.md",
+        "headBlob": "6d8e2b27e203ba6ffee515076f3f1e8dc59158e6",
+        "mainBlob": "178097b8151f4ebd085ac63b983b00940ea6f1e0",
+        "sameAsMain": false
+      },
+      {
+        "path": "docs/decisions/f14-mvp-implementer-decisions-v1.md",
+        "headBlob": "554398916644f16db92065d1887e5530e55813d8",
+        "mainBlob": "8541a4b2a8f6eae656d82c1f7b326662082353e1",
+        "sameAsMain": false
+      }
+    ]
+  },
+  "86": {
+    "head": "03a095e8fb9dfd42ba5c1f5bf89c2e4d018e289b",
+    "ancestor": false,
+    "files": [
+      {
+        "path": "apps/backend/src/eir-workflow/eir-session-statistics.service.spec.ts",
+        "headBlob": "6c8d6093b909b22418eb2584d7a1fe6140cb3dbe",
+        "mainBlob": null,
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/eir-workflow/eir-session-statistics.service.ts",
+        "headBlob": "c0fe77f5a67b464ce4c4f5512030d3993a32efba",
+        "mainBlob": null,
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/eir-workflow/eir-session.controller.ts",
+        "headBlob": "91e8469d9ec30fa85c1459f595ed41466d58a2a1",
+        "mainBlob": "9f547e575f98a295dfad45c29636bace065c13e3",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/eir-workflow/eir-session.integration.spec.ts",
+        "headBlob": "bedefd773f627f71c78c783006edbd32f0e3ec7d",
+        "mainBlob": "dbb3b43b5554ae955acedd5739789493a235d190",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/backend/src/eir-workflow/eir-workflow.module.ts",
+        "headBlob": "6a5ab410a96ee46e1dd85c55d46c99a887d32651",
+        "mainBlob": "2594942a68285be9734cc7b51839886d6c2b476d",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/src/api/eirSession.ts",
+        "headBlob": "cca6d5bbe2c640aadcf63ce6f9acdc0d44d9c31a",
+        "mainBlob": "353b222c34bd07e706edb48bd46f1b57cb0cfce9",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/src/components/eir/SessionEirTravelTimePanel.tsx",
+        "headBlob": "324152076fe80bfcaef33e3fd830590452dd452b",
+        "mainBlob": null,
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/src/pages/EirPage.tsx",
+        "headBlob": "515d2847e3964a17253c42f1762d7b484e6d12df",
+        "mainBlob": "d48c624a3f8f4a56e164b6ff64cbc0ac6e216536",
+        "sameAsMain": false
+      },
+      {
+        "path": "apps/frontend/tests/eir-session.test.mjs",
+        "headBlob": "40390d30576be7bd2f4cbc4da5775289837be78e",
+        "mainBlob": "5681cc4ae719aa4d38e455b7e4291cefd2c78f23",
+        "sameAsMain": false
+      },
+      {
+        "path": "docs/api/f8-f13-acceptance-status-v1.md",
+        "headBlob": "9e8941aaac10cd49678640cafaa52254f7ef0f91",
+        "mainBlob": null,
+        "sameAsMain": false
+      }
+    ]
+  }
+}

@@ -23,7 +23,7 @@ py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m uvicorn bargelink_ocr.app:app --host 127.0.0.1 --port 8002
 ```
 
-Model có thể được tải lần đầu; thiếu engine thì ảnh/scan trả lỗi, không sinh kết quả giả. Chạy kiểm tra trong venv: `ruff check .`, `ruff format --check .`, `mypy src tools eval`, `pytest`.
+Model có thể được tải lần đầu; thiếu engine thì ảnh/scan trả lỗi, không sinh kết quả giả. Khi build Docker ([Dockerfile](Dockerfile)), `ARG INSTALL_OCR` mặc định là `false` (chỉ đọc PDF có lớp chữ); muốn chạy OCR ảnh/PDF scan trong container phải truyền `--build-arg INSTALL_OCR=true` (lưu ý `docker-compose.yml` ở root hiện chưa truyền tham số này). Chạy kiểm tra trong venv: `ruff check .`, `ruff format --check .`, `mypy src tools eval`, `pytest`.
 
 | Cấu hình | Mặc định / vai trò |
 |---|---|
@@ -50,3 +50,5 @@ Model có thể được tải lần đầu; thiếu engine thì ảnh/scan tr�
 - `tools/synth_eir/`: sinh phiếu có seed; `eval/`: đánh giá và benchmark; `scripts/`, `demo/`: harness/demo. Đọc hướng dẫn từng công cụ trước khi sinh file.
 
 Các báo cáo tiến độ cũ không thay trạng thái tích hợp hiện tại; kiểm riêng code, dữ liệu, kiểm thử và phê duyệt.
+
+Luồng EIR local-demo và giới hạn audit/storage: xem [hướng dẫn an toàn](../../docs/api/eir-local-demo-safety-v1.md). Local-demo bắt buộc dùng kho synthetic cô lập và không thay thế xác thực F14.

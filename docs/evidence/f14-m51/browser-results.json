@@ -1,0 +1,336 @@
+{
+  "results": [
+    {
+      "case": "actual JPEG without image engine returns 503, visible error and no PostgreSQL document",
+      "status": "PASS"
+    },
+    {
+      "case": "A OCR_UPLOADER login, actual synthetic text PDF upload through NestJS/OCR, PostgreSQL uploader and snapshot",
+      "status": "PASS"
+    },
+    {
+      "case": "B EIR_REVIEWER login, actual validate and confirm, one verified audit, role separation, 390/1440px",
+      "status": "PASS"
+    },
+    {
+      "case": "duplicate and concurrent browser confirm/reject return 409 without duplicate audit",
+      "status": "PASS"
+    },
+    {
+      "case": "missing/invalid CSRF and missing/null/unapproved Origin rejected",
+      "status": "PASS"
+    },
+    {
+      "case": "revoked and anonymous sessions denied",
+      "status": "PASS"
+    },
+    {
+      "case": "self-review denied for both-role user; no audit event",
+      "status": "PASS"
+    },
+    {
+      "case": "legacy local JSON demo remains isolated and disabled",
+      "status": "PASS"
+    },
+    {
+      "case": "F2 671 synthetic shipments and F5 30 scenarios (19 admitted) read-only regression",
+      "status": "PASS"
+    }
+  ],
+  "exceptions": [],
+  "consoleErrors": [],
+  "failed": [],
+  "expectedHttpErrors": [
+    {
+      "url": "http://127.0.0.1:3354/api/v1/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents",
+      "status": 503
+    },
+    {
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/6b681f40-8d70-4087-892b-d418cf9fc6ce/confirm",
+      "status": 409
+    },
+    {
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/382eb845-2f7c-4140-9a7a-6f823e2b776a/confirm",
+      "status": 409
+    },
+    {
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/6b681f40-8d70-4087-892b-d418cf9fc6ce/reject",
+      "status": 403
+    },
+    {
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/6b681f40-8d70-4087-892b-d418cf9fc6ce/reject",
+      "status": 403
+    },
+    {
+      "url": "http://127.0.0.1:3354/api/v1/auth/csrf",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3354/api/v1/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/dbcc0845-c2a4-44b1-91ff-df22d87eacbc/reject",
+      "status": 403
+    },
+    {
+      "url": "http://127.0.0.1:3354/api/v1/eirs/local-demo/documents",
+      "status": 404
+    }
+  ],
+  "businessWrites": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/6b681f40-8d70-4087-892b-d418cf9fc6ce/validate"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/6b681f40-8d70-4087-892b-d418cf9fc6ce/confirm"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/6b681f40-8d70-4087-892b-d418cf9fc6ce/confirm"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/382eb845-2f7c-4140-9a7a-6f823e2b776a/confirm"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/382eb845-2f7c-4140-9a7a-6f823e2b776a/reject"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/6b681f40-8d70-4087-892b-d418cf9fc6ce/reject"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/6b681f40-8d70-4087-892b-d418cf9fc6ce/reject"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/session/documents/dbcc0845-c2a4-44b1-91ff-df22d87eacbc/reject"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3354/api/v1/eirs/local-demo/documents"
+    }
+  ],
+  "audit": [
+    {
+      "id": "541e8460-149c-4901-99cc-8b88bca97645",
+      "status": "pending",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "a45d5ffd-b0b6-48d9-bac9-3a0fc18a9660",
+      "actor_id": null,
+      "reviewer_user_id": null,
+      "actor_verification": null,
+      "actor_source": null,
+      "event_type": null,
+      "revision": null,
+      "source_attempt_number": null
+    },
+    {
+      "id": "4e383620-02ef-40a5-befd-b212b146f360",
+      "status": "confirmed",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "787d81d0-bb48-4dd1-ad49-fd3bfd18922a",
+      "actor_id": "52d158d8-3b1c-46da-86c2-94c6dd2755b4",
+      "reviewer_user_id": "52d158d8-3b1c-46da-86c2-94c6dd2755b4",
+      "actor_verification": "verified",
+      "actor_source": "session",
+      "event_type": "confirmed",
+      "revision": 1,
+      "source_attempt_number": 1
+    },
+    {
+      "id": "f2c0468c-0ae2-4542-8885-2a59d184642b",
+      "status": "rejected",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "787d81d0-bb48-4dd1-ad49-fd3bfd18922a",
+      "actor_id": "52d158d8-3b1c-46da-86c2-94c6dd2755b4",
+      "reviewer_user_id": "52d158d8-3b1c-46da-86c2-94c6dd2755b4",
+      "actor_verification": "verified",
+      "actor_source": "session",
+      "event_type": "rejected",
+      "revision": 1,
+      "source_attempt_number": 1
+    },
+    {
+      "id": "22be204c-1cd7-469b-b643-6cb66dde90c3",
+      "status": "pending",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "c05deb1a-83d2-4c2b-a3b9-27384a655c54",
+      "actor_id": null,
+      "reviewer_user_id": null,
+      "actor_verification": null,
+      "actor_source": null,
+      "event_type": null,
+      "revision": null,
+      "source_attempt_number": null
+    },
+    {
+      "id": "dd8230b1-9f03-4ad9-8073-36778395cfd3",
+      "status": "confirmed",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "83ff71db-469e-44e3-8647-a70e3345a952",
+      "actor_id": "11fe4475-87df-4389-a3dc-2336b8ce9e17",
+      "reviewer_user_id": "11fe4475-87df-4389-a3dc-2336b8ce9e17",
+      "actor_verification": "verified",
+      "actor_source": "session",
+      "event_type": "confirmed",
+      "revision": 1,
+      "source_attempt_number": 1
+    },
+    {
+      "id": "b4e323a1-187c-40e4-8b69-2617e9dea49c",
+      "status": "rejected",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "83ff71db-469e-44e3-8647-a70e3345a952",
+      "actor_id": "11fe4475-87df-4389-a3dc-2336b8ce9e17",
+      "reviewer_user_id": "11fe4475-87df-4389-a3dc-2336b8ce9e17",
+      "actor_verification": "verified",
+      "actor_source": "session",
+      "event_type": "rejected",
+      "revision": 1,
+      "source_attempt_number": 1
+    },
+    {
+      "id": "670655f3-34b7-448d-b6ce-f0a5a6d7ef02",
+      "status": "pending",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "6d7aded5-1460-4dd1-b25c-32b738920861",
+      "actor_id": null,
+      "reviewer_user_id": null,
+      "actor_verification": null,
+      "actor_source": null,
+      "event_type": null,
+      "revision": null,
+      "source_attempt_number": null
+    },
+    {
+      "id": "8d481914-e7b0-4b1d-af94-657685561795",
+      "status": "confirmed",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "13a0728d-f9ed-4969-9762-5375f9837949",
+      "actor_id": "3ea322c6-0e44-49f8-aece-1d881fc3ee91",
+      "reviewer_user_id": "3ea322c6-0e44-49f8-aece-1d881fc3ee91",
+      "actor_verification": "verified",
+      "actor_source": "session",
+      "event_type": "confirmed",
+      "revision": 1,
+      "source_attempt_number": 1
+    },
+    {
+      "id": "27bad929-a258-4cb5-86c8-d69c2e3bbad2",
+      "status": "rejected",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "13a0728d-f9ed-4969-9762-5375f9837949",
+      "actor_id": "3ea322c6-0e44-49f8-aece-1d881fc3ee91",
+      "reviewer_user_id": "3ea322c6-0e44-49f8-aece-1d881fc3ee91",
+      "actor_verification": "verified",
+      "actor_source": "session",
+      "event_type": "rejected",
+      "revision": 1,
+      "source_attempt_number": 1
+    },
+    {
+      "id": "aa9005cb-aa0c-4c44-9080-fba4d3984d70",
+      "status": "pending",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "e1bf5deb-bed5-4190-81ca-c4945b3da4f0",
+      "actor_id": null,
+      "reviewer_user_id": null,
+      "actor_verification": null,
+      "actor_source": null,
+      "event_type": null,
+      "revision": null,
+      "source_attempt_number": null
+    },
+    {
+      "id": "6b681f40-8d70-4087-892b-d418cf9fc6ce",
+      "status": "confirmed",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "f715ef03-59d8-4203-91f8-338b6fab4798",
+      "actor_id": "2fbe9562-727a-4f53-ab5c-e07404f7f46b",
+      "reviewer_user_id": "2fbe9562-727a-4f53-ab5c-e07404f7f46b",
+      "actor_verification": "verified",
+      "actor_source": "session",
+      "event_type": "confirmed",
+      "revision": 1,
+      "source_attempt_number": 1
+    },
+    {
+      "id": "382eb845-2f7c-4140-9a7a-6f823e2b776a",
+      "status": "rejected",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "f715ef03-59d8-4203-91f8-338b6fab4798",
+      "actor_id": "2fbe9562-727a-4f53-ab5c-e07404f7f46b",
+      "reviewer_user_id": "2fbe9562-727a-4f53-ab5c-e07404f7f46b",
+      "actor_verification": "verified",
+      "actor_source": "session",
+      "event_type": "rejected",
+      "revision": 1,
+      "source_attempt_number": 1
+    },
+    {
+      "id": "dbcc0845-c2a4-44b1-91ff-df22d87eacbc",
+      "status": "pending",
+      "provenance": "synthetic",
+      "sha256": "f41e7b7cbd9fd012256fb1038da784c57605c0f477e265bdc1e8f8adbdc330bb",
+      "uploader_user_id": "73c00081-6821-4347-b75b-8e31882f51b6",
+      "actor_id": null,
+      "reviewer_user_id": null,
+      "actor_verification": null,
+      "actor_source": null,
+      "event_type": null,
+      "revision": null,
+      "source_attempt_number": null
+    }
+  ],
+  "businessFingerprintsUnchanged": true
+}

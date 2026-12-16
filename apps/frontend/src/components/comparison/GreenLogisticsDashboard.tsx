@@ -28,7 +28,7 @@ export function GreenEmissionsByWindow({ windows, scope }: {
       key: window.planId,
       label: `${formatDateTimeVn(window.windowStart)} → ${formatDateTimeVn(window.windowEnd)}`,
       shortLabel: isoToDatetimeLocalVn(window.windowStart).slice(0, 10).split('-').reverse().join('/'),
-      accentColor: '#0f766e',
+      accentColor: 'var(--accent-primary)',
       availability: 'available' as const,
       availabilityReason: null,
     },
@@ -98,7 +98,7 @@ function CostEmissionsPoint({ result, comparison }: { result: GreenPlan; compari
                     const y = 180 - 150 * fraction
                     const x = 70 + 366 * fraction
                     return (
-                      <g key={fraction} fontSize="10" fill="#7c8b9e">
+                      <g key={fraction} fontSize="11" fill="#7c8b9e">
                         <line
                           x1="70"
                           x2="436"

@@ -1,3 +1,6 @@
+import { useAuthSession } from '../../context/useAuthSession'
+import { useDataMode } from '../../context/useDataMode'
+import { resolveBusinessAccess } from '../../context/businessAccess'
 import { useState, type FormEvent } from 'react'
 import { formatApiError } from '../../api/client'
 import {
@@ -9,6 +12,7 @@ import {
 } from '../../api/research-optimizer'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
+import { formatKgCo2eValue, formatProbabilityPercent } from '../../utils/numberFormat'
 
 const enabled =
   import.meta.env.DEV &&
@@ -57,8 +61,8 @@ export function ResearchF5Result({ result }: { result: ResearchF5Response }) {
                   <td>{assignment.option === 'MULTIMODAL' ? 'Đa phương thức' : 'Đường bộ'}</td>
                   <td>{assignment.trip_id ?? 'Không áp dụng'}</td>
                   <td className="cell-num">{formatExactInteger(assignment.assignment_cost_vnd)} VND</td>
-                  <td className="cell-num">{assignment.co2e_kg} kgCO₂e</td>
-                  <td className="cell-num">{assignment.miss_probability === null ? '—' : assignment.miss_probability}</td>
+                  <td className="cell-num">{formatKgCo2eValue(assignment.co2e_kg, '—')}</td>
+                  <td className="cell-num">{formatProbabilityPercent(assignment.miss_probability, 2, '—')}</td>
                 </tr>
               ))}
             </tbody>
@@ -109,6 +113,10 @@ export function ResearchF4Result({ result }: { result: ResearchF4Response }) {
 }
 
 export function ResearchOptimizerPanel() {
+  const auth=useAuthSession()
+  const {dataMode,capabilities}=useDataMode()
+  const access=resolveBusinessAccess('optimizerCalculate',dataMode,capabilities,auth)
+  const canCalculate=enabled && dataMode==='api' && access.canWrite
   const [mode, setMode] = useState<ResearchObjective>('cheapest')
   const [epsilon, setEpsilon] = useState('')
   const [delta, setDelta] = useState('')
@@ -117,11 +125,11 @@ export function ResearchOptimizerPanel() {
   const [pending, setPending] = useState<'f4' | 'f5' | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  if (!enabled) {
+  if (!canCalculate) {
     return (
       <SectionCard title="Optimizer nghiên cứu" className="research-optimizer">
         <div className="research-optimizer__notice" role="note">
-          <strong>Đang tắt</strong>
+          <strong>Đang khóa</strong><span>{access.reason}</span>
           <span>Chạy thử F4/F5 trên dữ liệu nghiên cứu chỉ khả dụng khi được bật rõ ràng trong môi trường phát triển. Tạo và lưu kế hoạch vận hành chưa khả dụng.</span>
         </div>
       </SectionCard>
@@ -171,9 +179,10 @@ export function ResearchOptimizerPanel() {
         <span>Không dùng tuyến PENDING, biểu phí thiếu hoặc tham số chưa xác minh của TV2.</span>
       </div>
       <form className="research-optimizer__form" onSubmit={solve}>
-        <label>
-          Mục tiêu F5 v2
+        <label className="form-field">
+          <span>Mục tiêu F5 v2</span>
           <select
+            className="field-select"
             value={mode}
             onChange={(event) => { setMode(event.target.value as ResearchObjective); setResult(null) }}
             disabled={pending !== null}
@@ -184,15 +193,15 @@ export function ResearchOptimizerPanel() {
           </select>
         </label>
         {mode === 'balanced' && (
-          <label>
-            Giới hạn epsilon (kgCO₂e)
-            <input type="number" min="0" step="1" required value={epsilon} onChange={(event) => setEpsilon(event.target.value)} />
+          <label className="form-field">
+            <span>Giới hạn epsilon (kgCO₂e)</span>
+            <input className="field-input" type="number" min="0" step="1" required value={epsilon} onChange={(event) => setEpsilon(event.target.value)} />
           </label>
         )}
         {mode === 'green' && (
-          <label>
-            Mức tăng chi phí tối đa delta (VND)
-            <input type="number" min="0" step="1" required value={delta} onChange={(event) => setDelta(event.target.value)} />
+          <label className="form-field">
+            <span>Mức tăng chi phí tối đa delta (VND)</span>
+            <input className="field-input" type="number" min="0" step="1" required value={delta} onChange={(event) => setDelta(event.target.value)} />
           </label>
         )}
         <button type="submit" className="btn btn--primary" disabled={pending !== null}>

@@ -1,6 +1,5 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import type {
-  F7AlternativeSummary,
   F7ComparisonBundle,
   F7ModalSplitDenominator,
 } from '../../types/comparison'
@@ -16,18 +15,16 @@ import {
 } from '../../utils/comparisonHelpers'
 import { SectionCard } from '../ui/SectionCard'
 import { StateNotice } from '../ui/StateNotice'
+import { formatCompactNumber } from '../../utils/numberFormat'
+import { Neon3DComparisonChart } from './Neon3DComparisonChart'
+import type { ComparisonBarDatum } from './neon3dTheme'
 
 type ComparisonChartsProps = {
   bundle: F7ComparisonBundle
   showModalSplit?: boolean
 }
 
-type BarDatum = {
-  alt: Pick<F7AlternativeSummary, 'label' | 'shortLabel' | 'accentColor' | 'availability' | 'availabilityReason'> & { key: string }
-  numericValue: number | null
-  displayValue: string
-  subValue: string
-}
+type BarDatum = ComparisonBarDatum
 
 const DENOMINATOR_OPTIONS: ReadonlyArray<{
   key: F7ModalSplitDenominator
@@ -39,16 +36,7 @@ const DENOMINATOR_OPTIONS: ReadonlyArray<{
 ]
 
 function barGradientStops(color: string): { from: string; to: string } {
-  switch (color.toLowerCase()) {
-    case '#0d9488':
-    case '#0f766e':
-      return { from: '#5eead4', to: '#0d9488' }
-    case '#64748b':
-    case '#475569':
-      return { from: '#cbd5e1', to: '#64748b' }
-    default:
-      return { from: '#e2e8f0', to: '#94a3b8' }
-  }
+  return { from: 'color-mix(in srgb, ' + color + ' 58%, white)', to: color }
 }
 
 export function SingleMetricColumnChart({
@@ -57,6 +45,8 @@ export function SingleMetricColumnChart({
   unitLabel,
   items,
   commentary,
+  compact = false,
+  variant = 'standard',
   emptyDescription = 'Không vẽ cột cho các phương án vô nghiệm hoặc thiếu dữ liệu đối chứng.',
 }: {
   title: string
@@ -64,16 +54,32 @@ export function SingleMetricColumnChart({
   unitLabel: string
   items: BarDatum[]
   commentary?: string | null
+  compact?: boolean
+  variant?: 'standard' | 'neon3d'
   emptyDescription?: string
 }) {
   const uid = useId().replace(/:/g, '')
   const [activeKey, setActiveKey] = useState<string | null>(null)
+
+  if (variant === 'neon3d') {
+    return (
+      <Neon3DComparisonChart
+        title={title}
+        subtitle={subtitle}
+        unitLabel={unitLabel}
+        items={items}
+        commentary={commentary}
+        compact={compact}
+        emptyDescription={emptyDescription}
+      />
+    )
+  }
   const validValues = items
     .map((item) => item.numericValue)
     .filter((v): v is number => v !== null && Number.isFinite(v) && v >= 0)
   const maxVal = validValues.length > 0 ? Math.max(...validValues) : 0
 
-  const svgWidth = Math.max(460, 74 + items.length * 105)
+  const svgWidth = Math.max(compact ? 340 : 460, 74 + items.length * 105)
   const svgHeight = 228
   const padLeft = 56
   const padRight = 16
@@ -134,12 +140,7 @@ export function SingleMetricColumnChart({
               {(maxVal > 0 ? [0, 0.25, 0.5, 0.75, 1] : [0]).map((ratio) => {
                 const y = padTop + plotHeight * (1 - ratio)
                 const tickVal = maxVal > 0 ? maxVal * ratio : 0
-                const tickText =
-                  tickVal >= 1_000_000
-                    ? `${(tickVal / 1_000_000).toFixed(1)}M`
-                    : tickVal >= 1_000
-                      ? `${Math.round(tickVal / 1_000)}k`
-                      : String(Math.round(tickVal))
+                const tickText = formatCompactNumber(tickVal)
                 return (
                   <g key={ratio}>
                     <line
@@ -147,7 +148,7 @@ export function SingleMetricColumnChart({
                       y1={y}
                       x2={svgWidth - padRight}
                       y2={y}
-                      stroke="#edf2f7"
+                      stroke="var(--border-subtle)"
                       strokeDasharray={ratio === 0 ? undefined : '3 4'}
                       strokeWidth="1"
                     />
@@ -155,8 +156,8 @@ export function SingleMetricColumnChart({
                       x={padLeft - 8}
                       y={y + 3}
                       textAnchor="end"
-                      fontSize="10"
-                      fill="#7c8b9e"
+                      fontSize="11"
+                      fill="var(--text-secondary)"
                     >
                       {tickText}
                     </text>
@@ -200,7 +201,8 @@ export function SingleMetricColumnChart({
                               width={barWidth}
                               height={barH}
                               rx={7}
-                              fill={`url(#vbar-${uid}-${item.alt.key})`}
+                              fill={item.referenceInvalid !== undefined ? item.alt.accentColor : `url(#vbar-${uid}-${item.alt.key})`}
+                              opacity={item.referenceInvalid ? 0.35 : 1}
                             />
                             {barH >= 10 && (
                               <line
@@ -222,7 +224,7 @@ export function SingleMetricColumnChart({
                           textAnchor="middle"
                           fontSize="11"
                           fontWeight="500"
-                          fill="#24364b"
+                          fill="var(--text-primary)"
                         >
                           {item.displayValue}
                         </text>
@@ -232,9 +234,9 @@ export function SingleMetricColumnChart({
                         x={centerX}
                         y={padTop + plotHeight - 14}
                         textAnchor="middle"
-                        fontSize="10"
+                        fontSize="11"
                         fontWeight="400"
-                        fill="#64748b"
+                        fill="var(--text-secondary)"
                       >
                         {item.displayValue}
                       </text>
@@ -245,7 +247,7 @@ export function SingleMetricColumnChart({
                       textAnchor="middle"
                       fontSize="11"
                       fontWeight="500"
-                      fill="#24364b"
+                      fill="var(--text-primary)"
                     >
                       {item.alt.shortLabel}
                     </text>
@@ -254,8 +256,8 @@ export function SingleMetricColumnChart({
                         x={centerX}
                         y={padTop + plotHeight + 34}
                         textAnchor="middle"
-                        fontSize="9.8"
-                        fill="#64748b"
+                        fontSize="11"
+                        fill="var(--text-secondary)"
                       >
                         {item.subValue}
                       </text>
@@ -286,38 +288,210 @@ export function SingleMetricColumnChart({
   )
 }
 
+type SplitTooltipItem = {
+  key: 'barge' | 'road'
+  label: string
+  value: number | null
+  pct: number
+  dotColor: string
+}
+
+function formatSplitCount(value: number | null): string {
+  if (value === null || !Number.isFinite(value)) return '—'
+  return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 }).format(value)
+}
+
 export function ModalSplitTrack({
   roadPct,
   bargePct,
   roadValue,
   multimodalValue,
   unitLabel,
+  variant = 'standard',
 }: {
   roadPct: number
   bargePct: number
   roadValue: number | null
   multimodalValue: number | null
   unitLabel: string
+  variant?: 'standard' | 'neon3d'
 }) {
+  const wrapRef = useRef<HTMLDivElement | null>(null)
+  const tooltipRef = useRef<HTMLDivElement | null>(null)
+  const [hoveredKey, setHoveredKey] = useState<'barge' | 'road' | null>(null)
+  const [lastTooltipKey, setLastTooltipKey] = useState<'barge' | 'road' | null>(null)
+
+  const segments: SplitTooltipItem[] = [
+    {
+      key: 'barge',
+      label: 'Đa phương thức (MULTIMODAL)',
+      value: multimodalValue,
+      pct: bargePct,
+      dotColor: 'var(--barge-color)',
+    },
+    {
+      key: 'road',
+      label: 'Đường bộ trực tiếp (ROAD)',
+      value: roadValue,
+      pct: roadPct,
+      dotColor: 'var(--road-color)',
+    },
+  ]
+
+  const positionTooltipAtClient = (clientX: number, clientY: number) => {
+    const wrap = wrapRef.current
+    const tip = tooltipRef.current
+    if (!wrap || !tip) return
+    const rect = wrap.getBoundingClientRect()
+    const tipWidth = tip.offsetWidth || 210
+    const tipHeight = tip.offsetHeight || 68
+    const offset = 14
+
+    let x = clientX - rect.left + offset
+    let y = clientY - rect.top - tipHeight - offset
+    if (x + tipWidth > rect.width - 6) {
+      x = clientX - rect.left - tipWidth - offset
+    }
+    if (y < -tipHeight - 10) {
+      y = clientY - rect.top + offset
+    }
+    x = Math.max(4, Math.min(x, Math.max(4, rect.width - tipWidth - 4)))
+    tip.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`
+  }
+
+  const handleSegmentEnter = (
+    key: 'barge' | 'road',
+    clientX: number,
+    clientY: number,
+  ) => {
+    setHoveredKey(key)
+    setLastTooltipKey(key)
+    positionTooltipAtClient(clientX, clientY)
+  }
+
+  const activeItem =
+    segments.find((s) => s.key === (hoveredKey ?? lastTooltipKey)) ?? null
+  const isNeon = variant === 'neon3d'
+
+  if (!isNeon) {
+    return (
+      <div className="f7-stacked-track">
+        {bargePct > 0 && (
+          <div
+            className="f7-stacked-seg f7-stacked-seg--barge"
+            style={{ width: `${bargePct}%` }}
+            title={`Đa phương thức: ${multimodalValue} ${unitLabel} (${formatSharePercent(bargePct)})`}
+          />
+        )}
+        {roadPct > 0 && (
+          <div
+            className="f7-stacked-seg f7-stacked-seg--road"
+            style={{ width: `${roadPct}%` }}
+            title={`Xe tải trực tiếp: ${roadValue} ${unitLabel} (${formatSharePercent(roadPct)})`}
+          />
+        )}
+        {bargePct === 0 && roadPct === 0 && (
+          <div className="f7-stacked-empty">Chưa có phân bổ</div>
+        )}
+      </div>
+    )
+  }
+
   return (
-    <div className="f7-stacked-track">
-      {bargePct > 0 && (
-        <div
-          className="f7-stacked-seg f7-stacked-seg--barge"
-          style={{ width: `${bargePct}%` }}
-          title={`Đa phương thức: ${multimodalValue} ${unitLabel} (${formatSharePercent(bargePct)})`}
-        />
-      )}
-      {roadPct > 0 && (
-        <div
-          className="f7-stacked-seg f7-stacked-seg--road"
-          style={{ width: `${roadPct}%` }}
-          title={`Xe tải trực tiếp: ${roadValue} ${unitLabel} (${formatSharePercent(roadPct)})`}
-        />
-      )}
-      {bargePct === 0 && roadPct === 0 && (
-        <div className="f7-stacked-empty">Chưa có phân bổ</div>
-      )}
+    <div
+      ref={wrapRef}
+      className="f7-stacked-track-wrap"
+      onMouseLeave={() => setHoveredKey(null)}
+    >
+      <div className="f7-stacked-track f7-stacked-track--neon3d">
+        {bargePct > 0 && (
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label={`Đa phương thức: ${formatSplitCount(multimodalValue)} ${unitLabel} (${formatSharePercent(bargePct)})`}
+            className={`f7-stacked-seg f7-stacked-seg--barge f7-stacked-seg--neon3d${hoveredKey === 'barge' ? ' f7-stacked-seg--hovered' : ''}`}
+            style={{ width: `${bargePct}%` }}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') {
+                handleSegmentEnter('barge', e.clientX, e.clientY)
+              }
+            }}
+            onPointerMove={(e) => {
+              if (e.pointerType !== 'touch') {
+                if (hoveredKey !== 'barge') setHoveredKey('barge')
+                setLastTooltipKey('barge')
+                positionTooltipAtClient(e.clientX, e.clientY)
+              }
+            }}
+            onPointerDown={(e) => {
+              if (e.pointerType === 'touch') {
+                handleSegmentEnter('barge', e.clientX, e.clientY)
+              }
+            }}
+            onFocus={(e) => {
+              const r = e.currentTarget.getBoundingClientRect()
+              handleSegmentEnter('barge', r.left + r.width / 2, r.top)
+            }}
+            onBlur={() => setHoveredKey(null)}
+          />
+        )}
+        {roadPct > 0 && (
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label={`Đường bộ trực tiếp: ${formatSplitCount(roadValue)} ${unitLabel} (${formatSharePercent(roadPct)})`}
+            className={`f7-stacked-seg f7-stacked-seg--road f7-stacked-seg--neon3d${hoveredKey === 'road' ? ' f7-stacked-seg--hovered' : ''}`}
+            style={{ width: `${roadPct}%` }}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') {
+                handleSegmentEnter('road', e.clientX, e.clientY)
+              }
+            }}
+            onPointerMove={(e) => {
+              if (e.pointerType !== 'touch') {
+                if (hoveredKey !== 'road') setHoveredKey('road')
+                setLastTooltipKey('road')
+                positionTooltipAtClient(e.clientX, e.clientY)
+              }
+            }}
+            onPointerDown={(e) => {
+              if (e.pointerType === 'touch') {
+                handleSegmentEnter('road', e.clientX, e.clientY)
+              }
+            }}
+            onFocus={(e) => {
+              const r = e.currentTarget.getBoundingClientRect()
+              handleSegmentEnter('road', r.left + r.width / 2, r.top)
+            }}
+            onBlur={() => setHoveredKey(null)}
+          />
+        )}
+        {bargePct === 0 && roadPct === 0 && (
+          <div className="f7-stacked-empty">Chưa có phân bổ</div>
+        )}
+      </div>
+
+      <div
+        ref={tooltipRef}
+        className={`f7-neon-tooltip f7-split-tooltip${hoveredKey !== null && activeItem ? ' f7-neon-tooltip--visible' : ''}`}
+        role="status"
+        aria-live="polite"
+      >
+        {activeItem && (
+          <>
+            <div className="f7-neon-tooltip__head">
+              <span
+                className="f7-neon-tooltip__dot"
+                style={{ backgroundColor: activeItem.dotColor }}
+              />
+              <strong>{activeItem.label}</strong>
+            </div>
+            <div className="f7-neon-tooltip__value">
+              {formatSplitCount(activeItem.value)} {unitLabel} ({formatSharePercent(activeItem.pct)})
+            </div>
+          </>
+        )}
+      </div>
     </div>
   )
 }
@@ -623,6 +797,7 @@ export function ComparisonCharts({ bundle, showModalSplit = true }: ComparisonCh
     <div className="page-stack">
       <div className="f7-charts-two-col">
         <SingleMetricColumnChart
+          variant="neon3d"
           title="Chi phí vận tải"
           subtitle="Đối chiếu chi phí kế hoạch trên cùng tập lô hàng."
           unitLabel="VND"
@@ -631,6 +806,7 @@ export function ComparisonCharts({ bundle, showModalSplit = true }: ComparisonCh
         />
 
         <SingleMetricColumnChart
+          variant="neon3d"
           title="Phát thải CO₂e"
           subtitle="Phát thải theo kết quả nguồn (kgCO₂e và tCO₂e)."
           unitLabel="kgCO₂e"

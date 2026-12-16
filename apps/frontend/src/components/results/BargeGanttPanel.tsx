@@ -7,6 +7,7 @@ import type {
 import { AnchorIcon, InfoIcon } from '../icons/AppIcons'
 import { StateNotice } from '../ui/StateNotice'
 import { StatusBadge } from '../ui/StatusBadge'
+import { formatPercentVi, formatTeu } from '../../utils/numberFormat'
 
 type BargeGanttPanelProps = {
   ganttModel: F6GanttModel
@@ -90,120 +91,177 @@ export function BargeGanttPanel({
       </div>
 
       {tripSummaries.length > 0 ? (
-        <div className="f6-gantt-list">
-          {ganttModel.scheduledBars.map((bar) => {
-            const { trip } = bar
-            const isSelected = selectedTripId === trip.tripId
-            return (
-              <button
-                key={trip.tripId}
-                type="button"
-                className={
-                  isSelected
-                    ? 'f6-gantt-row f6-gantt-row--active'
-                    : 'f6-gantt-row'
-                }
-                onClick={() =>
-                  onSelectTrip(isSelected ? 'all' : trip.tripId)
-                }
-              >
-                <div className="f6-gantt-row__meta">
-                  <div className="f6-gantt-row__title">
-                    <AnchorIcon size={15} />
-                    <strong title={trip.tripId}>{trip.code}</strong>
-                    <StatusBadge tone="info">
-                      {trip.utilizationPercent !== null
-                        ? `${trip.usedTeu}/${trip.capacityTeu} TEU (${trip.utilizationPercent}%)`
-                        : `Tải ${trip.usedTeu ?? '—'} TEU · Sức chứa ${trip.capacityTeu ?? '—'} TEU`}
-                    </StatusBadge>
-                  </div>
-                  <div className="cell-secondary">
-                    {trip.icdName && trip.terminalName
-                      ? `${trip.icdName} → ${trip.terminalName}`
-                      : 'Tuyến sà lan'}{' '}
-                    · {trip.shipmentCount} lô ({trip.containers20ft ?? '—'}×20ft ·{' '}
-                    {trip.containers40ft ?? '—'}×40ft) ·{' '}
-                    {SCHEDULE_SOURCE_LABEL[trip.scheduleSource]}
-                  </div>
-                </div>
+        <div className="f6-gantt-split-grid">
+          <div className="f6-gantt-panel-col">
+            <div className="f6-subpanel-head">
+              <strong>Lịch trình Gantt sà lan</strong>
+              {ganttModel.axisStartIso && ganttModel.axisEndIso && (
+                <span className="cell-secondary">
+                  {formatDateTimeVn(ganttModel.axisStartIso)} — {formatDateTimeVn(ganttModel.axisEndIso)}
+                </span>
+              )}
+            </div>
 
-                <div className="f6-gantt-track-wrap">
-                  <div className="f6-gantt-track">
-                    <div
-                      className="f6-gantt-bar"
-                      style={{
-                        left: `${bar.leftPercent.toFixed(2)}%`,
-                        width: `${bar.widthPercent.toFixed(2)}%`,
-                      }}
-                      title={`ETD: ${trip.departureAt} | ETA: ${trip.arrivalAt}`}
-                    >
-                      <span>{trip.code}</span>
+            {ganttModel.scheduledBars.length > 0 && ganttModel.axisStartIso && ganttModel.axisEndIso && (
+              <div className="f6-gantt-axis" aria-hidden="true">
+                <span>{formatDateTimeVn(ganttModel.axisStartIso)}</span>
+                <span>{formatDateTimeVn(ganttModel.axisEndIso)}</span>
+              </div>
+            )}
+
+            <div className="f6-gantt-list">
+              {ganttModel.scheduledBars.map((bar) => {
+                const { trip } = bar
+                const isSelected = selectedTripId === trip.tripId
+                return (
+                  <button
+                    key={trip.tripId}
+                    type="button"
+                    className={
+                      isSelected
+                        ? 'f6-gantt-row f6-gantt-row--active'
+                        : 'f6-gantt-row'
+                    }
+                    onClick={() =>
+                      onSelectTrip(isSelected ? 'all' : trip.tripId)
+                    }
+                  >
+                    <div className="f6-gantt-row__meta">
+                      <div className="f6-gantt-row__title">
+                        <AnchorIcon size={15} />
+                        <strong title={trip.tripId}>{trip.code}</strong>
+                      </div>
+                      <div className="cell-secondary">
+                        {trip.icdName && trip.terminalName
+                          ? `${trip.icdName} → ${trip.terminalName}`
+                          : 'Tuyến sà lan'}{' '}
+                        · {SCHEDULE_SOURCE_LABEL[trip.scheduleSource]}
+                      </div>
                     </div>
-                  </div>
-                  <div className="f6-gantt-times cell-num">
-                    <span title={trip.departureAt ?? undefined}>
-                      ETD: {formatDateTimeVn(trip.departureAt)}
-                    </span>
-                    <span title={trip.arrivalAt ?? undefined}>
-                      ETA: {formatDateTimeVn(trip.arrivalAt)}
-                    </span>
-                  </div>
-                  {trip.utilizationPercent !== null && (
-                    <div className="f6-gantt-cap-meter" aria-hidden="true">
-                      <span
-                        className="f6-gantt-cap-meter__fill"
-                        style={{
-                          width: `${Math.min(100, Math.max(0, trip.utilizationPercent))}%`,
-                        }}
-                      />
+
+                    <div className="f6-gantt-track-wrap">
+                      <div className="f6-gantt-track">
+                        <div
+                          className="f6-gantt-bar"
+                          style={{
+                            left: `${bar.leftPercent.toFixed(2)}%`,
+                            width: `${bar.widthPercent.toFixed(2)}%`,
+                          }}
+                          title={`Chuyến ${trip.code} | ETD: ${formatDateTimeVn(trip.departureAt)} | ETA: ${formatDateTimeVn(trip.arrivalAt)}`}
+                        >
+                          <span>{trip.code}</span>
+                        </div>
+                      </div>
+                      <div className="f6-gantt-times">
+                        <span title={trip.departureAt ?? undefined}>
+                          ETD: {formatDateTimeVn(trip.departureAt)}
+                        </span>
+                        <span title={trip.arrivalAt ?? undefined}>
+                          ETA: {formatDateTimeVn(trip.arrivalAt)}
+                        </span>
+                      </div>
                     </div>
-                  )}
-                </div>
-              </button>
-            )
-          })}
+                  </button>
+                )
+              })}
 
-          {ganttModel.unscheduledTrips.map((trip) => {
-            const isSelected = selectedTripId === trip.tripId
-            return (
-              <button
-                key={trip.tripId}
-                type="button"
-                className={
-                  isSelected
-                    ? 'f6-gantt-row f6-gantt-row--active'
-                    : 'f6-gantt-row'
-                }
-                onClick={() =>
-                  onSelectTrip(isSelected ? 'all' : trip.tripId)
-                }
-              >
-                <div className="f6-gantt-row__meta">
-                  <div className="f6-gantt-row__title">
-                    <AnchorIcon size={15} />
-                    <strong title={trip.tripId}>{trip.code}</strong>
-                    <StatusBadge tone="warning">
-                      ETD/ETA thiếu hoặc không hợp lệ
-                    </StatusBadge>
-                  </div>
-                  <div className="cell-secondary">
-                    {trip.shipmentCount} lô ghép chuyến · Tải {trip.usedTeu ?? '—'} TEU ·{' '}
-                    Sức chứa {trip.capacityTeu ?? '—'} TEU
-                  </div>
-                </div>
+              {ganttModel.unscheduledTrips.map((trip) => {
+                const isSelected = selectedTripId === trip.tripId
+                return (
+                  <button
+                    key={trip.tripId}
+                    type="button"
+                    className={
+                      isSelected
+                        ? 'f6-gantt-row f6-gantt-row--active'
+                        : 'f6-gantt-row'
+                    }
+                    onClick={() =>
+                      onSelectTrip(isSelected ? 'all' : trip.tripId)
+                    }
+                  >
+                    <div className="f6-gantt-row__meta">
+                      <div className="f6-gantt-row__title">
+                        <AnchorIcon size={15} />
+                        <strong title={trip.tripId}>{trip.code}</strong>
+                        <StatusBadge tone="warning">
+                          Thiếu ETD/ETA
+                        </StatusBadge>
+                      </div>
+                    </div>
 
-                <div className="f6-gantt-missing">
-                  Chưa đủ lịch chuyến để vẽ thanh Gantt.
-                </div>
-              </button>
-            )
-          })}
+                    <div className="f6-gantt-missing">
+                      Chưa có giờ khởi hành/đến (ETD/ETA) đã xác minh nên không vẽ thanh Gantt.
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="f6-cap-panel-col">
+            <div className="f6-subpanel-head">
+              <strong>Mức sử dụng sức chứa từng chuyến</strong>
+              <span className="cell-secondary">{tripSummaries.length} chuyến</span>
+            </div>
+            <div className="f6-cap-list">
+              {tripSummaries.map((trip) => {
+                const isSelected = selectedTripId === trip.tripId
+                const fillPct =
+                  trip.utilizationPercent !== null
+                    ? Math.min(100, Math.max(0, trip.utilizationPercent))
+                    : 0
+                return (
+                  <button
+                    key={trip.tripId}
+                    type="button"
+                    className={
+                      isSelected
+                        ? 'f6-cap-item f6-cap-item--active'
+                        : 'f6-cap-item'
+                    }
+                    onClick={() =>
+                      onSelectTrip(isSelected ? 'all' : trip.tripId)
+                    }
+                  >
+                    <div className="f6-cap-item__head">
+                      <div>
+                        <strong title={trip.tripId}>{trip.code}</strong>
+                        <span className="cell-secondary">
+                          {trip.shipmentCount} lô ({trip.containers20ft ?? '—'}×20ft ·{' '}
+                          {trip.containers40ft ?? '—'}×40ft)
+                        </span>
+                      </div>
+                      <StatusBadge tone={trip.utilizationPercent !== null ? 'info' : 'warning'}>
+                        {trip.utilizationPercent !== null
+                          ? `${formatPercentVi(trip.utilizationPercent, 1)}`
+                          : 'Chưa rõ %'}
+                      </StatusBadge>
+                    </div>
+                    <div className="f6-cap-item__bar-row">
+                      <div className="f6-gantt-cap-meter" aria-hidden="true">
+                        <span
+                          className="f6-gantt-cap-meter__fill"
+                          style={{ width: `${fillPct}%` }}
+                        />
+                      </div>
+                      <span className="f6-cap-item__teu">
+                        {trip.capacityTeu !== null
+                          ? `${trip.usedTeu ?? '—'}/${trip.capacityTeu} TEU`
+                          : `Tải ${formatTeu(trip.usedTeu, 'chưa rõ')} · Sức chứa chưa có`}
+                      </span>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
         </div>
       ) : (
         <StateNotice
           kind="empty"
           title="Kế hoạch không sử dụng chuyến sà lan nào"
-          description="Chưa có chuyến với Barge Trip ID trong danh sách phân bổ."
+          description="Không có lô nào trong kế hoạch được phân cho một chuyến sà lan cụ thể."
         />
       )}
 

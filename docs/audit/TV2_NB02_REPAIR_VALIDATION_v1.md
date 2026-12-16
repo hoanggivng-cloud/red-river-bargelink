@@ -1,5 +1,7 @@
 # TV2-NB-02 — Notebook 02 Repair & Validation
 
+> **HISTORICAL ? nghi?m thu 05/12/2026.** B?n l?ch s? t? `e8c6e3b`; k?t qu? b?14 notebook ng?y16/12 n?m trong [QA_REPORT hi?n t?i](../../notebooks/tv2_research_workflow/QA_REPORT.md). Kh?ng ch?p ?o?n F5 b? d?n nh?m trong b?n working c?. C?c ???ng d?n worktree/Temp b?n d??i l? b?ng ch?ng m?i tr??ng c?.
+
 Hoàn tất báo cáo: **05/12/2026**. Các lần chạy và thư mục bằng chứng được bắt đầu ngày04/12, nên giữ tên phiên bản `nb02-repair-2026-12-04`, không đổi ngày nguồn lịch sử.
 
 **Kết luận: PASS — riêng Notebook 02 trên bản sao input đã chứng minh đúng hash.** Chạy sạch hai kernel độc lập, mỗi lần đủ **8/8 code cells, 13/13 checks**, không traceback, kết quả hai lần bằng nhau. **Không kết luận checkout nguồn trực tiếp đã được phục hồi**: chín HTML của checkout mới sai SHA; chạy trực tiếp trên checkout đó vẫn phải dừng. Không sửa guard, dữ liệu hoặc manifest lịch sử để đạt PASS.
