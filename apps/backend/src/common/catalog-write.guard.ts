@@ -71,10 +71,14 @@ export class CatalogWriteGuard implements CanActivate {
   }
 }
 
-/** Marks a catalogue/shipment write route: server-side default deny. */
-export function CatalogWrite() {
+/**
+ * Marks a catalogue/shipment write route: server-side default deny. With
+ * F14 auth the permission must be assigned explicitly (D10 roles); the flag,
+ * development/test environment and loopback peer are still required.
+ */
+export function CatalogWrite(permission: 'catalog:write' | 'shipment:write') {
   return applyDecorators(
-    BusinessMutation(null, { flag: 'CATALOG_WRITES_ENABLED' }),
+    BusinessMutation(permission, { flag: 'CATALOG_WRITES_ENABLED' }),
     UseGuards(CatalogWriteGuard),
     ApiForbiddenResponse({
       description:

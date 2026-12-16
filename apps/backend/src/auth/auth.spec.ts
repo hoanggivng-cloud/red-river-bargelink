@@ -33,7 +33,6 @@ describe('F14 configuration and cryptographic boundary', () => {
     expect(() => validateAuthEnvironment(env)).toThrow();
   });
   it.each([
-    'CATALOG_WRITES_ENABLED',
     'EIR_LOCAL_DEMO_ENABLED',
     'EIR_UPLOAD_ENABLED',
     'EIR_REVIEW_MUTATIONS_ENABLED',
@@ -43,7 +42,11 @@ describe('F14 configuration and cryptographic boundary', () => {
       validateAuthEnvironment({ ...testAuthConfig(), [flag]: 'true' }),
     ).toThrow();
   });
-  it.each(['RESEARCH_PLANNING_ENABLED', 'OPTIMIZER_RESEARCH_DEMO_ENABLED'])(
+  it.each([
+    'RESEARCH_PLANNING_ENABLED',
+    'OPTIMIZER_RESEARCH_DEMO_ENABLED',
+    'CATALOG_WRITES_ENABLED',
+  ])(
     'allows explicit isolated M3 %s but never shared/production writes',
     (flag) => {
       expect(
@@ -134,16 +137,26 @@ describe('F14 least-privilege permissions', () => {
     expect(permissionsFor([AuthRole.PLANNER])).toContain(
       'research:plan:create',
     );
+    // D10: business writes exist only on dedicated, explicitly assigned roles.
+    const writers: Record<string, string[]> = {
+      'catalog:write': [AuthRole.CATALOG_EDITOR],
+      'shipment:write': [AuthRole.SHIPMENT_EDITOR],
+      'shipment:import': [AuthRole.SHIPMENT_EDITOR],
+      'plan:create': [],
+      'admin:users': [],
+    };
     for (const role of Object.values(AuthRole)) {
-      for (const action of [
-        'catalog:write',
-        'shipment:write',
-        'shipment:import',
-        'plan:create',
-        'admin:users',
-      ])
-        expect(permissionsFor([role])).not.toContain(action);
+      for (const [action, allowed] of Object.entries(writers))
+        if (allowed.includes(role))
+          expect(permissionsFor([role])).toContain(action);
+        else expect(permissionsFor([role])).not.toContain(action);
     }
+    expect(permissionsFor([AuthRole.CATALOG_EDITOR])).not.toContain(
+      'shipment:write',
+    );
+    expect(permissionsFor([AuthRole.SHIPMENT_EDITOR])).not.toContain(
+      'catalog:write',
+    );
   });
 });
 describe('explicit synthetic bootstrap', () => {
@@ -158,6 +171,14 @@ describe('explicit synthetic bootstrap', () => {
   });
   it('requires an explicit valid secret, role and isolated database', () => {
     expect(bootstrapSettings(env()).roles).toEqual(['ADMIN']);
+  });
+  it('accepts the explicit D10 write roles for synthetic bootstrap', () => {
+    expect(
+      bootstrapSettings({
+        ...env(),
+        AUTH_BOOTSTRAP_ROLES: 'CATALOG_EDITOR,SHIPMENT_EDITOR',
+      }).roles,
+    ).toEqual(['CATALOG_EDITOR', 'SHIPMENT_EDITOR']);
   });
   it.each([
     { AUTH_BOOTSTRAP_PASSWORD: '' },
