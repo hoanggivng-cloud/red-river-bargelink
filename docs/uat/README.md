@@ -20,4 +20,4 @@ TV4 điều phối nghiệm thu; TV1 cung cấp bằng chứng solver, TV2 ngu�
 
 Xem [báo cáo BA](../ba/BA-REVIEW-REPORT.md), [kiểm thử kỹ thuật](../../tests/README.md) và [bằng chứng browser demo](../evidence/optimizer-live-browser/README.md).
 
-F14 UAT cần kiểm login đúng/sai, thiếu quyền, PLANNER tạo plan, OCR_UPLOADER upload, reviewer khác uploader confirm/reject, cấm self-review, ADMIN không ghi nghiệp vụ, expiry/logout/revoke và CSRF/Origin. [Checklist M4](f14-m4-browser-checklist.md) là nguồn kiểm kỹ thuật theo milestone, không thay trạng thái UAT hiện tại.
+F14 UAT cần kiểm login đúng/sai, thiếu quyền, PLANNER tạo plan, PLANNER upload EIR, PLANNER khác người upload confirm/reject (code v2 hiện dùng role kỹ thuật cũ OCR_UPLOADER/EIR_REVIEWER, ánh xạ sang PLANNER theo BA mục 6.14), cấm self-review, ADMIN không ghi nghiệp vụ, expiry/logout/revoke và CSRF/Origin. [Checklist M4](f14-m4-browser-checklist.md) là nguồn kiểm kỹ thuật theo milestone, không thay trạng thái UAT hiện tại.
