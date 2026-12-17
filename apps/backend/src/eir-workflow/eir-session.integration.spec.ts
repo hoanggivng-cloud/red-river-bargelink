@@ -173,9 +173,9 @@ integration(
       auth = app.get(AuthService);
       config = app.get(ConfigService);
       for (const roles of [
-        ['OCR_UPLOADER'],
-        ['EIR_REVIEWER'],
-        ['OCR_UPLOADER', 'EIR_REVIEWER'],
+        ['PLANNER'],
+        ['PLANNER'],
+        ['PLANNER'],
         ['VIEWER'],
       ] as const) {
         const name = 'm51-' + randomUUID();
@@ -277,19 +277,16 @@ integration(
       });
       expect(JSON.stringify(detail.body)).not.toContain('reviewerUserId');
     });
-    test('reviewer cannot upload; uploader cannot review', async () => {
-      const before = await db.phieuEir.count();
-      await postUpload(reviewer)
-        .field('dataLabel', 'synthetic')
-        .attach('file', syntheticPng(), 'synthetic.png')
-        .expect(403);
-      expect(await db.phieuEir.count()).toBe(before);
-      const d = await upload();
-      await post(base + '/' + d.document.id + '/reject', uploader)
+    test('both PLANNER accounts may upload but cannot review their own document', async () => {
+      const d = await upload(reviewer);
+      await post(base + '/' + d.document.id + '/reject', reviewer)
         .send({ ...snapshot(d), reason: 'no' })
         .expect(403);
+      expect(
+        await db.eirReviewAudit.count({ where: { eirId: d.document.id } }),
+      ).toBe(0);
     });
-    test('self-review denied with both roles; no audit/status change', async () => {
+    test('self-review denied with a single PLANNER role; no audit/status change', async () => {
       const d = await upload(both);
       await post(base + '/' + d.document.id + '/reject', both)
         .send({ ...snapshot(d), reason: 'no' })

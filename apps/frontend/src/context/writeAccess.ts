@@ -9,6 +9,8 @@ export type CapabilitiesState =
   | { kind: 'error' }
 
 export type CatalogWriteAccess = {
+  blockedBy?: 'session' | 'role' | 'capability' | 'readiness'
+  visible?: boolean
   canWrite: boolean
   /** Vietnamese explanation shown next to disabled write actions. */
   reason: string | null

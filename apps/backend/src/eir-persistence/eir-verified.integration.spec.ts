@@ -136,8 +136,8 @@ integration(
         );
         return auth.authenticate(login.token);
       }
-      uploader = await account(['OCR_UPLOADER', 'EIR_REVIEWER']);
-      reviewer = await account(['EIR_REVIEWER']);
+      uploader = await account(['PLANNER']);
+      reviewer = await account(['PLANNER']);
       viewer = await account(['VIEWER']);
     });
     afterAll(async () => {
@@ -234,7 +234,7 @@ integration(
         actorId: reviewer.userId,
       });
     });
-    test('self review denied even with both roles', async () => {
+    test('self review denied even with a single PLANNER role', async () => {
       const c = await fixture();
       await expect(
         lifecycle.reject({ ...c, reason: 'no' }, uploader),

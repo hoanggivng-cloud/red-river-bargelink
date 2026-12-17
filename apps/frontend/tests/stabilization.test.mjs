@@ -45,7 +45,7 @@ test('AUD-01: Backend write access is closed while loading, on error and when th
   ]) {
     const access = resolveCatalogWriteAccess('api', state)
     assert.equal(access.canWrite, false)
-    assert.match(access.reason, /khóa|chỉ đọc|Đang kiểm tra/)
+    assert.match(access.reason, /khóa|chỉ đọc|Đang kiểm tra|phiên đăng nhập/)
   }
   assert.equal(resolveCatalogWriteAccess('api', {
     kind:'ready',capabilities:{...CLOSED_CAPABILITIES,catalogWrites:true}

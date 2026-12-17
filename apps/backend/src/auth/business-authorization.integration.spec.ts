@@ -148,7 +148,7 @@ integration(
           >`SELECT current_database() AS name`
         )[0].name,
       ).toBe(decodeURIComponent(new URL(database!).pathname.slice(1)));
-      for (const role of Object.values(AuthRole)) {
+      for (const role of [AuthRole.ADMIN, AuthRole.PLANNER, AuthRole.VIEWER]) {
         const username = 'm3-' + role.toLowerCase() + '-' + randomUUID();
         names.set(role, username);
         users.push(
@@ -191,16 +191,14 @@ integration(
       expect(spy).not.toHaveBeenCalled();
       spy.mockRestore();
     });
-    it.each([
-      AuthRole.ADMIN,
-      AuthRole.VIEWER,
-      AuthRole.OCR_UPLOADER,
-      AuthRole.EIR_REVIEWER,
-    ])('denies role %s without implicit ADMIN grant', async (role) => {
-      await post('research-planning/plans', await login(role))
-        .send(dto())
-        .expect(403);
-    });
+    it.each([AuthRole.ADMIN, AuthRole.VIEWER])(
+      'denies role %s without implicit ADMIN grant',
+      async (role) => {
+        await post('research-planning/plans', await login(role))
+          .send(dto())
+          .expect(403);
+      },
+    );
     it('accepts an authenticated PLANNER HTTP admission only when existing research gates allow it', async () => {
       const session = await login(AuthRole.PLANNER);
       await post('m3-authorization-probe', session).send({}).expect(204);
@@ -273,8 +271,8 @@ integration(
         .send({ ...dto(), roles: ['PLANNER'] })
         .expect(403);
     });
-    it('denies catalog/shipments and real Excel import to ADMIN even with a forced test flag', async () => {
-      const session = await login(AuthRole.ADMIN);
+    it('denies all business writes to VIEWER even with a forced test flag', async () => {
+      const session = await login(AuthRole.VIEWER);
       config.set('CATALOG_WRITES_ENABLED', true);
       for (const path of ['locations', 'routes', 'tariffs', 'shipments']) {
         await post(path, session).send({}).expect(403);
@@ -314,7 +312,7 @@ integration(
         .expect(200);
     });
     it('does not activate EIR local-store persistence or invent verified actors in M3', async () => {
-      const session = await login(AuthRole.EIR_REVIEWER);
+      const session = await login(AuthRole.PLANNER);
       config.set('EIR_LOCAL_DEMO_ENABLED', true);
       const res = await post(
         'eirs/local-demo/documents/' + randomUUID() + '/confirm',

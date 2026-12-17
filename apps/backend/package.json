@@ -27,7 +27,8 @@
     "tv2:import-research-routes": "tsx scripts/import-tv2-research-routes.ts",
     "postinstall": "prisma generate",
     "auth:bootstrap": "tsx scripts/bootstrap-auth.ts",
-    "eir:originals:cleanup": "tsx scripts/cleanup-eir-originals.ts"
+    "eir:originals:cleanup": "tsx scripts/cleanup-eir-originals.ts",
+    "auth:migrate-roles": "tsx scripts/migrate-auth-roles.ts"
   },
   "dependencies": {
     "@fast-csv/parse": "4.3.6",

@@ -294,7 +294,7 @@ function SessionEirWorkspaceContent() {
         </p>
       )}
 
-      <SectionCard
+      <div hidden={!auth.session || auth.session.kind!=='authenticated' || !auth.session.permissions.includes('eir:upload')}><SectionCard
         title="1. Tiếp nhận chứng từ EIR &amp; chạy OCR"
         description="Chọn chứng từ synthetic PDF/JPEG/PNG. NestJS gọi OCR và chỉ lưu hồ sơ pending khi OCR/validator xử lý thành công."
         headerRight={
@@ -390,8 +390,8 @@ function SessionEirWorkspaceContent() {
             </p>
             {!canUpload && (
               <p className="form-note">
-                Chỉ OCR_UPLOADER có quyền tải lên; EIR_REVIEWER có quyền review
-                riêng.
+                PLANNER cần quyền tải lên và Backend sẵn sàng. Người review
+                phải là một tài khoản PLANNER khác người tải lên.
               </p>
             )}
           </div>
@@ -461,7 +461,7 @@ function SessionEirWorkspaceContent() {
                     >
                       <span className="session-eir__queue-text">
                         <span className="eir-queue-item__title">
-                          {d.document.originalFilename ?? 'Không có tên tệp'}
+                          {d.document.originalFilename ?? 'Không có tên tệp'}{d.reviewEligibility.isOwnUpload===true?' · EIR tôi đã tải lên':d.document.status==='pending'?' · Chờ duyệt':''}
                         </span>
                         <span className="cell-secondary">
                           {formatDateTimeVn(d.document.uploadedAt)} (UTC+7)
@@ -479,7 +479,7 @@ function SessionEirWorkspaceContent() {
             </div>
           </div>
         </div>
-      </SectionCard>
+      </SectionCard></div>
 
       {error && (
         <div className="feedback-banner feedback-banner--error" role="alert">
@@ -641,7 +641,7 @@ function SessionEirWorkspaceContent() {
                   <fieldset
                     key={page.pageNumber}
                     className="session-eir__page"
-                    disabled={!canReview || busy}
+                    hidden={!canReview} disabled={!canReview || busy}
                   >
                     <legend>Trang {page.pageNumber}</legend>
                     <div className="eir-form-grid">
@@ -737,7 +737,7 @@ function SessionEirWorkspaceContent() {
                   className="field-input"
                   value={reason}
                   maxLength={500}
-                  disabled={!canReview || busy}
+                  hidden={!canReview} disabled={!canReview || busy}
                   placeholder="Ví dụ: ảnh mờ, phiếu sai lô…"
                   onChange={(e) => setReason(e.target.value)}
                 />
@@ -746,7 +746,7 @@ function SessionEirWorkspaceContent() {
                 <button
                   type="button"
                   className="btn btn--secondary"
-                  disabled={!canReview || busy || !draft.length}
+                  hidden={!canReview} disabled={!canReview || busy || !draft.length}
                   onClick={() => {
                     if (!canReview) return
                     void execute(async () => {
@@ -773,6 +773,7 @@ function SessionEirWorkspaceContent() {
                 <button
                   type="button"
                   className="btn btn--primary"
+                  hidden={!canReview}
                   disabled={
                     !canReview ||
                     busy ||
@@ -798,7 +799,7 @@ function SessionEirWorkspaceContent() {
                 <button
                   type="button"
                   className="btn btn--danger"
-                  disabled={!canReview || busy || !reason.trim()}
+                  hidden={!canReview} disabled={!canReview || busy || !reason.trim()}
                   onClick={() => {
                     if (canReview && reason.trim())
                       void execute(

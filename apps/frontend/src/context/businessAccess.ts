@@ -76,44 +76,82 @@ export function resolveBusinessAccess(
   capabilities: CapabilitiesState | undefined,
   auth: AuthState = getAuthSnapshot(),
 ) {
-  if (mode === 'mock') return { canWrite: true, reason: null }
-  if (capabilities?.kind === 'loading')
-    return {
-      canWrite: false,
-      reason: 'Đang kiểm tra quyền và capability của Backend…',
-    }
-  if (capabilities?.kind !== 'ready')
-    return {
-      canWrite: false,
-      reason: 'Không xác định được capability; thao tác ghi đang bị khóa.',
-    }
+  if (mode === 'mock' && auth.kind !== 'authenticated')
+    return { canWrite: true, reason: null }
   const policy = policies[action]
-  if (capabilities.capabilities[policy.capability] !== true)
+  if (auth.kind === 'loading' || auth.busy)
     return {
       canWrite: false,
-      reason: 'Máy chủ đang ở chế độ chỉ đọc hoặc chưa bật chức năng này.',
+      reason: 'Đang xác nhận phiên đăng nhập. Vui lòng chờ.',
+      blockedBy: 'session' as const,
     }
-  if (auth.kind !== 'authenticated')
+  if (auth.kind !== 'authenticated' || auth.session?.kind !== 'authenticated')
     return {
       canWrite: false,
       reason:
-        'Cần phiên đăng nhập Backend hợp lệ; danh tính Demo không cấp quyền ghi.',
-    }
-  if (!policy.gate)
-    return {
-      canWrite: false,
-      reason: action.startsWith('eir')
-        ? 'EIR vẫn chỉ đọc: luồng review có xác minh chưa mở cho trình duyệt; cần gate nghiệp vụ và uploader hợp lệ.'
-        : 'Chức năng ghi này chưa được cấp quyền theo hợp đồng M3.',
+        auth.kind === 'expired'
+          ? 'Phiên đã hết hạn hoặc bị thu hồi. Vui lòng đăng nhập lại.'
+          : 'Chưa xác nhận được phiên đăng nhập Backend. Vui lòng đăng nhập hoặc kiểm tra lại kết nối.',
+      blockedBy: 'session' as const,
     }
   if (
-    capabilities.capabilities.authentication !== 'session' ||
-    !hasSessionPermission(policy.permission, auth)
+    Date.parse(auth.session.expiresAt) <= Date.now() ||
+    Date.parse(auth.session.idleExpiresAt) <= Date.now()
+  )
+    return {
+      canWrite: false,
+      reason: 'Phiên đã hết hạn. Vui lòng đăng nhập lại.',
+      blockedBy: 'session' as const,
+    }
+  if (
+    !policy.permission ||
+    !auth.session.permissions.some((p) => p === policy.permission)
   )
     return {
       canWrite: false,
       reason:
-        'Phiên chưa được xác nhận hoặc không có quyền thực hiện thao tác này.',
+        'Chế độ chỉ xem. Vai trò hiện tại được phép tra cứu nhưng không được thay đổi dữ liệu tại chức năng này.',
+      blockedBy: 'role' as const,
+    }
+  if (!hasSessionPermission(policy.permission, auth))
+    return {
+      canWrite: false,
+      reason:
+        'Phiên cần được xác nhận lại trước khi ghi dữ liệu. Vui lòng kiểm tra lại phiên.',
+      blockedBy: 'session' as const,
+    }
+  if (capabilities?.kind === 'loading')
+    return {
+      canWrite: false,
+      reason: 'Đang kiểm tra khả năng cung cấp chức năng của Backend…',
+      blockedBy: 'capability' as const,
+    }
+  if (capabilities?.kind !== 'ready')
+    return {
+      canWrite: false,
+      reason:
+        'Chưa xác định được trạng thái Backend; thao tác ghi đang bị khóa.',
+      blockedBy: 'capability' as const,
+    }
+  if (capabilities.capabilities.authentication !== 'session')
+    return {
+      canWrite: false,
+      reason: 'Backend chưa sẵn sàng xác thực phiên cho chức năng này.',
+      blockedBy: 'capability' as const,
+    }
+  if (capabilities.capabilities[policy.capability] !== true)
+    return {
+      canWrite: false,
+      reason:
+        'Vai trò có quyền thao tác, nhưng chức năng đang bị khóa bởi cấu hình hoặc trạng thái sẵn sàng của Backend.',
+      blockedBy: 'capability' as const,
+    }
+  if (!policy.gate)
+    return {
+      canWrite: false,
+      reason:
+        'Chức năng chưa sẵn sàng theo gate nghiệp vụ hiện tại; quyền tài khoản không tự mở chức năng.',
+      blockedBy: 'readiness' as const,
     }
   return { canWrite: true, reason: null }
 }

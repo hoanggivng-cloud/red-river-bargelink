@@ -3,7 +3,11 @@ import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { Test } from '@nestjs/testing';
 import ExcelJS from 'exceljs';
-import request from 'supertest';
+import {
+  businessRequest as request,
+  initializeBusinessSessions,
+  cleanupBusinessSessions,
+} from './business-session-fixture';
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { setupApp } from '../src/setup';
@@ -260,6 +264,7 @@ databaseDescribe('Excel imports API (PostgreSQL/PostGIS integration)', () => {
     app = testingModule.createNestApplication();
     setupApp(app);
     await app.init();
+    await initializeBusinessSessions(app);
     prisma = app.get(PrismaService);
     const checks = await prisma.$queryRaw<
       Array<{ database_name: string; postgis_version: string | null }>
@@ -301,11 +306,14 @@ databaseDescribe('Excel imports API (PostgreSQL/PostGIS integration)', () => {
         });
       }
     } finally {
-      await app?.close();
+      if (app) {
+        await cleanupBusinessSessions(app);
+        await app.close();
+      }
     }
   });
 
-  it('validates without writes, imports dependent sheets atomically, and rejects re-import', async () => {
+  it('validates mixed sheets without writes, rejects mixed commit, imports authorized shipments atomically and rejects re-import', async () => {
     const workbook = await makeWorkbook(prefix);
     const dryRun = await request(
       app.getHttpServer() as Parameters<typeof request>[0],
@@ -370,11 +378,82 @@ databaseDescribe('Excel imports API (PostgreSQL/PostGIS integration)', () => {
       await prisma.diemNut.count({ where: { code: `${prefix}-RB` } }),
     ).toBe(0);
 
+    // No v3 role may atomically write both catalog and shipments. Keep the
+    // mixed workbook negative; create its catalog dependencies as real ADMIN.
+    const countBefore = await prisma.loHang.count();
+    await request(app.getHttpServer() as Parameters<typeof request>[0])
+      .post('/api/v1/imports/excel')
+      .attach('file', workbook, 'mixed.xlsx')
+      .expect(403);
+    expect(await prisma.loHang.count()).toBe(countBefore);
+    expect(
+      await prisma.diemNut.count({
+        where: { code: { in: [`${prefix}-A`, `${prefix}-B`] } },
+      }),
+    ).toBe(0);
+    const nodes = [];
+    for (const suffix of ['A', 'B']) {
+      const res = await request(
+        app.getHttpServer() as Parameters<typeof request>[0],
+      )
+        .post('/api/v1/locations')
+        .send({
+          code: `${prefix}-${suffix}`,
+          name: 'Synthetic Excel dependency ' + suffix,
+          nodeType: suffix === 'A' ? 'icd' : 'seaport',
+          longitude: suffix === 'A' ? 106.1 : 106.7,
+          latitude: suffix === 'A' ? 21.1 : 20.9,
+          dataLabel: 'synthetic',
+          sourceName: 'excel-import-e2e',
+        })
+        .expect(201);
+      nodes.push((res.body as { id: string }).id);
+    }
+    const route = await request(
+      app.getHttpServer() as Parameters<typeof request>[0],
+    )
+      .post('/api/v1/routes')
+      .send({
+        code: `${prefix}-R`,
+        originNodeId: nodes[0],
+        destinationNodeId: nodes[1],
+        mode: 'road',
+        distanceKm: 110,
+        durationHours: 2.5,
+        dataLabel: 'synthetic',
+        sourceName: 'excel-import-e2e',
+      })
+      .expect(201);
+    await request(app.getHttpServer() as Parameters<typeof request>[0])
+      .post('/api/v1/tariffs')
+      .send({
+        code: `${prefix}-T`,
+        name: 'Synthetic rate',
+        mode: 'road',
+        feeKind: 'linehaul',
+        basis: 'per_teu',
+        amountVnd: '1250000',
+        routeId: (route.body as { id: string }).id,
+        validFrom: '2026-01-01T00:00:00Z',
+        dataLabel: 'synthetic',
+        sourceName: 'excel-import-e2e',
+      })
+      .expect(201);
+    const shipmentBook = new ExcelJS.Workbook();
+    await shipmentBook.xlsx.load(
+      workbook as unknown as Parameters<typeof shipmentBook.xlsx.load>[0],
+    );
+    for (const name of ['Locations', 'Routes', 'Tariffs'])
+      shipmentBook.removeWorksheet(name);
+    const shipmentWorkbook = Buffer.from(await shipmentBook.xlsx.writeBuffer());
+    const auditBefore = await prisma.businessWriteAudit.count({
+      where: { action: 'excel_import.import' },
+    });
     const imported = await request(
       app.getHttpServer() as Parameters<typeof request>[0],
     )
       .post('/api/v1/imports/excel')
-      .attach('file', workbook, {
+      .attach('file', shipmentWorkbook, {
         filename: 'import.xlsx',
         contentType:
           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -382,9 +461,14 @@ databaseDescribe('Excel imports API (PostgreSQL/PostGIS integration)', () => {
       .expect(201);
     expect(imported.body).toMatchObject({
       status: 'imported',
-      totalRows: 5,
-      rowCounts: { Locations: 2, Routes: 1, Tariffs: 1, Shipments: 1 },
+      totalRows: 1,
+      rowCounts: { Locations: 0, Routes: 0, Tariffs: 0, Shipments: 1 },
     });
+    expect(
+      await prisma.businessWriteAudit.count({
+        where: { action: 'excel_import.import' },
+      }),
+    ).toBe(auditBefore + 1);
     const tariff = await prisma.bieuPhi.findUnique({
       where: {
         code_validFrom: {
@@ -400,7 +484,7 @@ databaseDescribe('Excel imports API (PostgreSQL/PostGIS integration)', () => {
 
     await request(app.getHttpServer() as Parameters<typeof request>[0])
       .post('/api/v1/imports/excel')
-      .attach('file', workbook, {
+      .attach('file', shipmentWorkbook, {
         filename: 'import.xlsx',
         contentType:
           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

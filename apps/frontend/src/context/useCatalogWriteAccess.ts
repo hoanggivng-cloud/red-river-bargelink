@@ -1,3 +1,4 @@
+import { hasSessionPermission } from './authSession'
 import { useAuthSession } from './useAuthSession'
 import { useDataMode } from './useDataMode'
 import { resolveCatalogWriteAccess, type CatalogWriteAccess, type CatalogWriteAction } from './writeAccess'
@@ -10,5 +11,6 @@ import { resolveCatalogWriteAccess, type CatalogWriteAccess, type CatalogWriteAc
 export function useCatalogWriteAccess(action: CatalogWriteAction = 'catalogWrite'): CatalogWriteAccess {
   const auth = useAuthSession()
   const { dataMode, capabilities } = useDataMode()
-  return resolveCatalogWriteAccess(dataMode, capabilities, action, auth)
+  const permission = action==='catalogWrite'?'catalog:write':action==='shipmentImport'?'shipment:import':'shipment:write'
+  return {...resolveCatalogWriteAccess(dataMode, capabilities, action, auth),visible:auth.kind==='authenticated'?hasSessionPermission(permission,auth):dataMode==='mock'}
 }
