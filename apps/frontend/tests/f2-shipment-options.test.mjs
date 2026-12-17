@@ -46,13 +46,13 @@ function location(id, code, { isActive = false, tv2Provenance = null } = {}) {
   }
 }
 
-function render(locations) {
+function render(locations, editing = null) {
   return renderToStaticMarkup(createElement(
     DataModeContext.Provider,
     { value: { dataMode: 'api', dataService: { createShipment: async () => ({}) } } },
     createElement(ShipmentFormModal, {
       open: true,
-      editing: null,
+      editing,
       locations,
       locationsError: null,
       onClose() {},
@@ -83,7 +83,7 @@ test('F2 accepts synthetic non-TV2 nodes and excludes unverified TV2 locations',
   for (const content of selects) {
     assert.match(content, /value="id-kcn"/)
     assert.match(content, /value="id-port"/)
-    assert.match(content, /<option value="id-research" disabled="">TV2-PENDING/)
+    assert.doesNotMatch(content, /value="id-research"/)
   }
   assert.match(selects[0], /SYNTHETIC-ORIGIN · SYNTHETIC-ORIGIN location/)
   assert.match(selects[1], /SYNTHETIC-DESTINATION · SYNTHETIC-DESTINATION location/)
@@ -109,6 +109,24 @@ test('F2 disables shipment creation when no eligible locations exist', () => {
     )
 
   assert.deepEqual(selects, [0, 0])
-  assert.match(markup, /Cần tối thiểu 2 địa điểm đủ điều kiện/)
+  assert.match(markup, /Chưa có địa điểm đủ điều kiện vận hành/)
   assert.match(markup, /disabled=""[^>]*>Tạo lô hàng/)
+})
+
+
+test('F2 explains excluded counts and accepts TV2 only with the existing verified readiness contract',()=>{
+ const provenance={verificationStatus:'VERIFIED',fieldVerified:true,logisticsReady:true}
+ const markup=render([location('one','ONE',{tv2Provenance:provenance}),location('two','TWO'),location('bad','BAD',{tv2Provenance:{...provenance,logisticsReady:false}})])
+ assert.match(markup,/value="one"/);assert.doesNotMatch(markup,/value="bad"/)
+ assert.match(markup,/Chỉ hiển thị địa điểm đủ điều kiện vận hành/);assert.match(markup,/1 địa điểm chưa đủ điều kiện/)
+})
+test('F2 edit preserves missing legacy location references as disabled view-only values without remapping',()=>{
+ const origin=location('legacy-origin','LEGACY-O'),destination=location('legacy-destination','LEGACY-D')
+ const markup=render([location('one','ONE'),location('two','TWO')],{referenceCode:'Legacy synthetic',originNodeId:origin.id,destinationNodeId:destination.id,originNode:origin,destinationNode:destination,containers20ft:1,containers40ft:0,readyAt:'2026-12-20T00:00:00Z',cutoffAt:'2026-12-21T00:00:00Z',dataLabel:'synthetic',sourceName:'synthetic fixture',sourceUrl:null,sourceRetrievedAt:null})
+ assert.match(markup,/<option value="legacy-origin" disabled="" selected="">/)
+ assert.match(markup,/<option value="legacy-destination" disabled="" selected="">/)
+ assert.match(markup,/không tự thay thế/)
+})
+test('F2 one eligible location keeps save disabled and calls for two distinct endpoints',()=>{
+ const markup=render([location('one','ONE')]);assert.match(markup,/2 địa điểm đủ điều kiện vận hành khác nhau/);assert.match(markup,/disabled=""[^>]*>Tạo lô hàng/)
 })

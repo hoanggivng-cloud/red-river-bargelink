@@ -1,10 +1,10 @@
+import { shipmentLocationOptions } from '../../utils/shipmentLocationOptions'
 import { useState, type FormEvent } from 'react'
 import { formatApiError } from '../../api/client'
 import { useDataMode } from '../../context/useDataMode'
 import {
   DATA_LABEL_META,
   DATA_LABELS,
-  NODE_TYPE_LABELS,
   type DataLabel,
   type LocationRecord,
 } from '../../types/catalog'
@@ -45,15 +45,6 @@ type FormValues = {
 
 type FieldErrors = Partial<Record<keyof FormValues | 'containerSum', string>>
 
-function isShipmentLocationSelectable(location: LocationRecord): boolean {
-  const provenance = location.tv2Provenance
-  if (!provenance) return true
-  return (
-    provenance.verificationStatus !== 'PENDING' &&
-    provenance.fieldVerified &&
-    provenance.logisticsReady
-  )
-}
 
 function toInitialValues(editing: ShipmentRecord | null): FormValues {
   if (!editing) {
@@ -243,35 +234,7 @@ export function ShipmentFormModal({
       ? previewN20 + 2 * previewN40
       : null
 
-  const locationOptions = (() => {
-    const byId = new Map<
-      string,
-      { id: string; label: string; isSelectable: boolean }
-    >()
-    for (const loc of locations) {
-      const isSelectable = isShipmentLocationSelectable(loc)
-      byId.set(loc.id, {
-        id: loc.id,
-        label: `${loc.code} · ${loc.name} · ${NODE_TYPE_LABELS[loc.nodeType]}${isSelectable ? '' : ' · TV2 nghiên cứu — chưa đủ điều kiện, chỉ xem'}`,
-        isSelectable,
-      })
-    }
-    if (editing) {
-      for (const node of [editing.originNode, editing.destinationNode]) {
-        if (!byId.has(node.id)) {
-          byId.set(node.id, {
-            id: node.id,
-            label: `${node.code} · ${node.name} · ${NODE_TYPE_LABELS[node.nodeType]} · TV2 nghiên cứu — chưa đủ điều kiện, chỉ xem`,
-            isSelectable: false,
-          })
-        }
-      }
-    }
-    return [...byId.values()]
-  })()
-  const selectableLocationCount = locationOptions.filter(
-    (option) => option.isSelectable,
-  ).length
+  const {options:locationOptions,eligibleCount:selectableLocationCount,excludedCount}=shipmentLocationOptions(locations,editing)
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
@@ -353,8 +316,7 @@ export function ShipmentFormModal({
 
         {!locationsError && selectableLocationCount < 2 && (
           <div className="form-note">
-            Cần tối thiểu 2 địa điểm đủ điều kiện trong Danh mục Địa điểm. Các
-            điểm TV2 PENDING/chưa sẵn sàng không thể dùng cho lô hàng.
+            {selectableLocationCount===0?'Chưa có địa điểm đủ điều kiện vận hành.':'Cần tối thiểu 2 địa điểm đủ điều kiện vận hành khác nhau.'} Các điểm nghiên cứu vẫn có thể tra cứu trong Danh mục; không thể tạo lô với các điểm này.
           </div>
         )}
 
@@ -390,6 +352,7 @@ export function ShipmentFormModal({
           )}
         </label>
 
+        <p className="field-hint" id="shipment-location-policy">Chỉ hiển thị địa điểm đủ điều kiện vận hành. {excludedCount>0&&`${excludedCount} địa điểm chưa đủ điều kiện trong dữ liệu đã tải được ẩn khỏi lựa chọn mới.`} {editing&&'Tham chiếu địa điểm cũ được giữ để xem; không tự thay thế. Backend vẫn kiểm tra tính hợp lệ khi lưu.'}</p>
         <div className="form-grid-2">
           <label className="form-field">
             <span>
@@ -397,7 +360,7 @@ export function ShipmentFormModal({
             </span>
             <select
               className="field-select"
-              value={values.originNodeId}
+              aria-describedby="shipment-location-policy" value={values.originNodeId}
               disabled={submitting || selectableLocationCount === 0}
               onChange={(e) => setField('originNodeId', e.target.value)}
             >
@@ -419,7 +382,7 @@ export function ShipmentFormModal({
             </span>
             <select
               className="field-select"
-              value={values.destinationNodeId}
+              aria-describedby="shipment-location-policy" value={values.destinationNodeId}
               disabled={submitting || selectableLocationCount === 0}
               onChange={(e) => setField('destinationNodeId', e.target.value)}
             >
