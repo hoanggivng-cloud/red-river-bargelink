@@ -506,14 +506,19 @@ try {
   await field(a, "Nhãn dữ liệu", "synthetic");
   await field(a, "Tên nguồn", "recovery-browser-fixture");
   await field(a, "Cảng / Điểm đến", origin.id);
-  await button(a, "Tạo lô hàng");
+  // Identical endpoints must be flagged immediately, before any submit attempt.
   await wait(
     a,
-    `document.querySelectorAll('[role=dialog] .field-error').length>0`,
-    "same endpoint validation",
+    `document.querySelector('#shipment-location-pair-error')?.innerText==='Điểm xuất phát và điểm đến phải khác nhau.'`,
+    "same endpoint inline validation",
   );
-  assert(await ev(a, `document.body.innerText.includes('khác')`));
+  assert.equal(await disabled(a, "Tạo lô hàng"), true);
   await field(a, "Cảng / Điểm đến", destination.id);
+  await wait(
+    a,
+    `!document.querySelector('#shipment-location-pair-error')`,
+    "same endpoint validation cleared",
+  );
   await button(a, "Tạo lô hàng");
   await wait(
     a,

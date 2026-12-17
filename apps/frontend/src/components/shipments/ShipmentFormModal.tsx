@@ -1,4 +1,11 @@
 import { shipmentLocationOptions } from '../../utils/shipmentLocationOptions'
+import {
+  parseNonNegativeInt,
+  shipmentLocationPairError,
+  validateShipmentForm,
+  type ShipmentFieldErrors,
+  type ShipmentFormValues,
+} from '../../utils/shipmentFormValidation'
 import { useState, type FormEvent } from 'react'
 import { formatApiError } from '../../api/client'
 import { useDataMode } from '../../context/useDataMode'
@@ -8,15 +15,8 @@ import {
   type DataLabel,
   type LocationRecord,
 } from '../../types/catalog'
-import {
-  POSTGRES_INTEGER_MAX,
-  type CreateShipmentInput,
-  type ShipmentRecord,
-} from '../../types/shipments'
-import {
-  datetimeLocalVnToIso,
-  isoToDatetimeLocalVn,
-} from '../../utils/formatters'
+import type { ShipmentRecord } from '../../types/shipments'
+import { isoToDatetimeLocalVn } from '../../utils/formatters'
 import { AlertCircleIcon } from '../icons/AppIcons'
 import { ModalDialog } from '../ui/ModalDialog'
 
@@ -29,24 +29,7 @@ type ShipmentFormModalProps = {
   onSaved: (record: ShipmentRecord, mode: 'create' | 'edit') => void
 }
 
-type FormValues = {
-  referenceCode: string
-  originNodeId: string
-  destinationNodeId: string
-  containers20ft: string
-  containers40ft: string
-  readyAt: string
-  cutoffAt: string
-  dataLabel: DataLabel | ''
-  sourceName: string
-  sourceUrl: string
-  sourceRetrievedAt: string
-}
-
-type FieldErrors = Partial<Record<keyof FormValues | 'containerSum', string>>
-
-
-function toInitialValues(editing: ShipmentRecord | null): FormValues {
+function toInitialValues(editing: ShipmentRecord | null): ShipmentFormValues {
   if (!editing) {
     return {
       referenceCode: '',
@@ -77,120 +60,6 @@ function toInitialValues(editing: ShipmentRecord | null): FormValues {
   }
 }
 
-function parseNonNegativeInt(raw: string): number | null {
-  const trimmed = raw.trim()
-  if (!/^\d+$/.test(trimmed)) return null
-  const num = Number(trimmed)
-  if (!Number.isSafeInteger(num) || num < 0 || num > POSTGRES_INTEGER_MAX) {
-    return null
-  }
-  return num
-}
-
-function validateForm(values: FormValues): {
-  errors: FieldErrors
-  parsed?: CreateShipmentInput
-} {
-  const errors: FieldErrors = {}
-  const referenceCode = values.referenceCode.trim()
-  const sourceName = values.sourceName.trim()
-  const sourceUrl = values.sourceUrl.trim()
-
-  if (referenceCode.length > 100) {
-    errors.referenceCode = 'Mã tham chiếu tối đa 100 ký tự.'
-  }
-
-  if (!values.originNodeId) errors.originNodeId = 'Vui lòng chọn điểm đi.'
-  if (!values.destinationNodeId)
-    errors.destinationNodeId = 'Vui lòng chọn điểm đến.'
-  if (
-    values.originNodeId &&
-    values.destinationNodeId &&
-    values.originNodeId === values.destinationNodeId
-  ) {
-    errors.destinationNodeId = 'Điểm đến phải khác điểm xuất phát.'
-  }
-
-  const n20 = parseNonNegativeInt(values.containers20ft)
-  const n40 = parseNonNegativeInt(values.containers40ft)
-  if (n20 === null) {
-    errors.containers20ft =
-      'Số container 20 ft phải là số nguyên không âm (0 – 2.147.483.647).'
-  }
-  if (n40 === null) {
-    errors.containers40ft =
-      'Số container 40 ft phải là số nguyên không âm (0 – 2.147.483.647).'
-  }
-  if (n20 !== null && n40 !== null && n20 + n40 <= 0) {
-    errors.containerSum =
-      'Tổng số container (20 ft + 40 ft) phải lớn hơn 0.'
-  }
-
-  const readyIso = datetimeLocalVnToIso(values.readyAt)
-  if (!values.readyAt.trim()) {
-    errors.readyAt = 'Vui lòng chọn thời điểm hàng sẵn sàng.'
-  } else if (!readyIso) {
-    errors.readyAt = 'Thời điểm hàng sẵn sàng không hợp lệ.'
-  }
-
-  const cutoffIso = datetimeLocalVnToIso(values.cutoffAt)
-  if (!values.cutoffAt.trim()) {
-    errors.cutoffAt = 'Vui lòng chọn thời điểm cut-off.'
-  } else if (!cutoffIso) {
-    errors.cutoffAt = 'Thời điểm cut-off không hợp lệ.'
-  } else if (
-    readyIso &&
-    new Date(cutoffIso).getTime() <= new Date(readyIso).getTime()
-  ) {
-    errors.cutoffAt = 'Thời điểm cut-off phải sau thời điểm hàng sẵn sàng.'
-  }
-
-  if (!values.dataLabel) errors.dataLabel = 'Vui lòng chọn nhãn dữ liệu.'
-  if (!sourceName) errors.sourceName = 'Vui lòng nhập tên nguồn.'
-  else if (sourceName.length > 200)
-    errors.sourceName = 'Tên nguồn tối đa 200 ký tự.'
-
-  if (sourceUrl.length > 1000) {
-    errors.sourceUrl = 'URL nguồn tối đa 1000 ký tự.'
-  }
-
-  let retrievedIso: string | null = null
-  if (values.sourceRetrievedAt.trim()) {
-    retrievedIso = datetimeLocalVnToIso(values.sourceRetrievedAt)
-    if (!retrievedIso) {
-      errors.sourceRetrievedAt = 'Thời điểm lấy nguồn không hợp lệ.'
-    }
-  }
-
-  if (
-    Object.keys(errors).length > 0 ||
-    n20 === null ||
-    n40 === null ||
-    !readyIso ||
-    !cutoffIso ||
-    !values.dataLabel
-  ) {
-    return { errors }
-  }
-
-  return {
-    errors,
-    parsed: {
-      referenceCode: referenceCode || null,
-      originNodeId: values.originNodeId,
-      destinationNodeId: values.destinationNodeId,
-      containers20ft: n20,
-      containers40ft: n40,
-      readyAt: readyIso,
-      cutoffAt: cutoffIso,
-      dataLabel: values.dataLabel,
-      sourceName,
-      sourceUrl: sourceUrl || null,
-      sourceRetrievedAt: retrievedIso,
-    },
-  }
-}
-
 export function ShipmentFormModal({
   open,
   editing,
@@ -200,17 +69,20 @@ export function ShipmentFormModal({
   onSaved,
 }: ShipmentFormModalProps) {
   const { dataService } = useDataMode()
-  const [values, setValues] = useState<FormValues>(() =>
+  const [values, setValues] = useState<ShipmentFormValues>(() =>
     toInitialValues(editing),
   )
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
+  const [fieldErrors, setFieldErrors] = useState<ShipmentFieldErrors>({})
   const [submitError, setSubmitError] = useState<{
     message: string
     details: string[]
   } | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
-  const setField = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
+  const setField = <K extends keyof ShipmentFormValues>(
+    key: K,
+    value: ShipmentFormValues[K],
+  ) => {
     setValues((prev) => ({ ...prev, [key]: value }))
     setFieldErrors((prev) => {
       if (!prev[key] && !(key === 'containers20ft' || key === 'containers40ft')) {
@@ -234,13 +106,27 @@ export function ShipmentFormModal({
       ? previewN20 + 2 * previewN40
       : null
 
-  const {options:locationOptions,eligibleCount:selectableLocationCount,excludedCount}=shipmentLocationOptions(locations,editing)
+  const {
+    options: locationOptions,
+    eligibleCount: selectableLocationCount,
+    excludedCount,
+    excluded: excludedLocations,
+  } = shipmentLocationOptions(locations, editing)
+  // Derived on every render so the message appears and clears immediately,
+  // not only after a submit attempt.
+  const locationPairError = shipmentLocationPairError(
+    values.originNodeId,
+    values.destinationNodeId,
+  )
+  const locationDescribedBy = locationPairError
+    ? 'shipment-location-policy shipment-location-pair-error'
+    : 'shipment-location-policy'
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
     if (submitting) return
 
-    const { errors, parsed } = validateForm(values)
+    const { errors, parsed } = validateShipmentForm(values)
     setFieldErrors(errors)
     setSubmitError(null)
     if (!parsed) return
@@ -288,7 +174,11 @@ export function ShipmentFormModal({
             type="submit"
             form="shipment-form"
             className="btn btn--primary"
-            disabled={submitting || selectableLocationCount < 2}
+            disabled={
+              submitting ||
+              selectableLocationCount < 2 ||
+              locationPairError !== null
+            }
           >
             {submitting
               ? 'Đang lưu…'
@@ -353,6 +243,24 @@ export function ShipmentFormModal({
         </label>
 
         <p className="field-hint" id="shipment-location-policy">Chỉ hiển thị địa điểm đủ điều kiện vận hành. {excludedCount>0&&`${excludedCount} địa điểm chưa đủ điều kiện trong dữ liệu đã tải được ẩn khỏi lựa chọn mới.`} {editing&&'Tham chiếu địa điểm cũ được giữ để xem; không tự thay thế. Backend vẫn kiểm tra tính hợp lệ khi lưu.'}</p>
+        {excludedLocations.length > 0 && (
+          <details className="field-hint" data-testid="excluded-locations">
+            <summary>
+              Xem {excludedLocations.length} địa điểm chưa đủ điều kiện và lý do
+            </summary>
+            <ul>
+              {excludedLocations.map((loc) => (
+                <li key={loc.id}>
+                  {loc.code} · {loc.name} — {loc.reason}
+                </li>
+              ))}
+            </ul>
+            <p>
+              Chỉ đọc. Tra cứu đầy đủ tại{' '}
+              <a href="#/catalog">Danh mục địa điểm</a>.
+            </p>
+          </details>
+        )}
         <div className="form-grid-2">
           <label className="form-field">
             <span>
@@ -360,7 +268,9 @@ export function ShipmentFormModal({
             </span>
             <select
               className="field-select"
-              aria-describedby="shipment-location-policy" value={values.originNodeId}
+              aria-describedby={locationDescribedBy}
+              aria-invalid={locationPairError ? true : undefined}
+              value={values.originNodeId}
               disabled={submitting || selectableLocationCount === 0}
               onChange={(e) => setField('originNodeId', e.target.value)}
             >
@@ -382,7 +292,9 @@ export function ShipmentFormModal({
             </span>
             <select
               className="field-select"
-              aria-describedby="shipment-location-policy" value={values.destinationNodeId}
+              aria-describedby={locationDescribedBy}
+              aria-invalid={locationPairError ? true : undefined}
+              value={values.destinationNodeId}
               disabled={submitting || selectableLocationCount === 0}
               onChange={(e) => setField('destinationNodeId', e.target.value)}
             >
@@ -400,6 +312,15 @@ export function ShipmentFormModal({
             )}
           </label>
         </div>
+        {locationPairError && (
+          <span
+            className="field-error"
+            id="shipment-location-pair-error"
+            role="alert"
+          >
+            {locationPairError}
+          </span>
+        )}
 
         <div className="form-grid-2">
           <label className="form-field">
