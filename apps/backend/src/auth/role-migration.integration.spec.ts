@@ -215,6 +215,56 @@ if (url) assertMigrationDatabase(url);
       ).toBe(true);
       expect(await business()).toBe(before);
     });
+    it('detects the v2 rollback constraint hazard and supports monotonic forward recovery', async () => {
+      const before = await business();
+      const dry = await migrateRoles(db, manifest, { apply: false });
+      await migrateRoles(db, manifest, {
+        apply: true,
+        expectedDigest: dry.digest,
+      });
+      await migrateRoles(db, manifest, {
+        apply: true,
+        rollback: true,
+        expectedDigest: dry.digest,
+      });
+      await expect(
+        db.query(
+          'UPDATE auth_user SET "authVersion"="authVersion"+1 WHERE id=$1',
+          [manifest.entries[0].userId],
+        ),
+      ).rejects.toMatchObject({ code: '23514' });
+      const recovery = parseManifest({
+        ...manifest,
+        runId: randomUUID(),
+        entries: manifest.entries.map((entry) => ({
+          ...entry,
+          expected: { ...entry.expected, authVersion: 3 },
+          approval: {
+            ...entry.approval,
+            reference:
+              'NEW synthetic forward recovery approval; not acceptance authority',
+          },
+        })),
+      });
+      const preview = await migrateRoles(db, recovery, { apply: false });
+      await migrateRoles(db, recovery, {
+        apply: true,
+        expectedDigest: preview.digest,
+      });
+      const rows = (
+        await db.query(
+          'SELECT "authVersion", rbac_version FROM auth_user WHERE id=ANY($1::uuid[])',
+          [manifest.entries.map((e) => e.userId)],
+        )
+      ).rows;
+      expect(rows).toHaveLength(2);
+      for (const row of rows)
+        expect(row).toMatchObject({
+          authVersion: 4,
+          rbac_version: 'f14-mvp-rbac.v3',
+        });
+      expect(await business()).toBe(before);
+    });
     it('quarantines only explicitly approved unmapped accounts and rejects active multi-role rows', async () => {
       manifest.entries[0].targetRole = null;
       const d = await migrateRoles(db, manifest, { apply: false });

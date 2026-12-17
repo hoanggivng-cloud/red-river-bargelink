@@ -2,13 +2,15 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Trạng thái | **CHỜ PHÂN CÔNG, CHƯA THỰC HIỆN** (IMPLEMENTATION_PENDING) |
+| Trạng thái | SOURCE_IMPLEMENTED qua PR #102; ACCEPTANCE_CUTOVER_PENDING, cần mapping từng user được duyệt |
 | Ngày lập | 16/12/2026 |
 | Căn cứ | [BA-TV4 mục 6.14](BA-TV4.md), ma trận `f14-mvp-rbac.v3-target`; OQ-17 OWNER_APPROVED bởi TV1 ngày 16/12/2026 |
-| Hiện trạng code | `PERMISSION_VERSION = 'f14-mvp-rbac.v2'`, 7 role: ADMIN, PLANNER, OCR_UPLOADER, EIR_REVIEWER, VIEWER, CATALOG_EDITOR, SHIPMENT_EDITOR |
+| Hiện trạng source sau PR #102 | `PERMISSION_VERSION = 'f14-mvp-rbac.v3'`; ADMIN, PLANNER, VIEWER. Acceptance 5196 chưa cutover; legacy enum/identity được giữ. |
 | Owner đề xuất | TV5 (backend/DB), TV6 (frontend); TV1 duyệt |
 
-Tài liệu này chỉ mô tả việc cần làm. Chưa có bước nào được chạy; không bước nào được coi là PASS.
+Tài liệu giữ kế hoạch migration và approval boundaries. Source v3 đã merge; cutover 5196 chưa được chạy. Bằng chứng test synthetic/CI không thay phê duyệt từng account hoặc acceptance deployment.
+
+> Cập nhật 17/12/2026: source đã triển khai qua PR #102; các bước migration dưới đây là kế hoạch có điều kiện, chưa được phép thực thi trên acceptance. Xem [cutover readiness](../api/f14-rbac-v3-cutover-readiness.md). Không có phê duyệt mapping từng user chỉ vì source đã merge.
 
 ## 1. Ánh xạ role
 

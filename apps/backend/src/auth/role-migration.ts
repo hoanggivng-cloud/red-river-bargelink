@@ -89,7 +89,12 @@ export function assertMigrationDatabase(url: string) {
 export async function migrateRoles(
   db: Client,
   manifest: MigrationManifest,
-  options: { apply: boolean; rollback?: boolean; expectedDigest?: string },
+  options: {
+    apply: boolean;
+    rollback?: boolean;
+    expectedDigest?: string;
+    verifyTarget?: (db: Client) => Promise<void>;
+  },
 ) {
   parseManifest(manifest);
   const digest = createHash('sha256')
@@ -102,6 +107,7 @@ export async function migrateRoles(
   await db.query('BEGIN');
   try {
     await db.query('SELECT pg_advisory_xact_lock(140020261215::bigint)');
+    await options.verifyTarget?.(db);
     const rows = (
       await db.query(
         'SELECT id,roles::text[] AS roles,active,"authVersion",rbac_version FROM auth_user ORDER BY id FOR UPDATE',
