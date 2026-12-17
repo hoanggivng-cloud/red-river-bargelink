@@ -2,7 +2,11 @@ import 'dotenv/config';
 import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { Test } from '@nestjs/testing';
-import request from 'supertest';
+import {
+  businessRequest as request,
+  initializeBusinessSessions,
+  cleanupBusinessSessions,
+} from './business-session-fixture';
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { setupApp } from '../src/setup';
@@ -74,6 +78,7 @@ databaseDescribe('Locations API (PostgreSQL/PostGIS integration)', () => {
     app = module.createNestApplication();
     setupApp(app);
     await app.init();
+    await initializeBusinessSessions(app);
     prisma = app.get(PrismaService);
   });
 
@@ -95,7 +100,10 @@ databaseDescribe('Locations API (PostgreSQL/PostGIS integration)', () => {
         `;
       }
     } finally {
-      if (app) await app.close();
+      if (app) {
+        await cleanupBusinessSessions(app);
+        await app.close();
+      }
     }
   });
 

@@ -237,9 +237,16 @@ jobs:
           src/auth/auth.integration.spec.ts
           src/auth/business-authorization.integration.spec.ts
           src/auth/business-writes.integration.spec.ts
+          src/auth/role-migration.integration.spec.ts
           src/eir-workflow/eir-session.integration.spec.ts
           src/eir-persistence/eir-verified.integration.spec.ts
           --runInBand
+      - name: Run authenticated catalog shipment and Excel HTTP DB E2E
+        env:
+          RUN_DB_INTEGRATION_TESTS: "1"
+          POSTGRES_PORT: "5432"
+          POSTGRES_DB: bargelink_test
+        run: npm run test:e2e
       - name: Verify F3.5 upgrade preserves a legacy EIR row
         run: |
           createdb -h 127.0.0.1 -U postgres bargelink_eir_upgrade_test
