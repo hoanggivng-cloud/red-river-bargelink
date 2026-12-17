@@ -1,4 +1,6 @@
-# RBAC v3 — validation ngày 17/12/2026
+# RBAC v3 — validation ban đầu ngày 17/12/2026
+
+> Snapshot lịch sử của lần giao đầu. 12 lỗi HTTP E2E bên dưới đã được xử lý trong [completion validation](f14-rbac-v3-completion-validation.md); xem báo cáo đó cho kết quả hiện hành.
 
 ## Baseline và phạm vi
 

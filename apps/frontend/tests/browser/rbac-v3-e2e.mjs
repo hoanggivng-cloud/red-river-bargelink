@@ -312,6 +312,8 @@ try {
         "/eirs/session/documents/00000000-0000-4000-8000-000000000001/confirm",
       ],
       ["PLANNER", "/research-planning/plans"],
+      ["PLANNER", "/research-planning/breakeven"],
+      ["PLANNER", "/imports/excel"],
     ];
     for (const [allowed, path] of endpoints) {
       if (role === allowed) continue;
@@ -350,6 +352,66 @@ try {
             ),
             role === "PLANNER",
           );
+      }
+      if (role === "ADMIN" || role === "VIEWER") {
+        await nav(a, "shipments");
+        assert(
+          await ev(
+            a,
+            `document.querySelector('.read-only-note').innerText.includes('Vai trò hiện tại được phép tra cứu')`,
+          ),
+        );
+        assert(
+          !(await ev(
+            a,
+            `document.querySelector('.read-only-note').innerText.includes('Phiên chưa được xác nhận')`,
+          )),
+        );
+      }
+      if (role === "PLANNER" || role === "VIEWER") {
+        await nav(a, "catalog");
+        assert(
+          await ev(
+            a,
+            `document.querySelector('.read-only-note').innerText.includes('Vai trò hiện tại được phép tra cứu')`,
+          ),
+        );
+        const research = (
+          await api(a, "/locations?limit=100")
+        ).body.data.filter(
+          (l) => l.tv2Provenance?.verificationStatus === "PENDING",
+        );
+        assert.equal(research.length, 12);
+        await wait(
+          a,
+          `document.body.innerText.includes(${JSON.stringify(research[0].name)})`,
+          "Research location remains visible in Catalog",
+        );
+      }
+      if (role === "PLANNER") {
+        await nav(a, "shipments");
+        await button(a, "Thêm lô hàng");
+        await wait(
+          a,
+          '!!document.querySelector("[role=dialog]")',
+          "empty selector",
+        );
+        assert(
+          await ev(
+            a,
+            `document.body.innerText.includes('Chưa có địa điểm đủ điều kiện vận hành')`,
+          ),
+        );
+        assert.equal(
+          await ev(
+            a,
+            `[...document.querySelectorAll('[role=dialog] select')].slice(0,2).flatMap(s=>[...s.options]).filter(o=>o.value).length`,
+          ),
+          0,
+        );
+        await noOverflow(a, "empty shipment selector " + width);
+        await shot(a, "selector-empty-" + key + "-" + width);
+        await button(a, "Hủy");
       }
       await nav(a, "overview");
       await shot(a, "role-" + key + "-" + width);
@@ -413,6 +475,27 @@ try {
   await nav(a, "shipments");
   await button(a, "Thêm lô hàng");
   await wait(a, '!!document.querySelector("[role=dialog]")', "shipment modal");
+  await wait(
+    a,
+    `!!document.querySelector('[role=dialog] option[value="${origin.id}"]')`,
+    "eligible options loaded",
+  );
+  const selectorValues = await ev(
+    a,
+    `[...document.querySelectorAll('[role=dialog] select')].slice(0,2).map(s=>[...s.options].filter(o=>o.value).map(o=>o.value))`,
+  );
+  for (const values of selectorValues)
+    assert.deepEqual(new Set(values), new Set([origin.id, destination.id]));
+  assert(
+    await ev(
+      a,
+      `document.body.innerText.includes('12 địa điểm chưa đủ điều kiện')`,
+    ),
+  );
+  await viewport(a, 390);
+  await noOverflow(a, "eligible selector mobile");
+  await shot(a, "selector-eligible-390");
+  await viewport(a, 1440);
   await field(a, "Mã tham chiếu", run + "-FORM");
   await field(a, "Điểm xuất phát", origin.id);
   await field(a, "Cảng / Điểm đến", destination.id);
@@ -422,6 +505,15 @@ try {
   await field(a, "Thời điểm cut-off", "2026-12-21T08:00");
   await field(a, "Nhãn dữ liệu", "synthetic");
   await field(a, "Tên nguồn", "recovery-browser-fixture");
+  await field(a, "Cảng / Điểm đến", origin.id);
+  await button(a, "Tạo lô hàng");
+  await wait(
+    a,
+    `document.querySelectorAll('[role=dialog] .field-error').length>0`,
+    "same endpoint validation",
+  );
+  assert(await ev(a, `document.body.innerText.includes('khác')`));
+  await field(a, "Cảng / Điểm đến", destination.id);
   await button(a, "Tạo lô hàng");
   await wait(
     a,
@@ -430,6 +522,32 @@ try {
   );
   await button(a, "Nhập từ Excel");
   await wait(a, '!!document.querySelector("[role=dialog]")', "Excel modal");
+  await ev(
+    a,
+    `document.querySelector('[role=dialog] a[download="excel-import-v1.xlsx"]').click()`,
+  );
+  for (
+    let n = 0;
+    n < 100 && !fs.existsSync(root + "/downloads/excel-import-v1.xlsx");
+    n++
+  )
+    await pause(100);
+  assert(
+    fs.statSync(root + "/downloads/excel-import-v1.xlsx").size > 1000,
+    "Actual template download",
+  );
+  fs.writeFileSync(root + "/invalid.xlsx", "Synthetic invalid workbook");
+  await setFile(a, root + "/invalid.xlsx", "[role=dialog] input[type=file]");
+  await button(a, "1. Kiểm tra trước khi nhập");
+  await wait(
+    a,
+    `[...document.querySelectorAll('[role=dialog] [role=alert], [role=dialog] .form-error-banner')].length>0 || document.body.innerText.includes('không hợp lệ')`,
+    "invalid workbook error",
+  );
+  assert(await disabled(a, "2. Xác nhận nhập dữ liệu"));
+  await button(a, "Đóng");
+  await button(a, "Nhập từ Excel");
+  await wait(a, '!!document.querySelector("[role=dialog]")', "reopened import");
   await setFile(
     a,
     root + "/recovery-shipments.xlsx",
@@ -597,6 +715,37 @@ try {
   });
 
   const target = rows.find((s) => s.id === "HYB_LOW_DRY_R1");
+  let calculation = null;
+  for (const shipment of target.shipments) {
+    const options = await api(
+      a,
+      "/research-planning/breakeven/options?scenarioId=" +
+        target.id +
+        "&shipmentId=" +
+        shipment.id +
+        "&betaBps=2000",
+    );
+    assert.equal(options.status, 200);
+    const trip = options.body.trips.find((t) => t.selectable);
+    if (!trip) continue;
+    const input = {
+      scenarioId: target.id,
+      shipmentId: shipment.id,
+      tripId: trip.id,
+      betaBps: 2000,
+    };
+    calculation = await ev(
+      a,
+      `(async()=>{const c=await fetch('${backend}/api/v1/auth/csrf',{credentials:'include'}).then(r=>r.json());const r=await fetch('${backend}/api/v1/research-planning/breakeven',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','X-CSRF-Token':c.csrfToken},body:JSON.stringify(${JSON.stringify(input)})});return {status:r.status,body:await r.json()}})()`,
+    );
+    assert.equal(calculation.status, 201);
+    break;
+  }
+  assert(calculation, "One eligible real research calculation");
+  results.push({
+    case: "PLANNER authorized research calculation via NestJS and optimizer",
+    status: "PASS",
+  });
   const request = {
     scenarioId: target.id,
     shipmentIds: target.shipments.map((s) => s.id),
@@ -609,6 +758,23 @@ try {
     `(async()=>{const csrf=await fetch('${backend}/api/v1/auth/csrf',{credentials:'include'}).then(r=>r.json());const r=await fetch('${backend}/api/v1/research-planning/plans',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf.csrfToken},body:JSON.stringify(${JSON.stringify(request)})});return {status:r.status,body:await r.json()}})()`,
   );
   assert.equal(saved.status, 201);
+  const replay = await ev(
+    a,
+    `(async()=>{const csrf=await fetch('${backend}/api/v1/auth/csrf',{credentials:'include'}).then(r=>r.json());const r=await fetch('${backend}/api/v1/research-planning/plans',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf.csrfToken},body:JSON.stringify(${JSON.stringify(request)})});return {status:r.status,body:await r.json()}})()`,
+  );
+  assert([200, 201].includes(replay.status));
+  assert.equal(replay.body.id, saved.body.id);
+  results.push({
+    case: "Excel template download, invalid workbook blocks commit, selector eligibility and equal-endpoint validation, research idempotency replay",
+    status: "PASS",
+  });
+
+  const persisted = await api(a, "/plans/" + saved.body.id);
+  assert.equal(persisted.status, 200);
+  assert.equal(persisted.body.inputSnapshot.data_status, "synthetic");
+  assert.equal(persisted.body.inputSnapshot.logisticsReady, false);
+  assert.equal(persisted.body.inputSnapshot.scenarioId, target.id);
+  assert.equal(persisted.body.inputSnapshot.manifestSha256.length, 64);
   await nav(a, "results?source=api&planId=" + saved.body.id);
   await wait(
     a,
