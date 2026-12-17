@@ -21,7 +21,7 @@ export function SystemStatusPage({ healthState, onRefresh }: SystemStatusPagePro
           <p><strong>Lô hàng và danh mục:</strong> được đọc/ghi qua NestJS; dữ liệu synthetic trong môi trường kiểm thử vẫn giữ nhãn nguồn.</p>
           <p><strong>Danh mục TV2:</strong> địa điểm nghiên cứu PENDING và tuyến ứng viên được giữ tách biệt, chưa xác nhận là dữ liệu vận hành.</p>
           <p><strong>Optimizer:</strong> F4/F5 nghiên cứu dùng đầu vào BASE CONTROL synthetic; không tạo kế hoạch vận hành đã lưu.</p>
-          <p><strong>EIR:</strong> dữ liệu vẫn là synthetic. Chỉ khi Backend bật luồng phiên xác thực, tài khoản OCR_UPLOADER mới tải lên và EIR_REVIEWER mới xác nhận/từ chối được (không tự review), kèm audit PostgreSQL; nếu không, trình duyệt chỉ đọc.</p>
+          <p><strong>EIR:</strong> dữ liệu vẫn là synthetic. Chỉ khi Backend bật luồng phiên xác thực, PLANNER có quyền tải lên và PLANNER khác tài khoản mới xác nhận/từ chối được (không tự review), kèm audit PostgreSQL; nếu không, trình duyệt chỉ đọc.</p>
           <p><strong>Kế hoạch, so sánh và What-if:</strong> chỉ hiển thị dữ liệu khi API tương ứng trả về; không tự tạo kết quả thay thế.</p>
         </div>
         <details className="integration-diagnostics">

@@ -390,8 +390,8 @@ function SessionEirWorkspaceContent() {
             </p>
             {!canUpload && (
               <p className="form-note">
-                Chỉ OCR_UPLOADER có quyền tải lên; EIR_REVIEWER có quyền review
-                riêng.
+                PLANNER cần quyền tải lên và Backend sẵn sàng. Người review
+                phải là một tài khoản PLANNER khác người tải lên.
               </p>
             )}
           </div>
