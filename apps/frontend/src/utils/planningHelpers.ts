@@ -14,6 +14,7 @@ import {
 } from '../types/planning'
 import type { ShipmentRecord } from '../types/shipments'
 import { formatShortEntityId } from './formatters'
+import { transportPlanView } from '../components/planning/f5PlanPresentation'
 
 export type ShipmentF5Eligibility = {
   eligible: boolean
@@ -728,7 +729,26 @@ export function buildF6PlanBundle(
       outputSnapshot, inputSnapshot, f5Input, matchedF2, matchedSnap,
     ),
     researchSummary: null,
+    validatorViolationsCount: savedValidatorCount(plan, inputSnapshot, outputSnapshot, dataOrigin),
     comparisonScope: dataOrigin === 'mock_ui_shape_only' ? inputSnapshot.comparisonScope : null,
     allocations,
+  }
+}
+
+function savedValidatorCount(
+  plan: PlanDetailRecord,
+  input: Record<string, unknown>,
+  output: Record<string, unknown> | null,
+  origin: F6PlanDataOrigin,
+): number | null {
+  if (origin !== 'real_read_api' || !output || typeof input.inputHash !== 'string' ||
+    output.input_sha256 !== input.inputHash || output.scenario_id !== input.scenarioId) return null
+  try {
+    const view = transportPlanView({ ...plan, inputSnapshot: input, outputSnapshot: output })
+    if (view.validation === null || !view.violations.every(v => typeof v === 'string') ||
+      view.cost !== plan.totalCostVnd || view.co2 !== plan.totalCo2eKg) return null
+    return view.violations.length
+  } catch {
+    return null
   }
 }

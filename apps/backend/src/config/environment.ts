@@ -21,6 +21,18 @@ export function validateEnvironment(env: Record<string, unknown>) {
     'RESEARCH_PLANNING_ENABLED',
     false,
   );
+  const allRoadTest = booleanSetting('ALL_ROAD_COMPARISON_TEST_ENABLED', false);
+  if (allRoadTest) {
+    const url = new URL(String(env.DATABASE_URL));
+    if (
+      !['development', 'test'].includes(String(env.NODE_ENV)) ||
+      !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) ||
+      !decodeURIComponent(url.pathname).endsWith('_test')
+    )
+      throw new Error(
+        'ALL_ROAD comparison rollout requires an isolated loopback *_test database.',
+      );
+  }
   const researchScenarioReadEnabled = booleanSetting(
     'RESEARCH_SCENARIO_READ_ENABLED',
     false,

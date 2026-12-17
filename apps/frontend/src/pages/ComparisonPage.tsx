@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { ExperimentalCostComparison } from '../components/comparison/ExperimentalCostComparison'
+import { SavedAllRoadComparison } from '../components/comparison/SavedAllRoadComparison'
 import { formatApiError, isAbortError } from '../api/client'
 import { UnifiedComparison } from '../components/comparison/UnifiedComparison'
 import { comparisonBundleView } from '../components/comparison/comparisonPresentation'
@@ -36,7 +37,7 @@ import {
 import {
   buildF7ComparisonBundle,
 } from '../utils/comparisonHelpers'
-import { loadComparisonPlan, readComparisonSelection, resolveComparisonTarget } from '../utils/comparisonPlanRequest'
+import { loadComparisonPlan, readComparisonSelection, resolveComparisonTarget, savedResearchCostKind } from '../utils/comparisonPlanRequest'
 import {
   formatDateTimeVn,
 } from '../utils/formatters'
@@ -194,7 +195,7 @@ function PlanComparisonPage() {
   const tabPlanId = hashState.explicitEmpty ? 'none' : hashState.planId
   const tabSource = hashState.source ?? undefined
 
-  if (tab === 'comparison' && dataMode === 'api' && !foreignSourceBlocked && activeLoadedPlan?.detail.inputSnapshot.costAlignment != null) {
+  if (tab === 'comparison' && dataMode === 'api' && !foreignSourceBlocked && activeLoadedPlan && savedResearchCostKind(activeLoadedPlan.detail) === 'tlc') {
     return <ExperimentalCostComparison planId={effectiveServicePlanId} />
   }
 
@@ -422,12 +423,14 @@ function PlanComparisonPage() {
         !activeDetailError &&
         f7Bundle && (
           <>
-            {activeLoadedPlan?.apiBaselineNotice && (
+            {activeLoadedPlan?.apiBaselineNotice && savedResearchCostKind(activeLoadedPlan.detail) !== 'legacy' && (
               <div className="f4-warning-box" role="status">
                 <InfoIcon size={18} />
                 <div>
                   <p className="f4-warning-box__title">
-                    {activeLoadedPlan.apiBaselineNotImplemented
+                    {savedResearchCostKind(activeLoadedPlan.detail) === 'legacy'
+                      ? 'Kế hoạch Hybrid gốc chưa lưu đối chứng'
+                      : activeLoadedPlan.apiBaselineNotImplemented
                       ? 'Chờ Backend triển khai API đối chứng F7'
                       : 'Không tải được dữ liệu đối chứng'}
                   </p>
@@ -438,12 +441,14 @@ function PlanComparisonPage() {
               </div>
             )}
 
+            {dataMode === 'api' && activeLoadedPlan && savedResearchCostKind(activeLoadedPlan.detail) === 'legacy' ?
+              <SavedAllRoadComparison key={f7Bundle.planId} plan={activeLoadedPlan.detail} fallback={<UnifiedComparison view={comparisonBundleView(f7Bundle)} />} /> :
             <UnifiedComparison key={f7Bundle.planId} view={comparisonBundleView(f7Bundle)}>
               <p>Thời gian: {formatDateTimeVn(f7Bundle.windowStart)} → {formatDateTimeVn(f7Bundle.windowEnd)} (Asia/Ho_Chi_Minh)</p>
               <p>β: {f7Bundle.riskBeta} · Giới hạn phát thải: {f7Bundle.emissionLimitKg ?? 'Không giới hạn'} · Solver: {f7Bundle.solverVersion ?? 'Chưa có'}</p>
               {[...f7Bundle.assumptions, ...f7Bundle.missingDependencies].map((item, i) => <p key={i}>{item}</p>)}
               <details><summary>Phạm vi, chỉ tiêu và truy vết gốc</summary><pre>{JSON.stringify({ alternatives: [f7Bundle.optimal, f7Bundle.allTruck, f7Bundle.heuristic], inputSnapshot: activeLoadedPlan?.detail.inputSnapshot, outputSnapshot: activeLoadedPlan?.detail.outputSnapshot, research: f6Bundle?.researchSummary }, null, 2)}</pre></details>
-            </UnifiedComparison>
+            </UnifiedComparison>}
           </>
         )}
     </div>

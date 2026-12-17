@@ -18,11 +18,13 @@ from .http_v2 import router as v2_router
 from .milp import solve_plan
 from .research_base import load_base
 from .research_planning import router as research_planning_router
+from .saved_all_road import router as saved_all_road_router
 
 app = FastAPI(title="BargeLink optimizer (internal)")
 app.include_router(breakeven_router)
 app.include_router(v2_router)
 app.include_router(research_planning_router)
+app.include_router(saved_all_road_router)
 
 HTTP_CONTRACT = "planning-optimizer-http.v1"
 F5_SCHEMA = "f5-offline.1"

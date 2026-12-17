@@ -47,8 +47,13 @@ const requireCheck = (holds: boolean, message: string) => {
   if (!holds) throw new Error(`Invalid research response: ${message}`);
 };
 function eq(value: string, numerator: bigint, denominator = 1n) {
-  const parsed = parseExactVnd(value);
-  return parsed.numerator * denominator === numerator * parsed.denominator;
+  // Prices remain nonnegative; signed differences may be negative when ROAD is cheaper.
+  const negative = typeof value === 'string' && value.startsWith('-');
+  const parsed = parseExactVnd(negative ? value.slice(1) : value);
+  return (
+    (negative ? -parsed.numerator : parsed.numerator) * denominator ===
+    numerator * parsed.denominator
+  );
 }
 
 export function validateResearchReply(
@@ -233,11 +238,12 @@ export function validateAlignmentComparison(
   input: F5Input,
   epsilon?: number,
   delta?: number,
+  costModelId = 'tlc-alignment-experimental-v1-2026-12-14',
+  comparisonStatus = 'EXPERIMENTAL_RESEARCH_ONLY',
 ) {
   const c = reply.cost_comparison;
   requireCheck(
-    c?.cost_model_id === 'tlc-alignment-experimental-v1-2026-12-14' &&
-      c.status === 'EXPERIMENTAL_RESEARCH_ONLY',
+    c?.cost_model_id === costModelId && c.status === comparisonStatus,
     'experimental comparison provenance',
   );
   if (!c) throw new Error('Missing comparison');

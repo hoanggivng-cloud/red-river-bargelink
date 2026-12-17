@@ -8,9 +8,11 @@ import { navigateToHash, getComparisonHash } from '../../config/navigation'
 import { fetchAllPaginated, formatPlanShortId } from '../../utils/planningHelpers'
 import { UnifiedComparison } from './UnifiedComparison'
 import { tlcComparisonView } from './tlcComparisonView'
+import { savedResearchCostKind } from '../../utils/comparisonPlanRequest'
+import { SavedAllRoadComparison } from './SavedAllRoadComparison'
 
 type Metrics = { total_cost_vnd: string; total_co2e_kg: string }
-type Plan = { metrics: Metrics; verification: { violations: string[] }; assignments: { shipment_id: string; option: 'ROAD' | 'MULTIMODAL'; trip_id: string | null }[] }
+type Plan = { metrics: Metrics; verification: { violations: string[] }; assignments: { shipment_id: string; option: 'ROAD' | 'MULTIMODAL'; trip_id: string | null; assignment_cost_vnd?: string; co2e_kg?: string }[] }
 type Fee = { shipmentId: string; tripId: string | null; name: string; basis: string; quantity: number; unitAmountVnd: number; amountVnd: string; sourceIds: string[]; status: string; inclusion: string }
 export type TlcComparisonResponse = {
   planId: string; scenarioId: string; inputHash: string; counts: { lots: number; containers: number; teu: number }
@@ -29,7 +31,8 @@ export function ExperimentalCostComparison({ planId }: { planId?: string | null 
   useEffect(() => {
     const controller = new AbortController()
     fetchAllPaginated((page, signal) => listPlans({ page, limit: 50 }, signal), controller.signal)
-      .then(({ items }) => { if (!controller.signal.aborted) setPlans(items) })
+      .then(({ items }) => Promise.all(items.map(p => getPlanDetail(p.id, controller.signal))))
+      .then(details => { if (!controller.signal.aborted) setPlans(details.filter(p => savedResearchCostKind(p) === 'tlc')) })
       .catch(() => { if (!controller.signal.aborted) setPlans([]) })
     return () => controller.abort()
   }, [])
@@ -49,18 +52,28 @@ export function ExperimentalCostComparison({ planId }: { planId?: string | null 
     <PageHeader title="So sánh phương án" subtitle="Đối chiếu kết quả nghiên cứu trên cùng kịch bản và đầu vào đã lưu." stageLabel="Backend – Nghiên cứu Hybrid" stageTone="info" actions={<div className="f6-header-controls">
       <select className="f6-plan-select" aria-label="Chọn kế hoạch F7 để so sánh" value={planId} onChange={e => navigateToHash(getComparisonHash(e.target.value, 'api'))}>
         {!plans.some(p => p.id === planId) && <option value={planId}>Kế hoạch {formatPlanShortId(planId)}</option>}
-        {plans.map(p => <option key={p.id} value={p.id}>Kế hoạch {formatPlanShortId(p.id)}</option>)}
+        {plans.map(p => <option key={p.id} value={p.id}>TLC · {formatPlanShortId(p.id)}</option>)}
       </select>
       <button type="button" className="btn btn--secondary" onClick={() => { setResponse(null); setReload(n => n + 1) }}>Tải lại</button>
       <a className="btn btn--secondary" href={`#/results?source=api&planId=${encodeURIComponent(planId)}`}>Xem kết quả</a>
     </div>} />
-    <ExperimentalCostResult data={response?.id === planId ? response.data : null} detail={response?.id === planId ? response.detail : null} error={response?.id === planId ? response.error : ''} />
+    {response?.id === planId && response.data && response.detail && !response.error ?
+      <SavedAllRoadComparison key={planId} plan={response.detail} fallback={<ExperimentalCostResult data={response.data} detail={response.detail} />}>
+        <ExperimentalCostDetails data={response.data} detail={response.detail} />
+      </SavedAllRoadComparison> :
+      <ExperimentalCostResult data={null} error={response?.id === planId ? response.error : ''} />}
   </div>
 }
 
 export function ExperimentalCostResult({ data, detail = null, error = '' }: { data: TlcComparisonResponse | null; detail?: PlanDetailRecord | null; error?: string }) {
   if (!data || error) return <SectionCard title="So sánh phương án"><p role={error ? 'alert' : 'status'}>{error || 'Đang đọc đối chứng đã lưu…'}</p></SectionCard>
   return <UnifiedComparison key={data.planId} view={tlcComparisonView(data, detail)}>
+    <ExperimentalCostDetails data={data} detail={detail} />
+    </UnifiedComparison>
+}
+
+export function ExperimentalCostDetails({ data, detail }: { data: TlcComparisonResponse; detail: PlanDetailRecord | null }) {
+  return <>
       <p>{data.metadata.boundary}</p><p>{data.metadata.co2Scope}</p>
       <p>Luật kinh nghiệm · trạng thái gốc: {data.comparison.heuristic_status}</p>
       <details><summary>Danh mục các nhóm phí TLC từ dữ liệu nguồn</summary>
@@ -81,5 +94,5 @@ export function ExperimentalCostResult({ data, detail = null, error = '' }: { da
       </details>
 
       {detail && <details><summary>Snapshot đầu vào / đầu ra gốc</summary><pre>{JSON.stringify({ inputSnapshot: detail.inputSnapshot, outputSnapshot: detail.outputSnapshot }, null, 2)}</pre></details>}
-    </UnifiedComparison>
+    </>
 }
