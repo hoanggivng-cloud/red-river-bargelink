@@ -6,6 +6,8 @@ import { SectionCard } from '../components/ui/SectionCard'
 import { StateNotice } from '../components/ui/StateNotice'
 import { StatusBadge, type BadgeTone } from '../components/ui/StatusBadge'
 import { getHashForPage, getResultsHash } from '../config/navigation'
+import { hasSessionPermission } from '../context/authSession'
+import { rolePageHash } from '../context/roleExperience'
 import { useAuthSession } from '../context/useAuthSession'
 import { sessionEirAccess } from '../context/eirSessionAccess'
 import { listSessionEirs } from '../api/eirSession'
@@ -140,14 +142,14 @@ export function OverviewPage() {
       what: 'Các lô container cần chở từ KCN ra cảng trong tuần.',
       status: shipmentState.loading ? 'Đang tải…' : shipmentState.error ? 'Chưa tải được lô hàng' : shipmentTotal === 0 ? 'Chưa có lô hàng nào' : `Đã có ${numberFormat.format(shipmentTotal)} lô · ${numberFormat.format(shipmentState.data?.containers ?? 0)} container · ${numberFormat.format(shipmentState.data?.teu ?? 0)} TEU`,
       href: getHashForPage('shipments'),
-      cta: shipmentTotal === 0 ? 'Thêm lô hàng' : 'Xem lô hàng',
+      cta: shipmentTotal === 0 && hasSessionPermission('shipment:write', auth) ? 'Thêm lô hàng' : 'Xem lô hàng',
     },
     {
       n: 2,
       title: 'Lập kế hoạch',
       what: 'Hệ thống chọn xe tải hay sà lan cho từng lô sao cho rẻ, kịp giờ và ít khí thải.',
       status: shipmentTotal === 0 ? 'Cần nhập lô hàng trước' : 'Sẵn sàng lập kế hoạch',
-      href: getHashForPage('planning'),
+      href: rolePageHash('planning', auth.session),
       cta: 'Lập kế hoạch',
     },
     {
@@ -192,7 +194,7 @@ export function OverviewPage() {
       />
 
       <ol className="overview-steps" aria-label="Các bước lập kế hoạch">
-        {steps.map((step) => (
+        {steps.filter(step => step.n !== 2 || auth.session?.kind !== 'authenticated' || hasSessionPermission('research:plan:create', auth)).map((step) => (
           <li key={step.n} className="overview-step">
             <span className="overview-step__num" aria-hidden="true">{step.n}</span>
             <h2 className="overview-step__title">{step.title}</h2>
@@ -236,7 +238,7 @@ export function OverviewPage() {
           {planState.loading ? <StateNotice kind="loading" title="Đang tải kế hoạch…" description="Vui lòng đợi trong giây lát." /> : planState.error ? <p className="dashboard-empty-inline">Chưa xem được kế hoạch.</p> : !latestPlan ? (
             <div className="overview-plan-empty">
               <p className="dashboard-empty-inline">Chưa có kế hoạch nào. Khi đã có lô hàng, hãy lập kế hoạch để xem lô nào đi xe tải, lô nào đi sà lan.</p>
-              <a className="btn btn--secondary btn--sm" href={getHashForPage('planning')}>Lập kế hoạch</a>
+              <a className="btn btn--secondary btn--sm" href={rolePageHash('planning', auth.session)}>{hasSessionPermission('research:plan:create', auth) ? 'Lập kế hoạch' : 'Xem kịch bản'}</a>
             </div>
           ) : (
             <div className="overview-plan">

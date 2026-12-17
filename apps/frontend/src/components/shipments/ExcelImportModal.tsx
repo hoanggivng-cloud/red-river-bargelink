@@ -207,6 +207,7 @@ export function ExcelImportModal({
           <button
             type="button"
             className="btn btn--primary"
+            hidden={writeAccess.visible === false}
             disabled={!dryRunResult || !confirmedRealImport || busy || !writeAccess.canWrite}
             title={writeAccess.reason ?? undefined}
             onClick={runCommitImport}

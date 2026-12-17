@@ -388,7 +388,8 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
             <span>Làm mới</span>
           </button>
           <button
-            disabled={!writeAccess.canWrite}
+            hidden={writeAccess.visible === false}
+              disabled={!writeAccess.canWrite}
             title={writeAccess.reason ?? undefined}
             type="button"
             className="btn btn--primary btn--sm"
@@ -529,7 +530,8 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                           <button
                             type="button"
                             className="icon-btn"
-                            disabled={!writeAccess.canWrite}
+                            hidden={writeAccess.visible === false}
+              disabled={!writeAccess.canWrite}
                             data-tip="Chỉnh sửa"
                             title={writeAccess.reason ?? undefined}
                             aria-label={`Chỉnh sửa ${tariff.code}`}
@@ -543,7 +545,8 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
                           <button
                             type="button"
                             className="icon-btn icon-btn--danger"
-                            disabled={!writeAccess.canWrite}
+                            hidden={writeAccess.visible === false}
+              disabled={!writeAccess.canWrite}
                             data-tip="Xóa"
                             title={writeAccess.reason ?? undefined}
                             aria-label={`Xóa ${tariff.code}`}
@@ -585,7 +588,8 @@ export function TariffsTab({ routeVersion, onFeedback }: TariffsTabProps) {
           detailItem && (
             <div className="dialog-actions">
               <button
-                disabled={!writeAccess.canWrite}
+                hidden={writeAccess.visible === false}
+              disabled={!writeAccess.canWrite}
                 title={writeAccess.reason ?? undefined}
                 type="button"
                 className="btn btn--secondary"

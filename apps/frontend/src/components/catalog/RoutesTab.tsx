@@ -342,7 +342,8 @@ export function RoutesTab({
             <span>Làm mới</span>
           </button>
           <button
-            disabled={!writeAccess.canWrite}
+            hidden={writeAccess.visible === false}
+              disabled={!writeAccess.canWrite}
             title={writeAccess.reason ?? undefined}
             type="button"
             className="btn btn--primary btn--sm"
@@ -480,7 +481,8 @@ export function RoutesTab({
                           <button
                             type="button"
                             className="icon-btn"
-                            disabled={!writeAccess.canWrite}
+                            hidden={writeAccess.visible === false}
+              disabled={!writeAccess.canWrite}
                             data-tip="Chỉnh sửa"
                             title={writeAccess.reason ?? undefined}
                             aria-label={`Chỉnh sửa ${route.code}`}
@@ -494,7 +496,8 @@ export function RoutesTab({
                           <button
                             type="button"
                             className="icon-btn icon-btn--danger"
-                            disabled={!writeAccess.canWrite}
+                            hidden={writeAccess.visible === false}
+              disabled={!writeAccess.canWrite}
                             data-tip="Xóa"
                             title={writeAccess.reason ?? undefined}
                             aria-label={`Xóa ${route.code}`}
@@ -536,7 +539,8 @@ export function RoutesTab({
           detailItem && (
             <div className="dialog-actions">
               <button
-                disabled={!writeAccess.canWrite}
+                hidden={writeAccess.visible === false}
+              disabled={!writeAccess.canWrite}
                 title={writeAccess.reason ?? undefined}
                 type="button"
                 className="btn btn--secondary"

@@ -26,7 +26,7 @@ export function parseAuthResponse(raw: unknown): AuthResponse {
     typeof x.user.displayName !== 'string' ||
     !x.user.displayName.trim() ||
     !Array.isArray(x.roles) ||
-    !x.roles.length ||
+    x.roles.length !== 1 ||
     x.roles.some((r) => !AUTH_ROLES.includes(r as AuthRole)) ||
     !Array.isArray(x.permissions) ||
     x.permissions.some(

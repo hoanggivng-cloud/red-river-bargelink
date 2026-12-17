@@ -1,18 +1,11 @@
-export const AUTH_ROLES = [
-  'ADMIN',
-  'PLANNER',
-  'OCR_UPLOADER',
-  'EIR_REVIEWER',
-  'VIEWER',
-  // D10: explicit synthetic F1/F2 write roles (never implied by ADMIN).
-  'CATALOG_EDITOR',
-  'SHIPMENT_EDITOR',
-] as const
+export const AUTH_ROLES = ['ADMIN', 'PLANNER', 'VIEWER'] as const
 export type AuthRole = (typeof AUTH_ROLES)[number]
 export const AUTH_PERMISSIONS = [
   'auth:session:read',
   'auth:session:logout',
   'auth:sessions:revoke',
+  'auth:users:manage',
+  'plan:finalize',
   'catalog:read',
   'shipment:read',
   'plan:read',

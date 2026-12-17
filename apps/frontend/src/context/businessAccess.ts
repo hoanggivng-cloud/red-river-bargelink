@@ -76,7 +76,7 @@ export function resolveBusinessAccess(
   capabilities: CapabilitiesState | undefined,
   auth: AuthState = getAuthSnapshot(),
 ) {
-  if (mode === 'mock') return { canWrite: true, reason: null }
+  if (mode === 'mock' && auth.kind !== 'authenticated') return { canWrite: true, reason: null }
   if (capabilities?.kind === 'loading')
     return {
       canWrite: false,

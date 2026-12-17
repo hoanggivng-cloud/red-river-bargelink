@@ -317,11 +317,13 @@ function ShipmentsWorkspace() {
             <button
               type="button"
               className="btn btn--secondary"
+              hidden={writeAccess.visible === false}
               onClick={() => setImportOpen(true)}
             >
               Nhập từ Excel
             </button>
             <button
+              hidden={writeAccess.visible === false}
               disabled={!writeAccess.canWrite}
               title={writeAccess.reason ?? undefined}
               type="button"
@@ -571,7 +573,8 @@ function ShipmentsWorkspace() {
                               <button
                                 type="button"
                                 className="icon-btn"
-                                disabled={!writeAccess.canWrite}
+                                hidden={writeAccess.visible === false}
+              disabled={!writeAccess.canWrite}
                                 data-tip="Chỉnh sửa"
                                 title={writeAccess.reason ?? undefined}
                                 aria-label={`Chỉnh sửa ${shipment.referenceCode ?? shipment.id}`}
@@ -585,7 +588,8 @@ function ShipmentsWorkspace() {
                               <button
                                 type="button"
                                 className="icon-btn icon-btn--danger"
-                                disabled={!writeAccess.canWrite}
+                                hidden={writeAccess.visible === false}
+              disabled={!writeAccess.canWrite}
                                 data-tip="Xóa"
                                 title={writeAccess.reason ?? undefined}
                                 aria-label={`Xóa ${shipment.referenceCode ?? shipment.id}`}
@@ -637,7 +641,8 @@ function ShipmentsWorkspace() {
           detailRecord && (
             <div className="dialog-actions">
               <button
-                disabled={!writeAccess.canWrite}
+                hidden={writeAccess.visible === false}
+              disabled={!writeAccess.canWrite}
                 title={writeAccess.reason ?? undefined}
                 type="button"
                 className="btn btn--secondary"

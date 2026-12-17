@@ -9,6 +9,7 @@ export type CapabilitiesState =
   | { kind: 'error' }
 
 export type CatalogWriteAccess = {
+  visible?: boolean
   canWrite: boolean
   /** Vietnamese explanation shown next to disabled write actions. */
   reason: string | null

@@ -18,7 +18,7 @@ export type SessionEirDuplicate = {
   uploadedAt: string
 }
 export type SessionEirDetail = BackendDemoEirDetail & {
-  reviewEligibility: { canReview: boolean; reason: string | null }
+  reviewEligibility: { isOwnUpload?: boolean; canReview: boolean; reason: string | null }
   /** Absent on responses from a Backend older than the F3 integrity contract. */
   original?: SessionEirOriginal
   duplicates?: {
