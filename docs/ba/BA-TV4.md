@@ -55,7 +55,7 @@ F1–F7 là P0; F8–F13 là P1 sau khi P0 đạt; F14 là hạng mục tùy ch�
 | A3 | Quản trị hệ thống | Quản lý người dùng/role, thu hồi phiên, ghi danh mục, đọc mọi dữ liệu; không tạo/chốt kế hoạch → role ADMIN | Sơ đồ UC `5dc2200`; ma trận 3 role mục 6.14 |
 | A4 | Cán bộ quản lý (Management Staff) / giảng viên | Chỉ đọc kết quả, so sánh, what-if đã có, CO₂e và báo cáo → role VIEWER | Sơ đồ UC `5dc2200`; ma trận 3 role mục 6.14 |
 
-Optimizer/OCR là thành phần nội bộ, không phải người dùng hoặc actor kinh doanh độc lập. Vai trò module giữ theo AGENTS.md; actor nghiệp vụ không đồng nhất với role RBAC. Quyền thực thi lấy từ ma trận 3 role mục 6.14; code hiện còn 7 role kỹ thuật, quy đổi theo bảng ánh xạ cùng mục.
+Optimizer/OCR là thành phần nội bộ, không phải người dùng hoặc actor kinh doanh độc lập. Vai trò module giữ theo AGENTS.md; actor nghiệp vụ không đồng nhất với role RBAC. Quyền thực thi lấy từ ma trận 3 role mục 6.14; source sau PR #102 dùng ba business role; chuyển từng account theo manifest được duyệt.
 
 <a id="workflows"></a>
 
@@ -1165,9 +1165,11 @@ Nguồn: [session contract](../api/f14-eir-session-workflow-v1.md), [transaction
 
 ### 6.14 F14 — Phiên đăng nhập và phân quyền
 
+> Cập nhật triển khai sau PR #102 (main `489d6d5`, 17/12/2026): registry/runtime source đã là `f14-mvp-rbac.v3`, ba business role. Cutover tài khoản acceptance chưa thực hiện; mapping từng user vẫn cần phê duyệt. Single-role là quyết định triển khai MVP, không phải bằng chứng owner duyệt từng user. Các ghi chú v2 ở phần khác mô tả baseline trước PR #102.
+
 **FR-F14-01 — Phân quyền người dùng**
 
-- Trạng thái nghiệp vụ: ma trận 3 vai trò `f14-mvp-rbac.v3-target` là `OWNER_APPROVED` bởi trưởng nhóm (TV1) ngày 16/12/2026. Trạng thái triển khai: `IMPLEMENTATION_PENDING` — code hiện vẫn chạy `f14-mvp-rbac.v2` (7 role kỹ thuật), xem mục "Trạng thái triển khai" bên dưới.
+- Trạng thái nghiệp vụ: ma trận 3 vai trò `f14-mvp-rbac.v3-target` là `OWNER_APPROVED` bởi trưởng nhóm (TV1) ngày 16/12/2026. Trạng thái source: `IMPLEMENTED` qua PR #102 — `f14-mvp-rbac.v3` (ADMIN, PLANNER, VIEWER). Triển khai/cutover từng môi trường và UAT phải được kiểm riêng; xem mục "Trạng thái triển khai" bên dưới.
 - Mục tiêu: Xác định người đang thao tác; tách quản trị hệ thống/danh mục, điều phối nghiệp vụ và xem báo cáo; với EIR, người xác nhận/từ chối phải khác người đã tải phiếu lên.
 - Kích hoạt/Input: Đăng nhập bằng username/password do quản trị cấp; role và permission lấy từ PostgreSQL/server, không nhận từ body hoặc trạng thái Frontend.
 - Kiểm tra/xử lý: Phiên opaque server-side, cookie HttpOnly, Origin chính xác và CSRF cho mutation; kiểm active/authVersion/quyền. Idle 30 phút, absolute 8 giờ theo auth.security.ts. Logout, revoke hoặc thay đổi hiệu lực user làm request tiếp theo mất quyền. Không hứa hủy một tác vụ đã được authorize và đang chạy.
@@ -1231,9 +1233,10 @@ Các role kỹ thuật dưới đây tồn tại trong code/DB hiện tại; khi
 
 #### Trạng thái triển khai
 
-- Code hiện tại: `f14-mvp-rbac.v2`, 7 role (ADMIN, PLANNER, OCR_UPLOADER, EIR_REVIEWER, VIEWER, CATALOG_EDITOR, SHIPMENT_EDITOR) trong [auth.permissions.ts](../../apps/backend/src/auth/auth.permissions.ts). Migration `20261216100000_business_write_roles` (thêm CATALOG_EDITOR/SHIPMENT_EDITOR theo D10, 16/12/2026) đã áp lên DB nhóm.
-- Lệch BA ↔ code trước đây ghi là `DOCUMENTATION_MISMATCH` (BA 5 role, code 7 role); nay là `IMPLEMENTATION_PENDING`: code cần hợp nhất về 3 role theo bảng ánh xạ. Đây là hạng mục riêng, chờ phân công, chưa thực hiện — xem [rbac-migration-plan.md](rbac-migration-plan.md).
-- Cho tới khi hợp nhất, quyền thực thi trên server vẫn theo v2; các TC038–TC052 chạy trên code hiện tại phải dùng role kỹ thuật theo bảng ánh xạ.
+- Source main sau PR #102: `f14-mvp-rbac.v3`, đúng một business role ADMIN/PLANNER/VIEWER cho active account. Enum kỹ thuật legacy vẫn giữ trong PostgreSQL để bảo toàn lịch sử; không được runtime v3 authorize.
+- Ma trận nghiệp vụ không đổi. Single-role và từ chối mixed catalog/shipment import không có đủ quyền là quyết định implementer MVP, không bổ sung phê duyệt BA hay mapping account.
+- Acceptance 5196 tại lần kiểm chứng 17/12 vẫn source v2 và 14 migrations. Không suy source merge thành account cutover; migration15, manifest từng user, backup/rehearsal và bảo trì đều cần cho phép riêng. Xem [runbook kỹ thuật](../api/f14-rbac-v3-cutover-readiness.md).
+- TC038–TC052 trên source v3 dùng ba business role; kết quả lịch sử trên v2 phải giữ nhãn baseline. Không tuyên bố UAT/production readiness từ việc merge.
 
 ---
 
@@ -1814,7 +1817,7 @@ Tên/thông tin DB đối chiếu Prisma TV5; phần này không tạo model ho�
 | F11 | Đánh giá phát thải | Plan, hệ số và evidence | Tổng/cường độ/đường chi phí–CO₂e → chỉ số có nguồn | READ | Theo plan/evidence; tổng hợp tuần/Pareto vận hành còn thiếu; không tự hiệu chỉnh hệ số | ComparisonPage; greenDashboard.ts; emissions.py |
 | F12 | Đối chiếu kịch bản | Hai scenario/mode đã có evidence | Kiểm hash → đối chiếu chỉ tiêu/delta | Đọc offline; cán bộ quản lý dùng VIEWER | Có so sánh offline; chạy/lưu What-if mới chưa có, nút chạy bị khóa | WhatIfPage; WhatIfResearchComparison |
 | F13 | Xuất kết quả | Kế hoạch/evidence đang xem | Dựng Excel/bản in A4 → tệp có nhãn nguồn | READ có report:read, xuất client | Có xuất Excel và in/PDF; không có export API phân quyền riêng | planReport.ts/planReportXlsx.ts; ResultsPage |
-| F14 | Danh tính và quyền | User/role/session server | Login/cookie/CSRF/guards → quyền và audit | Theo ma trận mục 6.14 | MVP code/test đã có (v2, 7 role); ma trận 3 role OWNER_APPROVED 16/12/2026, code IMPLEMENTATION_PENDING; UAT chưa có | auth.permissions/controller/service; business-authorization.guard |
+| F14 | Danh tính và quyền | User/role/session server | Login/cookie/CSRF/guards → quyền và audit | Theo ma trận mục 6.14 | Source v3/code-test đã có qua PR #102; ma trận 3 role OWNER_APPROVED 16/12/2026; account cutover/UAT của từng môi trường cần kiểm riêng | auth.permissions/controller/service; business-authorization.guard |
 
 Đường dẫn nguồn thuộc `apps/backend/src`, `apps/frontend/src`, `services/optimizer/src/bargelink_optimizer` và `services/ocr/src/bargelink_ocr`. Mục 6 giữ yêu cầu đích; bảng này ghi hiện trạng để không xóa yêu cầu chỉ vì chưa triển khai.
 
