@@ -56,6 +56,7 @@ export function RoleOverview() {
             <label className="form-field">
               <span>User ID cần thu hồi phiên</span>
               <input
+                className="field-input"
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
                 required

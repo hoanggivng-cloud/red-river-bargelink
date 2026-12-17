@@ -138,7 +138,7 @@ export function OverviewPage() {
   const steps = [
     {
       n: 1,
-      title: 'Nhập lô hàng',
+      title: auth.session?.kind === 'authenticated' && !hasSessionPermission('shipment:write', auth) ? 'Theo dõi lô hàng' : 'Nhập lô hàng',
       what: 'Các lô container cần chở từ KCN ra cảng trong tuần.',
       status: shipmentState.loading ? 'Đang tải…' : shipmentState.error ? 'Chưa tải được lô hàng' : shipmentTotal === 0 ? 'Chưa có lô hàng nào' : `Đã có ${numberFormat.format(shipmentTotal)} lô · ${numberFormat.format(shipmentState.data?.containers ?? 0)} container · ${numberFormat.format(shipmentState.data?.teu ?? 0)} TEU`,
       href: getHashForPage('shipments'),
@@ -182,7 +182,7 @@ export function OverviewPage() {
   return (    <div className="page-stack overview-dashboard">
       <PageHeader
         title="Tổng quan"
-        subtitle="Lập kế hoạch chở container tuần này trong 3 bước."
+        subtitle={auth.session?.kind === 'authenticated' && !hasSessionPermission('research:plan:create', auth) ? 'Theo dõi dữ liệu nghiên cứu và các kết quả đã lưu.' : 'Lập kế hoạch chở container tuần này trong 3 bước.'}
         actions={(
           <div className="overview-refresh">
             <span>{latestRefresh ? `Cập nhật lúc ${formatDateTimeVn(latestRefresh)}` : 'Chưa cập nhật'}</span>
@@ -194,9 +194,9 @@ export function OverviewPage() {
       />
 
       <ol className="overview-steps" aria-label="Các bước lập kế hoạch">
-        {steps.filter(step => step.n !== 2 || auth.session?.kind !== 'authenticated' || hasSessionPermission('research:plan:create', auth)).map((step) => (
+        {steps.filter(step => step.n !== 2 || auth.session?.kind !== 'authenticated' || hasSessionPermission('research:plan:create', auth)).map((step, index) => (
           <li key={step.n} className="overview-step">
-            <span className="overview-step__num" aria-hidden="true">{step.n}</span>
+            <span className="overview-step__num" aria-hidden="true">{index + 1}</span>
             <h2 className="overview-step__title">{step.title}</h2>
             <p className="overview-step__what">{step.what}</p>
             <p className="overview-step__status">{step.status}</p>
