@@ -142,7 +142,7 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
     db = app.get(PrismaService);
     auth = app.get(AuthService);
     config = app.get(ConfigService);
-    for (const role of Object.values(AuthRole)) {
+    for (const role of [AuthRole.ADMIN, AuthRole.PLANNER, AuthRole.VIEWER]) {
       const username = `d10-${role.toLowerCase()}-${randomUUID()}`;
       names.set(role, username);
       ids.set(
@@ -194,8 +194,8 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
     await app?.close();
   });
 
-  it('CATALOG_EDITOR creates synthetic locations with an atomic audit row', async () => {
-    const editor = await login(AuthRole.CATALOG_EDITOR);
+  it('ADMIN creates synthetic locations with an atomic audit row', async () => {
+    const editor = await login(AuthRole.ADMIN);
     for (const suffix of ['O', 'D']) {
       const res = await send('post', 'locations', editor)
         .send(location(suffix))
@@ -204,7 +204,7 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
       createdLocations.push(id);
       const [row] = await audits(id);
       expect(row).toMatchObject({
-        actorUserId: ids.get(AuthRole.CATALOG_EDITOR),
+        actorUserId: ids.get(AuthRole.ADMIN),
         action: 'location.create',
         resourceType: 'location',
         permission: 'catalog:write',
@@ -214,38 +214,32 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
     [origin1, destination1] = createdLocations;
   });
 
-  it.each([
-    AuthRole.ADMIN,
-    AuthRole.VIEWER,
-    AuthRole.PLANNER,
-    AuthRole.OCR_UPLOADER,
-    AuthRole.EIR_REVIEWER,
-    AuthRole.SHIPMENT_EDITOR,
-  ])('denies location writes to %s without writing anything', async (role) => {
-    const before = await db.diemNut.count();
-    const auditBefore = (await audits()).length;
-    await send('post', 'locations', await login(role))
-      .send(location('X' + role))
-      .expect(403);
-    expect(await db.diemNut.count()).toBe(before);
-    expect((await audits()).length).toBe(auditBefore);
-  });
+  it.each([AuthRole.VIEWER, AuthRole.PLANNER])(
+    'denies location writes to %s without writing anything',
+    async (role) => {
+      const before = await db.diemNut.count();
+      const auditBefore = (await audits()).length;
+      await send('post', 'locations', await login(role))
+        .send(location('X' + role))
+        .expect(403);
+      expect(await db.diemNut.count()).toBe(before);
+      expect((await audits()).length).toBe(auditBefore);
+    },
+  );
 
-  it.each([
-    AuthRole.ADMIN,
-    AuthRole.VIEWER,
-    AuthRole.PLANNER,
-    AuthRole.CATALOG_EDITOR,
-  ])('denies shipment writes to %s', async (role) => {
-    const before = await db.loHang.count();
-    await send('post', 'shipments', await login(role))
-      .send(shipment(origin1, destination1))
-      .expect(403);
-    expect(await db.loHang.count()).toBe(before);
-  });
+  it.each([AuthRole.ADMIN, AuthRole.VIEWER])(
+    'denies shipment writes to %s',
+    async (role) => {
+      const before = await db.loHang.count();
+      await send('post', 'shipments', await login(role))
+        .send(shipment(origin1, destination1))
+        .expect(403);
+      expect(await db.loHang.count()).toBe(before);
+    },
+  );
 
-  it('SHIPMENT_EDITOR creates, updates and deletes a synthetic shipment, each audited', async () => {
-    const editor = await login(AuthRole.SHIPMENT_EDITOR);
+  it('PLANNER creates, updates and deletes a synthetic shipment, each audited', async () => {
+    const editor = await login(AuthRole.PLANNER);
     const created = await send('post', 'shipments', editor)
       .send(shipment(origin1, destination1))
       .expect(201);
@@ -264,14 +258,12 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
     ]);
     expect(rows[1].context).toEqual({ fields: ['containers20ft'] });
     expect(
-      rows.every(
-        (row) => row.actorUserId === ids.get(AuthRole.SHIPMENT_EDITOR),
-      ),
+      rows.every((row) => row.actorUserId === ids.get(AuthRole.PLANNER)),
     ).toBe(true);
   });
 
   it('leaves neither data nor audit when the business write fails', async () => {
-    const editor = await login(AuthRole.SHIPMENT_EDITOR);
+    const editor = await login(AuthRole.PLANNER);
     const before = (await audits()).length;
     const shipments = await db.loHang.count();
     const res = await send('post', 'shipments', editor).send(
@@ -283,7 +275,7 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
   });
 
   it('requires CSRF, exact Origin and the feature gate even for an editor', async () => {
-    const editor = await login(AuthRole.SHIPMENT_EDITOR);
+    const editor = await login(AuthRole.PLANNER);
     await request(server)
       .post('/api/v1/shipments')
       .set('Origin', origin)
@@ -307,8 +299,8 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
   });
 
   it('re-checks the live role inside the write transaction', async () => {
-    const editor = await login(AuthRole.SHIPMENT_EDITOR);
-    const userId = ids.get(AuthRole.SHIPMENT_EDITOR)!;
+    const editor = await login(AuthRole.PLANNER);
+    const userId = ids.get(AuthRole.PLANNER)!;
     await db.authUser.update({
       where: { id: userId },
       data: { roles: [AuthRole.VIEWER] },
@@ -322,13 +314,13 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
     } finally {
       await db.authUser.update({
         where: { id: userId },
-        data: { roles: [AuthRole.SHIPMENT_EDITOR] },
+        data: { roles: [AuthRole.PLANNER] },
       });
     }
   });
 
   it('keeps research-bound shipments and their locations immutable', async () => {
-    const editor = await login(AuthRole.SHIPMENT_EDITOR);
+    const editor = await login(AuthRole.PLANNER);
     const created = await send('post', 'shipments', editor)
       .send(shipment(origin1, destination1))
       .expect(201);
@@ -353,7 +345,7 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
       'RESEARCH_SHIPMENT_IMMUTABLE',
     );
     await send('delete', 'shipments/' + id, editor).expect(409);
-    const catalog = await login(AuthRole.CATALOG_EDITOR);
+    const catalog = await login(AuthRole.ADMIN);
     const loc = await send('patch', 'locations/' + origin1, catalog)
       .send({ name: 'renamed' })
       .expect(409);
@@ -368,7 +360,7 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
   });
 
   it('refuses edits to locations that carry TV2 provenance', async () => {
-    const catalog = await login(AuthRole.CATALOG_EDITOR);
+    const catalog = await login(AuthRole.ADMIN);
     const created = await send('post', 'locations', catalog)
       .send(location('TV2'))
       .expect(201);
@@ -416,7 +408,7 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
   }
 
   it('imports a shipment workbook atomically with file provenance in the audit', async () => {
-    const editor = await login(AuthRole.SHIPMENT_EDITOR);
+    const editor = await login(AuthRole.PLANNER);
     const reference = `D10-${run}-XL1`;
     const file = await workbook([reference]);
     const res = await send('post', 'imports/excel', editor)
@@ -431,7 +423,7 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
       (item) => item.action === 'excel_import.import',
     );
     expect(row).toMatchObject({
-      actorUserId: ids.get(AuthRole.SHIPMENT_EDITOR),
+      actorUserId: ids.get(AuthRole.PLANNER),
       resourceType: 'excel_import',
       permission: 'shipment:import',
     });
@@ -446,7 +438,7 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
   });
 
   it('rejects in-file duplicates (400) and existing reference codes (409) without writing', async () => {
-    const editor = await login(AuthRole.SHIPMENT_EDITOR);
+    const editor = await login(AuthRole.PLANNER);
     const before = await db.loHang.count();
     const auditBefore = (await audits()).length;
     const duplicate = `D10-${run}-DUP`;
@@ -466,8 +458,55 @@ integration('D10 authenticated catalog/shipment writes (PostgreSQL)', () => {
     expect((await audits()).length).toBe(auditBefore);
   });
 
-  it('denies a real import to ADMIN and CATALOG_EDITOR', async () => {
-    for (const role of [AuthRole.ADMIN, AuthRole.CATALOG_EDITOR])
+  it('rejects PLANNER workbook catalog mutations atomically', async () => {
+    const book = new ExcelJS.Workbook();
+    await book.xlsx.load(
+      (await workbook([`D10-${run}-MIXED`])) as unknown as Parameters<
+        typeof book.xlsx.load
+      >[0],
+    );
+    const locations = book.addWorksheet('Locations');
+    locations.addRow([
+      'code',
+      'name',
+      'nodeType',
+      'province',
+      'address',
+      'longitude',
+      'latitude',
+      'isActive',
+      'dataLabel',
+      'sourceName',
+      'sourceUrl',
+      'sourceRetrievedAt',
+    ]);
+    locations.addRow([
+      `D10-${run}-MIXLOC`,
+      'Synthetic mixed',
+      'icd',
+      '',
+      '',
+      106.1,
+      21.1,
+      true,
+      'synthetic',
+      'v3 fixture',
+      '',
+      '',
+    ]);
+    const before = await db.diemNut.count(),
+      shipments = await db.loHang.count(),
+      auditBefore = (await audits()).length;
+    await send('post', 'imports/excel', await login(AuthRole.PLANNER))
+      .field('dryRun', 'false')
+      .attach('file', Buffer.from(await book.xlsx.writeBuffer()), 'mixed.xlsx')
+      .expect(403);
+    expect(await db.diemNut.count()).toBe(before);
+    expect(await db.loHang.count()).toBe(shipments);
+    expect((await audits()).length).toBe(auditBefore);
+  });
+  it('denies a real import to ADMIN and VIEWER', async () => {
+    for (const role of [AuthRole.ADMIN, AuthRole.VIEWER])
       await send('post', 'imports/excel', await login(role))
         .field('dryRun', 'false')
         .attach('file', await workbook([`D10-${run}-NO`]), 'no.xlsx')

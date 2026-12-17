@@ -185,6 +185,7 @@ export class EirSessionController {
         })),
       },
       reviewEligibility: {
+        isOwnUpload: stored.document.uploaderUserId === request.auth!.userId,
         canReview,
         reason: canReview
           ? null
