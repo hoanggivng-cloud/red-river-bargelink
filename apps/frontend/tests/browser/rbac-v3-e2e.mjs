@@ -16,7 +16,7 @@ for (const value of [origin, backend]) {
   const u = new URL(value);
   assert.equal(u.hostname, "127.0.0.1");
   assert(
-    !["5195", "5196", "5188", "3000", "3312", "3357"].includes(u.port),
+    !["5195", "5196", "5197", "5188", "3000", "3312", "3357", "3358"].includes(u.port),
     "Never target acceptance stacks",
   );
 }

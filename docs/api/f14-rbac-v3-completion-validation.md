@@ -35,6 +35,8 @@ Fixture mới tạo ephemeral ADMIN/PLANNER bằng PasswordHasher/AuthService th
 | 11 | `rejects invalid coordinates and reports duplicate codes as conflicts` | [locations.e2e-spec.ts:168](../../apps/backend/test/locations.e2e-spec.ts#L168) | Thiếu phiên hợp lệ →401 | Phiên ADMIN thật, cookie/Origin/CSRF; giữ toàn bộ kiểm tra nghiệp vụ và status cũ sau authorization. | PASS |
 | 12 | `returns 409 rather than deleting a referenced location` | [locations.e2e-spec.ts:196](../../apps/backend/test/locations.e2e-spec.ts#L196) | Thiếu phiên hợp lệ →401 | Phiên ADMIN thật, cookie/Origin/CSRF; giữ toàn bộ kiểm tra nghiệp vụ và status cũ sau authorization. | PASS |
 
+CI backend không DB đã phát hiện setup bật AUTH_ENABLED khi chưa có DATABASE_URL. Sửa fixture để chỉ tạo cấu hình auth khi RUN_DB_INTEGRATION_TESTS=1; mọi mutation case có DB vẫn dùng auth thật. DB-less health smoke với mock dependencies giữ boundary cũ (1PASS/19optionalDBSKIP), không thay cho gate DB đầy đủ20/20PASS. Không sửa guard hoặc tắt auth trong mutation test. Browser write harness còn chặn cả5197/3358 để bảo vệ demo đã có dữ liệu; target-guard tests4/4PASS, không đọc credentials hay gọi preserved endpoints.
+
 Không thể dùng một role v3 để commit workbook vừa catalog vừa shipment. Test mới giữ mixed-workbook403/rollback, chuyển positive import sang shipment-only sau catalog setup đúng ADMIN. Đây là cập nhật fixture theo contract hiện hành, không cấp thêm quyền. Bài rollback multi-table của ExcelImportService vẫn chạy nguyên vẹn.
 
 ## Regression thực chạy
