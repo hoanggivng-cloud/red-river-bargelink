@@ -1,4 +1,5 @@
 import { parseFrontendOrigins } from '../config/cors-origins';
+import { localResearchAuthDatabase } from './local-research-auth';
 
 export function validateAuthEnvironment(env: Record<string, unknown>) {
   const raw = env.AUTH_ENABLED ?? false;
@@ -39,7 +40,8 @@ export function validateAuthEnvironment(env: Record<string, unknown>) {
       new URL(origin).protocol !== 'http:' ||
       new URL(origin).hostname !== '127.0.0.1' ||
       !['127.0.0.1', 'localhost', '[::1]'].includes(db.hostname) ||
-      !decodeURIComponent(db.pathname).endsWith('_test') ||
+      (!decodeURIComponent(db.pathname).endsWith('_test') &&
+        !localResearchAuthDatabase(env, db)) ||
       parseFrontendOrigins(env).some((o) => new URL(o).hostname !== '127.0.0.1')
     )
       throw new Error(

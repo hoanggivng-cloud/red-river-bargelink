@@ -47,3 +47,53 @@ Các tài liệu client ghi phạm vi lúc chúng được tạo; hiện đã c�
 ## F14 M2 (opt-in, backend only)
 
 [Session API, isolated bootstrap, migration rollback and security limits](../../docs/api/f14-backend-session-mvp-v1.md). `AUTH_ENABLED=false` remains the default; this foundation does not enable F1–F13 writes or frontend login. [Validation snapshot](../../docs/api/f14-m2-validation.md) and [M4 browser checklist](../../docs/uat/f14-m4-browser-checklist.md).
+
+### Explicit local research database login
+
+The default HTTP profile still accepts only loopback `*_test` databases. A named
+local research database can additionally be enabled after the operator approves
+the target and account creation. Set both of these explicitly in the local,
+untracked `.env`:
+
+```dotenv
+AUTH_LOCAL_RESEARCH_DATABASE=bargelink_tv2_live_research_YYYYMMDD
+AUTH_LOCAL_RESEARCH_CONFIRM=ENABLE_LOCAL_RESEARCH_AUTH
+```
+
+The actual database name must match exactly, use the research naming pattern,
+an explicit port and `127.0.0.1`. This exception requires `NODE_ENV=development`;
+it rejects LAN hosts, production and database URL query/hash overrides. Keep
+`AUTH_COOKIE_PROFILE=loopback_http`, use an IPv4 loopback frontend Origin, and
+generate the two independent auth keys locally. Restart from a new terminal so
+stale shell variables do not override `.env`. For the explicitly configured local
+research login, use `npm run start:local-research`. This command validates the
+approved local target and gives `.env` precedence over stale terminal variables
+such as `AUTH_ENABLED=false`. It runs Nest interactively; stop with Ctrl+C before
+`npm ci`. Use `npm run start:local-research -- --check` to validate without starting
+the server. Normal start commands keep their existing environment precedence.
+
+`npm run auth:bootstrap` accepts this same confirmed target and still requires
+explicit synthetic-account confirmation, username, password and roles. It never
+overwrites an existing account or grants ADMIN by default. Passwords and auth
+keys must not be committed or printed. Session, CSRF, Origin, feature gates and
+the current role and permission map are unchanged; login does not grant business
+permissions. This mode is for local research, not public/production deployment.
+
+### Saved ALL_ROAD comparison for local research
+
+After backing up the approved local research DB, apply the additive migration
+with `npx prisma migrate deploy`. Set `ALL_ROAD_COMPARISON_LOCAL_ENABLED=true`
+in the local Backend `.env` and restart with `npm run start:local-research`.
+This switch requires the exact authenticated loopback development DB described
+above; the separate `ALL_ROAD_COMPARISON_TEST_ENABLED` switch still requires a
+loopback `*_test` DB. Both switches default to false.
+
+F5 now attempts to compute and persist ALL_ROAD after saving a research plan.
+A comparison failure leaves the MILP plan intact and F7 offers a retry.
+Existing plans can be backfilled through authenticated, CSRF-protected
+`POST /api/v1/research-planning/plans/:id/all-road`; repeated calls reuse the
+immutable result. `GET` at the same URL only reads. F7 shows per-lot road costs,
+portfolio totals, savings and transport CO₂e from the saved snapshot.
+LEGACY comparisons retain the original cost scope; TLC comparisons retain
+their separate ledger and assumptions. This rollout does not convert legacy
+prices into full TLC or change the optimizer objective.
