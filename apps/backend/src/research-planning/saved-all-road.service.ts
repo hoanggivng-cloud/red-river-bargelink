@@ -3,12 +3,14 @@ import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { jsonHash } from './research-package';
+import { allRoadBoundary } from './saved-all-road.config';
 import {
   ALL_ROAD_VERSION,
   allRoadImplementationHash,
@@ -20,6 +22,7 @@ import {
 
 @Injectable()
 export class SavedAllRoadService {
+  private readonly logger = new Logger(SavedAllRoadService.name);
   private readonly running = new Map<
     string,
     Promise<Awaited<ReturnType<SavedAllRoadService['computeOnce']>>>
@@ -29,20 +32,33 @@ export class SavedAllRoadService {
     private readonly config: ConfigService,
   ) {}
 
-  private testBoundary() {
-    if (
-      this.config.get<boolean>('ALL_ROAD_COMPARISON_TEST_ENABLED', false) !==
-      true
-    )
-      return false;
-    const url = new URL(this.config.getOrThrow<string>('DATABASE_URL'));
-    return (
-      ['development', 'test'].includes(
-        this.config.get<string>('NODE_ENV', ''),
-      ) &&
-      ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) &&
-      decodeURIComponent(url.pathname).endsWith('_test')
+  private enabled() {
+    return allRoadBoundary(
+      Object.fromEntries(
+        [
+          'NODE_ENV',
+          'DATABASE_URL',
+          'ALL_ROAD_COMPARISON_TEST_ENABLED',
+          'ALL_ROAD_COMPARISON_LOCAL_ENABLED',
+          'AUTH_ENABLED',
+          'AUTH_LOCAL_RESEARCH_CONFIRM',
+          'AUTH_LOCAL_RESEARCH_DATABASE',
+        ].map((key) => [key, this.config.get(key)]),
+      ),
     );
+  }
+
+  /** A comparison failure never changes the saved MILP result. Retry via POST. */
+  async afterPlanSaved(id: string) {
+    if (!this.enabled()) return;
+    try {
+      return await this.compute(id);
+    } catch {
+      this.logger.warn(
+        `ALL_ROAD pending for saved plan ${id}; retry via its comparison endpoint.`,
+      );
+      return { planId: id, status: 'RETRY_REQUIRED' as const };
+    }
   }
 
   private async plan(id: string) {
@@ -82,12 +98,12 @@ export class SavedAllRoadService {
         reasons,
         canCompute: false,
       };
-    // No query against the new table on the group DB or without explicit test rollout.
-    if (!this.testBoundary())
+    // No query against the additive table without an explicit rollout.
+    if (!this.enabled())
       return {
         ...base,
         status: 'DISABLED' as const,
-        reasons: ['Lưu đối chứng mới hiện chỉ được bật trên DB test riêng.'],
+        reasons: ['Đối chứng ALL_ROAD chưa được bật cho môi trường này.'],
         canCompute: false,
       };
     const stored = await this.prisma.planAllRoadComparison.findUnique({
@@ -140,9 +156,9 @@ export class SavedAllRoadService {
   }
 
   async compute(id: string) {
-    if (!this.testBoundary())
+    if (!this.enabled())
       throw new ForbiddenException(
-        'ALL_ROAD persistence is restricted to an explicitly enabled isolated test DB.',
+        'ALL_ROAD requires an explicitly enabled isolated test DB or approved local research DB.',
       );
     const pending = this.running.get(id);
     if (pending) return pending;
@@ -156,9 +172,9 @@ export class SavedAllRoadService {
   }
 
   private async computeOnce(id: string) {
-    if (!this.testBoundary())
+    if (!this.enabled())
       throw new ForbiddenException(
-        'ALL_ROAD persistence is restricted to an explicitly enabled isolated test DB.',
+        'ALL_ROAD requires an explicitly enabled isolated test DB or approved local research DB.',
       );
     const existing = await this.read(id);
     if (existing.status !== 'NOT_COMPUTED') return existing;

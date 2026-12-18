@@ -1,6 +1,7 @@
 import { validateAuthEnvironment } from '../auth/auth.config';
 import { validateLocalStorePath } from '../eir-persistence/eir-local-file-store';
 import { parseFrontendOrigins } from './cors-origins';
+import { allRoadBoundary } from '../research-planning/saved-all-road.config';
 
 export function validateEnvironment(env: Record<string, unknown>) {
   const result = { ...env };
@@ -22,6 +23,17 @@ export function validateEnvironment(env: Record<string, unknown>) {
     false,
   );
   const allRoadTest = booleanSetting('ALL_ROAD_COMPARISON_TEST_ENABLED', false);
+  const allRoadLocal = booleanSetting(
+    'ALL_ROAD_COMPARISON_LOCAL_ENABLED',
+    false,
+  );
+  if (
+    allRoadLocal &&
+    !allRoadBoundary({ ...env, ALL_ROAD_COMPARISON_TEST_ENABLED: false })
+  )
+    throw new Error(
+      'Local ALL_ROAD requires the explicitly approved authenticated loopback research database.',
+    );
   if (allRoadTest) {
     const url = new URL(String(env.DATABASE_URL));
     if (

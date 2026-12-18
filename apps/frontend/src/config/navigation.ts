@@ -16,6 +16,7 @@ export type NavPage = {
   group: NavGroup
   subtitle: string
   stageLabel: string
+  hidden?: boolean
 }
 
 export const NAV_PAGES: readonly NavPage[] = [
@@ -70,6 +71,7 @@ export const NAV_PAGES: readonly NavPage[] = [
   {
     id: 'what-if',
     name: 'What-if',
+    hidden: true,
     group: 'analytics',
     subtitle:
       'So sánh hai kịch bản nghiên cứu đã chạy sẵn; chưa chạy được kịch bản mới từ giao diện.',

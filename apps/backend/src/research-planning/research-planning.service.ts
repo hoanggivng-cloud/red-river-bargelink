@@ -12,8 +12,10 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { SavedAllRoadService } from './saved-all-road.service';
 import { randomUUID } from 'node:crypto';
 import { isUUID } from 'class-validator';
 import { Prisma } from '../generated/prisma/client';
@@ -70,6 +72,7 @@ export class ResearchPlanningService {
     private readonly prisma: PrismaService,
     private readonly config: ConfigService,
     private readonly plans: PlansService,
+    @Optional() private readonly allRoad?: SavedAllRoadService,
   ) {}
 
   async costComparison(planId: string) {
@@ -941,6 +944,7 @@ export class ResearchPlanningService {
             })),
           });
       });
+      await this.allRoad?.afterPlanSaved(plan.id);
       return this.plans.findOne(plan.id);
     } catch (error) {
       await this.prisma.$transaction(async (tx) => {

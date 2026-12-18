@@ -1,6 +1,7 @@
 import { isBusinessRole } from './auth.permissions';
 import { AuthRole } from '../generated/prisma/client';
-/** Only explicit synthetic user creation in a disposable/local *_test DB. */
+import { localResearchAuthDatabase } from './local-research-auth';
+/** Explicit synthetic users in a test DB or separately confirmed local research DB. */
 export function bootstrapSettings(env: NodeJS.ProcessEnv) {
   if (
     !['development', 'test'].includes(env.NODE_ENV ?? '') ||
@@ -13,7 +14,8 @@ export function bootstrapSettings(env: NodeJS.ProcessEnv) {
   if (
     !['postgres:', 'postgresql:'].includes(url.protocol) ||
     !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) ||
-    !decodeURIComponent(url.pathname).endsWith('_test') ||
+    (!decodeURIComponent(url.pathname).endsWith('_test') &&
+      !localResearchAuthDatabase(env, url)) ||
     ['55434', '55439'].includes(url.port)
   )
     throw new Error('Bootstrap requires a separate loopback *_test database');
