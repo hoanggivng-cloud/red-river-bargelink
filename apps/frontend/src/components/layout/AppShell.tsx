@@ -191,7 +191,7 @@ export function AppShell({
             <div key={group.id} className="nav-group">
               <p className="nav-group__label">{group.label}</p>
               <ul className="nav-list">
-                {rolePages(session).filter((page) => page.group === group.id).map(
+                {rolePages(session).filter((page) => page.group === group.id && !page.hidden).map(
                   (page) => {
                     const isActive = !isSystemStatus && activePage === page.id
                     return (

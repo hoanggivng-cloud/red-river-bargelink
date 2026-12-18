@@ -96,6 +96,7 @@ Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm rà
 | 16/12/2026 | Resolve open PR #90/#91/#94/#95/#96/#97 conflicts without losing work: keep main application/UI/data, preserve source variants in docs/archive with SHA-256/Git blob manifests; keep unique documentation. |
 | 17/12/2026 | ALL_ROAD cho kế hoạch F5 đã lưu dùng đúng snapshot và validator hiện có, lưu đối chứng riêng theo Plan ID/hash/version; chỉ bật trên DB test riêng. Cho phép commit để mở PR; người dùng tự push/tạo PR, chưa cho phép merge hoặc cập nhật DB nhóm. |
 | 18/12/2026 | Người dùng duyệt ALL_ROAD trên DB demo local đã xác nhận: bổ sung đối chứng snapshot cho kế hoạch cũ đủ dữ liệu, tự lưu sau F5; giữ riêng LEGACY/TLC và lõi MILP. Cho phép commit, người dùng tự push/tạo PR; không phê duyệt vận hành/production. |
+| 18/12/2026 | Ẩn What-if khỏi menu demo và nút F12 trong màn Hybrid, giữ route/mã/dữ liệu nghiên cứu. Người dùng yêu cầu commit và tự push cùng nhánh PR hiện có. |
 
 ## 9. Câu hỏi còn mở
 - Chọn solver chính: OR-Tools hay PuLP + CBC.

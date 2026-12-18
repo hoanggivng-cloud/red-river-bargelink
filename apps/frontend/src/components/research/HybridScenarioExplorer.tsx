@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { getHashQueryParam, navigateToHash } from '../../config/navigation'
+import { getHashQueryParam, getPageById, navigateToHash } from '../../config/navigation'
 import { getHybridResearchPreview, type HybridResearchPreview } from '../../data/hybridResearchPreview'
 import {
   DEFAULT_HYBRID_FILTERS,
@@ -271,13 +271,13 @@ export function HybridScenarioExplorer() {
                 >
                   So sánh 3 mode (F7)
                 </button>
-                <button
+                {!getPageById('what-if').hidden && <button
                   type="button"
                   className="btn btn--secondary"
                   onClick={() => navigateToHash(getWhatIfResearchHash(selected.scenarioId))}
                 >
                   Đối chiếu với kịch bản khác (F12)
-                </button>
+                </button>}
               </div>
             </>
           )}

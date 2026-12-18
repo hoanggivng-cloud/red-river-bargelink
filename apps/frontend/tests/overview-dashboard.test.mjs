@@ -161,7 +161,7 @@ test('Overview first render has business KPIs and no service-health/navigation d
   assert.doesNotMatch(markup, /PostgreSQL \/ PostGIS|Python Optimizer|Python OCR|Các màn hình chức năng/)
 })
 
-test('sidebar keeps eight business routes without right-side badges and links health to system status', async () => {
+test('sidebar lists visible business routes without right-side badges and links health to system status', async () => {
   const [{ AppShell }, { DataModeProvider }, { NAV_PAGES }] = await Promise.all([
     vite.ssrLoadModule('/src/components/layout/AppShell.tsx'),
     vite.ssrLoadModule('/src/context/DataModeContext.tsx'),
@@ -180,7 +180,7 @@ test('sidebar keeps eight business routes without right-side badges and links he
   })))
   const sidebar = markup.match(/<nav class="sidebar__nav"[\s\S]*?<\/nav>/)?.[0]
   assert.ok(sidebar)
-  assert.deepEqual([...sidebar.matchAll(/href="#\/(overview|shipments|eir|planning|results|comparison|what-if|catalog)"/g)].map((match) => match[1]), NAV_PAGES.map(({ id }) => id))
+  assert.deepEqual([...sidebar.matchAll(/href="#\/(overview|shipments|eir|planning|results|comparison|what-if|catalog)"/g)].map((match) => match[1]), NAV_PAGES.filter(page => !page.hidden).map(({ id }) => id))
   assert.doesNotMatch(sidebar, /nav-item__code/)
   assert.match(markup, /href="#\/system-status"/)
 })
