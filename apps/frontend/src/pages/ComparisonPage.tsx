@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { ExperimentalCostComparison } from '../components/comparison/ExperimentalCostComparison'
-import { SavedTlcPlans } from '../components/comparison/SavedTlcPlans'
+import { SavedAllRoadComparison } from '../components/comparison/SavedAllRoadComparison'
 import { formatApiError, isAbortError } from '../api/client'
 import { UnifiedComparison } from '../components/comparison/UnifiedComparison'
 import { comparisonBundleView } from '../components/comparison/comparisonPresentation'
@@ -423,7 +423,7 @@ function PlanComparisonPage() {
         !activeDetailError &&
         f7Bundle && (
           <>
-            {activeLoadedPlan?.apiBaselineNotice && (
+            {activeLoadedPlan?.apiBaselineNotice && savedResearchCostKind(activeLoadedPlan.detail) !== 'legacy' && (
               <div className="f4-warning-box" role="status">
                 <InfoIcon size={18} />
                 <div>
@@ -437,17 +437,18 @@ function PlanComparisonPage() {
                   <p className="f4-warning-box__desc">
                     {activeLoadedPlan.apiBaselineNotice}
                   </p>
-                  {dataMode === 'api' && savedResearchCostKind(activeLoadedPlan.detail) === 'legacy' && <SavedTlcPlans plan={activeLoadedPlan.detail} />}
                 </div>
               </div>
             )}
 
+            {dataMode === 'api' && activeLoadedPlan && savedResearchCostKind(activeLoadedPlan.detail) === 'legacy' ?
+              <SavedAllRoadComparison key={f7Bundle.planId} plan={activeLoadedPlan.detail} fallback={<UnifiedComparison view={comparisonBundleView(f7Bundle)} />} /> :
             <UnifiedComparison key={f7Bundle.planId} view={comparisonBundleView(f7Bundle)}>
               <p>Thời gian: {formatDateTimeVn(f7Bundle.windowStart)} → {formatDateTimeVn(f7Bundle.windowEnd)} (Asia/Ho_Chi_Minh)</p>
               <p>β: {f7Bundle.riskBeta} · Giới hạn phát thải: {f7Bundle.emissionLimitKg ?? 'Không giới hạn'} · Solver: {f7Bundle.solverVersion ?? 'Chưa có'}</p>
               {[...f7Bundle.assumptions, ...f7Bundle.missingDependencies].map((item, i) => <p key={i}>{item}</p>)}
               <details><summary>Phạm vi, chỉ tiêu và truy vết gốc</summary><pre>{JSON.stringify({ alternatives: [f7Bundle.optimal, f7Bundle.allTruck, f7Bundle.heuristic], inputSnapshot: activeLoadedPlan?.detail.inputSnapshot, outputSnapshot: activeLoadedPlan?.detail.outputSnapshot, research: f6Bundle?.researchSummary }, null, 2)}</pre></details>
-            </UnifiedComparison>
+            </UnifiedComparison>}
           </>
         )}
     </div>
