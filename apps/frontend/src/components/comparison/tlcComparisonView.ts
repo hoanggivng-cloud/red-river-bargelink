@@ -7,7 +7,7 @@ type Model = {
   shipments: { id: string; n20: number; n40: number }[]
   trips: { id: string; chartered: boolean }[]
 }
-export function tlcComparisonView(data: TlcComparisonResponse, detail: PlanDetailRecord | null): ComparisonView {
+export function tlcComparisonView(data: Pick<TlcComparisonResponse, 'planId' | 'scenarioId' | 'inputHash' | 'counts' | 'comparison' | 'milp'>, detail: PlanDetailRecord | null): ComparisonView {
   const f5Input = detail?.inputSnapshot.f5Input as { model?: Model } | undefined
   const model = f5Input?.model
   const sameScope = detail?.id === data.planId && detail.inputSnapshot.scenarioId === data.scenarioId && detail.inputSnapshot.inputHash === data.inputHash

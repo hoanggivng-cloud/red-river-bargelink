@@ -73,7 +73,7 @@ describe('M3 root authorization policy', () => {
       }
     }
     inspect(AppModule);
-    expect(writes).toBe(34); // Four explicitly gated M5.1 mutation routes.
+    expect(writes).toBe(35); // Includes the gated saved-plan ALL_ROAD calculation.
   });
 
   const token = randomToken(),

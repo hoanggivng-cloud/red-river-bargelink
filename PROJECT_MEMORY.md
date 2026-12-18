@@ -1,5 +1,12 @@
 # Bộ nhớ dự án — Red River BargeLink
 
+## Saved F5 ALL_ROAD comparisons — 2026-12-17
+
+- Prepared `feature/backend-saved-all-road` from `origin/main@b9ba601`. Includes the required F7 validator presentation and the new saved-snapshot ALL_ROAD path. Unrelated local login/startup edits, private configuration, runtime state and test harnesses are excluded.
+- Backend reads the immutable saved input/output, reconciles cohort, beta, time, cost model and exact amounts, calls the existing Optimizer calculator/validator and persists a separate comparison keyed by plan/snapshot/calculator version. GET is read-only; explicit authenticated POST supports idempotent replay and coalesces concurrent requests. LEGACY and TLC keep their original coefficients. Missing evidence is reported without inferred prices; infeasible references retain their violations and metrics. Rollout defaults off and requires a separate loopback `_test` DB.
+- Fresh validation on this main-based package: Backend typecheck and 39 focused tests passed; Frontend typecheck/build and full229 tests passed/14 opt-in skipped. All five calculator/validator module hashes equal the source verified by the isolated HTTP/DB test (7 passed; 25 original plans preserved) and Optimizer suite (522 passed/10 deselected). Browser verification covered one compute POST, reload with no additional POST, matching amounts, TLC ledger retention and zero JS exceptions/direct Python calls. The earlier complete Backend run has one outstanding Windows EIR symlink EPERM failure; full Backend green is not claimed.
+- No group migration, MILP/source-data changes, heuristic, push or merge. User authorized the scoped commit and will publish the branch and create the PR.
+
 ## Open PR conflict preservation batch — 2026-12-16
 
 - User authorized resolving all open PR conflicts without losing work: #90, #91, #94, #95, #96, #97. Base main is `df99d45`. Work occurs in isolated worktrees; root dirty auth changes, DB, services and existing worktrees are untouched. Main application, data and Frontend take priority; all source versions are retained in verified historical archives and Git ancestry. Unique nonconflicting documentation remains in its merged location.

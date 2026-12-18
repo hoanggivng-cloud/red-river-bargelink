@@ -331,11 +331,28 @@ model KeHoach {
   reruns               KeHoach[]      @relation("ke_hoach_chay_lai")
   assignments          PhanBo[]
   attempts             KeHoachAttempt[]
+  allRoadComparisons   PlanAllRoadComparison[]
 
   @@unique([idempotencyScope, idempotencyKeySha256], map: "ke_hoach_idempotency_scope_key_sha256_key")
   @@index([status, createdAt], map: "ke_hoach_status_created_idx")
   @@index([basedOnPlanId], map: "ke_hoach_goc_idx")
   @@map("ke_hoach")
+}
+
+model PlanAllRoadComparison {
+  id                 String   @id @default(uuid()) @db.Uuid
+  planId             String   @map("plan_id") @db.Uuid
+  snapshotSha256     String   @map("snapshot_sha256") @db.Char(64)
+  contextSha256      String   @map("context_sha256") @db.Char(64)
+  calculatorVersion  String   @map("calculator_version") @db.VarChar(100)
+  implementationSha256 String @map("implementation_sha256") @db.Char(64)
+  responseSha256     String   @map("response_sha256") @db.Char(64)
+  response           Json     @db.JsonB
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  plan               KeHoach @relation(fields: [planId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "plan_all_road_comparison_plan_fkey")
+
+  @@unique([planId, snapshotSha256, calculatorVersion], map: "plan_all_road_snapshot_version_key")
+  @@map("plan_all_road_comparison")
 }
 
 model KeHoachAttempt {

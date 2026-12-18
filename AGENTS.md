@@ -94,6 +94,7 @@ Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm rà
 | 14/12/2026 | Người dùng giao hoàn thiện gross-allocation.v1 và E2E mới chỉ trong TLC thử nghiệm: từ chối gross=0 cho lô có container, giữ mặc định/legacy bảo thủ, registry riêng và DB độc lập; đây là cho phép triển khai kiểm thử, không phải phê duyệt chính sách của TV1. |
 | 16/12/2026 | PR #88: người dùng yêu cầu Frontend giữ bản main, conflict ngoài Frontend ưu tiên nhánh PR; bảo toàn thay đổi chưa commit và worktree main-merge cũ. |
 | 16/12/2026 | Resolve open PR #90/#91/#94/#95/#96/#97 conflicts without losing work: keep main application/UI/data, preserve source variants in docs/archive with SHA-256/Git blob manifests; keep unique documentation. |
+| 17/12/2026 | ALL_ROAD cho kế hoạch F5 đã lưu dùng đúng snapshot và validator hiện có, lưu đối chứng riêng theo Plan ID/hash/version; chỉ bật trên DB test riêng. Cho phép commit để mở PR; người dùng tự push/tạo PR, chưa cho phép merge hoặc cập nhật DB nhóm. |
 
 ## 9. Câu hỏi còn mở
 - Chọn solver chính: OR-Tools hay PuLP + CBC.
