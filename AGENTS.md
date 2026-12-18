@@ -97,6 +97,7 @@ Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm rà
 | 16/12/2026 | Người dùng xác nhận đăng nhập thử local trên DB nhóm `bargelink_tv2_live_research_20261214` và tạo tài khoản `planner`/PLANNER. Cho phép ngoại lệ development IPv4 loopback có xác nhận đúng tên DB; giữ nguyên permission map 7 role, CSRF/Origin/session và dữ liệu nghiệp vụ. Đây là cho phép thử local, không phải phê duyệt triển khai public/production. |
 | 16/12/2026 | F7 hiển thị đúng dữ liệu đã lưu: đối chiếu validator với hash/phân bổ/tổng tiền, LEGACY báo chưa lưu ALL_ROAD và chỉ dẫn sang kế hoạch TLC cùng kịch bản/tập lô; không tự đổi kế hoạch hoặc bịa đối chứng. Người dùng yêu cầu commit, tự push. |
 | 17/12/2026 | Triển khai đối chứng ALL_ROAD từ snapshot F5 đã lưu: tái sử dụng bộ tính/validator hiện có, lưu bảng riêng theo Plan ID/hash/version, chỉ bật trên DB test riêng; giữ nghiệm MILP, dữ liệu nguồn và lịch sử. Không triển khai heuristic, không commit/push/merge hoặc tạo báo cáo riêng. |
+| 18/12/2026 | Người dùng chọn ẩn What-if khỏi menu demo và liên kết F12 trong màn nghiên cứu Hybrid; giữ mã, dữ liệu và route nghiên cứu để có thể khôi phục. |
 
 ## 9. Câu hỏi còn mở
 - Chọn solver chính: OR-Tools hay PuLP + CBC.
