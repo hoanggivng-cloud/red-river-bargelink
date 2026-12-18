@@ -127,7 +127,9 @@ Frontend chỉ gọi NestJS. Python không truy cập DB; FastAPI chỉ là adap
 
 ## Bắt đầu
 
-Node theo [.nvmrc](.nvmrc), Python 3.11 cho optimizer/OCR và Docker Compose v2 cho PostgreSQL/PostGIS. Mỗi app Python/Node có dependencies riêng. Xem hướng dẫn cho macOS và Windows trong [handover](docs/research-demo-handover.md). Hướng dẫn chưa được chạy trên checkout sạch, nên không khẳng định demo Backend có dữ liệu ngay sau clone.
+**RBAC v3 / đăng nhập Backend thật:** dùng [hướng dẫn fresh clone độc lập](docs/team-rbac-v3-fresh-clone.md) (macOS đã kiểm thử; Windows chưa kiểm thử). Các bảng nghiệm thu 12/12 và quickstart Compose dưới đây là snapshot lịch sử, không tự provision session/RBAC hoặc dữ liệu TV2.
+
+Node theo [.nvmrc](.nvmrc), Python 3.11 cho optimizer/OCR và Docker Compose v2 cho PostgreSQL/PostGIS. Mỗi app có dependencies riêng. [Hướng dẫn RBAC v3](docs/team-rbac-v3-fresh-clone.md) ghi quy trình host đã kiểm chứng trên clone sạch macOS, cấu hình Origin/CSRF và bootstrap explicit. [Runbook 12/12](docs/research-demo-handover.md) giữ nguyên như hồ sơ lịch sử. Seed foundation không tự tạo tài khoản hoặc dữ liệu TV2; research import là bước riêng.
 
 | Thành phần | Địa chỉ mặc định |
 |---|---|
@@ -138,9 +140,9 @@ Node theo [.nvmrc](.nvmrc), Python 3.11 cho optimizer/OCR và Docker Compose v2 
 
 Origin là so khớp chính xác: `localhost` và `127.0.0.1` không tương đương với CORS. Dùng nhất quán origin `http://127.0.0.1:5173` theo `.env.example`.
 
-### Khởi động nhanh bằng Docker Compose (PowerShell)
+### Compose foundation (PowerShell; chưa cấu hình F14/RBAC v3)
 
-Tóm tắt từ [handover](docs/research-demo-handover.md#khởi-động-với-docker-compose); bản POSIX và chế độ chạy từ host xem tại đó. Chỉ sao chép `.env` khi chưa có, không ghi đè cấu hình cá nhân.
+Compose dưới đây giữ cấu hình tương thích cũ, không phải đường chạy RBAC v3 đã nghiệm thu. Backend container không nhận đủ AUTH_* và loopback guard không được nới cho Docker NAT. Để dùng real login/RBAC, chọn host profile trong hướng dẫn mới. Tóm tắt từ [handover](docs/research-demo-handover.md#khởi-động-với-docker-compose); bản POSIX và chế độ chạy từ host xem tại đó. Chỉ sao chép `.env` khi chưa có, không ghi đè cấu hình cá nhân.
 
 ```powershell
 if (!(Test-Path .env)) { Copy-Item .env.example .env }

@@ -39,8 +39,8 @@
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/swagger": "^11.0.0",
-    "@prisma/adapter-pg": "7.10.0",
-    "@prisma/client": "7.10.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
     "argon2": "0.45.3",
     "canonicalize": "^2.1.0",
     "class-transformer": "^0.5.1",
@@ -72,7 +72,7 @@
     "globals": "^17.0.0",
     "jest": "^30.0.0",
     "prettier": "^3.4.2",
-    "prisma": "7.10.0",
+    "prisma": "7.10.1",
     "source-map-support": "^0.5.21",
     "supertest": "^7.0.0",
     "ts-jest": "^29.2.5",
@@ -115,6 +115,9 @@
       "uuid": "11.1.1"
     },
     "multer": "2.5.0",
-    "cross-spawn": "7.1.1"
+    "cross-spawn": "7.1.1",
+    "@prisma/config": {
+      "effect": "3.22.1"
+    }
   }
 }
