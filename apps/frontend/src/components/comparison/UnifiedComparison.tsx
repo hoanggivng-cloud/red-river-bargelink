@@ -70,12 +70,12 @@ export function UnifiedComparison({ view, children }: { view: ComparisonView; ch
           ['Số chuyến charter (thuê nguyên)', (r: ComparisonRow) => displayMetric(r.charter)],
           ['Ràng buộc', (r: ComparisonRow) => r.constraints],
           ['Kết quả kiểm tra', (r: ComparisonRow) => r.validation],
-        ] as const).map(([label, value]) => <tr key={label}><th scope="row">{label}</th>{view.rows.map(r => <td key={r.key}>{value(r)}</td>)}</tr>)}
+        ] as const).map(([label, value]) => <tr key={label}><th scope="row">{label}</th>{view.rows.map(r => <td key={r.key}>{value(r)}{label === 'Ràng buộc' && r.validationNotes?.map(note => <p className="cell-secondary" key={note}>{note}</p>)}</td>)}</tr>)}
       </tbody></table></div>
     </SectionCard>
     <details className="f6-details-accordion f7-technical"><summary>Chi tiết mở rộng · Phí, nguồn, giả định và truy vết</summary><div className="f6-details-accordion__body">
       <p>Mã kế hoạch: {view.planId} · Kịch bản: {view.scenario}</p>
-      {view.rows.map(r => <p key={r.key}>{r.label} · Mã lỗi kiểm tra gốc: {r.violations.join('; ') || 'Không có mã lỗi được cung cấp'}</p>)}
+      {view.rows.map(r => <p key={r.key}>{r.label} · Mã lỗi kiểm tra gốc: {r.violations.join('; ') || (r.hasValidationEvidence === false ? 'Chưa đủ dữ liệu xác nhận kiểm định.' : r.hasValidationEvidence ? 'Validator trả danh sách vi phạm rỗng trong phạm vi đang áp dụng.' : 'Không có mã lỗi được cung cấp')}</p>)}
       {children}
     </div></details>
   </div>
