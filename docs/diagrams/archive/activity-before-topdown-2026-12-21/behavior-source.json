@@ -1,0 +1,2085 @@
+{
+  "revision": "f184aad",
+  "scope": "Implementation overview; research/session flags and admission remain conditional. EIR review is independent of optimizer input. F4 does not gate F5 by a container threshold.",
+  "sourceHashes": {
+    "apps/backend/src/auth/auth.controller.ts": "17bd33931d9c54d61b6e179b5985e1cc9f28041a48f23ab882d754ae47e7ede3",
+    "apps/backend/src/auth/auth.guards.ts": "124f79900f89393c7153b71fe08c477a838e1b3fac9c64140f472eaf88517bee",
+    "apps/backend/src/imports/imports.controller.ts": "e57c240dccd43ecbfb7a9141fe341b3b8de60665aa5dcda7367b798476d07a73",
+    "apps/backend/src/eir-workflow/eir-session.controller.ts": "ac3e16e747468ea3a17192c190d6e3e5057bd96da5448f921e4fb03daf842104",
+    "apps/backend/src/eir-workflow/eir-workflow.service.ts": "a0cedb2ce2534a20a3abb305123e22e12213c67f945ced5828061e71a590e560",
+    "apps/backend/src/eir-persistence/eir-lifecycle.service.ts": "a3af5514cf9f6a6ec652de7e0ed2fd3c17d4a501033a1f20424e87d80d4b3611",
+    "apps/backend/src/eir-persistence/eir-persistence.repository.ts": "311b9b22ca4deb0ca206b9ee642f08923eedc62a310cc78c11cdfed9b1aeccde",
+    "apps/backend/src/research-planning/research-planning.service.ts": "701a66d62f0475f4ce78bd29c580bc62e35ca18ed41a9f7d868807a6a46eeaa7",
+    "apps/backend/src/research-planning/research-total-cost.service.ts": "2e7e4f165e1cdf95fe1ad5f166f0b14f4835f75f5591e925c20e7d2ccbd47580",
+    "apps/backend/src/research-planning/saved-all-road.service.ts": "0538c871042ce447a5be235c51d66db3094734046319071898020322d04d8921",
+    "services/optimizer/src/bargelink_optimizer/research_planning.py": "053ae0048b8e62274ffafd16ebfc07d8aec0e9393c3e001b3840996d5931fb91",
+    "services/ocr/src/bargelink_ocr/app.py": "9fb44ce740ae988117cbafeb67ae071f66a1933680afcac624eb4b1d017603ef"
+  },
+  "diagrams": [
+    {
+      "slug": "bargelink-activity-diagram",
+      "width": 2368,
+      "height": 1568,
+      "nodes": {
+        "start": [
+          212.0,
+          20.0,
+          24,
+          24
+        ],
+        "login": [
+          80.0,
+          76.0,
+          288,
+          104
+        ],
+        "auth": [
+          464.0,
+          76.0,
+          288,
+          104
+        ],
+        "authOK": [
+          880.0,
+          72.0,
+          224,
+          112
+        ],
+        "authError": [
+          848.0,
+          268.0,
+          288,
+          104
+        ],
+        "menu": [
+          1264.0,
+          72.0,
+          224,
+          112
+        ],
+        "upload": [
+          1616.0,
+          76.0,
+          288,
+          104
+        ],
+        "ocr": [
+          2000.0,
+          76.0,
+          288,
+          104
+        ],
+        "pending": [
+          2000.0,
+          268.0,
+          288,
+          104
+        ],
+        "review": [
+          1616.0,
+          268.0,
+          288,
+          104
+        ],
+        "reviewChoice": [
+          1264.0,
+          264.0,
+          224,
+          112
+        ],
+        "reviewValidate": [
+          1232.0,
+          460.0,
+          288,
+          104
+        ],
+        "reviewOK": [
+          1648.0,
+          456.0,
+          224,
+          112
+        ],
+        "confirm": [
+          2000.0,
+          460.0,
+          288,
+          104
+        ],
+        "reject": [
+          848.0,
+          460.0,
+          288,
+          104
+        ],
+        "eirMerge": [
+          1744.0,
+          624.0,
+          32,
+          32
+        ],
+        "data": [
+          464.0,
+          460.0,
+          288,
+          104
+        ],
+        "selection": [
+          464.0,
+          652.0,
+          288,
+          104
+        ],
+        "f4Need": [
+          880.0,
+          648.0,
+          224,
+          112
+        ],
+        "f4": [
+          848.0,
+          844.0,
+          288,
+          104
+        ],
+        "f4View": [
+          1232.0,
+          844.0,
+          288,
+          104
+        ],
+        "f4Merge": [
+          1360.0,
+          1072.0,
+          32,
+          32
+        ],
+        "config": [
+          848.0,
+          1036.0,
+          288,
+          104
+        ],
+        "gate": [
+          464.0,
+          1036.0,
+          288,
+          104
+        ],
+        "dispatch": [
+          112.0,
+          1032.0,
+          224,
+          112
+        ],
+        "inputError": [
+          80.0,
+          844.0,
+          288,
+          104
+        ],
+        "reserve": [
+          80.0,
+          1228.0,
+          288,
+          104
+        ],
+        "solve": [
+          464.0,
+          1228.0,
+          288,
+          104
+        ],
+        "reply": [
+          848.0,
+          1228.0,
+          288,
+          104
+        ],
+        "replyOK": [
+          1264.0,
+          1224.0,
+          224,
+          112
+        ],
+        "failed": [
+          1232.0,
+          1420.0,
+          288,
+          104
+        ],
+        "persist": [
+          1616.0,
+          1228.0,
+          288,
+          104
+        ],
+        "hasPlan": [
+          2032.0,
+          1224.0,
+          224,
+          112
+        ],
+        "status": [
+          1616.0,
+          1420.0,
+          288,
+          104
+        ],
+        "roadNeed": [
+          2032.0,
+          1032.0,
+          224,
+          112
+        ],
+        "road": [
+          2000.0,
+          844.0,
+          288,
+          104
+        ],
+        "resultMerge": [
+          2128.0,
+          704.0,
+          32,
+          32
+        ],
+        "read": [
+          1616.0,
+          716.0,
+          288,
+          104
+        ],
+        "result": [
+          1616.0,
+          892.0,
+          288,
+          104
+        ],
+        "again": [
+          1648.0,
+          1080.0,
+          224,
+          112
+        ],
+        "end": [
+          980.0,
+          1460.0,
+          24,
+          24
+        ]
+      },
+      "nodeCount": 41,
+      "edgeCount": 52,
+      "edges": [
+        {
+          "source": "start",
+          "target": "login",
+          "guard": "",
+          "points": [
+            [
+              236.0,
+              32
+            ],
+            [
+              296,
+              32
+            ],
+            [
+              296,
+              76.0
+            ]
+          ]
+        },
+        {
+          "source": "login",
+          "target": "auth",
+          "guard": "",
+          "points": [
+            [
+              368.0,
+              104
+            ],
+            [
+              464.0,
+              104
+            ]
+          ]
+        },
+        {
+          "source": "auth",
+          "target": "authOK",
+          "guard": "",
+          "points": [
+            [
+              752.0,
+              128
+            ],
+            [
+              880.0,
+              128
+            ]
+          ]
+        },
+        {
+          "source": "authOK",
+          "target": "authError",
+          "guard": "[Không]",
+          "points": [
+            [
+              992,
+              184.0
+            ],
+            [
+              992,
+              268.0
+            ]
+          ]
+        },
+        {
+          "source": "authError",
+          "target": "login",
+          "guard": "",
+          "points": [
+            [
+              848.0,
+              296
+            ],
+            [
+              400,
+              296
+            ],
+            [
+              400,
+              152
+            ],
+            [
+              368.0,
+              152
+            ]
+          ]
+        },
+        {
+          "source": "authOK",
+          "target": "menu",
+          "guard": "[Có]",
+          "points": [
+            [
+              1072.0,
+              112
+            ],
+            [
+              1296.0,
+              112
+            ]
+          ]
+        },
+        {
+          "source": "menu",
+          "target": "upload",
+          "guard": "[Xử lý EIR]",
+          "points": [
+            [
+              1488.0,
+              128
+            ],
+            [
+              1616.0,
+              128
+            ]
+          ]
+        },
+        {
+          "source": "upload",
+          "target": "ocr",
+          "guard": "",
+          "points": [
+            [
+              1904.0,
+              104
+            ],
+            [
+              2000.0,
+              104
+            ]
+          ]
+        },
+        {
+          "source": "ocr",
+          "target": "pending",
+          "guard": "",
+          "points": [
+            [
+              2072,
+              180.0
+            ],
+            [
+              2072,
+              268.0
+            ]
+          ]
+        },
+        {
+          "source": "pending",
+          "target": "review",
+          "guard": "",
+          "points": [
+            [
+              2000.0,
+              296
+            ],
+            [
+              1904.0,
+              296
+            ]
+          ]
+        },
+        {
+          "source": "review",
+          "target": "reviewChoice",
+          "guard": "",
+          "points": [
+            [
+              1616.0,
+              320
+            ],
+            [
+              1488.0,
+              320
+            ]
+          ]
+        },
+        {
+          "source": "reviewChoice",
+          "target": "reviewValidate",
+          "guard": "[Xác nhận]",
+          "points": [
+            [
+              1376,
+              376.0
+            ],
+            [
+              1376,
+              460.0
+            ]
+          ]
+        },
+        {
+          "source": "reviewValidate",
+          "target": "reviewOK",
+          "guard": "",
+          "points": [
+            [
+              1520.0,
+              512
+            ],
+            [
+              1648.0,
+              512
+            ]
+          ]
+        },
+        {
+          "source": "reviewOK",
+          "target": "review",
+          "guard": "[Không: sửa lại]",
+          "points": [
+            [
+              1760,
+              456.0
+            ],
+            [
+              1760,
+              372.0
+            ]
+          ]
+        },
+        {
+          "source": "reviewOK",
+          "target": "confirm",
+          "guard": "[Có]",
+          "points": [
+            [
+              1872.0,
+              512
+            ],
+            [
+              2000.0,
+              512
+            ]
+          ]
+        },
+        {
+          "source": "reviewChoice",
+          "target": "reject",
+          "guard": "[Từ chối]",
+          "points": [
+            [
+              1296.0,
+              336
+            ],
+            [
+              1168,
+              336
+            ],
+            [
+              1168,
+              488
+            ],
+            [
+              1136.0,
+              488
+            ]
+          ]
+        },
+        {
+          "source": "confirm",
+          "target": "eirMerge",
+          "guard": "",
+          "points": [
+            [
+              2000.0,
+              536
+            ],
+            [
+              1896,
+              536
+            ],
+            [
+              1896,
+              640
+            ],
+            [
+              1776.0,
+              640
+            ]
+          ]
+        },
+        {
+          "source": "reject",
+          "target": "eirMerge",
+          "guard": "",
+          "points": [
+            [
+              1136.0,
+              536
+            ],
+            [
+              1208,
+              536
+            ],
+            [
+              1208,
+              640
+            ],
+            [
+              1744.0,
+              640
+            ]
+          ]
+        },
+        {
+          "source": "eirMerge",
+          "target": "menu",
+          "guard": "",
+          "points": [
+            [
+              1760,
+              624.0
+            ],
+            [
+              1760,
+              592
+            ],
+            [
+              1544,
+              592
+            ],
+            [
+              1544,
+              144
+            ],
+            [
+              1456.0,
+              144
+            ]
+          ]
+        },
+        {
+          "source": "menu",
+          "target": "data",
+          "guard": "[Lập kế hoạch]",
+          "points": [
+            [
+              1296.0,
+              144
+            ],
+            [
+              1128,
+              144
+            ],
+            [
+              1128,
+              248
+            ],
+            [
+              784,
+              248
+            ],
+            [
+              784,
+              488
+            ],
+            [
+              752.0,
+              488
+            ]
+          ]
+        },
+        {
+          "source": "data",
+          "target": "selection",
+          "guard": "",
+          "points": [
+            [
+              536,
+              564.0
+            ],
+            [
+              536,
+              652.0
+            ]
+          ]
+        },
+        {
+          "source": "selection",
+          "target": "f4Need",
+          "guard": "",
+          "points": [
+            [
+              752.0,
+              704
+            ],
+            [
+              880.0,
+              704
+            ]
+          ]
+        },
+        {
+          "source": "f4Need",
+          "target": "f4",
+          "guard": "[Có]",
+          "points": [
+            [
+              992,
+              760.0
+            ],
+            [
+              992,
+              844.0
+            ]
+          ]
+        },
+        {
+          "source": "f4",
+          "target": "f4View",
+          "guard": "",
+          "points": [
+            [
+              1136.0,
+              872
+            ],
+            [
+              1232.0,
+              872
+            ]
+          ]
+        },
+        {
+          "source": "f4View",
+          "target": "f4Merge",
+          "guard": "",
+          "points": [
+            [
+              1376,
+              948.0
+            ],
+            [
+              1376,
+              1072.0
+            ]
+          ]
+        },
+        {
+          "source": "f4Need",
+          "target": "f4Merge",
+          "guard": "[Bỏ qua]",
+          "points": [
+            [
+              1072.0,
+              720
+            ],
+            [
+              1208,
+              720
+            ],
+            [
+              1208,
+              968
+            ],
+            [
+              1424,
+              968
+            ],
+            [
+              1424,
+              1088
+            ],
+            [
+              1392.0,
+              1088
+            ]
+          ]
+        },
+        {
+          "source": "f4Merge",
+          "target": "config",
+          "guard": "",
+          "points": [
+            [
+              1360.0,
+              1088
+            ],
+            [
+              1136.0,
+              1088
+            ]
+          ]
+        },
+        {
+          "source": "config",
+          "target": "gate",
+          "guard": "",
+          "points": [
+            [
+              848.0,
+              1064
+            ],
+            [
+              752.0,
+              1064
+            ]
+          ]
+        },
+        {
+          "source": "gate",
+          "target": "dispatch",
+          "guard": "",
+          "points": [
+            [
+              464.0,
+              1088
+            ],
+            [
+              336.0,
+              1088
+            ]
+          ]
+        },
+        {
+          "source": "dispatch",
+          "target": "inputError",
+          "guard": "[Bị chặn]",
+          "points": [
+            [
+              224,
+              1032.0
+            ],
+            [
+              224,
+              948.0
+            ]
+          ]
+        },
+        {
+          "source": "inputError",
+          "target": "config",
+          "guard": "",
+          "points": [
+            [
+              368.0,
+              920
+            ],
+            [
+              824,
+              920
+            ],
+            [
+              824,
+              1000
+            ],
+            [
+              920,
+              1000
+            ],
+            [
+              920,
+              1036.0
+            ]
+          ]
+        },
+        {
+          "source": "dispatch",
+          "target": "read",
+          "guard": "[Replay hợp lệ]",
+          "points": [
+            [
+              304.0,
+              1072
+            ],
+            [
+              440,
+              1072
+            ],
+            [
+              440,
+              824
+            ],
+            [
+              1584,
+              824
+            ],
+            [
+              1584,
+              792
+            ],
+            [
+              1616.0,
+              792
+            ]
+          ]
+        },
+        {
+          "source": "dispatch",
+          "target": "reserve",
+          "guard": "[Yêu cầu mới]",
+          "points": [
+            [
+              224,
+              1144.0
+            ],
+            [
+              224,
+              1228.0
+            ]
+          ]
+        },
+        {
+          "source": "reserve",
+          "target": "solve",
+          "guard": "",
+          "points": [
+            [
+              368.0,
+              1256
+            ],
+            [
+              464.0,
+              1256
+            ]
+          ]
+        },
+        {
+          "source": "solve",
+          "target": "reply",
+          "guard": "",
+          "points": [
+            [
+              752.0,
+              1256
+            ],
+            [
+              848.0,
+              1256
+            ]
+          ]
+        },
+        {
+          "source": "reply",
+          "target": "replyOK",
+          "guard": "",
+          "points": [
+            [
+              1136.0,
+              1280
+            ],
+            [
+              1264.0,
+              1280
+            ]
+          ]
+        },
+        {
+          "source": "replyOK",
+          "target": "failed",
+          "guard": "[Không / lỗi]",
+          "points": [
+            [
+              1376,
+              1336.0
+            ],
+            [
+              1376,
+              1420.0
+            ]
+          ]
+        },
+        {
+          "source": "failed",
+          "target": "status",
+          "guard": "",
+          "points": [
+            [
+              1520.0,
+              1448
+            ],
+            [
+              1616.0,
+              1448
+            ]
+          ]
+        },
+        {
+          "source": "replyOK",
+          "target": "persist",
+          "guard": "[Có]",
+          "points": [
+            [
+              1488.0,
+              1280
+            ],
+            [
+              1616.0,
+              1280
+            ]
+          ]
+        },
+        {
+          "source": "persist",
+          "target": "hasPlan",
+          "guard": "",
+          "points": [
+            [
+              1904.0,
+              1280
+            ],
+            [
+              2032.0,
+              1280
+            ]
+          ]
+        },
+        {
+          "source": "hasPlan",
+          "target": "status",
+          "guard": "[Không]",
+          "points": [
+            [
+              2064.0,
+              1296
+            ],
+            [
+              1936,
+              1296
+            ],
+            [
+              1936,
+              1448
+            ],
+            [
+              1904.0,
+              1448
+            ]
+          ]
+        },
+        {
+          "source": "status",
+          "target": "config",
+          "guard": "",
+          "points": [
+            [
+              1688,
+              1420.0
+            ],
+            [
+              1688,
+              1352
+            ],
+            [
+              1560,
+              1352
+            ],
+            [
+              1560,
+              1160
+            ],
+            [
+              1168,
+              1160
+            ],
+            [
+              1168,
+              1112
+            ],
+            [
+              1136.0,
+              1112
+            ]
+          ]
+        },
+        {
+          "source": "hasPlan",
+          "target": "roadNeed",
+          "guard": "[Có]",
+          "points": [
+            [
+              2112,
+              1240.0
+            ],
+            [
+              2112,
+              1128.0
+            ]
+          ]
+        },
+        {
+          "source": "roadNeed",
+          "target": "road",
+          "guard": "[Có]",
+          "points": [
+            [
+              2144,
+              1032.0
+            ],
+            [
+              2144,
+              948.0
+            ]
+          ]
+        },
+        {
+          "source": "roadNeed",
+          "target": "resultMerge",
+          "guard": "[Không]",
+          "points": [
+            [
+              2224.0,
+              1072
+            ],
+            [
+              2312,
+              1072
+            ],
+            [
+              2312,
+              720
+            ],
+            [
+              2160.0,
+              720
+            ]
+          ]
+        },
+        {
+          "source": "road",
+          "target": "resultMerge",
+          "guard": "",
+          "points": [
+            [
+              2144,
+              844.0
+            ],
+            [
+              2144,
+              736.0
+            ]
+          ]
+        },
+        {
+          "source": "resultMerge",
+          "target": "read",
+          "guard": "",
+          "points": [
+            [
+              2128.0,
+              720
+            ],
+            [
+              1936,
+              720
+            ],
+            [
+              1936,
+              744
+            ],
+            [
+              1904.0,
+              744
+            ]
+          ]
+        },
+        {
+          "source": "menu",
+          "target": "read",
+          "guard": "[Xem kế hoạch đã lưu]",
+          "points": [
+            [
+              1408,
+              168.0
+            ],
+            [
+              1408,
+              240
+            ],
+            [
+              1584,
+              240
+            ],
+            [
+              1584,
+              744
+            ],
+            [
+              1616.0,
+              744
+            ]
+          ]
+        },
+        {
+          "source": "read",
+          "target": "result",
+          "guard": "",
+          "points": [
+            [
+              1688,
+              820.0
+            ],
+            [
+              1688,
+              892.0
+            ]
+          ]
+        },
+        {
+          "source": "result",
+          "target": "again",
+          "guard": "",
+          "points": [
+            [
+              1760,
+              996.0
+            ],
+            [
+              1760,
+              1080.0
+            ]
+          ]
+        },
+        {
+          "source": "again",
+          "target": "menu",
+          "guard": "[Có]",
+          "points": [
+            [
+              1680.0,
+              1120
+            ],
+            [
+              1600,
+              1120
+            ],
+            [
+              1600,
+              1016
+            ],
+            [
+              1592,
+              1016
+            ],
+            [
+              1592,
+              40
+            ],
+            [
+              1408,
+              40
+            ],
+            [
+              1408,
+              88.0
+            ]
+          ]
+        },
+        {
+          "source": "again",
+          "target": "end",
+          "guard": "[Không]",
+          "points": [
+            [
+              1680.0,
+              1152
+            ],
+            [
+              1160,
+              1152
+            ],
+            [
+              1160,
+              1472
+            ],
+            [
+              1004.0,
+              1472
+            ]
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "edge": 3,
+          "text": "[Không]",
+          "box": [
+            912.0,
+            193.0,
+            72,
+            24
+          ]
+        },
+        {
+          "edge": 11,
+          "text": "[Xác nhận]",
+          "box": [
+            1272.0,
+            385.0,
+            96,
+            24
+          ]
+        },
+        {
+          "edge": 13,
+          "text": "[Sửa lại]",
+          "box": [
+            1664.0,
+            423.0,
+            88,
+            24
+          ]
+        },
+        {
+          "edge": 22,
+          "text": "[Có]",
+          "box": [
+            936.0,
+            769.0,
+            48,
+            24
+          ]
+        },
+        {
+          "edge": 29,
+          "text": "[Bị chặn]",
+          "box": [
+            128.0,
+            999.0,
+            88,
+            24
+          ]
+        },
+        {
+          "edge": 32,
+          "text": "[Mới]",
+          "box": [
+            160.0,
+            1153.0,
+            56,
+            24
+          ]
+        },
+        {
+          "edge": 36,
+          "text": "[Lỗi]",
+          "box": [
+            1312.0,
+            1345.0,
+            56,
+            24
+          ]
+        },
+        {
+          "edge": 42,
+          "text": "[Có]",
+          "box": [
+            2056.0,
+            1172.0,
+            48,
+            24
+          ]
+        },
+        {
+          "edge": 43,
+          "text": "[Có]",
+          "box": [
+            2088.0,
+            999.0,
+            48,
+            24
+          ]
+        },
+        {
+          "edge": 44,
+          "text": "[Không]",
+          "box": [
+            2265.0,
+            1080.0,
+            72,
+            24
+          ]
+        },
+        {
+          "edge": 5,
+          "text": "[Có]",
+          "box": [
+            1160.0,
+            80.0,
+            48,
+            24
+          ]
+        },
+        {
+          "edge": 6,
+          "text": "[EIR]",
+          "box": [
+            1524.0,
+            96.0,
+            56,
+            24
+          ]
+        },
+        {
+          "edge": 14,
+          "text": "[Có]",
+          "box": [
+            1880.0,
+            480.0,
+            48,
+            24
+          ]
+        },
+        {
+          "edge": 38,
+          "text": "[Có]",
+          "box": [
+            1496.0,
+            1248.0,
+            48,
+            24
+          ]
+        },
+        {
+          "edge": 15,
+          "text": "[Từ chối]",
+          "box": [
+            1156.0,
+            304.0,
+            88,
+            24
+          ]
+        },
+        {
+          "edge": 40,
+          "text": "[Không]",
+          "box": [
+            1944.0,
+            1303.0,
+            72,
+            24
+          ]
+        },
+        {
+          "edge": 25,
+          "text": "[Bỏ qua]",
+          "box": [
+            1134.0,
+            688.0,
+            80,
+            24
+          ]
+        },
+        {
+          "edge": 47,
+          "text": "[Xem đã lưu]",
+          "box": [
+            1288.0,
+            192.0,
+            112,
+            24
+          ]
+        },
+        {
+          "edge": 51,
+          "text": "[Không]",
+          "box": [
+            1514.0,
+            1120.0,
+            72,
+            24
+          ]
+        },
+        {
+          "edge": 19,
+          "text": "[Lập KH]",
+          "box": [
+            1172.0,
+            152.0,
+            80,
+            24
+          ]
+        },
+        {
+          "edge": 50,
+          "text": "[Có]",
+          "box": [
+            1544.0,
+            1082.0,
+            48,
+            24
+          ]
+        },
+        {
+          "edge": 31,
+          "text": "[Replay]",
+          "box": [
+            352.0,
+            1029.0,
+            80,
+            24
+          ]
+        }
+      ],
+      "controlConnected": true,
+      "checks": {
+        "nodeTransit": 0,
+        "labelsHitPaths": 0,
+        "labelsHitNodes": 0,
+        "labelOverlaps": 0
+      }
+    },
+    {
+      "slug": "bargelink-sequence-diagram",
+      "width": 4704,
+      "height": 4992,
+      "nodes": {
+        "planner": [
+          20,
+          40,
+          440,
+          88
+        ],
+        "reviewer": [
+          720,
+          40,
+          440,
+          88
+        ],
+        "fe": [
+          1420,
+          40,
+          440,
+          88
+        ],
+        "be": [
+          2120,
+          40,
+          440,
+          88
+        ],
+        "ocr": [
+          2820,
+          40,
+          440,
+          88
+        ],
+        "opt": [
+          3520,
+          40,
+          440,
+          88
+        ],
+        "db": [
+          4220,
+          40,
+          440,
+          88
+        ]
+      },
+      "participantCount": 7,
+      "messageCount": 65,
+      "messages": [
+        {
+          "source": "planner",
+          "target": "fe",
+          "label": "Đăng nhập",
+          "y": 180,
+          "reply": false
+        },
+        {
+          "source": "fe",
+          "target": "be",
+          "label": "POST /auth/login",
+          "y": 236,
+          "reply": false
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Xác minh tài khoản; tạo session nếu hợp lệ",
+          "y": 292,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Kết quả xác thực / session",
+          "y": 348,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "fe",
+          "label": "200 + cookie / quyền, hoặc lỗi đăng nhập",
+          "y": 404,
+          "reply": true
+        },
+        {
+          "source": "fe",
+          "target": "planner",
+          "label": "Trạng thái đăng nhập",
+          "y": 460,
+          "reply": true
+        },
+        {
+          "source": "fe",
+          "target": "be",
+          "label": "POST /shipments hoặc /imports/excel",
+          "y": 644,
+          "reply": false
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Kiểm tra và ghi dữ liệu trong transaction",
+          "y": 700,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Lô hợp lệ / kết quả import",
+          "y": 756,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "fe",
+          "label": "Kết quả nhập hoặc lỗi từng dòng",
+          "y": 812,
+          "reply": true
+        },
+        {
+          "source": "fe",
+          "target": "be",
+          "label": "GET /research-planning/scenarios",
+          "y": 892,
+          "reply": false
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Đọc kịch bản đã nhập, snapshot và UUID binding",
+          "y": 948,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Danh sách kịch bản / lô / chuyến",
+          "y": 1004,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "fe",
+          "label": "Tập dữ liệu có thể chọn theo luồng research",
+          "y": 1060,
+          "reply": true
+        },
+        {
+          "source": "planner",
+          "target": "fe",
+          "label": "Chọn phiếu EIR để tải lên",
+          "y": 1180,
+          "reply": false
+        },
+        {
+          "source": "fe",
+          "target": "be",
+          "label": "POST /eirs/session/documents + Idempotency-Key",
+          "y": 1236,
+          "reply": false
+        },
+        {
+          "source": "be",
+          "target": "ocr",
+          "label": "POST /v1/extract (multipart)",
+          "y": 1292,
+          "reply": false
+        },
+        {
+          "source": "ocr",
+          "target": "be",
+          "label": "Trường trích xuất / confidence / review_required",
+          "y": 1348,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Lưu pending + bản gốc + lần OCR",
+          "y": 1404,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Document ID + snapshot / revision",
+          "y": 1460,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "fe",
+          "label": "Hồ sơ pending; không tự xác nhận",
+          "y": 1516,
+          "reply": true
+        },
+        {
+          "source": "reviewer",
+          "target": "fe",
+          "label": "Mở hồ sơ bằng phiên riêng; sửa và chọn quyết định",
+          "y": 1572,
+          "reply": false
+        },
+        {
+          "source": "fe",
+          "target": "be",
+          "label": "POST .../documents/:id/confirm",
+          "y": 1692,
+          "reply": false
+        },
+        {
+          "source": "be",
+          "target": "ocr",
+          "label": "POST /v1/validate (kiểm tra lại candidate)",
+          "y": 1748,
+          "reply": false
+        },
+        {
+          "source": "ocr",
+          "target": "be",
+          "label": "can_confirm / validation_errors",
+          "y": 1804,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Transaction: confirmedFields + confirmed + audit",
+          "y": 1860,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Trạng thái và revision mới",
+          "y": 1916,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "fe",
+          "label": "EIR đã xác nhận",
+          "y": 1972,
+          "reply": true
+        },
+        {
+          "source": "fe",
+          "target": "be",
+          "label": "POST .../documents/:id/reject",
+          "y": 2096,
+          "reply": false
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Transaction: rejected + audit; kiểm tra snapshot",
+          "y": 2152,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Trạng thái rejected / revision mới",
+          "y": 2208,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "fe",
+          "label": "Kết quả từ chối",
+          "y": 2264,
+          "reply": true
+        },
+        {
+          "source": "fe",
+          "target": "be",
+          "label": "POST /research-planning/total-cost (lô + chuyến)",
+          "y": 2432,
+          "reply": false
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Đọc dữ liệu; kiểm tra scope / eligibility / phí",
+          "y": 2488,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Context đã đối chiếu nguồn",
+          "y": 2544,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "opt",
+          "label": "POST /v1/breakeven (f4.1)",
+          "y": 2600,
+          "reply": false
+        },
+        {
+          "source": "opt",
+          "target": "be",
+          "label": "So sánh / hòa vốn / dữ liệu còn thiếu",
+          "y": 2656,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "fe",
+          "label": "Kết quả F4; không dùng n* để chặn F5",
+          "y": 2712,
+          "reply": true
+        },
+        {
+          "source": "planner",
+          "target": "fe",
+          "label": "Chọn lô, mode, β và ε hoặc δ",
+          "y": 2792,
+          "reply": false
+        },
+        {
+          "source": "fe",
+          "target": "be",
+          "label": "POST /research-planning/plans + idempotencyKey",
+          "y": 2848,
+          "reply": false
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Đọc scenario, lô, chuyến và bản ghi idempotency",
+          "y": 2904,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Snapshot / binding / kế hoạch đã có",
+          "y": 2960,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "be",
+          "label": "Admission, registry, cost model và input hash",
+          "y": 3016,
+          "reply": false
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Tạo plan running + immutable inputSnapshot + attempt",
+          "y": 3168,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Plan ID / lease / request ID",
+          "y": 3224,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "opt",
+          "label": "POST /internal/v1/research-planning/solve",
+          "y": 3280,
+          "reply": false
+        },
+        {
+          "source": "opt",
+          "target": "opt",
+          "label": "MILP theo mode + validator độc lập R1–R7",
+          "y": 3336,
+          "reply": false
+        },
+        {
+          "source": "opt",
+          "target": "be",
+          "label": "Status + plan nếu có + metrics + validation + hash",
+          "y": 3424,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "be",
+          "label": "Đối chiếu reply, phân bổ, tiền và lô/chuyến chưa đổi",
+          "y": 3480,
+          "reply": false
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Transaction: snapshot / status / metrics; có plan mới lưu PhanBo",
+          "y": 3632,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Commit kết quả / attempt",
+          "y": 3688,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "opt",
+          "label": "POST /internal/v1/research-planning/all-road",
+          "y": 3808,
+          "reply": false
+        },
+        {
+          "source": "opt",
+          "target": "be",
+          "label": "Đối chứng + validator; giữ cảnh báo nếu vi phạm R7",
+          "y": 3864,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Lưu PlanAllRoadComparison riêng theo hash / version",
+          "y": 3920,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Đối chứng đã lưu",
+          "y": 3976,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "fe",
+          "label": "Plan ID + trạng thái và kết quả đã lưu",
+          "y": 4056,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Ghi failed / lỗi; không lưu phân bổ không hợp lệ",
+          "y": 4180,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Trạng thái lỗi đã ghi",
+          "y": 4236,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "fe",
+          "label": "Trả lỗi / lý do; không thay bằng Mock",
+          "y": 4292,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "fe",
+          "label": "Trả plan đã có hoặc lý do bị chặn; không gọi lại solver",
+          "y": 4440,
+          "reply": true
+        },
+        {
+          "source": "fe",
+          "target": "be",
+          "label": "GET /plans/:id và API đối chứng theo plan",
+          "y": 4584,
+          "reply": false
+        },
+        {
+          "source": "be",
+          "target": "db",
+          "label": "Đọc snapshot, phân bổ, validator và đối chứng đã lưu",
+          "y": 4640,
+          "reply": false
+        },
+        {
+          "source": "db",
+          "target": "be",
+          "label": "Kết quả / trạng thái / thiếu đối chứng nếu chưa có",
+          "y": 4696,
+          "reply": true
+        },
+        {
+          "source": "be",
+          "target": "fe",
+          "label": "Dữ liệu F6 / F7 đã đối chiếu Plan ID và hash",
+          "y": 4752,
+          "reply": true
+        },
+        {
+          "source": "fe",
+          "target": "planner",
+          "label": "Bản đồ / bảng / Gantt / so sánh nếu có dữ liệu",
+          "y": 4808,
+          "reply": true
+        }
+      ],
+      "fragments": [
+        {
+          "op": "opt",
+          "guard": "[Phiên hợp lệ; quyền và feature flag cho phép từng tác vụ]",
+          "left": 80,
+          "right": 4664,
+          "top": 508,
+          "dividers": [],
+          "bottom": 4864
+        },
+        {
+          "op": "opt",
+          "guard": "[Có nhập form/Excel; writes bật và provenance đủ]",
+          "left": 1460,
+          "right": 4664,
+          "top": 572,
+          "dividers": [],
+          "bottom": 844
+        },
+        {
+          "op": "opt",
+          "guard": "[Xử lý EIR session synthetic; độc lập dữ liệu tối ưu]",
+          "left": 80,
+          "right": 4664,
+          "top": 1108,
+          "dividers": [],
+          "bottom": 2320
+        },
+        {
+          "op": "alt",
+          "guard": "[Chọn xác nhận; dữ liệu hợp lệ; không tự duyệt]",
+          "left": 760,
+          "right": 4664,
+          "top": 1620,
+          "dividers": [
+            [
+              2028,
+              "[Chọn từ chối; đủ quyền và có lý do]"
+            ]
+          ],
+          "bottom": 2296
+        },
+        {
+          "op": "opt",
+          "guard": "[F4: người dùng yêu cầu so sánh trước F5]",
+          "left": 1460,
+          "right": 4664,
+          "top": 2360,
+          "dividers": [],
+          "bottom": 2744
+        },
+        {
+          "op": "alt",
+          "guard": "[Đầu vào đạt gate; request mới]",
+          "left": 1460,
+          "right": 4664,
+          "top": 3096,
+          "dividers": [
+            [
+              4372,
+              "[Replay hoặc không qua admission / conflict]"
+            ]
+          ],
+          "bottom": 4472
+        },
+        {
+          "op": "alt",
+          "guard": "[Reply hợp lệ; còn lease; dữ liệu không thay đổi]",
+          "left": 2160,
+          "right": 4664,
+          "top": 3560,
+          "dividers": [
+            [
+              4112,
+              "[Reply sai / timeout / dữ liệu đổi / lỗi lưu]"
+            ]
+          ],
+          "bottom": 4324
+        },
+        {
+          "op": "opt",
+          "guard": "[ALL_ROAD bật và snapshot đủ; đối chứng không đổi nghiệm MILP]",
+          "left": 2160,
+          "right": 4664,
+          "top": 3736,
+          "dividers": [],
+          "bottom": 4008
+        },
+        {
+          "op": "opt",
+          "guard": "[Có Plan ID để xem; chỉ đọc dữ liệu đã lưu]",
+          "left": 1460,
+          "right": 4664,
+          "top": 4512,
+          "dividers": [],
+          "bottom": 4840
+        }
+      ],
+      "edges": []
+    }
+  ]
+}

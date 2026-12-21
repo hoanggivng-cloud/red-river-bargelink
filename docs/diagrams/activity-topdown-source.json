@@ -1,0 +1,2134 @@
+{
+  "slug": "bargelink-activity-diagram",
+  "width": 1840,
+  "height": 3284,
+  "nodes": {
+    "start": [
+      888.0,
+      0.0,
+      24,
+      24
+    ],
+    "loginEntry": [
+      876.0,
+      72.0,
+      48,
+      48
+    ],
+    "login": [
+      700.0,
+      172.0,
+      400,
+      104
+    ],
+    "authorized": [
+      700.0,
+      336.0,
+      400,
+      128
+    ],
+    "authError": [
+      1200.0,
+      348.0,
+      400,
+      104
+    ],
+    "menuEntry": [
+      876.0,
+      528.0,
+      48,
+      48
+    ],
+    "menu": [
+      700.0,
+      632.0,
+      400,
+      128
+    ],
+    "input": [
+      700.0,
+      820.0,
+      400,
+      104
+    ],
+    "wantF4": [
+      700.0,
+      984.0,
+      400,
+      128
+    ],
+    "f4": [
+      1200.0,
+      996.0,
+      400,
+      104
+    ],
+    "parameterEntry": [
+      876.0,
+      1176.0,
+      48,
+      48
+    ],
+    "parameters": [
+      700.0,
+      1292.0,
+      400,
+      104
+    ],
+    "admission": [
+      700.0,
+      1456.0,
+      400,
+      128
+    ],
+    "inputError": [
+      200.0,
+      1468.0,
+      400,
+      104
+    ],
+    "solve": [
+      700.0,
+      1644.0,
+      400,
+      104
+    ],
+    "trusted": [
+      700.0,
+      1808.0,
+      400,
+      128
+    ],
+    "failed": [
+      200.0,
+      1820.0,
+      400,
+      104
+    ],
+    "retryEntry": [
+      376.0,
+      1360.0,
+      48,
+      48
+    ],
+    "save": [
+      700.0,
+      1996.0,
+      400,
+      104
+    ],
+    "resultKind": [
+      700.0,
+      2160.0,
+      400,
+      128
+    ],
+    "noPlan": [
+      200.0,
+      2172.0,
+      400,
+      104
+    ],
+    "allRoad": [
+      1200.0,
+      2172.0,
+      400,
+      104
+    ],
+    "savedChoice": [
+      1200.0,
+      644.0,
+      400,
+      104
+    ],
+    "readEntry": [
+      1376.0,
+      2352.0,
+      48,
+      48
+    ],
+    "resultEntry": [
+      876.0,
+      2352.0,
+      48,
+      48
+    ],
+    "display": [
+      700.0,
+      2468.0,
+      400,
+      104
+    ],
+    "nextEntry": [
+      876.0,
+      2640.0,
+      48,
+      48
+    ],
+    "next": [
+      700.0,
+      2752.0,
+      400,
+      128
+    ],
+    "detail": [
+      1200.0,
+      2764.0,
+      400,
+      104
+    ],
+    "export": [
+      200.0,
+      2764.0,
+      400,
+      104
+    ],
+    "exportResult": [
+      200.0,
+      2928.0,
+      400,
+      128
+    ],
+    "exportError": [
+      200.0,
+      3116.0,
+      400,
+      104
+    ],
+    "exportEntry": [
+      376.0,
+      2640.0,
+      48,
+      48
+    ],
+    "end": [
+      888.0,
+      2948.0,
+      24,
+      24
+    ],
+    "eirExtract": [
+      200.0,
+      644.0,
+      400,
+      104
+    ],
+    "reviewEntry": [
+      376.0,
+      824.0,
+      48,
+      48
+    ],
+    "review": [
+      200.0,
+      940.0,
+      400,
+      104
+    ],
+    "reviewState": [
+      200.0,
+      1104.0,
+      400,
+      128
+    ],
+    "eirExit": [
+      376.0,
+      1284.0,
+      48,
+      48
+    ]
+  },
+  "nodeSpecs": {
+    "start": {
+      "kind": "initial",
+      "cx": 900,
+      "cy": 12,
+      "x": 888.0,
+      "y": 0.0,
+      "w": 24,
+      "h": 24,
+      "label": "",
+      "old": [
+        "start"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "loginEntry": {
+      "kind": "merge",
+      "cx": 900,
+      "cy": 96,
+      "x": 876.0,
+      "y": 72.0,
+      "w": 48,
+      "h": 48,
+      "label": "",
+      "old": [],
+      "detail": "",
+      "refs": []
+    },
+    "login": {
+      "kind": "call",
+      "cx": 900,
+      "cy": 224,
+      "x": 700.0,
+      "y": 172.0,
+      "w": 400,
+      "h": 104,
+      "label": "Đăng nhập và\nkiểm tra quyền",
+      "old": [
+        "login",
+        "auth"
+      ],
+      "detail": "Xác thực tài khoản, phiên và quyền. Mọi tác vụ vẫn được kiểm quyền/cờ riêng tại API; không cấp quyền suy diễn từ actor.",
+      "refs": [
+        "apps/backend/src/auth/auth.controller.ts",
+        "apps/backend/src/auth/auth.guards.ts"
+      ]
+    },
+    "authorized": {
+      "kind": "decision",
+      "cx": 900,
+      "cy": 400,
+      "x": 700.0,
+      "y": 336.0,
+      "w": 400,
+      "h": 128,
+      "label": "Được phép\nsử dụng?",
+      "old": [
+        "authOK"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "authError": {
+      "kind": "action",
+      "cx": 1400,
+      "cy": 400,
+      "x": 1200.0,
+      "y": 348.0,
+      "w": 400,
+      "h": 104,
+      "label": "Báo lỗi đăng nhập\nhoặc thiếu quyền",
+      "old": [
+        "authError"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "menuEntry": {
+      "kind": "merge",
+      "cx": 900,
+      "cy": 552,
+      "x": 876.0,
+      "y": 528.0,
+      "w": 48,
+      "h": 48,
+      "label": "",
+      "old": [],
+      "detail": "Hợp nhất các lần vào menu thay thế; không phải fork/join.",
+      "refs": []
+    },
+    "menu": {
+      "kind": "decision",
+      "cx": 900,
+      "cy": 696,
+      "x": 700.0,
+      "y": 632.0,
+      "w": 400,
+      "h": 128,
+      "label": "Chọn chức năng",
+      "old": [
+        "menu"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "input": {
+      "kind": "call",
+      "cx": 900,
+      "cy": 872,
+      "x": 700.0,
+      "y": 820.0,
+      "w": 400,
+      "h": 104,
+      "label": "Nhập/chọn lô và\nkiểm tra dữ liệu",
+      "old": [
+        "data",
+        "selection"
+      ],
+      "detail": "Đọc scenario/lô/chuyến có nguồn. Form/Excel là lựa chọn có quyền, flag và provenance; dry-run không ghi. Nếu lỗi, chỉnh sửa hoặc hủy trong quy trình con. Lô nhập tùy ý không tự thuộc scenario F5.",
+      "refs": [
+        "apps/backend/src/imports/imports.controller.ts",
+        "apps/backend/src/research-planning/research-planning.service.ts",
+        "docs/ba/BA-TV4.md"
+      ]
+    },
+    "wantF4": {
+      "kind": "decision",
+      "cx": 900,
+      "cy": 1048,
+      "x": 700.0,
+      "y": 984.0,
+      "w": 400,
+      "h": 128,
+      "label": "Phân tích F4?",
+      "old": [
+        "f4Need"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "f4": {
+      "kind": "call",
+      "cx": 1400,
+      "cy": 1048,
+      "x": 1200.0,
+      "y": 996.0,
+      "w": 400,
+      "h": 104,
+      "label": "Phân tích chi phí\nvà hòa vốn F4",
+      "old": [
+        "f4",
+        "f4View"
+      ],
+      "detail": "Chọn lô/chuyến; Backend kiểm eligibility/phạm vi/phí rồi gọi f4.1. Trả kết quả, dữ liệu thiếu hoặc lỗi. Không lưu plan, không dùng n* để chặn F5. Người dùng có thể bỏ qua hoặc tiếp tục sau F4.",
+      "refs": [
+        "apps/backend/src/research-planning/research-total-cost.service.ts",
+        "docs/ba/RED-RIVER-BARGELINK-PROJECT-OVERVIEW.md"
+      ]
+    },
+    "parameterEntry": {
+      "kind": "merge",
+      "cx": 900,
+      "cy": 1200,
+      "x": 876.0,
+      "y": 1176.0,
+      "w": 48,
+      "h": 48,
+      "label": "",
+      "old": [
+        "f4Merge"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "parameters": {
+      "kind": "action",
+      "cx": 900,
+      "cy": 1344,
+      "x": 700.0,
+      "y": 1292.0,
+      "w": 400,
+      "h": 104,
+      "label": "Chọn chế độ, β và\nε hoặc Δ theo yêu cầu",
+      "old": [
+        "config"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "admission": {
+      "kind": "decision",
+      "cx": 900,
+      "cy": 1520,
+      "x": 700.0,
+      "y": 1456.0,
+      "w": 400,
+      "h": 128,
+      "label": "Trạng thái\nyêu cầu?",
+      "old": [
+        "gate",
+        "dispatch"
+      ],
+      "detail": "Kiểm scope nguồn, registry, snapshot, mode, beta, trọng lượng và idempotency; cùng key/input trả plan cũ; conflict hoặc admission fail không dispatch.",
+      "refs": [
+        "apps/backend/src/research-planning/research-planning.service.ts"
+      ]
+    },
+    "inputError": {
+      "kind": "action",
+      "cx": 400,
+      "cy": 1520,
+      "x": 200.0,
+      "y": 1468.0,
+      "w": 400,
+      "h": 104,
+      "label": "Báo lỗi đầu vào;\ncho phép chỉnh sửa",
+      "old": [
+        "inputError"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "solve": {
+      "kind": "call",
+      "cx": 900,
+      "cy": 1696,
+      "x": 700.0,
+      "y": 1644.0,
+      "w": 400,
+      "h": 104,
+      "label": "Lưu đầu vào và\nthực hiện tối ưu MILP",
+      "old": [
+        "reserve",
+        "solve"
+      ],
+      "detail": "Yêu cầu mới được tạo running + attempt + immutable snapshot trước HTTP nội bộ. Optimizer dùng gói nguồn ghim, giải theo mode và kiểm validator độc lập R1–R7. Không tuyên bố chạy Monte Carlo mới trong endpoint research này.",
+      "refs": [
+        "apps/backend/src/research-planning/research-planning.service.ts",
+        "services/optimizer/src/bargelink_optimizer/research_planning.py"
+      ]
+    },
+    "trusted": {
+      "kind": "decision",
+      "cx": 900,
+      "cy": 1872,
+      "x": 700.0,
+      "y": 1808.0,
+      "w": 400,
+      "h": 128,
+      "label": "Phản hồi\nhợp lệ?",
+      "old": [
+        "reply",
+        "replyOK"
+      ],
+      "detail": "Đối soát schema, input hash, coverage/allocations, tổng tiền, admission echo, snapshot/lease và dữ liệu lô/chuyến không đổi.",
+      "refs": []
+    },
+    "failed": {
+      "kind": "call",
+      "cx": 400,
+      "cy": 1872,
+      "x": 200.0,
+      "y": 1820.0,
+      "w": 400,
+      "h": 104,
+      "label": "Ghi thất bại; báo lỗi\nvà cho sửa tham số",
+      "old": [
+        "failed"
+      ],
+      "detail": "Bắt lỗi solve/timeout/reply/lưu; ghi trạng thái lỗi nếu còn quyền lease, không lưu phân bổ không hợp lệ và không thay bằng Mock.",
+      "refs": [
+        "apps/backend/src/research-planning/research-planning.service.ts"
+      ]
+    },
+    "retryEntry": {
+      "kind": "merge",
+      "cx": 400,
+      "cy": 1384,
+      "x": 376.0,
+      "y": 1360.0,
+      "w": 48,
+      "h": 48,
+      "label": "",
+      "old": [],
+      "detail": "Hợp các lựa chọn sửa tham số: lỗi đầu vào, lỗi xử lý, không có nghiệm.",
+      "refs": []
+    },
+    "save": {
+      "kind": "call",
+      "cx": 900,
+      "cy": 2048,
+      "x": 700.0,
+      "y": 1996.0,
+      "w": 400,
+      "h": 104,
+      "label": "Lưu kết quả, trạng thái\nvà phân bổ khi có nghiệm",
+      "old": [
+        "persist"
+      ],
+      "detail": "If persistence fails, report the error without claiming a stored allocation; the following decision takes the no-stored-plan branch. Transaction kiểm updatedAt/lease, lưu output, metrics, attempt và PhanBo nếu result.plan tồn tại; INFEASIBLE/TIMEOUT vẫn giữ trạng thái tương ứng.",
+      "refs": []
+    },
+    "resultKind": {
+      "kind": "decision",
+      "cx": 900,
+      "cy": 2224,
+      "x": 700.0,
+      "y": 2160.0,
+      "w": 400,
+      "h": 128,
+      "label": "Có phương án\nđã lưu hợp lệ?",
+      "old": [
+        "hasPlan",
+        "roadNeed"
+      ],
+      "detail": "Ba guard loại trừ nhau: không có phương án; có phương án và đối chứng bật/đủ snapshot; có phương án nhưng không tính đối chứng.",
+      "refs": []
+    },
+    "noPlan": {
+      "kind": "action",
+      "cx": 400,
+      "cy": 2224,
+      "x": 200.0,
+      "y": 2172.0,
+      "w": 400,
+      "h": 104,
+      "label": "Báo trạng thái / lỗi;\ncho phép sửa tham số",
+      "old": [
+        "status"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "allRoad": {
+      "kind": "call",
+      "cx": 1400,
+      "cy": 2224,
+      "x": 1200.0,
+      "y": 2172.0,
+      "w": 400,
+      "h": 104,
+      "label": "Tính và lưu đối chứng\nALL_ROAD đủ điều kiện",
+      "old": [
+        "road"
+      ],
+      "detail": "Chỉ khi flag bật và snapshot được hỗ trợ: gọi bộ tính từ snapshot, kiểm phản hồi, lưu bảng riêng theo Plan ID/hash/version. Lỗi đối chứng không thay đổi nghiệm MILP; thiếu dữ liệu hiển thị lý do. Vi phạm R7 được giữ làm tham chiếu có cảnh báo.",
+      "refs": [
+        "apps/backend/src/research-planning/saved-all-road.service.ts"
+      ]
+    },
+    "savedChoice": {
+      "kind": "action",
+      "cx": 1400,
+      "cy": 696,
+      "x": 1200.0,
+      "y": 644.0,
+      "w": 400,
+      "h": 104,
+      "label": "Chọn kế hoạch\nđã lưu",
+      "old": [],
+      "detail": "Nhánh xem lại không nhập dữ liệu và không gọi solver mới. Đọc bằng Plan ID; không tự thay bằng kế hoạch khác.",
+      "refs": []
+    },
+    "readEntry": {
+      "kind": "merge",
+      "cx": 1400,
+      "cy": 2376,
+      "x": 1376.0,
+      "y": 2352.0,
+      "w": 48,
+      "h": 48,
+      "label": "",
+      "old": [],
+      "detail": "Hợp nhất yêu cầu đọc từ xem lại, replay và đối chứng tùy chọn.",
+      "refs": []
+    },
+    "resultEntry": {
+      "kind": "merge",
+      "cx": 900,
+      "cy": 2376,
+      "x": 876.0,
+      "y": 2352.0,
+      "w": 48,
+      "h": 48,
+      "label": "",
+      "old": [
+        "resultMerge"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "display": {
+      "kind": "call",
+      "cx": 900,
+      "cy": 2520,
+      "x": 700.0,
+      "y": 2468.0,
+      "w": 400,
+      "h": 104,
+      "label": "Đọc và hiển thị\nkết quả đã lưu",
+      "old": [
+        "read",
+        "result"
+      ],
+      "detail": "Đọc đúng Plan ID/snapshot/validator; hiện bản đồ, bảng và chi tiết có dữ liệu. Lịch research chưa được duyệt không hiển thị Gantt như lịch chạy thật. Thiếu/không khớp dữ liệu phải báo trạng thái, không bù Mock.",
+      "refs": [
+        "apps/frontend/src/pages/ResultsPage.tsx",
+        "apps/backend/src/plans/plans.service.ts"
+      ]
+    },
+    "nextEntry": {
+      "kind": "merge",
+      "cx": 900,
+      "cy": 2664,
+      "x": 876.0,
+      "y": 2640.0,
+      "w": 48,
+      "h": 48,
+      "label": "",
+      "old": [],
+      "detail": "",
+      "refs": []
+    },
+    "next": {
+      "kind": "decision",
+      "cx": 900,
+      "cy": 2816,
+      "x": 700.0,
+      "y": 2752.0,
+      "w": 400,
+      "h": 128,
+      "label": "Thao tác\ntiếp theo?",
+      "old": [
+        "again"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "detail": {
+      "kind": "call",
+      "cx": 1400,
+      "cy": 2816,
+      "x": 1200.0,
+      "y": 2764.0,
+      "w": 400,
+      "h": 104,
+      "label": "Xem chi tiết và\nso sánh phương án",
+      "old": [],
+      "detail": "F6/F7 dùng dữ liệu đã lưu; MILP/ALL_ROAD nếu có. Đối chứng thiếu hiện lý do; giữ cảnh báo R7; không thêm heuristic runtime. Tính đối chứng cho plan cũ chỉ qua thao tác POST được phép, GET không tự tính.",
+      "refs": [
+        "apps/backend/src/research-planning/saved-all-road.controller.ts",
+        "apps/frontend/src/pages/ComparisonPage.tsx"
+      ]
+    },
+    "export": {
+      "kind": "call",
+      "cx": 400,
+      "cy": 2816,
+      "x": 200.0,
+      "y": 2764.0,
+      "w": 400,
+      "h": 104,
+      "label": "Kiểm tra điều kiện;\nxuất Excel / in PDF",
+      "old": [],
+      "detail": "F13 là lựa chọn, không phải bước bắt buộc. Chọn nguồn/section/format và kiểm reportBlockReason: bundle real_read_api đang bị chặn, synthetic/feasible/allocations/evidence phải hợp lệ. Tạo workbook hoặc mở bản in A4 tại trình duyệt, không phải dịch vụ PDF Backend.",
+      "refs": [
+        "apps/frontend/src/utils/planReport.ts",
+        "apps/frontend/src/components/results/PlanReportDialog.tsx",
+        "apps/frontend/src/components/research/HybridResearchReportPanel.tsx",
+        "docs/ba/BA-TV4.md"
+      ]
+    },
+    "exportResult": {
+      "kind": "decision",
+      "cx": 400,
+      "cy": 2992,
+      "x": 200.0,
+      "y": 2928.0,
+      "w": 400,
+      "h": 128,
+      "label": "Xuất thành công?",
+      "old": [],
+      "detail": "Thành công quay về lựa chọn kết quả; bị chặn, lỗi tạo file hoặc popup bị chặn đều hiển thị lỗi, cho phép sửa/thực hiện lại.",
+      "refs": []
+    },
+    "exportError": {
+      "kind": "action",
+      "cx": 400,
+      "cy": 3168,
+      "x": 200.0,
+      "y": 3116.0,
+      "w": 400,
+      "h": 104,
+      "label": "Báo lý do; cho phép\nsửa và thực hiện lại",
+      "old": [],
+      "detail": "",
+      "refs": []
+    },
+    "exportEntry": {
+      "kind": "merge",
+      "cx": 400,
+      "cy": 2664,
+      "x": 376.0,
+      "y": 2640.0,
+      "w": 48,
+      "h": 48,
+      "label": "",
+      "old": [],
+      "detail": "",
+      "refs": []
+    },
+    "end": {
+      "kind": "final",
+      "cx": 900,
+      "cy": 2960,
+      "x": 888.0,
+      "y": 2948.0,
+      "w": 24,
+      "h": 24,
+      "label": "",
+      "old": [
+        "end"
+      ],
+      "detail": "",
+      "refs": []
+    },
+    "eirExtract": {
+      "kind": "call",
+      "cx": 400,
+      "cy": 696,
+      "x": 200.0,
+      "y": 644.0,
+      "w": 400,
+      "h": 104,
+      "label": "Nhận EIR, trích xuất\nvà lưu chờ duyệt",
+      "old": [
+        "upload",
+        "ocr",
+        "pending"
+      ],
+      "detail": "Session synthetic: kiểm quyền/flag/file và idempotency, OCR extract, lưu original/attempt/pending. OCR không tự xác nhận và không tự cập nhật đầu vào Optimizer.",
+      "refs": [
+        "apps/backend/src/eir-workflow/eir-session.controller.ts",
+        "apps/backend/src/eir-workflow/eir-workflow.service.ts"
+      ]
+    },
+    "reviewEntry": {
+      "kind": "merge",
+      "cx": 400,
+      "cy": 848,
+      "x": 376.0,
+      "y": 824.0,
+      "w": 48,
+      "h": 48,
+      "label": "",
+      "old": [],
+      "detail": "",
+      "refs": []
+    },
+    "review": {
+      "kind": "call",
+      "cx": 400,
+      "cy": 992,
+      "x": 200.0,
+      "y": 940.0,
+      "w": 400,
+      "h": 104,
+      "label": "Kiểm tra, chỉnh sửa\nvà duyệt chứng từ",
+      "old": [
+        "review",
+        "reviewChoice",
+        "reviewValidate",
+        "reviewOK",
+        "confirm",
+        "reject"
+      ],
+      "detail": "Reviewer khác uploader đọc pending. Xác nhận phải kiểm lại candidate đủ trang, thời gian, ambiguity, validation, hash/revision và quyền; hợp lệ thì confirmedFields + confirmed + audit. Từ chối có lý do thì rejected + audit. Lỗi/race hoặc dữ liệu cần sửa giữ pending để đọc lại/sửa/duyệt lại; không ép tất cả lỗi thành sửa trường.",
+      "refs": [
+        "apps/backend/src/eir-persistence/eir-lifecycle.service.ts",
+        "apps/backend/src/eir-persistence/eir-persistence.repository.ts"
+      ]
+    },
+    "reviewState": {
+      "kind": "decision",
+      "cx": 400,
+      "cy": 1168,
+      "x": 200.0,
+      "y": 1104.0,
+      "w": 400,
+      "h": 128,
+      "label": "Trạng thái duyệt?",
+      "old": [],
+      "detail": "",
+      "refs": []
+    },
+    "eirExit": {
+      "kind": "merge",
+      "cx": 400,
+      "cy": 1308,
+      "x": 376.0,
+      "y": 1284.0,
+      "w": 48,
+      "h": 48,
+      "label": "",
+      "old": [
+        "eirMerge"
+      ],
+      "detail": "",
+      "refs": []
+    }
+  },
+  "nodeCount": 39,
+  "edgeCount": 53,
+  "edges": [
+    {
+      "id": "e0",
+      "source": "start",
+      "target": "loginEntry",
+      "guard": "",
+      "points": [
+        [
+          900,
+          24.0
+        ],
+        [
+          900,
+          72.0
+        ]
+      ]
+    },
+    {
+      "id": "e1",
+      "source": "loginEntry",
+      "target": "login",
+      "guard": "",
+      "points": [
+        [
+          900,
+          120.0
+        ],
+        [
+          900,
+          172.0
+        ]
+      ]
+    },
+    {
+      "id": "e2",
+      "source": "login",
+      "target": "authorized",
+      "guard": "",
+      "points": [
+        [
+          900,
+          276.0
+        ],
+        [
+          900,
+          336.0
+        ]
+      ]
+    },
+    {
+      "id": "e3",
+      "source": "authorized",
+      "target": "authError",
+      "guard": "[Không]",
+      "points": [
+        [
+          1100.0,
+          400
+        ],
+        [
+          1200.0,
+          400
+        ]
+      ]
+    },
+    {
+      "id": "e4",
+      "source": "authError",
+      "target": "loginEntry",
+      "guard": "",
+      "points": [
+        [
+          1600.0,
+          400
+        ],
+        [
+          1760,
+          400
+        ],
+        [
+          1760,
+          96
+        ],
+        [
+          924.0,
+          96
+        ]
+      ]
+    },
+    {
+      "id": "e5",
+      "source": "authorized",
+      "target": "menuEntry",
+      "guard": "[Có]",
+      "points": [
+        [
+          900,
+          464.0
+        ],
+        [
+          900,
+          528.0
+        ]
+      ]
+    },
+    {
+      "id": "e6",
+      "source": "menuEntry",
+      "target": "menu",
+      "guard": "",
+      "points": [
+        [
+          900,
+          576.0
+        ],
+        [
+          900,
+          632.0
+        ]
+      ]
+    },
+    {
+      "id": "e7",
+      "source": "menu",
+      "target": "input",
+      "guard": "[Lập kế hoạch]",
+      "points": [
+        [
+          900,
+          760.0
+        ],
+        [
+          900,
+          820.0
+        ]
+      ]
+    },
+    {
+      "id": "e8",
+      "source": "menu",
+      "target": "eirExtract",
+      "guard": "[EIR]",
+      "points": [
+        [
+          700.0,
+          696
+        ],
+        [
+          600.0,
+          696
+        ]
+      ]
+    },
+    {
+      "id": "e9",
+      "source": "menu",
+      "target": "savedChoice",
+      "guard": "[Xem]",
+      "points": [
+        [
+          1100.0,
+          696
+        ],
+        [
+          1200.0,
+          696
+        ]
+      ]
+    },
+    {
+      "id": "e10",
+      "source": "eirExtract",
+      "target": "reviewEntry",
+      "guard": "",
+      "points": [
+        [
+          400,
+          748.0
+        ],
+        [
+          400,
+          824.0
+        ]
+      ]
+    },
+    {
+      "id": "e11",
+      "source": "reviewEntry",
+      "target": "review",
+      "guard": "",
+      "points": [
+        [
+          400,
+          872.0
+        ],
+        [
+          400,
+          940.0
+        ]
+      ]
+    },
+    {
+      "id": "e12",
+      "source": "review",
+      "target": "reviewState",
+      "guard": "",
+      "points": [
+        [
+          400,
+          1044.0
+        ],
+        [
+          400,
+          1104.0
+        ]
+      ]
+    },
+    {
+      "id": "e13",
+      "source": "reviewState",
+      "target": "reviewEntry",
+      "guard": "[Cần sửa / đọc lại]",
+      "points": [
+        [
+          200.0,
+          1168
+        ],
+        [
+          160,
+          1168
+        ],
+        [
+          160,
+          848
+        ],
+        [
+          376.0,
+          848
+        ]
+      ]
+    },
+    {
+      "id": "e14",
+      "source": "reviewState",
+      "target": "eirExit",
+      "guard": "[Đã xác nhận]",
+      "points": [
+        [
+          400,
+          1232.0
+        ],
+        [
+          400,
+          1284.0
+        ]
+      ]
+    },
+    {
+      "id": "e15",
+      "source": "reviewState",
+      "target": "eirExit",
+      "guard": "[Đã từ chối]",
+      "points": [
+        [
+          600.0,
+          1168
+        ],
+        [
+          644,
+          1168
+        ],
+        [
+          644,
+          1308
+        ],
+        [
+          424.0,
+          1308
+        ]
+      ]
+    },
+    {
+      "id": "e16",
+      "source": "eirExit",
+      "target": "menuEntry",
+      "guard": "",
+      "points": [
+        [
+          376.0,
+          1308
+        ],
+        [
+          96,
+          1308
+        ],
+        [
+          96,
+          552
+        ],
+        [
+          876.0,
+          552
+        ]
+      ]
+    },
+    {
+      "id": "e17",
+      "source": "input",
+      "target": "wantF4",
+      "guard": "",
+      "points": [
+        [
+          900,
+          924.0
+        ],
+        [
+          900,
+          984.0
+        ]
+      ]
+    },
+    {
+      "id": "e18",
+      "source": "wantF4",
+      "target": "f4",
+      "guard": "[Có]",
+      "points": [
+        [
+          1100.0,
+          1048
+        ],
+        [
+          1200.0,
+          1048
+        ]
+      ]
+    },
+    {
+      "id": "e19",
+      "source": "wantF4",
+      "target": "parameterEntry",
+      "guard": "[Bỏ qua]",
+      "points": [
+        [
+          900,
+          1112.0
+        ],
+        [
+          900,
+          1176.0
+        ]
+      ]
+    },
+    {
+      "id": "e20",
+      "source": "f4",
+      "target": "parameterEntry",
+      "guard": "",
+      "points": [
+        [
+          1400,
+          1100.0
+        ],
+        [
+          1400,
+          1152
+        ],
+        [
+          1000,
+          1152
+        ],
+        [
+          1000,
+          1200
+        ],
+        [
+          924.0,
+          1200
+        ]
+      ]
+    },
+    {
+      "id": "e21",
+      "source": "parameterEntry",
+      "target": "parameters",
+      "guard": "",
+      "points": [
+        [
+          900,
+          1224.0
+        ],
+        [
+          900,
+          1292.0
+        ]
+      ]
+    },
+    {
+      "id": "e22",
+      "source": "parameters",
+      "target": "admission",
+      "guard": "",
+      "points": [
+        [
+          900,
+          1396.0
+        ],
+        [
+          900,
+          1456.0
+        ]
+      ]
+    },
+    {
+      "id": "e23",
+      "source": "admission",
+      "target": "inputError",
+      "guard": "[Sai]",
+      "points": [
+        [
+          700.0,
+          1520
+        ],
+        [
+          600.0,
+          1520
+        ]
+      ]
+    },
+    {
+      "id": "e24",
+      "source": "inputError",
+      "target": "retryEntry",
+      "guard": "",
+      "points": [
+        [
+          400,
+          1468.0
+        ],
+        [
+          400,
+          1408.0
+        ]
+      ]
+    },
+    {
+      "id": "e25",
+      "source": "admission",
+      "target": "readEntry",
+      "guard": "[Trùng yêu cầu]",
+      "points": [
+        [
+          1100.0,
+          1520
+        ],
+        [
+          1664,
+          1520
+        ],
+        [
+          1664,
+          2336
+        ],
+        [
+          1400,
+          2336
+        ],
+        [
+          1400,
+          2352.0
+        ]
+      ]
+    },
+    {
+      "id": "e26",
+      "source": "admission",
+      "target": "solve",
+      "guard": "[Hợp lệ; mới]",
+      "points": [
+        [
+          900,
+          1584.0
+        ],
+        [
+          900,
+          1644.0
+        ]
+      ]
+    },
+    {
+      "id": "e27",
+      "source": "solve",
+      "target": "trusted",
+      "guard": "",
+      "points": [
+        [
+          900,
+          1748.0
+        ],
+        [
+          900,
+          1808.0
+        ]
+      ]
+    },
+    {
+      "id": "e28",
+      "source": "trusted",
+      "target": "failed",
+      "guard": "[Lỗi]",
+      "points": [
+        [
+          700.0,
+          1872
+        ],
+        [
+          600.0,
+          1872
+        ]
+      ]
+    },
+    {
+      "id": "e29",
+      "source": "failed",
+      "target": "retryEntry",
+      "guard": "",
+      "points": [
+        [
+          200.0,
+          1872
+        ],
+        [
+          160,
+          1872
+        ],
+        [
+          160,
+          1384
+        ],
+        [
+          376.0,
+          1384
+        ]
+      ]
+    },
+    {
+      "id": "e30",
+      "source": "trusted",
+      "target": "save",
+      "guard": "[Đạt]",
+      "points": [
+        [
+          900,
+          1936.0
+        ],
+        [
+          900,
+          1996.0
+        ]
+      ]
+    },
+    {
+      "id": "e31",
+      "source": "save",
+      "target": "resultKind",
+      "guard": "",
+      "points": [
+        [
+          900,
+          2100.0
+        ],
+        [
+          900,
+          2160.0
+        ]
+      ]
+    },
+    {
+      "id": "e32",
+      "source": "resultKind",
+      "target": "noPlan",
+      "guard": "[Không]",
+      "points": [
+        [
+          700.0,
+          2224
+        ],
+        [
+          600.0,
+          2224
+        ]
+      ]
+    },
+    {
+      "id": "e33",
+      "source": "noPlan",
+      "target": "retryEntry",
+      "guard": "",
+      "points": [
+        [
+          200.0,
+          2224
+        ],
+        [
+          64,
+          2224
+        ],
+        [
+          64,
+          1344
+        ],
+        [
+          400,
+          1344
+        ],
+        [
+          400,
+          1360.0
+        ]
+      ]
+    },
+    {
+      "id": "e34",
+      "source": "retryEntry",
+      "target": "parameterEntry",
+      "guard": "",
+      "points": [
+        [
+          424.0,
+          1384
+        ],
+        [
+          676,
+          1384
+        ],
+        [
+          676,
+          1200
+        ],
+        [
+          876.0,
+          1200
+        ]
+      ]
+    },
+    {
+      "id": "e35",
+      "source": "resultKind",
+      "target": "allRoad",
+      "guard": "[Có; bật và đủ dữ liệu]",
+      "points": [
+        [
+          1100.0,
+          2224
+        ],
+        [
+          1144,
+          2224
+        ],
+        [
+          1144,
+          2136
+        ],
+        [
+          1400,
+          2136
+        ],
+        [
+          1400,
+          2172.0
+        ]
+      ]
+    },
+    {
+      "id": "e36",
+      "source": "resultKind",
+      "target": "resultEntry",
+      "guard": "[Có; bỏ qua]",
+      "points": [
+        [
+          900,
+          2288.0
+        ],
+        [
+          900,
+          2352.0
+        ]
+      ]
+    },
+    {
+      "id": "e37",
+      "source": "savedChoice",
+      "target": "readEntry",
+      "guard": "",
+      "points": [
+        [
+          1600.0,
+          696
+        ],
+        [
+          1728,
+          696
+        ],
+        [
+          1728,
+          2376
+        ],
+        [
+          1424.0,
+          2376
+        ]
+      ]
+    },
+    {
+      "id": "e38",
+      "source": "allRoad",
+      "target": "readEntry",
+      "guard": "",
+      "points": [
+        [
+          1400,
+          2276.0
+        ],
+        [
+          1400,
+          2304
+        ],
+        [
+          1144,
+          2304
+        ],
+        [
+          1144,
+          2376
+        ],
+        [
+          1376.0,
+          2376
+        ]
+      ]
+    },
+    {
+      "id": "e39",
+      "source": "readEntry",
+      "target": "resultEntry",
+      "guard": "",
+      "points": [
+        [
+          1400,
+          2400.0
+        ],
+        [
+          1400,
+          2428
+        ],
+        [
+          1000,
+          2428
+        ],
+        [
+          1000,
+          2376
+        ],
+        [
+          924.0,
+          2376
+        ]
+      ]
+    },
+    {
+      "id": "e40",
+      "source": "resultEntry",
+      "target": "display",
+      "guard": "",
+      "points": [
+        [
+          900,
+          2400.0
+        ],
+        [
+          900,
+          2468.0
+        ]
+      ]
+    },
+    {
+      "id": "e41",
+      "source": "display",
+      "target": "nextEntry",
+      "guard": "",
+      "points": [
+        [
+          900,
+          2572.0
+        ],
+        [
+          900,
+          2640.0
+        ]
+      ]
+    },
+    {
+      "id": "e42",
+      "source": "nextEntry",
+      "target": "next",
+      "guard": "",
+      "points": [
+        [
+          900,
+          2688.0
+        ],
+        [
+          900,
+          2752.0
+        ]
+      ]
+    },
+    {
+      "id": "e43",
+      "source": "next",
+      "target": "detail",
+      "guard": "[Xem]",
+      "points": [
+        [
+          1100.0,
+          2816
+        ],
+        [
+          1200.0,
+          2816
+        ]
+      ]
+    },
+    {
+      "id": "e44",
+      "source": "detail",
+      "target": "nextEntry",
+      "guard": "",
+      "points": [
+        [
+          1400,
+          2764.0
+        ],
+        [
+          1400,
+          2664
+        ],
+        [
+          924.0,
+          2664
+        ]
+      ]
+    },
+    {
+      "id": "e45",
+      "source": "next",
+      "target": "export",
+      "guard": "[Xuất]",
+      "points": [
+        [
+          700.0,
+          2816
+        ],
+        [
+          600.0,
+          2816
+        ]
+      ]
+    },
+    {
+      "id": "e46",
+      "source": "next",
+      "target": "menuEntry",
+      "guard": "[Tác vụ mới]",
+      "points": [
+        [
+          1025.0,
+          2840
+        ],
+        [
+          1125,
+          2840
+        ],
+        [
+          1125,
+          2912
+        ],
+        [
+          1792,
+          2912
+        ],
+        [
+          1792,
+          496
+        ],
+        [
+          960,
+          496
+        ],
+        [
+          960,
+          552
+        ],
+        [
+          924.0,
+          552
+        ]
+      ]
+    },
+    {
+      "id": "e47",
+      "source": "next",
+      "target": "end",
+      "guard": "[Kết thúc]",
+      "points": [
+        [
+          900,
+          2880.0
+        ],
+        [
+          900,
+          2948.0
+        ]
+      ]
+    },
+    {
+      "id": "e48",
+      "source": "export",
+      "target": "exportResult",
+      "guard": "",
+      "points": [
+        [
+          400,
+          2868.0
+        ],
+        [
+          400,
+          2928.0
+        ]
+      ]
+    },
+    {
+      "id": "e49",
+      "source": "exportResult",
+      "target": "exportEntry",
+      "guard": "[Có]",
+      "points": [
+        [
+          200.0,
+          2992
+        ],
+        [
+          192,
+          2992
+        ],
+        [
+          192,
+          2664
+        ],
+        [
+          376.0,
+          2664
+        ]
+      ]
+    },
+    {
+      "id": "e50",
+      "source": "exportResult",
+      "target": "exportError",
+      "guard": "[Bị chặn / lỗi]",
+      "points": [
+        [
+          400,
+          3056.0
+        ],
+        [
+          400,
+          3116.0
+        ]
+      ]
+    },
+    {
+      "id": "e51",
+      "source": "exportError",
+      "target": "exportEntry",
+      "guard": "",
+      "points": [
+        [
+          200.0,
+          3168
+        ],
+        [
+          96,
+          3168
+        ],
+        [
+          96,
+          2608
+        ],
+        [
+          400,
+          2608
+        ],
+        [
+          400,
+          2640.0
+        ]
+      ]
+    },
+    {
+      "id": "e52",
+      "source": "exportEntry",
+      "target": "nextEntry",
+      "guard": "",
+      "points": [
+        [
+          424.0,
+          2664
+        ],
+        [
+          876.0,
+          2664
+        ]
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "edge": "e35",
+      "text": "[Có; bật và đủ dữ liệu]",
+      "box": [
+        1144.0,
+        2094.0,
+        256,
+        34
+      ]
+    },
+    {
+      "edge": "e13",
+      "text": "[Cần sửa / đọc lại]",
+      "box": [
+        108.0,
+        806.0,
+        212,
+        34
+      ]
+    },
+    {
+      "edge": "e25",
+      "text": "[Trùng yêu cầu]",
+      "box": [
+        1078.5,
+        1414.0,
+        184,
+        34
+      ]
+    },
+    {
+      "edge": "e50",
+      "text": "[Bị chặn / lỗi]",
+      "box": [
+        236.0,
+        3069.0,
+        156,
+        34
+      ]
+    },
+    {
+      "edge": "e7",
+      "text": "[Lập kế hoạch]",
+      "box": [
+        716.0,
+        773.0,
+        176,
+        34
+      ]
+    },
+    {
+      "edge": "e14",
+      "text": "[Đã xác nhận]",
+      "box": [
+        224.0,
+        1241.0,
+        168,
+        34
+      ]
+    },
+    {
+      "edge": "e26",
+      "text": "[Hợp lệ; mới]",
+      "box": [
+        736.0,
+        1597.0,
+        156,
+        34
+      ]
+    },
+    {
+      "edge": "e15",
+      "text": "[Đã từ chối]",
+      "box": [
+        533.5,
+        1062.0,
+        144,
+        34
+      ]
+    },
+    {
+      "edge": "e36",
+      "text": "[Có; bỏ qua]",
+      "box": [
+        744.0,
+        2303.0,
+        148,
+        34
+      ]
+    },
+    {
+      "edge": "e46",
+      "text": "[Tác vụ mới]",
+      "box": [
+        961.5,
+        2912.0,
+        152,
+        34
+      ]
+    },
+    {
+      "edge": "e47",
+      "text": "[Kết thúc]",
+      "box": [
+        772.0,
+        2897.0,
+        120,
+        34
+      ]
+    },
+    {
+      "edge": "e19",
+      "text": "[Bỏ qua]",
+      "box": [
+        784.0,
+        1127.0,
+        108,
+        34
+      ]
+    },
+    {
+      "edge": "e3",
+      "text": "[Không]",
+      "box": [
+        1062.5,
+        294.0,
+        100,
+        34
+      ]
+    },
+    {
+      "edge": "e32",
+      "text": "[Không]",
+      "box": [
+        637.5,
+        2118.0,
+        100,
+        34
+      ]
+    },
+    {
+      "edge": "e45",
+      "text": "[Xuất]",
+      "box": [
+        647.5,
+        2710.0,
+        80,
+        34
+      ]
+    },
+    {
+      "edge": "e8",
+      "text": "[EIR]",
+      "box": [
+        651.5,
+        590.0,
+        72,
+        34
+      ]
+    },
+    {
+      "edge": "e9",
+      "text": "[Xem]",
+      "box": [
+        1072.5,
+        590.0,
+        80,
+        34
+      ]
+    },
+    {
+      "edge": "e23",
+      "text": "[Sai]",
+      "box": [
+        653.5,
+        1414.0,
+        68,
+        34
+      ]
+    },
+    {
+      "edge": "e28",
+      "text": "[Lỗi]",
+      "box": [
+        655.5,
+        1766.0,
+        64,
+        34
+      ]
+    },
+    {
+      "edge": "e30",
+      "text": "[Đạt]",
+      "box": [
+        824.0,
+        1949.0,
+        68,
+        34
+      ]
+    },
+    {
+      "edge": "e43",
+      "text": "[Xem]",
+      "box": [
+        1072.5,
+        2710.0,
+        80,
+        34
+      ]
+    },
+    {
+      "edge": "e5",
+      "text": "[Có]",
+      "box": [
+        828.0,
+        479.0,
+        64,
+        34
+      ]
+    },
+    {
+      "edge": "e18",
+      "text": "[Có]",
+      "box": [
+        1080.5,
+        942.0,
+        64,
+        34
+      ]
+    },
+    {
+      "edge": "e49",
+      "text": "[Có]",
+      "box": [
+        166.0,
+        3064.0,
+        64,
+        34
+      ]
+    }
+  ],
+  "controlConnected": true,
+  "checks": {
+    "crossings": 0,
+    "overlaps": 0,
+    "nodeTransit": 0,
+    "labelPathIntersections": 0,
+    "implicitJoins": 0,
+    "legacyNodesCovered": 41
+  },
+  "font": "Arial",
+  "pngScale": 2
+}

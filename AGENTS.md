@@ -88,6 +88,7 @@ Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm rà
 | 14/12/2026 | Người dùng cho phép F4 Total Logistics Cost theo giả định nghiên cứu có căn cứ và công khai nguồn/độ nhạy; thêm overlay riêng, không sửa Hybrid/f4.1/F5. Charter tính toàn tập lô, không chia phí xuống lô; kết quả chưa được xác minh vận hành |
 | 14/12/2026 | User approved experimental F4-F5-F7 TLC pipeline on a separate branch; separate terminal fees BASE with disclosed toll/storage/charter assumptions, per-pair risk and charter once per trip; not official cost approval. Preserve original Hybrid/default flow and frozen MILP/core contracts; no push/merge. |
 | 14/12/2026 | User authorized multi-scenario TLC E2E for the 19 source-admitted Hybrid scenarios on an independent test DB. Use a pinned per-scenario registry, retain original admission/validator and 11 gross rejections; legacy remains default, assumptions are not officially approved, no MILP/core-contract/Hybrid changes or push/merge. |
+| 18/12/2026 | Người dùng duyệt đưa ALL_ROAD vào DB demo local: bổ sung đối chứng từ snapshot cho kế hoạch cũ đủ dữ liệu, tự lưu sau F5 mới; tách LEGACY/TLC, giữ MILP và dữ liệu nguồn. Bật riêng đúng DB nghiên cứu local đã xác nhận, không phê duyệt chi phí vận hành hoặc triển khai production; không commit/push khi chưa giao. |
 | (chờ chốt) | Phạm vi KCN: Bắc Ninh cũ (trước sáp nhập Bắc Giang), đề xuất 7 cụm: Quế Võ, Yên Phong, VSIP Bắc Ninh, Tiên Sơn, Đại Đồng–Hoàn Sơn, Thuận Thành, Gia Bình |
 | 14/12/2026 | F7 Mô phỏng và Backend Hybrid dùng chung bố cục Frontend; giữ nguyên nghiệp vụ/API/DB/F4/F5/TLC default. ALL_ROAD vi phạm R7 vẫn là tham chiếu có cảnh báo; không thay dữ liệu thiếu bằng 0/Mock hoặc tạo heuristic. |
 | 14/12/2026 | F4 Backend dùng một trang ba bước: checkbox chọn lô → chuyến được Backend kiểm tra → so sánh; phần trăm chuyển chính xác sang bps, giữ cấu hình và pipeline TLC/f4.1/F5/Hybrid. Nguồn/giả định/độ nhạy thu gọn; không tự suy đoán khả năng ghép hoặc ngưỡng hòa vốn chung. |
@@ -97,6 +98,11 @@ Nghiệm thu: khớp ví dụ tính tay (3 lô, 1–2 chuyến); 0 vi phạm rà
 | 17/12/2026 | ALL_ROAD cho kế hoạch F5 đã lưu dùng đúng snapshot và validator hiện có, lưu đối chứng riêng theo Plan ID/hash/version; chỉ bật trên DB test riêng. Cho phép commit để mở PR; người dùng tự push/tạo PR, chưa cho phép merge hoặc cập nhật DB nhóm. |
 | 18/12/2026 | Người dùng duyệt ALL_ROAD trên DB demo local đã xác nhận: bổ sung đối chứng snapshot cho kế hoạch cũ đủ dữ liệu, tự lưu sau F5; giữ riêng LEGACY/TLC và lõi MILP. Cho phép commit, người dùng tự push/tạo PR; không phê duyệt vận hành/production. |
 | 18/12/2026 | Ẩn What-if khỏi menu demo và nút F12 trong màn Hybrid, giữ route/mã/dữ liệu nghiên cứu. Người dùng yêu cầu commit và tự push cùng nhánh PR hiện có. |
+
+| 16/12/2026 | Người dùng xác nhận đăng nhập thử local trên DB nhóm `bargelink_tv2_live_research_20261214` và tạo tài khoản `planner`/PLANNER. Cho phép ngoại lệ development IPv4 loopback có xác nhận đúng tên DB; giữ nguyên permission map 7 role, CSRF/Origin/session và dữ liệu nghiệp vụ. Đây là cho phép thử local, không phải phê duyệt triển khai public/production. |
+| 16/12/2026 | F7 hiển thị đúng dữ liệu đã lưu: đối chiếu validator với hash/phân bổ/tổng tiền, LEGACY báo chưa lưu ALL_ROAD và chỉ dẫn sang kế hoạch TLC cùng kịch bản/tập lô; không tự đổi kế hoạch hoặc bịa đối chứng. Người dùng yêu cầu commit, tự push. |
+| 17/12/2026 | Triển khai đối chứng ALL_ROAD từ snapshot F5 đã lưu: tái sử dụng bộ tính/validator hiện có, lưu bảng riêng theo Plan ID/hash/version, chỉ bật trên DB test riêng; giữ nghiệm MILP, dữ liệu nguồn và lịch sử. Không triển khai heuristic, không commit/push/merge hoặc tạo báo cáo riêng. |
+| 18/12/2026 | Người dùng chọn ẩn What-if khỏi menu demo và liên kết F12 trong màn nghiên cứu Hybrid; giữ mã, dữ liệu và route nghiên cứu để có thể khôi phục. |
 
 ## 9. Câu hỏi còn mở
 - Chọn solver chính: OR-Tools hay PuLP + CBC.
