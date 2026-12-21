@@ -18,15 +18,21 @@ import {
   type F6MapFilterState,
 } from '../../utils/f6FullRouteMap'
 import { InfoIcon, NavIcon } from '../icons/AppIcons'
-import { StatusBadge } from '../ui/StatusBadge'
 import {
-  buildGentleSchematicCurve,
-  buildIsometricBargeSvg,
-  buildIsometricTruckSvg,
-  computeVehicleTransform,
-  samplePolylineAtProgress,
-  type LatLngTuple,
-} from './IsometricVehicles'
+  buildLegendRouteItems,
+  buildRiverLabelAnchors,
+  describeSegmentGeometry,
+  describeSegmentMode,
+  getSegmentCategory,
+  getSegmentDashArray,
+  LIGHT_NODE_STYLE,
+  resolveWaterwayDisplayPieces,
+  ROUTE_CATEGORY_STYLE,
+  type LabelDir,
+  type LegendRouteItem,
+  type RouteCategory,
+} from './f6MapStyle'
+import { buildGentleSchematicCurve, type LatLngTuple } from './IsometricVehicles'
 
 type CorridorLeafletMapProps = {
   mapModel: F6MapModel
@@ -54,85 +60,61 @@ type FloatingTooltipState = {
   accent: string
 }
 
-type VehicleTrackSpec = {
-  id: string
-  segmentId: string | null
-  fromCode: string
-  toCode: string
-  shipmentIds: string[]
-  mode: 'road' | 'barge'
-  points: LatLngTuple[]
-  tripId: string | null
-  phaseOffset: number
-  shipmentInfo: string
-  containerInfo: string
-  teuInfo: string
-  transportModeInfo: string
-}
+/** A drawn route whose direction chevrons are re-placed in screen space after each zoom. */
+type ArrowTrack = { color: string; points: LatLngTuple[]; animate: boolean; offsetPx: number }
 
 type NodeMarkerBinding = { node: F6MapNode; marker: L.Marker }
 
-type VehicleBinding = {
-  track: VehicleTrackSpec
-  marker: L.Marker
-}
+/** A map label that is not a point: a city, river name or GIS endpoint label. */
+type MapTextLabel = { key: string; kind: 'river' | 'city' | 'gap'; text: string; marker: L.Marker }
 
 const ROUTE_SHADOW_PANE = 'f6RouteShadowPane'
 const ROUTE_BODY_PANE = 'f6RouteBodyPane'
-const ROUTE_HIGHLIGHT_PANE = 'f6RouteHighlightPane'
 const ARROWS_PANE = 'f6ArrowsPane'
-const VEHICLES_PANE = 'f6VehiclesPane'
+const MAP_LABELS_PANE = 'f6MapLabelsPane'
 const MARKERS_PANE = 'f6MarkersPane'
 const DEFAULT_MAP_FILTER: F6MapFilterState = { kind: 'all' }
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
-const ROAD_COLOR = 'var(--road-color)'
-const ROAD_BEVEL_COLOR = '#0F52A8'
-const ROAD_SHEEN_COLOR = '#93D5FF'
-const BARGE_COLOR = 'var(--barge-color)'
-const BARGE_BEVEL_COLOR = '#047857'
-const BARGE_SHEEN_COLOR = '#A7F3D0'
-const TRANSFER_COLOR = 'var(--status-warning)'
-const TRANSFER_BEVEL_COLOR = '#B45309'
-const TRANSFER_SHEEN_COLOR = '#FDE68A'
+const ROAD_COLOR = ROUTE_CATEGORY_STYLE.road_direct.color
+/** Extra stroke width of a route that is in focus (selected lot, segment, trip or mode filter). */
+const FOCUS_WEIGHT_BOOST = 1.5
+const ROUTE_WEIGHT_BOOST = 0.35
+const ROUTE_CASING_WIDTH = 1.5
+/** Screen distance between two direction chevrons on one route, and the shortest route that gets one. */
+const ARROW_SPACING_PX = 150
+const ARROW_MIN_ROUTE_PX = 56
+const ARROW_MAX_PER_ROUTE = 4
+/** River names are drawn only from this zoom; below it they would crowd the corridor. */
+const RIVER_LABEL_MIN_ZOOM = 9
 
-type LabelDir = 'top' | 'bottom' | 'left' | 'right'
+// GeoNames populated-place anchors for map labels only. These are not route points.
+const CORRIDOR_CITY_LABELS: Array<{ name: string; position: LatLngTuple }> = [
+  { name: 'Bắc Ninh', position: [21.18608, 106.07631] }, // https://www.geonames.org/1591449/
+  { name: 'Hải Dương', position: [20.94099, 106.33302] }, // https://www.geonames.org/1581326/
+  { name: 'Hải Phòng', position: [20.86481, 106.68345] }, // https://www.geonames.org/1581298/
+]
 
-const LIGHT_NODE_STYLE: Record<
-  F6MapNode['role'],
-  { color: string; pulseRgba: string; labelPos: LabelDir }
-> = {
-  kcn: {
-    color: '#2589F5',
-    pulseRgba: 'rgba(37, 137, 245, 0.28)',
-    labelPos: 'top',
-  },
-  icd_gate: {
-    color: '#F59E0B',
-    pulseRgba: 'rgba(245, 158, 11, 0.28)',
-    labelPos: 'top',
-  },
-  icd_berth: {
-    color: '#10B981',
-    pulseRgba: 'rgba(16, 185, 129, 0.3)',
-    labelPos: 'bottom',
-  },
-  port_gate: {
-    color: '#F59E0B',
-    pulseRgba: 'rgba(245, 158, 11, 0.28)',
-    labelPos: 'top',
-  },
-  port_berth: {
-    color: '#10B981',
-    pulseRgba: 'rgba(16, 185, 129, 0.3)',
-    labelPos: 'bottom',
-  },
-  other: {
-    color: '#475569',
-    pulseRgba: 'rgba(71, 85, 105, 0.2)',
-    labelPos: 'right',
-  },
+const WATERWAY_END_LABEL = 'Hết dữ liệu GIS'
+const WATERWAY_GAP_NOTICE = 'Đoạn cuối từ điểm đánh dấu đến bến TC-HICT chưa có hình học xác minh.'
+
+/**
+ * Standard OpenStreetMap raster tiles, as before. The plan map lightens them with a CSS
+ * filter on the tile pane only. CARTO raster basemaps were evaluated on 2026-12-21 and
+ * now return an "API KEY REQUIRED" tile without a key, so they are not used.
+ */
+const OSM_BASEMAP = {
+  url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }
+/** Invisible stroke that widens the click and hover target of a thin route line. */
+const ROUTE_HIT_WEIGHT = 14
+
+const LEGEND_POINT_ITEMS: Array<{ key: string; label: string; role: F6MapNode['role'] }> = [
+  { key: 'kcn', label: 'KCN Bắc Ninh', role: 'kcn' },
+  { key: 'icd', label: 'ICD Quế Võ', role: 'icd_gate' },
+  { key: 'port', label: 'Cảng TC-HICT', role: 'port_gate' },
+]
 
 const EMPTY_VIEWPORT: F6ViewportState = {
   initialized: false,
@@ -140,25 +122,30 @@ const EMPTY_VIEWPORT: F6ViewportState = {
   fittedSelection: false,
 }
 
-function getSegmentColor(seg: F6AggregatedRouteSegment): string {
-  if (seg.segmentKind === 'icd_transfer' || seg.segmentKind === 'port_transfer') {
-    return TRANSFER_COLOR
-  }
-  return seg.mode === 'barge' ? BARGE_COLOR : ROAD_COLOR
-}
-
-function getSegmentBevelColor(seg: F6AggregatedRouteSegment): string {
-  if (seg.segmentKind === 'icd_transfer' || seg.segmentKind === 'port_transfer') {
-    return TRANSFER_BEVEL_COLOR
-  }
-  return seg.mode === 'barge' ? BARGE_BEVEL_COLOR : ROAD_BEVEL_COLOR
-}
-
-function getSegmentPulseColor(seg: F6AggregatedRouteSegment): string {
-  if (seg.segmentKind === 'icd_transfer' || seg.segmentKind === 'port_transfer') {
-    return TRANSFER_SHEEN_COLOR
-  }
-  return seg.mode === 'barge' ? BARGE_SHEEN_COLOR : ROAD_SHEEN_COLOR
+function RouteLineSwatch({
+  category,
+  dashed,
+}: {
+  category: RouteCategory
+  dashed: boolean
+}) {
+  const style = ROUTE_CATEGORY_STYLE[category]
+  const dash = dashed ? (style.dash ?? style.schematicDash) : undefined
+  return (
+    <svg className="f6-map-legend__line" width="28" height="8" viewBox="0 0 28 8" aria-hidden="true">
+      <line x1="2" y1="4" x2="26" y2="4" stroke="#ffffff" strokeWidth={style.baseWeight + 2.5} strokeLinecap="round" />
+      <line
+        x1="2"
+        y1="4"
+        x2="26"
+        y2="4"
+        stroke={style.color}
+        strokeWidth={style.baseWeight}
+        strokeLinecap="round"
+        strokeDasharray={dash}
+      />
+    </svg>
+  )
 }
 
 function getRoleBadgeSvg(role: F6MapNode['role'], color: string): string {
@@ -220,6 +207,7 @@ function createPinDivIcon(
     'f6-mrt-node',
     'f6-mrt-node--light',
     `f6-mrt-node--${labelPos}`,
+    `f6-mrt-node--${style.shape}`,
     isHighlighted ? 'f6-mrt-node--highlighted' : '',
     isFocusActive && isHighlighted ? 'f6-mrt-node--lifted' : '',
     isSelectedNode ? 'f6-mrt-node--selected' : '',
@@ -231,48 +219,83 @@ function createPinDivIcon(
 
   const safeLabel = escapeHtml(labelText)
   const roleIcon = getRoleBadgeSvg(node.role, style.color)
+  // The label stays in the DOM when hidden so keyboard focus can still reveal the name.
   return L.divIcon({
     className: 'f6-map-pin-wrapper',
-    iconSize: [16, 16],
-    iconAnchor: [8, 8],
+    iconSize: [18, 18],
+    iconAnchor: [9, 9],
     popupAnchor: [0, -11],
-    html: `<span class="${cls}" style="--node-color:${style.color};--node-glow:${style.pulseRgba}"><span class="f6-mrt-node__pulse"></span><span class="f6-mrt-node__dot"></span>${showLabel ? `<span class="f6-mrt-node__label">${roleIcon}<span>${safeLabel}</span></span>` : ''}</span>`,
+    html: `<span class="${cls}" style="--node-color:${style.color};--node-ring:${style.ringRgba}"><span class="f6-mrt-node__dot"></span><span class="f6-mrt-node__label">${roleIcon}<span>${safeLabel}</span></span></span>`,
   })
 }
 
+/** Small direction chevron; 0° points up the screen, angles turn clockwise. */
 function createSlimChevronDivIcon(
   color: string,
   angleDeg: number,
+  animate: boolean,
 ): L.DivIcon {
   return L.divIcon({
-    className: 'f6-map-arrow-wrapper',
-    iconSize: [14, 14],
-    iconAnchor: [7, 7],
-    html: `<svg width="14" height="14" viewBox="0 0 24 24" style="transform: rotate(${angleDeg.toFixed(1)}deg); filter: drop-shadow(0 1px 1.5px rgba(255, 255, 255, 0.92));" aria-hidden="true"><path d="M5 15L12 7L19 15" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    className: animate ? 'f6-map-arrow-wrapper f6-map-arrow-wrapper--animated' : 'f6-map-arrow-wrapper',
+    iconSize: [12, 12],
+    iconAnchor: [6, 6],
+    html: `<svg class="f6-map-arrow" width="12" height="12" viewBox="0 0 24 24" style="transform: rotate(${angleDeg.toFixed(1)}deg)" aria-hidden="true"><path d="M5 16L12 8L19 16" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 16L12 8L19 16" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   })
 }
 
-function createVehicleDivIcon(
-  mode: 'road' | 'barge',
-  widthPx: number,
-  isWestbound: boolean,
-  headingDeg: number,
-): L.DivIcon {
-  const heightPx =
-    mode === 'barge'
-      ? Math.round((widthPx * 62) / 100)
-      : Math.round((widthPx * 58) / 88)
-  const svg =
-    mode === 'barge'
-      ? buildIsometricBargeSvg(widthPx, isWestbound, headingDeg)
-      : buildIsometricTruckSvg(widthPx, isWestbound, headingDeg)
-
+function createMapTextLabelIcon(kind: MapTextLabel['kind'], text: string): L.DivIcon {
   return L.divIcon({
-    className: 'f6-vehicle-marker-wrapper',
-    iconSize: [widthPx, heightPx],
-    iconAnchor: [widthPx / 2, heightPx / 2],
-    html: svg,
+    className: 'f6-map-text-label-wrapper',
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+    html: `<span class="f6-map-text-label f6-map-text-label--${kind}">${escapeHtml(text)}</span>`,
   })
+}
+
+/** Rough on-screen half size of a map text label, matched to its CSS font size. */
+function estimateTextLabelHalfSize(kind: MapTextLabel['kind'], text: string): { halfW: number; halfH: number } {
+  const charW = kind === 'city' ? 5.1 : kind === 'river' ? 3.6 : 3.7
+  return { halfW: Math.max(24, text.length * charW + 8), halfH: kind === 'city' ? 11 : 10 }
+}
+
+/**
+ * Places chevrons along a drawn route at even screen spacing, so they stay small
+ * and evenly spread at every zoom. Points are converted at the current zoom.
+ */
+function computeArrowPlacements(
+  map: L.Map,
+  points: LatLngTuple[],
+  offsetPx: number,
+): Array<{ latLng: L.LatLng; angleDeg: number }> {
+  if (points.length < 2) return []
+  const px = points.map((p) => map.latLngToLayerPoint(p))
+  const cumulative: number[] = [0]
+  for (let i = 1; i < px.length; i += 1) {
+    cumulative.push(cumulative[i - 1] + px[i].distanceTo(px[i - 1]))
+  }
+  const total = cumulative[cumulative.length - 1]
+  if (total < ARROW_MIN_ROUTE_PX) return []
+  const count = Math.min(ARROW_MAX_PER_ROUTE, Math.max(1, Math.floor(total / ARROW_SPACING_PX)))
+  const placements: Array<{ latLng: L.LatLng; angleDeg: number }> = []
+  for (let k = 0; k < count; k += 1) {
+    const target = (total * (k + 0.5)) / count
+    let i = 1
+    while (i < cumulative.length - 1 && cumulative[i] < target) i += 1
+    const segLen = cumulative[i] - cumulative[i - 1]
+    if (segLen <= 0) continue
+    const t = (target - cumulative[i - 1]) / segLen
+    const a = px[i - 1]
+    const b = px[i]
+    const point = L.point(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
+    // Use a longer window around the point so a short zig-zag in the river does not flip the chevron.
+    const from = px[Math.max(0, i - 3)]
+    const to = px[Math.min(px.length - 1, i + 2)]
+    const angleDeg = (Math.atan2(to.x - from.x, -(to.y - from.y)) * 180) / Math.PI
+    const angleRad = (angleDeg * Math.PI) / 180
+    const offsetPoint = L.point(point.x + offsetPx * Math.cos(angleRad), point.y + offsetPx * Math.sin(angleRad))
+    placements.push({ latLng: map.layerPointToLatLng(offsetPoint), angleDeg })
+  }
+  return placements
 }
 
 function buildPopupElement(
@@ -349,33 +372,6 @@ function buildPopupElement(
   return container
 }
 
-function buildOffsetCurve(
-  start: [number, number],
-  end: [number, number],
-  offsetIndex: number,
-): [number, number][] {
-  const lat1 = start[0]
-  const lon1 = start[1]
-  const lat2 = end[0]
-  const lon2 = end[1]
-  const dLat = lat2 - lat1
-  const dLon = lon2 - lon1
-  const len = Math.hypot(dLat, dLon)
-  if (len === 0) return [start, end]
-  const nx = -dLon / len
-  const ny = dLat / len
-  const signedOffset =
-    (offsetIndex % 2 === 0 ? 1 : -1) * (0.025 + Math.floor(offsetIndex / 2) * 0.022)
-  const pts: [number, number][] = []
-  const steps = 16
-  for (let i = 0; i <= steps; i += 1) {
-    const t = i / steps
-    const arch = Math.sin(Math.PI * t) * signedOffset
-    pts.push([lat1 + dLat * t + nx * arch, lon1 + dLon * t + ny * arch])
-  }
-  return pts
-}
-
 function finishPendingZoomAnimation(map: L.Map): void {
   const internals = map as unknown as {
     _animatingZoom?: boolean
@@ -407,51 +403,6 @@ function fitPointsBalanced(
   })
 }
 
-function computeVehicleWidthPx(
-  map: L.Map,
-  points: LatLngTuple[],
-  mode: 'road' | 'barge',
-): { widthPx: number; pixelLength: number } {
-  const first = points[0]
-  const last = points[points.length - 1]
-  if (!first || !last) return { widthPx: mode === 'barge' ? 58 : 48, pixelLength: 0 }
-  const pStart = map.latLngToLayerPoint(first)
-  const pEnd = map.latLngToLayerPoint(last)
-  const pixelLength = Math.hypot(pEnd.x - pStart.x, pEnd.y - pStart.y)
-  const minW = mode === 'barge' ? 54 : 46
-  const maxW = mode === 'barge' ? 66 : 56
-  const widthPx = Math.max(minW, Math.min(maxW, Math.round(pixelLength * 0.48)))
-  return { widthPx, pixelLength }
-}
-
-function vehicleProgress(track: VehicleTrackSpec, elapsed: number): number {
-  const cycleSec = track.mode === 'barge' ? 14 : 10
-  return (track.phaseOffset + elapsed / cycleSec) % 1
-}
-
-function sampleMapTrack(map: L.Map, points: LatLngTuple[], progress: number) {
-  // Interpolate in the map's CRS so the resulting LatLng lies on the same straight
-  // projected segment as the polyline. Zoom zero keeps this independent of the viewport.
-  return samplePolylineAtProgress(points, progress, (from, to, fraction) => {
-    const start = map.project(from, 0)
-    const end = map.project(to, 0)
-    const position = map.unproject(start.add(end.subtract(start).multiplyBy(fraction)), 0)
-    return [position.lat, position.lng]
-  })
-}
-
-function angleFromTrackAtT(points: LatLngTuple[], t: number): number {
-  const idx = Math.min(points.length - 2, Math.max(0, Math.floor((points.length - 1) * t)))
-  const p0 = points[idx]
-  const p1 = points[idx + 1]
-  if (!p0 || !p1) return 0
-  const midLat = (p0[0] + p1[0]) / 2
-  const cosLat = Math.cos((midLat * Math.PI) / 180)
-  const dLat = p1[0] - p0[0]
-  const dLng = (p1[1] - p0[1]) * Math.max(0.2, cosLat)
-  return (Math.atan2(dLng, dLat) * 180) / Math.PI
-}
-
 function formatAllocationVehicleContainers(row: F6AllocationViewRecord): string {
   const total = row.containerCount
   const c20 = row.containers20ft
@@ -461,43 +412,6 @@ function formatAllocationVehicleContainers(row: F6AllocationViewRecord): string 
     return `${total ?? c20 + c40} cont (${c20}×20ft · ${c40}×40ft)`
   }
   return `${total ?? '—'} container`
-}
-
-function summarizeSelectedSegmentShipments(
-  seg: F6AggregatedRouteSegment,
-  selectedIds: Set<string>,
-): { shipmentInfo: string; containerInfo: string; teuInfo: string } {
-  const matching =
-    selectedIds.size > 0
-      ? seg.allocations.filter((a) => selectedIds.has(a.shipmentId))
-      : seg.allocations
-  if (matching.length === 1) {
-    const one = matching[0]
-    return {
-      shipmentInfo: `Lô ${one.shipmentReferenceCode ?? one.shipmentId}`,
-      containerInfo: formatAllocationVehicleContainers(one),
-      teuInfo: `${one.teuTotal ?? '—'} TEU`,
-    }
-  }
-  let contTotal = 0
-  let hasCont = false
-  let teuTotal = 0
-  let hasTeu = false
-  for (const row of matching) {
-    if (row.containerCount !== null) {
-      contTotal += row.containerCount
-      hasCont = true
-    }
-    if (row.teuTotal !== null) {
-      teuTotal += row.teuTotal
-      hasTeu = true
-    }
-  }
-  return {
-    shipmentInfo: `${matching.length} lô (${seg.fromName} → ${seg.toName})`,
-    containerInfo: hasCont ? `${contTotal} container` : 'Chưa có dữ liệu',
-    teuInfo: hasTeu ? `${teuTotal} TEU` : '— TEU',
-  }
 }
 
 export default function CorridorLeafletMap({
@@ -525,13 +439,11 @@ export default function CorridorLeafletMap({
   const nodeMarkersRef = useRef(new Map<string, NodeMarkerBinding>())
   const routeShadowLayerRef = useRef<L.LayerGroup | null>(null)
   const routeBodyLayerRef = useRef<L.LayerGroup | null>(null)
-  const routeHighlightLayerRef = useRef<L.LayerGroup | null>(null)
-  const routeRenderersRef = useRef<{ shadow: L.SVG; body: L.SVG; highlight: L.SVG } | null>(null)
-  const vehiclesLayerRef = useRef<L.LayerGroup | null>(null)
+  const routeRenderersRef = useRef<{ shadow: L.SVG; body: L.SVG } | null>(null)
   const arrowsLayerRef = useRef<L.LayerGroup | null>(null)
-  const activeTracksRef = useRef<VehicleTrackSpec[]>([])
-  const activeVehicleBindingsRef = useRef<VehicleBinding[]>([])
-  const animationElapsedSecRef = useRef(0)
+  const mapLabelsLayerRef = useRef<L.LayerGroup | null>(null)
+  const arrowTracksRef = useRef<ArrowTrack[]>([])
+  const mapTextLabelsRef = useRef<MapTextLabel[]>([])
   const isMapZoomingRef = useRef(false)
   const pendingOverlayRefreshRef = useRef(false)
   const [overlayRevision, setOverlayRevision] = useState(0)
@@ -559,6 +471,11 @@ export default function CorridorLeafletMap({
     return !window.matchMedia(REDUCED_MOTION_QUERY).matches
   })
   const [isAnimationPaused, setIsAnimationPaused] = useState(false)
+  // The legend starts folded on phone widths so it never covers the corridor there.
+  const [isLegendOpen, setIsLegendOpen] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return true
+    return !window.matchMedia('(max-width: 600px)').matches
+  })
   const [hoveredTip, setHoveredTip] = useState<FloatingTooltipState | null>(null)
   const [tooltipVisible, setTooltipVisible] = useState(false)
   const hoveredTipIdRef = useRef<string | null>(null)
@@ -722,6 +639,87 @@ export default function CorridorLeafletMap({
     selectionFocusSummary.allVisibleLegs.length,
   ])
 
+  /** One legend row per mode and provenance that actually occurs in this plan's segments. */
+  const legendRouteItems = useMemo(
+    () => (isCatalog || !routeNetwork ? [] : buildLegendRouteItems(routeNetwork.segments)),
+    [isCatalog, routeNetwork],
+  )
+
+  /** Compact on-map summary of the route or lot in focus, from the plan data only. */
+  const focusCard = useMemo(() => {
+    if (isCatalog || isBaseMapOnly) return null
+    if (selectedSegmentId && routeNetwork) {
+      const seg = routeNetwork.segments.find((s) => s.id === selectedSegmentId)
+      if (!seg) return null
+      const category = getSegmentCategory(seg)
+      return {
+        isSegment: true,
+        category,
+        dashed: seg.geometryKind === 'schematic',
+        badge: describeSegmentMode(seg),
+        title: `${seg.fromName} → ${seg.toName}`,
+        rows: [
+          { label: 'Sản lượng', value: `${seg.lotCount} lô · ${seg.containerCount ?? '—'} cont · ${seg.teuTotal ?? '—'} TEU` },
+          { label: 'Hình học', value: describeSegmentGeometry(seg) },
+        ],
+      }
+    }
+    if (effectiveAllocations.length === 0 || !routeNetwork) return null
+    const focusedSegments = routeNetwork.segments.filter((s) => activeDataScope.activeSegIds.has(s.id))
+    const osmCount = focusedSegments.filter((s) => s.geometryKind === 'osm_verified').length
+    const waterwaySegments = focusedSegments.filter((s) => s.segmentKind === 'barge_waterway')
+    const referenceCount = waterwaySegments.filter((s) => resolveWaterwayDisplayPieces(s)).length
+    const missingCount = waterwaySegments.length - referenceCount
+    const schematicCount = focusedSegments.length - osmCount - waterwaySegments.length
+    const geometrySummary = [
+      `${focusedSegments.length} chặng`,
+      osmCount > 0 ? `${osmCount} đường bộ OSM` : null,
+      referenceCount > 0 ? `${referenceCount} tham chiếu sông OSM` : null,
+      schematicCount > 0 ? `${schematicCount} minh họa` : null,
+      missingCount > 0 ? `${missingCount} thiếu hình học` : null,
+    ].filter(Boolean).join(' · ')
+    const legRow = {
+      label: 'Chặng',
+      value: geometrySummary,
+    }
+    if (effectiveAllocations.length > 1) {
+      return {
+        isSegment: false,
+        category: null,
+        dashed: false,
+        badge: 'Nhiều lô đang chọn',
+        title: `${effectiveAllocations.length} lô hàng`,
+        rows: [legRow],
+      }
+    }
+    const one = effectiveAllocations[0]
+    const isBarge = one.mode === 'barge'
+    const tripCode = one.bargeTripSummary?.code ?? one.bargeTripId
+    const rows = [
+      { label: 'Container', value: formatAllocationVehicleContainers(one) },
+      { label: 'TEU', value: `${one.teuTotal ?? '—'} TEU` },
+      legRow,
+    ]
+    if (one.originNode && one.destinationNode) {
+      rows.unshift({ label: 'Hành trình', value: `${one.originNode.code} → ${one.destinationNode.code}` })
+    }
+    return {
+      isSegment: false,
+      category: (isBarge ? 'barge' : 'road_direct') as RouteCategory,
+      dashed: false,
+      badge: isBarge ? `Kết hợp sà lan${tripCode ? ` · Chuyến ${tripCode}` : ''}` : 'Xe tải trực tiếp',
+      title: `Lô ${one.shipmentReferenceCode ?? one.shipmentId}`,
+      rows,
+    }
+  }, [
+    activeDataScope.activeSegIds,
+    effectiveAllocations,
+    isBaseMapOnly,
+    isCatalog,
+    routeNetwork,
+    selectedSegmentId,
+  ])
+
   /** Renders raised circular pins, role badges, and anti-overlap Vietnamese labels. */
   const syncNodeIcons = useCallback(
     (map: L.Map) => {
@@ -734,32 +732,45 @@ export default function CorridorLeafletMap({
           const marker = nodeMarkersRef.current.get(node.code)?.marker
           if (marker) marker.setOpacity(0)
         }
+        for (const label of mapTextLabelsRef.current) label.marker.setOpacity(0)
         return
       }
 
+      // Label priority: selected point, then the corridor's primary gates, then the
+      // points of the focused journey, then berths, then KCN origins.
       const orderedNodes = [...mapModel.nodes].sort((a, b) => {
         const score = (n: F6MapNode): number => {
           if (selectedNodeCode === n.code) return 0
-          if (activeDataScope.activeNodeCodes.has(n.code)) return 1
-          if (n.role === 'icd_gate' || n.role === 'port_gate') return 2
-          if (n.role === 'kcn' && n.linkedShipmentIds.length > 0) return 3
-          if (n.role === 'icd_berth' || n.role === 'port_berth') return 4
+          const isActive = activeDataScope.activeNodeCodes.has(n.code)
+          const isGate = n.role === 'icd_gate' || n.role === 'port_gate'
+          if (isGate && (isActive || !activeDataScope.isScopedSelection)) return 1
+          if (isActive) return 2
+          if (n.role === 'icd_berth' || n.role === 'port_berth') return 3
+          if (n.role === 'kcn' && n.linkedShipmentIds.length > 0) return 4
           return 5
         }
         return score(a) - score(b)
       })
 
       const placedBoxes: Array<{ cx: number; cy: number; halfW: number; halfH: number }> = []
+      const stageSize = map.getSize()
+      // A label is placed only where its whole box stays inside the map, never cut by the edge.
+      const fitsInStage = (cx: number, cy: number, halfW: number, halfH: number): boolean => {
+        const c = map.layerPointToContainerPoint(L.point(cx, cy))
+        return c.x - halfW >= 2 && c.x + halfW <= stageSize.x - 2 && c.y - halfH >= 2 && c.y + halfH <= stageSize.y - 2
+      }
 
       const labelCenterForDir = (
         pt: L.Point,
         dir: LabelDir,
         halfW: number,
       ): { x: number; y: number } => {
-        if (dir === 'right') return { x: pt.x + halfW + 16, y: pt.y }
-        if (dir === 'left') return { x: pt.x - (halfW + 16), y: pt.y }
-        if (dir === 'top') return { x: pt.x, y: pt.y - 25 }
-        return { x: pt.x, y: pt.y + 25 }
+        // Matches the CSS: side labels start 8 px from the point centre, top and
+        // bottom labels sit about 18 px above or below it.
+        if (dir === 'right') return { x: pt.x + halfW + 8, y: pt.y }
+        if (dir === 'left') return { x: pt.x - (halfW + 8), y: pt.y }
+        if (dir === 'top') return { x: pt.x, y: pt.y - 18 }
+        return { x: pt.x, y: pt.y + 18 }
       }
 
       const overlapsPlaced = (cx: number, cy: number, halfW: number, halfH: number): boolean =>
@@ -781,7 +792,7 @@ export default function CorridorLeafletMap({
 
         const labelText = formatVietnameseMapLabel(node, zoom)
         const estHalfW = Math.min(115, Math.max(48, labelText.length * 3.5 + 18))
-        const estHalfH = 14
+        const estHalfH = 12
 
         const pt = map.latLngToLayerPoint(marker.getLatLng())
         const defaultPos = LIGHT_NODE_STYLE[node.role].labelPos
@@ -792,26 +803,28 @@ export default function CorridorLeafletMap({
         let chosenDir: LabelDir = defaultPos
         let chosenCenter = labelCenterForDir(pt, defaultPos, estHalfW)
 
+        // Overview at corridor zoom names only the gates and berths; the many KCN
+        // origins stay compact dots whose names appear on hover, focus or selection.
         let showLabel = true
         if (isDimmed) {
           showLabel = false
         } else if (isFarZoom && !isNodeActive && !isSelected) {
-          if (node.role === 'icd_berth' || node.role === 'port_berth') {
-            showLabel = false
-          } else if (node.role === 'kcn' && node.linkedShipmentIds.length === 0 && !isCatalog) {
-            showLabel = false
-          }
+          const isBerth = node.role === 'icd_berth' || node.role === 'port_berth'
+          // The F1 catalog keeps its earlier rule: every KCN named, berths hidden when far.
+          if (node.role === 'kcn') showLabel = isCatalog
+          else if (isBerth && isCatalog) showLabel = false
         }
 
         if (showLabel) {
           const freeDir = altCandidates.find((dir) => {
             const c = labelCenterForDir(pt, dir, estHalfW)
-            return !overlapsPlaced(c.x, c.y, estHalfW, estHalfH)
+            return !overlapsPlaced(c.x, c.y, estHalfW, estHalfH) && fitsInStage(c.x, c.y, estHalfW, estHalfH)
           })
           if (freeDir) {
             chosenDir = freeDir
             chosenCenter = labelCenterForDir(pt, freeDir, estHalfW)
-          } else if (!isSelected && !isNodeActive) {
+          } else if (!isSelected) {
+            // Never stack full labels: a crowded point keeps its dot and its hover name.
             showLabel = false
           }
         }
@@ -840,6 +853,22 @@ export default function CorridorLeafletMap({
         marker.setZIndexOffset(
           isSelected ? 780 : isNodeActive ? 710 : isDimmed ? 80 : showLabel ? 320 : 140,
         )
+        marker
+          .getElement()
+          ?.setAttribute('aria-label', `${MAP_NODE_ROLE_META[node.role].label}: ${node.name} (${node.code})`)
+      }
+
+      // River names come after every point label and give way
+      // to them: a name that would touch a point label, another name or the map edge is hidden.
+      for (const label of mapTextLabelsRef.current) {
+        const { halfW, halfH } = estimateTextLabelHalfSize(label.kind, label.text)
+        const pt = map.latLngToLayerPoint(label.marker.getLatLng())
+        if (label.kind === 'gap') pt.y -= 14
+        const minZoom = label.kind === 'river' ? RIVER_LABEL_MIN_ZOOM : 0
+        const visible =
+          zoom >= minZoom && fitsInStage(pt.x, pt.y, halfW, halfH) && !overlapsPlaced(pt.x, pt.y, halfW, halfH)
+        if (visible) placedBoxes.push({ cx: pt.x, cy: pt.y, halfW, halfH })
+        label.marker.setOpacity(visible ? 1 : 0)
       }
     },
     [
@@ -852,82 +881,22 @@ export default function CorridorLeafletMap({
     ],
   )
 
-  const renderVehiclesAndArrows = useCallback(
-    (map: L.Map, tracks: VehicleTrackSpec[], usePausedOrElapsed: boolean) => {
-      const vehiclesLayer = vehiclesLayerRef.current
-      const arrowsLayer = arrowsLayerRef.current
-      if (!vehiclesLayer || !arrowsLayer) return
-      vehiclesLayer.clearLayers()
-      arrowsLayer.clearLayers()
-      activeVehicleBindingsRef.current = []
-
-      for (const track of tracks) {
-        const { widthPx, pixelLength } = computeVehicleWidthPx(
-          map,
-          track.points,
-          track.mode,
-        )
-        const progress = usePausedOrElapsed ? vehicleProgress(track, animationElapsedSecRef.current) : 0.48
-        const sample = sampleMapTrack(map, track.points, progress)
-        if (!sample) continue
-
-        const vehicleMarker = L.marker(sample.latLng, {
-          pane: VEHICLES_PANE,
-          icon: createVehicleDivIcon(
-            track.mode,
-            widthPx,
-            sample.isWestbound,
-            sample.headingDeg,
-          ),
-          zIndexOffset: 640,
-        })
-
-        const tipPayload: FloatingTooltipState = {
-          id: `vehicle:${track.id}`,
-          badge: track.mode === 'barge' ? 'Sà lan chở container' : 'Xe đầu kéo container',
-          title: track.shipmentInfo,
-          metaLines: [
-            { label: 'Số container', value: track.containerInfo },
-            { label: 'Khối lượng TEU', value: track.teuInfo },
-            { label: 'Phương thức', value: track.transportModeInfo },
-          ],
-          note: 'Mô phỏng luồng tuyến · không phải GPS trực tiếp',
-          accent: track.mode === 'barge' ? BARGE_COLOR : ROAD_COLOR,
-        }
-        // Hover ONLY manages tooltip display, never changes route/node focus state
-        vehicleMarker.on('mouseover', (e) => {
-          const ev = e.originalEvent as MouseEvent | undefined
-          if (ev) showFloatingTip(tipPayload, ev.clientX, ev.clientY)
-        })
-        vehicleMarker.on('mousemove', (e) => {
-          const ev = e.originalEvent as MouseEvent | undefined
-          if (ev) moveFloatingTip(ev.clientX, ev.clientY)
-        })
-        vehicleMarker.on('mouseout', hideFloatingTip)
-        vehicleMarker.addTo(vehiclesLayer)
-
-        activeVehicleBindingsRef.current.push({ track, marker: vehicleMarker })
-
-        if (pixelLength >= 58) {
-          const arrowSample = sampleMapTrack(map, track.points, 0.8)
-          if (arrowSample) {
-            const angle = angleFromTrackAtT(track.points, 0.8)
-            L.marker(arrowSample.latLng, {
-              pane: ARROWS_PANE,
-              icon: createSlimChevronDivIcon(
-                track.mode === 'barge' ? BARGE_COLOR : ROAD_COLOR,
-                angle,
-              ),
-              interactive: false,
-              keyboard: false,
-              zIndexOffset: 480,
-            }).addTo(arrowsLayer)
-          }
-        }
+  /** Re-places the direction chevrons of the drawn routes for the current zoom. */
+  const renderArrows = useCallback((map: L.Map, tracks: ArrowTrack[]) => {
+    const arrowsLayer = arrowsLayerRef.current
+    if (!arrowsLayer) return
+    arrowsLayer.clearLayers()
+    for (const track of tracks) {
+      for (const placement of computeArrowPlacements(map, track.points, track.offsetPx)) {
+        L.marker(placement.latLng, {
+          pane: ARROWS_PANE,
+          icon: createSlimChevronDivIcon(track.color, placement.angleDeg, track.animate),
+          interactive: false,
+          keyboard: false,
+        }).addTo(arrowsLayer)
       }
-    },
-    [hideFloatingTip, moveFloatingTip, showFloatingTip],
-  )
+    }
+  }, [])
 
   useEffect(() => {
     const el = containerRef.current
@@ -955,28 +924,21 @@ export default function CorridorLeafletMap({
     const routeBodyPane = map.createPane(ROUTE_BODY_PANE)
     routeBodyPane.style.zIndex = '430'
 
-    const routeHighlightPane = map.createPane(ROUTE_HIGHLIGHT_PANE)
-    routeHighlightPane.style.zIndex = '450'
-    routeHighlightPane.style.pointerEvents = 'none'
-
     const arrowsPane = map.createPane(ARROWS_PANE)
     arrowsPane.style.zIndex = '470'
     arrowsPane.style.pointerEvents = 'none'
 
-    const vehiclesPane = map.createPane(VEHICLES_PANE)
-    vehiclesPane.style.zIndex = '560'
+    const mapLabelsPane = map.createPane(MAP_LABELS_PANE)
+    mapLabelsPane.style.zIndex = '480'
+    mapLabelsPane.style.pointerEvents = 'none'
 
     const markersPane = map.createPane(MARKERS_PANE)
     markersPane.style.zIndex = '650'
 
-    const tileLayer = L.tileLayer(
-      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 18,
-      },
-    )
+    const tileLayer = L.tileLayer(OSM_BASEMAP.url, {
+      attribution: OSM_BASEMAP.attribution,
+      maxZoom: 18,
+    })
 
     tileLayer.on('tileload', () => {
       hasTileLoadedRef.current = true
@@ -995,23 +957,20 @@ export default function CorridorLeafletMap({
 
     const routeShadowLayer = L.layerGroup().addTo(map)
     const routeBodyLayer = L.layerGroup().addTo(map)
-    const routeHighlightLayer = L.layerGroup().addTo(map)
-    const vehiclesLayer = L.layerGroup().addTo(map)
     const arrowsLayer = L.layerGroup().addTo(map)
+    const mapLabelsLayer = L.layerGroup().addTo(map)
     const markersLayer = L.layerGroup().addTo(map)
 
     mapRef.current = map
     routeShadowLayerRef.current = routeShadowLayer
     routeBodyLayerRef.current = routeBodyLayer
-    routeHighlightLayerRef.current = routeHighlightLayer
     // Keep off-screen segments available as zooming out or dragging reveals them.
     routeRenderersRef.current = {
       shadow: L.svg({ pane: ROUTE_SHADOW_PANE, padding: 1 }),
       body: L.svg({ pane: ROUTE_BODY_PANE, padding: 1 }),
-      highlight: L.svg({ pane: ROUTE_HIGHLIGHT_PANE, padding: 1 }),
     }
-    vehiclesLayerRef.current = vehiclesLayer
     arrowsLayerRef.current = arrowsLayer
+    mapLabelsLayerRef.current = mapLabelsLayer
     markersLayerRef.current = markersLayer
 
     // Leaflet projects the layers on zoom and pans them together on move. Observe
@@ -1041,14 +1000,13 @@ export default function CorridorLeafletMap({
       mapRef.current = null
       routeShadowLayerRef.current = null
       routeBodyLayerRef.current = null
-      routeHighlightLayerRef.current = null
       routeRenderersRef.current = null
-      vehiclesLayerRef.current = null
       arrowsLayerRef.current = null
+      mapLabelsLayerRef.current = null
       markersLayerRef.current = null
       nodeMarkers.clear()
-      activeTracksRef.current = []
-      activeVehicleBindingsRef.current = []
+      arrowTracksRef.current = []
+      mapTextLabelsRef.current = []
       isMapZoomingRef.current = false
       pendingOverlayRefreshRef.current = false
       viewportRef.current = EMPTY_VIEWPORT
@@ -1069,28 +1027,34 @@ export default function CorridorLeafletMap({
         setOverlayRevision((revision) => revision + 1)
         return
       }
-      renderVehiclesAndArrows(map, activeTracksRef.current, isAnimationEnabled)
+      renderArrows(map, arrowTracksRef.current)
       syncNodeIcons(map)
     }
     const handleResize = () => syncNodeIcons(map)
+    // Panning can push a river name against the map edge, so labels are re-checked after a move.
+    const handleMoveEnd = () => {
+      if (!isMapZoomingRef.current) syncNodeIcons(map)
+    }
     map.on('zoomstart', handleZoomStart)
     map.on('zoomend', handleZoomEnd)
     map.on('resize', handleResize)
+    map.on('moveend', handleMoveEnd)
     return () => {
       map.off('zoomstart', handleZoomStart)
       map.off('zoomend', handleZoomEnd)
       map.off('resize', handleResize)
+      map.off('moveend', handleMoveEnd)
     }
-  }, [isAnimationEnabled, renderVehiclesAndArrows, syncNodeIcons])
+  }, [renderArrows, syncNodeIcons])
 
-  // Data-driven layered rendering: Route shadow -> Route body (3D ribbon) -> Route highlight -> Vehicles -> Markers
+  // Layered rendering: white casing -> route line -> chevrons -> labels -> markers.
   useEffect(() => {
     const map = mapRef.current
     const routeShadowLayer = routeShadowLayerRef.current
     const routeBodyLayer = routeBodyLayerRef.current
-    const routeHighlightLayer = routeHighlightLayerRef.current
+    const mapLabelsLayer = mapLabelsLayerRef.current
     const renderers = routeRenderersRef.current
-    if (!map || !routeShadowLayer || !routeBodyLayer || !routeHighlightLayer || !renderers) return
+    if (!map || !routeShadowLayer || !routeBodyLayer || !mapLabelsLayer || !renderers) return
 
     if (isMapZoomingRef.current) {
       pendingOverlayRefreshRef.current = true
@@ -1099,315 +1063,252 @@ export default function CorridorLeafletMap({
 
     routeShadowLayer.clearLayers()
     routeBodyLayer.clearLayers()
-    routeHighlightLayer.clearLayers()
+    mapLabelsLayer.clearLayers()
+    mapTextLabelsRef.current = []
 
-    type RenderedSegment = { seg: F6AggregatedRouteSegment; points: LatLngTuple[] }
-    const activeRoadSegments: RenderedSegment[] = []
-    const activeBargeSegments: RenderedSegment[] = []
+    const arrowTracks: ArrowTrack[] = []
     const visiblePts: LatLngTuple[] = []
 
+    const addMapLabel = (kind: MapTextLabel['kind'], text: string, position: LatLngTuple) => {
+      const marker = L.marker(position, {
+        pane: MAP_LABELS_PANE,
+        icon: createMapTextLabelIcon(kind, text),
+        interactive: false,
+        keyboard: false,
+        opacity: 0,
+      }).addTo(mapLabelsLayer)
+      mapTextLabelsRef.current.push({ key: `${kind}:${text}`, kind, text, marker })
+    }
+
     if (isBaseMapOnly) {
+      if (!isCatalog) {
+        for (const { name, position } of CORRIDOR_CITY_LABELS) addMapLabel('city', name, position)
+      }
       visibleRoutePointsRef.current = []
-      activeTracksRef.current = []
-      renderVehiclesAndArrows(map, [], isAnimationEnabled)
+      arrowTracksRef.current = []
+      renderArrows(map, [])
       syncNodeIcons(map)
       return
     }
 
+    let hasActiveNetworkSegment = false
+    let visibleGisEndpoint: LatLngTuple | undefined
+
     if (!isCatalog && routeNetwork && routeNetwork.segments.length > 0) {
-      let bargeCurveIdx = 0
-      const renderedSegments = routeNetwork.segments.map((seg): RenderedSegment => {
-        const points = seg.geometryKind === 'schematic' && seg.segmentKind === 'barge_waterway'
-          ? buildOffsetCurve(seg.positions[0], seg.positions[1], bargeCurveIdx++)
-          : seg.positions
-        return { seg, points }
-      })
-      renderedSegments.sort((a, b) =>
-        Number(activeDataScope.activeSegIds.has(a.seg.id)) - Number(activeDataScope.activeSegIds.has(b.seg.id)),
-      )
+      type RenderedSegment = {
+        seg: F6AggregatedRouteSegment
+        points: LatLngTuple[]
+        sharedKey: string | null
+      }
+      const sharedGroups = new Map<string, RenderedSegment[]>()
+      const drawnRoutes: RenderedSegment[][] = []
+      for (const seg of routeNetwork.segments) {
+        if (seg.segmentKind !== 'barge_waterway') {
+          drawnRoutes.push([{ seg, points: seg.positions, sharedKey: null }])
+          continue
+        }
+        const reference = resolveWaterwayDisplayPieces(seg)
+        if (!reference) continue
+        const sharedKey = `waterway:${seg.fromCode}:${seg.toCode}`
+        const route = { seg, points: reference.flatMap((piece) => piece.coordinates), sharedKey }
+        const group = sharedGroups.get(sharedKey)
+        if (group) {
+          group.push(route)
+        } else {
+          const newGroup = [route]
+          sharedGroups.set(sharedKey, newGroup)
+          drawnRoutes.push(newGroup)
+        }
+      }
 
-      for (const { seg, points } of renderedSegments) {
-        const color = getSegmentColor(seg)
-        const bevelColor = getSegmentBevelColor(seg)
-        const pulseColor = getSegmentPulseColor(seg)
-        const isActive = activeDataScope.activeSegIds.has(seg.id)
-        const isScoped = activeDataScope.isScopedSelection
+      const isActiveSegment = ({ seg }: RenderedSegment) => activeDataScope.activeSegIds.has(seg.id)
+      drawnRoutes.sort((a, b) => Number(a.some(isActiveSegment)) - Number(b.some(isActiveSegment)))
 
-        const isDashed = seg.geometryKind === 'schematic'
-        const dashArray = !isDashed
-          ? undefined
-          : seg.segmentKind === 'barge_waterway'
-            ? '11 7'
-            : '5 5'
+      for (const group of drawnRoutes) {
+        // The shared river is drawn once, including when a single linked trip is in focus.
+        const { seg, points, sharedKey } = group[0]
+        const category = getSegmentCategory(seg)
+        const categoryStyle = ROUTE_CATEGORY_STYLE[category]
+        const color = categoryStyle.color
+        const isActive = group.some(isActiveSegment)
+        const isFocused = isActive && activeDataScope.isScopedSelection
+        const dashArray = getSegmentDashArray(seg)
+        const lineWeight = isActive
+          ? Math.min(5, categoryStyle.baseWeight + ROUTE_WEIGHT_BOOST + (isFocused ? FOCUS_WEIGHT_BOOST : 0))
+          : 2
+        if (sharedKey) visibleGisEndpoint = points.at(-1)
+
+        // The white casing and coloured stroke start at the same vertex and use the same dash.
         const pathOptions: L.PolylineOptions = {
-          dashArray,
           lineCap: 'round',
           lineJoin: 'round',
           smoothFactor: 0,
           noClip: true,
+          dashArray,
+          interactive: false,
         }
 
         if (isActive) {
+          hasActiveNetworkSegment = true
           visiblePts.push(...points)
-
-          // 1) Route Shadow Layer (multi-pass soft drop shadow creating 3D elevation off basemap)
+          if (sharedKey) {
+            for (const active of group.filter(isActiveSegment)) visiblePts.push(...active.seg.positions)
+          }
           L.polyline(points, {
+            ...pathOptions,
             pane: ROUTE_SHADOW_PANE,
             renderer: renderers.shadow,
-            color: '#0f172a',
-            weight: isScoped ? 14 : 10,
-            opacity: isScoped ? 0.1 : 0.06,
-            ...pathOptions,
-            interactive: false,
-            className: 'f6-ribbon-shadow-outer',
-          }).addTo(routeShadowLayer)
-
-          L.polyline(points, {
-            pane: ROUTE_SHADOW_PANE,
-            renderer: renderers.shadow,
-            color: '#0f2033',
-            weight: isScoped ? 9 : 6.5,
-            opacity: isScoped ? 0.22 : 0.13,
-            ...pathOptions,
-            interactive: false,
-            className: 'f6-ribbon-shadow-inner',
-          }).addTo(routeShadowLayer)
-
-          // 2) Route body: a light rim and a darker bevel around the same centerline
-          L.polyline(points, {
-            pane: ROUTE_BODY_PANE,
-            renderer: renderers.body,
             color: '#ffffff',
-            weight: isScoped ? 8.2 : 6.0,
+            weight: lineWeight + ROUTE_CASING_WIDTH,
             opacity: 0.94,
-            ...pathOptions,
-            interactive: false,
-          }).addTo(routeBodyLayer)
+            className: 'f6-route-casing',
+          }).addTo(routeShadowLayer)
 
-          L.polyline(points, {
-            pane: ROUTE_BODY_PANE,
-            renderer: renderers.body,
-            color: bevelColor,
-            weight: isScoped ? 5.6 : 3.8,
-            opacity: 0.96,
-            ...pathOptions,
-            interactive: false,
-          }).addTo(routeBodyLayer)
+          // Animate the direction markers instead of laying another stroke over the route.
+          arrowTracks.push({
+            color,
+            points,
+            animate: isFocused && isAnimationEnabled && !isAnimationPaused,
+            offsetPx: category === 'barge' ? 10 : 0,
+          })
         }
 
-        // Main interactive top face of the 3D ribbon (or subtle dimmed context line)
-        const line = L.polyline(points, {
+        L.polyline(points, {
+          ...pathOptions,
           pane: ROUTE_BODY_PANE,
           renderer: renderers.body,
           color,
-          weight: isActive ? (isScoped ? 4.4 : 2.9) : 1.4,
-          opacity: isActive ? (isScoped ? 0.98 : 0.88) : 0.12,
-          ...pathOptions,
-          className: isActive ? undefined : 'f6-route--dimmed',
-        })
+          weight: lineWeight,
+          opacity: isActive ? 1 : 0.27,
+          className: [
+            'f6-route',
+            `f6-route--${category}`,
+            dashArray ? 'f6-route--schematic' : 'f6-route--osm',
+            isActive ? '' : 'f6-route--dimmed',
+          ].filter(Boolean).join(' '),
+        }).addTo(routeBodyLayer)
 
-        const segmentLabel =
-          seg.segmentKind === 'icd_transfer' || seg.segmentKind === 'port_transfer'
-            ? 'Trung chuyển cổng – bến'
-            : seg.mode === 'barge'
-              ? `Đường thủy sà lan${seg.tripLabel ? ` · Chuyến ${seg.tripLabel}` : ''}`
-              : 'Đường bộ xe tải'
-        const geomTag =
-          seg.geometryKind === 'osm_verified'
-            ? `OSM thực tế${seg.distanceKm ? ` · ${seg.distanceKm} km` : ''}`
-            : 'Minh họa nét đứt (chưa có geometry thực tế)'
+        if (sharedKey) continue
         const tipPayload: FloatingTooltipState = {
           id: `seg:${seg.id}`,
-          badge: segmentLabel,
+          badge: describeSegmentMode(seg),
           title: `${seg.fromName} → ${seg.toName}`,
           metaLines: [
             { label: 'Sản lượng', value: `${seg.lotCount} lô · ${seg.containerCount ?? '—'} cont · ${seg.teuTotal ?? '—'} TEU` },
-            { label: 'Hình học', value: geomTag },
+            { label: 'Hình học', value: describeSegmentGeometry(seg) },
           ],
           note: 'Bấm vào tuyến để xem thông số chi tiết',
           accent: color,
         }
+        addRouteHitTarget(points, color, tipPayload, () => onSelectSegmentRef.current?.(seg.id))
+      }
 
-        // Hover ONLY displays tooltip; click selects segment
-        line.on('mouseover', (e) => {
-          const ev = e.originalEvent as MouseEvent | undefined
-          if (ev) showFloatingTip(tipPayload, ev.clientX, ev.clientY)
-        })
-        line.on('mousemove', (e) => {
-          const ev = e.originalEvent as MouseEvent | undefined
-          if (ev) moveFloatingTip(ev.clientX, ev.clientY)
-        })
-        line.on('mouseout', hideFloatingTip)
-        line.on('click', () => {
-          onSelectSegmentRef.current?.(seg.id)
-        })
-        line.addTo(routeBodyLayer)
-
-        if (isActive) {
-          // 3) Route Highlight Layer (specular top rim + gentle flowing light dash)
-          L.polyline(points, {
-            pane: ROUTE_HIGHLIGHT_PANE,
-            renderer: renderers.highlight,
-            color: pulseColor,
-            weight: isScoped ? 1.5 : 1.1,
-            opacity: isScoped ? 0.78 : 0.56,
-            ...pathOptions,
-            interactive: false,
-          }).addTo(routeHighlightLayer)
-
-          if (isAnimationEnabled && !isAnimationPaused) {
-            L.polyline(points, {
-              pane: ROUTE_HIGHLIGHT_PANE,
-              renderer: renderers.highlight,
-              color: '#ffffff',
-              weight: isScoped ? 2.0 : 1.6,
-              opacity: 0.72,
-              ...pathOptions,
-              dashArray: isDashed ? '8 24' : '12 28',
-              interactive: false,
-              className: 'f6-route-light-flow',
-            }).addTo(routeHighlightLayer)
-          }
+      // Trips drawn on the same waterway reference overlap exactly, so they share one
+      // hit target that names every trip and selects them in turn.
+      for (const [key, group] of sharedGroups) {
+        const first = group[0]
+        const ids = group.map((r) => r.seg.id)
+        const tipPayload: FloatingTooltipState = {
+          id: `shared:${key}:${ids.join(',')}`,
+          badge: group.length > 1 ? `Sà lan · ${group.length} chuyến chung tuyến` : describeSegmentMode(first.seg),
+          title: `${first.seg.fromName} → ${first.seg.toName}`,
+          metaLines: [
+            ...group.map((r) => ({
+              label: r.seg.tripLabel ? `Chuyến ${r.seg.tripLabel}` : 'Sản lượng',
+              value: `${r.seg.lotCount} lô · ${r.seg.containerCount ?? '—'} cont · ${r.seg.teuTotal ?? '—'} TEU`,
+            })),
+            { label: 'Hình học', value: describeSegmentGeometry(first.seg) },
+          ],
+          note: group.length > 1 ? 'Bấm để chọn lần lượt từng chuyến' : 'Bấm vào tuyến để xem thông số chi tiết',
+          accent: ROUTE_CATEGORY_STYLE.barge.color,
         }
-
-        if (isActive) {
-          if (seg.segmentKind === 'road_direct' || seg.segmentKind === 'road_feeder') {
-            activeRoadSegments.push({ seg, points })
-          } else if (seg.segmentKind === 'barge_waterway') {
-            activeBargeSegments.push({ seg, points })
-          }
-        }
+        addRouteHitTarget(first.points, ROUTE_CATEGORY_STYLE.barge.color, tipPayload, () => {
+          const current = selectedSegmentId ? ids.indexOf(selectedSegmentId) : -1
+          onSelectSegmentRef.current?.(ids[(current + 1) % ids.length])
+        })
       }
     }
 
-    // Build moving 3D vehicle tracks purely from selected/filtered data
-    const tracks: VehicleTrackSpec[] = []
-    if (selectedShipmentIds.length > 0) {
-      // Every selected segment spawns its 3D truck or barge; shared segments remain active while any selected lot uses them
-      activeBargeSegments.forEach(({ seg, points }, index) => {
-        if (points.length < 2) return
-        const info = summarizeSelectedSegmentShipments(seg, selectedShipmentIdSet)
-        tracks.push({
-          id: `sel:${seg.id}`,
-          segmentId: seg.id,
-          fromCode: seg.fromCode,
-          toCode: seg.toCode,
-          shipmentIds: seg.shipmentIds,
-          mode: 'barge',
-          points,
-          tripId: seg.tripId,
-          phaseOffset: (0.14 + index * 0.21) % 1,
-          shipmentInfo: info.shipmentInfo,
-          containerInfo: info.containerInfo,
-          teuInfo: info.teuInfo,
-          transportModeInfo: `Sà lan (Đa phương thức${seg.tripLabel ? ` · Chuyến ${seg.tripLabel}` : ''})`,
-        })
+    function addRouteHitTarget(
+      points: LatLngTuple[],
+      color: string,
+      tipPayload: FloatingTooltipState,
+      onClick: () => void,
+    ) {
+      if (!renderers || !routeBodyLayer) return
+      // A wide transparent stroke over the drawn points makes thin lines easy to hit.
+      const hitLine = L.polyline(points, {
+        pane: ROUTE_BODY_PANE,
+        renderer: renderers.body,
+        color,
+        weight: ROUTE_HIT_WEIGHT,
+        opacity: 0,
+        lineCap: 'round',
+        lineJoin: 'round',
+        smoothFactor: 0,
+        noClip: true,
+        className: 'f6-route-hit',
       })
-      activeRoadSegments.forEach(({ seg, points }, index) => {
-        if (points.length < 2) return
-        const info = summarizeSelectedSegmentShipments(seg, selectedShipmentIdSet)
-        tracks.push({
-          id: `sel:${seg.id}`,
-          segmentId: seg.id,
-          fromCode: seg.fromCode,
-          toCode: seg.toCode,
-          shipmentIds: seg.shipmentIds,
-          mode: 'road',
-          points,
-          tripId: null,
-          phaseOffset: (0.08 + index * 0.19) % 1,
-          shipmentInfo: info.shipmentInfo,
-          containerInfo: info.containerInfo,
-          teuInfo: info.teuInfo,
-          transportModeInfo:
-            seg.segmentKind === 'road_direct'
-              ? 'Xe đầu kéo (Đường bộ trực tiếp · OSM)'
-              : 'Xe đầu kéo (Chặng gom ra ICD · OSM)',
-        })
+      // Hover only shows the tooltip; a click selects the segment.
+      hitLine.on('mouseover', (e) => {
+        const ev = e.originalEvent as MouseEvent | undefined
+        if (ev) showFloatingTip(tipPayload, ev.clientX, ev.clientY)
       })
+      hitLine.on('mousemove', (e) => {
+        const ev = e.originalEvent as MouseEvent | undefined
+        if (ev) moveFloatingTip(ev.clientX, ev.clientY)
+      })
+      hitLine.on('mouseout', hideFloatingTip)
+      hitLine.on('click', onClick)
+      hitLine.addTo(routeBodyLayer)
+    }
 
-      // Fallback if selected allocations lack matched segments in routeNetwork (e.g. missing intermediate nodes)
-      if (tracks.length === 0) {
-        selectionFocusSummary.allVisibleLegs.forEach(({ allocation, leg }, index) => {
-          const points = buildGentleSchematicCurve(leg.positions[0], leg.positions[1], leg.mode).points
-          L.polyline(points, {
-            pane: ROUTE_BODY_PANE,
-            renderer: renderers.body,
-            color: leg.mode === 'barge' ? BARGE_COLOR : ROAD_COLOR,
-            weight: 3,
-            dashArray: '7 6',
-            interactive: false,
-            smoothFactor: 0,
-            noClip: true,
-          }).addTo(routeBodyLayer)
-          visiblePts.push(...points)
-          tracks.push({
-            id: `fallback:${allocation.allocationId}:${index}`,
-            segmentId: null,
-            fromCode: leg.fromCode,
-            toCode: leg.toCode,
-            shipmentIds: [allocation.shipmentId],
-            mode: leg.mode,
-            points,
-            tripId: leg.tripId,
-            phaseOffset: (index * 0.25) % 1,
-            shipmentInfo: `Lô ${allocation.shipmentReferenceCode ?? allocation.shipmentId}`,
-            containerInfo: formatAllocationVehicleContainers(allocation),
-            teuInfo: `${allocation.teuTotal ?? '—'} TEU`,
-            transportModeInfo:
-              leg.mode === 'barge'
-                ? `Sà lan (${allocation.bargeTripSummary?.code ?? leg.tripId ?? '—'})`
-                : 'Xe đầu kéo container',
-          })
-        })
-      }
-    } else if (!isCatalog && routeNetwork) {
-      activeBargeSegments.slice(0, 4).forEach(({ seg, points }, index) => {
-        if (points.length < 2) return
-        const info = summarizeSelectedSegmentShipments(seg, selectedShipmentIdSet)
-        tracks.push({
-          id: `overview:${seg.id}`,
-          segmentId: seg.id,
-          fromCode: seg.fromCode,
-          toCode: seg.toCode,
-          shipmentIds: seg.shipmentIds,
-          mode: 'barge',
-          points,
-          tripId: seg.tripId,
-          phaseOffset: (0.15 + index * 0.23) % 1,
-          shipmentInfo: info.shipmentInfo,
-          containerInfo: info.containerInfo,
-          teuInfo: info.teuInfo,
-          transportModeInfo: `Sà lan đường thủy${seg.tripLabel ? ` · Chuyến ${seg.tripLabel}` : ''}`,
-        })
+    // Fallback when selected lots have no matching network segment (e.g. a missing node).
+    if (selectedShipmentIds.length > 0 && !hasActiveNetworkSegment) {
+      selectionFocusSummary.allVisibleLegs.forEach(({ leg }) => {
+        if (leg.mode === 'barge') return
+        const points = buildGentleSchematicCurve(leg.positions[0], leg.positions[1], leg.mode).points
+        const color = ROAD_COLOR
+        L.polyline(points, {
+          pane: ROUTE_BODY_PANE,
+          renderer: renderers.body,
+          color,
+          weight: 3,
+          dashArray: '7 6',
+          interactive: false,
+          smoothFactor: 0,
+          noClip: true,
+        }).addTo(routeBodyLayer)
+        visiblePts.push(...points)
+        arrowTracks.push({ color, points, animate: false, offsetPx: 0 })
       })
-      activeRoadSegments.slice(0, 4).forEach(({ seg, points }, index) => {
-        if (points.length < 2) return
-        const info = summarizeSelectedSegmentShipments(seg, selectedShipmentIdSet)
-        tracks.push({
-          id: `overview:${seg.id}`,
-          segmentId: seg.id,
-          fromCode: seg.fromCode,
-          toCode: seg.toCode,
-          shipmentIds: seg.shipmentIds,
-          mode: 'road',
-          points,
-          tripId: null,
-          phaseOffset: (0.1 + index * 0.24) % 1,
-          shipmentInfo: info.shipmentInfo,
-          containerInfo: info.containerInfo,
-          teuInfo: info.teuInfo,
-          transportModeInfo:
-            seg.segmentKind === 'road_direct'
-              ? 'Xe đầu kéo (Đường bộ trực tiếp · OSM)'
-              : 'Xe đầu kéo (Chặng gom ra ICD · OSM)',
-        })
-      })
+    }
+
+    if (visibleGisEndpoint) {
+      // The ring uses the last rendered OSM vertex. It adds no route geometry.
+      L.marker(visibleGisEndpoint, {
+        pane: MAP_LABELS_PANE,
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({
+          className: 'f6-gis-endpoint',
+          iconSize: [14, 14],
+          iconAnchor: [7, 7],
+          html: '<span aria-hidden="true"></span>',
+        }),
+      }).addTo(mapLabelsLayer)
+      addMapLabel('gap', WATERWAY_END_LABEL, visibleGisEndpoint)
+    }
+    if (!isCatalog) {
+      for (const { name, position } of CORRIDOR_CITY_LABELS) addMapLabel('city', name, position)
+    }
+    if (visibleGisEndpoint) {
+      for (const { name, position } of buildRiverLabelAnchors()) addMapLabel('river', name, position)
     }
 
     visibleRoutePointsRef.current = visiblePts
-    activeTracksRef.current = tracks
-    renderVehiclesAndArrows(map, tracks, isAnimationEnabled)
+    arrowTracksRef.current = arrowTracks
+    renderArrows(map, arrowTracks)
     syncNodeIcons(map)
   }, [
     activeDataScope.activeSegIds,
@@ -1420,59 +1321,13 @@ export default function CorridorLeafletMap({
     isCatalog,
     moveFloatingTip,
     overlayRevision,
-    renderVehiclesAndArrows,
+    renderArrows,
     routeNetwork,
     selectedSegmentId,
-    selectedShipmentIdSet,
     selectedShipmentIds.length,
     selectionFocusSummary.allVisibleLegs,
     showFloatingTip,
     syncNodeIcons,
-  ])
-
-  // Smooth imperative vehicle motion along active routes; never resets zoom
-  useEffect(() => {
-    const map = mapRef.current
-    if (!map || !isAnimationEnabled || isAnimationPaused) return
-    let rafId = 0
-    let lastTick = performance.now()
-
-    const tick = (now: number) => {
-      // Let Leaflet move marker anchors and route renderers together through the zoom.
-      // Calling setLatLng here would retarget the marker transform mid-transition.
-      if (isMapZoomingRef.current) {
-        lastTick = now
-      } else if (now - lastTick >= 40) {
-        const elapsed = animationElapsedSecRef.current + (now - lastTick) / 1000
-        lastTick = now
-        animationElapsedSecRef.current = elapsed
-
-        for (const binding of activeVehicleBindingsRef.current) {
-          const progress = vehicleProgress(binding.track, elapsed)
-          const sample = sampleMapTrack(map, binding.track.points, progress)
-          if (!sample) continue
-          binding.marker.setLatLng(sample.latLng)
-          const el = binding.marker.getElement()
-          const rotator = el?.querySelector('.f6-veh-rotator') as HTMLElement | null
-          if (rotator) {
-            rotator.style.transform = computeVehicleTransform(sample.headingDeg)
-          }
-        }
-      }
-      rafId = window.requestAnimationFrame(tick)
-    }
-
-    rafId = window.requestAnimationFrame(tick)
-    return () => {
-      window.cancelAnimationFrame(rafId)
-    }
-  }, [
-    isAnimationEnabled,
-    isAnimationPaused,
-    selectedShipmentIds,
-    selectedSegmentId,
-    filter,
-    routeNetwork,
   ])
 
   // Reuse each Leaflet marker when filtering changes the map model. Removing it
@@ -1589,6 +1444,10 @@ export default function CorridorLeafletMap({
   }
 
   const hasRoutes = Boolean(!isCatalog && routeNetwork && routeNetwork.segments.length > 0)
+  const hasWaterwayReference = useMemo(
+    () => Boolean(!isCatalog && routeNetwork?.segments.some((seg) => resolveWaterwayDisplayPieces(seg) !== null)),
+    [isCatalog, routeNetwork],
+  )
 
   // Fit bounds when data selection or filter scope changes (never resets during animation, hover, or entering base-map-only)
   useEffect(() => {
@@ -1645,12 +1504,13 @@ export default function CorridorLeafletMap({
       className={`f6-map-shell f6-map-shell--light-network${isFullscreen ? ' f6-map-shell--fullscreen' : ''}`}
     >
       <div className="f6-map-toolbar">
-        <div className="f6-map-toolbar__left">
+        <div className="f6-map-toolbar__group" role="group" aria-label="Khung nhìn bản đồ">
           <button
             type="button"
-            className="btn btn--secondary btn--sm"
+            className="btn btn--secondary btn--sm f6-map-tool"
             disabled={mapModel.nodes.length === 0}
             onClick={fitAllNodes}
+            title="Đưa toàn bộ tuyến hoặc điểm vào khung bản đồ"
           >
             <NavIcon pageId="results" size={14} />
             <span>Vừa khung ({mapModel.nodes.length} điểm)</span>
@@ -1658,95 +1518,85 @@ export default function CorridorLeafletMap({
           {!isCatalog && (
             <button
               type="button"
-              className="btn btn--secondary btn--sm"
+              className="btn btn--secondary btn--sm f6-map-tool"
               disabled={journeyNodes.length === 0 || isBaseMapOnly}
               onClick={fitSelectedJourney}
+              title="Phóng tới hành trình của lô hoặc tuyến đang chọn"
             >
+              <MapToolIcon kind="locate" />
               <span>Căn lô đang chọn</span>
             </button>
           )}
-          {!isCatalog && (
-            <>
-              <button
-                type="button"
-                className={`f6-schematic-toggle${isAnimationEnabled ? ' f6-schematic-toggle--active' : ''}`}
-                aria-pressed={isAnimationEnabled}
-                onClick={() => {
-                  setIsAnimationEnabled((prev) => {
-                    const next = !prev
-                    if (!next) {
-                      setIsAnimationPaused(false)
-                      animationElapsedSecRef.current = 0
-                    }
-                    return next
-                  })
-                }}
-              >
-                <span>{isAnimationEnabled ? 'Animation: Bật' : 'Animation: Tắt'}</span>
-              </button>
-              <button
-                type="button"
-                className="btn btn--secondary btn--sm"
-                disabled={!isAnimationEnabled}
-                aria-pressed={isAnimationPaused}
-                onClick={() => setIsAnimationPaused((prev) => !prev)}
-              >
-                <span>{isAnimationPaused ? 'Tiếp tục' : 'Tạm dừng'}</span>
-              </button>
-            </>
-          )}
-          {!isCatalog && routeNetwork && (
-            <>
-              <StatusBadge tone="info">
-                {routeNetwork.osmRouteCount} tuyến OSM
-              </StatusBadge>
-              {routeNetwork.schematicSegmentCount > 0 && (
-                <StatusBadge tone="neutral">
-                  {routeNetwork.schematicSegmentCount} chặng minh họa
-                </StatusBadge>
-              )}
-            </>
-          )}
         </div>
-
-        <div className="f6-map-toolbar__right">
-          {!isCatalog && onToggleExpand && !isFullscreen && (
+        {!isCatalog && (
+          <div className="f6-map-toolbar__group" role="group" aria-label="Hiệu ứng dòng chảy trên tuyến">
             <button
               type="button"
-              className="btn btn--secondary btn--sm"
-              onClick={onToggleExpand}
+              className={`btn btn--secondary btn--sm f6-map-tool f6-map-tool--toggle${isAnimationEnabled ? ' f6-map-tool--on' : ''}`}
+              aria-pressed={isAnimationEnabled}
+              title="Bật hoặc tắt hiệu ứng dòng chảy trên tuyến đang chọn (minh họa hướng đi, không phải GPS)"
+              onClick={() => {
+                setIsAnimationEnabled((prev) => {
+                  const next = !prev
+                  if (!next) setIsAnimationPaused(false)
+                  return next
+                })
+              }}
             >
-              {isExpanded ? 'Thu gọn bản đồ' : 'Mở rộng bản đồ'}
+              <span className="f6-map-tool__dot" aria-hidden="true" />
+              <span>{isAnimationEnabled ? 'Animation: Bật' : 'Animation: Tắt'}</span>
             </button>
-          )}
-          {!isCatalog && (
             <button
               type="button"
-              className="btn btn--secondary btn--sm"
+              className="btn btn--secondary btn--sm f6-map-tool"
+              disabled={!isAnimationEnabled}
+              aria-pressed={isAnimationPaused}
+              onClick={() => setIsAnimationPaused((prev) => !prev)}
+              title={isAnimationPaused ? 'Tiếp tục hiệu ứng dòng chảy' : 'Tạm dừng hiệu ứng dòng chảy'}
+            >
+              <MapToolIcon kind={isAnimationPaused ? 'play' : 'pause'} />
+              <span>{isAnimationPaused ? 'Tiếp tục' : 'Tạm dừng'}</span>
+            </button>
+          </div>
+        )}
+        {!isCatalog && (
+          <div className="f6-map-toolbar__group f6-map-toolbar__group--end" role="group" aria-label="Kích thước bản đồ">
+            {onToggleExpand && !isFullscreen && (
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm f6-map-tool f6-map-tool--icon"
+                onClick={onToggleExpand}
+                aria-pressed={isExpanded}
+                aria-label={isExpanded ? 'Thu gọn bản đồ' : 'Mở rộng bản đồ'}
+                title={isExpanded ? 'Thu gọn bản đồ, hiện lại danh sách tuyến' : 'Mở rộng bản đồ ra toàn bộ chiều ngang'}
+              >
+                <MapToolIcon kind="expand" />
+                <span className="f6-map-tool__compact-text" aria-hidden="true">
+                  {isExpanded ? 'Thu gọn' : 'Mở rộng'}
+                </span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm f6-map-tool f6-map-tool--icon"
               onClick={toggleFullscreen}
+              aria-label={isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}
+              title={isFullscreen ? 'Thoát chế độ toàn màn hình' : 'Xem bản đồ toàn màn hình'}
             >
-              {isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}
+              <MapToolIcon kind="fullscreen" />
+              <span className="f6-map-tool__compact-text" aria-hidden="true">
+                {isFullscreen ? 'Thoát' : 'Toàn màn hình'}
+              </span>
             </button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
-
-      {!isCatalog && routeNetwork && routeNetwork.missingGeometryNotes.length > 0 && (
-        <div className="f6-schematic-notice" role="note">
-          <InfoIcon size={14} />
-          <span>
-            <strong>Nét liền xanh dương:</strong> đường bộ OSM thực tế.{' '}
-            <strong>Nét đứt emerald:</strong> sà lan (minh họa).{' '}
-            <strong>Nét đứt vàng:</strong> trung chuyển cổng–bến (minh họa). Chuyển động phương tiện là mô phỏng luồng, không phải GPS trực tiếp.
-          </span>
-        </div>
-      )}
 
       {tileOfflineNotice && (
         <div className="f6-schematic-notice" role="status">
           <InfoIcon size={14} />
           <span>
-            Nền OpenStreetMap offline — vẫn giữ tọa độ WGS84 trên lưới phẳng.
+            Không tải được nền bản đồ — vẫn giữ tọa độ WGS84 trên lưới phẳng.
           </span>
         </div>
       )}
@@ -1759,7 +1609,7 @@ export default function CorridorLeafletMap({
       <div
         ref={stageRef}
         hidden={!hasNodes}
-        className={`f6-leaflet-stage f6-leaflet-stage--light-network${hasDisplayedRoutes ? ' f6-leaflet-stage--routes-active' : ''}${tileOfflineNotice ? ' f6-leaflet-stage--offline' : ''}`}
+        className={`f6-leaflet-stage f6-leaflet-stage--light-network${isCatalog ? '' : ' f6-leaflet-stage--gis'}${hasDisplayedRoutes ? ' f6-leaflet-stage--routes-active' : ''}${tileOfflineNotice ? ' f6-leaflet-stage--offline' : ''}`}
         onMouseLeave={hideFloatingTip}
       >
         <div
@@ -1782,66 +1632,138 @@ export default function CorridorLeafletMap({
         >
           {hoveredTip && (
             <>
-              <div className="f6-light-tooltip__head">
-                <span
-                  className="f6-light-tooltip__dot"
-                  style={{ backgroundColor: hoveredTip.accent }}
-                />
-                <strong>{hoveredTip.badge}</strong>
-              </div>
-              <div className="f6-light-tooltip__title">{hoveredTip.title}</div>
-              <div className="f6-light-tooltip__meta">
-                {hoveredTip.metaLines.map((row) => (
-                  <div key={row.label} className="f6-light-tooltip__row">
-                    <span>{row.label}:</span>
-                    <strong>{row.value}</strong>
-                  </div>
-                ))}
-              </div>
-              <div className="f6-light-tooltip__note">{hoveredTip.note}</div>
+                <div className="f6-light-tooltip__head">
+                  <span
+                    className="f6-light-tooltip__dot"
+                    style={{ backgroundColor: hoveredTip.accent }}
+                  />
+                  <strong>{hoveredTip.badge}</strong>
+                </div>
+                <div className="f6-light-tooltip__title">{hoveredTip.title}</div>
+                <div className="f6-light-tooltip__meta">
+                  {hoveredTip.metaLines.map((row) => (
+                    <div key={row.label} className="f6-light-tooltip__row">
+                      <span>{row.label}:</span>
+                      <strong>{row.value}</strong>
+                    </div>
+                  ))}
+                </div>
+                <div className="f6-light-tooltip__note">{hoveredTip.note}</div>
             </>
           )}
         </div>
 
-        <div className="f6-floating-legend" aria-label="Chú giải bản đồ">
-          <div className="f6-floating-legend__nodes">
-            {(
-              ['kcn', 'icd_gate', 'icd_berth', 'port_gate', 'port_berth'] as const
-            ).map((role) => {
-              const meta = MAP_NODE_ROLE_META[role]
-              const st = LIGHT_NODE_STYLE[role]
-              return (
-                <span key={role} className="f6-legend-item" title={meta.label}>
-                  <span
-                    className="f6-legend-dot-swatch"
-                    style={{
-                      backgroundColor: st.color,
-                      boxShadow: `0 0 0 2px #ffffff, 0 1px 3px rgba(15, 32, 51, 0.18)`,
-                    }}
-                  />
-                  <span className="f6-legend-label">{meta.label}</span>
-                </span>
-              )
-            })}
-          </div>
-          {!isCatalog && (
-            <div className="f6-floating-legend__routes">
-              <span className="f6-legend-item">
-                <span className="f6-legend-line f6-legend-line--road-solid" />
-                <span>Xe tải (OSM thực tế)</span>
-              </span>
-              <span className="f6-legend-item">
-                <span className="f6-legend-line f6-legend-line--barge-dashed" />
-                <span>Sà lan (Minh họa nét đứt)</span>
-              </span>
-              <span className="f6-legend-item">
-                <span className="f6-legend-line f6-legend-line--transfer-dashed" />
-                <span>Trung chuyển (Minh họa nét đứt)</span>
-              </span>
+        {focusCard && (
+          <div className="f6-map-focus-card" role="status" aria-live="polite">
+            <div className="f6-map-focus-card__badge">
+              {focusCard.isSegment && focusCard.category ? (
+                <RouteLineSwatch category={focusCard.category} dashed={focusCard.dashed} />
+              ) : (
+                <span
+                  className="f6-map-focus-card__dot"
+                  style={{
+                    backgroundColor: focusCard.category
+                      ? ROUTE_CATEGORY_STYLE[focusCard.category].color
+                      : '#64748B',
+                  }}
+                />
+              )}
+              <span>{focusCard.badge}</span>
             </div>
+            <strong className="f6-map-focus-card__title">{focusCard.title}</strong>
+            <dl className="f6-map-focus-card__rows">
+              {focusCard.rows.map((row) => (
+                <div key={row.label}>
+                  <dt>{row.label}</dt>
+                  <dd>{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        <details
+          className={`f6-map-legend${isCatalog ? '' : ' f6-map-legend--bar'}`}
+          open={isLegendOpen}
+          onToggle={(e) => setIsLegendOpen(e.currentTarget.open)}
+        >
+          <summary className="f6-map-legend__summary">
+            <span>Chú giải</span>
+          </summary>
+          {isCatalog ? (
+            <div className="f6-map-legend__body">
+              <div className="f6-map-legend__section">
+                <span className="f6-map-legend__heading">Điểm</span>
+                <ul className="f6-map-legend__grid">
+                  {LEGEND_POINT_ITEMS.map((item) => (
+                    <li key={item.key} title={MAP_NODE_ROLE_META[item.role].label}>
+                      <span
+                        className="f6-map-legend__dot"
+                        style={{ backgroundColor: LIGHT_NODE_STYLE[item.role].color }}
+                      />
+                      <span>{item.label}</span>
+                    </li>
+                  ))}
+                  <li>
+                    <span className="f6-map-legend__dot f6-map-legend__dot--ring" />
+                    <span>Bến sà lan</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          ) : (
+            <ul className="f6-map-legend__items">
+              {LEGEND_POINT_ITEMS.map((item) => (
+                <li key={item.key} title={MAP_NODE_ROLE_META[item.role].label}>
+                  <span
+                    className="f6-map-legend__dot"
+                    style={{ backgroundColor: LIGHT_NODE_STYLE[item.role].color }}
+                  />
+                  <span>{item.label}</span>
+                </li>
+              ))}
+              <li>
+                <span className="f6-map-legend__dot f6-map-legend__dot--ring" />
+                <span>Bến sà lan</span>
+              </li>
+              {legendRouteItems.map((item: LegendRouteItem) => (
+                <li key={item.key}>
+                  <RouteLineSwatch category={item.category} dashed={item.dashed} />
+                  <span>{item.label}</span>
+                </li>
+              ))}
+            </ul>
           )}
-        </div>
+        </details>
       </div>
+
+      {!isCatalog && routeNetwork && (routeNetwork.missingGeometryNotes.length > 0 || hasWaterwayReference) && (
+        <div className="f6-schematic-notice" role="note">
+          <InfoIcon size={14} />
+          <span>
+            {hasWaterwayReference
+              ? `Vòng tròn đánh dấu điểm kết thúc tham chiếu sông OpenStreetMap (ODbL). ${WATERWAY_GAP_NOTICE} Hình học tham chiếu chưa được xác minh là luồng vận tải. Hình vẽ không thay đổi quãng đường, chi phí hay phát thải.`
+              : 'Nét đứt là hình học minh họa, không phải GPS hay luồng thủy đã xác minh. Chặng sà lan thiếu hình học tham chiếu được giữ trong danh sách.'}{' '}
+            Hiệu ứng dòng chảy chỉ minh họa hướng đi, không phải vị trí GPS.
+          </span>
+        </div>
+      )}
     </div>
+  )
+}
+
+/** Small stroke icons for the map toolbar, drawn in the button's text colour. */
+function MapToolIcon({ kind }: { kind: 'locate' | 'play' | 'pause' | 'expand' | 'fullscreen' }) {
+  const paths: Record<typeof kind, string> = {
+    locate: 'M8 2v2.2M8 11.8V14M2 8h2.2M11.8 8H14M8 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z',
+    play: 'M5 3.5v9l7-4.5-7-4.5Z',
+    pause: 'M5.5 3.5v9M10.5 3.5v9',
+    expand: 'M2.5 8h11M5 5.5 2.5 8 5 10.5M11 5.5 13.5 8 11 10.5',
+    fullscreen: 'M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10',
+  }
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d={paths[kind]} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }

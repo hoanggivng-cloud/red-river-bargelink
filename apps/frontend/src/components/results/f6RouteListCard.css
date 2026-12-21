@@ -1,0 +1,70 @@
+.f6-route-list-card {
+  --route-card-accent: #1e3a8a;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  min-height: 78px;
+  padding: 9px 10px;
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--route-card-accent);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-align: start;
+  cursor: pointer;
+}
+
+.f6-route-list-card--road_feeder {
+  --route-card-accent: #92400e;
+}
+
+.f6-route-list-card--barge {
+  --route-card-accent: #0f766e;
+}
+
+.f6-route-list-card--transfer {
+  --route-card-accent: #475569;
+}
+
+.f6-route-list-card:hover {
+  background: #eff4f9;
+}
+
+.f6-route-list-card:focus-visible {
+  outline: 2px solid var(--route-card-accent);
+  outline-offset: -2px;
+}
+
+.f6-route-list-card__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+}
+
+.f6-route-list-card__method {
+  color: var(--route-card-accent);
+  font-weight: 600;
+}
+
+.f6-route-list-card__geometry {
+  text-align: end;
+}
+
+.f6-route-list-card__endpoints {
+  color: var(--navy-900);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.f6-route-list-card__counts {
+  font-variant-numeric: tabular-nums;
+}

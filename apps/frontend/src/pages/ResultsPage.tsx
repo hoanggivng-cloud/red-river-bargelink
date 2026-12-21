@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { formatApiError, isAbortError } from '../api/client'
+import { readSavedAllRoad } from '../api/savedAllRoad'
 import {
   AlertCircleIcon,
   AnchorIcon,
@@ -9,6 +10,7 @@ import {
 import { BargeCostAllocationPanel } from '../components/results/BargeCostAllocationPanel'
 import { BargeGanttPanel } from '../components/results/BargeGanttPanel'
 import { F1CatalogMapSection } from '../components/results/F1CatalogMapSection'
+import { F6RouteListCard } from '../components/results/F6RouteListCard'
 import { HybridAllocationView } from '../components/research/HybridAllocationView'
 import { EntityIdPill } from '../components/ui/EntityIdPill'
 import { KpiCard } from '../components/ui/KpiCard'
@@ -71,6 +73,7 @@ import {
   type F6AggregatedRouteSegment,
   type F6MapFilterState,
 } from '../utils/f6FullRouteMap'
+import { buildF6SavedAllRoad } from '../utils/f6SavedAllRoad'
 import { getHybridResultsHash, parseHybridMode } from '../utils/hybridResearch'
 
 const CorridorLeafletMap = lazy(
@@ -141,10 +144,10 @@ function HybridResultsPage({ hash }: { hash: string }) {
 
 export function ResultsPage() {
   const hash = useSyncExternalStore(subscribeToHash, readHash, readHash)
-  return getHashQueryParam(hash, 'view') === 'hybrid' ? <HybridResultsPage hash={hash} /> : <PlanResultsPage />
+  return getHashQueryParam(hash, 'view') === 'hybrid' ? <HybridResultsPage hash={hash} /> : <PlanResultsPage hash={hash} />
 }
 
-function PlanResultsPage() {
+function PlanResultsPage({ hash }: { hash: string }) {
   const { dataService, dataMode, mockSimulation, mockVersion } = useDataMode()
   const [hashState, setHashState] = useState<{
     planId: string
@@ -387,18 +390,59 @@ function PlanResultsPage() {
       ? loadedDetail.detail
       : null
 
-  const f6Bundle: F6PlanResultBundle | null = useMemo(() => {
+  const milpBundle: F6PlanResultBundle | null = useMemo(() => {
     if (researchResult) return researchResult.bundle
     return activePlanDetail && loadedDetail
       ? buildF6PlanBundle(activePlanDetail, currentLookups?.shipments ?? [], loadedDetail.origin)
       : null
   }, [activePlanDetail, currentLookups?.shipments, loadedDetail, researchResult])
   const isPersistedResearchPlan = activePlanDetail?.inputSnapshot.snapshotVersion === 'research-planning.v1'
+  const canViewAllRoad = !!(isPersistedResearchPlan && milpBundle?.dataOrigin === 'real_read_api')
+  const showAllRoad = canViewAllRoad && getHashQueryParam(hash, 'reference') === 'all-road'
+  const [allRoad, setAllRoad] = useState<{
+    plan: PlanDetailRecord
+    bundle: F6PlanResultBundle | null
+    message: string
+  } | null>(null)
+
+  useEffect(() => {
+    if (!showAllRoad || !activePlanDetail || !milpBundle) return
+    const controller = new AbortController()
+    const plan = activePlanDetail
+    readSavedAllRoad(plan.id, controller.signal).then(response => {
+      if (controller.signal.aborted) return
+      if (response.status !== 'AVAILABLE') {
+        const message = {
+          DISABLED: 'Đọc đối chứng ALL_ROAD đang tắt.',
+          NOT_COMPUTED: 'Kế hoạch này chưa có đối chứng ALL_ROAD đã lưu.',
+          MISSING_DATA: 'Thiếu dữ liệu để đọc đối chứng của kế hoạch này.',
+        }[response.status]
+        setAllRoad({ plan, bundle: null, message })
+        return
+      }
+      setAllRoad({ plan, bundle: buildF6SavedAllRoad(response, plan, milpBundle), message: '' })
+    }).catch((error: unknown) => {
+      if (!controller.signal.aborted && !isAbortError(error)) {
+        setAllRoad({ plan, bundle: null, message: formatApiError(error).message })
+      }
+    })
+    return () => controller.abort()
+  }, [activePlanDetail, milpBundle, showAllRoad])
+
+  const currentAllRoad = allRoad?.plan === activePlanDetail ? allRoad : null
+  const f6Bundle = showAllRoad ? currentAllRoad?.bundle ?? null : milpBundle
+  const setMapReference = (reference: 'milp' | 'all-road') => {
+    if (!activePlanDetail || showAllRoad === (reference === 'all-road')) return
+    setAllRoad(null)
+    setOpenReportScope(null)
+    const resultsHash = getResultsHash(activePlanDetail.id, 'api')
+    navigateToHash(reference === 'all-road' ? `${resultsHash}&reference=all-road` : resultsHash)
+  }
 
   const currentPlanScopeKey = f6Bundle
-    ? `${f6Bundle.dataOrigin}:${f6Bundle.planId}:${mockVersion}`
+    ? `${f6Bundle.dataOrigin}:${f6Bundle.planId}:${mockVersion}${showAllRoad ? ':all-road' : ''}`
     : ''
-  const reportScope = f6Bundle && !loadingDetail && !activeDetailError
+  const reportScope = f6Bundle && !showAllRoad && !loadingDetail && !activeDetailError
     ? JSON.stringify([currentPlanScopeKey, detailDepsKey])
     : null
 
@@ -453,22 +497,23 @@ function PlanResultsPage() {
         shipmentWindows: [],
       }
 
-  const mapModel = useMemo<F6MapModel>(
-    () => f6Bundle
-      ? buildF6MapModel(f6Bundle, currentLookups?.locations ?? [])
-      : {
-          nodes: [],
-          schematicLegs: [],
-          endpointsByAllocationId: new Map(),
-          geometryAvailable: false,
-          geometryNotice: '',
-        },
-    [f6Bundle, currentLookups?.locations],
-  )
+  const mapModel = useMemo<F6MapModel>(() => {
+    if (!f6Bundle) {
+      return { nodes: [], schematicLegs: [], endpointsByAllocationId: new Map(), geometryAvailable: false, geometryNotice: '' }
+    }
+    const model = buildF6MapModel(f6Bundle, currentLookups?.locations ?? [])
+    if (!showAllRoad) return model
+    return {
+      ...model,
+      nodes: model.nodes.filter(node => node.linkedShipmentIds.length > 0),
+      schematicLegs: [],
+      geometryNotice: 'Tuyến xe tải hiển thị theo hình học OSM có sẵn.',
+    }
+  }, [f6Bundle, currentLookups?.locations, showAllRoad])
 
   const fullRouteNetwork = useMemo(
-    () => (f6Bundle ? buildF6FullRouteNetwork(f6Bundle, mapModel) : null),
-    [f6Bundle, mapModel],
+    () => (f6Bundle ? buildF6FullRouteNetwork(f6Bundle, mapModel, showAllRoad) : null),
+    [f6Bundle, mapModel, showAllRoad],
   )
 
   const selectedSegment: F6AggregatedRouteSegment | null =
@@ -735,9 +780,9 @@ function PlanResultsPage() {
             <button
               type="button"
               className="btn btn--secondary"
-              disabled={!f6Bundle}
+              disabled={!milpBundle}
               onClick={() => {
-                if (!f6Bundle) return
+                if (!milpBundle) return
                 const targetSource: ResultsSourceQuery = isResearchSelected
                   ? 'research'
                   : dataMode === 'api'
@@ -745,7 +790,7 @@ function PlanResultsPage() {
                     : 'mock'
                 navigateToHash(
                   getComparisonHash(
-                    isResearchSelected ? BASE_CONTROL_PLAN_ID : f6Bundle.planId,
+                    isResearchSelected ? BASE_CONTROL_PLAN_ID : milpBundle.planId,
                     targetSource,
                   ),
                 )
@@ -885,6 +930,26 @@ function PlanResultsPage() {
         />
       )}
 
+      {canViewAllRoad && !loadingDetail && !activeDetailError && (
+        <div className="action-row" role="group" aria-label="Phương án hiển thị F6">
+          <button type="button" aria-pressed={!showAllRoad}
+            className={`btn btn--${showAllRoad ? 'secondary' : 'primary'}`}
+            onClick={() => setMapReference('milp')}>Phương án MILP</button>
+          <button type="button" aria-pressed={showAllRoad}
+            className={`btn btn--${showAllRoad ? 'primary' : 'secondary'}`}
+            onClick={() => setMapReference('all-road')}>Đối chứng ALL_ROAD</button>
+        </div>
+      )}
+      {showAllRoad && !f6Bundle && (
+        <StateNotice
+          kind={currentAllRoad ? 'empty' : 'loading'}
+          title={currentAllRoad ? 'Chưa thể mở đối chứng ALL_ROAD' : 'Đang đọc đối chứng ALL_ROAD đã lưu…'}
+          description={currentAllRoad?.message ?? 'Đang đọc cache của kế hoạch đang xem.'}
+          actionLabel={currentAllRoad ? 'Về phương án MILP' : undefined}
+          onAction={currentAllRoad ? () => setMapReference('milp') : undefined}
+        />
+      )}
+
       {!loadingDetail &&
         !activeDetailError &&
         f6Bundle &&
@@ -914,7 +979,7 @@ function PlanResultsPage() {
                   }
                   dot
                 >
-                  {f6Bundle.dataOrigin === 'real_read_api'
+                  {showAllRoad ? 'Đối chứng ALL_ROAD của kế hoạch đã lưu' : f6Bundle.dataOrigin === 'real_read_api'
                     ? 'Kế hoạch đã lưu'
                     : f6Bundle.dataOrigin === 'research_base_control'
                       ? 'Nghiên cứu TV1 (BASE CONTROL)'
@@ -927,7 +992,7 @@ function PlanResultsPage() {
                 </span>
               </div>
 
-              <div className="f6-summary-cluster">
+              {!showAllRoad && <div className="f6-summary-cluster">
                 <StatusBadge tone={PLAN_STATUS_TONE[f6Bundle.planStatus]} dot>
                   {PLAN_LIFECYCLE_META[f6Bundle.planStatus].label}
                 </StatusBadge>
@@ -938,7 +1003,7 @@ function PlanResultsPage() {
                   {' · '}
                   {OBJECTIVE_MODE_META[f6Bundle.objectiveMode].shortLabel}
                 </span>
-              </div>
+              </div>}
             </div>
 
             <div className="f6-kpi-grid">
@@ -964,7 +1029,7 @@ function PlanResultsPage() {
                 label="Tổng chi phí vận tải"
                 value={formatVnd(kpis.totalCostVnd)}
                 accent="road"
-                hint="Tổng chi phí theo phạm vi kế hoạch"
+                hint={showAllRoad ? 'Tổng chi phí từ cache đối chứng' : 'Tổng chi phí theo phạm vi kế hoạch'}
               />
               <KpiCard
                 label="Tổng phát thải CO₂e"
@@ -978,7 +1043,9 @@ function PlanResultsPage() {
 
             <SectionCard
               title="Bản đồ hành lang vận tải"
-              description="Toàn bộ hành trình xe tải (OSM) và sà lan từ các KCN Bắc Ninh → ICD Quế Võ → TC-HICT."
+              description={showAllRoad
+                ? 'Đối chứng của cùng kế hoạch đã lưu. Bản đồ chỉ vẽ tuyến xe tải trực tiếp có hình học OSM.'
+                : 'Toàn bộ hành trình xe tải (OSM) và sà lan từ các KCN Bắc Ninh → ICD Quế Võ → TC-HICT.'}
               headerRight={
                 (selectedAllocations.length > 0 || selectedSegment || selectedNode || activeMapFilter.kind !== 'all') ? (
                   <button
@@ -995,6 +1062,11 @@ function PlanResultsPage() {
                 )
               }
             >
+              {showAllRoad && !!fullRouteNetwork?.missingGeometryNotes.length && (
+                <p role="status">
+                  {fullRouteNetwork.missingGeometryNotes.join(' ')} Các lô này vẫn có trong bảng phân bổ.
+                </p>
+              )}
               {fullRouteNetwork && (
                 <div className="f6-map-filters" role="region" aria-label="Bộ lọc tuyến bản đồ">
                   <div className="f6-map-filter-pills">
@@ -1012,13 +1084,13 @@ function PlanResultsPage() {
                     >
                       Xe tải trực tiếp ({fullRouteNetwork.roadLots})
                     </button>
-                    <button
+                    {!showAllRoad && <button
                       type="button"
                       className={`btn btn--sm ${activeMapFilter.kind === 'barge' && selectedAllocations.length === 0 ? 'btn--primary' : 'btn--secondary'}`}
                       onClick={() => updateMapFilter({ kind: 'barge' })}
                     >
                       Kết hợp sà lan ({fullRouteNetwork.multimodalLots})
-                    </button>
+                    </button>}
                     {tripSummaries.map((trip) => (
                       <button
                         key={trip.tripId}
@@ -1087,6 +1159,7 @@ function PlanResultsPage() {
                     }
                   >
                     <CorridorLeafletMap
+                      key={showAllRoad ? 'all-road' : 'milp'}
                       mapModel={mapModel}
                       selectedAllocation={selectedAllocation}
                       selectedAllocations={selectedAllocations}
@@ -1343,6 +1416,27 @@ function PlanResultsPage() {
                                 )}
                               </div>
                             </li>
+                            {/* Leg 4 is drawn on the map from the plan's own network; list it here too. */}
+                            {visibleSegmentsInPanel
+                              .filter(
+                                (seg) =>
+                                  seg.segmentKind === 'port_transfer' &&
+                                  seg.shipmentIds.includes(selectedAllocation.shipmentId),
+                              )
+                              .slice(0, 1)
+                              .map((seg) => (
+                                <li key={seg.id} className="f6-timeline__item f6-timeline__item--barge">
+                                  <span className="f6-timeline__dot" aria-hidden="true" />
+                                  <div className="f6-timeline__body">
+                                    <span className="f6-step-tag f6-step-tag--barge">
+                                      Chặng 4 · Bến sà lan → Cổng cảng (Minh họa)
+                                    </span>
+                                    <strong className="f6-step-route">
+                                      {seg.fromCode} → {seg.toCode}
+                                    </strong>
+                                  </div>
+                                </li>
+                              ))}
                           </>
                         )}
                       </ol>
@@ -1482,23 +1576,7 @@ function PlanResultsPage() {
                       </div>
                       <div className="f6-segment-list">
                         {visibleSegmentsInPanel.map((seg) => (
-                          <button
-                            key={seg.id}
-                            type="button"
-                            className={`f6-segment-item f6-segment-item--${seg.mode}`}
-                            onClick={() => handleSelectSegment(seg.id)}
-                          >
-                            <div className="f6-segment-item__top">
-                              <strong>{seg.fromCode} → {seg.toCode}</strong>
-                              <span className={`f6-step-tag f6-step-tag--${seg.mode}`}>
-                                {seg.tripLabel ? `Sà lan ${seg.tripLabel}` : seg.mode === 'road' ? 'Xe tải' : 'Trung chuyển'}
-                              </span>
-                            </div>
-                            <div className="f6-segment-item__meta">
-                              <span>{seg.lotCount} lô · {seg.containerCount ?? '—'} cont · {seg.teuTotal ?? '—'} TEU</span>
-                              <span>{seg.geometryKind === 'osm_verified' ? `${seg.distanceKm ?? ''} km OSM` : 'Minh họa nét đứt'}</span>
-                            </div>
-                          </button>
+                          <F6RouteListCard key={seg.id} segment={seg} onSelect={handleSelectSegment} />
                         ))}
                       </div>
                     </div>
@@ -1507,7 +1585,7 @@ function PlanResultsPage() {
               </div>
             </SectionCard>
 
-            <SectionCard
+            {!showAllRoad && <SectionCard
               title="Lịch trình & sức chứa sà lan"
               description="Theo dõi ETD/ETA và tỷ lệ lấp đầy TEU từng chuyến."
               headerRight={
@@ -1532,7 +1610,7 @@ function PlanResultsPage() {
                 onSelectTrip={handleSelectTrip}
                 onSelectShipment={handleSelectShipment}
               />}
-            </SectionCard>
+            </SectionCard>}
 
             <SectionCard
               title="Phân bổ lô hàng"
@@ -1778,9 +1856,9 @@ function PlanResultsPage() {
                 <div>
                   <strong>Cửa sổ kế hoạch:</strong>{' '}
                   {formatDateTimeVn(f6Bundle.windowStart)} →{' '}
-                  {formatDateTimeVn(f6Bundle.windowEnd)} · β ={' '}
+                  {formatDateTimeVn(f6Bundle.windowEnd)}{!showAllRoad && <> · β ={' '}
                   {f6Bundle.riskBeta} · ε = {f6Bundle.emissionLimitKg ?? 'null'}{' '}
-                  · Solver: {f6Bundle.solverVersion ?? 'null'}
+                  · Solver: {f6Bundle.solverVersion ?? 'null'}</>}
                 </div>
                 {f6Bundle.researchSummary && (
                   <div>
@@ -1799,7 +1877,7 @@ function PlanResultsPage() {
             </details>
           </>
         )}
-      {(isResearchSelected || (!loadingList && !loadingDetail)) && (
+      {!showAllRoad && (isResearchSelected || (!loadingList && !loadingDetail)) && (
         <BargeCostAllocationPanel
           key={currentPlanScopeKey || dataMode}
           bundle={activeDetailError ? null : f6Bundle}
