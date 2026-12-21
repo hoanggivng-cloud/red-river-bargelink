@@ -1,3 +1,4 @@
+import { isBusinessRole } from './auth.permissions';
 import { AuthRole } from '../generated/prisma/client';
 import { localResearchAuthDatabase } from './local-research-auth';
 /** Explicit synthetic users in a test DB or separately confirmed local research DB. */
@@ -31,9 +32,9 @@ export function bootstrapSettings(env: NodeJS.ProcessEnv) {
     Buffer.byteLength(password) > 1024 ||
     !displayName ||
     displayName.length > 100 ||
-    !roleNames?.length ||
+    !isBusinessRole(roleNames) ||
     new Set(roleNames).size !== roleNames.length ||
-    roleNames.some((r) => !Object.values(AuthRole).includes(r as AuthRole))
+    roleNames.some((r) => !Object.values(AuthRole).includes(r))
   )
     throw new Error(
       'Explicit valid synthetic bootstrap identity, roles and secret required',

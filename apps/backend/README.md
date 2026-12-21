@@ -76,7 +76,7 @@ the server. Normal start commands keep their existing environment precedence.
 explicit synthetic-account confirmation, username, password and roles. It never
 overwrites an existing account or grants ADMIN by default. Passwords and auth
 keys must not be committed or printed. Session, CSRF, Origin, feature gates and
-the seven-role permission map are unchanged; login does not grant business
+the current role and permission map are unchanged; login does not grant business
 permissions. This mode is for local research, not public/production deployment.
 
 ### Saved ALL_ROAD comparison for local research

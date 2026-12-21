@@ -1,5 +1,7 @@
 # F14 M3 — Business API Authorization MVP
 
+> **Ghi chú 16/12/2026 (BA 0.6):** tài liệu này là hồ sơ lịch sử của code `f14-mvp-rbac.v2`. OCR_UPLOADER, EIR_REVIEWER, CATALOG_EDITOR, SHIPMENT_EDITOR là role kỹ thuật cũ, ánh xạ sang PLANNER, PLANNER (người confirm khác người upload), ADMIN, PLANNER theo [bảng ánh xạ BA mục 6.14](../ba/BA-TV4.md). Phân quyền nghiệp vụ chốt 3 role ADMIN/PLANNER/VIEWER; hợp nhất code là IMPLEMENTATION_PENDING. Nội dung bên dưới giữ nguyên.
+
 Baseline: main `842b94823d734ca181889b555f5948a4d742f315`, merge PR #76; D1–D9 vẫn là IMPLEMENTER_DECIDED. Không mở production/shared deployment hoặc thay đổi ma trận `f14-mvp-rbac.v1`. M3 chỉ bổ sung authorization Backend; M4/M5 chưa được thực hiện.
 
 ## Chính sách

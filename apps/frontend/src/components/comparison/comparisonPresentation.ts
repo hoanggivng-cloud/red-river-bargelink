@@ -6,6 +6,7 @@ export type SplitUnit = 'shipments' | 'containers' | 'teu'
 export type ComparisonRow = {
   key: string; label: string; cost: string | null; co2: string | null
   validation: string; violations: string[]; referenceInvalid: boolean
+  hasValidationEvidence?: boolean; validationNotes?: string[]
   splits: Record<SplitUnit, { road: number | null; multimodal: number | null }>
   scheduled: number | null; charter: number | null; constraints: string
 }
@@ -33,7 +34,7 @@ export function comparisonBundleView(bundle: F7ComparisonBundle): ComparisonView
         key: a.key === 'optimal' ? 'milp' : a.key === 'all_truck' ? 'all_road' : a.key,
         label: a.key === 'optimal' ? 'Tối ưu (MILP)' : a.key === 'all_truck' ? 'Toàn bộ xe tải (ALL_ROAD)' : 'Luật kinh nghiệm',
         cost: supplied ? a.totalCostVnd : null, co2: supplied ? a.totalCo2eKg : null,
-        validation: a.validatorViolationsCount === null ? 'Chưa có kết quả kiểm tra' : a.validatorViolationsCount === 0 ? 'Đạt kiểm tra' : `${a.validatorViolationsCount} vi phạm`,
+        validation: a.validatorViolationsCount === null ? 'Chưa đủ dữ liệu xác nhận kiểm định.' : a.validatorViolationsCount === 0 ? 'Validator không ghi nhận vi phạm trong phạm vi đang áp dụng.' : `${a.validatorViolationsCount} vi phạm`,
         violations: [], referenceInvalid: a.key === 'all_truck' && a.isFeasible === false,
         splits, scheduled: null, charter: null,
         constraints: a.availabilityReason ?? (a.isFeasible === true ? 'Đáp ứng theo dữ liệu nguồn' : 'Chưa có xác nhận'),

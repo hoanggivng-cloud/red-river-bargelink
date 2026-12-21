@@ -139,9 +139,9 @@ describe('F14 least-privilege permissions', () => {
     );
     // D10: business writes exist only on dedicated, explicitly assigned roles.
     const writers: Record<string, string[]> = {
-      'catalog:write': [AuthRole.CATALOG_EDITOR],
-      'shipment:write': [AuthRole.SHIPMENT_EDITOR],
-      'shipment:import': [AuthRole.SHIPMENT_EDITOR],
+      'catalog:write': [AuthRole.ADMIN],
+      'shipment:write': [AuthRole.PLANNER],
+      'shipment:import': [AuthRole.PLANNER],
       'plan:create': [],
       'admin:users': [],
     };
@@ -172,13 +172,13 @@ describe('explicit synthetic bootstrap', () => {
   it('requires an explicit valid secret, role and isolated database', () => {
     expect(bootstrapSettings(env()).roles).toEqual(['ADMIN']);
   });
-  it('accepts the explicit D10 write roles for synthetic bootstrap', () => {
-    expect(
+  it('rejects legacy and multi-role synthetic bootstrap', () => {
+    expect(() =>
       bootstrapSettings({
         ...env(),
         AUTH_BOOTSTRAP_ROLES: 'CATALOG_EDITOR,SHIPMENT_EDITOR',
-      }).roles,
-    ).toEqual(['CATALOG_EDITOR', 'SHIPMENT_EDITOR']);
+      }),
+    ).toThrow();
   });
   it.each([
     { AUTH_BOOTSTRAP_PASSWORD: '' },

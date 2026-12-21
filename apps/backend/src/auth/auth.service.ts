@@ -4,7 +4,12 @@ import { createHmac, randomUUID } from 'node:crypto';
 import { AuthRole, Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PasswordHasher } from './password-hasher';
-import { permissionsFor, type Permission } from './auth.permissions';
+import {
+  isBusinessRole,
+  PERMISSION_VERSION,
+  permissionsFor,
+  type Permission,
+} from './auth.permissions';
 import {
   ABSOLUTE_MS,
   IDLE_MS,
@@ -189,7 +194,12 @@ export class AuthService {
         password,
         user?.active ? user.passwordHash : undefined,
       );
-      if (!valid || !user?.active) {
+      if (
+        !valid ||
+        !user?.active ||
+        !isBusinessRole(user.roles) ||
+        user.rbacVersion !== PERMISSION_VERSION
+      ) {
         await this.transaction((tx) =>
           this.event(
             tx,
@@ -207,6 +217,8 @@ export class AuthService {
         });
         if (
           !current?.active ||
+          !isBusinessRole(current.roles) ||
+          current.rbacVersion !== PERMISSION_VERSION ||
           current.authVersion !== user.authVersion ||
           current.passwordHash !== user.passwordHash
         )
@@ -255,6 +267,8 @@ export class AuthService {
       !session ||
       session.revokedAt ||
       !session.user.active ||
+      !isBusinessRole(session.user.roles) ||
+      session.user.rbacVersion !== PERMISSION_VERSION ||
       session.user.authVersion !== session.userAuthVersion ||
       session.csrfKeyId !== this.config.get<string>('AUTH_CSRF_KEY_ID') ||
       now.getTime() >= session.absoluteExpiresAt.getTime() ||
@@ -415,6 +429,8 @@ export class AuthService {
     password: string;
     roles: AuthRole[];
   }) {
+    if (!isBusinessRole(input.roles))
+      throw authError(HttpStatus.BAD_REQUEST, 'AUTH_ROLE_INVALID');
     const hash = await this.passwords.hash(input.password);
     return this.transaction(async (tx) => {
       const user = await tx.authUser.create({
@@ -423,6 +439,7 @@ export class AuthService {
           displayName: input.displayName,
           passwordHash: hash,
           roles: input.roles,
+          rbacVersion: PERMISSION_VERSION,
         },
       });
       await this.event(

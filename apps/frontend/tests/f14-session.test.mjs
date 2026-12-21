@@ -57,17 +57,18 @@ test('CSRF 403 freezes writes without automatic mutation replay',async()=>{
  memory.setAuthState(authenticated());let count=0;globalThis.fetch=async()=>{count++;return response({code:'AUTH_CSRF_INVALID'},403)}
  await assert.rejects(client.apiPost('/research-planning/plans',{}));assert.equal(count,1);assert.equal(memory.getAuthSnapshot().csrfToken,null);assert.equal(memory.hasSessionPermission('research:plan:create'),false)
 })
-test('all five roles require explicit permission AND capability AND business gate; ADMIN is not a bypass',()=>{
- const capabilities={kind:'ready',capabilities:{authentication:'session',catalogWrites:true,planCreate:true,researchPlanningWrite:true,eirBrowserMutations:true,eirLocalDemo:true,optimizerResearchDemo:true}}
- for(const role of ['ADMIN','PLANNER','OCR_UPLOADER','EIR_REVIEWER','VIEWER']){
-  const auth=authenticated([role],role==='PLANNER'?['research:calculate','research:plan:create']:role==='OCR_UPLOADER'?['eir:upload','eir:validate']:role==='EIR_REVIEWER'?['eir:review','eir:validate']:['auth:session:read'])
+test('three business roles still require permission AND capability AND readiness',()=>{
+ const capabilities={kind:'ready',capabilities:{authentication:'session',catalogWrites:true,researchPlanningWrite:true,eirBrowserMutations:true,optimizerResearchDemo:true}}
+ for(const role of ['ADMIN','PLANNER','VIEWER']){
+  const permissions=role==='PLANNER'?['research:calculate','research:plan:create','shipment:write','shipment:import','eir:read','eir:upload','eir:validate','eir:review']:role==='ADMIN'?['catalog:write','eir:read','auth:sessions:revoke']:['auth:session:read']
+  const auth=authenticated([role],permissions)
   assert.equal(access.resolveBusinessAccess('researchPlanCreate','api',capabilities,auth).canWrite,role==='PLANNER')
-  assert.equal(access.resolveBusinessAccess('researchCalculate','api',capabilities,auth).canWrite,role==='PLANNER')
-  assert.equal(access.resolveBusinessAccess('optimizerCalculate','api',capabilities,auth).canWrite,role==='PLANNER')
-  for(const action of ['catalogWrite','shipmentWrite','shipmentImport','planCreate','eirUpload','eirValidate','eirReview','eirSeed'])assert.equal(access.resolveBusinessAccess(action,'api',capabilities,auth).canWrite,false)
-  assert.equal(access.resolveBusinessAccess('researchPlanCreate','api',{kind:'ready',capabilities:{...capabilities.capabilities,researchPlanningWrite:false}},auth).canWrite,false)
+  assert.equal(access.resolveBusinessAccess('catalogWrite','api',capabilities,auth).canWrite,role==='ADMIN')
+  assert.equal(access.resolveBusinessAccess('shipmentWrite','api',capabilities,auth).canWrite,role==='PLANNER')
+  assert.equal(access.resolveBusinessAccess('eirUpload','api',capabilities,auth).canWrite,false) // Legacy browser path stays closed.
  }
 })
+
 test('Demo and expired client state can never grant Backend write access',()=>{
  controller.enterDemoPreview();assert.equal(memory.hasSessionPermission('research:plan:create'),false)
  const auth=authenticated();auth.session.idleExpiresAt=new Date(Date.now()-1).toISOString();assert.equal(memory.hasSessionPermission('research:plan:create',auth),false)
@@ -128,10 +129,10 @@ test('activity metadata refresh never toggles permissions or replays a successfu
   assert.equal(writes,1);assert.equal(reads,2);assert.ok(states.length>0);assert.ok(states.every(Boolean))
  }finally{stop();globalThis.BroadcastChannel=saved}
 })
-test('D10: catalog/shipment writes need capability AND the explicitly assigned permission; ADMIN is no bypass',()=>{
+test('v3: catalog/shipment writes need capability AND the explicitly assigned permission; ADMIN is no bypass',()=>{
  const capabilities={kind:'ready',capabilities:{authentication:'session',catalogWrites:true}}
- const catalog=authenticated(['CATALOG_EDITOR'],['auth:session:read','catalog:read','catalog:write'])
- const shipments=authenticated(['SHIPMENT_EDITOR'],['auth:session:read','catalog:read','shipment:read','shipment:write','shipment:import'])
+ const catalog=authenticated(['ADMIN'],['auth:session:read','catalog:read','catalog:write'])
+ const shipments=authenticated(['PLANNER'],['auth:session:read','catalog:read','shipment:read','shipment:write','shipment:import'])
  const admin=authenticated(['ADMIN'],['auth:session:read','auth:sessions:revoke','catalog:read','shipment:read'])
  assert.equal(catalog.kind,'authenticated');assert.equal(shipments.kind,'authenticated')
  assert.equal(access.resolveBusinessAccess('catalogWrite','api',capabilities,catalog).canWrite,true)

@@ -1,5 +1,14 @@
-import { AuthRole } from '../generated/prisma/client';
-export const PERMISSION_VERSION = 'f14-mvp-rbac.v2';
+/** BA 6.14; single-role is the implementer-selected MVP policy. */
+export const PERMISSION_VERSION = 'f14-mvp-rbac.v3';
+export const BUSINESS_ROLES = ['ADMIN', 'PLANNER', 'VIEWER'] as const;
+export type BusinessRole = (typeof BUSINESS_ROLES)[number];
+export function isBusinessRole(roles: unknown): roles is [BusinessRole] {
+  return (
+    Array.isArray(roles) &&
+    roles.length === 1 &&
+    BUSINESS_ROLES.some((role) => role === roles[0])
+  );
+}
 const SESSION = ['auth:session:read', 'auth:session:logout'] as const;
 const READ = [
   'catalog:read',
@@ -9,25 +18,32 @@ const READ = [
   'report:read',
 ] as const;
 export const ROLE_PERMISSIONS = {
-  ADMIN: [...SESSION, ...READ, 'eir:read', 'auth:sessions:revoke'],
-  PLANNER: [...SESSION, ...READ, 'research:calculate', 'research:plan:create'],
-  OCR_UPLOADER: [...SESSION, 'eir:read', 'eir:upload', 'eir:validate'],
-  EIR_REVIEWER: [...SESSION, 'eir:read', 'eir:validate', 'eir:review'],
-  VIEWER: [...SESSION, ...READ],
-  // D10 (16/12/2026): synthetic-demo F1/F2 writes need an explicitly assigned
-  // role. ADMIN does not inherit them; reads stay as listed.
-  CATALOG_EDITOR: [...SESSION, 'catalog:read', 'catalog:write'],
-  SHIPMENT_EDITOR: [
+  ADMIN: [
     ...SESSION,
-    'catalog:read',
-    'shipment:read',
+    ...READ,
+    'eir:read',
+    'catalog:write',
+    'auth:sessions:revoke',
+    'auth:users:manage',
+  ],
+  PLANNER: [
+    ...SESSION,
+    ...READ,
     'shipment:write',
     'shipment:import',
+    'research:calculate',
+    'research:plan:create',
+    'eir:read',
+    'eir:upload',
+    'eir:validate',
+    'eir:review',
+    'plan:finalize',
   ],
-} as const satisfies Record<AuthRole, readonly string[]>;
-export type Permission = (typeof ROLE_PERMISSIONS)[AuthRole][number];
-export function permissionsFor(roles: readonly AuthRole[]): Permission[] {
-  return [
-    ...new Set(roles.flatMap((role) => [...ROLE_PERMISSIONS[role]])),
-  ].sort();
+  VIEWER: [...SESSION, ...READ],
+} as const satisfies Record<BusinessRole, readonly string[]>;
+export type Permission = (typeof ROLE_PERMISSIONS)[BusinessRole][number];
+/** Legacy, unknown and multi-role configurations never acquire partial rights. */
+export function permissionsFor(roles: unknown): Permission[] {
+  if (!isBusinessRole(roles)) return [];
+  return [...ROLE_PERMISSIONS[roles[0]]].sort();
 }

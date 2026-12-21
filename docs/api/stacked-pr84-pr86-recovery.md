@@ -1,5 +1,7 @@
 # Phục hồi stacked PR #84–#86 — 16/12/2026
 
+> **Ghi chú 16/12/2026 (BA 0.6):** tài liệu này là hồ sơ lịch sử của code `f14-mvp-rbac.v2`. OCR_UPLOADER, EIR_REVIEWER, CATALOG_EDITOR, SHIPMENT_EDITOR là role kỹ thuật cũ, ánh xạ sang PLANNER, PLANNER (người confirm khác người upload), ADMIN, PLANNER theo [bảng ánh xạ BA mục 6.14](../ba/BA-TV4.md). Phân quyền nghiệp vụ chốt 3 role ADMIN/PLANNER/VIEWER; hợp nhất code là IMPLEMENTATION_PENDING. Nội dung bên dưới giữ nguyên.
+
 ## Kết luận forensic
 
 Main kiểm chứng: `c2e20053fd284534ea9338b612e8e49f253d7f6a` (#84 + #87). Mã không bị mất: branch/ref/commit gốc đều còn. #85/#86 được merge vào nhánh cha sau khi cha đã merge; Git không tự cập nhật lại merge commit cũ trên main. Recovery chỉ cherry-pick sáu commit thường còn thiếu; không reapply #84, không cherry-pick merge commit hoặc mang toàn bộ stacked history vào main.

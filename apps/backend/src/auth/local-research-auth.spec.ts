@@ -95,4 +95,13 @@ describe('explicit local research authentication', () => {
       }),
     ).toThrow();
   });
+
+  it.each(['OCR_UPLOADER', 'PLANNER,VIEWER'])(
+    'preserves the current single business-role bootstrap policy: %s',
+    (roles) => {
+      expect(() =>
+        bootstrapSettings({ ...settings(), AUTH_BOOTSTRAP_ROLES: roles }),
+      ).toThrow();
+    },
+  );
 });

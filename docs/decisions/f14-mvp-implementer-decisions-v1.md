@@ -1,5 +1,9 @@
 # F14 MVP — Implementer Decision Record v1
 
+> **Ghi chú 16/12/2026 (BA 0.6):** tài liệu này là hồ sơ lịch sử của code `f14-mvp-rbac.v2`. OCR_UPLOADER, EIR_REVIEWER, CATALOG_EDITOR, SHIPMENT_EDITOR là role kỹ thuật cũ, ánh xạ sang PLANNER, PLANNER (người confirm khác người upload), ADMIN, PLANNER theo [bảng ánh xạ BA mục 6.14](../ba/BA-TV4.md). Phân quyền nghiệp vụ chốt 3 role ADMIN/PLANNER/VIEWER; hợp nhất code là IMPLEMENTATION_PENDING. Nội dung bên dưới giữ nguyên.
+>
+> **D10** được thay thế bởi quyết định 3 role của TV1 ngày 16/12/2026 (OQ-17 OWNER_APPROVED); dòng D10 bên dưới giữ làm lịch sử.
+
 Ngày quyết định: **15/12/2026**, múi giờ **Asia/Ho_Chi_Minh**.
 Tác giả quyết định/người chịu trách nhiệm triển khai: **ntruonghuynh** (Git identity và GitHub account thao tác đã xác minh).
 Trạng thái: **IMPLEMENTER_DECIDED — D1–D9**, không phải `OWNER_APPROVED` hoặc phê duyệt toàn nhóm.
@@ -35,7 +39,7 @@ Mỗi hàng cùng author/date ở đầu record. Cột reviewer/owner là ngư�
 | Ngày | D | Thay đổi | Trạng thái |
 |---|---|---|---|
 | 16/12/2026 | D4 | Throttle ACCOUNT chỉ giữ lượt của lần đăng nhập thất bại: lượt reserve của request đã xác minh mật khẩu được hoàn trong transaction tạo session. Không reset lần sai trước đó; bucket PEER 20/60 s vẫn tính cả thành công; reserve atomic trước hash giữ nguyên. Nguyên nhân: nghiệm thu M6 xác nhận 5 lần đăng nhập hợp lệ/15 phút khóa tài khoản demo. | IMPLEMENTER_DECIDED |
-| 16/12/2026 | D10 (mới) | Ghi F1/F2 synthetic có xác thực: thêm hai vai trò chuyên biệt `CATALOG_EDITOR` (catalog:write) và `SHIPMENT_EDITOR` (shipment:write, shipment:import); ADMIN/PLANNER/VIEWER không đổi, không wildcard. Permission map `f14-mvp-rbac.v2`. `CATALOG_WRITES_ENABLED` chỉ hợp lệ cùng auth ở `loopback_http` + development/test. Mỗi ghi chạy trong một transaction Serializable gồm kiểm lại session/quyền, thao tác nghiệp vụ và một dòng `business_write_audit` (append-only với UPDATE). 671 lô nghiên cứu (theo `research_scenario.uuidBindings`) và địa điểm TV2/nghiên cứu không sửa/xóa được qua API. Không đổi dữ liệu có sẵn, không backfill. Chi tiết: `docs/api/f14-business-rbac-mvp-v1.md` mục D10. | IMPLEMENTER_DECIDED |
+| 16/12/2026 | D10 (mới; đã thay thế bởi quyết định 3 role 16/12/2026) | Ghi F1/F2 synthetic có xác thực: thêm hai vai trò chuyên biệt `CATALOG_EDITOR` (catalog:write) và `SHIPMENT_EDITOR` (shipment:write, shipment:import); ADMIN/PLANNER/VIEWER không đổi, không wildcard. Permission map `f14-mvp-rbac.v2`. `CATALOG_WRITES_ENABLED` chỉ hợp lệ cùng auth ở `loopback_http` + development/test. Mỗi ghi chạy trong một transaction Serializable gồm kiểm lại session/quyền, thao tác nghiệp vụ và một dòng `business_write_audit` (append-only với UPDATE). 671 lô nghiên cứu (theo `research_scenario.uuidBindings`) và địa điểm TV2/nghiên cứu không sửa/xóa được qua API. Không đổi dữ liệu có sẵn, không backfill. Chi tiết: `docs/api/f14-business-rbac-mvp-v1.md` mục D10. | IMPLEMENTER_DECIDED |
 
 ## Dependency và advisory snapshot
 

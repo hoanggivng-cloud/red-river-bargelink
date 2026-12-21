@@ -1,3 +1,5 @@
+import { canVisitPage } from './context/roleExperience'
+import { RoleOverview } from './components/overview/RoleOverview'
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { AppShell } from './components/layout/AppShell'
 import { StateNotice } from './components/ui/StateNotice'
@@ -101,9 +103,10 @@ function AppContent() {
     if (showSystemStatus) {
       return <SystemStatusPage healthState={healthState} onRefresh={refreshHealth} />
     }
+    if (!canVisitPage(activePage,hash,uiSession)) return <StateNotice kind="error" title="Không có quyền truy cập" description="Phiên hiện tại không được phép sử dụng chức năng này." actionLabel="Về tổng quan" onAction={()=>{window.location.hash='#/overview'}} />
     switch (activePage) {
       case 'overview':
-        return <OverviewPage />
+        return <><RoleOverview /><OverviewPage /></>
       case 'shipments':
         return <ShipmentsPage />
       case 'eir':

@@ -1,9 +1,8 @@
+import { rolePages, rolePageHash } from '../../context/roleExperience'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { HealthState } from '../../api/client'
 import {
-  getHashForPage,
   NAV_GROUPS,
-  NAV_PAGES,
   type NavPage,
   type PageId,
 } from '../../config/navigation'
@@ -192,13 +191,13 @@ export function AppShell({
             <div key={group.id} className="nav-group">
               <p className="nav-group__label">{group.label}</p>
               <ul className="nav-list">
-                {NAV_PAGES.filter((page) => page.group === group.id && !page.hidden).map(
+                {rolePages(session).filter((page) => page.group === group.id && !page.hidden).map(
                   (page) => {
                     const isActive = !isSystemStatus && activePage === page.id
                     return (
                       <li key={page.id}>
                         <a
-                          href={getHashForPage(page.id)}
+                          href={rolePageHash(page.id,session)}
                           className={
                             isActive ? 'nav-item nav-item--active' : 'nav-item'
                           }

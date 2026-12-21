@@ -43,7 +43,7 @@ test('saved LEGACY validator is displayed without inventing ALL_ROAD or savings'
   assert.equal(bundle.allTruck.totalCostVnd, null)
   assert.equal(bundle.costVsAllTruck.deltaVnd, null)
   const html = renderToStaticMarkup(createElement(UnifiedComparison, { view: view(bundle) }))
-  assert.match(html, /Đạt kiểm tra/)
+  assert.match(html, /Validator không ghi nhận vi phạm trong phạm vi đang áp dụng\./)
   assert.match(html, /Chưa lưu đối chứng/)
   assert.match(html, /800/)
   assert.match(html, />ALL_ROAD<\/text>/)

@@ -1,5 +1,7 @@
 # F14 M5.1 — EIR browser session workflow, synthetic/local
 
+> **Ghi chú 16/12/2026 (BA 0.6):** tài liệu này là hồ sơ lịch sử của code `f14-mvp-rbac.v2`. OCR_UPLOADER, EIR_REVIEWER, CATALOG_EDITOR, SHIPMENT_EDITOR là role kỹ thuật cũ, ánh xạ sang PLANNER, PLANNER (người confirm khác người upload), ADMIN, PLANNER theo [bảng ánh xạ BA mục 6.14](../ba/BA-TV4.md). Phân quyền nghiệp vụ chốt 3 role ADMIN/PLANNER/VIEWER; hợp nhất code là IMPLEMENTATION_PENDING. Nội dung bên dưới giữ nguyên.
+
 Baseline main `8542afc26402aad1ea3dbcb0154d9aaab35ea96a` đã merge #79. Contract bổ sung theo chỉ thị triển khai M5.1 của người dùng ngày 15/12/2026; không đổi D1–D9 khỏi IMPLEMENTER_DECIDED hoặc tạo approval nhóm. M5.1 chỉ cho môi trường kiểm thử cô lập, không phải mở EIR vận hành/production.
 
 ## Gate và sự tách biệt

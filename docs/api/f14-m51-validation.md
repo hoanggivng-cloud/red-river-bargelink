@@ -1,5 +1,7 @@
 # F14 M5.1 — Validation 15/12/2026
 
+> **Ghi chú 16/12/2026 (BA 0.6):** tài liệu này là hồ sơ lịch sử của code `f14-mvp-rbac.v2`. OCR_UPLOADER, EIR_REVIEWER, CATALOG_EDITOR, SHIPMENT_EDITOR là role kỹ thuật cũ, ánh xạ sang PLANNER, PLANNER (người confirm khác người upload), ADMIN, PLANNER theo [bảng ánh xạ BA mục 6.14](../ba/BA-TV4.md). Phân quyền nghiệp vụ chốt 3 role ADMIN/PLANNER/VIEWER; hợp nhất code là IMPLEMENTATION_PENDING. Nội dung bên dưới giữ nguyên.
+
 Baseline main `8542afc26402aad1ea3dbcb0154d9aaab35ea96a` (#79 merged). Branch `feature/f14-eir-browser-workflow`; mọi kiểm thử ghi trên container riêng `bargelink-f14-m51-disposable`, loopback 55446. [Contract](f14-eir-session-workflow-v1.md).
 
 ## Regression

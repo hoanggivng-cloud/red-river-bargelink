@@ -519,6 +519,7 @@ model AuthUser {
   roles              AuthRole[]
   active             Boolean       @default(true)
   authVersion        Int           @default(1)
+  rbacVersion        String        @default("f14-mvp-rbac.v3") @map("rbac_version") @db.VarChar(40)
   createdAt          DateTime      @default(now()) @db.Timestamptz(6)
   updatedAt          DateTime      @updatedAt @db.Timestamptz(6)
   uploadedEirs       PhieuEir[]       @relation("EirUploader")

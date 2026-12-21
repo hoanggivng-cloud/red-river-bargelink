@@ -268,7 +268,7 @@ export function LiveEirHistory() {
           <StateNotice
             kind="empty"
             title="Phiên hiện tại chưa có quyền đọc EIR"
-            description="Cần quyền eir:read (OCR_UPLOADER, EIR_REVIEWER hoặc ADMIN) để xem hồ sơ PostgreSQL. Trình duyệt không gửi yêu cầu khi thiếu quyền."
+            description="Cần quyền eir:read (PLANNER hoặc ADMIN) để xem hồ sơ PostgreSQL. Trình duyệt không gửi yêu cầu khi thiếu quyền."
           />
         ) : (
           <div className="eir-history__body">

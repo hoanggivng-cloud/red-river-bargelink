@@ -1,4 +1,5 @@
 import { useAuthSession } from '../../context/useAuthSession'
+import { hasSessionPermission } from '../../context/authSession'
 import { resolveBusinessAccess } from '../../context/businessAccess'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
 import { createResearchPlan, listImportedScenarios, type ImportedScenario, type ResearchPlanRequest } from '../../api/researchPlanning'
@@ -416,7 +417,7 @@ export function F5ResearchWorkflow() {
                   </div>
                 </div>
 
-                <button className="btn btn--primary f5-primary-cta" type="submit" disabled={!canCreate || !selected.length || busy}>
+                <button className="btn btn--primary f5-primary-cta" type="submit" hidden={auth.kind==='authenticated'&&!hasSessionPermission('research:plan:create',auth)} disabled={!canCreate || !selected.length || busy}>
                   {busy ? 'Đang tối ưu và lưu…' : 'Lập kế hoạch tối ưu'}
                 </button>
               </div>
@@ -431,6 +432,6 @@ export function F5ResearchWorkflow() {
         </SectionCard>
       </div>
     )}
-    {access.canRead && plan && (!savedId || plan.id === savedId) && <div ref={resultRef} tabIndex={-1}><F5TransportResults key={plan.id} plan={plan} /><button type="button" className="btn btn--secondary" disabled={!access.canWrite} onClick={() => { invalidate(); attempt.current = null }}>Chuẩn bị kế hoạch mới</button></div>}
+    {access.canRead && plan && (!savedId || plan.id === savedId) && <div ref={resultRef} tabIndex={-1}><F5TransportResults key={plan.id} plan={plan} /><button type="button" className="btn btn--secondary" hidden={auth.kind==='authenticated'&&!hasSessionPermission('research:plan:create',auth)} disabled={!access.canWrite} onClick={() => { invalidate(); attempt.current = null }}>Chuẩn bị kế hoạch mới</button></div>}
   </div>
 }
