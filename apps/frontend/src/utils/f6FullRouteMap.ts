@@ -107,6 +107,7 @@ function sumNullableNumber(values: Array<number | string | null>): number | null
 export function buildF6FullRouteNetwork(
   bundle: F6PlanResultBundle,
   mapModel: F6MapModel,
+  osmOnly = false,
 ): F6FullRouteNetwork {
   const nodeByCode = new Map<string, F6MapNode>()
   for (const node of mapModel.nodes) {
@@ -164,6 +165,7 @@ export function buildF6FullRouteNetwork(
     })
   }
 
+  const missingSet = new Set<string>()
   let roadLots = 0
   let multimodalLots = 0
 
@@ -175,6 +177,10 @@ export function buildF6FullRouteNetwork(
     if (row.mode === 'truck') {
       roadLots += 1
       const dest = ep.truckDestCode ? nodeByCode.get(ep.truckDestCode) : null
+      if (osmOnly && (!origin || !dest)) {
+        missingSet.add(`Thiếu điểm đầu hoặc cuối của lô ${row.shipmentReferenceCode ?? row.shipmentId}.`)
+        continue
+      }
       addToBucket(
         `road_direct:${ep.originCode}->${ep.truckDestCode}`,
         'road',
@@ -239,11 +245,15 @@ export function buildF6FullRouteNetwork(
   const segments: F6AggregatedRouteSegment[] = []
   let osmRouteCount = 0
   let schematicSegmentCount = 0
-  const missingSet = new Set<string>()
 
   for (const bucket of segmentBuckets.values()) {
     const isRoad = bucket.segmentKind === 'road_direct' || bucket.segmentKind === 'road_feeder'
     const osmGeom = isRoad ? findRoadGeometry(bucket.fromNode.code, bucket.toNode.code) : null
+
+    if (osmOnly && (!osmGeom || osmGeom.positions.length < 2)) {
+      missingSet.add(`Chưa có hình học OSM cho tuyến ${bucket.fromNode.code} → ${bucket.toNode.code}.`)
+      continue
+    }
 
     let geometryKind: F6RouteGeometryKind = 'schematic'
     let geometryLabel = 'Tuyến minh họa – chưa có hình học thực tế'
